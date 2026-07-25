@@ -1,0 +1,19 @@
+{
+  "artifact_manifest_sha256": "ffadf249523f560368ad0aced4ed05a270cf68a3df28f2a58cb47090a50c8432",
+  "artifact_source": "prebaked",
+  "capture_id": "gpt175b-20260722T181829Z",
+  "execution_evidence": "local_synthetic_not_gpu_qualification",
+  "manifest_sha256": "ffadf249523f560368ad0aced4ed05a270cf68a3df28f2a58cb47090a50c8432",
+  "model": "gpt175b",
+  "ncu_metrics_source": "task1_rank0",
+  "predictor_run_id": "task2-20260722T142810Z-192-11368",
+  "run_path": "runs/gpt175b-clean-final-cpu-20260723T063628",
+  "schema_version": "sc26-ae-task3-run-marker-v1",
+  "simulation_run_id": "gpt175b-clean-final-cpu-20260723T063628",
+  "slowdown_trace_rank_ids": [
+    0
+  ],
+  "slowdown_trace_scope": "global_rank_0",
+  "task": "task3",
+  "verified": true
+}

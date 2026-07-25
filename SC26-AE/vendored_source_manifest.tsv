@@ -1,0 +1,4 @@
+# schema_version=sc26-ae-vendored-source-manifest-v1
+# path<TAB>upstream_commit<TAB>vendored_tree
+Echo-slowdown	1390b4416ded08bc1b9cd0620d329d81d4470bf9	eb382e8f4414716c49f22ef1d9ecc467859a6554
+megatron-sim-engine	51eed0404635632fd52a99b3f372d5830b1d73b4	14129e2bb827243f85335706e870660d0dcb656c
