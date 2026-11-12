@@ -8,6 +8,7 @@
 | 2026-11-12 | Added Q1 decision checks and Q2 stable/main source and runtime evidence. |
 | 2026-11-12 | Added Q2 acceptance and static verification of model-scope evidence for Q3. |
 | 2026-11-12 | Added Q3 acceptance and Q4 model-size/configuration evidence. |
+| 2026-11-12 | Added Q4 sequence verification and six CPU-only group checks supporting Q5's resource candidates. |
 
 ## Environment
 
@@ -159,3 +160,80 @@ sed -n '205,257p' examples/pretrain_qwen3_30b_a3b_moe.sh
 | Configuration identity example | Check labels against actual fields before using them as an oracle | GPT-70 label differs between scripts: 64 versus 80 layers and heads | PASS, observed mismatch; no unrelated fix |
 
 No new runtime tests or memory-fit claims were made. Captured fake memory does not establish real-run fit or compatibility with the new environment. Existing logical topology does not authorize physical allocation.
+
+## Q4 Acceptance and Q5 Parallel-Group Checks
+
+Environment: the task worktree, `/usr/bin/python3` 3.10.6, no conda activation. This check invokes only the existing pure-Python group generator; it imports neither PyTorch nor a GPU platform client.
+
+Decisive source reads:
+
+```bash
+sed -n '210,300p' megatron/core/parallel_state.py
+sed -n '410,445p' megatron/core/parallel_state.py
+sed -n '650,695p' megatron/core/parallel_state.py
+sed -n '1,145p' megatron/profiler/parallel_group_manager.py
+sed -n '120,142p' megatron/core/distributed/distributed_data_parallel.py
+sed -n '181,204p' megatron/core/distributed/distributed_data_parallel.py
+rg -n 'expert_data_parallel_group=.*get_data_modulo|get_data_modulo_expert_parallel_group|expert_data_parallel_group=' megatron/training/training.py
+sed -n '1,165p' examples/pretrain_qwen3_30b_a3b_moe.sh
+sed -n '210,332p' examples/pretrain_qwen3_30b_a3b_moe.sh
+```
+
+Exact executed CPU check:
+
+```bash
+python3 - <<'PY'
+import ast
+import json
+import platform
+import runpy
+from pathlib import Path
+
+real = ast.parse(Path('megatron/core/parallel_state.py').read_text())
+sim_path = Path('megatron/profiler/sim_parallel_state.py')
+sim = ast.parse(sim_path.read_text())
+for name in ('generate_masked_orthogonal_rank_groups', 'RankGenerator'):
+    real_node = next(node for node in real.body if getattr(node, 'name', None) == name)
+    sim_node = next(node for node in sim.body if getattr(node, 'name', None) == name)
+    assert ast.dump(real_node) == ast.dump(sim_node), name
+
+initialize = runpy.run_path(str(sim_path))['sim_initialize_model_parallel']
+cases = [
+    ('gpt_existing_4', 4, 1, 2, 1),
+    ('qwen_existing_8', 8, 1, 4, 2),
+    ('qwen_pipeline_4', 4, 1, 2, 2),
+    ('qwen_expert_replica_4', 4, 1, 1, 2),
+    ('qwen_combined_8', 8, 1, 2, 2),
+    ('qwen_tensor_pipeline_8', 8, 2, 2, 2),
+]
+for name, world, tp, pp, ep in cases:
+    groups = initialize(world_size=world, tensor_model_parallel_size=tp,
+                        pipeline_model_parallel_size=pp, expert_model_parallel_size=ep)
+    expected_sizes = {
+        'tensor_model_parallel_global_ranks': tp,
+        'pipeline_global_ranks': pp,
+        'data_parallel_global_ranks': world // tp // pp,
+        'expert_model_parallel_group': ep,
+        'data_modulo_expert_parallel_group': world // tp // pp // ep,
+    }
+    for key, expected in expected_sizes.items():
+        assert all(len(group) == expected for group in groups[key]), (name, key)
+        assert sorted(rank for group in groups[key] for rank in group) == list(range(world)), (name, key)
+    print(json.dumps({'case': name, 'world': world, 'tp': tp, 'pp': pp, 'dp': world // tp // pp,
+                      'ep': ep, 'expert_replica_group': groups['data_modulo_expert_parallel_group']}, sort_keys=True))
+print('PASS: six group layouts; real/sim rank generator ASTs match; Python ' + platform.python_version())
+PY
+```
+
+| Check | Expected / passing condition | Observed result | Status |
+| --- | --- | --- | --- |
+| Real/sim generator comparison | Identical ASTs for `RankGenerator` and `generate_masked_orthogonal_rank_groups` | Both matched | PASS, source semantics only |
+| Six candidate layouts | Every group size matches its dimension; each group family partitions ranks `0..world-1` exactly once | All six passed | PASS, CPU-only |
+| Existing Qwen eight-GPU case | Expert replica groups have DP/EP = 2/2 ranks | Eight singleton groups | PASS; no cross-rank expert-gradient coverage in that layout |
+| Four-GPU pipeline/expert-replica alternatives | PP=2 case has singleton expert replicas; PP=1 case has two-rank replicas | `[[0],[1],[2],[3]]` versus `[[0,2],[1,3]]` | PASS; coverage is split across layouts |
+| Eight-GPU combined case | PP=2 and expert replica group size 2 | Expert replicas `[[0,2],[1,3],[4,6],[5,7]]` | PASS; supports the resource proposal |
+| Q4 record | B before A; A remains unfinished; no count inferred from cluster capacity | Requirements, plan, and progress updated accordingly | PASS, document inspection |
+
+Final stdout: `PASS: six group layouts; real/sim rank generator ASTs match; Python 3.10.6`. No numerical timing error is reported because no fake or real elapsed-time measurements exist. CPU group checks do not verify model execution, memory fit, communication, profiling, or migration. The eight/four-GPU resource candidates remain proposals awaiting the user's answer.
+
+Document verification: `git diff --check` returned no whitespace errors; `git diff --stat` and `git status --short` showed only this task's five Markdown records. Inspection of the requirements/plan/progress diff confirmed Q4 is accepted, Q5 is pending, and A remains in the dependency graph. Result: PASS. The original branch has no tracked changes; its status lists the required `.worktrees/` directory as untracked.

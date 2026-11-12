@@ -8,6 +8,7 @@
 | 2026-11-12 | Recorded the user's acceptance of Q1: real distributed compute as the reference and separate step-time comparison. |
 | 2026-11-12 | Recorded Q2 choice A: pin the latest stable release core_v0.20.0; separated model-family selection from model size and topology decisions. |
 | 2026-11-12 | Recorded Q3 choice B: mandatory dense GPT and Qwen3 MoE only; prepared the full-size real-reference decision. |
+| 2026-11-12 | Recorded Q4: complete the smaller-resource B stage before full-model real-reference stage A; retain both in final scope. |
 
 ## [Original Request]
 
@@ -75,6 +76,19 @@ The answer selects option B:
 - This does not authorize deleting unrelated DeepSeek code or changing its behavior for unrelated reasons.
 - Exact model sizes, topology, and resource allocations remain undecided.
 
+## [Original Request] Q4 Answer
+
+```text
+先b再a（因为资源限制）
+```
+
+The answer sets the execution order rather than removing the full-model goal:
+
+1. **Stage B first:** establish matched real/fake accuracy on GPT-6.7B and the existing smaller Qwen configuration; run GPT-175B and Qwen full fake workflows as functional regressions. Complete the migration and B-stage validation before proceeding to A.
+2. **Stage A afterward:** establish matched real/fake accuracy at GPT-175B and Qwen full model dimensions on feasible, matching topologies when resources permit. The original 1024/256 logical-rank layouts are not a requirement for physical allocations.
+
+B-stage success does not establish full-model timing accuracy or complete the whole task. The resource constraint does not specify a GPU count, GPU-hour budget, or available allocation; these remain unresolved.
+
 ## Explicit Decisions and Current Authority
 
 - This is a new task. Preserve the current implementation as the investigation baseline.
@@ -83,6 +97,7 @@ The answer selects option B:
 - Q1 accepted: use matched real distributed training as the final actual-compute reference, with the three paired comparisons above. Treat compute and end-to-end step time as separate acceptance dimensions.
 - Q2 accepted: migrate to `core_v0.20.0` at `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, validate it, and derive reusable skills from observed migration experience. Keep the target fixed during this task.
 - Q3 accepted: mandatory model families are dense GPT and Qwen3 MoE. Exclude DeepSeek from this task's acceptance claims.
+- Q4 accepted: complete B-stage smaller-model accuracy and full-model fake functional validation first, then A-stage full-model real/fake accuracy. Keep A in the final scope; select resources separately.
 - Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The exact company image tag/digest remains unverified.
 - During the invoked interview, investigation and documentation may proceed; implementation awaits shared understanding as required by `grilling`.
 - GPU configuration and resource scope remain interview decisions. No GPU job has been submitted.
@@ -94,18 +109,20 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 1. **Q1, accepted:** Matched real distributed training is the final actual-compute reference; use paired fake-mode runs to isolate instrumentation perturbation and report compute/step time separately.
 2. **Q2, accepted:** Latest stable release `core_v0.20.0`, exact commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed for this task.
 3. **Q3, accepted:** Dense GPT and Qwen3 MoE are mandatory; DeepSeek is outside this task's acceptance claims.
-4. **Q4, pending:** Require real distributed accuracy validation at the existing full-model sizes, or restrict real accuracy claims to smaller diagnostic configurations and use full-model fake runs only for functional regression? Recommendation: smaller configurations for RCA, then full GPT-175B and repository Qwen full configurations for matched real/fake acceptance on a feasible topology. Exact allocations are not selected by Q4.
-5. **Pending after Q4:** Parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
-6. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
-7. **Pending:** GPU experiment resources and exact image/runtime prerequisites, based on a concrete matrix and cost estimate.
-8. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
-9. **Pending:** Shared understanding and approval of the concrete execution plan.
+4. **Q4, accepted:** B first because of resource limits, then A. Smaller-model real/fake accuracy plus full-model fake functionality is the first milestone; full-model real/fake accuracy remains required afterward.
+5. **Q5, pending:** B-stage GPU resource ceiling. Ground the recommendation in the existing four-GPU GPT reference, configurable Qwen entry point, and actual TP/PP/DP/EP group constraints; do not interpret the stated 128-GPU cluster capacity as this task's budget.
+6. **Pending:** Parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
+7. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
+8. **Pending:** Exact image/runtime prerequisites and experiment resource cost, based on the B-stage ceiling and a concrete matrix. Determine A-stage allocation separately when resources permit.
+9. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
+10. **Pending:** Shared understanding and approval of the concrete execution plan.
 
 ## Completion Requirements
 
 - Record fake trace compute totals and matched actual measurements, absolute/relative errors, causal evidence, and verification limits.
 - Implement only justified improvements and verify their effect without hiding errors through arbitrary scaling or tolerance changes.
 - Pin old/new source identities and environments; verify the migrated capture, communication metadata, simulator, and overlap behavior for the agreed matrix.
+- Deliver the B-stage milestone before A-stage real allocations. Report B-stage full-model results as functional only; keep A-stage full-model accuracy explicitly pending until measured.
 - Produce experience-based migration skills with evidence references and applicability limits.
 - Deliver verified commits, test reports, and an English completion archive on the final work branch.
 

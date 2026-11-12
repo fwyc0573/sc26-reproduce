@@ -8,6 +8,7 @@
 | 2026-11-12 | Resolved the stable tag, compared it with current main, and checked both declared runtime requirements for Q2. |
 | 2026-11-12 | Recorded Q2 acceptance and inspected existing model implementations and evidence for Q3. |
 | 2026-11-12 | Recorded Q3 acceptance and inspected model-size/reference options for Q4. |
+| 2026-11-12 | Recorded Q4's B-before-A sequence and verified parallel-group layouts to prepare the B-stage GPU ceiling decision. |
 
 ## Baseline
 
@@ -151,3 +152,37 @@ Existing GPT-175B capture uses 1024 logical ranks and records a maximum allocate
 **Eliminated alternatives:** requiring the original 1024/256-rank physical topology contradicts the stated 128-GPU capacity unless resources change; full-model fake-only tests without any real reference contradict Q1; tiny-only dense checks do not cover the selected MoE family. The strongest smaller-resource option therefore keeps both families and explicit limits on full-size claims.
 
 Configuration equivalence needs field-level checks: `MODEL_SIZE=70` currently means 64 layers/64 heads in `examples/update_pretrain_gpt.sh:114` but 80 layers/80 heads in `examples/realistic_run_gpt.sh:68`. This is a static example of why a shared model label is not a sufficient comparison contract. No GPT-70B work is proposed and no unrelated fix was made.
+
+**Q4 outcome:** the user chose “先b再a（因为资源限制）”. First complete the smaller-model real/fake accuracy and full-model fake functional milestone, including migration; afterward complete full-model real/fake accuracy with feasible resources. This modifies the order, not the final model-size goal. Existing large logical topologies remain functional workloads rather than implicitly approved real allocations. The B-stage GPU ceiling is still unknown.
+
+## Q5: B-Stage GPU Resource Ceiling
+
+This decision concerns the maximum GPUs allocated concurrently across this task's B-stage jobs, not a requirement to allocate the ceiling for every run. It does not set a GPU-hour budget or approve a concrete launch matrix.
+
+Observed source constraints:
+
+- `megatron/core/parallel_state.py:430` computes DP as `world_size / (TP * PP * CP)` and requires DP divisible by EP. EP shares ranks with DP.
+- `megatron/profiler/parallel_group_manager.py:89` applies the same world-size and EP divisibility checks to fake groups.
+- `megatron/core/parallel_state.py:270` exposes expert replica groups with `get_ranks('dp', independent_ep=True)`; each group has `DP / EP` ranks.
+- `megatron/training/training.py:1166` passes these groups to DDP. `megatron/core/distributed/distributed_data_parallel.py:194` allocates separate gradient buffers for expert parameters. A singleton expert replica group cannot demonstrate cross-rank expert-gradient synchronization.
+- `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:18` fixes a four-GPU reference at TP=1/PP=2/DP=2. Its device-ID defaults must be set to the allocated worker devices before execution.
+- `examples/pretrain_qwen3_30b_a3b_moe.sh:66` exposes GPU count and TP/PP/EP through environment variables, with defaults 8/1/4/2. Its real and fake batch-size calculations depend on the selected layout. Freeze matching batch and fake topology fields explicitly for each eventual paired experiment.
+
+The following layouts passed CPU-only checks through the existing `sim_initialize_model_parallel`; real/sim rank-generator ASTs also matched. All rows use CP=1. Only the first two are existing defaults; the others are resource candidates, not approved experiment configurations.
+
+| Candidate | GPUs | TP | PP | DP | EP | Expert replica group size | Coverage implication |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Existing GPT reference | 4 | 1 | 2 | 2 | 1 | 2 | Existing dense pipeline/data-parallel reference. |
+| Existing Qwen default | 8 | 1 | 4 | 2 | 2 | 1 | Pipeline and expert exchange, but no cross-rank expert-gradient synchronization. |
+| Qwen four-GPU pipeline case | 4 | 1 | 2 | 2 | 2 | 1 | Pipeline and expert exchange; expert replica group remains singleton. |
+| Qwen four-GPU expert-replica case | 4 | 1 | 1 | 4 | 2 | 2 | Expert exchange and expert-gradient synchronization; no pipeline communication. |
+| Qwen eight-GPU combined case | 8 | 1 | 2 | 4 | 2 | 2 | Pipeline, expert exchange, and expert-gradient synchronization can coexist. |
+| Qwen eight-GPU tensor/pipeline case | 8 | 2 | 2 | 2 | 2 | 1 | Tensor, pipeline, and expert exchange can coexist; expert replica group is singleton. |
+
+**Recommended ceiling: eight H800 GPUs concurrently.** Retain the existing four-GPU dense reference and allow the combined Qwen case; request fewer GPUs for single-GPU capture or smaller cases. This makes the combined Qwen communication behavior testable without requiring a multi-node allocation. It is not a claim that the default eight-GPU script covers every path or that all listed cases are necessary.
+
+**Viable lower-resource ceiling: four H800 GPUs concurrently.** Keep the existing dense reference and divide Qwen coverage across pipeline and expert-replica layouts. Each real/fake pair must match its own configuration. This lowers peak allocation but cannot qualify their simultaneous interaction in the same Qwen execution. Runtime and GPU-hour differences are unmeasured.
+
+**Eliminated candidates:** one/two GPUs do not retain the existing four-GPU dense reference and would require a different comparison layout; sixteen or more can combine further parallel dimensions but are not necessary for the current B-stage proposal under the stated resource constraint. These are proposal choices, not hardware capability claims.
+
+The extra check that could have changed the recommendation was whether four GPUs could also exercise cross-rank expert-gradient synchronization. They can with PP=1, so four GPUs remain a legitimate option; do not claim eight is the minimum for all MoE validation. No quota, image runtime, memory fit, or actual communication was tested. The code-backed group check and its exact command are recorded in the initial investigation test report.
