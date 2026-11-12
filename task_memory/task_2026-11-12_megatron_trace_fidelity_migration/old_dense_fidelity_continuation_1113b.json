@@ -1,0 +1,283 @@
+{
+  "created_at": "2026-11-12T17:40:14.356690+00:00",
+  "scope": "Resume after native zero-grad startup fix; simulator step and overall acceptance remain pending.",
+  "previous_job": "exp-1113-012518-000384",
+  "source_commit": "6028a9b77ac0a82223c251a93a665c0b007e97e1",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "phase": "running_old_dense_native_scoped_compute_1113b",
+  "planned_jobs": [
+    {
+      "tag": "old_dense_native_scoped_1113b",
+      "gpu": 4,
+      "cpu": 32,
+      "mem_gb": 256,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/run_old_dense_native_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113b",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113b.json"
+      ]
+    },
+    {
+      "tag": "old_dense_native_scoped_compute_1113b",
+      "gpu": 0,
+      "cpu": 8,
+      "mem_gb": 32,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113b",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json"
+      ]
+    },
+    {
+      "tag": "old_dense_formal_fake_1113a",
+      "gpu": 1,
+      "cpu": 32,
+      "mem_gb": 256,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/run_old_dense_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_formal_fake_1113a.json",
+        "--native-replay-source",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+        "--initial-loss-scale",
+        "128",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--repetitions",
+        "3",
+        "--strict-reductions",
+        "--modes",
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ]
+    },
+    {
+      "tag": "old_dense_matched_compute_1113a",
+      "gpu": 0,
+      "cpu": 8,
+      "mem_gb": 32,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_controls.py",
+        "--fake-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_formal_fake_1113a.json",
+        "--native-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113b.json",
+        "--native-compute",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_matched_compute_1113a.json",
+        "--compute-relative-tolerance",
+        "0.05"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "tag": "old_dense_native_scoped_1113b",
+      "gpu": 4,
+      "source_commit": "6028a9b77ac0a82223c251a93a665c0b007e97e1",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/run_old_dense_native_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113b",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113b.json"
+      ],
+      "name": "exp-1113-014016-014021",
+      "terminal": {
+        "name": "exp-1113-014016-014021",
+        "phase": "Succeeded",
+        "creator": "i-fengyicheng",
+        "charged_group": "codesign",
+        "replicas": [
+          {
+            "name": "exp-1113-014016-014021-cfcd2084",
+            "status": {
+              "conditions": [
+                {
+                  "type": "Initialized",
+                  "status": "True",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-12T17:40:47Z",
+                  "reason": "PodCompleted"
+                },
+                {
+                  "type": "Ready",
+                  "status": "False",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-12T17:45:59Z",
+                  "reason": "PodCompleted"
+                },
+                {
+                  "type": "ContainersReady",
+                  "status": "False",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-12T17:45:59Z",
+                  "reason": "PodCompleted"
+                },
+                {
+                  "type": "PodScheduled",
+                  "status": "True",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-12T17:40:47Z"
+                }
+              ],
+              "hostIP": "10.191.5.50",
+              "podIP": "10.191.5.50",
+              "podIPs": [
+                {
+                  "ip": "10.191.5.50"
+                }
+              ],
+              "startTime": "2026-11-12T17:40:47Z",
+              "containerStatuses": [
+                {
+                  "name": "default",
+                  "state": {
+                    "terminated": {
+                      "exitCode": 0,
+                      "reason": "Completed",
+                      "startedAt": "2026-11-12T17:41:42Z",
+                      "finishedAt": "2026-11-12T17:45:58Z",
+                      "containerID": "containerd://771e134fbed849d3318700b7e0c02a21c9a28652e0592b657f15da9d5cebceba"
+                    }
+                  },
+                  "lastState": {},
+                  "ready": false,
+                  "restartCount": 0,
+                  "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+                  "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+                  "containerID": "containerd://771e134fbed849d3318700b7e0c02a21c9a28652e0592b657f15da9d5cebceba",
+                  "started": false
+                }
+              ],
+              "qosClass": "Guaranteed",
+              "phase": "Succeeded",
+              "nodeName": "gpu-h800-0102.host.platform.shaipower.com",
+              "finishTimestamp": "2026-11-12T17:46:00Z"
+            }
+          }
+        ],
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+        }
+      }
+    },
+    {
+      "tag": "old_dense_native_scoped_compute_1113b",
+      "gpu": 0,
+      "source_commit": "6028a9b77ac0a82223c251a93a665c0b007e97e1",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113b",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json"
+      ],
+      "name": "exp-1113-014609-660166"
+    }
+  ],
+  "previous_terminal": {
+    "name": "exp-1113-012518-000384",
+    "phase": "Failed",
+    "creator": "i-fengyicheng",
+    "charged_group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1113-012518-000384-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-12T17:25:20Z"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-12T17:30:16Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-12T17:30:16Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-12T17:25:20Z"
+            }
+          ],
+          "hostIP": "10.191.5.50",
+          "podIP": "10.191.5.50",
+          "podIPs": [
+            {
+              "ip": "10.191.5.50"
+            }
+          ],
+          "startTime": "2026-11-12T17:25:20Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-12T17:29:50Z",
+                  "finishedAt": "2026-11-12T17:30:15Z",
+                  "containerID": "containerd://00f8de4711f84dd1f6ee4a4dfbba15e29fe1de64fe2b06510eb1af8d4c42f274"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://00f8de4711f84dd1f6ee4a4dfbba15e29fe1de64fe2b06510eb1af8d4c42f274",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Failed",
+          "nodeName": "gpu-h800-0102.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-12T17:30:17Z"
+        }
+      }
+    ],
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+    }
+  }
+}

@@ -843,3 +843,53 @@
 1. 本次故障是新增观测代码启动顺序，不是原F/B计时偏差证据。
 2. Native inputs无需重跑；恢复使用新目录，保留原失败产物。
 3. 正式精度、Qwen、迁移和A均未完成，CPU通过不代替GPU验收。
+
+149. Recovery launcher30959 started locally with source6028a9b; native4GPU exp-1113-014016-014021 verified personal creator/codesign, expected localNFS, pinned image, four H800s. Initial missingConfigMap resolved without action. All6native commands completed,360rank-steps/240measured, every optimizer norm exact against60/240input reference. Off median302.472950891ms; Nsight488.423701376ms, +61.476819642% wall perturbation. Terminal/container success verified before continuation submitted0GPU analysis exp-1113-014609-660166. Launcher remains alive; fake has not started.
+150. Executed the existing real1F1B scheduler and analytical comm backend using previously saved converted complete-step traces. Exposed caller requirements (local-size setter, H800_SXM token, all-rank mode), resolved through existing mechanisms; no core interface change. Added simulate_trace_step.py for formal step comparisons. Actual4rank timelines each4F/4B/1optimizer, queues drained, compute preserved within0.000002965ms; predicted distributed step257.52ms is an integration result only, not matched native accuracy. AST3.9 PASS. Report test_report_2026-11-13_simulator_step_entry.md; full timeline dense_simulator_step_entry_1113.json. Formal GPU comparisons remain dependent on native attribution.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1/P2/P5a | PASS | Baseline、授权、固定target mapping完成。 |
+| P3 | TODO | Native6组完成、360rank-steps norm exact；归属分析运行中。 |
+| P4 | TODO | 启动修复GPU验证完成，正式compute误差待测。 |
+| P5b/P6B | TODO | 等正式Dense、Qwen和overlap；迁移/full fake未验收。 |
+| P6A/P7 | TODO | B后资源、全尺寸准确性和最终skill/archive仍未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action148至150｜**当前前沿：** P3/P4 formal compute/step comparison
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Native运行期间接通下一步必需的真实simulator；一次真实4rank检查后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 两个调用配置报错各由代码定义直接解决，未盲改参数或重提GPU。 |
+| D3 支线问题修补 | CLEAR | Simulator step是明确验收项。 |
+| D4 可并行任务停滞 | CLEAR | GPU native与CPU simulator验证并行；后续native分析已接续。 |
+| D5 超范围镀金 | CLEAR | 未改变模型、backend公式、核心接口或阈值。 |
+| D6 分析空转 | CLEAR | Native6组实测完成、simulation真实timeline已产生。 |
+| D7 路线违背 | CLEAR | B限制、粗粒度op和原始数据保留。 |
+
+**文档检查：** S1–S6均未发现影响路线的缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 收取当前native归属→已有接续运行正式fake；完成标志：unknown为0、完整48captures/24exports及strict work匹配。
+2. 运行逐rank compute和真实simulator step比较，解释observer/replay影响；完成标志：5%/10%标准可判定并修正实测原因。
+3. Qwen/overlap→固定版本迁移→B full fake；A资源在B后确定。
+
+## 4. 最值得关注的 3 点
+
+1. Native原生step302.472951ms可用；Nsight壁钟被观测放大61.48%，不能作为精度分母。
+2. 全rank模拟入口已通过旧trace集成检查；257.52ms不是正式配对结果。
+3. Native分析0GPU运行，原launcher30959保留；正式fake、迁移与A仍未完成。
