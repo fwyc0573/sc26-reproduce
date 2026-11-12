@@ -1,0 +1,99 @@
+"""Exercise strict local-plus-remote replay and rejection before tensor mutation."""
+
+from pathlib import Path
+import sys
+
+import pytest
+import torch
+
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tests/integration/megatron_fidelity"))
+from dense_reduction_replay import DenseReductionCapture, DenseReductionReplay
+
+
+def native_capture(directory, op="SUM"):
+    inputs = [torch.tensor([3.0, -4.0]), torch.tensor([12.0, 5.0])]
+    expected = inputs[0] + inputs[1] if op == "SUM" else torch.maximum(*inputs)
+    for rank, value in enumerate(inputs):
+        capture = DenseReductionCapture(directory, rank, 0)
+        observed = value.clone()
+        capture.all_reduce(observed, op, [0, 1], lambda: observed.copy_(expected))
+        capture.finish()
+    return inputs, expected
+
+
+@pytest.mark.parametrize("op", ["SUM", "MAX"])
+def test_replay_combines_exact_local_work_with_actual_remote_operand(tmp_path, op):
+    inputs, expected = native_capture(tmp_path, op)
+    for rank, value in enumerate(inputs):
+        replay = DenseReductionReplay(tmp_path, rank, 0)
+        replay.all_reduce(value, op, [0, 1])
+        assert torch.equal(value, expected)
+        assert replay.finish() == [{"ordinal": 0, "op": op, "members": [0, 1],
+                                   "local_input_exact": True, "output_exact": True}]
+
+
+def test_local_mismatch_refuses_replay_before_mutating_the_gradient(tmp_path):
+    inputs, _ = native_capture(tmp_path)
+    local = inputs[0] + 1
+    before = local.clone()
+    with pytest.raises(ValueError, match="local collective input differs"):
+        DenseReductionReplay(tmp_path, 0, 0).all_reduce(local, "SUM", [0, 1])
+    assert torch.equal(local, before)
+
+
+def test_wrong_collective_or_missing_consumption_is_rejected(tmp_path):
+    inputs, _ = native_capture(tmp_path)
+    replay = DenseReductionReplay(tmp_path, 0, 0)
+    with pytest.raises(ValueError, match="group/order/op"):
+        replay.all_reduce(inputs[0], "MAX", [0, 1])
+    with pytest.raises(ValueError, match="every native collective"):
+        replay.finish()
+
+
+def test_capture_preserves_existing_evidence(tmp_path):
+    inputs, _ = native_capture(tmp_path)
+    with pytest.raises(FileExistsError):
+        DenseReductionCapture(tmp_path, 0, 0).all_reduce(inputs[0], "SUM", [0, 1], lambda: None)
+
+
+def test_wrong_remote_operand_fails_native_output_comparison(tmp_path):
+    inputs, _ = native_capture(tmp_path)
+    report = tmp_path / "rank1/step0/collective0.pt"
+    remote = torch.load(report, weights_only=True)
+    remote["input"] = remote["input"] + 1
+    torch.save(remote, report)
+    with pytest.raises(ValueError, match="differs from native"):
+        DenseReductionReplay(tmp_path, 0, 0).all_reduce(inputs[0], "SUM", [0, 1])
+
+
+@pytest.mark.parametrize("group_name,scalar,captured", [("dp", False, True),
+    ("dp_cp", False, True), ("embedding", False, True), ("model", True, True),
+    ("dp", True, False), ("model", False, False)])
+def test_native_hook_selects_gradient_and_optimizer_boundaries(group_name, scalar, captured):
+    import ast
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    path = ROOT / "tests/integration/megatron_fidelity/capture_old_dense_reduction_inputs.py"
+    tree = ast.parse(path.read_text())
+    function = next(node for node in ast.walk(tree)
+                    if isinstance(node, ast.FunctionDef) and node.name == "all_reduce")
+    function.decorator_list = []
+    groups = {name: object() for name in ("dp", "dp_cp", "embedding", "model")}
+    observed = Mock()
+    original = Mock(return_value="original-result")
+    namespace = {"active": observed, "original_reduce": original,
+        "torch": SimpleNamespace(distributed=SimpleNamespace(ReduceOp=SimpleNamespace(SUM="SUM"),
+            get_process_group_ranks=lambda group: [0, 1])),
+        "parallel_state": SimpleNamespace(get_model_parallel_group=lambda: groups["model"],
+            get_embedding_group=lambda: groups["embedding"],
+            get_data_parallel_group=lambda with_context_parallel=False:
+                groups["dp_cp"] if with_context_parallel else groups["dp"])}
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[])),
+                 str(path), "exec"), namespace)
+    tensor = torch.ones(1 if scalar else 2)
+    namespace["all_reduce"](tensor, group=groups[group_name])
+    assert observed.all_reduce.call_count == int(captured)
+    assert original.call_count == int(not captured)

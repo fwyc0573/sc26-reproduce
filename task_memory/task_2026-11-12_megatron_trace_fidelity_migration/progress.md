@@ -425,3 +425,54 @@
 1. 当前4GPU作业排队，不是业务失败；禁止重复提交。
 2. 完整trace已具备逐step边界；CPU通过不能替代正式GPU验收。
 3. 真实post-reduction快照不能单独重建远端输入；严格replay应先验证本地计算再加入真实远端operand。
+
+128. Prepared actual Dense reduction-input capture and strict replay at existing bucket/shared/optimizer boundaries. Full fake local operand equality is checked before mutation; SUM adds actual remote inputs and never copies a saved reduced gradient. Full-state comparator rejects missing/mismatched main weights, Adam moments, model weights and scheduler state even with equal final gradients. Native DP loss-reporting scalars are excluded by actual group/type. CPU50/50 PASS2.37s and AST/five-command dry-run PASS; GPU validation pending. Report test_report_2026-11-12_strict_dense_reduction_replay.md. Expected4native+4fake ranks/two-step finite4F4B and exact state. Original4GPU capture remains queued; proposed additional4GPU numerical experiment keeps total8≤8.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1/P2/P5a | PASS | 已记录的基线、授权和target mapping。 |
+| P3 | TODO | native state排队；实际operand/replay CPU已准备。 |
+| P4 | TODO | Dense转换和状态修正待matched GPU验证。 |
+| P5b | TODO | 等待P3/P4完成。 |
+| P6B | TODO | 正式矩阵/full fake待完成。 |
+| P6A | TODO | B后确认资源。 |
+| P7 | TODO | 待实测迁移经验和A证据。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action127至128｜**当前前沿：** P3/P4 native/fake完整状态
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | native post-reduction输出缺少实际远端输入；此次capture/replay是验证完整状态的必要最小实验，未扩展Qwen/overlap。 |
+| D2 细节反复重试 | CLEAR | 原作业保持排队，无重复提交；新实验验证不同的operand/state边界。 |
+| D3 支线问题修补 | CLEAR | 完整状态属于P3/P4，不修无关module。 |
+| D4 可并行任务停滞 | CLEAR | CPU准备与当前GPU排队并行，源文件未改动原作业路径。 |
+| D5 超范围镀金 | CLEAR | 无production接口或format扩展，严格限制Dense2成员group。 |
+| D6 分析空转 | CLEAR | 可运行实验及50CPU检查已准备。 |
+| D7 路线违背 | CLEAR | fixed target、B先于A、8GPU总上限保持。 |
+
+**文档检查：** S1–S6无明显缺陷；当前GPU仍以实际状态记录。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3/P4实际operand/state实验：提交四GPU并收回四rank两step→完成标志：所有local/reduced operands、梯度、optimizer/model/scheduler state exact。
+2. P3正式窗口：状态合格后5/10/3→完成标志：逐rank total/F/B/optimizer≤5%、step≤10%。
+3. P5b→P6B：固定target迁移及Qwen/overlap/full fake通过；A仍在B之后。
+
+## 4. 最值得关注的 3 点
+
+1. 新replay保留本地计算，并先验证本地输入；无法用远端快照覆盖本地错误。
+2. 50CPU检查只证明机制和拒绝条件，实际模型状态验收仍pending。
+3. GPU资源紧张，保持原launcher存活并遵守总8GPU，停止重复或无关probe。
