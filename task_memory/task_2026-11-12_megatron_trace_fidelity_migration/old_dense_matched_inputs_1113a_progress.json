@@ -1,0 +1,52 @@
+{
+  "queried_at": "2026-11-12T16:50:57.583797+00:00",
+  "cloud_source": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+  "ranks": [
+    {
+      "rank": 0,
+      "completed_steps": 5,
+      "ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "rank": 1,
+      "completed_steps": 5,
+      "ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "rank": 2,
+      "completed_steps": 5,
+      "ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "rank": 3,
+      "completed_steps": 5,
+      "ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "qualified_report_exists": false,
+  "log_tail": " layer: 34.0 MB\nNumber of in-flight microbatches: 2\nTheoretical memory footprints (estimated): weight and optimizer=58909.57 MB, activation=1090.00 MB, total=59999.57 MB\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank2/step2/collectives.json\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank0/step3/collectives.json\nNumber of parameters in other shards in billions: 3.2215\nTheoretical memory footprints (estimated): weight and optimizer=58909.57 MB\nActivation memory footprint per transformer layer: 34.0 MB\nNumber of in-flight microbatches: 2\nTheoretical memory footprints (estimated): weight and optimizer=58909.57 MB, activation=1090.00 MB, total=59999.57 MB\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank2/step3/collectives.json\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank1/step3/collectives.json\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank3/step3/collectives.json\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank1/step4/collectives.json\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank3/step4/collectives.json\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank0/step4/collectives.json\nNumber of parameters in other shards in billions: 3.2215\nTheoretical memory footprints (estimated): weight and optimizer=58909.57 MB\nActivation memory footprint per transformer layer: 34.0 MB\nNumber of in-flight microbatches: 2\nTheoretical memory footprints (estimated): weight and optimizer=58909.57 MB, activation=1090.00 MB, total=59999.57 MB\nDENSE_NATIVE_REDUCTION_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs/rank2/step4/collectives.json\n"
+}

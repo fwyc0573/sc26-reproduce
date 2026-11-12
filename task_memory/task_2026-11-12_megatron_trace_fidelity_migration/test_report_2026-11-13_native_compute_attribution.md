@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-13 | Recorded completed native analysis, source/launch RCA and observer correction preparation. |
+| 2026-11-13 | Reproduced three source-scope failures and verified the prepared patch in a temporary copy; prepared sequential continuation. |
 
 Native analysis `exp-1113-002534-662473` completed on H800 node0116 with zero requested GPUs,8CPU/32GiB. Platform/replica Succeeded; container Completed exit0/restart0; local launcher20145 exit0. The analysis did not qualify compute: all120 measured rank-steps retain unknown CUDA activity, with zero orphan correlations. Successful export/execution is not timing acceptance.
 
@@ -39,3 +40,10 @@ Prepared changes use existing mechanisms: forward compute phase, standalone opti
 ```
 
 CPU Python3.12.13:2 passed,19 deselected in0.19s. Initial2 failures were fixture misuse of Mock for context-manager methods; corrected to MagicMock, with no production behavior workaround. Native wrapper Python3.9 AST PASS. Expected off mode: zero emit/enter/exit calls. Expected phase mode: one emit/enter/exit call. Actual matched2/2, PASS. GPU effect remains unverified. The running15-step input capture and its production/audit paths have not changed.
+
+
+Source-scope regression preparation: `tests/unit_tests/profiler/test_native_compute_scopes.py` executes the actual zeroing, forward and nonfinite-reduction AST bodies. Current production:3 failed/3 passed in0.26s; observed-mode cases fail at their missing phase, and off-mode cases preserve their exact operation calls. The inspected patch was applied only to `/data/ycfeng/tmp/megatron-native-scopes-prepared`, where the same six checks and Python3.9 AST all pass. Current production source is unchanged; GPU attribution remains unverified. Proof: `native_scope_preparation_check.json`.
+
+A local continuation launcher is prepared at `/data/ycfeng/tmp/megatron-dense-fidelity-continuation.py`. It waits for the existing input job, verifies creator/localNFS/replica/container success and60rank-steps/240collectives, refuses changed source or patch, then applies the inspected correction and verifies/commits it. It runs the decided native4GPU controls plus the affected four mixed-precision tests, releases that job, runs0GPU attribution, and starts1GPU formal fake only if native attribution is qualified. The accepted5/10/3 window and all native norms are checked; jobs are sequential to avoid host competition. Dry-run and Python3.10 syntax PASS, planned GPUs[4,0,1], unique names and personal cloud paths verified. No next GPU job has been submitted at preparation time.
+
+At00:43:50HKT the existing launcher's batch status endpoint returned HTTP500. The launcher stayed alive; a later personal direct-object API read succeeded and the input worker remained Running. This is a monitoring API error, not a measured training failure. At00:50:57HKT all ranks had completed steps0–4; no final input qualification report existed. Evidence: `old_dense_matched_inputs_1113a_progress.json`.

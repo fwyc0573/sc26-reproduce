@@ -23,7 +23,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Dense native/fake two-step full-state equality passed8/8 rank-steps,104 checks and32 collectives; simulator preserves all four actual saved active-compute traces. Native5/10/3 controls completed360 rank-steps,240 measured, with off step reference297.657618ms versus Nsight420.431020ms (+41.246517%). Native analysis exp-1113-002534-662473 is Succeeded, container exit0/restart0, but qualified_compute=False: each measured rank0/1 step has1492 unknown activities, ranks2/3 have1564. Zero orphan correlations; missing source scopes and communication attribution require RCA before compute acceptance. Native15-step inputs exp-1113-003119-326045 remains Running on4H800/codesign, node0566; launcher50929 alive, creator/localNFS verified. Do not resubmit or change its execution path. Formal fake48 captures/24exports are prepared;19 affected CPU checks and Python3.9 AST/dry-run pass. Input qualification, formal total/F/B/optimizer≤5%, simulated step≤10%, Qwen/overlap, migration and A remain unfinished. Current task GPU commitment4≤8; A resources remain unapproved.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Dense native/fake two-step full-state equality passed8/8 rank-steps,104 checks and32 collectives; simulator preserves all four actual saved active-compute traces. Native5/10/3 controls completed360 rank-steps,240 measured, with off step reference297.657618ms versus Nsight420.431020ms (+41.246517%). Native analysis exp-1113-002534-662473 is Succeeded, container exit0/restart0, but qualified_compute=False: each measured rank0/1 step has1492 unknown activities, ranks2/3 have1564. Zero orphan correlations; missing source scopes and communication attribution require RCA before compute acceptance. Native15-step inputs exp-1113-003119-326045 remains Running on4H800/codesign, node0566; launcher50929 alive, creator/localNFS verified. All ranks completed the first5steps as of00:50:57HKT; final input qualification remains pending. Do not resubmit or change its execution path. Formal fake48 captures/24exports are prepared;19 affected CPU checks and Python3.9 AST/dry-run pass. Input qualification, formal total/F/B/optimizer≤5%, simulated step≤10%, Qwen/overlap, migration and A remain unfinished. Current task GPU commitment4≤8; A resources remain unapproved.
 
 ## Actions and Evidence
 
@@ -621,3 +621,55 @@
 
 140. Native launch/source RCA narrowed1492/1564 unknowns: forward CMD lacks explicit compute (sample5 activity sums20.635159–22.947549ms); four initial grad-buffer fill kernels lack scope (rank0 sum4.052559ms);128 additional kernel launches occur on autograd worker without any NVTX (rank0 sum0.415872ms). First optimizer nonfinite MAX NCCL lacks comm phase and is counted as compute (sample5 rank0–3:0.011264/0.011359/0.085952/0.161695ms). Selected actual scopes retained; kernel names are evidence of NCCL activity, not a reduction-semantic classifier. Scope correction3-source patch prepared in local tmp, AST3.9 PASS, production source unchanged while input capture runs.
 141. Native observation now reuses fake control's existing emit_nvtx engine frames only in phase mode; cleanup/provenance included. Actual setup/finally AST hooks off/on2/2 PASS0.19s; initial fixture Mock magic-method failure fixed to MagicMock, no production workaround. Fresh native profile must confirm whether all128 worker launches resolve. Input capture has2completed steps per rank and no final qualified report; launcher50929 alive, no duplicate/newGPU job. Report test_report_2026-11-13_native_compute_attribution.md. Next apply prepared source scopes after capture release, then profile→matched fake; all numerical timing thresholds remain pending.
+
+
+142. Reproduced source scope defects by executing actual native function AST bodies:3 observed-mode failures,3 off-mode passes0.26s. Applied the inspected patch only to a temporary3-file copy; identical6checks and3.9syntax PASS. Production remains frozen for current input capture. Prepared one local continuation to wait for exact input terminal/container success and60/240qualified inputs, check unchanged source/patch, apply/verify/commit the inspected scopes, then run native4GPU→analysis0GPU→formal fake1GPU sequentially. Syntax/dry-run/resource/path checks PASS. No nextGPU submitted at preparation time. Existing launcher50929 survived one batch-queryHTTP500; direct personal object read confirmsRunning, and cloud evidence shows5completed steps/rank, no final report. Native source regression test remains untracked until correction is applied and verified; do not claim current active-source tests pass.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1/P2/P5a | PASS | 已记录的baseline、授权和固定target mapping。 |
+| P3 | TODO | Native正式参考完成；unknown/comm错误已定位，当前inputs完成5/15steps/rank。 |
+| P4 | TODO | fake准备3ce8b12、native observer96ab0c0已提交；scope patch临时副本6/6，GPU效果待验证。 |
+| P5b | TODO | 真实P3/P4验收仍未完成。 |
+| P6B | TODO | Qwen/overlap/full fake和迁移未验收。 |
+| P6A | TODO | B后确定资源。 |
+| P7 | TODO | 待实际迁移和A证据形成skills/archive。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action140至142｜**当前前沿：** P3/P4 native scope correction→正式fake
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | source/body拒绝检查对应三个实测缺陷；接续launcher只执行已决定的依赖顺序，验证后转向GPU。 |
+| D2 细节反复重试 | CLEAR | 无GPU重提；132kernel查询超时后改成一次范围读取，得到main4/worker128的真实原因分解。 |
+| D3 支线问题修补 | CLEAR | 每个修正直接解决P3完整compute或comm归属。 |
+| D4 可并行任务停滞 | CLEAR | nativeinput4GPU与CPUscope验证/接续准备并行；新GPU测量等待host释放，Qwen8GPU受B上限约束。 |
+| D5 超范围镀金 | CLEAR | 没有新模型、阈值、接口、schema、额外GPU授权。 |
+| D6 分析空转 | CLEAR | 实测scope证据产生3源码最小补丁与6项通过的临时副本；随后真实测量已具备执行路径。 |
+| D7 路线违背 | CLEAR | B先于A/fixed target/≤8GPU/原始证据/运行source冻结均保持。 |
+
+**文档检查：** S1–S6均未发现明显缺陷；原始compute不合格和input进度已明确记录。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3 inputs：保持原launcher50929→完成标志：60rank-steps/240collectives、norm exact及terminal/container exit0。
+2. P4 scope correction→P3 native：按已验证补丁更新source并运行CPU/GPU affected checks→完成标志：完整native compute归属、observer uncertainty明确。
+3. P3/P4 formal fake→compute/simulator配对：48captures/24exports→完成标志：逐rank total/F/B/optimizer≤5%、step≤10%；随后Qwen/overlap→P5b→P6B。
+
+## 4. 最值得关注的 3 点
+
+1. Native compute失败有明确launch/source证据；不能强行分类或接受不完整总量。
+2. Currentinput5/15steps/rank，launcher仍活着；本机接续只在成功/释放后执行，不重复申请GPU。
+3. Source patch尚未在active worktree应用；当前3个预期红测试和临时副本6/6通过必须区分，正式accuracy/迁移/A仍unfinished。

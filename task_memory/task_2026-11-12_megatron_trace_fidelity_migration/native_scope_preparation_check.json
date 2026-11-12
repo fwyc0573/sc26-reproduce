@@ -1,0 +1,18 @@
+{
+  "scope": "Prepared correction; active production remains frozen for the current native input capture.",
+  "active_source_tests": {
+    "command": "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_native_compute_scopes.py",
+    "failed": 3,
+    "passed": 3,
+    "seconds": 0.26,
+    "meaning": "Observed-mode assertions reproduce missing scopes; all off-mode cases pass."
+  },
+  "prepared_source_tests": {
+    "source": "/data/ycfeng/tmp/megatron-native-scopes-prepared",
+    "passed": 6,
+    "failed": 0,
+    "meaning": "Actual AST function bodies from the prepared3-source patch pass6 direct checks."
+  },
+  "patch": "/data/ycfeng/tmp/megatron-native-scope.patch",
+  "future_gpu_gates": "Current input capture terminal success/released containers; qualified60rank-steps/240collectives; unchanged source; affected CPU checks before native4GPU ->analysis0GPU ->fake1GPU."
+}
