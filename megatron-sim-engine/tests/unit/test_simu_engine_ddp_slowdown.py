@@ -294,7 +294,7 @@ def test_schedule_only_backward_retains_legacy_profile_expansion() -> None:
 
     assert len(operations) == 6
     assert operations[0].cmd_uid is None
-    assert operations[0].duration == pytest.approx(0.01)
+    assert operations[0].duration == pytest.approx(0.0)
     assert operations[0].hidden_duration == pytest.approx(25.63)
     assert all(isinstance(operation, SubOperation) for operation in operations[1:])
     assert [operation.op_kind for operation in operations[1:]] == [
@@ -311,7 +311,7 @@ def test_slowdown_disabled_trace_backed_backward_retains_legacy_profile_expansio
 
     assert len(operations) == 8
     assert operations[0].cmd_uid == "cmd-backward_step"
-    assert operations[0].duration == pytest.approx(0.01)
+    assert operations[0].duration == pytest.approx(0.0)
     assert operations[0].hidden_duration == pytest.approx(25.63)
     assert all(isinstance(operation, SubOperation) for operation in operations[1:6])
     assert [operation.cmd_uid for operation in operations[6:]] == ["comm-1", "comm-2"]
@@ -322,7 +322,7 @@ def test_requested_slowdown_without_paired_overlay_retains_legacy_profile_expans
 
     assert len(operations) == 6
     assert operations[0].cmd_uid == "cmd-backward_step"
-    assert operations[0].duration == pytest.approx(0.01)
+    assert operations[0].duration == pytest.approx(0.0)
     assert operations[0].hidden_duration == pytest.approx(25.63)
     assert all(isinstance(operation, SubOperation) for operation in operations[1:])
 
@@ -335,7 +335,7 @@ def test_forward_operation_retains_legacy_profile_expansion_with_slowdown_reques
 
     assert len(operations) == 2
     assert operations[0].cmd_uid == "cmd-forward_step"
-    assert operations[0].duration == pytest.approx(0.01)
+    assert operations[0].duration == pytest.approx(0.0)
     assert operations[0].hidden_duration == pytest.approx(25.63)
     assert isinstance(operations[1], SubOperation)
 

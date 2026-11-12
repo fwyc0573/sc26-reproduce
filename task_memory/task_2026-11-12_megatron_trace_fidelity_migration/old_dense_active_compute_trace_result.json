@@ -1,0 +1,992 @@
+{
+  "scope": "Same capture conversion and actual simulator timeline; no native timing acceptance or pipeline schedule qualification.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "backend_duration_ms": 3.25,
+  "backend_requests": 8,
+  "ranks": [
+    {
+      "label": "dense_fake_sample|rank=0|sample=1",
+      "compute_active_ms": 167.66009,
+      "replay_io": {
+        "kernel_ms": 0.0,
+        "memory_ms": 0.586531,
+        "gpu_activity_ms": 0.586531,
+        "active_ms": 0.586531
+      },
+      "commands": [
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-4645d022f353",
+          "event_ms": 0.49,
+          "active_ms": 0.008289,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-0856ebac4a59",
+          "event_ms": 23.13,
+          "active_ms": 5.174833,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-095d50c7ff31",
+          "event_ms": 0.34,
+          "active_ms": 0.007967,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-6029aef14f5c",
+          "event_ms": 25.21,
+          "active_ms": 5.16539,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-9d83a7f11bfd",
+          "event_ms": 41.23,
+          "active_ms": 13.491257,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-14614ce71c21",
+          "event_ms": 0.53,
+          "active_ms": 0.007584,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-12d4924a2afa",
+          "event_ms": 21.84,
+          "active_ms": 5.140055,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-73e1d6b34150",
+          "event_ms": 38.68,
+          "active_ms": 13.351086,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-2e472e15b8c2",
+          "event_ms": 0.37,
+          "active_ms": 0.007424,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-1a681d30c72e",
+          "event_ms": 23.08,
+          "active_ms": 5.148727,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-af934b916393",
+          "event_ms": 38.07,
+          "active_ms": 13.283594,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-6f9b35523c70",
+          "event_ms": 37.58,
+          "active_ms": 13.423026,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "dp_allreduce",
+          "cmd_uid": "cmd-e5f27edb48d8",
+          "event_ms": 4.8,
+          "active_ms": 4.674833,
+          "activity_count": 4,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "optimizer_step",
+          "cmd_uid": "cmd-65bc259c21bb",
+          "event_ms": 87.51,
+          "active_ms": 88.776025,
+          "activity_count": 1072,
+          "sub_operation_count": 0
+        }
+      ],
+      "record_count": 15,
+      "unchanged_record_count": 1,
+      "scope": "Same-capture active-duration extraction; native and overlap accuracy remain unqualified.",
+      "rank": 0,
+      "raw_trace_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_timer_nvtx_1112d/profiler_log/pp2_tp1_ep1_expnNone_dp2_nl32_hs4096_sl256/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_rank0_20261112142413.txt",
+      "corrected_trace": [
+        "rank:0:get_batch(stage_id=0,batch_id=0,mg_state=warmup,duration=0.008289,description=simulation,group_kind=tp,cmd_uid=cmd-4645d022f353,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511821.0,sub_operations=[])",
+        "rank:0:forward_step(stage_id=0,batch_id=0,mg_state=warmup,duration=5.174833,description=simulation,group_kind=None,cmd_uid=cmd-0856ebac4a59,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511844.39,sub_operations=[])",
+        "rank:0:get_batch(stage_id=0,batch_id=1,mg_state=steady,duration=0.007967,description=simulation,group_kind=tp,cmd_uid=cmd-095d50c7ff31,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511858.59,sub_operations=[])",
+        "rank:0:forward_step(stage_id=0,batch_id=1,mg_state=steady,duration=5.16539,description=simulation,group_kind=None,cmd_uid=cmd-6029aef14f5c,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511883.93,sub_operations=[])",
+        "rank:0:backward_step(stage_id=0,batch_id=0,mg_state=steady,duration=13.491257,description=simulation,group_kind=None,cmd_uid=cmd-9d83a7f11bfd,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511942.69,sub_operations=[])",
+        "rank:0:get_batch(stage_id=0,batch_id=2,mg_state=steady,duration=0.007584,description=simulation,group_kind=tp,cmd_uid=cmd-14614ce71c21,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511944.25,sub_operations=[])",
+        "rank:0:forward_step(stage_id=0,batch_id=2,mg_state=steady,duration=5.140055,description=simulation,group_kind=None,cmd_uid=cmd-12d4924a2afa,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403511966.24,sub_operations=[])",
+        "rank:0:backward_step(stage_id=0,batch_id=1,mg_state=steady,duration=13.351086,description=simulation,group_kind=None,cmd_uid=cmd-73e1d6b34150,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403512055.3,sub_operations=[])",
+        "rank:0:get_batch(stage_id=0,batch_id=3,mg_state=steady,duration=0.007424,description=simulation,group_kind=tp,cmd_uid=cmd-2e472e15b8c2,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403512056.37,sub_operations=[])",
+        "rank:0:forward_step(stage_id=0,batch_id=3,mg_state=steady,duration=5.148727,description=simulation,group_kind=None,cmd_uid=cmd-1a681d30c72e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403512079.58,sub_operations=[])",
+        "rank:0:backward_step(stage_id=0,batch_id=2,mg_state=steady,duration=13.283594,description=simulation,group_kind=None,cmd_uid=cmd-af934b916393,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403512140.24,sub_operations=[])",
+        "rank:0:backward_step(stage_id=0,batch_id=3,mg_state=cooldown,duration=13.423026,description=simulation,group_kind=None,cmd_uid=cmd-6f9b35523c70,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403512184.04,sub_operations=[])",
+        "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.674833,description=simulation,group_kind=dp,cmd_uid=cmd-e5f27edb48d8,op_semantics=None,finalize_base_duration_ms=4.674833,input__shape=[3440705536],input__dtype=torch.float16,timestamp=17403512189.0,sub_operations=[])",
+        "rank:0:ep_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0,description=simulation,group_kind=ep,cmd_uid=cmd-004803c4cdfa,op_semantics=None,finalize_base_duration_ms=None,input__shape=[51328, 4096],input__dtype=torch.float16,timestamp=0,sub_operations=[])",
+        "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=88.776025,description=simulation,group_kind=None,cmd_uid=cmd-65bc259c21bb,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403512277.17,sub_operations=[])"
+      ],
+      "simulator_compute_by_phase_ms": {
+        "get_batch": 0.031264,
+        "forward_step": 20.629005,
+        "backward_step": 53.548963,
+        "dp_allreduce": 4.674833,
+        "optimizer_step": 88.776025
+      },
+      "simulator_compute_total_ms": 167.66009,
+      "simulator_compute_absolute_error_ms": 0.0,
+      "simulator_compute_relative_error_percent": 0.0,
+      "communication_timeline": [
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            3440705536
+          ],
+          "tensor_dtype": "torch.float16"
+        },
+        {
+          "name": "ep_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16"
+        }
+      ],
+      "phase_errors": [
+        {
+          "phase": "get_batch",
+          "actual_ms": 0.031264,
+          "predicted_ms": 0.031264,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "forward_step",
+          "actual_ms": 20.629005,
+          "predicted_ms": 20.629005,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "backward_step",
+          "actual_ms": 53.548963,
+          "predicted_ms": 53.548963,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "dp_allreduce",
+          "actual_ms": 4.674833,
+          "predicted_ms": 4.674833,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "optimizer_step",
+          "actual_ms": 88.776025,
+          "predicted_ms": 88.776025,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        }
+      ]
+    },
+    {
+      "label": "dense_fake_sample|rank=1|sample=1",
+      "compute_active_ms": 167.576802,
+      "replay_io": {
+        "kernel_ms": 0.0,
+        "memory_ms": 0.651429,
+        "gpu_activity_ms": 0.651429,
+        "active_ms": 0.651429
+      },
+      "commands": [
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-580576604acd",
+          "event_ms": 0.33,
+          "active_ms": 0.008256,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-e973e1b623c2",
+          "event_ms": 22.58,
+          "active_ms": 5.17144,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-719c27523ce1",
+          "event_ms": 0.39,
+          "active_ms": 0.007968,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-e6a679d43676",
+          "event_ms": 23.4,
+          "active_ms": 5.152847,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-0e7fee63cde9",
+          "event_ms": 40.24,
+          "active_ms": 13.36059,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-5dd3950bd257",
+          "event_ms": 0.34,
+          "active_ms": 0.00784,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-59e958fa5736",
+          "event_ms": 21.15,
+          "active_ms": 5.149269,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-ba1fd50d7b9e",
+          "event_ms": 37.33,
+          "active_ms": 13.377496,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-b4ee01c6036e",
+          "event_ms": 0.49,
+          "active_ms": 0.007328,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-eb99322f30ac",
+          "event_ms": 21.22,
+          "active_ms": 5.160593,
+          "activity_count": 340,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-dbc3b96eb7e6",
+          "event_ms": 39.56,
+          "active_ms": 13.409971,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-97dcbecbdc0a",
+          "event_ms": 36.97,
+          "active_ms": 13.413392,
+          "activity_count": 764,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "dp_allreduce",
+          "cmd_uid": "cmd-a8da7a88aeba",
+          "event_ms": 4.89,
+          "active_ms": 4.676014,
+          "activity_count": 4,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "optimizer_step",
+          "cmd_uid": "cmd-5db1d044d491",
+          "event_ms": 87.54,
+          "active_ms": 88.673798,
+          "activity_count": 1072,
+          "sub_operation_count": 0
+        }
+      ],
+      "record_count": 15,
+      "unchanged_record_count": 1,
+      "scope": "Same-capture active-duration extraction; native and overlap accuracy remain unqualified.",
+      "rank": 1,
+      "raw_trace_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_timer_nvtx_1112d/profiler_log/pp2_tp1_ep1_expnNone_dp2_nl32_hs4096_sl256/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_rank1_20261112142433.txt",
+      "corrected_trace": [
+        "rank:1:get_batch(stage_id=0,batch_id=0,mg_state=warmup,duration=0.008256,description=simulation,group_kind=tp,cmd_uid=cmd-580576604acd,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403531864.81,sub_operations=[])",
+        "rank:1:forward_step(stage_id=0,batch_id=0,mg_state=warmup,duration=5.17144,description=simulation,group_kind=None,cmd_uid=cmd-e973e1b623c2,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403531887.56,sub_operations=[])",
+        "rank:1:get_batch(stage_id=0,batch_id=1,mg_state=steady,duration=0.007968,description=simulation,group_kind=tp,cmd_uid=cmd-719c27523ce1,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403531906.95,sub_operations=[])",
+        "rank:1:forward_step(stage_id=0,batch_id=1,mg_state=steady,duration=5.152847,description=simulation,group_kind=None,cmd_uid=cmd-e6a679d43676,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403531930.51,sub_operations=[])",
+        "rank:1:backward_step(stage_id=0,batch_id=0,mg_state=steady,duration=13.36059,description=simulation,group_kind=None,cmd_uid=cmd-0e7fee63cde9,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403531993.44,sub_operations=[])",
+        "rank:1:get_batch(stage_id=0,batch_id=2,mg_state=steady,duration=0.00784,description=simulation,group_kind=tp,cmd_uid=cmd-5dd3950bd257,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403531994.52,sub_operations=[])",
+        "rank:1:forward_step(stage_id=0,batch_id=2,mg_state=steady,duration=5.149269,description=simulation,group_kind=None,cmd_uid=cmd-59e958fa5736,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532015.79,sub_operations=[])",
+        "rank:1:backward_step(stage_id=0,batch_id=1,mg_state=steady,duration=13.377496,description=simulation,group_kind=None,cmd_uid=cmd-ba1fd50d7b9e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532072.18,sub_operations=[])",
+        "rank:1:get_batch(stage_id=0,batch_id=3,mg_state=steady,duration=0.007328,description=simulation,group_kind=tp,cmd_uid=cmd-b4ee01c6036e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532073.69,sub_operations=[])",
+        "rank:1:forward_step(stage_id=0,batch_id=3,mg_state=steady,duration=5.160593,description=simulation,group_kind=None,cmd_uid=cmd-eb99322f30ac,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532095.07,sub_operations=[])",
+        "rank:1:backward_step(stage_id=0,batch_id=2,mg_state=steady,duration=13.409971,description=simulation,group_kind=None,cmd_uid=cmd-dbc3b96eb7e6,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532163.01,sub_operations=[])",
+        "rank:1:backward_step(stage_id=0,batch_id=3,mg_state=cooldown,duration=13.413392,description=simulation,group_kind=None,cmd_uid=cmd-97dcbecbdc0a,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532205.15,sub_operations=[])",
+        "rank:1:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.676014,description=simulation,group_kind=dp,cmd_uid=cmd-a8da7a88aeba,op_semantics=None,finalize_base_duration_ms=4.676014,input__shape=[3440705536],input__dtype=torch.float16,timestamp=17403532210.22,sub_operations=[])",
+        "rank:1:ep_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0,description=simulation,group_kind=ep,cmd_uid=cmd-00a445596e84,op_semantics=None,finalize_base_duration_ms=None,input__shape=[51328, 4096],input__dtype=torch.float16,timestamp=0,sub_operations=[])",
+        "rank:1:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=88.673798,description=simulation,group_kind=None,cmd_uid=cmd-5db1d044d491,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403532298.34,sub_operations=[])"
+      ],
+      "simulator_compute_by_phase_ms": {
+        "get_batch": 0.031391999999999996,
+        "forward_step": 20.634149,
+        "backward_step": 53.561449,
+        "dp_allreduce": 4.676014,
+        "optimizer_step": 88.673798
+      },
+      "simulator_compute_total_ms": 167.57680200000001,
+      "simulator_compute_absolute_error_ms": 2.842170943040401e-14,
+      "simulator_compute_relative_error_percent": 1.696040805839224e-14,
+      "communication_timeline": [
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            3440705536
+          ],
+          "tensor_dtype": "torch.float16"
+        },
+        {
+          "name": "ep_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16"
+        }
+      ],
+      "phase_errors": [
+        {
+          "phase": "get_batch",
+          "actual_ms": 0.031391999999999996,
+          "predicted_ms": 0.031391999999999996,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "forward_step",
+          "actual_ms": 20.634149,
+          "predicted_ms": 20.634149,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "backward_step",
+          "actual_ms": 53.561449,
+          "predicted_ms": 53.561449,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "dp_allreduce",
+          "actual_ms": 4.676014,
+          "predicted_ms": 4.676014,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "optimizer_step",
+          "actual_ms": 88.673798,
+          "predicted_ms": 88.673798,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        }
+      ]
+    },
+    {
+      "label": "dense_fake_sample|rank=2|sample=1",
+      "compute_active_ms": 168.090485,
+      "replay_io": {
+        "kernel_ms": 0.0,
+        "memory_ms": 0.658019,
+        "gpu_activity_ms": 0.658019,
+        "active_ms": 0.658019
+      },
+      "commands": [
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-f699543f4f90",
+          "event_ms": 0.39,
+          "active_ms": 0.008288,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-8b470c3d6788",
+          "event_ms": 24.6,
+          "active_ms": 5.550969,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-5a7ea0a77f28",
+          "event_ms": 0.48,
+          "active_ms": 0.016608,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-05b34276486d",
+          "event_ms": 41.45,
+          "active_ms": 13.244361,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-743bdc689ea0",
+          "event_ms": 0.32,
+          "active_ms": 0.007648,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-8b388e0880bc",
+          "event_ms": 21.97,
+          "active_ms": 5.566486,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-a2bff02df7ff",
+          "event_ms": 0.4,
+          "active_ms": 0.016224,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-7754a735dabe",
+          "event_ms": 37.72,
+          "active_ms": 13.249935,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-3f29eabaa6df",
+          "event_ms": 0.32,
+          "active_ms": 0.007232,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-44e857bb1f02",
+          "event_ms": 21.67,
+          "active_ms": 5.567473,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-6e9d2efd2799",
+          "event_ms": 0.4,
+          "active_ms": 0.016449,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-b522a355dbac",
+          "event_ms": 37.29,
+          "active_ms": 13.2614,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-886b44d3b41a",
+          "event_ms": 0.32,
+          "active_ms": 0.007264,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-6e7f119b61f9",
+          "event_ms": 22.1,
+          "active_ms": 5.58096,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-6a459efd937d",
+          "event_ms": 0.43,
+          "active_ms": 0.016832,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-382e86caf72c",
+          "event_ms": 37.12,
+          "active_ms": 13.24286,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "dp_allreduce",
+          "cmd_uid": "cmd-588763ca143d",
+          "event_ms": 4.77,
+          "active_ms": 4.663281,
+          "activity_count": 4,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "optimizer_step",
+          "cmd_uid": "cmd-550ffe9efd95",
+          "event_ms": 88.8,
+          "active_ms": 88.066215,
+          "activity_count": 1060,
+          "sub_operation_count": 0
+        }
+      ],
+      "record_count": 19,
+      "unchanged_record_count": 1,
+      "scope": "Same-capture active-duration extraction; native and overlap accuracy remain unqualified.",
+      "rank": 2,
+      "raw_trace_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_timer_nvtx_1112d/profiler_log/pp2_tp1_ep1_expnNone_dp2_nl32_hs4096_sl256/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_rank2_20261112142452.txt",
+      "corrected_trace": [
+        "rank:2:get_batch(stage_id=1,batch_id=0,mg_state=steady,duration=0.008288,description=simulation,group_kind=tp,cmd_uid=cmd-f699543f4f90,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550689.51,sub_operations=[])",
+        "rank:2:forward_step(stage_id=1,batch_id=0,mg_state=steady,duration=5.550969,description=simulation,group_kind=None,cmd_uid=cmd-8b470c3d6788,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550714.29,sub_operations=[])",
+        "rank:2:loss_func(stage_id=1,batch_id=0,mg_state=steady,duration=0.016608,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-5a7ea0a77f28,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550714.89,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403550714.885677,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:2:backward_step(stage_id=1,batch_id=0,mg_state=steady,duration=13.244361,description=simulation,group_kind=None,cmd_uid=cmd-05b34276486d,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550756.52,sub_operations=[])",
+        "rank:2:get_batch(stage_id=1,batch_id=1,mg_state=steady,duration=0.007648,description=simulation,group_kind=tp,cmd_uid=cmd-743bdc689ea0,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550778.93,sub_operations=[])",
+        "rank:2:forward_step(stage_id=1,batch_id=1,mg_state=steady,duration=5.566486,description=simulation,group_kind=None,cmd_uid=cmd-8b388e0880bc,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550801.03,sub_operations=[])",
+        "rank:2:loss_func(stage_id=1,batch_id=1,mg_state=steady,duration=0.016224,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-a2bff02df7ff,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550801.56,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403550801.555458,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:2:backward_step(stage_id=1,batch_id=1,mg_state=steady,duration=13.249935,description=simulation,group_kind=None,cmd_uid=cmd-7754a735dabe,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550839.43,sub_operations=[])",
+        "rank:2:get_batch(stage_id=1,batch_id=2,mg_state=steady,duration=0.007232,description=simulation,group_kind=tp,cmd_uid=cmd-3f29eabaa6df,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550864.75,sub_operations=[])",
+        "rank:2:forward_step(stage_id=1,batch_id=2,mg_state=steady,duration=5.567473,description=simulation,group_kind=None,cmd_uid=cmd-44e857bb1f02,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550886.55,sub_operations=[])",
+        "rank:2:loss_func(stage_id=1,batch_id=2,mg_state=steady,duration=0.016449,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-6e9d2efd2799,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550887.06,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403550887.055458,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:2:backward_step(stage_id=1,batch_id=2,mg_state=steady,duration=13.2614,description=simulation,group_kind=None,cmd_uid=cmd-b522a355dbac,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550924.5,sub_operations=[])",
+        "rank:2:get_batch(stage_id=1,batch_id=3,mg_state=steady,duration=0.007264,description=simulation,group_kind=tp,cmd_uid=cmd-886b44d3b41a,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550949.42,sub_operations=[])",
+        "rank:2:forward_step(stage_id=1,batch_id=3,mg_state=steady,duration=5.58096,description=simulation,group_kind=None,cmd_uid=cmd-6e7f119b61f9,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550971.64,sub_operations=[])",
+        "rank:2:loss_func(stage_id=1,batch_id=3,mg_state=steady,duration=0.016832,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-6a459efd937d,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403550972.19,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403550972.18568,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:2:backward_step(stage_id=1,batch_id=3,mg_state=steady,duration=13.24286,description=simulation,group_kind=None,cmd_uid=cmd-382e86caf72c,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403551009.46,sub_operations=[])",
+        "rank:2:dp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=4.663281,description=simulation,group_kind=dp,cmd_uid=cmd-588763ca143d,op_semantics=None,finalize_base_duration_ms=4.663281,input__shape=[3432325120],input__dtype=torch.float16,timestamp=17403551033.88,sub_operations=[])",
+        "rank:2:ep_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=0,description=simulation,group_kind=ep,cmd_uid=cmd-8d4d71349507,op_semantics=None,finalize_base_duration_ms=None,input__shape=[51328, 4096],input__dtype=torch.float16,timestamp=0,sub_operations=[])",
+        "rank:2:optimizer_step(stage_id=1,batch_id=0,mg_state=finalize,duration=88.066215,description=simulation,group_kind=None,cmd_uid=cmd-550ffe9efd95,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403551123.35,sub_operations=[])"
+      ],
+      "simulator_compute_by_phase_ms": {
+        "get_batch": 0.030431999999999997,
+        "forward_step": 22.265888,
+        "loss_func": 0.06611251831054688,
+        "backward_step": 52.998556,
+        "dp_allreduce": 4.663281,
+        "optimizer_step": 88.066215
+      },
+      "simulator_compute_total_ms": 168.09048451831055,
+      "simulator_compute_absolute_error_ms": -4.816894545456307e-07,
+      "simulator_compute_relative_error_percent": 2.865655688634789e-07,
+      "communication_timeline": [
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            3432325120
+          ],
+          "tensor_dtype": "torch.float16"
+        },
+        {
+          "name": "ep_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16"
+        }
+      ],
+      "phase_errors": [
+        {
+          "phase": "get_batch",
+          "actual_ms": 0.030432,
+          "predicted_ms": 0.030431999999999997,
+          "absolute_error_ms": 3.469446951953614e-18,
+          "relative_error_percent": 1.1400653759048416e-14
+        },
+        {
+          "phase": "forward_step",
+          "actual_ms": 22.265888,
+          "predicted_ms": 22.265888,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "loss_func",
+          "actual_ms": 0.066113,
+          "predicted_ms": 0.06611251831054688,
+          "absolute_error_ms": 4.816894531300964e-07,
+          "relative_error_percent": 0.0007285850787743656
+        },
+        {
+          "phase": "backward_step",
+          "actual_ms": 52.998556,
+          "predicted_ms": 52.998556,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "dp_allreduce",
+          "actual_ms": 4.663281,
+          "predicted_ms": 4.663281,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "optimizer_step",
+          "actual_ms": 88.066215,
+          "predicted_ms": 88.066215,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        }
+      ]
+    },
+    {
+      "label": "dense_fake_sample|rank=3|sample=1",
+      "compute_active_ms": 168.157808,
+      "replay_io": {
+        "kernel_ms": 0.0,
+        "memory_ms": 0.643938,
+        "gpu_activity_ms": 0.643938,
+        "active_ms": 0.643938
+      },
+      "commands": [
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-f3a2fb2c30a0",
+          "event_ms": 0.34,
+          "active_ms": 0.008481,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-651e3caccfd1",
+          "event_ms": 24.3,
+          "active_ms": 5.562197,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-f227ff8fc400",
+          "event_ms": 0.48,
+          "active_ms": 0.017024,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-3a8cb121554e",
+          "event_ms": 40.94,
+          "active_ms": 13.232371,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-19c831f3e7fa",
+          "event_ms": 0.33,
+          "active_ms": 0.00784,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-00a356f7929f",
+          "event_ms": 22.19,
+          "active_ms": 5.577553,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-a3e35f5198b7",
+          "event_ms": 0.42,
+          "active_ms": 0.016546,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-630e3ad9bb0d",
+          "event_ms": 37.99,
+          "active_ms": 13.266534,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-810540ae2a6f",
+          "event_ms": 0.34,
+          "active_ms": 0.007169,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-143182ad90b8",
+          "event_ms": 21.84,
+          "active_ms": 5.572144,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-bd6ab3567705",
+          "event_ms": 0.41,
+          "active_ms": 0.01616,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-a9a3f1b5185e",
+          "event_ms": 37.8,
+          "active_ms": 13.260667,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "get_batch",
+          "cmd_uid": "cmd-21c8b2abe882",
+          "event_ms": 0.34,
+          "active_ms": 0.007264,
+          "activity_count": 5,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "forward_step",
+          "cmd_uid": "cmd-b9a0e8b09f6b",
+          "event_ms": 22.0,
+          "active_ms": 5.565397,
+          "activity_count": 358,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "loss_func",
+          "cmd_uid": "cmd-6a11167d4397",
+          "event_ms": 0.41,
+          "active_ms": 0.016416,
+          "activity_count": 9,
+          "sub_operation_count": 1
+        },
+        {
+          "name": "backward_step",
+          "cmd_uid": "cmd-250e1ed34046",
+          "event_ms": 38.28,
+          "active_ms": 13.243151,
+          "activity_count": 776,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "dp_allreduce",
+          "cmd_uid": "cmd-5088f1f4666d",
+          "event_ms": 4.78,
+          "active_ms": 4.663441,
+          "activity_count": 4,
+          "sub_operation_count": 0
+        },
+        {
+          "name": "optimizer_step",
+          "cmd_uid": "cmd-e80cd95df66b",
+          "event_ms": 88.69,
+          "active_ms": 88.117453,
+          "activity_count": 1060,
+          "sub_operation_count": 0
+        }
+      ],
+      "record_count": 19,
+      "unchanged_record_count": 1,
+      "scope": "Same-capture active-duration extraction; native and overlap accuracy remain unqualified.",
+      "rank": 3,
+      "raw_trace_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_timer_nvtx_1112d/profiler_log/pp2_tp1_ep1_expnNone_dp2_nl32_hs4096_sl256/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_rank3_20261112142511.txt",
+      "corrected_trace": [
+        "rank:3:get_batch(stage_id=1,batch_id=0,mg_state=steady,duration=0.008481,description=simulation,group_kind=tp,cmd_uid=cmd-f3a2fb2c30a0,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569443.06,sub_operations=[])",
+        "rank:3:forward_step(stage_id=1,batch_id=0,mg_state=steady,duration=5.562197,description=simulation,group_kind=None,cmd_uid=cmd-651e3caccfd1,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569467.54,sub_operations=[])",
+        "rank:3:loss_func(stage_id=1,batch_id=0,mg_state=steady,duration=0.017024,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-f227ff8fc400,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569468.16,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403569468.155678,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:3:backward_step(stage_id=1,batch_id=0,mg_state=steady,duration=13.232371,description=simulation,group_kind=None,cmd_uid=cmd-3a8cb121554e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569509.27,sub_operations=[])",
+        "rank:3:get_batch(stage_id=1,batch_id=1,mg_state=steady,duration=0.00784,description=simulation,group_kind=tp,cmd_uid=cmd-19c831f3e7fa,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569530.31,sub_operations=[])",
+        "rank:3:forward_step(stage_id=1,batch_id=1,mg_state=steady,duration=5.577553,description=simulation,group_kind=None,cmd_uid=cmd-00a356f7929f,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569552.63,sub_operations=[])",
+        "rank:3:loss_func(stage_id=1,batch_id=1,mg_state=steady,duration=0.016546,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-a3e35f5198b7,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569553.18,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403569553.17549,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:3:backward_step(stage_id=1,batch_id=1,mg_state=steady,duration=13.266534,description=simulation,group_kind=None,cmd_uid=cmd-630e3ad9bb0d,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569591.33,sub_operations=[])",
+        "rank:3:get_batch(stage_id=1,batch_id=2,mg_state=steady,duration=0.007169,description=simulation,group_kind=tp,cmd_uid=cmd-810540ae2a6f,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569612.78,sub_operations=[])",
+        "rank:3:forward_step(stage_id=1,batch_id=2,mg_state=steady,duration=5.572144,description=simulation,group_kind=None,cmd_uid=cmd-143182ad90b8,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569634.75,sub_operations=[])",
+        "rank:3:loss_func(stage_id=1,batch_id=2,mg_state=steady,duration=0.01616,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-bd6ab3567705,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569635.28,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403569635.275486,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:3:backward_step(stage_id=1,batch_id=2,mg_state=steady,duration=13.260667,description=simulation,group_kind=None,cmd_uid=cmd-a9a3f1b5185e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569673.25,sub_operations=[])",
+        "rank:3:get_batch(stage_id=1,batch_id=3,mg_state=steady,duration=0.007264,description=simulation,group_kind=tp,cmd_uid=cmd-21c8b2abe882,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569696.85,sub_operations=[])",
+        "rank:3:forward_step(stage_id=1,batch_id=3,mg_state=steady,duration=5.565397,description=simulation,group_kind=None,cmd_uid=cmd-b9a0e8b09f6b,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569718.98,sub_operations=[])",
+        "rank:3:loss_func(stage_id=1,batch_id=3,mg_state=steady,duration=0.016416,description=simulation: loss_func, calculate and DP allreduce for the last stage,group_kind=None,cmd_uid=cmd-6a11167d4397,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569719.51,sub_operations=['trace_src_func=allreduce,duration=0.0,timestamp=17403569719.505745,input__shape=[1],input__dtype=torch.float32,func_name=loss_func,group=dp,comm_func=allreduce'])",
+        "rank:3:backward_step(stage_id=1,batch_id=3,mg_state=steady,duration=13.243151,description=simulation,group_kind=None,cmd_uid=cmd-250e1ed34046,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569757.94,sub_operations=[])",
+        "rank:3:dp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=4.663441,description=simulation,group_kind=dp,cmd_uid=cmd-5088f1f4666d,op_semantics=None,finalize_base_duration_ms=4.663441,input__shape=[3432325120],input__dtype=torch.float16,timestamp=17403569778.78,sub_operations=[])",
+        "rank:3:ep_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=0,description=simulation,group_kind=ep,cmd_uid=cmd-8ae87694af59,op_semantics=None,finalize_base_duration_ms=None,input__shape=[51328, 4096],input__dtype=torch.float16,timestamp=0,sub_operations=[])",
+        "rank:3:optimizer_step(stage_id=1,batch_id=0,mg_state=finalize,duration=88.117453,description=simulation,group_kind=None,cmd_uid=cmd-e80cd95df66b,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=17403569868.15,sub_operations=[])"
+      ],
+      "simulator_compute_by_phase_ms": {
+        "get_batch": 0.030754000000000004,
+        "forward_step": 22.277291,
+        "loss_func": 0.06614303588867188,
+        "backward_step": 53.002722999999996,
+        "dp_allreduce": 4.663441,
+        "optimizer_step": 88.117453
+      },
+      "simulator_compute_total_ms": 168.15780503588866,
+      "simulator_compute_absolute_error_ms": -2.9641113314937684e-06,
+      "simulator_compute_relative_error_percent": 1.7626962237125314e-06,
+      "communication_timeline": [
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "name": "dp_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            3432325120
+          ],
+          "tensor_dtype": "torch.float16"
+        },
+        {
+          "name": "ep_allreduce",
+          "duration_ms": 3.25,
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16"
+        }
+      ],
+      "phase_errors": [
+        {
+          "phase": "get_batch",
+          "actual_ms": 0.030754,
+          "predicted_ms": 0.030754000000000004,
+          "absolute_error_ms": 3.469446951953614e-18,
+          "relative_error_percent": 1.1281286830830507e-14
+        },
+        {
+          "phase": "forward_step",
+          "actual_ms": 22.277290999999998,
+          "predicted_ms": 22.277291,
+          "absolute_error_ms": 3.552713678800501e-15,
+          "relative_error_percent": 1.5947691659638964e-14
+        },
+        {
+          "phase": "loss_func",
+          "actual_ms": 0.06614600000000001,
+          "predicted_ms": 0.06614303588867188,
+          "absolute_error_ms": 2.9641113281353437e-06,
+          "relative_error_percent": 0.004481164889993867
+        },
+        {
+          "phase": "backward_step",
+          "actual_ms": 53.002723,
+          "predicted_ms": 53.002722999999996,
+          "absolute_error_ms": 7.105427357601002e-15,
+          "relative_error_percent": 1.3405777958994675e-14
+        },
+        {
+          "phase": "dp_allreduce",
+          "actual_ms": 4.663441,
+          "predicted_ms": 4.663441,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        },
+        {
+          "phase": "optimizer_step",
+          "actual_ms": 88.117453,
+          "predicted_ms": 88.117453,
+          "absolute_error_ms": 0.0,
+          "relative_error_percent": 0.0
+        }
+      ]
+    }
+  ]
+}

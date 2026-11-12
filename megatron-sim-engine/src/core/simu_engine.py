@@ -5019,7 +5019,7 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
             comp_op = SubOperation(
                 name='sub_comp',
                 op_kind='comp',
-                duration=round(current_duration,2),
+                duration=float(current_duration),
                 wrank_id=wrank_id,
                 group_kind=None,
                 description="Generated comp op",
@@ -5067,7 +5067,7 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         final_comp_op = SubOperation(
                 name='sub_comp',
                 op_kind='comp',
-                duration=round(final_comp_duration,2),
+                duration=float(final_comp_duration),
                 wrank_id=wrank_id,
                 group_kind=None,
                 description="Generated comp op",
@@ -5108,7 +5108,7 @@ def add_sub_ops_according_to_profile_dict(torch_graph_stage_op_dict, operation, 
         ):
             operation_duration = profile_op_data['duration']
             operation.hidden_duration = operation_duration
-            operation.duration = 0.01
+            operation.duration = 0.0
             sub_ops_list = profile_op_data['sub_ops_list']
             sub_ops_list_copy = copy.deepcopy(sub_ops_list)
             for sub_op in sub_ops_list_copy:

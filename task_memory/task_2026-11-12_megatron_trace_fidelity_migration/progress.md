@@ -15,12 +15,13 @@
 | 2026-11-12 | Resumed implementation, archived first-probe RCA coverage, and submitted the corrected interpreter probe. |
 | 2026-11-12 | Recovered node attribution, native replay failure RCA, and consistent target CPU runtime results; refreshed next actions/checkpoint. |
 | 2026-11-12 | Recovered running finalization/engine captures, fixture failure RCA, and33-case CPU result; corrected stale current-state text. |
+| 2026-11-12 | Verified all-rank active compute conversion through existing simulator inputs; corrected compute precision and duplicate parent accounting. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is under regression verification. No task GPU job remains active. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. No task GPU job remains active. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -184,10 +185,9 @@
 
 ## Next Actions
 
-1. Global norm is committed in e22bb82; inspect current finalization and all-rank NVTX jobs before further production edits.
-2. P3/P4: execute fake local gradient finalization/logical-DP scaling; global-norm correction now passes its actual distributed probe. Preserve separate missing DP/shared reduction outputs and optimizer-state qualification; verify actual-model work before formal timing.
-3. P3: integrate qualified node provenance into actual native/fake backward and test full-model launch/communication coverage. Formal5/10/3 waits for finite matched work.
-4. Target CPU/GPU runtime imports and ordinary dense/grouped kernels pass. Complete native target model prerequisites while old P3/P4 continues; P5b/P6B and A remain unfinished.
+1. P3/P4: qualify native/fake remote DP/shared reductions and complete optimizer state; the saved native norm scalar predates e22bb82 and is not a correct full-model reference.
+2. Use actual matched work to run the formal5/10/3 Dense/Qwen matrix, overlap off then on. Active conversion is verified for saved Dense overlap-off captures only; Qwen/overlap offsets remain pending.
+3. Finish P5b→P6B fixed-target migration and full fake functionality; after B establish A resources, then complete measured migration skills and English archive.
 
 ## 1. 规划完成情况
 
@@ -303,3 +303,63 @@
 3. remote DP/shared输入仍全不同，正式native精度、迁移、Qwen及A仍未完成。
 
 119. Same-mode on_nvtx job exp-1112-222228-752127 Succeeded;8/8 commands exit0,1H800, creator/localNFS verified. All4 measured steps unknown/orphan0,4F/4B/1finish, finite optimizer; normal fake base metadata equals actual event duration. Same trace forward event88–93ms, active21–22ms, gaps67–72ms: confirms elapsed-stream versus active-compute quantity mismatch. Existing simulator actual DP1/DP2 timeline and75regressions PASS; report test_report_2026-11-12_finalization_simulator_and_timer.md. Next: active-duration extraction into existing simulator inputs; profiler perturbation and full native state remain unqualified.
+
+
+120. Resumed clean HEAD012e06d; requirements/plan and saved results confirm no active GPU job. Read authoritative GPU runbook before bounded read-only cloud analysis. Existing real profiler files have15/15/19/19 records and include one ep_allreduce/rank missing from the CMD exit-hook capture JSON. Do not reconstruct traces from that incomplete list.
+121. Actual analyzer UID/scope regressions2FAIL/8PASS before fix. Retained cmd_uid and actual phase ranges, including no-GPU communication scopes;10/10 PASS. Conversion derives active unions by actual command identity, excludes replay, projects communication timestamps by launch order and preserves all existing records. Mixed-step regression1FAIL/5PASS then corrected strict validation. No new format or arbitrary scaling.
+122. Whole actual simulator parser/init/timeline first runs preserve total compute but expose loss precision and duplicate parent costs. Tiny-loss regression1FAIL/6PASS confirms0.016608 ->0.020 ms rounding; parent regression1FAIL/7PASS confirms extra0.010 ms. Removed only generated compute rounding and parent artificial compute; retained identity/hidden duration. Existing slowdown assertions updated to zero parent cost; no communication-duration change.
+123. Final affected suite86/86 PASS2.54s. All4 actual saved Dense traces preserve metadata and F/B/optimizer compute. Predicted totals167.660090/167.576802/168.090484518/168.157805036 versus captured167.660090/167.576802/168.090485/168.157808 ms; maximum total relative conversion error0.000001763%. Same-capture extraction is not native timing acceptance. Exact report/evidence test_report_2026-11-12_active_compute_trace.md / old_dense_active_compute_trace_result.json. No new GPU allocation.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原实现与独立worktree已固定。 |
+| P2 | PASS | Q1–Q6和B protocol已有明确授权。 |
+| P3 | TODO | 完整measured归属和timer原因已有证据；native完整状态及正式窗口未验收。 |
+| P4 | TODO | Active conversion/compute preservation已验证；Qwen/overlap及matched native修正仍待验证。 |
+| P5a | PASS | 固定target API及环境映射已有证据。 |
+| P5b | TODO | target kernels通过；production集成迁移未完成。 |
+| P6B | TODO | old/new正式矩阵和full fake待完成。 |
+| P6A | TODO | B后再确定资源，不提前分配。 |
+| P7 | TODO | 迁移经验skill和English completion archive待实测经验。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action119至123｜**当前前沿：** P3/P4完整native/fake状态和正式测量
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 转换是使GPU active进入现有simulator的必要步骤；四rank已验证，停止扩展无关解析。 |
+| D2 细节反复重试 | CLEAR | 红测试分别定位字段遗漏、混入其他step、rounding和parent duplicate；每次结果缩小原因。 |
+| D3 支线问题修补 | CLEAR | precision和parent成本直接影响实际compute保留。 |
+| D4 可并行任务停滞 | CLEAR | 无agent授权；source迁移按真实P3/P4依赖等待，资源未扩大。 |
+| D5 超范围镀金 | CLEAR | 使用现有字段/操作/输入；未增加模型或降低阈值。 |
+| D6 分析空转 | CLEAR | 本窗口交付了可执行转换及四rank实际timeline证据。 |
+| D7 路线违背 | CLEAR | 固定target、B先于A、原始证据和GPU≤8约束均保持。 |
+
+**文档检查：** S5 progress Current State仍写simulator在回归验证，已按012e06d/action123更正；S1/S2/S3/S4/S6未见明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：progress存在过期状态，先更新文档再继续。
+
+**文档更新（先执行）：**
+1. progress.md Current State：记录实际simulator终态及active conversion验证边界（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3/P4 native/fake完整状态：取得正确norm和remote reduction后的实际输入，验证所有rank optimizer状态；不得把local scaling或输入覆盖当作完整匹配。
+2. P3/P4正式5/10/3：完整工作/状态合格后测量，逐rank total/F/B/optimizer≤5%、step≤10%。
+3. P5b→P6B：迁移固定target，再验证Qwen/overlap/full fake；A在B后确认资源。
+
+## 4. 最值得关注的 3 点
+
+1. Active compute已进入现有simulator输入，全部通信记录保留；这个实现片段可以提交。
+2. Same-capture误差接近零只证明转换；完整native状态和独立精度仍未验收。
+3. 下一步应收束remote reduction/optimizer匹配，停止继续扩展已验证的Dense归属工具。

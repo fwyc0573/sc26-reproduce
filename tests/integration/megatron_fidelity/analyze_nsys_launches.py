@@ -156,6 +156,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
                 "correlation_id": correlation, "launch_tid": tid,
                 "start_ns": start, "end_ns": end, "launch_ns": launch,
                 "stream": stream, "op": op, "kind": kind,
+                "cmd_uid": identity["fields"].get("cmd_uid") if identity else None,
                 "outlives_cmd": bool(parent and end > parent["end"]),
             }
             if activity == "kernel":
@@ -172,6 +173,9 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
                 unknown.append(record)
         results.append({
             "label": step["text"], "host_ms": (step["end"] - step["start"]) / 1e6,
+            "phase_ranges": [row for row in ranges if "phase" in row["fields"]
+                and step["start"] <= row["start"] < step["end"]
+                and breakdown.derive_global_pid(row["tid"]) == breakdown.derive_global_pid(step["tid"])],
             "compute": summarize(compute), "communication": summarize(communication),
             "replay_io": summarize(replay), "replay_activities": replay,
             "phases": {op: summarize(intervals) for op, intervals in phase_intervals.items()},

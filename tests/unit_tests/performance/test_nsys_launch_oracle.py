@@ -143,6 +143,7 @@ def test_standalone_compute_phase_retains_its_explicit_command_identity():
     activity = next(row for row in report["steps"][0]["activities"] if row["activity_id"] == 1)
     assert activity["op"] == "optimizer_step"
     assert activity["kind"] == "compute"
+    assert activity["cmd_uid"] == "opt1"
 
 
 def test_explicit_replay_io_is_accounted_separately_from_compute():
@@ -160,3 +161,17 @@ def test_explicit_replay_io_is_accounted_separately_from_compute():
     assert len(step["replay_activities"]) == 2
     assert step["replay_io"]["active_ms"] > 0
     assert step["compute"]["memory_ms"] == 0
+
+
+def test_empty_communication_scope_retains_actual_launch_boundary():
+    with connection() as conn:
+        start, tid = conn.execute("SELECT start, globalTid FROM NVTX_EVENTS WHERE text LIKE 'fidelity_oracle_probe|%'").fetchone()
+        conn.execute("INSERT INTO NVTX_EVENTS (start,end,globalTid,text) VALUES (?,?,?,?)",
+            (start + 1, start + 11, tid,
+             "cmd_trace|rank=0|op=loss_func|state=steady|stage=0|batch=0|iter=0|cmd_uid=loss1|phase=comm"))
+        report = oracle.analyze(conn, "fidelity_oracle_probe")
+    scope = next(row for row in report["steps"][0]["phase_ranges"]
+                 if row["fields"].get("cmd_uid") == "loss1")
+    assert scope["start"] == start + 1
+    assert scope["end"] == start + 11
+    assert scope["fields"]["phase"] == "comm"
