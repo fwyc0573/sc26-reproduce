@@ -1,0 +1,65 @@
+{
+  "rank": 0,
+  "native_completed": true,
+  "fake_completed": true,
+  "rank_matches": true,
+  "complete_steps": true,
+  "steps": [
+    {
+      "step": 0,
+      "checks": {
+        "forward_count": true,
+        "backward_count": true,
+        "batches": true,
+        "pipeline": true,
+        "pre_dp_grads": true,
+        "post_dp_grads": true,
+        "grads_before_optimizer": true,
+        "optimizer_state": true,
+        "model_weights_after_optimizer": true,
+        "scheduler_before_step": true,
+        "optimizer_scalars": true,
+        "successful_finite_update": true,
+        "strict_collective_replay": true
+      },
+      "exact": true
+    },
+    {
+      "step": 1,
+      "checks": {
+        "forward_count": true,
+        "backward_count": true,
+        "batches": true,
+        "pipeline": true,
+        "pre_dp_grads": true,
+        "post_dp_grads": true,
+        "grads_before_optimizer": true,
+        "optimizer_state": true,
+        "model_weights_after_optimizer": true,
+        "scheduler_before_step": true,
+        "optimizer_scalars": true,
+        "successful_finite_update": true,
+        "strict_collective_replay": true
+      },
+      "exact": true
+    }
+  ],
+  "exact": true,
+  "scope": "Rank0 two-step exact numerical state; ranks1/2/3 and all timing/migration acceptance pending.",
+  "norms": [
+    {
+      "step": 0,
+      "native": 588.0741077874454,
+      "fake": 588.0741077874454,
+      "absolute_error": 0.0,
+      "relative_error": 0.0
+    },
+    {
+      "step": 1,
+      "native": 587.8770332731157,
+      "fake": 587.8770332731157,
+      "absolute_error": 0.0,
+      "relative_error": 0.0
+    }
+  ]
+}

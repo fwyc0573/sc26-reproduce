@@ -21,7 +21,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 completed Succeeded with container exit0/restart0 and launcher62712 exit0. All four ranks/two steps completed4F/4B, finite successful updates and identical correct model norms588.0741077874454/587.8770332731157; eight cloud snapshots and FP32 main/Adam state metadata are qualified. Strict reduction/state experiment exp-1112-230128-180401 remains Running with launcher25334 alive on four H800/codesign GPUs; native operands for both steps exist and its native audit completed; numerical fingerprints match the independent native run on all8rank-steps. Fake rank0 has entered step1 after its first optimizer; final four-rank comparison is pending. Native control launcher26624 waits locally for strict state_exact and released containers before submitting4GPUs; no new native RJob exists. Creator/local NFS verified; current commitment4≤8. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 completed Succeeded with container exit0/restart0 and launcher62712 exit0. All four ranks/two steps completed4F/4B, finite successful updates and identical correct model norms588.0741077874454/587.8770332731157; eight cloud snapshots and FP32 main/Adam state metadata are qualified. Strict reduction/state experiment exp-1112-230128-180401 remains Running with launcher25334 alive on four H800/codesign GPUs; native operands for both steps exist and its native audit completed; numerical fingerprints match the independent native run on all8rank-steps. Fake rank0 completed both steps with all local/reduced operands and full FP32 main/Adam/model/scheduler/scalar state exact; rank1 is now running and the final four-rank comparison is pending. Native control launcher26624 waits locally for strict state_exact and released containers before submitting4GPUs; no new native RJob exists. Creator/local NFS verified; current commitment4≤8. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -488,6 +488,9 @@
 
 132. Compared the two already-captured native audits on H800 nodes0535/0566: all8rank-step batches/pipeline/pre/post-DP/optimizer gradients/main weights/Adam/model/scheduler/scalars/work exact. Selected native_dense_repeatability.json and native report updated; this is numerical repeatability, not fake/timing acceptance. Prepared and started personal launcher26624 to wait for strict exp-1112-230128-180401 Succeeded plus full state_exact and released containers before submitting four-GPU native5/10/3 controls. It currently waits; no native controls RJob exists yet. On strict failure it exits without submission. Existing launcher25334 stays alive and used source remains unchanged.
 
+
+133. Recovered completed fake rank0 audit/replay from the still-running strict experiment. Unchanged compare_dense_state reports rank0 two-step exact:4F4B, batches/pipeline, pre/post-DP/optimizer gradients, FP32 main/Adam/model/scheduler/scalars, finite updates and all8 local/reduced collective checks PASS. Native/fake norms588.0741077874454/587.8770332731157 agree exactly (absolute/relative0). Selected old_dense_reduction_rank0_state_result.json; strict report updated in place. Fake rank1 now running; ranks2/3, all-rank verdict, formal timing and migration remain pending. Launcher25334 alive; conditional native launcher26624 still waits and has submitted no job. Current commitment4≤8.
+
 ## 1. 规划完成情况
 
 **汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
@@ -496,8 +499,8 @@
 | --- | --- | --- |
 | P1 | PASS | 基线/worktree已固定。 |
 | P2 | PASS | Q1–Q6/B协议已记录。 |
-| P3 | TODO | native state capture通过；fake strict state和正式窗口待完成。 |
-| P4 | TODO | capture修正已有局部验证；独立精度未验收。 |
+| P3 | TODO | native reference和fake rank0两步全状态合格；其余rank/正式窗口待完成。 |
+| P4 | TODO | 已验证修正解决rank0工作/状态偏差；全矩阵精度未验收。 |
 | P5a | PASS | target兼容性mapping完成。 |
 | P5b | TODO | 等待P3/P4。 |
 | P6B | TODO | 正式矩阵/full fake待完成。 |
@@ -507,37 +510,37 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** action129至132｜**当前前沿：** P3/P4 strict native/fake state
+**检测窗口：** action130至133｜**当前前沿：** P3/P4剩余rank的strict state→正式测量
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 原native结果已收回；仅准备P3必需的native完整step正式测量入口，CPU边界/命令检查通过后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 仅检查原作业，无排队/日志延迟重提。 |
-| D3 支线问题修补 | CLEAR | native state是P3必要前置。 |
-| D4 可并行任务停滞 | CLEAR | native归档/正式入口CPU准备与strict GPU并行；正式GPU需避免共享测量资源。 |
-| D5 超范围镀金 | CLEAR | 验收范围/阈值不变。 |
-| D6 分析空转 | CLEAR | 回收实际native结果，准备转入strict结果及正式窗口。 |
-| D7 路线违背 | CLEAR | B先于A、fixed target、≤8GPU保持。 |
+| D1 工具打磨 | CLEAR | native测量入口填补P3缺失的step reference；CPU通过后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 原作业按rank顺序执行；已有rank0 exact结果，无重复GPU提交或换参数重试。 |
+| D3 支线问题修补 | CLEAR | native reference和full state均为P3/P4验收前置。 |
+| D4 可并行任务停滞 | CLEAR | native正式入口CPU准备与strict GPU同时推进；正式测量避免共享资源，已设本机等待。 |
+| D5 超范围镀金 | CLEAR | 范围/阈值不变，仅现有Dense实际路径。 |
+| D6 分析空转 | CLEAR | 交付native入口及实际rank0 full-state PASS。 |
+| D7 路线违背 | CLEAR | B先于A、fixed target、≤8GPU保持；尚无迁移或全矩阵PASS声明。 |
 
-**文档检查：** S5 Current State与native报告的Running状态已更新；S1/S2/S3/S4/S6无明显缺陷。
+**文档检查：** S5 Current State和strict报告已更新为native完成/rank0 exact/rank1运行；S1/S2/S3/S4/S6无明显缺陷。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** B：过期作业状态需更新，已直接修正。
+**分支：** B：过期作业/验证状态已直接修正。
 
 **文档更新（先执行）：**
-1. progress.md Current State和native报告：记录实际完成/正确norm和验证边界（可直接执行，已完成）。
+1. progress.md Current State和strict报告：记录rank0实际完整匹配及其余rank pending（可直接执行，已完成）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3/P4 strict state：收回四fake ranks两step→完成标志：所有local/reduced operands、梯度、main/Adam/model/scheduler state匹配；失败先RCA。
-2. P3/P4正式窗口：状态合格后5/10/3→完成标志：逐rank total/F/B/optimizer≤5%、step≤10%。
+1. P3/P4 strict state：收回rank1/2/3两step→完成标志：所有local/reduced operands、梯度、main/Adam/model/scheduler state exact；失败先RCA。
+2. P3/P4正式窗口：all-rank状态合格并释放原container后启动native5/10/3，配对fake→完成标志：逐rank total/F/B/optimizer≤5%、step≤10%。
 3. P5b→P6B：迁移fixed target并验证Qwen/overlap/full fake；A资源在B后确定。
 
 ## 4. 最值得关注的 3 点
 
-1. Native reference的两步完整norm/state元数据已合格，不能代替fake/native equality。
-2. Strict实验仍Running，保持launcher25334存活及所用source不变。
-3. 正式timing矩阵和production迁移尚未完成；下一步收束state前置后直接推进验收。
+1. Rank0两步的完整fake/native状态已exact，首次达到完整数值验收边界。
+2. 原strict作业仍Running，rank1/2/3及native测量需继续；保持launcher25334/26624存活及所用source不变。
+3. 全矩阵timing、production迁移和A尚未完成，不能从rank0数值PASS外推。

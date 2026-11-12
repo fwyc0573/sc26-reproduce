@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Verified exact local-plus-remote reduction replay, native capture boundary selection, full-state comparison rejection and five-command dry-run. |
+| 2026-11-12 | Verified completed native capture and fake rank0 two-step local/reduced operands and full numerical state equality; other ranks remain running/pending. |
 
 ## Problem and implementation
 
@@ -27,4 +28,32 @@ Python3.12.13/Torch2.11.0+cu130/pytest8.3.5:50/50 PASS in2.37s. Checks cover SUM
 
 Use four H800/codesign GPUs with the qualified company image and its /opt/conda/envs/megatron_env/bin/python3.9.18/Torch2.1.2+cu121. Capture native first, then replay fake ranks0/1/2/3 in order on one GPU so existing shared-weight cache dependencies are met. This allocation is required by native PP2/DP2. The other original native state job remains separate; combined task commitment is at most8GPUs.
 
-Expected each native/fake step:4F/4B, one optimizer, finite successful update. Expected captured reduction sequence:DP SUM, shared-embedding SUM, optimizer nonfinite MAX, model norm SUM; all logical groups have two members. Every local operand and reduced output must match, and complete optimizer/model/scheduler state must be exact on every rank and both steps. Large operand files remain in the personal cloud directory; only selected metrics/paths stay locally. Tensor copies and replay reductions perturb execution, so no elapsed-time acceptance is claimed. GPU submission:exp-1112-230128-180401 at23:01:28HKT, source91555b9,4H800/codesign, launcher25334. Personal creator/charged group/local NFS verified; native initialization observed in cloud log. Original capture exp-1112-224742-549175 remains separate; total task commitment8GPUs. Full GPU state verification remains pending. Exact start record:old_dense_reduction_inputs_1112a_start.json.
+Expected each native/fake step:4F/4B, one optimizer, finite successful update. Expected captured reduction sequence:DP SUM, shared-embedding SUM, optimizer nonfinite MAX, model norm SUM; all logical groups have two members. Every local operand and reduced output must match, and complete optimizer/model/scheduler state must be exact on every rank and both steps. Large operand files remain in the personal cloud directory; only selected metrics/paths stay locally. Tensor copies and replay reductions perturb execution, so no elapsed-time acceptance is claimed. GPU submission:exp-1112-230128-180401 at23:01:28HKT, source91555b9,4H800/codesign, launcher25334. Personal creator/charged group/local NFS verified; native initialization observed in cloud log. Original capture exp-1112-224742-549175 completed Succeeded/exit0; current commitment4GPUs. Strict native capture and fake rank0 completed; fake ranks1/2/3 and the all-rank state verdict remain pending. Exact start record:old_dense_reduction_inputs_1112a_start.json.
+
+
+## Observed first fake-rank result
+
+Native four-rank capture returned0 with two finite steps. Fake rank0 returned0 and produced its full audit plus completed reduction_replay.json; the job then started fake rank1. Comparing the actual retained native/fake/replay artifacts through the unchanged `compare_dense_state.compare_state` gives **rank0,2/2 steps exact**. Every step matches4F/4B, batch/pipeline identities, pre-DP/post-DP/optimizer-input gradients, FP32 main weights and Adam state, model weights, scheduler state and required optimizer scalars. Successful finite update checks pass.
+
+All eight strict rank0 collectives pass full local operand equality before mutation and reduced-output fingerprint checks: DP SUM on[0,1], shared-embedding SUM on[0,2], optimizer nonfinite MAX on[0,2], model norm SUM on[0,2], repeated for both steps. The code adds actual remote inputs; it does not copy native reduced gradients.
+
+| Step | Native norm | Fake norm | Absolute error | Relative error | Full numerical state |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 588.0741077874454 | 588.0741077874454 | 0 | 0 | PASS |
+| 1 | 587.8770332731157 | 587.8770332731157 | 0 | 0 | PASS |
+
+Selected result: `old_dense_reduction_rank0_state_result.json`. Large operands and full audits remain at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/`; exact compared inputs are native_audit/rank0.json, fake_rank0_audit/rank0.json and fake_rank0_audit/reduction_replay.json. The personal-cloud JSON inputs were read through55s/MemoryMax30G SSH scope into `/data/ycfeng/tmp/megatron-first-fake-state-inputs.json`, then checked with Python3.12.13 on the CPU host using:
+
+```bash
+TMPDIR=/data/ycfeng/tmp /data/ycfeng/envs/miles-agent-opd-cpu/bin/python - <<'PY_CHECK'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path('tests/integration/megatron_fidelity').resolve()))
+from compare_dense_state import compare_state
+inputs = json.loads(Path('/data/ycfeng/tmp/megatron-first-fake-state-inputs.json').read_text())
+result = compare_state(inputs['native'], inputs['fake'], inputs['replay'])
+print(json.dumps(result, indent=2))
+PY_CHECK
+```
+
+This first-rank result establishes exact numerical qualification only for Dense TP1/PP2/DP2, overlap off, rank0 and these two steps. It does not substitute for ranks1/2/3, the formal5/10/3 timing matrix, Qwen, overlap, target migration or A-stage accuracy. The native measurement launcher26624 waits for the all-rank successful state verdict and released containers before submitting its four-GPU controls; no native measurement RJob has been submitted yet.

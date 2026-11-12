@@ -184,7 +184,9 @@
         "--optimizer-state-fingerprints",
         "--native-reduction-input-directory",
         "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/native_reduction_inputs"
-      ]
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/fake_rank0.log"
     },
     {
       "stage": "fake_rank1",
