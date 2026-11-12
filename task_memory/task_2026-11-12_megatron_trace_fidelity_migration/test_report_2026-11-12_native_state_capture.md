@@ -46,3 +46,10 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng 'test "$(id -un)" = i-feng
 ```
 
 Native state and archive-structure qualification: **PASS**. Strict fake local/reduced operand and full-state comparisons remain in the separately running reduction experiment. Formal5/10/3 timing acceptance remains pending.
+
+
+## Independent native repeatability
+
+The native stage of `exp-1112-230128-180401` completed two steps on gpu-h800-0566. Comparing its audit with the original completed native audit on gpu-h800-0535 gives **8/8 rank-step comparisons exact** for batch/pipeline tensor fingerprints, pre-DP/post-DP/optimizer-input gradients, FP32 main weights and Adam moments, model weights, scheduler state, optimizer scalars and4F4B work. Norms again equal588.0741077874454/587.8770332731157. This compares already captured evidence; no additional GPU run was submitted. Selected evidence: `native_dense_repeatability.json`.
+
+The comparison reads only the two personal-cloud native_audit/rankN.json sets under a55s/MemoryMax30G SSH scope and compares every named state field and required optimizer scalar. Exact native repeatability across these two nodes supports the numerical reference for this workload. It does not prove fake/native equality, timing stability, full payload CRC, or any additional topology/model.

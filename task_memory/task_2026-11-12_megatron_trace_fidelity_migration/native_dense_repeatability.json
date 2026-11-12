@@ -1,0 +1,162 @@
+{
+  "scope": "Two independent native two-step audits on different H800 nodes; tensor identities and full optimizer/model state fingerprints, not timing or payload CRC.",
+  "all_exact": true,
+  "ranks": [
+    {
+      "rank": 0,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 588.0741077874454
+        },
+        {
+          "step": 1,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 587.8770332731157
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 588.0741077874454
+        },
+        {
+          "step": 1,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 587.8770332731157
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 588.0741077874454
+        },
+        {
+          "step": 1,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 587.8770332731157
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 588.0741077874454
+        },
+        {
+          "step": 1,
+          "checks": {
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "work": true
+          },
+          "all_exact": true,
+          "norm": 587.8770332731157
+        }
+      ]
+    }
+  ]
+}

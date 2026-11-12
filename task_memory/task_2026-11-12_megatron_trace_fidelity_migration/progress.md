@@ -21,7 +21,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 completed Succeeded with container exit0/restart0 and launcher62712 exit0. All four ranks/two steps completed4F/4B, finite successful updates and identical correct model norms588.0741077874454/587.8770332731157; eight cloud snapshots and FP32 main/Adam state metadata are qualified. Strict reduction/state experiment exp-1112-230128-180401 remains Running with launcher25334 alive on four H800/codesign GPUs; native operands for both steps exist, final native/fake audits are pending. Creator/local NFS verified; current commitment4≤8. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 completed Succeeded with container exit0/restart0 and launcher62712 exit0. All four ranks/two steps completed4F/4B, finite successful updates and identical correct model norms588.0741077874454/587.8770332731157; eight cloud snapshots and FP32 main/Adam state metadata are qualified. Strict reduction/state experiment exp-1112-230128-180401 remains Running with launcher25334 alive on four H800/codesign GPUs; native operands for both steps exist and its native audit completed; numerical fingerprints match the independent native run on all8rank-steps. Fake rank0 has entered step1 after its first optimizer; final four-rank comparison is pending. Native control launcher26624 waits locally for strict state_exact and released containers before submitting4GPUs; no new native RJob exists. Creator/local NFS verified; current commitment4≤8. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -485,6 +485,9 @@
 
 131. Prepared native complete-step timing entry and accepted5warmup/10measured/3repetitions driver by reusing old_dense_fit commands. Exact native return values/counts preserved; only step-boundary sync, no tensor-copy/state audit inside measurements. CPU Python3.9 AST/six-command dry-run PASS; actual wrapper bodies off/NVTX2/2 PASS and six fault rejections PASS. Native distributed max precedes median (synthetic139.5ms verified). Report test_report_2026-11-12_native_measurement_preparation.md. GPU measurements await strict result inspection and resource separation; no new GPU submitted. This is P3's actual step-reference preparation, not accuracy completion.
 
+
+132. Compared the two already-captured native audits on H800 nodes0535/0566: all8rank-step batches/pipeline/pre/post-DP/optimizer gradients/main weights/Adam/model/scheduler/scalars/work exact. Selected native_dense_repeatability.json and native report updated; this is numerical repeatability, not fake/timing acceptance. Prepared and started personal launcher26624 to wait for strict exp-1112-230128-180401 Succeeded plus full state_exact and released containers before submitting four-GPU native5/10/3 controls. It currently waits; no native controls RJob exists yet. On strict failure it exits without submission. Existing launcher25334 stays alive and used source remains unchanged.
+
 ## 1. 规划完成情况
 
 **汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
@@ -504,7 +507,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** action129至131｜**当前前沿：** P3/P4 strict native/fake state
+**检测窗口：** action129至132｜**当前前沿：** P3/P4 strict native/fake state
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
