@@ -482,6 +482,9 @@
 
 130. Resumed e6d7492 and recovered native terminal evidence: exp-1112-224742-549175 platform/replica Succeeded, Completed exit0/restart0, launcher62712 exit0. Bounded personal-cloud validation confirms four ranks/two steps4F4B, finite updates/loss128, correct FP32 SUM345831.15625/345599.40625 and identical norms588.0741077874454/587.8770332731157 (absolute/relative norm error0). Eight snapshots total54,984,766,824bytes; storage counts/bytes and FP32 main/Adam state metadata PASS. Full payload CRC and fake/native equality unverified. Report updated in place; selected validation JSON retained. Strict experiment25334 remains alive/Running; two-step operands exist, no duplicate or new GPU submission. Current commitment4≤8.
 
+
+131. Prepared native complete-step timing entry and accepted5warmup/10measured/3repetitions driver by reusing old_dense_fit commands. Exact native return values/counts preserved; only step-boundary sync, no tensor-copy/state audit inside measurements. CPU Python3.9 AST/six-command dry-run PASS; actual wrapper bodies off/NVTX2/2 PASS and six fault rejections PASS. Native distributed max precedes median (synthetic139.5ms verified). Report test_report_2026-11-12_native_measurement_preparation.md. GPU measurements await strict result inspection and resource separation; no new GPU submitted. This is P3's actual step-reference preparation, not accuracy completion.
+
 ## 1. 规划完成情况
 
 **汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
@@ -501,14 +504,14 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** action129至130｜**当前前沿：** P3/P4 strict native/fake state
+**检测窗口：** action129至131｜**当前前沿：** P3/P4 strict native/fake state
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 收回现有作业完成证据，未扩展harness。 |
+| D1 工具打磨 | CLEAR | 原native结果已收回；仅准备P3必需的native完整step正式测量入口，CPU边界/命令检查通过后停止扩展。 |
 | D2 细节反复重试 | CLEAR | 仅检查原作业，无排队/日志延迟重提。 |
 | D3 支线问题修补 | CLEAR | native state是P3必要前置。 |
-| D4 可并行任务停滞 | CLEAR | native归档与strict GPU执行同时推进；source文件冲突限制已记录。 |
+| D4 可并行任务停滞 | CLEAR | native归档/正式入口CPU准备与strict GPU并行；正式GPU需避免共享测量资源。 |
 | D5 超范围镀金 | CLEAR | 验收范围/阈值不变。 |
 | D6 分析空转 | CLEAR | 回收实际native结果，准备转入strict结果及正式窗口。 |
 | D7 路线违背 | CLEAR | B先于A、fixed target、≤8GPU保持。 |

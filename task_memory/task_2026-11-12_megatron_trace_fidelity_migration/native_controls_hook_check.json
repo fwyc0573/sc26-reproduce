@@ -1,0 +1,19 @@
+{
+  "actual_capture_call_sites": [
+    {
+      "mode": "off",
+      "work_count": "PASS",
+      "step_boundary_synchronizations": 12,
+      "nvtx_ranges": 0,
+      "return_value_preserved": "PASS"
+    },
+    {
+      "mode": "nvtx",
+      "work_count": "PASS",
+      "step_boundary_synchronizations": 12,
+      "nvtx_ranges": 6,
+      "return_value_preserved": "PASS"
+    }
+  ],
+  "scope": "CPU mocked boundary check; not GPU measurement."
+}
