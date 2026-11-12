@@ -1167,7 +1167,7 @@ def train_step(forward_step_func, data_iterator,
 
     zero_grad_cmd = CMD(
         rank_id=args.simu_rank,
-        mg_state=args.simu_state,
+        mg_state=None,  # Gradient reset precedes the pipeline schedule.
         name_cmd="optimizer_step",
         use_cuda=True,
         stage_operations_trace_dict=args.stage_operations_trace,

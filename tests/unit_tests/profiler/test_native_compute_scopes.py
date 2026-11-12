@@ -57,7 +57,7 @@ def test_native_zero_grad_is_optimizer_compute(observed):
     calls = []
     chunk = SimpleNamespace(zero_grad_buffer=lambda: calls.append(("buffer", active[0])))
     optimizer = SimpleNamespace(zero_grad=lambda: calls.append(("optimizer", active[0])))
-    resolved = SimpleNamespace(simu_rank=0, simu_state="finalize", stage_operations_trace={},
+    resolved = SimpleNamespace(simu_rank=0, stage_operations_trace={},
         simu_micro_batch_ids={}, simu_stage_id=0, simu_start=True, trace_start=6, current_iter=5)
     namespace = {"get_args": lambda: resolved, "get_timers": lambda: None,
         "model": [chunk], "optimizer": optimizer, "CMD": command}
@@ -65,6 +65,7 @@ def test_native_zero_grad_is_optimizer_compute(observed):
     phase = "compute" if observed else None
     assert calls == [("buffer", phase), ("optimizer", phase)]
     assert active[0] is None
+    assert namespace["zero_grad_cmd"].fields["mg_state"] is None
 
 
 @pytest.mark.parametrize("observed", [False, True])

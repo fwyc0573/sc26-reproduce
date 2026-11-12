@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded native startup failure, verified initialization-order correction, and recovery preparation. |
 | 2026-11-12 | Recorded completed baseline discovery, new worktree, and pending interview. |
 | 2026-11-12 | Recorded Q1 acceptance, prepared Q2 from verified upstream evidence, and refreshed the phase checkpoint. |
 | 2026-11-12 | Recorded Q2 acceptance and prepared the model-family decision from existing code and manifests. |
@@ -788,3 +789,57 @@
 1. Inputs60/240已完成，原launcher已退出，接续native新作业已创建。
 2. Strict replay可能进入raw CMD窗口；event/active差值保持诊断意义。
 3. 数值准确性、Qwen、迁移及A仍未完成；比较工具准备不计为timing PASS。
+
+147. Native observation run exp-1113-012518-000384 Failed at01:30:17HKT, container exit1/restart0, before completing repetition0_off. All ranks read args.simu_state during initial zero-grad before pipeline initialization. Corrected the new observation CMD to mg_state=None and removed the premature fixture state: original2fail/4pass reproduces cause; corrected62checks PASS2.10s and AST3.9 PASS. GPU mixed-precision4checks had passed before failure; they do not establish native timing success. RCA exact objects/events/logs available; DeepScan empty; both audit reads timed out45s, collector exit1. Report test_report_2026-11-13_native_startup_recovery.md and selected native_startup_failure_1113a.json.
+148. Recovery script /data/ycfeng/tmp/megatron-dense-fidelity-resume.py syntax/dry-run PASS, existing60/240inputs qualified, command paths exist, serial GPU requests4/0/1/0. SDK wait signature inspected; receipt records the actual name before blocking, preserving normal monitor/cleanup. Previous launcher26650 has failed and no nextjob was submitted by it. Fresh recovery has not started at this entry. Preserve unrelated old_dense_state_1112a_status.json changes.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与worktree已记录。 |
+| P2 | PASS | 用户确认继续，已定资源与阈值保持。 |
+| P3 | TODO | Inputs60/240完成；新native首步失败，正式比较未完成。 |
+| P4 | TODO | 初始化顺序修复62项CPU通过，GPU效果待验证。 |
+| P5a | PASS | 固定target mapping完成。 |
+| P5b | TODO | 依赖P3/P4证据。 |
+| P6B | TODO | Qwen/overlap、迁移和full fake待验收。 |
+| P6A | TODO | B后确定资源。 |
+| P7 | TODO | 等真实迁移与A经验。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action146至148｜**当前前沿：** P3/P4正式Dense配对
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 初始化测试复现真实首步故障；修复验证后立即转向恢复GPU。 |
+| D2 细节反复重试 | CLEAR | 首次GPU暴露新初始化顺序原因，fixture红绿验证而非改参数盲重跑。 |
+| D3 支线问题修补 | CLEAR | 故障直接阻塞native参考。 |
+| D4 可并行任务停滞 | CLEAR | Qwen8GPU与native4GPU共享B上限；先完成已有Dense配对。 |
+| D5 超范围镀金 | CLEAR | 一行观测修复与对应回归，无新增模型/接口/阈值。 |
+| D6 分析空转 | CLEAR | RCA产生可复现修复，恢复命令已通过dry-run。 |
+| D7 路线违背 | CLEAR | 保持固定target、B先于A、粗粒度op与资源限制。 |
+
+**文档检查：** S1–S6均未发现影响当前路线的缺陷；action147补齐最新失败事实。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 提交已验证修复，恢复native4GPU→分析0GPU→fake1GPU→比较0GPU；完成标志：全部输入/归属完整，逐rank F/B/optimizer/total对比可判断。
+2. 对未达标项按实际差异RCA，并运行真实simulator+comm backend；完成标志：compute≤5%、step≤10%。
+3. Qwen/overlap→迁移→B full fake；A资源依旧待B后确定。
+
+## 4. 最值得关注的 3 点
+
+1. 本次故障是新增观测代码启动顺序，不是原F/B计时偏差证据。
+2. Native inputs无需重跑；恢复使用新目录，保留原失败产物。
+3. 正式精度、Qwen、迁移和A均未完成，CPU通过不代替GPU验收。
