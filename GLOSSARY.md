@@ -23,3 +23,7 @@ _Avoid_: Communication latency, total step-time error.
 **Simulated step time**:
 The elapsed time predicted for one training step after computation, communication, and their dependencies are scheduled together.
 _Avoid_: Sum of compute durations, simulator runtime.
+
+**Actual compute time**:
+The time spent on computation by the corresponding rank in real distributed training under the matched workload and stated overlap conditions. Communication, waits, and total step elapsed time are distinct quantities.
+_Avoid_: Fake process runtime, end-to-end step time.

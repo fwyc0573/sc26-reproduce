@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Recorded source findings, existing evidence limits, and upstream discovery. |
+| 2026-11-12 | Resolved the stable tag, compared it with current main, and checked both declared runtime requirements for Q2. |
 
 ## Baseline
 
@@ -64,7 +65,7 @@ The web tool returned no usable content for searches and direct opens. Read-only
 }
 ```
 
-Resolve a selected tag to its actual commit and recheck current upstream metadata when the target is agreed. `target_commitish` is not being substituted for tag resolution.
+The follow-up tag API query resolved `core_v0.20.0` directly to a commit object at `685fb8bd970185e9ac3283fe32a5d6667bf4b268`. This separately verifies the tag rather than substituting `target_commitish` for tag resolution. The repeated release/main queries returned the same identities. Compact primary-source query evidence is retained in `upstream_metadata.json`.
 
 ## Runtime and Image Facts
 
@@ -83,4 +84,27 @@ Alternatives rejected for the first question:
 - Use the same CMD timer on both sides as the sole oracle: shared timing behavior can hide common bias.
 - Use only kernel-duration sums as whole-step time: this omits waits and schedule effects and can double-count concurrent intervals.
 
-The user may redirect the recommendation. No reference contract is accepted yet.
+The user accepted this reference contract with “采纳，继续”. The accepted three comparisons are recorded in `requirements.md`. Aggregation, thresholds, workloads, and resources still need decisions.
+
+## Q2: Migration Target Evidence
+
+Both candidates are exact, reproducible source snapshots; neither requires following a moving branch during experiments.
+
+| Candidate | Observed identity | Scope relevant to this task |
+| --- | --- | --- |
+| Latest published stable release | `core_v0.20.0`, published `2026-10-29T21:06:49Z`, resolved commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268` | Gives a named release boundary for porting existing capture/simulation behavior. |
+| Current development branch | `4a9e32695e14b58e171f66048a3cad24adf31674`, commit time `2026-11-12T03:04:49Z`; source declares `0.21.0` | Includes additional changes to expert communication/recomputation, training configuration, and Transformer Engine integration. The version string does not mean a stable 0.21.0 release exists. |
+
+The official compare API reports divergent histories: 350 main-only commits and 11 release-only commits. Its returned commit list has 250 entries, so the following are examples from a partial list, not an exhaustive compatibility audit:
+
+- `da2c0ec614d9bb7bdfc16c833ee6568f64f73af9`: EP all-to-all overlap activation recomputation per layer segment (`#6429`).
+- `e4eb89b3bb3bb55c31606ee9d672038e17caa2a0`: SchedulerConfig migration in training (`#8211`).
+- `45b68f914cf15eae6eaa40117fe94cd6a3972d4c`: Transformer Engine grouped-MLP flag/API changes (`#8184`).
+
+Both pinned `pyproject.toml` files declare `requires-python = ">=3.12"` and `torch>=2.6.0`. The existing repository runtime contract declares Python 3.9.18 and PyTorch 2.1.2. Therefore the old declared environment does not satisfy either candidate's package requirements. This does not establish the complete contents of the user-supplied company image; it may contain additional environments. Actual runtime selection remains a later interview/investigation item.
+
+**Recommendation, not accepted yet:** choose the latest stable release, resolve and freeze its exact commit for this task. The current requested capability is migration of existing capture/simulation behavior; no requirement for a main-only feature has been established. Choose the current main snapshot instead if the intended deliverable must cover the newest development changes. Both choices require runtime validation and fixed source provenance.
+
+**Alternatives eliminated:** tracking a moving main during measurement would change the baseline while attributing errors; implementing both targets would add a compatibility matrix not requested. A main snapshot is a legitimate alternative and is not treated as inherently untestable. Publication status alone does not prove either candidate's correctness.
+
+Sources and exact query endpoints are in `upstream_metadata.json`; raw comparison and source-file captures are in `/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112`.

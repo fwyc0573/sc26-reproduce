@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Established the interview phase and a provisional execution sequence. |
+| 2026-11-12 | Marked the three-way measurement reference as accepted; migration target remains the next interview decision. |
 
 ## Current Scope
 
@@ -32,6 +33,7 @@ P3 and P5a can advance independently after the relevant interview decisions. Rea
 
 ## Verification Strategy to Finalize in P2
 
+- Accepted in Q1: compare fake runs with/without timing instrumentation, fake computation versus matched real distributed computation, and simulated versus real step time. Finalize aggregation and thresholds in P2.
 - Freeze the existing branch at `f43a0510bf2468c615f53e0848041f63c1f74748`; resolve its exact upstream ancestry rather than equating a package version string with a commit.
 - Match workload, topology, precision, kernels, input/routing behavior, warmup, and measurement interval before comparing fake and real runs.
 - Separate recorded compute totals, compute kernel durations, the union of active compute intervals, host/launch gaps, communication/waits, and end-to-end step time where needed to explain the result.

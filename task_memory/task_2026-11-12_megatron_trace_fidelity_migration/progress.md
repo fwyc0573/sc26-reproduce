@@ -5,11 +5,12 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Recorded completed baseline discovery, new worktree, and pending interview. |
+| 2026-11-12 | Recorded Q1 acceptance, prepared Q2 from verified upstream evidence, and refreshed the phase checkpoint. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
-- **in-progress — P2:** Prepared Q1 on the actual compute-time reference. No interview answer or execution approval has been recorded.
+- **in-progress — P2:** Q1 accepted: actual distributed compute is the reference, with paired fake runs and separate step-time comparison. Q2 asks which exact upstream target to migrate to; execution scope is not finalized.
 - **pending — P3–P6:** GPU measurements, RCA, any code correction, migration, validation, and experience-based skills.
 
 ## Actions and Evidence
@@ -20,6 +21,10 @@
 4. Queried official GitHub release/main metadata. Initial `python` command failed because the host has no `python` alias. The same read-only query using `/usr/bin/python3` 3.10.6 succeeded. Result: release `core_v0.20.0` and exact observed main SHA recorded; target selection remains pending.
 5. After the user's explicit worktree instruction, checked existing worktrees/branch names and ran `git worktree add -b trace-fidelity-megatron-upgrade /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade HEAD`. Result: isolated worktree at the unchanged baseline commit.
 6. Added task records and a glossary containing established domain terms. Reason: preserve the original request and prevent unresolved choices from becoming assumed requirements. No ADR was created because no qualifying architecture trade-off has been decided.
+7. Committed the initial investigation as `548f636`; verified the new worktree was clean and the original branch had no tracked changes.
+8. Recorded the user's Q1 answer “采纳，继续” in `requirements.md` and the accepted meaning of actual compute time in `GLOSSARY.md`. Reason: make the reference contract explicit before the next decision. This accepts measurement scope, not the remaining migration/resource decisions.
+9. Requeried release/main metadata, resolved the stable tag, and downloaded a scoped release/main comparison plus both package manifests/version files through Python `urllib.request`. Result: stable `core_v0.20.0` versus current main `4a9e326`; both require Python >=3.12 and PyTorch >=2.6.0. API history is divergent and the returned commit list is partial; limits are recorded in `notes.md` and `upstream_metadata.json`.
+10. Self-check after Q1 documentation: kept the current frontier at P2, updated stale Q1-pending text, and prepared exactly one next question. No code changes, GPU submission, or extra target implementation was introduced.
 
 ## Investigation Command Issues
 
@@ -30,8 +35,8 @@
 
 ## Next Actions
 
-1. Ask Q1 and wait for the user's answer; record the accepted compute-time reference.
-2. Continue the one-at-a-time interview with the migration target, workload/acceptance matrix, and resource decisions, using further investigation where facts are missing.
+1. Ask Q2 and wait for the user's answer; record the exact stable-release or development-snapshot target and freeze policy.
+2. Continue the one-at-a-time interview with the workload/acceptance matrix and resource decisions, using further investigation where facts are missing.
 3. After shared understanding, execute the approved measurement and migration plan and commit each verified step.
 
 ## 1. 规划完成情况
@@ -41,7 +46,7 @@
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 源码、既有报告、上游元数据已记录；新 worktree 已建立。 |
-| P2 逐项访谈 | TODO | Q1 等待用户实际回答。 |
+| P2 逐项访谈 | TODO | Q1 已采纳；Q2 等待用户选择迁移目标。 |
 | P3 旧实现测量和 RCA | TODO | 实验口径与资源范围待 P2 明确。 |
 | P4 修正已证实问题 | TODO | 尚无新测量，不能断言需要修改。 |
 | P5a 目标兼容性分析 | TODO | 上游候选已查到，具体目标待选择。 |
@@ -51,16 +56,16 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 本任务开始至 P1 完成｜**当前前沿：** P2
+**检测窗口：** P1 完成至 Q1 决策记录和 Q2 准备｜**当前前沿：** P2
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | 仅检查既有工具和任务文档，没有扩展测试框架。 |
-| D2 细节反复重试 | CLEAR | Python 别名问题通过已存在的 python3 解决，没有重复改环境。 |
+| D2 细节反复重试 | CLEAR | 上游查询使用已确认可用的 python3，没有环境修补循环。 |
 | D3 支线问题修补 | CLEAR | 源码中的疑点只记录为待测假设，没有开展无关修复。 |
 | D4 可并行任务停滞 | CLEAR | 独立源码读取和上游查询已并发；后续执行受用户请求的访谈阶段约束。 |
 | D5 超范围镀金 | CLEAR | 新增内容限于用户要求的 worktree、任务记录和领域词汇。 |
-| D6 分析空转 | CLEAR | 首轮调查产出具体计时证据、可复用组件及 Q1，准备进入用户决策。 |
+| D6 分析空转 | CLEAR | Q1 已获得回答，新增查询用于区分 Q2 的两个真实候选；兼容性深查留给选定目标后。 |
 | D7 路线违背 | CLEAR | 优化和迁移尚未启动；未把推荐项记录成用户决定。 |
 
 **文档检查：** S1–S6 均未发现明显缺陷。P3–P6 为明确标记的暂定步骤；验收阈值和资源由 P2 负责解决，不能提前当作已批准标准。
@@ -73,11 +78,11 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P2：提交首轮文档，提出 Q1 并等待回答 → 完成标志：实际耗时的参考定义已获明确回答并写入 requirements.md。
+1. P2：提交 Q1 决策及 Q2 证据，提出 Q2 并等待回答 → 完成标志：迁移目标及固定源码范围已获明确回答并写入 requirements.md。
 2. P2：继续逐项决定迁移目标、实验矩阵和验收标准 → 完成标志：具体执行计划达成共同理解。
 
 ## 4. 最值得关注的 3 点
 
-1. 当前只有计时实现的静态证据，尚不能给出偏差百分比或 RCA 结论。
-2. 既有 AE 报告只证明流程可运行，不能替代真实运行的精度验证。
-3. 新 worktree 已建立；后续优化和迁移在该分支进行，验证完成后及时提交。
+1. Q1 已明确采用真实多卡计算作为参考，但尚无新测量，不能给出偏差百分比或 RCA 结论。
+2. 稳定版与当前 main 已存在实际差异；应先选定一个目标，避免同时扩展两个版本的验收矩阵。
+3. 两个候选的运行时声明均高于现有环境合同；镜像的实际环境仍需核查。

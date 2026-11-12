@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Recorded the original request, worktree instruction, and unresolved interview decisions. |
+| 2026-11-12 | Recorded the user's acceptance of Q1: real distributed compute as the reference and separate step-time comparison. |
 
 ## [Original Request]
 
@@ -31,11 +32,26 @@ The explicitly supplied `grill-with-docs` skill calls for using `grilling` and `
 ps：开设新的worktree branch进行优化和操作，及时commit
 ```
 
+## [Original Request] Q1 Answer
+
+```text
+采纳，继续
+```
+
+The answer accepts the proposed actual-time reference and its three comparisons:
+
+1. Compare fake mode with and without timing instrumentation to isolate instrumentation perturbation.
+2. Compare fake computation with the corresponding rank's computation in matched real distributed training.
+3. Compare simulated end-to-end step time with real end-to-end step time separately.
+
+Keep the same model/workload configuration and measurement interval when comparing corresponding ranks. Separate computation from communication, waits, and whole-step elapsed time in the analysis. Exact metric aggregation, tolerances, model/topology coverage, and resources remain to be finalized.
+
 ## Explicit Decisions and Current Authority
 
 - This is a new task. Preserve the current implementation as the investigation baseline.
 - Work in `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade` on branch `trace-fidelity-megatron-upgrade`; commit verified steps promptly.
 - Compare measured behavior, perform RCA, and fix demonstrated causes rather than assuming the instrumentation is incorrect.
+- Q1 accepted: use matched real distributed training as the final actual-compute reference, with the three paired comparisons above. Treat compute and end-to-end step time as separate acceptance dimensions.
 - Migrate to the latest Megatron version after the target definition is resolved, validate it, and derive reusable skills from observed migration experience.
 - Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The exact company image tag/digest remains unverified.
 - During the invoked interview, investigation and documentation may proceed; implementation awaits shared understanding as required by `grilling`.
@@ -45,8 +61,8 @@ ps：开设新的worktree branch进行优化和操作，及时commit
 
 Ask one decision at a time and record actual answers here. Recommendations are not approvals.
 
-1. **Q1, pending:** What constitutes the actual compute-time reference? Proposed: matched real distributed training is the final reference, with paired fake-mode runs to isolate instrumentation perturbation. Report compute and end-to-end step time separately.
-2. **Pending:** Exact migration target: latest stable release versus a pinned current `main` commit; handling of upstream movement during the task.
+1. **Q1, accepted:** Matched real distributed training is the final actual-compute reference; use paired fake-mode runs to isolate instrumentation perturbation and report compute/step time separately.
+2. **Q2, pending:** Exact migration target: latest stable release versus a pinned current `main` commit; handling of upstream movement during the task.
 3. **Pending:** Required model families and parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
 4. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
 5. **Pending:** GPU experiment resources and exact image/runtime prerequisites, based on a concrete matrix and cost estimate.

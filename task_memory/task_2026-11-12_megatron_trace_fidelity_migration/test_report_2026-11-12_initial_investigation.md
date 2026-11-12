@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Recorded source/worktree checks and public metadata query results. |
+| 2026-11-12 | Added Q1 decision checks and Q2 stable/main source and runtime evidence. |
 
 ## Environment
 
@@ -84,3 +85,28 @@ PY
 Expected and observed: five task files with history tables; glossary present; no legacy CONTEXT.md; both report JSON files readable and their numerical fields matching `notes.md`. Result: PASS. This is document verification, not a performance test.
 
 Executed `git diff --cached --check` and inspected `git diff --cached --stat` / `git diff --cached --name-only`. Expected: no whitespace errors and only the glossary plus this task's records. Actual: no whitespace errors; six files consisting of `GLOSSARY.md` and the five task records. Result: PASS. Git's commit result and final working-tree status provide the commit evidence for this documentation step.
+
+## Q1 Acceptance and Q2 Source Verification
+
+The host environment remains `/usr/bin/python3` 3.10.6 in the task worktree. The public queries used `python3` heredocs with `concurrent.futures.ThreadPoolExecutor` and the exact request expressions below for the URLs archived in `upstream_metadata.json`:
+
+```python
+request = urllib.request.Request(url, headers={'User-Agent': 'megatron-migration-investigation'})
+with urllib.request.urlopen(request, timeout=25) as response:
+    content = response.read().decode()
+```
+
+The release/main/tag metadata queries additionally sent `Accept: application/vnd.github+json` and parsed the response with `json.load(response)`. The full release body exceeded the initial output limit; subsequent analysis used the bounded commit-subject and source-declaration selections retained in the compact evidence. No conclusion depends on omitted release text.
+
+| Check | Passing condition | Observed result | Status |
+| --- | --- | --- | --- |
+| Repeated latest release/main queries | Identify current source candidates and timestamps | Same `core_v0.20.0` and main `4a9e32695e14b58e171f66048a3cad24adf31674` as the initial query | PASS |
+| Resolve `git/ref/tags/core_v0.20.0` | Resolve actual tag object type/SHA | Direct commit object `685fb8bd970185e9ac3283fe32a5d6667bf4b268` | PASS |
+| Read both pinned package/version files | Establish actual package requirements and source version strings | Both require Python >=3.12 and PyTorch >=2.6.0; release declares 0.20.0, main declares 0.21.0 | PASS, declarations only |
+| Compare pinned candidates | Record real differences without claiming complete coverage | Diverged: 350 main-only / 11 release-only commits; 250 commit entries returned | PASS, partial comparison |
+| Archive `upstream_metadata.json` | Preserve exact source URLs, identities, declarations, and coverage limits | Local assertions checked both declarations, divergent status, and three selected commit records | PASS |
+| User Q1 answer | Record the actual response and only its accepted scope | `requirements.md` contains “采纳，继续”; three comparisons accepted; Q2 remains pending | PASS |
+
+Raw downloaded files: `/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112/{release_main_compare,release_pyproject,main_pyproject,release_version,main_version}.txt`. These are read-only public-source captures; compact durable evidence lives in the task directory.
+
+No new runtime or performance tests were run. The source requirements establish an environment mismatch with the repository's old contract, not the full contents of the company image or a tested installation recipe.

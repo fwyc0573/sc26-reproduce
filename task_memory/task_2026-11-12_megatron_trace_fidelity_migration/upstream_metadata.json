@@ -1,0 +1,58 @@
+{
+  "checked_on": "2026-11-12",
+  "purpose": "Q2 target selection; no migration target accepted yet",
+  "release": {
+    "source": "https://api.github.com/repos/NVIDIA/Megatron-LM/releases/latest",
+    "tag_source": "https://api.github.com/repos/NVIDIA/Megatron-LM/git/ref/tags/core_v0.20.0",
+    "tag": "core_v0.20.0",
+    "published_at": "2026-10-29T21:06:49Z",
+    "prerelease": false,
+    "tag_object_type": "commit",
+    "commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+    "declared_version": "0.20.0",
+    "runtime_source": "https://raw.githubusercontent.com/NVIDIA/Megatron-LM/685fb8bd970185e9ac3283fe32a5d6667bf4b268/pyproject.toml",
+    "runtime_declarations": [
+      "requires-python = \">=3.12\"",
+      "dependencies = [\"torch>=2.6.0\", \"numpy\", \"packaging>=24.2\"]"
+    ],
+    "version_source": "https://raw.githubusercontent.com/NVIDIA/Megatron-LM/685fb8bd970185e9ac3283fe32a5d6667bf4b268/megatron/core/package_info.py"
+  },
+  "main": {
+    "source": "https://api.github.com/repos/NVIDIA/Megatron-LM/commits/main",
+    "commit": "4a9e32695e14b58e171f66048a3cad24adf31674",
+    "committer_date": "2026-11-12T03:04:49Z",
+    "subject": "Fix MFSDP v2 parameter gathering for hybrid mHC layers (#8554)",
+    "declared_version": "0.21.0",
+    "version_note": "A source version string does not establish a published stable release.",
+    "runtime_source": "https://raw.githubusercontent.com/NVIDIA/Megatron-LM/4a9e32695e14b58e171f66048a3cad24adf31674/pyproject.toml",
+    "runtime_declarations": [
+      "requires-python = \">=3.12\"",
+      "dependencies = [\"torch>=2.6.0\", \"numpy\", \"packaging>=24.2\"]"
+    ],
+    "version_source": "https://raw.githubusercontent.com/NVIDIA/Megatron-LM/4a9e32695e14b58e171f66048a3cad24adf31674/megatron/core/package_info.py"
+  },
+  "comparison": {
+    "source": "https://api.github.com/repos/NVIDIA/Megatron-LM/compare/685fb8bd970185e9ac3283fe32a5d6667bf4b268...4a9e32695e14b58e171f66048a3cad24adf31674",
+    "status": "diverged",
+    "main_only_commits": 350,
+    "release_only_commits": 11,
+    "returned_commits": 250,
+    "returned_file_entries": 300,
+    "coverage_note": "The API response contains 250 of 350 main-side commits; selected subjects are examples, not a complete compatibility review.",
+    "selected_main_commits": [
+      {
+        "commit": "45b68f914cf15eae6eaa40117fe94cd6a3972d4c",
+        "subject": "Remove NVTE_CUTEDSL_FUSED_GROUPED_MLP and add `split_alignment` argument from latest TE API (#8184)"
+      },
+      {
+        "commit": "e4eb89b3bb3bb55c31606ee9d672038e17caa2a0",
+        "subject": "refactor(training): migrate SchedulerConfig (#8211)"
+      },
+      {
+        "commit": "da2c0ec614d9bb7bdfc16c833ee6568f64f73af9",
+        "subject": "[Main] Recompute EP A2A overlap activations per layer segment (supersedes #5920) (#6429)"
+      }
+    ]
+  },
+  "raw_capture_directory": "/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112"
+}
