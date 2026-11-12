@@ -1,0 +1,661 @@
+{
+  "source_job": "exp-1112-192021-838996",
+  "scope": "Asynchronous diagnostic with intentional CUDA delay, not Megatron compute accuracy.",
+  "comparison": [
+    {
+      "phase": "forward_step",
+      "legacy_ms": 0.385458,
+      "actual_ms": 5.23271,
+      "absolute_error_ms": 4.847252,
+      "relative_error": 0.9263368312021878,
+      "kernels": 18
+    },
+    {
+      "phase": "backward_step",
+      "legacy_ms": 0.374856,
+      "actual_ms": 5.208008,
+      "absolute_error_ms": 4.833152,
+      "relative_error": 0.9280231520381689,
+      "kernels": 18
+    },
+    {
+      "phase": "optimizer_step",
+      "legacy_ms": 0.350954,
+      "actual_ms": 5.20711,
+      "absolute_error_ms": 4.856156,
+      "relative_error": 0.9326010013231908,
+      "kernels": 18
+    }
+  ],
+  "launch_analysis": {
+    "steps": [
+      {
+        "label": "fidelity_oracle_probe|rank=0|iter=0",
+        "host_ms": 1.264595,
+        "compute": {
+          "kernel_ms": 15.647828,
+          "active_ms": 15.354136
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {
+          "forward_step": {
+            "kernel_ms": 5.23271,
+            "active_ms": 5.23271
+          },
+          "backward_step": {
+            "kernel_ms": 5.208008,
+            "active_ms": 5.208008
+          },
+          "optimizer_step": {
+            "kernel_ms": 5.20711,
+            "active_ms": 5.20711
+          }
+        },
+        "kernels": [
+          {
+            "kernel_id": 4,
+            "correlation_id": 1394,
+            "start_ns": 1807756878,
+            "end_ns": 1807766158,
+            "launch_ns": 1807743792,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 5,
+            "correlation_id": 1405,
+            "start_ns": 1807772430,
+            "end_ns": 1807781582,
+            "launch_ns": 1807766304,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 6,
+            "correlation_id": 1416,
+            "start_ns": 1807784718,
+            "end_ns": 1807793902,
+            "launch_ns": 1807776901,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 7,
+            "correlation_id": 1427,
+            "start_ns": 1807794958,
+            "end_ns": 1807804142,
+            "launch_ns": 1807788188,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 8,
+            "correlation_id": 1438,
+            "start_ns": 1807805262,
+            "end_ns": 1807814382,
+            "launch_ns": 1807798432,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 9,
+            "correlation_id": 1449,
+            "start_ns": 1807815694,
+            "end_ns": 1807824782,
+            "launch_ns": 1807808154,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 10,
+            "correlation_id": 1460,
+            "start_ns": 1807826062,
+            "end_ns": 1807835245,
+            "launch_ns": 1807817533,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 11,
+            "correlation_id": 1471,
+            "start_ns": 1807836589,
+            "end_ns": 1807845741,
+            "launch_ns": 1807827176,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 12,
+            "correlation_id": 1482,
+            "start_ns": 1807846829,
+            "end_ns": 1807855885,
+            "launch_ns": 1807836223,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 13,
+            "correlation_id": 1493,
+            "start_ns": 1807857197,
+            "end_ns": 1807866285,
+            "launch_ns": 1807845923,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 14,
+            "correlation_id": 1504,
+            "start_ns": 1807867565,
+            "end_ns": 1807876749,
+            "launch_ns": 1807854878,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 15,
+            "correlation_id": 1515,
+            "start_ns": 1807877837,
+            "end_ns": 1807887021,
+            "launch_ns": 1807864506,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 16,
+            "correlation_id": 1526,
+            "start_ns": 1807888301,
+            "end_ns": 1807897421,
+            "launch_ns": 1807873474,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 17,
+            "correlation_id": 1537,
+            "start_ns": 1807898477,
+            "end_ns": 1807907532,
+            "launch_ns": 1807882964,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 18,
+            "correlation_id": 1548,
+            "start_ns": 1807908556,
+            "end_ns": 1807917773,
+            "launch_ns": 1807891797,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 19,
+            "correlation_id": 1559,
+            "start_ns": 1807918893,
+            "end_ns": 1807928076,
+            "launch_ns": 1807901182,
+            "stream": 7,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 20,
+            "correlation_id": 1568,
+            "start_ns": 1808079211,
+            "end_ns": 1813156148,
+            "launch_ns": 1807977034,
+            "stream": 13,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": true
+          },
+          {
+            "kernel_id": 21,
+            "correlation_id": 1595,
+            "start_ns": 1808387719,
+            "end_ns": 1808397703,
+            "launch_ns": 1808380124,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 22,
+            "correlation_id": 1606,
+            "start_ns": 1808399271,
+            "end_ns": 1808408391,
+            "launch_ns": 1808393402,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 23,
+            "correlation_id": 1617,
+            "start_ns": 1808409511,
+            "end_ns": 1808418727,
+            "launch_ns": 1808403432,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 24,
+            "correlation_id": 1628,
+            "start_ns": 1808419847,
+            "end_ns": 1808429031,
+            "launch_ns": 1808413179,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 25,
+            "correlation_id": 1639,
+            "start_ns": 1808430087,
+            "end_ns": 1808439207,
+            "launch_ns": 1808422456,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 26,
+            "correlation_id": 1650,
+            "start_ns": 1808440231,
+            "end_ns": 1808449287,
+            "launch_ns": 1808432756,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 27,
+            "correlation_id": 1661,
+            "start_ns": 1808450439,
+            "end_ns": 1808459655,
+            "launch_ns": 1808441956,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 28,
+            "correlation_id": 1672,
+            "start_ns": 1808460935,
+            "end_ns": 1808470118,
+            "launch_ns": 1808451365,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 29,
+            "correlation_id": 1683,
+            "start_ns": 1808471206,
+            "end_ns": 1808480295,
+            "launch_ns": 1808460488,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 30,
+            "correlation_id": 1694,
+            "start_ns": 1808481446,
+            "end_ns": 1808490534,
+            "launch_ns": 1808470093,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 31,
+            "correlation_id": 1705,
+            "start_ns": 1808491686,
+            "end_ns": 1808500902,
+            "launch_ns": 1808479118,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 32,
+            "correlation_id": 1716,
+            "start_ns": 1808501958,
+            "end_ns": 1808511142,
+            "launch_ns": 1808489133,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 33,
+            "correlation_id": 1727,
+            "start_ns": 1808512134,
+            "end_ns": 1808521254,
+            "launch_ns": 1808498474,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 34,
+            "correlation_id": 1738,
+            "start_ns": 1808522246,
+            "end_ns": 1808531462,
+            "launch_ns": 1808507942,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 35,
+            "correlation_id": 1749,
+            "start_ns": 1808532550,
+            "end_ns": 1808541733,
+            "launch_ns": 1808516932,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 36,
+            "correlation_id": 1760,
+            "start_ns": 1808542822,
+            "end_ns": 1808552006,
+            "launch_ns": 1808526579,
+            "stream": 7,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 37,
+            "correlation_id": 1790,
+            "start_ns": 1808625477,
+            "end_ns": 1808634661,
+            "launch_ns": 1808618990,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 38,
+            "correlation_id": 1801,
+            "start_ns": 1808636133,
+            "end_ns": 1808645284,
+            "launch_ns": 1808630648,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 39,
+            "correlation_id": 1812,
+            "start_ns": 1808646532,
+            "end_ns": 1808655845,
+            "launch_ns": 1808640000,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 40,
+            "correlation_id": 1823,
+            "start_ns": 1808657093,
+            "end_ns": 1808666244,
+            "launch_ns": 1808649515,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 41,
+            "correlation_id": 1834,
+            "start_ns": 1808667268,
+            "end_ns": 1808676388,
+            "launch_ns": 1808658489,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 42,
+            "correlation_id": 1845,
+            "start_ns": 1808677412,
+            "end_ns": 1808686500,
+            "launch_ns": 1808667999,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 43,
+            "correlation_id": 1856,
+            "start_ns": 1808687556,
+            "end_ns": 1808696740,
+            "launch_ns": 1808677782,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 44,
+            "correlation_id": 1867,
+            "start_ns": 1808697956,
+            "end_ns": 1808707108,
+            "launch_ns": 1808689838,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 45,
+            "correlation_id": 1878,
+            "start_ns": 1808708164,
+            "end_ns": 1808717220,
+            "launch_ns": 1808698937,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 46,
+            "correlation_id": 1889,
+            "start_ns": 1808718308,
+            "end_ns": 1808727364,
+            "launch_ns": 1808708614,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 47,
+            "correlation_id": 1900,
+            "start_ns": 1808728580,
+            "end_ns": 1808737795,
+            "launch_ns": 1808717548,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 48,
+            "correlation_id": 1911,
+            "start_ns": 1808738884,
+            "end_ns": 1808748035,
+            "launch_ns": 1808726999,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 49,
+            "correlation_id": 1922,
+            "start_ns": 1808749219,
+            "end_ns": 1808758307,
+            "launch_ns": 1808736177,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 50,
+            "correlation_id": 1933,
+            "start_ns": 1808759459,
+            "end_ns": 1808768515,
+            "launch_ns": 1808745991,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 51,
+            "correlation_id": 1944,
+            "start_ns": 1808769539,
+            "end_ns": 1808778755,
+            "launch_ns": 1808754935,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 52,
+            "correlation_id": 1955,
+            "start_ns": 1808779843,
+            "end_ns": 1808788995,
+            "launch_ns": 1808764494,
+            "stream": 7,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": false
+          },
+          {
+            "kernel_id": 53,
+            "correlation_id": 1583,
+            "start_ns": 1813157556,
+            "end_ns": 1813166899,
+            "launch_ns": 1808278068,
+            "stream": 13,
+            "op": "forward_step",
+            "kind": "compute",
+            "outlives_cmd": true
+          },
+          {
+            "kernel_id": 54,
+            "correlation_id": 1769,
+            "start_ns": 1813168179,
+            "end_ns": 1818219580,
+            "launch_ns": 1808561429,
+            "stream": 13,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": true
+          },
+          {
+            "kernel_id": 55,
+            "correlation_id": 1778,
+            "start_ns": 1818220796,
+            "end_ns": 1818230044,
+            "launch_ns": 1808572788,
+            "stream": 13,
+            "op": "backward_step",
+            "kind": "compute",
+            "outlives_cmd": true
+          },
+          {
+            "kernel_id": 56,
+            "correlation_id": 1964,
+            "start_ns": 1818231036,
+            "end_ns": 1823282533,
+            "launch_ns": 1808787571,
+            "stream": 13,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": true
+          },
+          {
+            "kernel_id": 57,
+            "correlation_id": 1973,
+            "start_ns": 1823283749,
+            "end_ns": 1823293029,
+            "launch_ns": 1808798146,
+            "stream": 13,
+            "op": "optimizer_step",
+            "kind": "compute",
+            "outlives_cmd": true
+          }
+        ],
+        "unknown_kernels": [],
+        "qualified": true
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": true
+  },
+  "cloud_sqlite": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/oracle.sqlite"
+}
