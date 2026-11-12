@@ -1,0 +1,9 @@
+{
+  "command": "/opt/conda/envs/megatron_env/bin/python -m pytest -q tests/unit_tests/profiler/test_cmd_trace_controls.py tests/unit_tests/distributed/test_ddp_overlap_trace.py tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py tests/unit_tests/test_training_scaling_ddp_overlap_finalize_base.py tests/unit_tests/test_training_optimizer_microphase.py --junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_regressions_1112b.xml",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "gpu": 1,
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "name": "exp-1112-192445-539525",
+  "final_status": "succeeded"
+}

@@ -1,0 +1,236 @@
+{
+  "suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "44",
+    "time": "6.845",
+    "timestamp": "2026-11-12T11:25:37.804506+00:00",
+    "hostname": "gpu-h800-0255.host.platform.shaipower.com"
+  },
+  "tests": [
+    {
+      "name": "test_off_and_inactive_window_skip_parent_and_subop_timing[False-True-1]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_off_and_inactive_window_skip_parent_and_subop_timing[False-False-1]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_off_and_inactive_window_skip_parent_and_subop_timing[True-False-1]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_off_and_inactive_window_skip_parent_and_subop_timing[True-True-0]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.089"
+    },
+    {
+      "name": "test_explicit_duration_update_obeys_trace_control[True-1]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_explicit_duration_update_obeys_trace_control[False-1]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_explicit_duration_update_obeys_trace_control[True-0]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_nvtx_only_has_ranges_without_events_sync_or_records",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_nvtx_only_obeys_capture_window[False-1]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_nvtx_only_obeys_capture_window[True-0]",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_trace_on_preserves_parent_and_subop_timing",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_nvtx_only_balances_ranges_on_workload_exception",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_async_trace_on_still_records_subop",
+      "class": "tests.unit_tests.profiler.test_cmd_trace_controls",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_bucket_overlap_trace_records_launch_completion_and_wait",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace",
+      "seconds": "0.052"
+    },
+    {
+      "name": "test_bucket_overlap_trace_requires_future_support",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_scaling_overlap_trace_emits_launch_only_without_collective",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.635"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[True-False-False-False]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[True-False-False-True]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[False-False-False-False]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[False-False-False-True]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[False-True-False-False]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[False-True-False-True]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[False-True-True-False]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_scaling_collectives_stay_disabled_outside_timing[False-True-True-True]",
+      "class": "tests.unit_tests.distributed.test_ddp_overlap_trace_scaling",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_emit_scaling_dp_allreduce_placeholder_inserts_explicit_finalize_base",
+      "class": "tests.unit_tests.test_training_scaling_ddp_overlap_finalize_base",
+      "seconds": "0.001"
+    },
+    {
+      "name": "test_emit_scaling_dp_allreduce_placeholder_rejects_negative_duration",
+      "class": "tests.unit_tests.test_training_scaling_ddp_overlap_finalize_base",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_emit_scaling_dp_allreduce_placeholder_requires_trace_dict",
+      "class": "tests.unit_tests.test_training_scaling_ddp_overlap_finalize_base",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_emit_scaling_dp_allreduce_placeholder_requires_dp_allreduce_cmd",
+      "class": "tests.unit_tests.test_training_scaling_ddp_overlap_finalize_base",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_emit_scaling_dp_allreduce_placeholder_requires_metadata_placeholder_semantics",
+      "class": "tests.unit_tests.test_training_scaling_ddp_overlap_finalize_base",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_maybe_add_optimizer_microphase_batch_ids_adds_all_phases",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_optimizer_microphase_cmd_disabled_returns_null_context",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_optimizer_microphase_cmd_invalid_phase_fails_fast",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_optimizer_microphase_cmd_records_phase_order_and_presence",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_trace_optimizer_microphases_default_disabled",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.003"
+    },
+    {
+      "name": "test_trace_optimizer_microphases_enabled",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.003"
+    },
+    {
+      "name": "test_scaling_replay_write_phase_default_pre_optimizer",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.003"
+    },
+    {
+      "name": "test_scaling_replay_write_phase_can_be_post_optimizer",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.003"
+    },
+    {
+      "name": "test_should_defer_scaling_grad_replay_write_behaves_as_expected",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_scaling_align_scheduler_increment_default_disabled",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_scaling_align_scheduler_increment_enabled",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_get_scaling_scheduler_increment_dp_size_switch",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    },
+    {
+      "name": "test_scaling_strict_grad_replay_default_disabled",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_scaling_strict_grad_replay_enabled",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.002"
+    },
+    {
+      "name": "test_should_fail_on_missing_scaling_grad_replay_requires_profile_window",
+      "class": "tests.unit_tests.test_training_optimizer_microphase",
+      "seconds": "0.000"
+    }
+  ],
+  "cloud_junit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_regressions_1112b.xml",
+  "source_job": "exp-1112-192445-539525"
+}

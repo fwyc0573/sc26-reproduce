@@ -1,0 +1,83 @@
+{
+  "host": "gpu-h800-0255.host.platform.shaipower.com",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "executable": "/opt/conda/envs/megatron_env/bin/python",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "cmd_sha256": "75592d4691d7c99f8c8d11dd6eda365697206c9e7a932e289e5c5a9cc92533c3",
+  "imports": {
+    "torch": {
+      "ok": true,
+      "version": "2.1.2",
+      "file": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/torch/__init__.py"
+    },
+    "transformer_engine.pytorch": {
+      "ok": true,
+      "version": null,
+      "file": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/__init__.py"
+    },
+    "apex": {
+      "ok": true,
+      "version": null,
+      "file": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/apex/__init__.py"
+    },
+    "grouped_gemm": {
+      "ok": true,
+      "version": null,
+      "file": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/grouped_gemm/__init__.py"
+    },
+    "pytest": {
+      "ok": true,
+      "version": "8.4.1",
+      "file": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/pytest/__init__.py"
+    },
+    "megatron.training.training": {
+      "ok": true,
+      "version": null,
+      "file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/megatron/training/training.py"
+    }
+  },
+  "tools": {
+    "nvidia-smi": {
+      "path": "/usr/local/nvidia/bin/nvidia-smi",
+      "returncode": 0,
+      "stdout": "GPU 0: NVIDIA H800 (UUID: GPU-9b6a8d12-9750-f3cf-b973-613a4f23df63)\n",
+      "stderr": ""
+    },
+    "nsys": {
+      "path": "/usr/local/bin/nsys",
+      "returncode": 0,
+      "stdout": "NVIDIA Nsight Systems version 2024.4.2.133-244234382004v0\n",
+      "stderr": ""
+    },
+    "ncu": {
+      "path": "/usr/local/cuda/bin/ncu",
+      "returncode": 0,
+      "stdout": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2024 NVIDIA Corporation\nVersion 2024.3.0.0 (build 34567288) (public-release)\n",
+      "stderr": ""
+    },
+    "nvcc": {
+      "path": "/usr/local/cuda/bin/nvcc",
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Mon_Apr__3_17:16:06_PDT_2023\nCuda compilation tools, release 12.1, V12.1.105\nBuild cuda_12.1.r12.1/compiler.32688072_0\n",
+      "stderr": ""
+    }
+  },
+  "packages": {
+    "torch": "2.1.2",
+    "transformer-engine": "1.3.0+5b90b7f",
+    "grouped-gemm": "0.0.1",
+    "apex": "0.1",
+    "pytest": "8.4.1"
+  },
+  "cuda": {
+    "build": "12.1",
+    "available": true,
+    "device_count": 1,
+    "cudnn": 8902,
+    "devices": [
+      "NVIDIA H800"
+    ],
+    "gemm_exact": true
+  },
+  "pass": true
+}

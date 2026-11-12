@@ -1,0 +1,84 @@
+{
+  "name": "exp-1112-192445-539525",
+  "creator": "i-fengyicheng",
+  "status": {
+    "phase": "Succeeded",
+    "reason": "RJobSucceeded",
+    "message": "RJob succeeded",
+    "taskStatuses": {
+      "default": {
+        "succeeded": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "finishTime": "2026-11-12T11:25:48Z",
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replica_status": {
+    "conditions": [
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:24:54Z",
+        "reason": "PodCompleted"
+      },
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:25:47Z",
+        "reason": "PodCompleted"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:25:47Z",
+        "reason": "PodCompleted"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:24:47Z"
+      }
+    ],
+    "hostIP": "10.191.7.12",
+    "podIP": "10.191.7.12",
+    "podIPs": [
+      {
+        "ip": "10.191.7.12"
+      }
+    ],
+    "startTime": "2026-11-12T11:24:54Z",
+    "containerStatuses": [
+      {
+        "name": "default",
+        "state": {
+          "terminated": {
+            "exitCode": 0,
+            "reason": "Completed",
+            "startedAt": "2026-11-12T11:25:37Z",
+            "finishedAt": "2026-11-12T11:25:46Z",
+            "containerID": "containerd://93f99aa87da1cdaedf159ff118d5bbf882d976156ca63fb5e6bfee2ddb204687"
+          }
+        },
+        "lastState": {},
+        "ready": false,
+        "restartCount": 0,
+        "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+        "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "containerID": "containerd://93f99aa87da1cdaedf159ff118d5bbf882d976156ca63fb5e6bfee2ddb204687",
+        "started": false
+      }
+    ],
+    "qosClass": "Guaranteed",
+    "phase": "Succeeded",
+    "nodeName": "gpu-h800-0255.host.platform.shaipower.com",
+    "finishTimestamp": "2026-11-12T11:25:48Z"
+  },
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  }
+}

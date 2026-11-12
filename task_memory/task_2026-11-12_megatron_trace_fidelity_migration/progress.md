@@ -18,7 +18,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. The first 1-H800 probe failed before compute. The interpreter correction is committed in bfb4d6a; corrected probe exp-1112-191356-660772 is submitted, launcher session 67531 alive. CMD controls pass; GPU timing remains unmeasured.
+- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. The first 1-H800 probe failed before compute. The interpreter correction is committed in bfb4d6a; corrected probe exp-1112-191356-660772 passed runtime/GEMM and launcher returned succeeded. Baseline Nsight diagnostic passed; initial high-level suite exposed a DDP mode/control coupling, corrected suite44/44 passed. Dense fit job exp-1112-192850-442534 is active (session40289),4 H800. Model timing remains unmeasured.
 
 ## Actions and Evidence
 
@@ -74,6 +74,16 @@
 44. Resumption checked clean HEAD bfb4d6a and actual task/source artifacts. First-probe collector objects confirm user command exit1 at11:05:42Z followed by critical-task-failed cleanup at11:05:46Z. Both audit reads timed out after45 seconds; existing DeepScan count0. Selected records are runtime_probe_first_rca.json; initiating manual-stop fields remain UNKNOWN. No preemption/OOM cause is inferred.
 45. Submitted corrected probe exp-1112-191356-660772 through the personal local Python RJobBackend, same pinned image/NFS source,1 H800/codesign. Hypothesis before submission: image-prescribed /opt/conda/envs/megatron_env/bin/python supplies baseline imports and GPU GEMM; success requires business report and terminal evidence, not placement alone. Launcher session67531 remains alive; original outputs are preserved.
 
+46. Corrected runtime probe PASS: Python3.9.18 at the prescribed interpreter, Torch2.1.2+CUDA12.1, TE1.3.0+5b90b7f, apex0.1, grouped_gemm0.0.1, pytest8.4.1, and current training imports succeeded. One H800 visible; GPU GEMM exact. Launcher returned succeeded and exited0. See runtime_probe_megatron_env.json and runtime_submission_megatron_env.json. No worker dependencies were installed; NCU version mismatch remains a qualification limit.
+47. Prepared the minimum P3 independent-oracle diagnostic and pending higher-level suite. CPU AST/--help and personal submitter dry-run passed. Submitted1-H800/codesign job exp-1112-192021-838996 from the same NFS source; session55887 alive. Pre-run hypothesis: launch-correlation records should recover all54 intentional compute kernels across two streams and three phases, including GPU execution after host NVTX ends; export schema and any omissions will determine the parser change. This diagnostic is not model timing acceptance.
+
+48. Initial high-level image suite:1 failed/36 passed. Failure is actual Bucket behavior: when CMD is inactive, start_grad_sync loses the fake execution mode and attempts real all_reduce. Fixed the cause using the existing independent fake-profile sign; trace eligibility reuses CMD's timing predicate. Both fake all-reduce/reduce-scatter and off/warmup/NVTX states are covered. Initial failure evidence and audit40s timeouts retained in baseline_oracle_1112a_rca.json.
+49. Affected suite job exp-1112-192445-539525:44 passed,0 errors/failures/skips,6.845s. Same image/interpreter/source; creator/NFS/GPU terminal evidence in baseline_regressions_1112b_status.json, JUnit selected result in baseline_regressions_1112b_result.json. Platform/replica Succeeded, container exit0/restart0. Refined the off/NVTX test flags afterward to mirror argparse's do_trace/trace_ddp constraint; dense fit reruns that module before training.
+50. Actual Nsight schema/projection shows54 intentional kernels uniquely launch-correlated across streams7/13 and3 phases;6 outlive host CMD. Existing host clipping records0.385458/0.374856/0.350954ms versus actual per-phase unions5.232710/5.208008/5.207110ms. These are artificial asynchronous diagnostics, not Megatron bias. Independent whole-step union15.354136ms differs from kernel/phase sum15.647828ms; preserve that distinction.
+51. Added task-specific analyze_nsys_launches.py, reusing existing labels/union logic and explicit phase provenance, complete intervals and missing/ambiguous correlation rejection. Retained12,864-byte selected actual fixture. CPU replay regression3/3 PASS (Python3.10.6/pytest8.3.5); committed oracle/probe/fixture/result as7dda402. No kernel-name-only communication oracle, timing rescale, or simulator format change.
+52. Submitted dense fit/protocol job exp-1112-192850-442534,4 H800/codesign,32CPU/256GB, same company image and local NFS source. Native PP2/DP2 with4 microbatches and fake rank0 execute2 training/one warmup+one fake profile iteration respectively, with timing disabled and overlap off. This qualifies fit/control/execution, not the5/10/3 timing protocol. Creator/source/node0083 verified; ContainerCreating snapshot; launcher40289 alive. Durable logs/replay under cloud old_dense_fit_1112a/. Test command vectors and CPU dry-run retained.
+53. Scoped persistent target prerequisite check found CPU-host CPython3.12.13 at /data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin/python. Existing miles-agent-opd-cpu has Torch2.11.0/packaging25.0/numpy2.2.6/pytest9.1.1 but no TE/native extension. These are metadata observations only, not a selected/qualified Megatron runtime; no unrelated env was changed. Target runtime preparation remains necessary.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -83,7 +93,7 @@
 
 ## Next Actions
 
-1. P3: qualify the corrected probe's interpreter/imports/GPU/source/output/terminal state; retain audit-query limitations separately.
+1. P3: inspect dense fit/protocol outputs and terminal state; affected scaling fixture reruns first. Preserve all original oracle/failed-suite evidence.
 2. P3: run higher-level checks, then old matched measurements and independent Nsight accounting; qualify work counts/replay/routing before acceptance.
 3. P4 -> P5b -> P6B: correct demonstrated causes, migrate, and verify B; A resources remain subsequent work.
 
@@ -95,7 +105,7 @@
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 独立分支/source/image 身份已记录。 |
 | P2 决策与具体方案 | PASS | Q1–Q6及进入实施均已确认。 |
-| P3 旧实现测量和 RCA | TODO | 控制修复27项通过；首次probe失败，修正版待验证。 |
+| P3 旧实现测量和 RCA | TODO | Runtime/GEMM、44项高层回归及3项实际trace回放通过；dense fit及matched测量未完成。 |
 | P4 修正已证实偏差 | TODO | GPU性能偏差尚未测量。 |
 | P5a 目标兼容性分析 | PASS | b5cb4af映射及30项rank-group结构对比通过。 |
 | P5b 迁移实现 | TODO | P3/P4完成后实施。 |
@@ -106,38 +116,34 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** P5a完成/b5cb4af至续接｜**当前前沿：** P3
+**检测窗口：** runtime通过至7dda402/高层回归通过｜**当前前沿：** P3旧版模型工作量核对和matched测量
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | interpreter修复解除P3实际runtime前提；probe未扩大。 |
-| D2 细节反复重试 | CLEAR | 只发生一次probe失败；修正版检验已有setup脚本规定的解释器。 |
+| D1 工具打磨 | CLEAR | 独立oracle暴露实际裁剪遗漏并已有54-kernel合格证据；已转向dense fit，不再重复profile。 |
+| D2 细节反复重试 | CLEAR | 一次高层失败定位到fake模式依赖活跃CMD；一次原因修正后44项通过。 |
 | D3 支线问题修补 | CLEAR | exact-job RCA和runtime直接服务P3。 |
-| D4 可并行任务停滞 | CLEAR | P5a已完成；其余实现依赖测量，未另占资源。 |
+| D4 可并行任务停滞 | CLEAR | 等待GPU时完成oracle回放/target环境前提检查；B资源按实际需要4卡。 |
 | D5 超范围镀金 | CLEAR | bfb4d6a只修正launcher解释器。 |
 | D6 分析空转 | CLEAR | RCA形成明确修复并已提交修正版probe。 |
 | D7 路线违背 | CLEAR | B先于A，当前只申请1卡，保留原始失败。 |
 
-**文档检查：** S5：requirements.md当前事实仍称未提交GPU且协议未定，progress.md下一步仍列已完成的控制修复，并把首次probe描述为拉镜像；本次同步事实。S1/S2/S3/S4/S6未发现明显缺陷。
-**归因：** 无执行偏离；S5为续接时的状态同步缺陷。
+**文档检查：** S1–S6均未发现明显缺陷；续接发现的S5已在a84b82d同步。
+**归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** B：更新状态记录，任务范围与验收不变。
-
-**文档更新（先执行）：**
-1. requirements.md当前权限/状态：记录首次失败与修正版提交，移除协议待定文字（可直接执行，已执行）。
-2. progress.md当前状态/下一步/checkpoint：以bfb4d6a和RCA终态替换旧描述（可直接执行，已执行）。
+**分支：** A：spec/plan合理，无需改动范围或验收。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：核验唯一修正版probe → 完成标志：解释器/imports/GEMM/source/业务产物及终态证据齐全。
+1. P3：核验dense fit/实际模型工作量 → 完成标志：配置、操作次数、输入/路由/optimizer状态与真实rank对齐，全部业务产物和终态齐全。
 2. P3：高层测试及matched baseline → 完成标志：工作量与独立oracle合格，原始耗时/误差/RCA可复现。
 3. P4 -> P5b -> P6B：修正后迁移验证 → 完成标志：B各rank/phase及step阈值与功能回归通过。
 
 ## 4. 最值得关注的 3 点
 
-1. 首次probe是launcher解释器错误；GPUcompute/step精度仍未知。
+1. Runtime/高层控制/异步oracle已建立；人工诊断的92–93%裁剪误差不能当作模型误差。
 2. 两项audit超时不阻塞已确认的应用失败修复；保留coverage限制，避免无限查询。
-3. Fake工作次数/输入/routing与独立Nsight归属仍须核对；不把CPU结构通过当作精度通过。
+3. Dense fit正在4卡上准备；正式模型全部kernel归属、工作量匹配、5/10/3与扰动检查仍未完成。

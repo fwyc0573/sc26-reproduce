@@ -48,8 +48,8 @@ Observed cause: the new launcher selected conda base. `SC26-AE/setup-gpu.sh:16` 
 
 Evidence: `runtime_probe.json`, `runtime_probe_first_rca.json`; raw collector directory `/data/ycfeng/tmp/megatron-runtime-probe-rca-1112a/`. Live/historical job and replica events and incident logs were readable; existing DeepScan query returned zero flows. All-operation RJob and replica audit reads each timed out after 45 seconds. Initiating manual-stop actor/reason/request time are UNKNOWN. The observed application exit establishes this failure without inferring preemption, eviction, OOM, or an external initiating stop from cleanup fields.
 
-## Corrected Probe — Pending
+## Corrected Probe — PASS
 
-Job `exp-1112-191356-660772`, replica suffix `cfcd2084`, launcher session 67531. Same resource shape, image, and local mount. Worker command now selects `/opt/conda/envs/megatron_env/bin/python` and writes distinct `runtime_probe_megatron_env.json` / `runtime_submission_megatron_env.json` outputs. Creator/NFS verified; current recorded platform state Starting. Imports/GEMM/business outputs/terminal state await execution.
+Job `exp-1112-191356-660772`, replica suffix `cfcd2084`, launcher session 67531. Same resource shape, image, and local mount. Worker command now selects `/opt/conda/envs/megatron_env/bin/python` and writes distinct `runtime_probe_megatron_env.json` / `runtime_submission_megatron_env.json` outputs. Creator/NFS verified. Python3.9.18, Torch2.1.2 with CUDA12.1, TE1.3.0+5b90b7f, apex0.1, grouped_gemm0.0.1, pytest8.4.1, and current training imports succeeded. One H800 visible; GEMM exact. Business marker BASELINE_RUNTIME_PROBE_PASS; launcher final_status succeeded and exit0. Exact API/container terminal evidence is retained in runtime_megatron_env_status.json. No worker installation or image substitution was needed.
 
 Host launch log: `/data/ycfeng/tmp/megatron-runtime-probe-megatron-env-launch.log`. Cloud report destination: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/runtime_probe_megatron_env.json`.

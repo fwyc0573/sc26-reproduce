@@ -1,0 +1,160 @@
+{
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "executable": "/opt/conda/envs/megatron_env/bin/python",
+  "commands": [
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+        "tests/unit_tests/distributed/test_ddp_overlap_trace.py",
+        "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
+        "tests/unit_tests/test_training_scaling_ddp_overlap_finalize_base.py",
+        "tests/unit_tests/test_training_optimizer_microphase.py"
+      ],
+      "returncode": 1,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/regressions.log"
+    },
+    {
+      "command": [
+        "nsys",
+        "profile",
+        "--force-overwrite=false",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/oracle",
+        "/opt/conda/envs/megatron_env/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/nsys_oracle_probe.py",
+        "--matrix-size",
+        "1024",
+        "--launches",
+        "16",
+        "--sleep-cycles",
+        "10000000",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/workload.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/profile.log"
+    },
+    {
+      "command": [
+        "nsys",
+        "export",
+        "--type=sqlite",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/oracle.sqlite",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/oracle.nsys-rep"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/export.log"
+    }
+  ],
+  "schema": {
+    "NVTX_EVENTS": {
+      "columns": [
+        "start",
+        "end",
+        "eventType",
+        "rangeId",
+        "category",
+        "color",
+        "text",
+        "globalTid",
+        "endGlobalTid",
+        "textId",
+        "domainId",
+        "uint64Value",
+        "int64Value",
+        "doubleValue",
+        "uint32Value",
+        "int32Value",
+        "floatValue",
+        "jsonTextId",
+        "jsonText"
+      ],
+      "count": 7,
+      "projection": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/NVTX_EVENTS.json"
+    },
+    "CUPTI_ACTIVITY_KIND_RUNTIME": {
+      "columns": [
+        "start",
+        "end",
+        "eventClass",
+        "globalTid",
+        "correlationId",
+        "nameId",
+        "returnValue",
+        "callchainId"
+      ],
+      "count": 1012,
+      "projection": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/CUPTI_ACTIVITY_KIND_RUNTIME.json"
+    },
+    "CUPTI_ACTIVITY_KIND_KERNEL": {
+      "columns": [
+        "start",
+        "end",
+        "deviceId",
+        "contextId",
+        "greenContextId",
+        "streamId",
+        "correlationId",
+        "globalPid",
+        "demangledName",
+        "shortName",
+        "mangledName",
+        "launchType",
+        "cacheConfig",
+        "registersPerThread",
+        "gridX",
+        "gridY",
+        "gridZ",
+        "blockX",
+        "blockY",
+        "blockZ",
+        "staticSharedMemory",
+        "dynamicSharedMemory",
+        "localMemoryPerThread",
+        "localMemoryTotal",
+        "gridId",
+        "sharedMemoryExecuted",
+        "graphNodeId",
+        "sharedMemoryLimitConfig"
+      ],
+      "count": 63,
+      "projection": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/CUPTI_ACTIVITY_KIND_KERNEL.json"
+    },
+    "StringIds": {
+      "columns": [
+        "id",
+        "value"
+      ],
+      "count": 102,
+      "projection": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/StringIds.json"
+    }
+  },
+  "sqlite": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/baseline_oracle_1112a/oracle.sqlite",
+  "workload": {
+    "scope": "Asynchronous attribution diagnostic; not a model accuracy result.",
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "executable": "/opt/conda/envs/megatron_env/bin/python",
+    "torch": "2.1.2",
+    "cuda": "12.1",
+    "device": "NVIDIA H800",
+    "matrix_size": 1024,
+    "launches_per_phase": 18,
+    "sleep_cycles": 10000000,
+    "phases": [
+      "forward_step",
+      "backward_step",
+      "optimizer_step"
+    ],
+    "trace_records": {},
+    "current_cmd_cleared": true,
+    "outputs_exact": true
+  },
+  "regressions_pass": false,
+  "nsys_export_pass": true
+}
