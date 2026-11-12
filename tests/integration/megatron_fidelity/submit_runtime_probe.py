@@ -13,10 +13,10 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
-    output = root / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/runtime_probe.json"
-    cloud_output = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/runtime_probe.json")
+    output = root / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/runtime_probe_megatron_env.json"
+    cloud_output = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/runtime_probe_megatron_env.json")
     command = shlex.join([
-        "python", "-u", str(root / "tests/integration/megatron_fidelity/runtime_probe.py"),
+        "/opt/conda/envs/megatron_env/bin/python", "-u", str(root / "tests/integration/megatron_fidelity/runtime_probe.py"),
         "--output", str(output), "--cloud-output", str(cloud_output),
     ])
     from steptron.exp.base_exp import ResourceConfig
@@ -47,7 +47,7 @@ def main():
     os.environ["EXP_ID"] = "megatron-fidelity-runtime-probe"
     workers = spawn_tasks(cfg, command=command, charged_group="codesign", use_image=True, code_mount_point=str(root))
     evidence.update(name=workers.rjob.meta.name, final_status=workers.poll())
-    (output.parent / "runtime_submission.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    (output.parent / "runtime_submission_megatron_env.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print(json.dumps(evidence, indent=2), flush=True)
 
 

@@ -1,0 +1,68 @@
+{
+  "host": "gpu-h800-0162.host.platform.shaipower.com",
+  "python": "3.9.18 (main, Sep 11 2023, 13:41:44) \n[GCC 11.2.0]",
+  "executable": "/opt/conda/bin/python",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "cmd_sha256": "75592d4691d7c99f8c8d11dd6eda365697206c9e7a932e289e5c5a9cc92533c3",
+  "imports": {
+    "torch": {
+      "ok": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 39, in main\n    module = importlib.import_module(name)\n  File \"/opt/conda/lib/python3.9/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 984, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'torch'\n"
+    },
+    "transformer_engine.pytorch": {
+      "ok": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 39, in main\n    module = importlib.import_module(name)\n  File \"/opt/conda/lib/python3.9/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 972, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 984, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'transformer_engine'\n"
+    },
+    "apex": {
+      "ok": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 39, in main\n    module = importlib.import_module(name)\n  File \"/opt/conda/lib/python3.9/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 984, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'apex'\n"
+    },
+    "grouped_gemm": {
+      "ok": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 39, in main\n    module = importlib.import_module(name)\n  File \"/opt/conda/lib/python3.9/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 984, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'grouped_gemm'\n"
+    },
+    "pytest": {
+      "ok": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 39, in main\n    module = importlib.import_module(name)\n  File \"/opt/conda/lib/python3.9/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 984, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'pytest'\n"
+    },
+    "megatron.training.training": {
+      "ok": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 39, in main\n    module = importlib.import_module(name)\n  File \"/opt/conda/lib/python3.9/importlib/__init__.py\", line 127, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 972, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1030, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1007, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 986, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 680, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/megatron/training/__init__.py\", line 3, in <module>\n    import torch\nModuleNotFoundError: No module named 'torch'\n"
+    }
+  },
+  "tools": {
+    "nvidia-smi": {
+      "path": "/usr/local/nvidia/bin/nvidia-smi",
+      "returncode": 0,
+      "stdout": "GPU 0: NVIDIA H800 (UUID: GPU-94c2ba7f-26a5-cbba-7d77-aebc9ae2a037)\n",
+      "stderr": ""
+    },
+    "nsys": {
+      "path": "/usr/local/bin/nsys",
+      "returncode": 0,
+      "stdout": "NVIDIA Nsight Systems version 2024.4.2.133-244234382004v0\n",
+      "stderr": ""
+    },
+    "ncu": {
+      "path": "/usr/local/cuda/bin/ncu",
+      "returncode": 0,
+      "stdout": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2024 NVIDIA Corporation\nVersion 2024.3.0.0 (build 34567288) (public-release)\n",
+      "stderr": ""
+    },
+    "nvcc": {
+      "path": "/usr/local/cuda/bin/nvcc",
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Mon_Apr__3_17:16:06_PDT_2023\nCuda compilation tools, release 12.1, V12.1.105\nBuild cuda_12.1.r12.1/compiler.32688072_0\n",
+      "stderr": ""
+    }
+  },
+  "packages": {
+    "torch": null,
+    "transformer-engine": null,
+    "grouped-gemm": null,
+    "apex": null,
+    "pytest": null
+  },
+  "cuda_error": "Traceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/runtime_probe.py\", line 57, in main\n    import torch\nModuleNotFoundError: No module named 'torch'\n",
+  "pass": false
+}

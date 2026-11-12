@@ -17,7 +17,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. One1-H800 baseline runtime probe is Starting while pulling the fixed company image; CMD controls pass, higher-level runtime checks remain pending.
+- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. The first1-H800 runtime probe Failed: launcher selected conda base, which lacks Torch. The repository explicitly fixes /opt/conda/envs/megatron_env/bin/python; correct that selection before another probe. CMD controls pass; GPU timing remains unmeasured.
 
 ## Actions and Evidence
 
@@ -66,6 +66,9 @@
 39. Downloaded the fixed official target archive, recorded SHA256 and excluded symlinks in target_source.json. Initial extraction stopped on a skill symlink; scoped repeated extraction excluded links and preserved library/training files. No source replacement in the development repository.
 40. P5a completed source/API/dependency/execution mapping in target_compatibility.md and target_api_map.json. Read target's AGENTS and relevant build/dependency/testing skills as required context; company's authorized platform/runtime rules remain controlling. Exact old upstream ancestry cannot be inferred from this repository's root snapshot or declared0.7.0rc0; recorded UNKNOWN, not an assumed release commit.
 41. Compared unchanged target RankGenerator AST with existing sim initializer. All30 ordered group comparisons PASS across3 B and2 full fake topologies. Retained reusable experiment under tests/integration/megatron_fidelity/target_rank_groups.py and results/report. This verifies group structure, not CUDA/process-group injection or timing. Required new seams include config container, explicit group collection, DDP bucket groups and MoE probability all-to-all.
+
+42. First probe completed with business marker BASELINE_RUNTIME_PROBE_FAIL and container ExitCode1; exact platform/replica Failed. Runtime report shows H800, CUDA12.1.105, NSys2024.4.2.133, NCU2024.3.0.0, source mount and Python3.9.18. Torch/TE/apex/grouped_gemm/pytest absent from selected /opt/conda/bin/python. No GPU compute measurement ran.
+43. RCA source evidence: SC26-AE/setup-gpu.sh:16 explicitly fixes /opt/conda/envs/megatron_env/bin/python. The new launcher incorrectly used PATH python (conda base), an agent implementation error. Changed only the host submitter to the existing absolute interpreter; retain original runtime_probe.json and give corrected probe its own output path. No worker dependency install or image change. Failure evidence collector invoked for exact job/replica11:01–11:12Z; inspect coverage before final RCA archive.
 
 ## Investigation Command Issues
 
