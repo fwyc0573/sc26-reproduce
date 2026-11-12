@@ -1,0 +1,16 @@
+{
+  "name": "exp-1113-001906-468817",
+  "creator": "i-fengyicheng",
+  "charged_group": "codesign",
+  "source_commit": "16be34d",
+  "gpu": 4,
+  "cpu": 32,
+  "mem_gb": 256,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  },
+  "strict_dependency": "exp-1112-230128-180401",
+  "launcher_session": 26624,
+  "submitted_at_hkt": "2026-11-13T00:19:06+08:00"
+}

@@ -1,0 +1,112 @@
+"""Export completed native controls and retain launch-based compute qualification."""
+
+import argparse
+import json
+from pathlib import Path
+from statistics import median
+import sqlite3
+import subprocess
+import sys
+
+from analyze_nsys_launches import analyze, summarize
+
+
+PHASE_OPERATIONS = {
+    "forward": {"get_batch", "forward_step", "loss_func"},
+    "backward": {"backward_step", "dp_allreduce", "ep_allreduce"},
+    "optimizer": {"optimizer_step"},
+}
+
+
+def summarize_steps(analysis, warmup_steps, measured_steps):
+    """Preserve every step and refuse to qualify incomplete launch attribution."""
+    results = []
+    for step in analysis["steps"]:
+        fields = dict(part.split("=", 1) for part in step["label"].split("|")[1:])
+        ordinal = int(fields["sample"])
+        phase_operations = set().union(*PHASE_OPERATIONS.values())
+        unclassified_compute = [row for row in step["activities"]
+            if row["kind"] == "compute" and row["op"] not in phase_operations]
+        results.append({
+            "rank": int(fields["rank"]), "ordinal": ordinal,
+            "measured": ordinal >= warmup_steps, "host_ms": step["host_ms"],
+            "compute": step["compute"], "communication": step["communication"],
+            "phases": {phase: summarize([row for row in step["activities"]
+                if row["kind"] == "compute" and row["op"] in operations])
+                for phase, operations in PHASE_OPERATIONS.items()},
+            "unknown_activity_count": len(step["unknown_activities"]),
+            "unknown_kernel_count": len(step["unknown_kernels"]),
+            "unknown_activity_examples": step["unknown_activities"][:8],
+            "unclassified_compute_count": len(unclassified_compute),
+            "unclassified_compute_examples": unclassified_compute[:8],
+            "qualified": step["qualified"] and not unclassified_compute,
+        })
+    expected = {(rank, ordinal) for rank in range(4)
+                for ordinal in range(warmup_steps + measured_steps)}
+    identities = [(step["rank"], step["ordinal"]) for step in results]
+    complete = len(identities) == len(set(identities)) and set(identities) == expected
+    qualified = complete and all(step["qualified"] for step in results if step["measured"])
+    ranks = []
+    for rank in range(4):
+        samples = sorted((step for step in results if step["rank"] == rank and step["measured"]),
+                         key=lambda step: step["ordinal"])
+        ranks.append({"rank": rank, "samples": samples,
+            "compute_active_median_ms": median(step["compute"]["active_ms"] for step in samples)
+                if samples else None,
+            "phase_active_medians_ms": {phase: median(step["phases"][phase]["active_ms"]
+                for step in samples) if samples else None for phase in PHASE_OPERATIONS}})
+    return {"complete_steps": complete, "qualified_compute": qualified, "ranks": ranks,
+            "orphan_correlation_count": len(analysis["orphan_correlations"]),
+            "scope": "Native launch attribution only; unknown work prevents compute acceptance."}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cloud-directory", type=Path, required=True)
+    parser.add_argument("--local-report", type=Path, required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    options = parser.parse_args()
+    cloud = options.cloud_directory.resolve()
+    cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    commands = []
+    for repetition in range(3):
+        tag = f"repetition{repetition}_nvtx"
+        commands.append({"tag": tag, "command": ["nsys", "export", "--type=sqlite",
+            "--output=" + str(cloud / (tag + ".sqlite")), str(cloud / (tag + ".nsys-rep"))]})
+    if options.dry_run:
+        print(json.dumps({"commands": commands}, indent=2))
+        return 0
+    native = json.loads((cloud / "native_controls.json").read_text())
+    if not native.get("execution_completed") or native["repetitions"] != 3:
+        raise ValueError("Native controls must complete the accepted three repetitions before analysis")
+    report = {"scope": "Native Nsight attribution; matched fake and simulator accuracy remain pending.",
+              "source": str(Path(__file__).resolve()), "python": sys.version,
+              "native_controls": str(cloud / "native_controls.json"), "commands": commands,
+              "repetitions": []}
+    for item in commands:
+        tag = item["tag"]
+        with (cloud / (tag + "_export.log")).open("x") as output:
+            result = subprocess.run(item["command"], stdout=output, stderr=subprocess.STDOUT)
+        item["returncode"] = result.returncode
+        if result.returncode:
+            raise RuntimeError(f"Nsight export failed for {tag}: exit {result.returncode}")
+        database = cloud / (tag + ".sqlite")
+        with sqlite3.connect("file:" + str(database) + "?mode=ro", uri=True) as connection:
+            analysis = analyze(connection, "dense_native_sample")
+        raw = cloud / (tag + "_launches.json")
+        with raw.open("x") as output:
+            json.dump(analysis, output)
+        summary = summarize_steps(analysis, native["warmup_steps"], native["measured_steps"])
+        report["repetitions"].append(dict(summary, tag=tag, sqlite=str(database), launches=str(raw)))
+    report["execution_completed"] = True
+    report["qualified_compute"] = all(row["qualified_compute"] for row in report["repetitions"])
+    for path in (cloud / "native_compute.json", options.local_report):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x") as output:
+            output.write(json.dumps(report, indent=2) + "\n")
+    print("DENSE_NATIVE_COMPUTE_ANALYSIS_COMPLETED", "qualified=" + str(report["qualified_compute"]), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,18 @@
+{
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "checks": {
+    "python39_ast": true,
+    "all_rank_complete_union_vs_phase_sum": true,
+    "missing_rank_step_rejected": true,
+    "duplicate_step_rejected": true,
+    "unknown_activity_rejected": true,
+    "unclassified_compute_rejected": true
+  },
+  "expected_compute_union_ms": 6,
+  "expected_phase_ms": {
+    "forward": 4,
+    "backward": 2,
+    "optimizer": 1
+  },
+  "scope": "CPU analysis aggregation and qualification only; GPU attribution pending."
+}

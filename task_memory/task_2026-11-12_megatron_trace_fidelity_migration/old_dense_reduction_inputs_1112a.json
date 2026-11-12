@@ -287,7 +287,9 @@
         "--optimizer-state-fingerprints",
         "--native-reduction-input-directory",
         "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/native_reduction_inputs"
-      ]
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/fake_rank1.log"
     },
     {
       "stage": "fake_rank2",
@@ -388,7 +390,9 @@
         "--optimizer-state-fingerprints",
         "--native-reduction-input-directory",
         "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/native_reduction_inputs"
-      ]
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/fake_rank2.log"
     },
     {
       "stage": "fake_rank3",
@@ -489,10 +493,212 @@
         "--optimizer-state-fingerprints",
         "--native-reduction-input-directory",
         "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/native_reduction_inputs"
-      ]
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a/fake_rank3.log"
     }
   ],
   "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
   "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
-  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-4fd040ef-1544-0511-5a6d-20740d60e8cf)\nGPU 1: NVIDIA H800 (UUID: GPU-68bac969-9c44-80bd-5a37-3d1a7aa7e6e3)\nGPU 2: NVIDIA H800 (UUID: GPU-6bce2025-88bd-7240-0b32-09473a9f2bca)\nGPU 3: NVIDIA H800 (UUID: GPU-3e1bf6ce-2b06-53cc-5c13-bdd4f87ff8e9)\n"
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-4fd040ef-1544-0511-5a6d-20740d60e8cf)\nGPU 1: NVIDIA H800 (UUID: GPU-68bac969-9c44-80bd-5a37-3d1a7aa7e6e3)\nGPU 2: NVIDIA H800 (UUID: GPU-6bce2025-88bd-7240-0b32-09473a9f2bca)\nGPU 3: NVIDIA H800 (UUID: GPU-3e1bf6ce-2b06-53cc-5c13-bdd4f87ff8e9)\n",
+  "execution_completed": true,
+  "state_comparisons": [
+    {
+      "rank": 0,
+      "native_completed": true,
+      "fake_completed": true,
+      "rank_matches": true,
+      "complete_steps": true,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        },
+        {
+          "step": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        }
+      ],
+      "exact": true,
+      "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+    },
+    {
+      "rank": 1,
+      "native_completed": true,
+      "fake_completed": true,
+      "rank_matches": true,
+      "complete_steps": true,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        },
+        {
+          "step": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        }
+      ],
+      "exact": true,
+      "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+    },
+    {
+      "rank": 2,
+      "native_completed": true,
+      "fake_completed": true,
+      "rank_matches": true,
+      "complete_steps": true,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        },
+        {
+          "step": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        }
+      ],
+      "exact": true,
+      "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+    },
+    {
+      "rank": 3,
+      "native_completed": true,
+      "fake_completed": true,
+      "rank_matches": true,
+      "complete_steps": true,
+      "steps": [
+        {
+          "step": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        },
+        {
+          "step": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "batches": true,
+            "pipeline": true,
+            "pre_dp_grads": true,
+            "post_dp_grads": true,
+            "grads_before_optimizer": true,
+            "optimizer_state": true,
+            "model_weights_after_optimizer": true,
+            "scheduler_before_step": true,
+            "optimizer_scalars": true,
+            "successful_finite_update": true,
+            "strict_collective_replay": true
+          },
+          "exact": true
+        }
+      ],
+      "exact": true,
+      "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+    }
+  ],
+  "state_exact": true
 }

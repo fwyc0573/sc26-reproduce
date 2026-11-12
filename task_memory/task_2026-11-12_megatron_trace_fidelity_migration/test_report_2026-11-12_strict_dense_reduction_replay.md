@@ -6,7 +6,7 @@
 | --- | --- |
 | 2026-11-12 | Verified exact local-plus-remote reduction replay, native capture boundary selection, full-state comparison rejection and five-command dry-run. |
 | 2026-11-12 | Verified completed native capture and fake rank0 two-step local/reduced operands and full numerical state equality; other ranks remain running/pending. |
-| 2026-11-13 | Verified fake ranks1 and2 with the unchanged full-state comparator; rank3 and the platform terminal verdict remain pending. |
+| 2026-11-13 | Verified all four fake ranks, all32 collectives and8/8 rank-steps; platform/replica Succeeded and container/launcher exit0. |
 
 ## Problem and implementation
 
@@ -64,3 +64,11 @@ This first-rank result establishes exact numerical qualification only for Dense 
 The existing strict job completed fake ranks1 and2 with returncode0. Bounded personal-cloud reads retained their exact native/fake/replay JSON inputs in `/data/ycfeng/tmp/megatron-next-fake-state-inputs.json`. The unchanged `compare_dense_state.compare_state` reported all thirteen required checks true on both steps for both ranks: forward/backward counts, batches, pipeline, pre-DP/post-DP/pre-optimizer gradients, full optimizer/model/scheduler state, optimizer scalar behavior, successful finite updates and strict collectives. Selected results: `old_dense_reduction_ranks1_2_state_result.json`.
 
 Exact command: the Python3.12.13 comparator command from the first-rank check above, using the new input array and calling `compare_state(row['native'], row['fake'], row['replay'])` for ranks1 and2. Expected each result `exact=True`; actual2/2 ranks and4/4 rank-steps exact: **PASS**. The result covers Dense TP1/PP2/DP2 with overlap off and the retained two steps only. Total verified progress is6/8 rank-steps including rank0. Rank3 has completed its first optimizer step but no completed audit exists yet. Timing, Nsight perturbation, Qwen, overlap and migration remain unverified. The exact job remains Running, launcher25334/conditional launcher26624 remain alive; no duplicate submission was made.
+
+## Final all-rank result on November 13
+
+Strict job `exp-1112-230128-180401` completed with native plus fake ranks0/1/2/3 all returning0. The driver used the unchanged full-state comparator on each completed rank and reported `execution_completed=True`, `state_exact=True`: **4/4 ranks,8/8 rank-steps and104/104 required checks PASS**. All32 collective replays verified local inputs before mutation and reduced outputs afterward. For each rank and step, the native and fake gradient norms match588.0741077874454 /587.8770332731157, absolute and relative error0. FP32 main weights, Adam moments, model weights, scheduler and optimizer scalars all agree exactly.
+
+Personal local Python inspection confirms platform and replica Succeeded on gpu-h800-0566, container Completed exit0/restart0, finished at2026-11-12T16:18:46Z (November13,00:18:46HKT). Launcher25334 exited0. Native measurement launcher26624 checked full state_exact and released containers, then submitted `exp-1113-001906-468817` with4H800/codesign at00:19:06HKT. It remains alive. There was no duplicate or overlapping state/timing submission.
+
+Selected completed evidence: `old_dense_reduction_all_rank_state_result.json`, full driver report `old_dense_reduction_inputs_1112a.json`, submission and status JSONs. Large operands/full audits remain in the same personal cloud directory. Read commands are the bounded personal-cloud JSON query described above and `/data/ycfeng/tmp/megatron-inspect-strict-native-controls.py` with personal Python RJobClient initialized by the authoritative runbook. Complete numerical state equality is established for the retained two-step Dense overlap-off case only. Formal timing, profiler uncertainty, Qwen, overlap and target migration remain pending.
