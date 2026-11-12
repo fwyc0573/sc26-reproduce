@@ -1,0 +1,172 @@
+{
+  "scope": "Native state and archive-structure qualification; not fake/timing acceptance or complete payload CRC validation.",
+  "pass": true,
+  "snapshot_count": 8,
+  "snapshot_bytes": 54984766824,
+  "ranks": [
+    {
+      "rank": 0,
+      "steps": [
+        {
+          "step": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 194,
+          "snapshot_bytes": 6881476134,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 194,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 0,
+          "norm": 588.0741077874454,
+          "expected_norm": 588.0741077874454,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 285845.9375,
+          "remote_norm_square": 59985.20703125,
+          "fp32_sum": 345831.15625
+        },
+        {
+          "step": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 194,
+          "snapshot_bytes": 6881476134,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 194,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 8,
+          "norm": 587.8770332731157,
+          "expected_norm": 587.8770332731157,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 286235.125,
+          "remote_norm_square": 59364.28515625,
+          "fp32_sum": 345599.40625
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "steps": [
+        {
+          "step": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 194,
+          "snapshot_bytes": 6881476134,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 194,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 0,
+          "norm": 588.0741077874454,
+          "expected_norm": 588.0741077874454,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 285845.9375,
+          "remote_norm_square": 59985.20703125,
+          "fp32_sum": 345831.15625
+        },
+        {
+          "step": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 194,
+          "snapshot_bytes": 6881476134,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 194,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 8,
+          "norm": 587.8770332731157,
+          "expected_norm": 587.8770332731157,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 286235.125,
+          "remote_norm_square": 59364.28515625,
+          "fp32_sum": 345599.40625
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "steps": [
+        {
+          "step": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 195,
+          "snapshot_bytes": 6864715572,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 195,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 0,
+          "norm": 588.0741077874454,
+          "expected_norm": 588.0741077874454,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 59985.20703125,
+          "remote_norm_square": 285845.9375,
+          "fp32_sum": 345831.15625
+        },
+        {
+          "step": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 195,
+          "snapshot_bytes": 6864715572,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 195,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 8,
+          "norm": 587.8770332731157,
+          "expected_norm": 587.8770332731157,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 59364.28515625,
+          "remote_norm_square": 286235.125,
+          "fp32_sum": 345599.40625
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "steps": [
+        {
+          "step": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 195,
+          "snapshot_bytes": 6864715572,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 195,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 0,
+          "norm": 588.0741077874454,
+          "expected_norm": 588.0741077874454,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 59985.20703125,
+          "remote_norm_square": 285845.9375,
+          "fp32_sum": 345831.15625
+        },
+        {
+          "step": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "parameter_count": 195,
+          "snapshot_bytes": 6864715572,
+          "snapshot_archive_structure": "PASS",
+          "optimizer_state_parameters": 195,
+          "fp32_main_and_adam_moments": "PASS",
+          "scheduler_num_steps": 8,
+          "norm": 587.8770332731157,
+          "expected_norm": 587.8770332731157,
+          "norm_absolute_error": 0.0,
+          "norm_relative_error": 0.0,
+          "local_norm_square": 59364.28515625,
+          "remote_norm_square": 286235.125,
+          "fp32_sum": 345599.40625
+        }
+      ]
+    }
+  ]
+}

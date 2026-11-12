@@ -21,7 +21,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 is Running on gpu-h800-0535; launcher62712 remains alive. Strict reduction/state experiment exp-1112-230128-180401 was submitted at23:01:28HKT with launcher25334; native initialization is visible in its cloud log. Both use four H800/codesign GPUs, total8≤8; creators/local NFS sources verified. Original state step0 snapshots exist but are not yet validated; full state results remain pending. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 completed Succeeded with container exit0/restart0 and launcher62712 exit0. All four ranks/two steps completed4F/4B, finite successful updates and identical correct model norms588.0741077874454/587.8770332731157; eight cloud snapshots and FP32 main/Adam state metadata are qualified. Strict reduction/state experiment exp-1112-230128-180401 remains Running with launcher25334 alive on four H800/codesign GPUs; native operands for both steps exist, final native/fake audits are pending. Creator/local NFS verified; current commitment4≤8. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -478,3 +478,60 @@
 3. GPU资源紧张，保持原launcher存活并遵守总8GPU，停止重复或无关probe。
 
 129. Submitted strict reduction/state experiment exp-1112-230128-180401 at23:01:28HKT, source91555b9,4H800/codesign, launcher25334 alive. Personal creator/charged group/localNFS verified. Original capture exp-1112-224742-549175 Running on gpu-h800-0535, launcher62712 alive. Cloud-only read observes native initialization in the new job and four original step0 snapshot files (~6.9GB each); files alone are not completion. Total commitment8≤8, no furtherGPU submission. Selected start/status/quota records saved; raw snapshots stay in personal cloud. Both native/fake state and formal timing acceptance remain pending.
+
+
+130. Resumed e6d7492 and recovered native terminal evidence: exp-1112-224742-549175 platform/replica Succeeded, Completed exit0/restart0, launcher62712 exit0. Bounded personal-cloud validation confirms four ranks/two steps4F4B, finite updates/loss128, correct FP32 SUM345831.15625/345599.40625 and identical norms588.0741077874454/587.8770332731157 (absolute/relative norm error0). Eight snapshots total54,984,766,824bytes; storage counts/bytes and FP32 main/Adam state metadata PASS. Full payload CRC and fake/native equality unverified. Report updated in place; selected validation JSON retained. Strict experiment25334 remains alive/Running; two-step operands exist, no duplicate or new GPU submission. Current commitment4≤8.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 基线/worktree已固定。 |
+| P2 | PASS | Q1–Q6/B协议已记录。 |
+| P3 | TODO | native state capture通过；fake strict state和正式窗口待完成。 |
+| P4 | TODO | capture修正已有局部验证；独立精度未验收。 |
+| P5a | PASS | target兼容性mapping完成。 |
+| P5b | TODO | 等待P3/P4。 |
+| P6B | TODO | 正式矩阵/full fake待完成。 |
+| P6A | TODO | B后确认资源。 |
+| P7 | TODO | 待实测迁移经验/A证据。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action129至130｜**当前前沿：** P3/P4 strict native/fake state
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 收回现有作业完成证据，未扩展harness。 |
+| D2 细节反复重试 | CLEAR | 仅检查原作业，无排队/日志延迟重提。 |
+| D3 支线问题修补 | CLEAR | native state是P3必要前置。 |
+| D4 可并行任务停滞 | CLEAR | native归档与strict GPU执行同时推进；source文件冲突限制已记录。 |
+| D5 超范围镀金 | CLEAR | 验收范围/阈值不变。 |
+| D6 分析空转 | CLEAR | 回收实际native结果，准备转入strict结果及正式窗口。 |
+| D7 路线违背 | CLEAR | B先于A、fixed target、≤8GPU保持。 |
+
+**文档检查：** S5 Current State与native报告的Running状态已更新；S1/S2/S3/S4/S6无明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：过期作业状态需更新，已直接修正。
+
+**文档更新（先执行）：**
+1. progress.md Current State和native报告：记录实际完成/正确norm和验证边界（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3/P4 strict state：收回四fake ranks两step→完成标志：所有local/reduced operands、梯度、main/Adam/model/scheduler state匹配；失败先RCA。
+2. P3/P4正式窗口：状态合格后5/10/3→完成标志：逐rank total/F/B/optimizer≤5%、step≤10%。
+3. P5b→P6B：迁移fixed target并验证Qwen/overlap/full fake；A资源在B后确定。
+
+## 4. 最值得关注的 3 点
+
+1. Native reference的两步完整norm/state元数据已合格，不能代替fake/native equality。
+2. Strict实验仍Running，保持launcher25334存活及所用source不变。
+3. 正式timing矩阵和production迁移尚未完成；下一步收束state前置后直接推进验收。

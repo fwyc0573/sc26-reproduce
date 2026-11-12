@@ -1,0 +1,506 @@
+{
+  "scope": "Two-step native numerical audit with tensor copies; not timing acceptance.",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+    "--use-mcore-models",
+    "--transformer-impl",
+    "local",
+    "--num-layers",
+    "32",
+    "--hidden-size",
+    "4096",
+    "--ffn-hidden-size",
+    "16384",
+    "--num-attention-heads",
+    "32",
+    "--seq-length",
+    "256",
+    "--max-position-embeddings",
+    "2048",
+    "--micro-batch-size",
+    "1",
+    "--global-batch-size",
+    "8",
+    "--train-iters",
+    "2",
+    "--lr",
+    "0.00015",
+    "--min-lr",
+    "0.00001",
+    "--lr-decay-iters",
+    "320000",
+    "--lr-decay-style",
+    "cosine",
+    "--weight-decay",
+    "0.01",
+    "--lr-warmup-fraction",
+    "0.01",
+    "--clip-grad",
+    "1.0",
+    "--fp16",
+    "--mock-data",
+    "--dataloader-type",
+    "cyclic",
+    "--tokenizer-type",
+    "NullTokenizer",
+    "--main-tokenizer-type",
+    "NullTokenizer",
+    "--vocab-size",
+    "51200",
+    "--make-vocab-size-divisible-by",
+    "128",
+    "--log-interval",
+    "1",
+    "--eval-iters",
+    "1",
+    "--eval-interval",
+    "100000",
+    "--do-trace",
+    "False",
+    "--trace-start",
+    "2",
+    "--initial-loss-scale",
+    "128.0",
+    "--tensor-model-parallel-size",
+    "1",
+    "--pipeline-model-parallel-size",
+    "2",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_audit",
+    "--native-replay-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_pipeline_replay",
+    "--native-reduction-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions",
+    "--optimizer-state-fingerprints"
+  ],
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-249d42dd-7cdb-61b0-3e96-b1d56371934b)\nGPU 1: NVIDIA H800 (UUID: GPU-3149af11-8557-8d23-d678-78cb827a3493)\nGPU 2: NVIDIA H800 (UUID: GPU-17e5b10e-70b7-6c48-72af-5a7916d8de61)\nGPU 3: NVIDIA H800 (UUID: GPU-e96699aa-c7e3-1ab3-70f3-855156029b3d)\n",
+  "returncode": 0,
+  "ranks": [
+    {
+      "rank": 0,
+      "source_sha256": {
+        "megatron/training/training.py": "ccae86df46f4360efee4adf11de9519aa91d021c4ef0f65d76521daba59ecaa4",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "9654c40dbad0d1f4e4bb7df6ddb9105672e0705969bda18bf930f2720356188b"
+      },
+      "execution_completed": true,
+      "optimizer_norms_finite": true,
+      "steps": [
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 1,
+            "scaler_updates": [
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 588.0741077874454,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65695.25439453125
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank0/step0.pt",
+            "parameter_count": 194,
+            "bytes": 6881476134
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                285845.9375
+              ],
+              "group_size": 2,
+              "output": [
+                345831.15625
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 2,
+            "scaler_updates": [
+              false,
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 587.8770332731157,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65695.2568359375
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank0/step1.pt",
+            "parameter_count": 194,
+            "bytes": 6881476134
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                286235.125
+              ],
+              "group_size": 2,
+              "output": [
+                345599.40625
+              ]
+            }
+          ]
+        }
+      ],
+      "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_audit/rank0.json"
+    },
+    {
+      "rank": 1,
+      "source_sha256": {
+        "megatron/training/training.py": "ccae86df46f4360efee4adf11de9519aa91d021c4ef0f65d76521daba59ecaa4",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "9654c40dbad0d1f4e4bb7df6ddb9105672e0705969bda18bf930f2720356188b"
+      },
+      "execution_completed": true,
+      "optimizer_norms_finite": true,
+      "steps": [
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 1,
+            "scaler_updates": [
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 588.0741077874454,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65695.25439453125
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank1/step0.pt",
+            "parameter_count": 194,
+            "bytes": 6881476134
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                285845.9375
+              ],
+              "group_size": 2,
+              "output": [
+                345831.15625
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 2,
+            "scaler_updates": [
+              false,
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 587.8770332731157,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65695.2568359375
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank1/step1.pt",
+            "parameter_count": 194,
+            "bytes": 6881476134
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                286235.125
+              ],
+              "group_size": 2,
+              "output": [
+                345599.40625
+              ]
+            }
+          ]
+        }
+      ],
+      "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_audit/rank1.json"
+    },
+    {
+      "rank": 2,
+      "source_sha256": {
+        "megatron/training/training.py": "ccae86df46f4360efee4adf11de9519aa91d021c4ef0f65d76521daba59ecaa4",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "9654c40dbad0d1f4e4bb7df6ddb9105672e0705969bda18bf930f2720356188b"
+      },
+      "execution_completed": true,
+      "optimizer_norms_finite": true,
+      "steps": [
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 1,
+            "scaler_updates": [
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 588.0741077874454,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65539.41259765625
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank2/step0.pt",
+            "parameter_count": 195,
+            "bytes": 6864715572
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                59985.20703125
+              ],
+              "group_size": 2,
+              "output": [
+                345831.15625
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 2,
+            "scaler_updates": [
+              false,
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 587.8770332731157,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65539.4150390625
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank2/step1.pt",
+            "parameter_count": 195,
+            "bytes": 6864715572
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                59364.28515625
+              ],
+              "group_size": 2,
+              "output": [
+                345599.40625
+              ]
+            }
+          ]
+        }
+      ],
+      "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_audit/rank2.json"
+    },
+    {
+      "rank": 3,
+      "source_sha256": {
+        "megatron/training/training.py": "ccae86df46f4360efee4adf11de9519aa91d021c4ef0f65d76521daba59ecaa4",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "9654c40dbad0d1f4e4bb7df6ddb9105672e0705969bda18bf930f2720356188b"
+      },
+      "execution_completed": true,
+      "optimizer_norms_finite": true,
+      "steps": [
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 1,
+            "scaler_updates": [
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 588.0741077874454,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65539.41259765625
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank3/step0.pt",
+            "parameter_count": 195,
+            "bytes": 6864715572
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                59985.20703125
+              ],
+              "group_size": 2,
+              "output": [
+                345831.15625
+              ]
+            }
+          ]
+        },
+        {
+          "iteration": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "unscale_calls_total": 2,
+            "scaler_updates": [
+              false,
+              false
+            ],
+            "update_successful": true,
+            "grad_norm": 587.8770332731157,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 128.0,
+            "peak_allocated_mb": 65539.4150390625
+          },
+          "reduction_snapshot": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_reductions/rank3/step1.pt",
+            "parameter_count": 195,
+            "bytes": 6864715572
+          },
+          "model_parallel_scalar_reductions": [
+            {
+              "op": "RedOpType.MAX",
+              "input": [
+                0.0
+              ],
+              "group_size": 2,
+              "output": [
+                0.0
+              ]
+            },
+            {
+              "op": "RedOpType.SUM",
+              "input": [
+                59364.28515625
+              ],
+              "group_size": 2,
+              "output": [
+                345599.40625
+              ]
+            }
+          ]
+        }
+      ],
+      "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/native_audit/rank3.json"
+    }
+  ],
+  "execution_completed": true,
+  "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_state_1112a/state_capture.json"
+}
