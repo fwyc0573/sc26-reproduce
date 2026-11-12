@@ -1,0 +1,210 @@
+{
+  "scope": "Selected failure evidence; no secret-bearing spec/env archived.",
+  "index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-12T12:17:00+00:00",
+      "end": "2026-11-12T12:19:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": false
+      },
+      {
+        "query": "replica-audit",
+        "ok": false
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "objects": {
+    "job": {
+      "name": "exp-1112-201710-226224",
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-12T12:17:43Z",
+        "taskStage": "stepmind-task-stage-1"
+      },
+      "stop_annotations": {}
+    },
+    "replica": {
+      "name": "exp-1112-201710-226224-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T12:17:13Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T12:17:42Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T12:17:42Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T12:17:13Z"
+          }
+        ],
+        "hostIP": "10.191.5.31",
+        "podIP": "10.191.5.31",
+        "podIPs": [
+          {
+            "ip": "10.191.5.31"
+          }
+        ],
+        "startTime": "2026-11-12T12:17:13Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-12T12:17:32Z",
+                "finishedAt": "2026-11-12T12:17:41Z",
+                "containerID": "containerd://bb45c916cc5183f106f5903020bc83d1c5f3c585eb6bfe8d9a888281a31107dc"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://bb45c916cc5183f106f5903020bc83d1c5f3c585eb6bfe8d9a888281a31107dc",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0086.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-12T12:17:43Z"
+      },
+      "stop_annotations": {}
+    }
+  },
+  "audit_errors": [
+    {
+      "query": "rjob-audit",
+      "job": "exp-1112-201710-226224",
+      "replica": "exp-1112-201710-226224-cfcd2084",
+      "rjob_uid": "547a7a03-5f16-436d-a152-2fe7eada4ba9",
+      "replica_uid": "bbc9a509-f528-4b45-8e87-ad03d4351325",
+      "started_at": "2026-11-12T12:19:44.889994+00:00",
+      "ok": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=15.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "rjobs",
+          "resourceName": "exp-1112-201710-226224",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 15.0,
+        "scope": "/shai/shai-core"
+      },
+      "finished_at": "2026-11-12T12:20:01.076087+00:00"
+    },
+    {
+      "query": "replica-audit",
+      "job": "exp-1112-201710-226224",
+      "replica": "exp-1112-201710-226224-cfcd2084",
+      "rjob_uid": "547a7a03-5f16-436d-a152-2fe7eada4ba9",
+      "replica_uid": "bbc9a509-f528-4b45-8e87-ad03d4351325",
+      "started_at": "2026-11-12T12:19:44.891130+00:00",
+      "ok": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=15.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "replicas",
+          "resourceName": "exp-1112-201710-226224-cfcd2084",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 15.0,
+        "scope": "/shai/shai-core"
+      },
+      "finished_at": "2026-11-12T12:20:01.094294+00:00"
+    }
+  ],
+  "initiating_manual_stop": {
+    "actor": "UNKNOWN",
+    "reason": "UNKNOWN",
+    "request_time": "UNKNOWN"
+  },
+  "observed_cause": "Three CUDA AMP tests used unsupported CPU inputs; worker exit1 preceded critical-task cleanup."
+}

@@ -1,0 +1,458 @@
+{
+  "scope": "Actual initial shared weight and optimizer call audit; not timing.",
+  "job": "exp-1112-200544-974918",
+  "ranks": [
+    {
+      "rank": 0,
+      "native": {
+        "shared_weights": [
+          {
+            "pre_process": true,
+            "post_process": false,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 290.0,
+            "first_values": [
+              0.016204833984375,
+              -0.0116729736328125,
+              0.032440185546875,
+              -0.031524658203125,
+              0.047088623046875,
+              -0.0145111083984375,
+              -0.0027790069580078125,
+              -0.0078582763671875,
+              -0.004894256591796875,
+              -0.011688232421875,
+              0.00015795230865478516,
+              0.01416778564453125,
+              -0.00023102760314941406,
+              0.0158233642578125,
+              -0.0155029296875,
+              0.01355743408203125
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.25439453125
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.2568359375
+          }
+        ]
+      },
+      "fake": {
+        "shared_weights": [
+          {
+            "pre_process": true,
+            "post_process": false,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 290.0,
+            "first_values": [
+              0.016204833984375,
+              -0.0116729736328125,
+              0.032440185546875,
+              -0.031524658203125,
+              0.047088623046875,
+              -0.0145111083984375,
+              -0.0027790069580078125,
+              -0.0078582763671875,
+              -0.004894256591796875,
+              -0.011688232421875,
+              0.00015795230865478516,
+              0.01416778564453125,
+              -0.00023102760314941406,
+              0.0158233642578125,
+              -0.0155029296875,
+              0.01355743408203125
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 1174.0912975573917,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.2548828125
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 1203.987074266165,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.25732421875
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "native": {
+        "shared_weights": [
+          {
+            "pre_process": true,
+            "post_process": false,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 290.0,
+            "first_values": [
+              0.016204833984375,
+              -0.0116729736328125,
+              0.032440185546875,
+              -0.031524658203125,
+              0.047088623046875,
+              -0.0145111083984375,
+              -0.0027790069580078125,
+              -0.0078582763671875,
+              -0.004894256591796875,
+              -0.011688232421875,
+              0.00015795230865478516,
+              0.01416778564453125,
+              -0.00023102760314941406,
+              0.0158233642578125,
+              -0.0155029296875,
+              0.01355743408203125
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.25439453125
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.2568359375
+          }
+        ]
+      },
+      "fake": {
+        "shared_weights": [
+          {
+            "pre_process": true,
+            "post_process": false,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 290.0,
+            "first_values": [
+              0.016204833984375,
+              -0.0116729736328125,
+              0.032440185546875,
+              -0.031524658203125,
+              0.047088623046875,
+              -0.0145111083984375,
+              -0.0027790069580078125,
+              -0.0078582763671875,
+              -0.004894256591796875,
+              -0.011688232421875,
+              0.00015795230865478516,
+              0.01416778564453125,
+              -0.00023102760314941406,
+              0.0158233642578125,
+              -0.0155029296875,
+              0.01355743408203125
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 1182.8972377176303,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.2548828125
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 1175.3775457273293,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.25732421875
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "native": {
+        "shared_weights": [
+          {
+            "pre_process": false,
+            "post_process": true,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 290.0,
+            "first_values": [
+              0.016204833984375,
+              -0.0116729736328125,
+              0.032440185546875,
+              -0.031524658203125,
+              0.047088623046875,
+              -0.0145111083984375,
+              -0.0027790069580078125,
+              -0.0078582763671875,
+              -0.004894256591796875,
+              -0.011688232421875,
+              0.00015795230865478516,
+              0.01416778564453125,
+              -0.00023102760314941406,
+              0.0158233642578125,
+              -0.0155029296875,
+              0.01355743408203125
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41259765625
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4150390625
+          }
+        ]
+      },
+      "fake": {
+        "shared_weights": [
+          {
+            "pre_process": false,
+            "post_process": true,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 0.0,
+            "first_values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4111328125
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41357421875
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "native": {
+        "shared_weights": [
+          {
+            "pre_process": false,
+            "post_process": true,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 290.0,
+            "first_values": [
+              0.016204833984375,
+              -0.0116729736328125,
+              0.032440185546875,
+              -0.031524658203125,
+              0.047088623046875,
+              -0.0145111083984375,
+              -0.0027790069580078125,
+              -0.0078582763671875,
+              -0.004894256591796875,
+              -0.011688232421875,
+              0.00015795230865478516,
+              0.01416778564453125,
+              -0.00023102760314941406,
+              0.0158233642578125,
+              -0.0155029296875,
+              0.01355743408203125
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41259765625
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4150390625
+          }
+        ]
+      },
+      "fake": {
+        "shared_weights": [
+          {
+            "pre_process": false,
+            "post_process": true,
+            "shape": [
+              51328,
+              4096
+            ],
+            "norm": 0.0,
+            "first_values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4111328125
+          },
+          {
+            "unscale_calls_total": 0,
+            "scaler_updates": [],
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41357421875
+          }
+        ]
+      }
+    }
+  ]
+}

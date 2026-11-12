@@ -54,6 +54,12 @@ def main():
             rank_command.extend(["--output-directory", str(cloud / ("fake_rank" + str(rank) + "_audit"))])
             workloads.append(("fake_rank" + str(rank), rank_command))
     regressions = [sys.executable, "-m", "pytest", "-q", "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
+                   "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+                   "tests/unit_tests/distributed/test_ddp_overlap_trace.py",
+                   "tests/unit_tests/test_training_scaling_ddp_overlap_finalize_base.py",
+                   "tests/unit_tests/test_training_optimizer_microphase.py",
+                   "tests/unit_tests/test_mixed_precision_update.py",
+                   "tests/unit_tests/test_scaling_shared_embeddings.py",
                    "--junitxml=" + str(cloud / "scaling_regressions.xml")]
     report = {
         "scope": "Two-step fit and execution qualification; not accuracy or throughput acceptance.",

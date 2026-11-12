@@ -326,6 +326,22 @@ def _emit_scaling_dp_allreduce_placeholder(
     return duration_ms
 
 
+def _initialize_scaling_shared_embeddings(model, optimizer, first_pipeline_rank, cache_dir):
+    """Replay the first stage's initial shared weight before fake training."""
+    chunk = unwrap_model(model)[0]
+    if not chunk.share_embeddings_and_output_weights or chunk.pre_process == chunk.post_process:
+        return
+    path = os.path.join(cache_dir, f"shared_embedding_from_rank{first_pipeline_rank}.pt")
+    weight = chunk.shared_embedding_or_output_weight()
+    if chunk.pre_process:
+        torch.save(weight.detach().cpu(), path)
+    else:
+        initial_weight = torch.load(path, map_location="cpu")
+        with torch.no_grad():
+            weight.copy_(initial_weight)
+        optimizer.reload_model_params()
+
+
 def _get_scaling_scheduler_increment_dp_size(args):
     """Select dp-size factor for scaling scheduler increment."""
     if getattr(args, "scaling_align_scheduler_increment", False):
@@ -614,6 +630,9 @@ def pretrain(train_valid_test_dataset_provider,
         # get model and optimizer
         model, optimizer, opt_param_scheduler = setup_model_and_optimizer(model_provider, model_type, args=args)
         config = get_model_config(model[0])
+        _initialize_scaling_shared_embeddings(
+            model, optimizer, rank_instance.pp_groups[0], args.scaling_replay_cache_dir
+        )
 
         for model_chunk in model:
             model_chunk.zero_grad_buffer()

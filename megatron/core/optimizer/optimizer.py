@@ -320,17 +320,11 @@ class MixedPrecisionOptimizer(MegatronOptimizer):
 
         # Do unscale, check for inf, and update grad scaler only for
         # the case that grad scaler is provided.
-        # if self.grad_scaler:
-        #     print("Grad scaler exists, checking for inf/nan...")
-        #     found_inf_flag = self._unscale_main_grads_and_check_for_nan()
-        #     print(f"Found inf/nan: {found_inf_flag}")
-            
-        #     self.grad_scaler.update(found_inf_flag)
-            
-        #     # If we found inf/nan, skip the update.
-        #     if found_inf_flag:
-        #         print("Skipping update due to inf/nan")
-        #         return False, None, None
+        if self.grad_scaler:
+            found_inf_flag = self._unscale_main_grads_and_check_for_nan()
+            self.grad_scaler.update(found_inf_flag)
+            if found_inf_flag:
+                return False, None, None
 
         # Clip the main gradients.
         if timers is not None:

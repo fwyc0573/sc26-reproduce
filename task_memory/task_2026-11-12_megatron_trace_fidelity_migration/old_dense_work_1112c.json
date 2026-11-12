@@ -1,0 +1,33 @@
+{
+  "scope": "Two-step fit and execution qualification; not accuracy or throughput acceptance.",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "executable": "/opt/conda/envs/megatron_env/bin/python",
+  "bucket_sha256": "4990769e4f6208450faf8ba530ae26010761a7343625d844b0a0871921744f20",
+  "commands": [
+    {
+      "stage": "scaling_regressions",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
+        "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+        "tests/unit_tests/distributed/test_ddp_overlap_trace.py",
+        "tests/unit_tests/test_training_scaling_ddp_overlap_finalize_base.py",
+        "tests/unit_tests/test_training_optimizer_microphase.py",
+        "tests/unit_tests/test_mixed_precision_update.py",
+        "tests/unit_tests/test_scaling_shared_embeddings.py",
+        "--junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_work_1112c/scaling_regressions.xml"
+      ],
+      "returncode": 1,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_work_1112c/scaling_regressions.log"
+    }
+  ],
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-4b46708f-ac07-6d79-7ace-3f4f0f395666)\nGPU 1: NVIDIA H800 (UUID: GPU-56dace14-1aa3-3678-c0c6-81a4f7a1e607)\nGPU 2: NVIDIA H800 (UUID: GPU-83292d60-065d-6733-4a81-4e3780421102)\nGPU 3: NVIDIA H800 (UUID: GPU-803cdf6e-3ea3-0fb3-b1e7-cc99a477ff0d)\n",
+  "build_interpreters": {
+    "python3": "/opt/conda/envs/megatron_env/bin/python3",
+    "python3-config": "/opt/conda/envs/megatron_env/bin/python3-config"
+  }
+}

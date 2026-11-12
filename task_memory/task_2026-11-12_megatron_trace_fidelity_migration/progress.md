@@ -101,6 +101,27 @@
 59. P3 work qualification FAIL: all4 corresponding parameter names/shapes/dtypes match, but native4F/4B versus fake1F/1B per round; native all-rank norms NaN while updates succeed; fake ranks0/1 finite and ranks2/3 zero. Native config.grad_scale_func is set, fake unset, both reported loss scale2^32. Fingerprints match native step0 microbatches0/1 rather than matching complete steps. Selected evidence old_dense_work_1112a_result.json; raw CPU copies in /data/ycfeng/tmp/megatron-dense-work-1112a-evidence. Tensor-copy audit is not timing acceptance.
 60. P3 next falsifiable diagnosis: disabled mixed-precision unscale/nonfinite/skip path predicts native NaN still updates; last-stage shared output is explicitly zeroed before a world1 all-reduce, predicting zero fake decoder input gradients. Measure original fake controls first, and probe initial weights/gradients separately before changes. Each issue is owned by P3/P4; no whole-iteration rescale or model accuracy claim.
 
+61. P3 prepared original dense on/off/NVTX diagnostic for all4 fake ranks,1 warmup/1 measured each,1 H800. CPU AST and dry-run PASS. Pre-run hypotheses: original rounded CMD/sub-op totals can differ from independent launch-correlated GPU active intervals; per-CMD synchronizations can increase on/off wall duration. All results remain one-F/B sampling, not matched native or formal5/10/3 acceptance. Source training/timer behavior remains unchanged at ff6f140.
+
+62. P3 CPU red-capable production-method probe ran under Python3.12.13/Torch2.11.0+cu130: original optimizer leaves[8,-4] unchanged at loss-scale4 and updates NaN gradients; no scaler update occurs. Actual LanguageModule setup on CPU with single-rank identity all-reduce zeros a nonzero shared head, and real autograd decoder input gradients are0. Selected old_training_state_original.json; command /data/ycfeng/envs/miles-agent-opd-cpu/bin/python /data/ycfeng/tmp/megatron-probe-training-state.py exits1 at explicit expected-unscale assertion. This confirms code-path causes with mocked collective/GPU placement, not timing or full model equivalence. Original GPU controls still await image creation; training source unchanged.
+
+63. P3 prepared one additional four-H800 actual-model audit to confirm the minimized CPU causes: capture initial shared-weight norms/small leading values and count actual unscale/scaler-update calls without modifying training behavior. Expect native last head nonzero, fake last head0, and original optimizer unscale/update counts0. Runs independently of the1-H800 original timer diagnostic under total5<=8; both write separate replay/evidence paths. No numerical timing acceptance.
+
+64. Original rank0 diagnostic produced off140.556564ms, on132.718877ms and NVTX141.902236ms; on F/B/optimizer18.33/15.93/75.02ms. Single measured sample cannot determine perturbation or formal accuracy. Independent SQL extraction caught a harness range-stack bug: sample1 NVTX host37.836430ms versus actual wrapper141.902236ms, containing only FWD kernels because caller range_pop closed the nested sample range. All Nsight projections remain unqualified; not a compute-bias claim. Replace sample push/pop with independent range_start/range_end and rerun only affected NVTX modes; original off/on timers/source remain unchanged.
+
+65. Actual-model work1112b confirms both CPU causes: native all4 shared norms290; fake first ranks0/1 norms290 and last ranks2/3 norms0. All original optimizer unscale/scaler-update counts0. All commands returned0; launcher succeeded. Use existing replay cache for first-stage initial shared weight and optimizer.reload_model_params after last-stage copy; no arbitrary random replacement. Preserve source until the corrected original Nsight boundary run finishes.
+
+66. Corrected original Nsight sample boundary1112b completed all4 ranks; measured host ranges135.308/155.554/133.840/138.045ms contain1795/1795/1645/1645 launch-correlated kernels with no orphans. Kernel active sums96.660/96.500/86.021/86.021ms are all launched kernels, not qualified compute: missing cross-thread backward provenance/compute phases still leaves unknowns, and memcpy/memset are not included. Independent source observed187/186/63/63 kernels outlive their host CMD; never use host clipping as the oracle. Both old-model GPU jobs have ended; original training/timer evidence remains preserved.
+67. P4 implements two confirmed causes after original evidence: restored existing unscale/scaler-update/nonfinite-skip sequence; fake last-stage initial shared weight now loads its corresponding first-stage cache tensor and reloads optimizer main params. Existing replay cache/type and optimizer reload API are reused; missing first-stage capture fails clearly rather than retaining a zero/random head. No loss-scale coefficient or timing rescale added. Updated P3/P4 dependency to a per-cause loop; remaining baseline cases and full acceptance still precede P5b. Verification pending.
+
+68. P4 CPU production-method loop now passes finite unscale and nonfinite skip assertions after restoration; report native preparation changes separately from still-broken fake scaling. Prepared affected high-level53-case image suite plus actual dense two-step/all4-fake audit to check native skips/scaler updates and last-stage replay/main-param equality. Pre-run expectations: native nonfinite steps skip; unscale invoked once per step; fake head initial norm290/main_params equal. Full fake/native gradient equivalence remains unqualified.4 H800, no other task jobs active.
+
+69. Work1112c exp-1112-201710-226224 stopped at new regression suite:50 passed/3 failed/0 skipped,7.65s. Three agent-written tests placed AMP-unscale inputs on CPU, unsupported by image Torch2.1.2; the existing production CUDA path was not exercised by those failures, and native/fake workloads were not reached. Correct only test tensors to CUDA; no package install, fallback, or source behavior change. Rerun same4-H800 case in new output. Preserve exact failure/RCA before rerun.
+
+70. P4 work1112d exp-1112-201951-282928 completed:53/53 tests passed in7.426s; native and all4 fake rank commands returned0. Creator/local NFS/four H800 identities and platform/replica Succeeded,exit0/restart0 verified. Native all-rank unscale/scaler totals1,2 and nonfinite skip now correct. Fake shared head norm0->290 on ranks2/3; complete FP32-main/model equality=True on all4 ranks. These two corrections are verified independently of remaining work qualification.
+71. P3/P4 restored unscale exposes the next distinct cause: fake grad_scale_func remains unset, producing about1e-7/1e-8 gradient norms and successful updates while native skips. Native4F/B versus fake1F/B persists. Do not treat correctness of restored AMP preparation as finite/matched reference PASS. Next cause tests must use matching loss normalization/scaling and complete microbatch accumulation/replay.
+72. P3 retained backward-thread diagnosis in old_dense_autograd_threads.json:620 rank0 kernels/13.248104ms launch on the autograd CPU thread, while main thread has1175/83.411654ms. Same-thread-only CMD attribution cannot qualify these kernels. Need actual autograd operation provenance before assigning cross-thread launches; host-time coincidence is insufficient. Work1112c selected failure RCA archived with15s audit timeouts and UNKNOWN initiating stop fields.
+
 ## Next Actions
 
 1. P3: preserve original fake on/off/NVTX timing and independent complete-kernel evidence, explicitly labelled one-F/B sampling and unmatched native work.
@@ -113,32 +134,32 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 已固定身份与分支。 |
-| P2 方案和授权 | PASS | Q1–Q6 与 B 执行已记录。 |
-| P3 旧实现测量和 RCA | TODO | fit、DDP 和 oracle 通过；实际工作量与梯度不匹配。 |
-| P4 修正偏差 | TODO | 尚待保留原始时间和验证因果。 |
-| P5a 目标映射 | PASS | API 映射和30项 group 对比完成。 |
-| P5b 迁移 | TODO | 前置测量未完成。 |
-| P6B 小模型精度/full fake | TODO | 全矩阵待验证。 |
-| P6A full真实精度 | TODO | B 后建立资源。 |
-| P7 skills/归档 | TODO | 依赖实际迁移经验。 |
+| P1 基线和 worktree | PASS | 固定身份和分支已有提交。 |
+| P2 方案和授权 | PASS | Q1–Q6/B 协议已记录，无需再询问。 |
+| P3 旧实现测量和 RCA | TODO | 原始 controls、四 rank 工作量和 autograd 线程差异已观察；独立 compute 归属未合格。 |
+| P4 修正偏差 | TODO | AMP preparation 和 shared-weight replay 通过53项及实际模型复验；完整步骤和梯度仍不匹配。 |
+| P5a 目标映射 | PASS | 固定目标 API/group 对比已完成。 |
+| P5b 迁移 | TODO | 旧模型测量与修复尚未完成。 |
+| P6B 小模型精度/full fake | TODO | 正式5/10/3和误差验收未运行。 |
+| P6A full真实精度 | TODO | B 后明确资源。 |
+| P7 skills/归档 | TODO | 依赖经验证的迁移与 A 经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 10eb7f7/fit1112b 至工作量 audit 归档｜**当前前沿：** P3 原始测量与训练语义 RCA
+**检测窗口：** ff6f140/上一 checkpoint 至 work1112d 验证｜**当前前沿：** P3/P4 完整工作量和独立 compute 归属
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | audit 已运行并得到 P3 必需的工作量判定，应停止扩展并转入原始测量。 |
-| D2 细节反复重试 | CLEAR | PATH 与空 sampler 是不同原因，前置假设均经实测确认，fit 已成功。 |
-| D3 支线问题修补 | CLEAR | 梯度状态和工作量匹配直接属于验收前提。 |
-| D4 可并行任务停滞 | CLEAR | P5a 已完成；B/A 按用户要求串行，GPU 总量4卡。 |
-| D5 超范围镀金 | CLEAR | 仅加入所需测量与实际原因修复。 |
-| D6 分析空转 | CLEAR | audit 给出明确 FAIL 和下一项可证伪假设。 |
-| D7 路线违背 | CLEAR | 保留 B 先于 A 与数值阈值，没有声称未匹配的精度 PASS。 |
+| D1 工具打磨 | CLEAR | actions61–72 的 controls/audit 直接验证已记录原因；现有 audit 已能观察下一原因，停止无关扩展。 |
+| D2 细节反复重试 | CLEAR | 原始边界重采验证独立 NVTX range；CPU CUDA 测试错误已修复；每次都有前置假设且最新复验成功。 |
+| D3 支线问题修补 | CLEAR | AMP/shared initialization 直接阻断 matched workload，属于 P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | P5a 完成；两个原始 GPU 诊断并行共5卡；B/A 有用户串行指示。 |
+| D5 超范围镀金 | CLEAR | 没有新 simulator 格式、任意比例或未要求模型。 |
+| D6 分析空转 | CLEAR | 原始测量产生两项实际模型因果修复，work1112d 已验证。 |
+| D7 路线违背 | CLEAR | 保留原始证据后按原因修复；阈值和 B/A 顺序不变。 |
 
-**文档检查：** S1–S6 均未发现明显缺陷；本次已更新 fit 的过时状态。
+**文档检查：** S1–S6 均未发现明显缺陷；P3/P4 per-cause loop 已在 plan.md 澄清，当前 checkpoint 替换过时状态。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -148,12 +169,13 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：原始 on/off 与独立 oracle → 完成标志：真实观察数值、覆盖和不匹配限制均记录。
-2. P3/P4：验证训练语义因果并修正 → 完成标志：完整步骤、有限梯度、初始状态和输入配对合格。
-3. P5b -> P6B：固定目标迁移并验证 B → 完成标志：每 rank/phase 和 step 阈值及 full fake 功能通过。
+1. P4：及时提交两项已验证训练语义修复 → 完成标志：代码、实际模型验证和相关测试成为可审阅提交。
+2. P3/P4：complete-step loss scaling、microbatch/replay 和 optimizer 状态 → 完成标志：有限、匹配的逐 rank 完整工作量。
+3. P3：autograd/GPU operation provenance → 完成标志：每次 GPU 操作有独立 phase/compute/comm 归属，无未知工作。
+4. P3/P4 -> P5b -> P6B：正式测量、固定目标迁移 → 完成标志：逐 rank/phase≤5%、step≤10% 及 full fake 验证。
 
 ## 4. 最值得关注的 3 点
 
-1. fit 与四 rank audit 已成功执行；这只证明运行和 memory fit。
-2. 当前1F/B versus4F/B、NaN更新和最后一级零梯度使真实/模拟精度对照不合格。
-3. 必须保存原始时间再修复，优化不能用整体乘系数掩盖不同的 optimizer 次数。
+1. 53项和实际四 rank 复验支持 AMP preparation/shared initialization 修复，但不支持总体精度 PASS。
+2. fake1F/B、未设置 loss scaling、缓存 step/microbatch 不匹配仍是下一主线问题。
+3. autograd 跨线程13.248104ms 不能用 host 窗口或 kernel name 猜测归属；目标迁移和 A 仍未完成。

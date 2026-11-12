@@ -1,0 +1,52 @@
+{
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "scope": "Execute unmodified production methods on CPU; distributed all_reduce mocked as the physical-single-rank identity. Not a GPU timing oracle.",
+  "optimizer": [
+    {
+      "input_grads": [
+        "8.0",
+        "-4.0"
+      ],
+      "result_grads": [
+        "8.0",
+        "-4.0"
+      ],
+      "update_successful": true,
+      "grad_norm": "8.9442720413208",
+      "events": [
+        [
+          "parameter_update"
+        ],
+        [
+          "copy_back"
+        ]
+      ]
+    },
+    {
+      "input_grads": [
+        "nan",
+        "4.0"
+      ],
+      "result_grads": [
+        "nan",
+        "4.0"
+      ],
+      "update_successful": true,
+      "grad_norm": "nan",
+      "events": [
+        [
+          "parameter_update"
+        ],
+        [
+          "copy_back"
+        ]
+      ]
+    }
+  ],
+  "shared_output": {
+    "initial_weight_norm": 1.0657516717910767,
+    "after_setup_weight_norm": 0.0,
+    "decoder_input_grad_norm": 0.0
+  }
+}

@@ -31,7 +31,7 @@ def main():
 
     report = {"scope": "Work identity audit with tensor copies; not timing acceptance.",
               "source": str(root), "python": sys.version, "torch": torch.__version__,
-              "steps": [], "parameter_shapes": []}
+              "steps": [], "parameter_shapes": [], "shared_weights": []}
     current = None
     config = None
 
@@ -98,16 +98,40 @@ def main():
         report["physical_rank"] = torch.distributed.get_rank()
         report["device"] = torch.cuda.get_device_name()
         for chunk in unwrap_model(model):
+            if chunk.share_embeddings_and_output_weights:
+                weight = chunk.shared_embedding_or_output_weight().detach()
+                report["shared_weights"].append({"pre_process": chunk.pre_process,
+                    "post_process": chunk.post_process, "shape": list(weight.shape),
+                    "norm": float(weight.norm()),
+                    "first_values": weight.flatten()[:16].cpu().tolist()})
             report["parameter_shapes"].extend({"name": name, "shape": list(param.shape),
                 "dtype": str(param.dtype)} for name, param in chunk.named_parameters())
         original_step = optimizer.step
+        original_unscale = optimizer._unscale_main_grads_and_check_for_nan
+        original_scaler_update = optimizer.grad_scaler.update
+        unscale_calls = 0
+        scaler_updates = []
+
+        @wraps(original_unscale)
+        def unscale():
+            nonlocal unscale_calls
+            unscale_calls += 1
+            return original_unscale()
+        optimizer._unscale_main_grads_and_check_for_nan = unscale
+
+        @wraps(original_scaler_update)
+        def scaler_update(found_inf):
+            scaler_updates.append(bool(found_inf))
+            return original_scaler_update(found_inf)
+        optimizer.grad_scaler.update = scaler_update
 
         @wraps(original_step)
         def optimizer_step(*step_args, **step_kwargs):
             result = original_step(*step_args, **step_kwargs)
             successful, norm, zeros = result
             value = None if norm is None else float(norm)
-            current["optimizer"] = {"update_successful": bool(successful), "grad_norm": value if value is None or math.isfinite(value) else str(value),
+            current["optimizer"] = {"unscale_calls_total": unscale_calls, "scaler_updates": list(scaler_updates),
+                "update_successful": bool(successful), "grad_norm": value if value is None or math.isfinite(value) else str(value),
                 "grad_norm_finite": None if value is None else math.isfinite(value),
                 "num_zeros": None if zeros is None else float(zeros),
                 "grad_scale_func_set": config.grad_scale_func is not None,
@@ -117,6 +141,23 @@ def main():
         optimizer.step = optimizer_step
         return model, optimizer, scheduler
     training.setup_model_and_optimizer = setup
+    original_shared_init = training._initialize_scaling_shared_embeddings
+
+    @wraps(original_shared_init)
+    def shared_init(model, optimizer, *args, **kwargs):
+        result = original_shared_init(model, optimizer, *args, **kwargs)
+        report["shared_weights_after_replay"] = []
+        for chunk in unwrap_model(model):
+            if chunk.share_embeddings_and_output_weights:
+                weight = chunk.shared_embedding_or_output_weight().detach()
+                model_params, main_params = optimizer._get_model_and_main_params_data_float16()
+                main = next(main_param for model_param, main_param in zip(model_params, main_params)
+                            if model_param.data_ptr() == weight.data_ptr())
+                report["shared_weights_after_replay"].append({"norm": float(weight.norm()),
+                    "first_values": weight.flatten()[:16].cpu().tolist(),
+                    "fp32_main_matches_model": torch.equal(main, weight.float())})
+        return result
+    training._initialize_scaling_shared_embeddings = shared_init
     entry.train_valid_test_datasets_provider.is_distributed = True
     try:
         entry.pretrain(entry.train_valid_test_datasets_provider, entry.model_provider,
