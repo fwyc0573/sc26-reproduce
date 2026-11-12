@@ -28,14 +28,48 @@ def tensor_identity(tensor, scale=None):
             "raw_sha256": raw_sha256}
 
 
+
+def save_gradient_snapshot(parameters, destination, rank, iteration):
+    """Save actual post-reduction tensors for later strict boundary replay."""
+    import torch
+
+    gradients = [{"name": name, "gradient": param.main_grad.detach().cpu()}
+                 for name, param in parameters if hasattr(param, "main_grad")]
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("xb") as output:
+        torch.save({"rank": rank, "iteration": iteration, "gradients": gradients}, output)
+    return {"path": str(destination), "parameter_count": len(gradients),
+            "bytes": destination.stat().st_size}
+
+
+def optimizer_state_identities(optimizer):
+    """Record main weights, moments and group settings without retaining weight copies."""
+    import torch
+
+    groups = []
+    for group in optimizer.param_groups:
+        states = []
+        for param in group["params"]:
+            state = {key: tensor_identity(value) if torch.is_tensor(value) else value
+                     for key, value in optimizer.state[param].items()}
+            states.append({"main_parameter": tensor_identity(param), "state": state})
+        groups.append({"settings": {key: value for key, value in group.items() if key != "params"},
+                       "parameters": states})
+    return groups
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--native-replay-directory", type=Path)
+    parser.add_argument("--native-reduction-directory", type=Path)
+    parser.add_argument("--optimizer-state-fingerprints", action="store_true")
     options, training_args = parser.parse_known_args()
     if options.native_replay_directory is not None:
         options.native_replay_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.native_reduction_directory is not None:
+        options.native_reduction_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     sys.argv = ["pretrain_llama.py", *training_args]
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(root))
@@ -52,7 +86,10 @@ def main():
 
     report = {"scope": "Work identity audit with tensor copies; not timing acceptance.",
               "source": str(root), "python": sys.version, "torch": torch.__version__,
-              "steps": [], "parameter_shapes": [], "shared_weights": []}
+              "steps": [], "parameter_shapes": [], "shared_weights": [],
+              "source_sha256": {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                  for name in ("megatron/training/training.py", "megatron/core/optimizer/clip_grads.py",
+                               "tests/integration/megatron_fidelity/audit_old_dense_work.py")}}
     current = None
     config = None
 
@@ -128,6 +165,8 @@ def main():
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         config = get_model_config(model[0])
         resolved = get_args()
+        if options.native_reduction_directory is not None and resolved.is_scaling_mode:
+            raise ValueError("Native reduction capture requires real distributed execution")
         if options.native_replay_directory is not None:
             if resolved.is_scaling_mode:
                 shutil.copytree(options.native_replay_directory,
@@ -173,6 +212,25 @@ def main():
 
         report["gradient_scaling_factors"] = [bucket.gradient_scaling_factor
             for chunk in model for buffer in chunk.buffers for bucket in buffer.buckets]
+        if options.native_reduction_directory is not None:
+            original_all_reduce = torch.distributed.all_reduce
+            model_parallel_group = optimizer.get_model_parallel_group()
+
+            @wraps(original_all_reduce)
+            def all_reduce(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+                observe = current is not None and group is model_parallel_group and tensor.numel() == 1
+                if observe:
+                    reduction = {"op": str(op), "input": tensor.detach().cpu().tolist(),
+                                 "group_size": torch.distributed.get_world_size(group)}
+                result = original_all_reduce(tensor, op=op, group=group, async_op=async_op)
+                if observe:
+                    if async_op:
+                        raise ValueError("Native scalar audit requires synchronous reductions")
+                    reduction["output"] = tensor.detach().cpu().tolist()
+                    current.setdefault("model_parallel_scalar_reductions", []).append(reduction)
+                return result
+            torch.distributed.all_reduce = all_reduce
+
         original_step = optimizer.step
         original_unscale = optimizer._unscale_main_grads_and_check_for_nan
         original_scaler_update = optimizer.grad_scaler.update
@@ -195,6 +253,13 @@ def main():
         @wraps(original_step)
         def optimizer_step(*step_args, **step_kwargs):
             current["grads_before_optimizer"] = gradient_identities()
+            if options.native_reduction_directory is not None:
+                rank = resolved.rank
+                destination = options.native_reduction_directory / f"rank{rank}" / f"step{len(report['steps']) - 1}.pt"
+                parameters = ((name, param) for chunk in unwrap_model(model)
+                              for name, param in chunk.named_parameters())
+                current["reduction_snapshot"] = save_gradient_snapshot(parameters, destination,
+                    rank, len(report["steps"]) - 1)
             result = original_step(*step_args, **step_kwargs)
             successful, norm, zeros = result
             value = None if norm is None else float(norm)
@@ -205,6 +270,12 @@ def main():
                 "grad_scale_func_set": config.grad_scale_func is not None,
                 "loss_scale": float(optimizer.get_loss_scale()),
                 "peak_allocated_mb": torch.cuda.max_memory_allocated() / 1024**2}
+            if options.optimizer_state_fingerprints:
+                current["optimizer_state"] = optimizer_state_identities(optimizer)
+                current["model_weights_after_optimizer"] = [
+                    {"name": name, **tensor_identity(param)} for chunk in unwrap_model(model)
+                    for name, param in chunk.named_parameters()]
+                current["scheduler_before_step"] = scheduler.state_dict()
             return result
         optimizer.step = optimizer_step
         return model, optimizer, scheduler

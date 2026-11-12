@@ -363,3 +363,6 @@
 1. Active compute已进入现有simulator输入，全部通信记录保留；这个实现片段可以提交。
 2. Same-capture误差接近零只证明转换；完整native状态和独立精度仍未验收。
 3. 下一步应收束remote reduction/optimizer匹配，停止继续扩展已验证的Dense归属工具。
+
+
+124. Active compute conversion committed as8a6add4. Prepared actual native post-reduction snapshots plus model-parallel scalar reductions and full optimizer/model state fingerprints; no fake tensor injection. CPU round-trip/moment mutation/overwrite rejection3/3 PASS; native two-step four-process trace-off command dry-run/AST PASS. This new source/norm evidence is required because saved native norms predate e22bb82. GPU result remains pending; full timing/optimizer match is not claimed. Test report test_report_2026-11-12_native_state_capture.md.
