@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-11-12 | Recorded source findings, existing evidence limits, and upstream discovery. |
 | 2026-11-12 | Resolved the stable tag, compared it with current main, and checked both declared runtime requirements for Q2. |
+| 2026-11-12 | Recorded Q2 acceptance and inspected existing model implementations and evidence for Q3. |
 
 ## Baseline
 
@@ -103,8 +104,28 @@ The official compare API reports divergent histories: 350 main-only commits and 
 
 Both pinned `pyproject.toml` files declare `requires-python = ">=3.12"` and `torch>=2.6.0`. The existing repository runtime contract declares Python 3.9.18 and PyTorch 2.1.2. Therefore the old declared environment does not satisfy either candidate's package requirements. This does not establish the complete contents of the user-supplied company image; it may contain additional environments. Actual runtime selection remains a later interview/investigation item.
 
-**Recommendation, not accepted yet:** choose the latest stable release, resolve and freeze its exact commit for this task. The current requested capability is migration of existing capture/simulation behavior; no requirement for a main-only feature has been established. Choose the current main snapshot instead if the intended deliverable must cover the newest development changes. Both choices require runtime validation and fixed source provenance.
+**Accepted in Q2:** the user chose A, latest stable `core_v0.20.0`, resolved commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. The recommendation was based on migrating existing capture/simulation behavior without an established requirement for a main-only feature. New runtime validation remains necessary.
 
 **Alternatives eliminated:** tracking a moving main during measurement would change the baseline while attributing errors; implementing both targets would add a compatibility matrix not requested. A main snapshot is a legitimate alternative and is not treated as inherently untestable. Publication status alone does not prove either candidate's correctness.
 
 Sources and exact query endpoints are in `upstream_metadata.json`; raw comparison and source-file captures are in `/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112`.
+
+## Q3: Required Model Families
+
+This decision selects the model families that must pass acceptance. Model sizes, full model versus diagnostic configurations, topology, and GPU resources remain later decisions.
+
+| Existing family or workflow | Inspected anchor | Observed scope and limit |
+| --- | --- | --- |
+| Dense GPT distributed reference | `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:19` | Existing four-GPU configuration, PP=2 / TP=1 / DP=2, 32 layers, hidden size 4096, sequence length 256, FP16; paired fake/real paths. Source existence does not prove current runtime success. |
+| GPT-175B functional AE | `SC26-AE/lib/task1_trace.sh:96`; `SC26-AE/evidence/gpt175b/task1/artifact_manifest.json` | BF16, 1024 logical ranks, PP=8 / TP=8 / DP=16, eight representative ranks captured on one physical GPU. Existing evidence is functional, not full distributed accuracy. |
+| Qwen3 MoE | `examples/pretrain_qwen3_30b_a3b_moe.sh:79`; `SC26-AE/evidence/qwen3_a30b/task1/artifact_manifest.json` | Existing full/smoke parameter sets and distributed/scaling paths; full uses 48 layers, 128 experts, top-k 8. AE evidence uses 256 logical ranks, PP=8 / TP=8 / DP=4 / EP=4, with 32 representatives on one physical GPU. |
+| DeepSeek-V3 with MLA and shared experts | `examples/pretrain_deepseek_v3_moe.sh:77`, `:303`, `:312`; `megatron/core/transformer/transformer_config.py:104`; `megatron/core/transformer/moe/shared_experts.py` | Existing full/smoke parameter sets, low-rank attention configuration, and shared-expert implementation. These exercise paths beyond the other two model families. Runtime fidelity is unverified in this task. |
+| Simplified DeepSeek proxy | `examples/pretrain_deepseek_v3_proxy_moe.sh:52` | Explicitly replaces MLA with MHA in its proxy profile. It cannot alone establish coverage of the actual MLA/shared-expert path. |
+
+The Qwen full script sets `NUM_QUERY_GROUPS=8` and explains this as a TP=8 scaling workload choice. At this stage, “Qwen3” identifies the repository workload family; no equivalence to an external canonical checkpoint/configuration has been verified or promised. A future configuration decision must state whether it preserves these parameters or requires a separate named-model configuration.
+
+**Recommended Q3 option A:** include dense GPT, Qwen3 MoE, and existing DeepSeek-V3 MLA/shared-expert paths in mandatory measurement/migration acceptance. This covers three distinct existing computation paths and reuses their current entry points. It increases the number of model configurations and routing/attention behaviors to verify; resource size is not decided by this option.
+
+**Viable Q3 option B:** make GPT and Qwen3 mandatory, matching the two archived functional AE workflows. DeepSeek remains outside the task's acceptance claims. This narrows required runtime verification but leaves its additional attention/shared-expert paths unqualified after migration; source existence must not be presented as support evidence.
+
+**Eliminated alternatives:** dense-only coverage omits the existing MoE workflow; substituting the DeepSeek proxy for its MLA path would claim coverage of operations it does not execute; requiring every model newly supported upstream would expand beyond migration of this branch's existing capability. Exact full-scale model allocations are deferred until model scope is known rather than mixed into Q3.

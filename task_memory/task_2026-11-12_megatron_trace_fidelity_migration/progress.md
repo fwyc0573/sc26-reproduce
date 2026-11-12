@@ -6,11 +6,12 @@
 | --- | --- |
 | 2026-11-12 | Recorded completed baseline discovery, new worktree, and pending interview. |
 | 2026-11-12 | Recorded Q1 acceptance, prepared Q2 from verified upstream evidence, and refreshed the phase checkpoint. |
+| 2026-11-12 | Recorded Q2 acceptance and prepared the model-family decision from existing code and manifests. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
-- **in-progress — P2:** Q1 accepted: actual distributed compute is the reference, with paired fake runs and separate step-time comparison. Q2 asks which exact upstream target to migrate to; execution scope is not finalized.
+- **in-progress — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 selects mandatory model families; sizes, topology, resources, and execution scope are not finalized.
 - **pending — P3–P6:** GPU measurements, RCA, any code correction, migration, validation, and experience-based skills.
 
 ## Actions and Evidence
@@ -25,6 +26,9 @@
 8. Recorded the user's Q1 answer “采纳，继续” in `requirements.md` and the accepted meaning of actual compute time in `GLOSSARY.md`. Reason: make the reference contract explicit before the next decision. This accepts measurement scope, not the remaining migration/resource decisions.
 9. Requeried release/main metadata, resolved the stable tag, and downloaded a scoped release/main comparison plus both package manifests/version files through Python `urllib.request`. Result: stable `core_v0.20.0` versus current main `4a9e326`; both require Python >=3.12 and PyTorch >=2.6.0. API history is divergent and the returned commit list is partial; limits are recorded in `notes.md` and `upstream_metadata.json`.
 10. Self-check after Q1 documentation: kept the current frontier at P2, updated stale Q1-pending text, and prepared exactly one next question. No code changes, GPU submission, or extra target implementation was introduced.
+11. Committed Q1 acceptance and upstream evidence as `82e989c`; verified a clean worktree. The user then answered Q2 with “a”, selecting the stable release and fixed commit policy.
+12. Inspected existing GPT, Qwen, and DeepSeek scripts plus the AE manifests. Result: the branch contains both actual MLA/shared-expert code and a separate simplified DeepSeek proxy. Recommended Q3 covers the three existing families; a narrower two-family acceptance scope remains a real alternative. No scripts were executed.
+13. Recorded Q2 in requirements/plan and Q3 evidence in notes. Self-check kept model-family choice separate from full model size and allocation, avoiding an implicit commitment to the 1024/256 logical-rank AE topologies as real GPU jobs.
 
 ## Investigation Command Issues
 
@@ -35,8 +39,8 @@
 
 ## Next Actions
 
-1. Ask Q2 and wait for the user's answer; record the exact stable-release or development-snapshot target and freeze policy.
-2. Continue the one-at-a-time interview with the workload/acceptance matrix and resource decisions, using further investigation where facts are missing.
+1. Ask Q3 and wait for the user's answer; record which existing model families must pass acceptance.
+2. Continue the one-at-a-time interview with model sizes, topology, accuracy, and resource decisions, using further investigation where facts are missing.
 3. After shared understanding, execute the approved measurement and migration plan and commit each verified step.
 
 ## 1. 规划完成情况
@@ -46,26 +50,26 @@
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 源码、既有报告、上游元数据已记录；新 worktree 已建立。 |
-| P2 逐项访谈 | TODO | Q1 已采纳；Q2 等待用户选择迁移目标。 |
+| P2 逐项访谈 | TODO | Q1、Q2 已采纳；Q3 等待用户选择必须验收的模型类型。 |
 | P3 旧实现测量和 RCA | TODO | 实验口径与资源范围待 P2 明确。 |
 | P4 修正已证实问题 | TODO | 尚无新测量，不能断言需要修改。 |
-| P5a 目标兼容性分析 | TODO | 上游候选已查到，具体目标待选择。 |
+| P5a 目标兼容性分析 | TODO | 稳定版目标已固定；完整兼容性分析等待模型范围。 |
 | P5b 迁移实现 | TODO | 尚未开始。 |
 | P6 验证和经验归档 | TODO | 尚未开始。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** P1 完成至 Q1 决策记录和 Q2 准备｜**当前前沿：** P2
+**检测窗口：** Q1 决策检查点至 Q2 记录和 Q3 准备｜**当前前沿：** P2
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | 仅检查既有工具和任务文档，没有扩展测试框架。 |
-| D2 细节反复重试 | CLEAR | 上游查询使用已确认可用的 python3，没有环境修补循环。 |
+| D2 细节反复重试 | CLEAR | 已固定上游版本，没有重复联网追逐更新或尝试修补环境。 |
 | D3 支线问题修补 | CLEAR | 源码中的疑点只记录为待测假设，没有开展无关修复。 |
-| D4 可并行任务停滞 | CLEAR | 独立源码读取和上游查询已并发；后续执行受用户请求的访谈阶段约束。 |
+| D4 可并行任务停滞 | CLEAR | 独立脚本和源码/清单读取已并发；实验与迁移仍处于用户请求的访谈阶段。 |
 | D5 超范围镀金 | CLEAR | 新增内容限于用户要求的 worktree、任务记录和领域词汇。 |
-| D6 分析空转 | CLEAR | Q1 已获得回答，新增查询用于区分 Q2 的两个真实候选；兼容性深查留给选定目标后。 |
+| D6 分析空转 | CLEAR | Q2 已获得回答，本轮新增源码证据用于区分 Q3 的模型范围。 |
 | D7 路线违背 | CLEAR | 优化和迁移尚未启动；未把推荐项记录成用户决定。 |
 
 **文档检查：** S1–S6 均未发现明显缺陷。P3–P6 为明确标记的暂定步骤；验收阈值和资源由 P2 负责解决，不能提前当作已批准标准。
@@ -78,11 +82,11 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P2：提交 Q1 决策及 Q2 证据，提出 Q2 并等待回答 → 完成标志：迁移目标及固定源码范围已获明确回答并写入 requirements.md。
-2. P2：继续逐项决定迁移目标、实验矩阵和验收标准 → 完成标志：具体执行计划达成共同理解。
+1. P2：提交 Q2 决策及 Q3 证据，提出 Q3 并等待回答 → 完成标志：必须验收的模型类型已获明确回答并写入 requirements.md。
+2. P2：继续逐项决定模型规模、并行配置、实验矩阵和验收标准 → 完成标志：具体执行计划达成共同理解。
 
 ## 4. 最值得关注的 3 点
 
 1. Q1 已明确采用真实多卡计算作为参考，但尚无新测量，不能给出偏差百分比或 RCA 结论。
-2. 稳定版与当前 main 已存在实际差异；应先选定一个目标，避免同时扩展两个版本的验收矩阵。
-3. 两个候选的运行时声明均高于现有环境合同；镜像的实际环境仍需核查。
+2. 迁移目标已固定为 core_v0.20.0；不再把上游版本选择当作待决问题。
+3. 分支实际含 DeepSeek 的 MLA/共享专家路径；是否必须验证该路径由 Q3 决定，不能用简化 proxy 代替它的覆盖证据。

@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-11-12 | Recorded the original request, worktree instruction, and unresolved interview decisions. |
 | 2026-11-12 | Recorded the user's acceptance of Q1: real distributed compute as the reference and separate step-time comparison. |
+| 2026-11-12 | Recorded Q2 choice A: pin the latest stable release core_v0.20.0; separated model-family selection from model size and topology decisions. |
 
 ## [Original Request]
 
@@ -46,13 +47,27 @@ The answer accepts the proposed actual-time reference and its three comparisons:
 
 Keep the same model/workload configuration and measurement interval when comparing corresponding ranks. Separate computation from communication, waits, and whole-step elapsed time in the analysis. Exact metric aggregation, tolerances, model/topology coverage, and resources remain to be finalized.
 
+## [Original Request] Q2 Answer
+
+```text
+a
+```
+
+The answer selects option A, the latest stable release identified during the interview:
+
+- Upstream repository: NVIDIA/Megatron-LM.
+- Release tag: `core_v0.20.0`.
+- Resolved commit: `685fb8bd970185e9ac3283fe32a5d6667bf4b268`.
+- Keep this target fixed during the task; do not automatically follow later upstream changes.
+- This chooses the source target. It does not finalize workload coverage, new runtime selection, or GPU resource scope.
+
 ## Explicit Decisions and Current Authority
 
 - This is a new task. Preserve the current implementation as the investigation baseline.
 - Work in `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade` on branch `trace-fidelity-megatron-upgrade`; commit verified steps promptly.
 - Compare measured behavior, perform RCA, and fix demonstrated causes rather than assuming the instrumentation is incorrect.
 - Q1 accepted: use matched real distributed training as the final actual-compute reference, with the three paired comparisons above. Treat compute and end-to-end step time as separate acceptance dimensions.
-- Migrate to the latest Megatron version after the target definition is resolved, validate it, and derive reusable skills from observed migration experience.
+- Q2 accepted: migrate to `core_v0.20.0` at `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, validate it, and derive reusable skills from observed migration experience. Keep the target fixed during this task.
 - Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The exact company image tag/digest remains unverified.
 - During the invoked interview, investigation and documentation may proceed; implementation awaits shared understanding as required by `grilling`.
 - GPU configuration and resource scope remain interview decisions. No GPU job has been submitted.
@@ -62,12 +77,13 @@ Keep the same model/workload configuration and measurement interval when compari
 Ask one decision at a time and record actual answers here. Recommendations are not approvals.
 
 1. **Q1, accepted:** Matched real distributed training is the final actual-compute reference; use paired fake-mode runs to isolate instrumentation perturbation and report compute/step time separately.
-2. **Q2, pending:** Exact migration target: latest stable release versus a pinned current `main` commit; handling of upstream movement during the task.
-3. **Pending:** Required model families and parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
-4. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
-5. **Pending:** GPU experiment resources and exact image/runtime prerequisites, based on a concrete matrix and cost estimate.
-6. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
-7. **Pending:** Shared understanding and approval of the concrete execution plan.
+2. **Q2, accepted:** Latest stable release `core_v0.20.0`, exact commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed for this task.
+3. **Q3, pending:** Required model families. Recommended: existing dense GPT, Qwen3 MoE, and DeepSeek-V3 with MLA/shared experts. Alternative: GPT and Qwen3 as mandatory acceptance, with DeepSeek outside this task's acceptance claims. This question does not select full model sizes or GPU allocations.
+4. **Pending after Q3:** Model sizes, parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
+5. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
+6. **Pending:** GPU experiment resources and exact image/runtime prerequisites, based on a concrete matrix and cost estimate.
+7. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
+8. **Pending:** Shared understanding and approval of the concrete execution plan.
 
 ## Completion Requirements
 

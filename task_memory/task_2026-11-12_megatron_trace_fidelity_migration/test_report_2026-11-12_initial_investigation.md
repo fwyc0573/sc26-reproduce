@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-11-12 | Recorded source/worktree checks and public metadata query results. |
 | 2026-11-12 | Added Q1 decision checks and Q2 stable/main source and runtime evidence. |
+| 2026-11-12 | Added Q2 acceptance and static verification of model-scope evidence for Q3. |
 
 ## Environment
 
@@ -110,3 +111,27 @@ The release/main/tag metadata queries additionally sent `Accept: application/vnd
 Raw downloaded files: `/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112/{release_main_compare,release_pyproject,main_pyproject,release_version,main_version}.txt`. These are read-only public-source captures; compact durable evidence lives in the task directory.
 
 No new runtime or performance tests were run. The source requirements establish an environment mismatch with the repository's old contract, not the full contents of the company image or a tested installation recipe.
+
+## Q2 Acceptance and Q3 Model Scope
+
+Environment: the same task worktree and host Python 3.10.6. This phase reads existing scripts, source, and JSON manifests; it does not run training or platform commands.
+
+The decisive source-read commands were:
+
+```bash
+sed -n '1,175p' examples/pretrain_qwen3_30b_a3b_moe.sh
+sed -n '1,140p' examples/pretrain_deepseek_v3_moe.sh
+sed -n '1,112p' examples/pretrain_deepseek_v3_proxy_moe.sh
+sed -n '1,85p' tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh
+rg -n 'MLA|multi.latent|q.lora|kv.lora|qk.nope|shared.expert|proxy|approx|surrogate|DeepSeek|Qwen|qwen' megatron/core/transformer/moe megatron/core/transformer/transformer_config.py pretrain_llama.py examples/pretrain_deepseek_v3_moe.sh examples/pretrain_deepseek_v3_moe_aligned.sh --max-count 12
+```
+
+| Check | Expected / passing condition | Observed | Result |
+| --- | --- | --- | --- |
+| Q2 answer | Record A and fixed exact commit without deciding other scope | `requirements.md` records “a”, core_v0.20.0, and `685fb8bd970185e9ac3283fe32a5d6667bf4b268` | PASS |
+| Existing dense reference entry point | Find a concrete paired fake/real workflow | Four-GPU PP=2/TP=1/DP=2 configuration in the lightweight test script | PASS, static |
+| Existing Qwen entry point | Find MoE model parameters and scaling/distributed modes | Full/smoke parameter sets, 128 experts/top-k 8 in full configuration | PASS, static |
+| Existing DeepSeek path | Distinguish MLA/shared-expert implementation from simplified proxy | Full script enables MLA and shared experts; proxy explicitly simplifies MLA to MHA | PASS, static |
+| AE manifest interpretation | Separate logical topology from actual capture hardware | GPT: 1024 logical ranks, one physical GPU, eight representatives; Qwen: 256 logical ranks, one physical GPU, 32 representatives | PASS, artifact read |
+
+Limits: no claim that these scripts run unchanged, that the existing named workloads exactly match an external canonical model configuration, or that proxy tests establish MLA coverage. Q3 scope and all real allocations remain undecided.
