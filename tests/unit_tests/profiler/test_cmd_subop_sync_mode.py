@@ -38,13 +38,21 @@ class _DummyEvent:
         return 0.12
 
 
-class _DummyCmd:
+class _DummyCmd(CMD):
     def __init__(self, sync_mode, is_scaling_mode=False):
-        self.use_cuda = True
-        self.args = SimpleNamespace(
-            trace_subop_sync_mode=sync_mode, is_scaling_mode=is_scaling_mode
+        super().__init__(
+            rank_id=0,
+            mg_state="steady",
+            name_cmd="forward_step",
+            simu_start=True,
+            trace_start=0,
+            current_iter=0,
+            args=SimpleNamespace(
+                do_trace=True,
+                trace_subop_sync_mode=sync_mode,
+                is_scaling_mode=is_scaling_mode,
+            ),
         )
-        self.sub_operations = []
 
     def add_sub_operation(self, operation_name, duration, attr_info, timestamp_ms=None):
         self.sub_operations.append((operation_name, duration, attr_info, timestamp_ms))

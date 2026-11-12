@@ -154,10 +154,23 @@ class CMD:
 
         self.input__dtype = input__dtype
 
+    def _is_trace_window_active(self):
+        """Whether this command belongs to the configured capture window."""
+        return bool(self.simu_start and self.current_iter >= self.trace_start - 1)
+
+    def _is_timing_enabled(self):
+        """Whether CMD and sub-operation durations should be recorded."""
+        return bool(
+            self._is_trace_window_active()
+            and self.args is not None
+            and self.args.do_trace
+        )
+
     def _is_kernel_ground_truth_enabled(self):
         """Whether CMD-level NVTX ranges should be emitted."""
         return bool(
             self.use_cuda
+            and self._is_trace_window_active()
             and self.args is not None
             and getattr(self.args, "trace_kernel_ground_truth", False)
         )
@@ -181,7 +194,7 @@ class CMD:
 
     def _sync_for_kernel_boundary(self):
         """Synchronize around phase boundaries to reduce cross-phase carry-in/out."""
-        if not self.use_cuda:
+        if not self.use_cuda or not self._is_timing_enabled():
             return
         mode = self._get_kernel_boundary_sync_mode()
         if mode == "none":
@@ -301,7 +314,7 @@ class CMD:
 
     def no_trace_update(self, duration, timestamp):
         """Update CMD with duration and timestamp without tracing"""
-        if not self.simu_start or (self.current_iter < self.trace_start - 1):
+        if not self._is_timing_enabled():
             return
 
         if self.micro_batch_ids_dict is not None:
@@ -316,7 +329,7 @@ class CMD:
 
     def __enter__(self):
         """Context manager entry with proper error handling"""
-        if not self.simu_start or (self.current_iter < self.trace_start - 1):
+        if not self._is_timing_enabled() and not self._is_kernel_ground_truth_enabled():
             return self
 
         if self.micro_batch_ids_dict is not None:
@@ -324,6 +337,11 @@ class CMD:
             self.batch_id = self.micro_batch_ids_dict[self.name_cmd]
 
         try:
+            if not self._is_timing_enabled():
+                self._push_kernel_ground_truth_nvtx()
+                if self.group_kind is not None:
+                    self._push_kernel_phase_nvtx("comm")
+                return self
             if self.use_cuda:
                 self.start_event = torch.cuda.Event(enable_timing=True)
                 self.stop_event = torch.cuda.Event(enable_timing=True)
@@ -340,12 +358,11 @@ class CMD:
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         """Context manager exit with guaranteed cleanup"""
-        if not self.simu_start or (self.current_iter < self.trace_start - 1):
-            return
-
         try:
             self._pop_all_kernel_phase_nvtx()
             self._pop_kernel_ground_truth_nvtx()
+            if not self._is_timing_enabled():
+                return
             if self.use_cuda:
                 if self.stop_event is not None:
                     self.stop_event.record()
@@ -384,7 +401,7 @@ class CMD:
 
     def __str__(self):
         """String representation of the CMD object"""
-        if not self.simu_start or (self.current_iter < self.trace_start - 1):
+        if not self._is_timing_enabled():
             return CMD._format_trace_line(
                 rank_id=self.rank_id,
                 event_name=self.name_cmd,
@@ -438,9 +455,15 @@ class CMD:
         """Set the global current CMD instance with thread safety"""
         global current_cmd_var
         with cmd_var_lock:
-            current_cmd_var = cmd
-            if cmd is not None:
+            if current_cmd_var is not None:
+                current_cmd_var._is_current_cmd = False
+            if cmd is not None and (
+                cmd._is_timing_enabled() or cmd._is_kernel_ground_truth_enabled()
+            ):
+                current_cmd_var = cmd
                 cmd._is_current_cmd = True
+            else:
+                current_cmd_var = None
 
     @staticmethod
     def reset_current_cmd():
@@ -550,6 +573,9 @@ class CMD:
                     return func(*args, **kwargs)
 
                 current_cmd = CMD.get_current_cmd()
+                if current_cmd is not None and not current_cmd._is_timing_enabled():
+                    with current_cmd.phase_range("comm") if comm_func is not None else nullcontext():
+                        return func(*args, **kwargs)
                 if current_cmd is not None:
                     try:
                         def _run_func():
@@ -671,8 +697,7 @@ class CMD:
             return None
 
         current_cmd = CMD.get_current_cmd()
-        if current_cmd is None:
-            print("Warning: current_cmd is None, skip async start trace.")
+        if current_cmd is None or not current_cmd._is_timing_enabled():
             return None
 
         # Clean up expired records periodically
@@ -746,9 +771,10 @@ class CMD:
             return
 
         current_cmd = CMD.get_current_cmd()
-        if current_cmd is None:
-            print("Warning: current_cmd is None, skip async end trace.")
-            return 
+        if current_cmd is None or not current_cmd._is_timing_enabled():
+            with async_records_lock:
+                CMD.temp_async_records.pop(unique_key, None)
+            return
         try:
             with async_records_lock:
                 if unique_key in CMD.temp_async_records:

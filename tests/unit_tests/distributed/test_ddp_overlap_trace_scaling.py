@@ -10,6 +10,7 @@ from megatron.profiler.cmd import CMD
 
 def _build_args():
     return SimpleNamespace(
+        do_trace=True,
         trace_subop_sync_mode="global",
         trace_cmd_sync_mode="global",
         trace_kernel_ground_truth=False,

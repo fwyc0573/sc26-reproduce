@@ -26,7 +26,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | --- | --- | --- |
 | P1: Establish baseline and worktree | completed | Record clean source identity, isolated branch, timing implementation, existing evidence limits, and observable upstream release/main identities. |
 | P2: Resolve task decisions | completed | Q1–Q6 and proceeding with the concrete B protocol are recorded; ordinary implementation choices follow evidence and existing mechanisms. |
-| P3: Measure and diagnose old implementation | pending | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
+| P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | pending | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | pending | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
 | P5b: Migrate integration | pending | Port the agreed capture/simulation capabilities onto the pinned target with verified source/runtime provenance. |

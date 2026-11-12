@@ -43,6 +43,7 @@ def _build_cmd(
     micro_batch_ids = {"forward_step": 0}
     stage_operations_trace = {}
     args = SimpleNamespace(
+        do_trace=True,
         trace_subop_sync_mode="global",
         trace_kernel_ground_truth=enable_nvtx,
         trace_kernel_ground_truth_prefix="cmd_gt",

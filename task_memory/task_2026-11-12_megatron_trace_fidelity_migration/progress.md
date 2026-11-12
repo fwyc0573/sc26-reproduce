@@ -17,7 +17,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3; pending — P4–P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. No GPU job has been submitted.
+- **in-progress — P3; pending — P4–P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. No GPU job has been submitted. CMD control regressions now pass; higher-level CPU collection is blocked by missing TE.
 
 ## Actions and Evidence
 
@@ -53,6 +53,12 @@
 29. Applied `check-progress` to the resumed task records and actual Git/source evidence. Removed the stale Q6-pending checkpoint and stale image-unverified claim; owned missing prerequisites in the existing plan. Kept P2 as the frontier and reduced the next interaction to the invoked skill's final shared-understanding step.
 30. The user sent “continue” after the concrete B-stage direction was shared. Recorded this as confirmation to close the interview and enter implementation; P2 completed. No repeated permission question is needed for the accepted B work. A allocation and material interface/publication expansions remain separate.
 
+31. Resumed clean HEAD cae8b40 and read current requirements/plan/progress and diagnosing-bugs/check-progress. P3 control correction is the current implementation frontier; no repeated interview.
+32. Created an isolated CPU test venv. Initial ensurepip failure was resolved with --without-pip and existing pip; fixed pytest8.3.5 installed within the venv, system Torch reused. No system dependency changes.
+33. Added the regression at actual CMD/set_current_cmd/decorator/async seams. Original source:9 failed/4 passed. Ranked hypotheses: missing do_trace parent gate, missing decorator/async window gate, independent NVTX boundary sync. Each failed assertion identifies the respective entry point.
+34. Implemented the minimum existing-control correction: common window/timing predicates, active CMD installation and cleanup, metadata-update/async gating, NVTX-only without drain, fake output guard. Gain: valid off/NVTX-only measurement controls; existing timers alone could not supply them. No timing rescale or capture format change.
+35. After correction27 CMD tests passed. Higher-level DDP/training tests produced4 collection errors from absent transformer_engine on the CPU host; mark pending baseline runtime, not a behavior failure or pass. See test_report_2026-11-12_trace_controls.md for commands and limits.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -72,32 +78,32 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 基线固定，独立分支已建立；上游及镜像身份已归档。 |
-| P2 决策与具体方案 | PASS | Q1–Q6 和具体方案已记录；用户在收到 B 阶段方向后回复 continue，进入实施。 |
-| P3 旧实现测量和 RCA | TODO | CPU 已复现 trace-off 控制缺陷；没有 GPU 测量或耗时结论。 |
-| P4 修正已证实问题 | TODO | 控制缺陷与性能偏差分开；实现仍待共同理解。 |
-| P5a 目标兼容性分析 | TODO | 目标固定，源码/runtime 迁移映射待执行。 |
-| P5b 迁移实现 | TODO | 尚未开始。 |
-| P6B 小规模精度与 full fake | TODO | 具体矩阵已提出；runtime、replay 和同源 slowdown 工件有明确归属。 |
-| P6A full 真实精度 | TODO | 保留在范围内；依赖 B 与后续可行资源。 |
-| P7 skills 和归档 | TODO | 仓库内交付位置已提出；等待实际经验和 B/A 验证。 |
+| P1 基线和 worktree | PASS | 独立分支及 source/image 身份已记录。 |
+| P2 决策与具体方案 | PASS | 用户已确认进入 B；Q1–Q6 固定。 |
+| P3 旧实现测量和 RCA | TODO | 控制修复27项通过；GPU runtime/耗时未测。 |
+| P4 修正已证实偏差 | TODO | 控制修复不代表性能偏差修正完成。 |
+| P5a 目标兼容性分析 | TODO | 下一步可与 GPU 等待独立推进。 |
+| P5b 迁移实现 | TODO | 依赖已证实修正和兼容性映射。 |
+| P6B 小规模精度与 full fake | TODO | 三组矩阵、overlap、full fake 待实测。 |
+| P6A full 真实精度 | TODO | B 后建立资源范围。 |
+| P7 skills 和归档 | TODO | 待实际迁移和测试经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** Q5 检查点至 Q6 接受、恢复调查及具体方案形成｜**当前前沿：** P3、P5a
+**检测窗口：** cae8b40 检查点至控制回归通过｜**当前前沿：** P3、P5a
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 一次 CPU 控制复现用于界定必要 off 对照；没有新框架或工具泛化。 |
-| D2 细节反复重试 | CLEAR | Registry401 是标准认证挑战，后续 read-token 请求成功；没有反复替换 workaround。文档 heredoc 一次修正不涉及业务行为。 |
-| D3 支线问题修补 | CLEAR | 输入、routing、scaler、runtime 均影响 P3/P6B；本轮仅调查，没有无关修复。 |
-| D4 可并行任务停滞 | CLEAR | 独立读取已并发；用户最新 continue 已确认进入实施，P3/P5a 可独立推进。B 后 A 为用户资源决定。 |
-| D5 超范围镀金 | CLEAR | 三组拓扑覆盖所选 GPT/MoE 机制；skill 交付在仓库内，未新增模型或全球安装。 |
-| D6 分析空转 | CLEAR | Q6 已形成决定，新证据改变了 off 对照、操作次数、routing 和环境前提；具体协议已完成，停止继续拆普通实施问题。 |
-| D7 路线违背 | CLEAR | 已记录最新 continue 的执行确认；未把 CPU 复现写成 GPU 性能通过。 |
+| D1 工具打磨 | CLEAR | 回归只锁定真实控制缺陷，27项通过后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 一次基于 ensurepip 错误的环境修复；无参数盲试。 |
+| D3 支线问题修补 | CLEAR | 改动均建立 P3 必需的 off/NVTX 对照。 |
+| D4 可并行任务停滞 | CLEAR | 首个必要控制步骤刚验证；GPU 等待期间启动 P5a。 |
+| D5 超范围镀金 | CLEAR | 复用现有 flags，不新增开关/格式/缩放。 |
+| D6 分析空转 | CLEAR | 已产出代码和 red/green 证据。 |
+| D7 路线违背 | CLEAR | 保持 B 后 A、8卡上限，未报 CPU 为精度通过。 |
 
-**文档检查：** S1–S6 当前均未发现明显缺陷。此前 checkpoint 的 Q6-pending 和 image-unverified 文字已与最新证据同步；plan 明确拥有 P3/P6B 依赖，不将缺失 scaler 放大为所有调查的阻塞。A 资源仍是后续独立条件。
+**文档检查：** S1–S6 CLEAR；同步 P3 状态，移除旧 checkpoint 的实施待确认文字。TE 缺失由 P3 runtime 前提拥有。资源/threshold/target 均未改变。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -107,12 +113,12 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：修正已复现的 off 对照，并保持 trace-on 基线 → 完成标志：实际 CMD/decorator 回归通过，无 off 同步/计时/残留。
-2. P3 与 P5a：确认后独立推进旧实现测量/必要控制修正与固定目标兼容性映射 → 完成标志：测量、差异及来源证据完整，接口改动有实际依据。
-3. P4 -> P5b -> P6B：修正、迁移、执行三组精度/overlap 和 full fake 验收 → 完成标志：按 Q6 分 case/rank 记录通过或失败，A 明确保留未完成。
+1. P3：提交控制修复，按 runbook 启动1卡 baseline runtime/mount probe，补 higher-level 验证。
+2. P3/P5a 独立：GPU 排队/执行期间进行固定 target 源码兼容性映射；probe 通过后执行旧版 paired measurement。
+3. P4 -> P5b -> P6B：以测量原因指导修正、迁移及 B 验收；A 保持未完成。
 
 ## 4. 最值得关注的 3 点
 
-1. 已复现 `do_trace=False` 不关闭计时/同步；GPU 开销大小仍无测量，不能报告偏差百分比。
-2. Fake 每轮不等于真实完整 step；Qwen 默认真实路径固定 routing。协议已明确工作量/语义核对及新版普通 routing 验证。
-3. 镜像 build 声明是旧 runtime，同源 scaler 缺失；这些前提已归属具体步骤，用户已确认继续，先修正控制对照再执行。
+1. Off 修复已验证控制行为，但实际 GPU overhead 及 compute/step 精度仍未知。
+2. CPU TE 缺失阻止4个高层模块收集，必须用已声明 runtime 补验，不绕过依赖。
+3. Fake 操作次数/replay/routing 差异仍须工作量核对；不能直接按 microbatch 数乘整轮耗时。

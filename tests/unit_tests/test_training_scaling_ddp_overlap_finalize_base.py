@@ -28,7 +28,7 @@ CMD = cmd_module.CMD
 
 
 def _build_args():
-    return SimpleNamespace(trace_ddp_grad_overlap=True)
+    return SimpleNamespace(do_trace=True, trace_ddp_grad_overlap=True)
 
 
 

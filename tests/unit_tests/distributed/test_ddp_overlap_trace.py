@@ -34,6 +34,7 @@ class _NoFutureWork:
 
 def _build_args(is_scaling_mode=False):
     return SimpleNamespace(
+        do_trace=True,
         trace_subop_sync_mode="global",
         trace_cmd_sync_mode="global",
         trace_kernel_ground_truth=False,
