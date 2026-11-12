@@ -1,0 +1,41 @@
+# Native Compute Attribution Failure and Correction Preparation
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-13 | Recorded completed native analysis, source/launch RCA and observer correction preparation. |
+
+Native analysis `exp-1113-002534-662473` completed on H800 node0116 with zero requested GPUs,8CPU/32GiB. Platform/replica Succeeded; container Completed exit0/restart0; local launcher20145 exit0. The analysis did not qualify compute: all120 measured rank-steps retain unknown CUDA activity, with zero orphan correlations. Successful export/execution is not timing acceptance.
+
+Environment: company image digest `sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4`, Python3.9.18, Torch2.1.2+cu121, Nsight Systems2024.4.2.133. Source `b46b11a`, same local worktree mounted from100.96.128.195. Exact submission/status are `old_dense_native_compute_1113a_submission.json` and `old_dense_native_compute_1113a_status.json`.
+
+```bash
+/opt/conda/envs/megatron_env/bin/python -u tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py --cloud-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a --local-report <worktree>/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_compute_1113a.json
+```
+
+All three `nsys export --type=sqlite` operations exited0. Full databases and launch reports remain under the exact personal-cloud directory above. Bounded read-only SSH analysis used `timeout55s ssh shai-ycfeng 'systemd-run --user --scope -p MemoryMax=30G timeout50s python3 -'`, with the mounted path `/mnt/ws-jfs/ycfeng/.../old_dense_native_controls_1112a`. Scripts: `/data/ycfeng/tmp/megatron-native-attribution-read.py` and `/data/ycfeng/tmp/megatron-native-unscoped-read.py`. The initial per-activity query for132 unscoped kernels timed out; one scoped NVTX query followed by in-memory containment completed. Selected source/launch evidence is retained locally; large traces remain in personal cloud.
+
+| Rank | Unknown activities in every measured step | Classified compute median, repetition0 (ms; incomplete) | Forward activities without phase, sample5 | Forward unknown activity sum (ms) | NCCL counted as optimizer compute (ms) |
+| --- | --- | --- | --- | --- | --- |
+|0 |1492 |142.294067 |1360 |20.777875 |0.011264 |
+|1 |1492 |142.640530 |1360 |20.635159 |0.011359 |
+|2 |1564 |141.407488 |1432 |22.309215 |0.085952 |
+|3 |1564 |141.723307 |1432 |22.947549 |0.161695 |
+
+These values are attribution diagnostics, not qualified actual compute or a simulation comparison. The unknown activity sums are sums of durations; they are not silently added to the active-union denominator. Absolute/relative fake-versus-actual errors remain unverified.
+
+Observed causes:
+
+1. `pretrain_llama.py:forward_step` surrounds model execution with CMD but omits `cmd.phase_range("compute")`. Exact launch scopes show `forward_step` CMD identity with no phase. The fake implementation already emits this compute phase.
+2. Initial native `train_step` zeroing occurs outside CMD. For rank0 sample5, four grad-buffer fill kernels launched on the main thread under only the sample/iteration scope, totaling4.052559ms. DDP `zero_grad_buffer` calls buffer.reset, whose implementation invokes `grad_data.zero_`.
+3. The other128 unscoped rank0 kernels launch on the autograd worker thread with no enclosing NVTX, totaling0.415872ms. Native controls omit `torch.autograd.profiler.emit_nvtx`, which fake controls already use. The source and thread evidence support adding the existing observer to native controls; whether it resolves all128 launches requires a fresh profile and is not yet claimed.
+4. `_unscale_main_grads_and_check_for_nan` launches the first optimizer scalar collective with MAX without comm phase. Its actual NCCL launch is nested under optimizer compute. The later norm SUM collective has comm phase. Kernel names alone do not determine reduction semantics: MAX is established by source and collective ordering, not the kernel's shared name.
+
+Prepared changes use existing mechanisms: forward compute phase, standalone optimizer zero-grad phase and nonfinite comm phase. The3-source patch is prepared at `/data/ycfeng/tmp/megatron-native-scope.patch` and Python3.9 AST passes; production files stay unchanged until the current input capture completes. Native controls now enable existing engine-frame NVTX only with phase observation and clean it up on exit; source provenance includes the entrypoint and native capture script.
+
+```bash
+/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_dense_capture_steps.py -k native_controls
+```
+
+CPU Python3.12.13:2 passed,19 deselected in0.19s. Initial2 failures were fixture misuse of Mock for context-manager methods; corrected to MagicMock, with no production behavior workaround. Native wrapper Python3.9 AST PASS. Expected off mode: zero emit/enter/exit calls. Expected phase mode: one emit/enter/exit call. Actual matched2/2, PASS. GPU effect remains unverified. The running15-step input capture and its production/audit paths have not changed.

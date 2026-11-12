@@ -30,10 +30,12 @@ def main():
     report = {"scope": "Native complete-step timing controls; matched fake compute remains separate.",
               "python": sys.version, "torch": torch.__version__, "source": str(root),
               "source_sha256": {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
-                  for name in ("megatron/training/training.py", "megatron/profiler/cmd.py",
-                               "megatron/core/optimizer/optimizer.py")},
+                  for name in ("pretrain_llama.py", "megatron/training/training.py",
+                               "megatron/profiler/cmd.py", "megatron/core/optimizer/optimizer.py",
+                               "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py")},
               "warmup_steps": options.warmup_steps, "samples": []}
     current = None
+    engine_nvtx = None
     original_train_step = training.train_step
     original_setup = training.setup_model_and_optimizer
 
@@ -49,12 +51,16 @@ def main():
 
     @wraps(original_setup)
     def setup(*args, **kwargs):
+        nonlocal engine_nvtx
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         resolved = get_args()
         if resolved.is_scaling_mode or resolved.do_trace:
             raise ValueError("Native timing controls require real execution with CMD timing disabled")
         if resolved.trace_kernel_boundary_sync_mode != "none":
             raise ValueError("Native timing controls require no per-operation observation synchronization")
+        if resolved.trace_kernel_ground_truth_phase:
+            engine_nvtx = torch.autograd.profiler.emit_nvtx()
+            engine_nvtx.__enter__()
         report["rank"] = resolved.rank
         report["arguments"] = {name: str(value) for name, value in vars(resolved).items()
             if name not in ("stage_operations_trace", "global_model_params_dict")}
@@ -105,6 +111,8 @@ def main():
                        args_defaults={"tokenizer_type": "NullTokenizer"})
         report["execution_completed"] = True
     finally:
+        if engine_nvtx is not None:
+            engine_nvtx.__exit__(*sys.exc_info())
         options.output_directory.mkdir(parents=True, exist_ok=True)
         destination = options.output_directory / f"rank{get_args().rank}.json"
         with destination.open("x") as output:

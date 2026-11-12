@@ -562,3 +562,62 @@
 
 138. Resumed fd5d7ff and recovered live launcher50929 plus personal Python API evidence: native analysis exp-1113-002534-662473 platform/replica Succeeded, Completed exit0/restart0 on0116; matched-input capture exp-1113-003119-326045 Running on0566 with correct creator/codesign/local NFS. No new or duplicate submission. Native analysis complete but qualified_compute=False: all120 measured rank-steps retain1492/1564 unknown activities and zero orphan correlations; forward kernel attribution is absent. Do not accept the incomplete compute total. Existing unperturbed native step reference remains297.657618ms.
 139. Prepared formal strict fake5/10/3 controls by reusing complete capture and actual DenseReductionReplay. NVTX is emitted only for ground-truth modes; record one finite successful optimizer and four strict reductions per step, matching native norm sequence. Fixed early rejection for unequal sample/replay/native lengths before indexing. Existing affected capture checks and14 work-rejection cases plus measured-window check:19/19 PASS0.25s; Python3.9 AST and48captures/24exports dry-run PASS. No GPU timing pass or new job. Run only after qualified15-step native inputs; fake wall includes replay I/O and cannot be used as native step denominator.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原基线与独立worktree固定。 |
+| P2 | PASS | Q1–Q6/B协议已授权。 |
+| P3 | TODO | 全rank两step state exact；正式native step完成，compute未分类。 |
+| P4 | TODO | fake正式准备3ce8b12已验证；matched timing尚未运行。 |
+| P5a | PASS | 固定target compatibility mapping完成。 |
+| P5b | TODO | production迁移等待P3/P4证据。 |
+| P6B | TODO | Qwen/overlap/full fake与迁移验收未完成。 |
+| P6A | TODO | B后确认资源。 |
+| P7 | TODO | 迁移经验skill和完成archive待实测经验。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action136至139｜**当前前沿：** P3 native compute RCA和matched inputs；P4 formal fake
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 现有replay/capture扩展只支持已接受5/10/3；19项通过后转向真实artifact。 |
+| D2 细节反复重试 | CLEAR | sampler原因通过实际类验证；input capture是匹配正式window，未重复提交。 |
+| D3 支线问题修补 | CLEAR | unknown CUDA活动和完整输入直接影响compute验收。 |
+| D4 可并行任务停滞 | CLEAR | native4GPU capture与CPU fake验证/云分析并行；production source按真实运行冲突冻结。 |
+| D5 超范围镀金 | CLEAR | 模型、阈值、GPU上限和接口未扩大。 |
+| D6 分析空转 | CLEAR | 正式native参考已交付；fake准备可运行，native分析给出不合格结果。 |
+| D7 路线违背 | CLEAR | fixed target、B先于A、≤8GPU和原始证据保持。 |
+
+**文档检查：** S5 progress旧状态已按action138/139更新；S1/S2/S3/S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：已修正过期状态并保持验收边界。
+
+**文档更新（先执行）：**
+1. progress.md Current State：记录native analysis Succeeded但compute不合格、capture50929仍运行和fake准备已提交（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3 compute RCA：检查实际launch和代码边界→完成标志：unknown及comm误归因原因有证据，修正后完整归属可测。
+2. 并行P3 inputs ‖ P4 fake：收回原capture并检查norm/collectives→完成标志：60rank-steps/240collectives、norm exact；随后运行正式fake。
+3. P3/P4正式matrix→P5b→P6B：逐case/rank total/F/B/optimizer≤5%、step≤10%，迁移/Qwen/overlap/full fake通过。
+
+## 4. 最值得关注的 3 点
+
+1. Native分析exit0不能掩盖unknown活动；当前compute不合格。
+2. Native unperturbed step297.657618ms已可用；Nsight wall有41.25%扰动。
+3. 原capture50929继续运行且source保持，禁止重复提交；迁移和A仍unfinished。
+
+
+140. Native launch/source RCA narrowed1492/1564 unknowns: forward CMD lacks explicit compute (sample5 activity sums20.635159–22.947549ms); four initial grad-buffer fill kernels lack scope (rank0 sum4.052559ms);128 additional kernel launches occur on autograd worker without any NVTX (rank0 sum0.415872ms). First optimizer nonfinite MAX NCCL lacks comm phase and is counted as compute (sample5 rank0–3:0.011264/0.011359/0.085952/0.161695ms). Selected actual scopes retained; kernel names are evidence of NCCL activity, not a reduction-semantic classifier. Scope correction3-source patch prepared in local tmp, AST3.9 PASS, production source unchanged while input capture runs.
+141. Native observation now reuses fake control's existing emit_nvtx engine frames only in phase mode; cleanup/provenance included. Actual setup/finally AST hooks off/on2/2 PASS0.19s; initial fixture Mock magic-method failure fixed to MagicMock, no production workaround. Fresh native profile must confirm whether all128 worker launches resolve. Input capture has2completed steps per rank and no final qualified report; launcher50929 alive, no duplicate/newGPU job. Report test_report_2026-11-13_native_compute_attribution.md. Next apply prepared source scopes after capture release, then profile→matched fake; all numerical timing thresholds remain pending.

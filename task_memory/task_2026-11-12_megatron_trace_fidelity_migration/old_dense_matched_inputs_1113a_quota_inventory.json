@@ -1,0 +1,17 @@
+{
+  "queried_at": "2026-11-12T16:31:19.319250+00:00",
+  "charged_group": "codesign",
+  "job_count_by_phase": {
+    "Succeeded": 2736,
+    "Stopped": 685,
+    "Failed": 107,
+    "Running": 58,
+    "Pending": 1,
+    "Starting": 2
+  },
+  "query_limit": 500,
+  "available_gpu_quota": "UNKNOWN: inventory is not free capacity",
+  "task_gpu_commitment_before_submission": 0,
+  "new_task_request_gpus": 4,
+  "parallel_analysis_gpus": 0
+}

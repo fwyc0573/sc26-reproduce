@@ -1,0 +1,75 @@
+[
+  {
+    "scopes": [
+      "dense_native_sample|rank=0|sample=5",
+      "iteration:5"
+    ],
+    "count": 4,
+    "duration_ms": 4.052559,
+    "first": {
+      "activity": "kernel",
+      "activity_id": 98158,
+      "correlation_id": 419469,
+      "launch_tid": 281502155802196,
+      "start_ns": 17181839399,
+      "end_ns": 17182852579,
+      "launch_ns": 17181829542,
+      "stream": 7,
+      "op": null,
+      "kind": null,
+      "cmd_uid": null,
+      "outlives_cmd": false,
+      "kernel_id": 98158
+    },
+    "last": {
+      "activity": "kernel",
+      "activity_id": 98170,
+      "correlation_id": 419478,
+      "launch_tid": 281502155802196,
+      "start_ns": 17184883514,
+      "end_ns": 17185896438,
+      "launch_ns": 17181848309,
+      "stream": 7,
+      "op": null,
+      "kind": null,
+      "cmd_uid": null,
+      "outlives_cmd": false,
+      "kernel_id": 98170
+    }
+  },
+  {
+    "scopes": [],
+    "count": 128,
+    "duration_ms": 0.415872,
+    "first": {
+      "activity": "kernel",
+      "activity_id": 101353,
+      "correlation_id": 431261,
+      "launch_tid": 281502155803701,
+      "start_ns": 17274777368,
+      "end_ns": 17274780504,
+      "launch_ns": 17274748511,
+      "stream": 7,
+      "op": null,
+      "kind": null,
+      "cmd_uid": null,
+      "outlives_cmd": false,
+      "kernel_id": 101353
+    },
+    "last": {
+      "activity": "kernel",
+      "activity_id": 112729,
+      "correlation_id": 486390,
+      "launch_tid": 281502155803701,
+      "start_ns": 17462507860,
+      "end_ns": 17462511380,
+      "launch_ns": 17462501396,
+      "stream": 7,
+      "op": null,
+      "kind": null,
+      "cmd_uid": null,
+      "outlives_cmd": false,
+      "kernel_id": 112729
+    }
+  }
+]

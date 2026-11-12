@@ -1,0 +1,2960 @@
+{
+  "cloud_source": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a",
+  "repetition": "repetition0_nvtx",
+  "samples": [
+    {
+      "rank": 0,
+      "sample": 5,
+      "groups": [
+        {
+          "kind": null,
+          "op": null,
+          "count": 132,
+          "activity_types": {
+            "kernel": 132
+          },
+          "duration_sum_ms": 4.468431,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98158,
+                "correlation_id": 419469,
+                "launch_tid": 281502155802196,
+                "start_ns": 17181839399,
+                "end_ns": 17182852579,
+                "launch_ns": 17181829542,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 98158
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::Half>, at::detail::Array<char *, (int)1>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": null,
+          "op": "forward_step",
+          "count": 1360,
+          "activity_types": {
+            "kernel": 1104,
+            "memset": 256
+          },
+          "duration_sum_ms": 20.777875,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98178,
+                "correlation_id": 419577,
+                "launch_tid": 281502155802196,
+                "start_ns": 17185932053,
+                "end_ns": 17185940661,
+                "launch_ns": 17183371968,
+                "stream": 7,
+                "op": "forward_step",
+                "kind": null,
+                "cmd_uid": "cmd-f3b0d93ebbd4",
+                "outlives_cmd": false,
+                "kernel_id": 98178
+              },
+              "kernel_name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+              "launch_scopes": [
+                [
+                  17183318727,
+                  17183575340,
+                  "first_stage_embedding_input_fwd"
+                ],
+                [
+                  17183274690,
+                  17202777477,
+                  "model_fwd_step"
+                ],
+                [
+                  17183273307,
+                  17202779685,
+                  "cmd_trace|rank=0|op=forward_step|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-f3b0d93ebbd4"
+                ],
+                [
+                  17182163413,
+                  17202819443,
+                  "0_wm_mixed_forward_step_-1"
+                ],
+                [
+                  17182097853,
+                  17464780741,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "send_forward",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 42.250604,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98725,
+                "correlation_id": 425207,
+                "launch_tid": 281502155802196,
+                "start_ns": 17203018732,
+                "end_ns": 17203090540,
+                "launch_ns": 17203008384,
+                "stream": 32,
+                "op": "send_forward",
+                "kind": "comm",
+                "cmd_uid": "cmd-9d51f58cba8c",
+                "outlives_cmd": false,
+                "kernel_id": 98725
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17202997964,
+                  17203021415,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17202876997,
+                  17203102261,
+                  "0_wm_send_forward_-1"
+                ],
+                [
+                  17202875323,
+                  17203104968,
+                  "cmd_trace|rank=0|op=send_forward|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-9d51f58cba8c|phase=comm"
+                ],
+                [
+                  17202862049,
+                  17203106368,
+                  "cmd_trace|rank=0|op=send_forward|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-9d51f58cba8c"
+                ],
+                [
+                  17182097853,
+                  17464780741,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "backward_step",
+          "count": 2928,
+          "activity_types": {
+            "kernel": 2352,
+            "memset": 576
+          },
+          "duration_sum_ms": 53.016901,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 101301,
+                "correlation_id": 431058,
+                "launch_tid": 281502155803701,
+                "start_ns": 17273920380,
+                "end_ns": 17273924860,
+                "launch_ns": 17273899982,
+                "stream": 7,
+                "op": "backward_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-6abb871da2e8",
+                "outlives_cmd": false,
+                "kernel_id": 101301
+              },
+              "kernel_name": "CudaCodeGen::kernel5(CudaCodeGen::Tensor<CudaCodeGen::__half, (int)3>, CudaCodeGen::Tensor<bool, (int)3>, double, CudaCodeGen::Tensor<CudaCodeGen::__half, (int)1>, CudaCodeGen::Tensor<CudaCodeGen::__half, (int)3>)",
+              "launch_scopes": [
+                [
+                  17273898412,
+                  17273922131,
+                  "ExecutorRunFusion::cuLaunchKernel"
+                ],
+                [
+                  17273859550,
+                  17273923510,
+                  "FusionExecutor::RunFusion"
+                ],
+                [
+                  17273856442,
+                  17273924042,
+                  "FusionKernelRuntime::runKernelWithInput"
+                ],
+                [
+                  17273849667,
+                  17273926569,
+                  "FusionKernelRuntime::runWithInput"
+                ],
+                [
+                  17273839116,
+                  17273927921,
+                  "FusionExecutorCache::runFusionWithInputs"
+                ],
+                [
+                  17273837798,
+                  17273928174,
+                  "GraphCache::runGraphWithInputs"
+                ],
+                [
+                  17273833580,
+                  17273928968,
+                  "nvFuser::Manager::runCudaFusionGroup"
+                ],
+                [
+                  17273803784,
+                  17273939551,
+                  "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=cmd-6abb871da2e8|phase=compute|autograd_node=torch::jit::(anonymous namespace)::DifferentiableGraphBackward"
+                ],
+                [
+                  17273789797,
+                  17273940183,
+                  "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=cmd-6abb871da2e8|autograd_node=torch::jit::(anonymous namespace)::DifferentiableGraphBackward"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "recv_backward",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 20.569415,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 110603,
+                "correlation_id": 475593,
+                "launch_tid": 281502155802196,
+                "start_ns": 17411073393,
+                "end_ns": 17431642808,
+                "launch_ns": 17411054662,
+                "stream": 32,
+                "op": "recv_backward",
+                "kind": "comm",
+                "cmd_uid": "cmd-c2e5d24f10d1",
+                "outlives_cmd": false,
+                "kernel_id": 110603
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17411044707,
+                  17411086955,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17410903571,
+                  17431666129,
+                  "0_co_recv_backward_-1"
+                ],
+                [
+                  17410901581,
+                  17431670071,
+                  "cmd_trace|rank=0|op=recv_backward|state=cooldown|stage=0|batch=0|iter=5|cmd_uid=cmd-c2e5d24f10d1|phase=comm"
+                ],
+                [
+                  17410894388,
+                  17431671285,
+                  "cmd_trace|rank=0|op=recv_backward|state=cooldown|stage=0|batch=0|iter=5|cmd_uid=cmd-c2e5d24f10d1"
+                ],
+                [
+                  17182097853,
+                  17464780741,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "dp_allreduce",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 4.674155,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112771,
+                "correlation_id": 486602,
+                "launch_tid": 281502155802196,
+                "start_ns": 17463811631,
+                "end_ns": 17464979017,
+                "launch_ns": 17463791768,
+                "stream": 7,
+                "op": "dp_allreduce",
+                "kind": "compute",
+                "cmd_uid": "cmd-c3667d7829b5",
+                "outlives_cmd": true,
+                "kernel_id": 112771
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)2>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17463751900,
+                  17463835783,
+                  "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-c3667d7829b5|phase=compute"
+                ],
+                [
+                  17463727678,
+                  17464036557,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17463725829,
+                  17464038874,
+                  "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-c3667d7829b5|phase=comm"
+                ],
+                [
+                  17463719635,
+                  17464040418,
+                  "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-c3667d7829b5"
+                ],
+                [
+                  17463670908,
+                  17464216674,
+                  "0_finalize_model_grads_func"
+                ],
+                [
+                  17182097853,
+                  17464780741,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "dp_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 43.563909,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112800,
+                "correlation_id": 486632,
+                "launch_tid": 281502155802196,
+                "start_ns": 17468492443,
+                "end_ns": 17512056352,
+                "launch_ns": 17463959830,
+                "stream": 36,
+                "op": "dp_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-c3667d7829b5",
+                "outlives_cmd": true,
+                "kernel_id": 112800
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17463945368,
+                  17463977242,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17463727678,
+                  17464036557,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17463725829,
+                  17464038874,
+                  "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-c3667d7829b5|phase=comm"
+                ],
+                [
+                  17463719635,
+                  17464040418,
+                  "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-c3667d7829b5"
+                ],
+                [
+                  17463670908,
+                  17464216674,
+                  "0_finalize_model_grads_func"
+                ],
+                [
+                  17182097853,
+                  17464780741,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "ep_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 2.628853,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112805,
+                "correlation_id": 486678,
+                "launch_tid": 281502155802196,
+                "start_ns": 17512058047,
+                "end_ns": 17514686900,
+                "launch_ns": 17464171864,
+                "stream": 28,
+                "op": "ep_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-8304f6b760d8",
+                "outlives_cmd": true,
+                "kernel_id": 112805
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17464159665,
+                  17464180627,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17464089708,
+                  17464204345,
+                  "allreduce_word_embedding_grads"
+                ],
+                [
+                  17464088275,
+                  17464206363,
+                  "cmd_trace|rank=0|op=ep_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-8304f6b760d8|phase=comm"
+                ],
+                [
+                  17464083668,
+                  17464207323,
+                  "cmd_trace|rank=0|op=ep_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-8304f6b760d8"
+                ],
+                [
+                  17463670908,
+                  17464216674,
+                  "0_finalize_model_grads_func"
+                ],
+                [
+                  17182097853,
+                  17464780741,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "optimizer_step",
+          "count": 1069,
+          "activity_types": {
+            "kernel": 1064,
+            "memcpy": 5
+          },
+          "duration_sum_ms": 84.520464,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114263,
+                "correlation_id": 489991,
+                "launch_tid": 281502155802196,
+                "start_ns": 17536589751,
+                "end_ns": 17536601015,
+                "launch_ns": 17468530975,
+                "stream": 40,
+                "op": "optimizer_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-ab29f15f5fcc",
+                "outlives_cmd": false,
+                "kernel_id": 114263
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17468520921,
+                  17468541286,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17465307269,
+                  17592311796,
+                  "param optim"
+                ],
+                [
+                  17465305562,
+                  17592324811,
+                  "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-ab29f15f5fcc|phase=compute"
+                ],
+                [
+                  17465294889,
+                  17592335527,
+                  "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-ab29f15f5fcc"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "optimizer_step",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 0.006592,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114918,
+                "correlation_id": 490439,
+                "launch_tid": 281502155802196,
+                "start_ns": 17542863132,
+                "end_ns": 17542869724,
+                "launch_ns": 17538228445,
+                "stream": 40,
+                "op": "optimizer_step",
+                "kind": "comm",
+                "cmd_uid": "cmd-ab29f15f5fcc",
+                "outlives_cmd": false,
+                "kernel_id": 114918
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17538219630,
+                  17538237623,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17538156068,
+                  17538271753,
+                  "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-ab29f15f5fcc|phase=comm"
+                ],
+                [
+                  17465307269,
+                  17592311796,
+                  "param optim"
+                ],
+                [
+                  17465305562,
+                  17592324811,
+                  "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-ab29f15f5fcc|phase=compute"
+                ],
+                [
+                  17465294889,
+                  17592335527,
+                  "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-ab29f15f5fcc"
+                ],
+                [
+                  17181214584,
+                  17601830930,
+                  "dense_native_sample|rank=0|sample=5"
+                ],
+                [
+                  17181190013,
+                  17601834059,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "get_batch",
+          "count": 20,
+          "activity_types": {
+            "memcpy": 20
+          },
+          "duration_sum_ms": 0.035263,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "sample": 5,
+      "groups": [
+        {
+          "kind": null,
+          "op": null,
+          "count": 132,
+          "activity_types": {
+            "kernel": 132
+          },
+          "duration_sum_ms": 4.46196,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98155,
+                "correlation_id": 419939,
+                "launch_tid": 281502172579413,
+                "start_ns": 17181817629,
+                "end_ns": 17182828025,
+                "launch_ns": 17181809610,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 98155
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::Half>, at::detail::Array<char *, (int)1>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": null,
+          "op": "forward_step",
+          "count": 1360,
+          "activity_types": {
+            "kernel": 1104,
+            "memset": 256
+          },
+          "duration_sum_ms": 20.635159,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98173,
+                "correlation_id": 420047,
+                "launch_tid": 281502172579413,
+                "start_ns": 17185898476,
+                "end_ns": 17185907372,
+                "launch_ns": 17183336069,
+                "stream": 7,
+                "op": "forward_step",
+                "kind": null,
+                "cmd_uid": "cmd-e3b51b810f82",
+                "outlives_cmd": false,
+                "kernel_id": 98173
+              },
+              "kernel_name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+              "launch_scopes": [
+                [
+                  17183270351,
+                  17183614573,
+                  "first_stage_embedding_input_fwd"
+                ],
+                [
+                  17183227382,
+                  17202779635,
+                  "model_fwd_step"
+                ],
+                [
+                  17183225995,
+                  17202782240,
+                  "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-e3b51b810f82"
+                ],
+                [
+                  17182150429,
+                  17202822627,
+                  "1_wm_mixed_forward_step_-1"
+                ],
+                [
+                  17182084857,
+                  17466394124,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "send_forward",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 43.66228,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98726,
+                "correlation_id": 425679,
+                "launch_tid": 281502172579413,
+                "start_ns": 17203026755,
+                "end_ns": 17203150627,
+                "launch_ns": 17203015634,
+                "stream": 32,
+                "op": "send_forward",
+                "kind": "comm",
+                "cmd_uid": "cmd-68974acbd5b8",
+                "outlives_cmd": false,
+                "kernel_id": 98726
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17203005019,
+                  17203030026,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17202882186,
+                  17203162696,
+                  "1_wm_send_forward_-1"
+                ],
+                [
+                  17202880521,
+                  17203165441,
+                  "cmd_trace|rank=1|op=send_forward|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-68974acbd5b8|phase=comm"
+                ],
+                [
+                  17202864963,
+                  17203167006,
+                  "cmd_trace|rank=1|op=send_forward|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-68974acbd5b8"
+                ],
+                [
+                  17182084857,
+                  17466394124,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "backward_step",
+          "count": 2928,
+          "activity_types": {
+            "kernel": 2352,
+            "memset": 576
+          },
+          "duration_sum_ms": 53.282393,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 101298,
+                "correlation_id": 431525,
+                "launch_tid": 281502172580922,
+                "start_ns": 17273842840,
+                "end_ns": 17273847415,
+                "launch_ns": 17273817992,
+                "stream": 7,
+                "op": "backward_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-8e4a12700ffa",
+                "outlives_cmd": false,
+                "kernel_id": 101298
+              },
+              "kernel_name": "CudaCodeGen::kernel5(CudaCodeGen::Tensor<CudaCodeGen::__half, (int)3>, CudaCodeGen::Tensor<bool, (int)3>, double, CudaCodeGen::Tensor<CudaCodeGen::__half, (int)1>, CudaCodeGen::Tensor<CudaCodeGen::__half, (int)3>)",
+              "launch_scopes": [
+                [
+                  17273816291,
+                  17273844806,
+                  "ExecutorRunFusion::cuLaunchKernel"
+                ],
+                [
+                  17273777826,
+                  17273846307,
+                  "FusionExecutor::RunFusion"
+                ],
+                [
+                  17273774414,
+                  17273846936,
+                  "FusionKernelRuntime::runKernelWithInput"
+                ],
+                [
+                  17273767985,
+                  17273849364,
+                  "FusionKernelRuntime::runWithInput"
+                ],
+                [
+                  17273757688,
+                  17273850903,
+                  "FusionExecutorCache::runFusionWithInputs"
+                ],
+                [
+                  17273756386,
+                  17273851053,
+                  "GraphCache::runGraphWithInputs"
+                ],
+                [
+                  17273751775,
+                  17273851862,
+                  "nvFuser::Manager::runCudaFusionGroup"
+                ],
+                [
+                  17273721636,
+                  17273863512,
+                  "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=cmd-8e4a12700ffa|phase=compute|autograd_node=torch::jit::(anonymous namespace)::DifferentiableGraphBackward"
+                ],
+                [
+                  17273706511,
+                  17273864268,
+                  "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=cmd-8e4a12700ffa|autograd_node=torch::jit::(anonymous namespace)::DifferentiableGraphBackward"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "recv_backward",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 21.036487,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 110641,
+                "correlation_id": 476050,
+                "launch_tid": 281502172579413,
+                "start_ns": 17411908336,
+                "end_ns": 17432944823,
+                "launch_ns": 17411887071,
+                "stream": 32,
+                "op": "recv_backward",
+                "kind": "comm",
+                "cmd_uid": "cmd-6eadb4478b63",
+                "outlives_cmd": false,
+                "kernel_id": 110641
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17411876343,
+                  17411911774,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17411727388,
+                  17432969540,
+                  "1_co_recv_backward_-1"
+                ],
+                [
+                  17411725400,
+                  17432973702,
+                  "cmd_trace|rank=1|op=recv_backward|state=cooldown|stage=0|batch=0|iter=5|cmd_uid=cmd-6eadb4478b63|phase=comm"
+                ],
+                [
+                  17411717773,
+                  17432975550,
+                  "cmd_trace|rank=1|op=recv_backward|state=cooldown|stage=0|batch=0|iter=5|cmd_uid=cmd-6eadb4478b63"
+                ],
+                [
+                  17182084857,
+                  17466394124,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "dp_allreduce",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 4.686092,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112795,
+                "correlation_id": 487059,
+                "launch_tid": 281502172579413,
+                "start_ns": 17465401742,
+                "end_ns": 17466569929,
+                "launch_ns": 17465379972,
+                "stream": 7,
+                "op": "dp_allreduce",
+                "kind": "compute",
+                "cmd_uid": "cmd-da5eb15a4d9b",
+                "outlives_cmd": true,
+                "kernel_id": 112795
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)2>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17465338164,
+                  17465426017,
+                  "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-da5eb15a4d9b|phase=compute"
+                ],
+                [
+                  17465313460,
+                  17465641881,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17465311829,
+                  17465644414,
+                  "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-da5eb15a4d9b|phase=comm"
+                ],
+                [
+                  17465305370,
+                  17465645597,
+                  "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-da5eb15a4d9b"
+                ],
+                [
+                  17465254300,
+                  17465831751,
+                  "1_finalize_model_grads_func"
+                ],
+                [
+                  17182084857,
+                  17466394124,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "dp_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 41.973326,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112802,
+                "correlation_id": 487089,
+                "launch_tid": 281502172579413,
+                "start_ns": 17470094298,
+                "end_ns": 17512067624,
+                "launch_ns": 17465562559,
+                "stream": 36,
+                "op": "dp_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-da5eb15a4d9b",
+                "outlives_cmd": true,
+                "kernel_id": 112802
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17465546232,
+                  17465576193,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17465313460,
+                  17465641881,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17465311829,
+                  17465644414,
+                  "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-da5eb15a4d9b|phase=comm"
+                ],
+                [
+                  17465305370,
+                  17465645597,
+                  "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-da5eb15a4d9b"
+                ],
+                [
+                  17465254300,
+                  17465831751,
+                  "1_finalize_model_grads_func"
+                ],
+                [
+                  17182084857,
+                  17466394124,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "ep_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 2.61794,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112806,
+                "correlation_id": 487135,
+                "launch_tid": 281502172579413,
+                "start_ns": 17512069289,
+                "end_ns": 17514687229,
+                "launch_ns": 17465785552,
+                "stream": 28,
+                "op": "ep_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-d6b4c72dc955",
+                "outlives_cmd": true,
+                "kernel_id": 112806
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17465774449,
+                  17465795050,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17465697460,
+                  17465818954,
+                  "allreduce_word_embedding_grads"
+                ],
+                [
+                  17465695805,
+                  17465821256,
+                  "cmd_trace|rank=1|op=ep_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-d6b4c72dc955|phase=comm"
+                ],
+                [
+                  17465690856,
+                  17465822410,
+                  "cmd_trace|rank=1|op=ep_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-d6b4c72dc955"
+                ],
+                [
+                  17465254300,
+                  17465831751,
+                  "1_finalize_model_grads_func"
+                ],
+                [
+                  17182084857,
+                  17466394124,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "optimizer_step",
+          "count": 1069,
+          "activity_types": {
+            "kernel": 1064,
+            "memcpy": 5
+          },
+          "duration_sum_ms": 84.704252,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114266,
+                "correlation_id": 490448,
+                "launch_tid": 281502172579413,
+                "start_ns": 17536672129,
+                "end_ns": 17536683488,
+                "launch_ns": 17470152618,
+                "stream": 40,
+                "op": "optimizer_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-73d12ff1294e",
+                "outlives_cmd": false,
+                "kernel_id": 114266
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17470142568,
+                  17470163580,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17466921550,
+                  17592573648,
+                  "param optim"
+                ],
+                [
+                  17466919954,
+                  17592586012,
+                  "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-73d12ff1294e|phase=compute"
+                ],
+                [
+                  17466909271,
+                  17592591550,
+                  "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-73d12ff1294e"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "optimizer_step",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 0.007328,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114924,
+                "correlation_id": 490896,
+                "launch_tid": 281502172579413,
+                "start_ns": 17542948294,
+                "end_ns": 17542955622,
+                "launch_ns": 17538309528,
+                "stream": 40,
+                "op": "optimizer_step",
+                "kind": "comm",
+                "cmd_uid": "cmd-73d12ff1294e",
+                "outlives_cmd": false,
+                "kernel_id": 114924
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17538300468,
+                  17538319547,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17538243481,
+                  17538351696,
+                  "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-73d12ff1294e|phase=comm"
+                ],
+                [
+                  17466921550,
+                  17592573648,
+                  "param optim"
+                ],
+                [
+                  17466919954,
+                  17592586012,
+                  "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-73d12ff1294e|phase=compute"
+                ],
+                [
+                  17466909271,
+                  17592591550,
+                  "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-73d12ff1294e"
+                ],
+                [
+                  17181215784,
+                  17602175930,
+                  "dense_native_sample|rank=1|sample=5"
+                ],
+                [
+                  17181193078,
+                  17602178409,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "get_batch",
+          "count": 20,
+          "activity_types": {
+            "memcpy": 20
+          },
+          "duration_sum_ms": 0.035008,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "sample": 5,
+      "groups": [
+        {
+          "kind": null,
+          "op": null,
+          "count": 132,
+          "activity_types": {
+            "kernel": 132
+          },
+          "duration_sum_ms": 4.452603,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98156,
+                "correlation_id": 437094,
+                "launch_tid": 281502189356630,
+                "start_ns": 17181832855,
+                "end_ns": 17182840917,
+                "launch_ns": 17181824005,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 98156
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::Half>, at::detail::Array<char *, (int)1>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "recv_forward",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 17.225186,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98171,
+                "correlation_id": 437146,
+                "launch_tid": 281502189356630,
+                "start_ns": 17185872144,
+                "end_ns": 17203097330,
+                "launch_ns": 17182362120,
+                "stream": 32,
+                "op": "recv_forward",
+                "kind": "comm",
+                "cmd_uid": "cmd-9e22f52b4448",
+                "outlives_cmd": false,
+                "kernel_id": 98171
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17182352959,
+                  17182374971,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17182223917,
+                  17203138503,
+                  "2_hp_recv_forward_-1"
+                ],
+                [
+                  17182216457,
+                  17203147169,
+                  "cmd_trace|rank=2|op=recv_forward|state=help|stage=1|batch=0|iter=5|cmd_uid=cmd-9e22f52b4448|phase=comm"
+                ],
+                [
+                  17182189715,
+                  17203149661,
+                  "cmd_trace|rank=2|op=recv_forward|state=help|stage=1|batch=0|iter=5|cmd_uid=cmd-9e22f52b4448"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": null,
+          "op": "forward_step",
+          "count": 1432,
+          "activity_types": {
+            "kernel": 1160,
+            "memcpy": 8,
+            "memset": 264
+          },
+          "duration_sum_ms": 22.309215,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98755,
+                "correlation_id": 437293,
+                "launch_tid": 281502189356630,
+                "start_ns": 17204682863,
+                "end_ns": 17204698831,
+                "launch_ns": 17204660589,
+                "stream": 7,
+                "op": "forward_step",
+                "kind": null,
+                "cmd_uid": "cmd-565288980e31",
+                "outlives_cmd": false,
+                "kernel_id": 98755
+              },
+              "kernel_name": "void cuApplyLayerNorm<c10::Half, float, c10::Half>(T3 *, T2 *, T2 *, const T1 *, int, int, T2, const T3 *, const T3 *)",
+              "launch_scopes": [
+                [
+                  17204471155,
+                  17226715195,
+                  "decoder_fwd"
+                ],
+                [
+                  17204440274,
+                  17227352880,
+                  "model_fwd_step"
+                ],
+                [
+                  17204438518,
+                  17227356635,
+                  "cmd_trace|rank=2|op=forward_step|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-565288980e31"
+                ],
+                [
+                  17203159857,
+                  17227861468,
+                  "2_sd_mixed_forward_step_-1"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "loss_func",
+          "count": 36,
+          "activity_types": {
+            "kernel": 28,
+            "memcpy": 8
+          },
+          "duration_sum_ms": 0.06688,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 99866,
+                "correlation_id": 443088,
+                "launch_tid": 281502189356630,
+                "start_ns": 17227466951,
+                "end_ns": 17227468711,
+                "launch_ns": 17227458988,
+                "stream": 7,
+                "op": "loss_func",
+                "kind": "compute",
+                "cmd_uid": "cmd-f543f4bee798",
+                "outlives_cmd": false,
+                "kernel_id": 99866
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)3>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17227435365,
+                  17227806993,
+                  "loss_func"
+                ],
+                [
+                  17227432773,
+                  17227824059,
+                  "cmd_trace|rank=2|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-f543f4bee798|phase=compute"
+                ],
+                [
+                  17227420342,
+                  17227826990,
+                  "cmd_trace|rank=2|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-f543f4bee798"
+                ],
+                [
+                  17203159857,
+                  17227861468,
+                  "2_sd_mixed_forward_step_-1"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "loss_func",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 1.946813,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 99870,
+                "correlation_id": 443171,
+                "launch_tid": 281502189356630,
+                "start_ns": 17227702407,
+                "end_ns": 17227709447,
+                "launch_ns": 17227692740,
+                "stream": 36,
+                "op": "loss_func",
+                "kind": "comm",
+                "cmd_uid": "cmd-f543f4bee798",
+                "outlives_cmd": false,
+                "kernel_id": 99870
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17227677481,
+                  17227704578,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17227592825,
+                  17227744684,
+                  "cmd_trace|rank=2|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-f543f4bee798|phase=comm"
+                ],
+                [
+                  17227435365,
+                  17227806993,
+                  "loss_func"
+                ],
+                [
+                  17227432773,
+                  17227824059,
+                  "cmd_trace|rank=2|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-f543f4bee798|phase=compute"
+                ],
+                [
+                  17227420342,
+                  17227826990,
+                  "cmd_trace|rank=2|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-f543f4bee798"
+                ],
+                [
+                  17203159857,
+                  17227861468,
+                  "2_sd_mixed_forward_step_-1"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "backward_step",
+          "count": 2976,
+          "activity_types": {
+            "kernel": 2392,
+            "memset": 584
+          },
+          "duration_sum_ms": 52.567839,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 99878,
+                "correlation_id": 443252,
+                "launch_tid": 281502189356630,
+                "start_ns": 17227960518,
+                "end_ns": 17227962182,
+                "launch_ns": 17227954258,
+                "stream": 7,
+                "op": "backward_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-9d84f543e49b",
+                "outlives_cmd": false,
+                "kernel_id": 99878
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)3>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17227936001,
+                  17266199582,
+                  "2_sd_backward_step_-1"
+                ],
+                [
+                  17227934052,
+                  17266208749,
+                  "cmd_trace|rank=2|op=backward_step|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-9d84f543e49b|phase=compute"
+                ],
+                [
+                  17227926649,
+                  17266213725,
+                  "cmd_trace|rank=2|op=backward_step|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-9d84f543e49b"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "send_backward",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 3.334524,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 101138,
+                "correlation_id": 454454,
+                "launch_tid": 281502189356630,
+                "start_ns": 17266557379,
+                "end_ns": 17266579459,
+                "launch_ns": 17266539400,
+                "stream": 32,
+                "op": "send_backward",
+                "kind": "comm",
+                "cmd_uid": "cmd-963c53ebfe20",
+                "outlives_cmd": false,
+                "kernel_id": 101138
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17266520907,
+                  17266561251,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17266293343,
+                  17266649389,
+                  "2_sd_send_bwd_recv_fwd_-1_0"
+                ],
+                [
+                  17266291482,
+                  17266652438,
+                  "cmd_trace|rank=2|op=send_backward|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-963c53ebfe20|phase=comm"
+                ],
+                [
+                  17266284333,
+                  17266654029,
+                  "cmd_trace|rank=2|op=send_backward|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-963c53ebfe20"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "dp_allreduce",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 4.664152,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 111542,
+                "correlation_id": 506392,
+                "launch_tid": 281502189356630,
+                "start_ns": 17431814722,
+                "end_ns": 17432979360,
+                "launch_ns": 17431805151,
+                "stream": 7,
+                "op": "dp_allreduce",
+                "kind": "compute",
+                "cmd_uid": "cmd-b1b14579f212",
+                "outlives_cmd": true,
+                "kernel_id": 111542
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)2>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17431776064,
+                  17431839260,
+                  "cmd_trace|rank=2|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-b1b14579f212|phase=compute"
+                ],
+                [
+                  17431754226,
+                  17431949709,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17431752346,
+                  17431951691,
+                  "cmd_trace|rank=2|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-b1b14579f212|phase=comm"
+                ],
+                [
+                  17431747158,
+                  17431952907,
+                  "cmd_trace|rank=2|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-b1b14579f212"
+                ],
+                [
+                  17431712101,
+                  17432139441,
+                  "2_finalize_model_grads_func"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "dp_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 44.250259,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 111568,
+                "correlation_id": 506422,
+                "launch_tid": 281502189356630,
+                "start_ns": 17436484762,
+                "end_ns": 17480735021,
+                "launch_ns": 17431904347,
+                "stream": 40,
+                "op": "dp_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-b1b14579f212",
+                "outlives_cmd": true,
+                "kernel_id": 111568
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17431891336,
+                  17431914933,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17431754226,
+                  17431949709,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17431752346,
+                  17431951691,
+                  "cmd_trace|rank=2|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-b1b14579f212|phase=comm"
+                ],
+                [
+                  17431747158,
+                  17431952907,
+                  "cmd_trace|rank=2|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-b1b14579f212"
+                ],
+                [
+                  17431712101,
+                  17432139441,
+                  "2_finalize_model_grads_func"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "ep_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 33.944677,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112804,
+                "correlation_id": 506468,
+                "launch_tid": 281502189356630,
+                "start_ns": 17480737069,
+                "end_ns": 17514681746,
+                "launch_ns": 17432072036,
+                "stream": 28,
+                "op": "ep_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-13e4fc656f79",
+                "outlives_cmd": true,
+                "kernel_id": 112804
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17432056042,
+                  17432084587,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17431995947,
+                  17432128608,
+                  "allreduce_word_embedding_grads"
+                ],
+                [
+                  17431994092,
+                  17432130545,
+                  "cmd_trace|rank=2|op=ep_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-13e4fc656f79|phase=comm"
+                ],
+                [
+                  17431989551,
+                  17432131673,
+                  "cmd_trace|rank=2|op=ep_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-13e4fc656f79"
+                ],
+                [
+                  17431712101,
+                  17432139441,
+                  "2_finalize_model_grads_func"
+                ],
+                [
+                  17182093461,
+                  17432727937,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "optimizer_step",
+          "count": 1057,
+          "activity_types": {
+            "kernel": 1052,
+            "memcpy": 5
+          },
+          "duration_sum_ms": 84.107176,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114258,
+                "correlation_id": 509787,
+                "launch_tid": 281502189356630,
+                "start_ns": 17536514795,
+                "end_ns": 17536600747,
+                "launch_ns": 17436452629,
+                "stream": 44,
+                "op": "optimizer_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-634e2dff7c54",
+                "outlives_cmd": false,
+                "kernel_id": 114258
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17436443249,
+                  17436465099,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17433190618,
+                  17592265548,
+                  "param optim"
+                ],
+                [
+                  17433189183,
+                  17592280913,
+                  "cmd_trace|rank=2|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-634e2dff7c54|phase=compute"
+                ],
+                [
+                  17433178326,
+                  17592287972,
+                  "cmd_trace|rank=2|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-634e2dff7c54"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "optimizer_step",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 0.358943,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114886,
+                "correlation_id": 510213,
+                "launch_tid": 281502189356630,
+                "start_ns": 17542511425,
+                "end_ns": 17542870368,
+                "launch_ns": 17538237831,
+                "stream": 44,
+                "op": "optimizer_step",
+                "kind": "comm",
+                "cmd_uid": "cmd-634e2dff7c54",
+                "outlives_cmd": false,
+                "kernel_id": 114886
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17538229517,
+                  17538248034,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17538164867,
+                  17538279159,
+                  "cmd_trace|rank=2|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-634e2dff7c54|phase=comm"
+                ],
+                [
+                  17433190618,
+                  17592265548,
+                  "param optim"
+                ],
+                [
+                  17433189183,
+                  17592280913,
+                  "cmd_trace|rank=2|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-634e2dff7c54|phase=compute"
+                ],
+                [
+                  17433178326,
+                  17592287972,
+                  "cmd_trace|rank=2|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-634e2dff7c54"
+                ],
+                [
+                  17181215837,
+                  17602151911,
+                  "dense_native_sample|rank=2|sample=5"
+                ],
+                [
+                  17181193602,
+                  17602154312,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "get_batch",
+          "count": 20,
+          "activity_types": {
+            "memcpy": 20
+          },
+          "duration_sum_ms": 0.028416,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "sample": 5,
+      "groups": [
+        {
+          "kind": null,
+          "op": null,
+          "count": 132,
+          "activity_types": {
+            "kernel": 132
+          },
+          "duration_sum_ms": 4.45416,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98157,
+                "correlation_id": 435453,
+                "launch_tid": 281502239688281,
+                "start_ns": 17181837507,
+                "end_ns": 17182845888,
+                "launch_ns": 17181828397,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 98157
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::Half>, at::detail::Array<char *, (int)1>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "recv_forward",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 17.279563,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98172,
+                "correlation_id": 435505,
+                "launch_tid": 281502239688281,
+                "start_ns": 17185877942,
+                "end_ns": 17203157505,
+                "launch_ns": 17182378672,
+                "stream": 32,
+                "op": "recv_forward",
+                "kind": "comm",
+                "cmd_uid": "cmd-3d75fd8cd2a8",
+                "outlives_cmd": false,
+                "kernel_id": 98172
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17182369019,
+                  17182391952,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17182233171,
+                  17203173998,
+                  "3_hp_recv_forward_-1"
+                ],
+                [
+                  17182226573,
+                  17203178867,
+                  "cmd_trace|rank=3|op=recv_forward|state=help|stage=1|batch=0|iter=5|cmd_uid=cmd-3d75fd8cd2a8|phase=comm"
+                ],
+                [
+                  17182204023,
+                  17203181135,
+                  "cmd_trace|rank=3|op=recv_forward|state=help|stage=1|batch=0|iter=5|cmd_uid=cmd-3d75fd8cd2a8"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": null,
+          "op": "forward_step",
+          "count": 1432,
+          "activity_types": {
+            "kernel": 1160,
+            "memcpy": 8,
+            "memset": 264
+          },
+          "duration_sum_ms": 22.947549,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 98756,
+                "correlation_id": 435652,
+                "launch_tid": 281502239688281,
+                "start_ns": 17204703901,
+                "end_ns": 17204720445,
+                "launch_ns": 17204681108,
+                "stream": 7,
+                "op": "forward_step",
+                "kind": null,
+                "cmd_uid": "cmd-da5f00f10ee8",
+                "outlives_cmd": false,
+                "kernel_id": 98756
+              },
+              "kernel_name": "void cuApplyLayerNorm<c10::Half, float, c10::Half>(T3 *, T2 *, T2 *, const T1 *, int, int, T2, const T3 *, const T3 *)",
+              "launch_scopes": [
+                [
+                  17204483272,
+                  17226302192,
+                  "decoder_fwd"
+                ],
+                [
+                  17204449138,
+                  17226991857,
+                  "model_fwd_step"
+                ],
+                [
+                  17204447012,
+                  17226995088,
+                  "cmd_trace|rank=3|op=forward_step|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-da5f00f10ee8"
+                ],
+                [
+                  17203186951,
+                  17227516736,
+                  "3_sd_mixed_forward_step_-1"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "loss_func",
+          "count": 36,
+          "activity_types": {
+            "kernel": 28,
+            "memcpy": 8
+          },
+          "duration_sum_ms": 0.067424,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 99848,
+                "correlation_id": 441452,
+                "launch_tid": 281502239688281,
+                "start_ns": 17227104856,
+                "end_ns": 17227106840,
+                "launch_ns": 17227096915,
+                "stream": 7,
+                "op": "loss_func",
+                "kind": "compute",
+                "cmd_uid": "cmd-b2e963a8550e",
+                "outlives_cmd": false,
+                "kernel_id": 99848
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)3>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17227071467,
+                  17227459587,
+                  "loss_func"
+                ],
+                [
+                  17227068694,
+                  17227478321,
+                  "cmd_trace|rank=3|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-b2e963a8550e|phase=compute"
+                ],
+                [
+                  17227057291,
+                  17227481720,
+                  "cmd_trace|rank=3|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-b2e963a8550e"
+                ],
+                [
+                  17203186951,
+                  17227516736,
+                  "3_sd_mixed_forward_step_-1"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "loss_func",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 0.381598,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 99865,
+                "correlation_id": 441535,
+                "launch_tid": 281502239688281,
+                "start_ns": 17227349688,
+                "end_ns": 17227709238,
+                "launch_ns": 17227339967,
+                "stream": 36,
+                "op": "loss_func",
+                "kind": "comm",
+                "cmd_uid": "cmd-b2e963a8550e",
+                "outlives_cmd": true,
+                "kernel_id": 99865
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17227328406,
+                  17227351891,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17227242397,
+                  17227390572,
+                  "cmd_trace|rank=3|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-b2e963a8550e|phase=comm"
+                ],
+                [
+                  17227071467,
+                  17227459587,
+                  "loss_func"
+                ],
+                [
+                  17227068694,
+                  17227478321,
+                  "cmd_trace|rank=3|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-b2e963a8550e|phase=compute"
+                ],
+                [
+                  17227057291,
+                  17227481720,
+                  "cmd_trace|rank=3|op=loss_func|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-b2e963a8550e"
+                ],
+                [
+                  17203186951,
+                  17227516736,
+                  "3_sd_mixed_forward_step_-1"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "backward_step",
+          "count": 2976,
+          "activity_types": {
+            "kernel": 2392,
+            "memset": 584
+          },
+          "duration_sum_ms": 52.982402,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 99874,
+                "correlation_id": 441623,
+                "launch_tid": 281502239688281,
+                "start_ns": 17227718454,
+                "end_ns": 17227719862,
+                "launch_ns": 17227609921,
+                "stream": 7,
+                "op": "backward_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-2d30f6acbf2c",
+                "outlives_cmd": false,
+                "kernel_id": 99874
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)3>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17227587162,
+                  17266034560,
+                  "3_sd_backward_step_-1"
+                ],
+                [
+                  17227585048,
+                  17266043871,
+                  "cmd_trace|rank=3|op=backward_step|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-2d30f6acbf2c|phase=compute"
+                ],
+                [
+                  17227576897,
+                  17266048732,
+                  "cmd_trace|rank=3|op=backward_step|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-2d30f6acbf2c"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "send_backward",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 3.636852,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 101137,
+                "correlation_id": 452826,
+                "launch_tid": 281502239688281,
+                "start_ns": 17266416224,
+                "end_ns": 17266438400,
+                "launch_ns": 17266398918,
+                "stream": 32,
+                "op": "send_backward",
+                "kind": "comm",
+                "cmd_uid": "cmd-6019b2eb8f4b",
+                "outlives_cmd": false,
+                "kernel_id": 101137
+              },
+              "kernel_name": "ncclKernel_SendRecv_RING_SIMPLE_Sum_int8_t(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17266384982,
+                  17266420116,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17266127081,
+                  17266524298,
+                  "3_sd_send_bwd_recv_fwd_-1_0"
+                ],
+                [
+                  17266125318,
+                  17266527598,
+                  "cmd_trace|rank=3|op=send_backward|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-6019b2eb8f4b|phase=comm"
+                ],
+                [
+                  17266118052,
+                  17266529101,
+                  "cmd_trace|rank=3|op=send_backward|state=steady|stage=1|batch=0|iter=5|cmd_uid=cmd-6019b2eb8f4b"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "dp_allreduce",
+          "count": 4,
+          "activity_types": {
+            "kernel": 4
+          },
+          "duration_sum_ms": 4.674642,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 111545,
+                "correlation_id": 504763,
+                "launch_tid": 281502239688281,
+                "start_ns": 17433060770,
+                "end_ns": 17434226111,
+                "launch_ns": 17433050648,
+                "stream": 7,
+                "op": "dp_allreduce",
+                "kind": "compute",
+                "cmd_uid": "cmd-65948d13550a",
+                "outlives_cmd": true,
+                "kernel_id": 111545
+              },
+              "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>, at::detail::Array<char *, (int)2>>(int, T2, T3)",
+              "launch_scopes": [
+                [
+                  17433023498,
+                  17433080526,
+                  "cmd_trace|rank=3|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-65948d13550a|phase=compute"
+                ],
+                [
+                  17433002502,
+                  17433236261,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17433000816,
+                  17433238434,
+                  "cmd_trace|rank=3|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-65948d13550a|phase=comm"
+                ],
+                [
+                  17432995482,
+                  17433239791,
+                  "cmd_trace|rank=3|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-65948d13550a"
+                ],
+                [
+                  17432960488,
+                  17433401088,
+                  "3_finalize_model_grads_func"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "dp_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 42.991516,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 111613,
+                "correlation_id": 504793,
+                "launch_tid": 281502239688281,
+                "start_ns": 17437741460,
+                "end_ns": 17480732976,
+                "launch_ns": 17433160556,
+                "stream": 40,
+                "op": "dp_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-65948d13550a",
+                "outlives_cmd": true,
+                "kernel_id": 111613
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17433147191,
+                  17433177983,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17433002502,
+                  17433236261,
+                  "allreduce_grads_sync_model_chunk"
+                ],
+                [
+                  17433000816,
+                  17433238434,
+                  "cmd_trace|rank=3|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-65948d13550a|phase=comm"
+                ],
+                [
+                  17432995482,
+                  17433239791,
+                  "cmd_trace|rank=3|op=dp_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-65948d13550a"
+                ],
+                [
+                  17432960488,
+                  17433401088,
+                  "3_finalize_model_grads_func"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "ep_allreduce",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 33.95356,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 112803,
+                "correlation_id": 504839,
+                "launch_tid": 281502239688281,
+                "start_ns": 17480734736,
+                "end_ns": 17514688296,
+                "launch_ns": 17433360680,
+                "stream": 28,
+                "op": "ep_allreduce",
+                "kind": "comm",
+                "cmd_uid": "cmd-bd7f4d581163",
+                "outlives_cmd": true,
+                "kernel_id": 112803
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_half(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17433346360,
+                  17433369116,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17433284115,
+                  17433390972,
+                  "allreduce_word_embedding_grads"
+                ],
+                [
+                  17433282408,
+                  17433392798,
+                  "cmd_trace|rank=3|op=ep_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-bd7f4d581163|phase=comm"
+                ],
+                [
+                  17433278419,
+                  17433393739,
+                  "cmd_trace|rank=3|op=ep_allreduce|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-bd7f4d581163"
+                ],
+                [
+                  17432960488,
+                  17433401088,
+                  "3_finalize_model_grads_func"
+                ],
+                [
+                  17182099737,
+                  17433930628,
+                  "fwd_bwd_func"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "optimizer_step",
+          "count": 1057,
+          "activity_types": {
+            "kernel": 1052,
+            "memcpy": 5
+          },
+          "duration_sum_ms": 84.211058,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114259,
+                "correlation_id": 508158,
+                "launch_tid": 281502239688281,
+                "start_ns": 17536521254,
+                "end_ns": 17536682949,
+                "launch_ns": 17437666735,
+                "stream": 44,
+                "op": "optimizer_step",
+                "kind": "compute",
+                "cmd_uid": "cmd-3bf070fc9941",
+                "outlives_cmd": false,
+                "kernel_id": 114259
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17437657961,
+                  17437677390,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17434435018,
+                  17592395373,
+                  "param optim"
+                ],
+                [
+                  17434433592,
+                  17592409235,
+                  "cmd_trace|rank=3|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-3bf070fc9941|phase=compute"
+                ],
+                [
+                  17434422656,
+                  17592416103,
+                  "cmd_trace|rank=3|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-3bf070fc9941"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "comm",
+          "op": "optimizer_step",
+          "count": 1,
+          "activity_types": {
+            "kernel": 1
+          },
+          "duration_sum_ms": 0.289471,
+          "examples": [
+            {
+              "activity": {
+                "activity": "kernel",
+                "activity_id": 114903,
+                "correlation_id": 508584,
+                "launch_tid": 281502239688281,
+                "start_ns": 17542665747,
+                "end_ns": 17542955218,
+                "launch_ns": 17538338031,
+                "stream": 44,
+                "op": "optimizer_step",
+                "kind": "comm",
+                "cmd_uid": "cmd-3bf070fc9941",
+                "outlives_cmd": false,
+                "kernel_id": 114903
+              },
+              "kernel_name": "ncclKernel_AllReduce_RING_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)",
+              "launch_scopes": [
+                [
+                  17538328854,
+                  17538348322,
+                  "ncclGroupEnd"
+                ],
+                [
+                  17538262197,
+                  17538384471,
+                  "cmd_trace|rank=3|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-3bf070fc9941|phase=comm"
+                ],
+                [
+                  17434435018,
+                  17592395373,
+                  "param optim"
+                ],
+                [
+                  17434433592,
+                  17592409235,
+                  "cmd_trace|rank=3|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-3bf070fc9941|phase=compute"
+                ],
+                [
+                  17434422656,
+                  17592416103,
+                  "cmd_trace|rank=3|op=optimizer_step|state=finalize|stage=1|batch=0|iter=5|cmd_uid=cmd-3bf070fc9941"
+                ],
+                [
+                  17181216237,
+                  17602237865,
+                  "dense_native_sample|rank=3|sample=5"
+                ],
+                [
+                  17181193678,
+                  17602240616,
+                  "iteration:5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "op": "get_batch",
+          "count": 20,
+          "activity_types": {
+            "memcpy": 20
+          },
+          "duration_sum_ms": 0.028608,
+          "examples": []
+        }
+      ]
+    }
+  ]
+}

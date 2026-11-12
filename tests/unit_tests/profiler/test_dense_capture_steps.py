@@ -3,7 +3,7 @@
 import ast
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 
@@ -141,3 +141,40 @@ def test_strict_timing_summary_rejects_incomplete_native_work(fault):
         samples[1]["measured"] = False
     with pytest.raises(ValueError, match="incomplete or mismatched native work"):
         strict_timing_summary()(samples, replay, native, 1, 2)
+
+
+@pytest.mark.parametrize("nvtx", [False, True])
+def test_native_controls_enable_engine_frames_only_with_phase_observation(nvtx):
+    script = ROOT / "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py"
+    tree = ast.parse(script.read_text())
+    setup = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)
+                 and node.name == "setup")
+    setup.decorator_list = []
+    scope = ast.parse("""
+def hooks():
+    engine_nvtx = None
+    def read():
+        return engine_nvtx
+    return setup, read
+""").body[0]
+    scope.body[-1:-1] = [setup]
+    resolved = SimpleNamespace(is_scaling_mode=False, do_trace=False,
+        trace_kernel_boundary_sync_mode="none", trace_kernel_ground_truth_phase=nvtx, rank=0)
+    observer = MagicMock()
+    emit = Mock(return_value=observer)
+    optimizer = SimpleNamespace(step=Mock())
+    namespace = {"get_args": lambda: resolved, "original_setup": Mock(return_value=([], optimizer, None)),
+        "report": {}, "torch": SimpleNamespace(autograd=SimpleNamespace(profiler=SimpleNamespace(emit_nvtx=emit)),
+            cuda=SimpleNamespace(get_device_name=Mock(return_value="H800"))),
+        "wraps": __import__("functools").wraps}
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[scope], type_ignores=[])), str(script), "exec"), namespace)
+    setup_hook, read = namespace["hooks"]()
+    assert setup_hook() == ([], optimizer, None)
+    assert emit.call_count == int(nvtx)
+    assert observer.__enter__.call_count == int(nvtx)
+    assert read() is (observer if nvtx else None)
+    main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+    cleanup = next(node for node in ast.walk(main) if isinstance(node, ast.Try) and node.finalbody).finalbody[0]
+    cleanup_namespace = {"engine_nvtx": read(), "sys": SimpleNamespace(exc_info=lambda: (None, None, None))}
+    exec(compile(ast.Module(body=[cleanup], type_ignores=[]), str(script), "exec"), cleanup_namespace)
+    assert observer.__exit__.call_count == int(nvtx)
