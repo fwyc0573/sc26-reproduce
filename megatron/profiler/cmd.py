@@ -305,6 +305,42 @@ class CMD:
             if pushed:
                 self._pop_kernel_phase_nvtx()
 
+    @contextmanager
+    def autograd_provenance(self, output_tensors):
+        """Emit this CMD's identity on the CPU thread executing each autograd node."""
+        if not self._is_kernel_ground_truth_phase_enabled():
+            yield
+            return
+        roots = output_tensors if isinstance(output_tensors, list) else [output_tensors]
+        nodes = [tensor.grad_fn for tensor in roots if tensor is not None and tensor.grad_fn is not None]
+        visited = set()
+        handles = []
+        try:
+            while nodes:
+                node = nodes.pop()
+                if node in visited:
+                    continue
+                visited.add(node)
+                node_name = node.name()
+
+                def enter_node(grad_outputs, name=node_name):
+                    nvtx.range_push(self._build_kernel_ground_truth_nvtx_label(
+                        extra_tags={"autograd_node": name}))
+                    nvtx.range_push(self._build_kernel_ground_truth_nvtx_label(
+                        phase="compute", extra_tags={"autograd_node": name}))
+
+                def leave_node(grad_inputs, grad_outputs):
+                    nvtx.range_pop()
+                    nvtx.range_pop()
+
+                handles.append(node.register_prehook(enter_node))
+                handles.append(node.register_hook(leave_node))
+                nodes.extend(parent for parent, _ in node.next_functions if parent is not None)
+            yield
+        finally:
+            for handle in handles:
+                handle.remove()
+
     def _pop_kernel_ground_truth_nvtx(self):
         """Pop CMD-level NVTX range if pushed."""
         if not self._nvtx_range_pushed:

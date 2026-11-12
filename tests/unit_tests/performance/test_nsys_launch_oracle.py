@@ -54,3 +54,56 @@ def test_missing_runtime_correlation_disqualifies_the_trace():
         report = oracle.analyze(conn, "fidelity_oracle_probe")
     assert not report["qualified"]
     assert len(report["orphan_correlations"]) == 1
+
+
+def test_unlabelled_autograd_thread_is_rejected_in_actual_cuda_projection():
+    projection = root / "tests/integration/megatron_fidelity/fixtures/autograd_sequence_activities.json"
+    tables = json.loads(projection.read_text())["tables"]
+    with sqlite3.connect(":memory:") as conn:
+        for name, table in tables.items():
+            conn.execute('CREATE TABLE "' + name + '" (' + ','.join('"' + col + '"' for col in table["columns"]) + ')')
+            conn.executemany('INSERT INTO "' + name + '" VALUES (' + ','.join('?' for _ in table["columns"]) + ')', table["rows"])
+        report = oracle.analyze(conn, "autograd_sequence_probe")
+    samples = [row for row in report["steps"] if "sample=-1" not in row["label"]]
+    assert len(samples) == 3
+    assert not report["qualified"]
+    assert set(report["activity_tables"]) == {"kernel", "memcpy", "memset"}
+    for sample in samples:
+        assert len(sample["kernels"]) == 12
+        assert len(sample["unknown_kernels"]) == 7
+        assert all(row["launch_tid"] != sample["kernels"][0]["launch_tid"]
+                   for row in sample["unknown_kernels"])
+
+
+def test_memory_launches_contribute_to_complete_compute_union():
+    with connection() as conn:
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_MEMCPY (start,end,streamId,globalPid,correlationId)")
+        kernel = conn.execute("SELECT start,end,streamId,globalPid,correlationId FROM CUPTI_ACTIVITY_KIND_KERNEL LIMIT 1").fetchone()
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_MEMCPY VALUES (?,?,?,?,?)", kernel)
+        report = oracle.analyze(conn, "fidelity_oracle_probe")
+    step = report["steps"][0]
+    assert report["qualified"]
+    assert len(step["activities"]) == 55
+    assert len(step["kernels"]) == 54
+    assert step["compute"]["memory_ms"] > 0
+    assert step["compute"]["gpu_activity_ms"] > step["compute"]["kernel_ms"]
+
+
+def test_actual_autograd_node_labels_resolve_both_threads_and_memory():
+    projection = root / "tests/integration/megatron_fidelity/fixtures/autograd_node_activities.json"
+    document = json.loads(projection.read_text())
+    assert document["business"]["node_provenance"]
+    with sqlite3.connect(":memory:") as conn:
+        for name, table in document["tables"].items():
+            conn.execute('CREATE TABLE "' + name + '" (' + ','.join('"' + col + '"' for col in table["columns"]) + ')')
+            conn.executemany('INSERT INTO "' + name + '" VALUES (' + ','.join('?' for _ in table["columns"]) + ')', table["rows"])
+        report = oracle.analyze(conn, "autograd_sequence_probe")
+    measured = [row for row in report["steps"] if "sample=-1" not in row["label"]]
+    assert len(measured) == 3
+    for sample in measured:
+        assert sample["qualified"]
+        assert len(sample["activities"]) == 14
+        assert len(sample["kernels"]) == 12
+        assert len({row["launch_tid"] for row in sample["kernels"]}) == 2
+        assert len(sample["unknown_activities"]) == 0
+        assert sample["compute"]["memory_ms"] > 0

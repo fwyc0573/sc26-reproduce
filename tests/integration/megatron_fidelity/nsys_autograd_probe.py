@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--matrix-size", type=int, required=True)
     parser.add_argument("--samples", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--node-provenance", action="store_true")
     options = parser.parse_args()
     options.output.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     import torch
@@ -48,7 +49,9 @@ def main():
                         if op == "forward_step":
                             loss = torch.mm(left, right).square().mean()
                         else:
-                            torch.autograd.backward(loss)
+                            provenance = cmd.autograd_provenance(loss) if options.node_provenance else nullcontext()
+                            with provenance:
+                                torch.autograd.backward(loss)
             torch.cuda.nvtx.range_end(step_range)
         torch.cuda.synchronize()
         expected = 2.0
@@ -60,7 +63,7 @@ def main():
     options.output.write_text(json.dumps({
         "scope": "Autograd launch-provenance diagnostic; not model timing acceptance.",
         "python": sys.version, "torch": torch.__version__, "cuda": torch.version.cuda,
-        "gpu": torch.cuda.get_device_name(), "matrix_size": options.matrix_size,
+        "gpu": torch.cuda.get_device_name(), "node_provenance": options.node_provenance, "matrix_size": options.matrix_size,
         "samples": reports, "trace_records": trace,
     }, indent=2) + "\n")
     print("AUTOGRAD_SEQUENCE_PROBE_PASS", flush=True)

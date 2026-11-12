@@ -13,6 +13,7 @@
 | 2026-11-12 | Recorded Q6 acceptance and continued source/environment investigation toward the concrete execution protocol. |
 | 2026-11-12 | Archived Q6 acceptance and resumed investigation; narrowed the final interview to the concrete protocol. |
 | 2026-11-12 | Resumed implementation, archived first-probe RCA coverage, and submitted the corrected interpreter probe. |
+| 2026-11-12 | Recovered node attribution, native replay failure RCA, and consistent target CPU runtime results; refreshed next actions/checkpoint. |
 
 ## Current State
 
@@ -133,12 +134,24 @@
 79. Autograd sequence probe exp-1112-203336-451018 Succeeded,1 H800; three measured samples each have5 main-thread+7 backward-thread kernels, exact gradient2. All backward launches have actual node ranges, but Torch2.1.2 uses seq/op_id labels rather than literal stashed-seq. Explicit operator/phase linkage still required; timing/thread-window guesses remain invalid. Both jobs ended; no task GPU job active.
 80. Target CPU runtime preparation: Python3.12.13/Torch2.6.0+cu124 and TE2.20.2 core wheels installed; official CUDA12.3.2 nvcc/cudart/cccl manifests verified. TE extension build1 lacked nccl/cusparse headers; build2 lacked cublas_v2.h. Before build3 inspected official source get_cuda_include_dirs and every required NVIDIA wheel header; use supported NVTE_BUILD_USE_NVIDIA_WHEELS=1 plus toolkit CPATH. Hypothesis: all wheel header paths become visible, eliminating missing-header failures; build3 session43124/log /data/ycfeng/tmp/megatron-target-te-torch-build-wheels.log. Target imports/GPU runtime not qualified; PyPI TE is not the target dev pin.
 
+81. Committed complete-step/loss/replay keys and62-case/full-model evidence as375ae0c. Prepared native pipeline replay diagnostic (4 H800, initial-loss-scale128 on both sides) with exact activation/output-gradient fingerprints and pre-DP/full pre-optimizer gradient hashes. Pre-run predictions: replay removes synthetic-gradient mismatch for the first native step; finite loss scale permits actual update work; fake overlap-off does not call finish_grad_sync and its buffers use physical-DP scaling1 instead of logical-DP1/2, so final gradients/state may remain different. AST and six-command dry-run PASS; diagnostic tensor copies are excluded from timing claims.
+82. Target build3 eliminates missing-header errors with the supported wheel include selector; it fails the actual TE static assertion requiring cuDNN>=9.12. Installed Torch2.6 pins cuDNN9.1. This is a version-combination conflict, not another header retry. Keep original logs; select a consistent upstream Torch/CUDA/cuDNN combination before rebuilding. No GPU target runtime submitted.
+
+83. Native replay job exp-1112-205433-930106 submitted with a live local launcher22202,4 H800/codesign and unique cloud output. No duplicate submission. P3 prototype adds autograd Node pre/posthook NVTX labels carrying the actual backward CMD identity on the execution CPU thread, including AccumulateGrad; registration exists only under existing ground-truth-phase mode. CPU18/18 checks pass in1.87s, verifying unchanged gradients, balanced labels, removed hooks, no hooks/timing in off mode. Prepare1-H800 probe to validate actual cross-thread CUDA provenance (combined5≤8), preserving the existing seq probe.
+84. Candidate runtime metadata: Torch2.10 still pins cuDNN9.10<TE9.12; Torch2.11 pins CUDA13.0.2/cuDNN9.19.0.56. Official package wheel metadata served by company mirror retained in /data/ycfeng/tmp/megatron-torch-mirror-candidates.json; public PyPI/download HTTPS reads timed out even with company proxy. Create separate /data/ycfeng/envs/megatron-core020-cu130 and resolve the consistent declared dependencies. Prior CUDA12 candidate remains preserved; CUDA13 GPU/driver qualification is still required before any claim.
+
+85. Found a launcher-only flag issue before interpreting new results: exp-1112-205901-316857 command lacked --node-provenance because a text replacement did not match the escaped inline Python. This job is an additional unchanged-probe control, not node qualification. Prepared fresh1112b command by parsing its actual argument vectors and asserting the explicit flag is present before submission. At most4+1+1=6 H800 concurrently, still within8; record control cost separately and never claim its output tests hooks.
+
+86. Recovery confirmed both node probes Succeeded; correct1112b explicitly enables hooks. CPU21/21 PASS8.56s with exact command retained; measured3 samples each12 kernels+2 memory operations, unknown0/orphan0, exact gradient2. Warmup remains unlabelled and whole-file qualification=False by design. Production backward integration and model timing remain pending.
+87. Replay1112a personal API confirms Failed/exit1/restart0, gpu-h800-0524, finish13:05:01Z. All4 native audits completed2 steps/4F/4B, finite successful optimizer norms; fake rank0 failed before setup with EADDRINUSE36575. Failure collector exact objects/UIDs and13:04–13:06Z:6 query groups PASS; both all-operation audit reads timed out12s; no existing DeepScan. Incident log explicitly OLD_DENSE_FIT_FAIL fake_rank0 at13:04:58Z. Port owner's identity and initiating stop actor/reason/request time UNKNOWN. Preserve native replay; never rerun native solely for launcher recovery.
+88. Target candidate TE Torch extension build64070 completed0; official wheel build sha2564ec48f0c0b161269613a95630445b953a7b865f88506999c8edf572c183e774b. CPU Python3.12.13/Torch2.11.0+cu130/cuDNN91900/TE2.20.2 core+Torch imports PASS. This is PyPI2.20.2, not target dev pin2.20.2+44f31bbe; CUDA13 driver and target runtime/model validation remain pending. No vendor source bypass.
+
 ## Next Actions
 
-1. P4: commit verified complete-step schedule/loss/replay-key changes and selected evidence.
-2. P3/P4: native activation/gradient replay plus shared/DP gradient and optimizer state; require finite matched full work before timing acceptance.
-3. P3: independent autograd/compute/comm provenance, including memcpy/memset; run formal5/10/3 only when qualified.
-4. Target runtime build/import qualification can advance on CPU alongside P3/P4. P5b/P6B still require old-model measurement/correction; A resources remain separate.
+1. Commit verified node/memory attribution and its CPU/GPU evidence.
+2. P3/P4: replace single-process fake torchrun rendezvous with direct Python/env world1 and OS-assigned TCPStore port0; reuse existing native replay in a new output, one H800, and compare exact step0 pre-DP gradients. Diagnose finalization/shared/DP/norm differences separately.
+3. P3: integrate qualified node provenance into actual native/fake backward and test full-model launch/communication coverage. Formal5/10/3 waits for finite matched work.
+4. In parallel on CPU: target runtime imports are qualified; prepare a1-H800 CUDA13/target import/kernel probe. P5b/P6B still wait for old measurements/corrections; A resources remain separate.
 
 ## 1. 规划完成情况
 
@@ -148,46 +161,49 @@
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。 |
 | P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。 |
-| P3 旧实现测量和 RCA | TODO | 原始 controls、完整工作量和跨线程证据已有；compute oracle 未合格。 |
-| P4 修正偏差 | TODO | AMP/shared 初始化和完整 schedule/loss 已复验；梯度仍不匹配。 |
+| P3 旧实现测量和 RCA | TODO | node probe归属已合格；实际模型/梯度及正式测量未完成。 |
+| P4 修正偏差 | TODO | 完整步骤已提交375ae0c；replay fake尚未进入模型。 |
 | P5a 目标映射 | PASS | 固定目标兼容性映射已有报告。 |
-| P5b 迁移 | TODO | 等待旧版测量；CPU runtime 正在准备。 |
+| P5b 迁移 | TODO | CPU runtime imports通过；GPU runtime/source migration待验证。 |
 | P6B 小模型精度/full fake | TODO | 正式测量和迁移未完成。 |
-| P6A full 真实精度 | TODO | B 后建立资源。 |
-| P7 skills/归档 | TODO | 依赖真实迁移及 B/A 经验。 |
+| P6A full 真实精度 | TODO | B后建立资源。 |
+| P7 skills/归档 | TODO | 依赖真实迁移及B/A经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 246461d/149ba84 至 work1112e 和 autograd probe 验证｜**当前前沿：** P3/P4 匹配训练状态、独立 compute 归属
+**检测窗口：** 375ae0c前一次checkpoint至action88｜**当前前沿：** P3/P4匹配训练状态、模型compute归属；CPU目标runtime前提
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | actions73–79 直接验证完整 step/身份/归属；现有 audit 已暴露 synthetic gradient，停止无关扩展。 |
-| D2 细节反复重试 | CLEAR | runtime 两次失败定位不同缺失头文件；第三次前读取官方全量 include 选择，检验明确缺失路径假设。 |
-| D3 支线问题修补 | CLEAR | signed-zero 修正避免误判已有模型证据；其余工作直接属于 P3/P4/runtime 前提。 |
-| D4 可并行任务停滞 | CLEAR | 四卡工作和一卡 provenance 同时运行，总5≤8；CPU runtime 独立推进。 |
-| D5 超范围镀金 | CLEAR | 未扩展 simulator 格式、模型或阈值。 |
-| D6 分析空转 | CLEAR | 完整步骤和 loss correction 已有62项/实际模型结果，产生可提交交付物。 |
-| D7 路线违背 | CLEAR | 保留原始证据后逐原因修正；B 先 A 后、固定 target 不变。 |
+| D1 工具打磨 | CLEAR | node/memory补齐当前oracle缺失能力；停止扩展probe，进入实际模型。 |
+| D2 细节反复重试 | CLEAR | TE失败分别排除了header/cuDNN/CCCL原因，consistent组合已build/import PASS；fake启动第一次失败已有明确异常。 |
+| D3 支线问题修补 | CLEAR | provenance、replay和runtime都清除P3/P4/P5b前提。 |
+| D4 可并行任务停滞 | CLEAR | CPU runtime与GPU诊断同时推进，GPU最多6≤8。 |
+| D5 超范围镀金 | CLEAR | 未增加模型、format或阈值。 |
+| D6 分析空转 | CLEAR | node归属产生21项/真实GPU证据；runtime产生可用extension。 |
+| D7 路线违背 | CLEAR | 保留旧证据、逐原因修正，B先A后和fixed target不变。 |
 
-**文档检查：** S1–S6 均未发现明显缺陷。最新记录保留未合格梯度和 compute 归属，未把执行 PASS 当精度 PASS。
+**文档检查：** S5 progress.md旧Next Actions第1项仍要求已完成的375ae0c提交；需更新。S1–S4/S6均未发现明显缺陷。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/plan 合理，无需改动。
+**分支：** B：progress存在过期动作，更新后继续。
+
+**文档更新（先执行）：**
+1. progress.md Next Actions：删除已完成schedule提交，写入node提交/一卡fake recovery/模型oracle/runtime probe（可直接执行，已执行）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P4：提交完整 schedule/loss/replay keys → 完成标志：代码和已验证证据进入同一可审阅 commit。
-2. P3/P4：native replay、DP/shared gradients 和 optimizer → 完成标志：有限、逐 rank 匹配的完整工作量。
-3. 并行：P3 provenance ‖ CPU runtime qualification → 完成标志：独立完整 compute 归属；目标 imports 可用。
-4. P3/P4 -> P5b -> P6B → 完成标志：逐 rank/phase≤5%、step≤10% 和 full fake 功能验证。
+1. P3：提交已验证node/memory归属→完成标志：代码、fixtures、命令和结果同一可审阅commit。
+2. P3/P4：复用native补跑fake→完成标志：逐rank有限且匹配的完整工作/梯度；失败须保留具体差异。
+3. 并行：P3模型provenance ‖ 目标GPUruntime资格→完成标志：实际模型GPU活动归属明确；固定target导入/实际H800算子可执行。
+4. P3/P4 -> P5b -> P6B→完成标志：compute逐rank/phase≤5%、step≤10%以及full fake功能。
 
 ## 4. 最值得关注的 3 点
 
-1. 62项和实际四 rank 复验支持完整步骤修复；首级 synthetic gradient 仍阻断训练状态资格。
-2. shared hash 差异只是 signed zero，不应修改模型初始化。
-3. 跨线程节点证据已取得；正式 compute 归属、固定目标 runtime/migration 和 A 均未完成。
+1. node probe已解决明确跨线程归属，实际模型和通信归属仍待测。
+2. native replay已保存且有限；fake只需一卡补跑，不重复四卡native。
+3. CUDA13/TE extension CPU通过，但target dev pin、driver及模型资格不能由此推断。

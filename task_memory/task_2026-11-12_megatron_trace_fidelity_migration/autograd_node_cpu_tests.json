@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+    "tests/unit_tests/performance/test_nsys_launch_oracle.py"
+  ],
+  "cwd": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "returncode": 0,
+  "stdout": ".....................                                                    [100%]\n21 passed in 8.56s\n",
+  "stderr": ""
+}

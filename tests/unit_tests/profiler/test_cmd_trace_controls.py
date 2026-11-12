@@ -177,3 +177,34 @@ def test_async_trace_on_still_records_subop(cuda_calls):
     assert len(cmd.sub_operations) == 1
     assert CMD.temp_async_records == {}
     assert cuda_calls.sync.call_count == 2
+
+
+def test_autograd_nodes_emit_cmd_identity_without_modifying_gradients(cuda_calls):
+    cmd = build_cmd(do_trace=False, nvtx=True)
+    weight = cmd_module.torch.tensor(2.0, requires_grad=True)
+    output = weight.square()
+    with cmd.autograd_provenance(output):
+        output.backward(retain_graph=True)
+    assert weight.grad.item() == 4.0
+    labels = [call.args[0] for call in cuda_calls.push.call_args_list]
+    assert any("autograd_node=PowBackward0" in label for label in labels)
+    assert any("autograd_node=torch::autograd::AccumulateGrad" in label for label in labels)
+    assert all("cmd_uid=" + cmd.cmd_uid in label for label in labels)
+    assert cuda_calls.pop.call_count == len(labels)
+    cuda_calls.push.reset_mock()
+    output.backward()
+    cuda_calls.push.assert_not_called()
+    cuda_calls.event.assert_not_called()
+    cuda_calls.sync.assert_not_called()
+
+
+def test_autograd_provenance_off_skips_hook_registration(cuda_calls):
+    cmd = build_cmd(do_trace=False, nvtx=False)
+    weight = cmd_module.torch.tensor(2.0, requires_grad=True)
+    output = weight.square()
+    with mock.patch.object(cmd_module.torch.autograd.graph.Node, "register_prehook") as register:
+        with cmd.autograd_provenance(output):
+            output.backward()
+    register.assert_not_called()
+    cuda_calls.push.assert_not_called()
+    assert weight.grad.item() == 4.0
