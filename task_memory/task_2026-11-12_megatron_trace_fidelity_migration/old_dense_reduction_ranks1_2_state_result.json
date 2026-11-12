@@ -1,0 +1,109 @@
+{
+  "scope": "Dense overlap-off two-step numerical comparison; timing not qualified.",
+  "results": [
+    {
+      "rank": 1,
+      "result": {
+        "rank": 1,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      }
+    },
+    {
+      "rank": 2,
+      "result": {
+        "rank": 2,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      }
+    }
+  ]
+}

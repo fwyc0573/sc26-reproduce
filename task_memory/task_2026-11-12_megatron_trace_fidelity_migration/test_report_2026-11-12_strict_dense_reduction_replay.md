@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-11-12 | Verified exact local-plus-remote reduction replay, native capture boundary selection, full-state comparison rejection and five-command dry-run. |
 | 2026-11-12 | Verified completed native capture and fake rank0 two-step local/reduced operands and full numerical state equality; other ranks remain running/pending. |
+| 2026-11-13 | Verified fake ranks1 and2 with the unchanged full-state comparator; rank3 and the platform terminal verdict remain pending. |
 
 ## Problem and implementation
 
@@ -57,3 +58,9 @@ PY_CHECK
 ```
 
 This first-rank result establishes exact numerical qualification only for Dense TP1/PP2/DP2, overlap off, rank0 and these two steps. It does not substitute for ranks1/2/3, the formal5/10/3 timing matrix, Qwen, overlap, target migration or A-stage accuracy. The native measurement launcher26624 waits for the all-rank successful state verdict and released containers before submitting its four-GPU controls; no native measurement RJob has been submitted yet.
+
+## Additional ranks verified on November 13
+
+The existing strict job completed fake ranks1 and2 with returncode0. Bounded personal-cloud reads retained their exact native/fake/replay JSON inputs in `/data/ycfeng/tmp/megatron-next-fake-state-inputs.json`. The unchanged `compare_dense_state.compare_state` reported all thirteen required checks true on both steps for both ranks: forward/backward counts, batches, pipeline, pre-DP/post-DP/pre-optimizer gradients, full optimizer/model/scheduler state, optimizer scalar behavior, successful finite updates and strict collectives. Selected results: `old_dense_reduction_ranks1_2_state_result.json`.
+
+Exact command: the Python3.12.13 comparator command from the first-rank check above, using the new input array and calling `compare_state(row['native'], row['fake'], row['replay'])` for ranks1 and2. Expected each result `exact=True`; actual2/2 ranks and4/4 rank-steps exact: **PASS**. The result covers Dense TP1/PP2/DP2 with overlap off and the retained two steps only. Total verified progress is6/8 rank-steps including rank0. Rank3 has completed its first optimizer step but no completed audit exists yet. Timing, Nsight perturbation, Qwen, overlap and migration remain unverified. The exact job remains Running, launcher25334/conditional launcher26624 remain alive; no duplicate submission was made.
