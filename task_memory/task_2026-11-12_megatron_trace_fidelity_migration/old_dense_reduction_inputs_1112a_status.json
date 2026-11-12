@@ -1,0 +1,36 @@
+{
+  "queried_at": "2026-11-12T15:02:36.897702+00:00",
+  "name": "exp-1112-230128-180401",
+  "creator": "i-fengyicheng",
+  "charged_group": "codesign",
+  "status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replicas": [
+    {
+      "name": "exp-1112-230128-180401-cfcd2084",
+      "ip": "",
+      "phase": "Pending"
+    }
+  ],
+  "replica_states": [
+    {
+      "name": "exp-1112-230128-180401-cfcd2084",
+      "status": {
+        "phase": "Starting"
+      }
+    }
+  ],
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  }
+}

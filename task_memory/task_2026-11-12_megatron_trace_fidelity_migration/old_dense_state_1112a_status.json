@@ -1,13 +1,15 @@
 {
+  "queried_at": "2026-11-12T15:02:34.711638+00:00",
   "name": "exp-1112-224742-549175",
   "creator": "i-fengyicheng",
+  "charged_group": "codesign",
   "status": {
-    "phase": "Starting",
-    "reason": "RJobStarting",
-    "message": "Tasks is starting: [default]",
+    "phase": "Running",
+    "reason": "RJobRunning",
+    "message": "Tasks is running: [default]",
     "taskStatuses": {
       "default": {
-        "pending": 1,
+        "active": 1,
         "taskStage": "stepmind-task-stage-1"
       }
     },
@@ -16,8 +18,8 @@
   "replicas": [
     {
       "name": "exp-1112-224742-549175-cfcd2084",
-      "ip": "",
-      "phase": "Starting"
+      "ip": "10.191.15.8",
+      "phase": "Running"
     }
   ],
   "replica_states": [
@@ -26,16 +28,58 @@
       "status": {
         "conditions": [
           {
-            "type": "PodScheduled",
-            "status": "False",
+            "type": "Initialized",
+            "status": "True",
             "lastProbeTime": null,
-            "lastTransitionTime": "2026-11-12T14:47:44Z",
-            "reason": "Unschedulable",
-            "message": "0/4555 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1112-224742-549175-default gets rejected due to Pod exp-1112-224742-549175-cfcd2084 is unschedulable even after PostFilter, assigned 0."
+            "lastTransitionTime": "2026-11-12T14:55:21Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T15:00:24Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T15:00:24Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T14:55:21Z"
+          }
+        ],
+        "hostIP": "10.191.15.8",
+        "podIP": "10.191.15.8",
+        "podIPs": [
+          {
+            "ip": "10.191.15.8"
+          }
+        ],
+        "startTime": "2026-11-12T14:55:21Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-12T15:00:24Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://9bec71e38be8f7da415177d91fa52b0acd54236abb4b9329ba5519afb8cc8f42",
+            "started": true
           }
         ],
         "qosClass": "Guaranteed",
-        "phase": "Starting"
+        "phase": "Running",
+        "nodeName": "gpu-h800-0535.host.platform.shaipower.com"
       }
     }
   ],

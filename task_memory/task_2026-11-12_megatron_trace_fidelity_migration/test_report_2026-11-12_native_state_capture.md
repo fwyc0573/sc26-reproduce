@@ -23,4 +23,4 @@ python3 tests/integration/megatron_fidelity/run_old_dense_state.py --cloud-direc
 
 Python3.12.13/Torch2.11.0+cu130 snapshot round-trip, Adam moment mutation detection and overwrite rejection:3/3 PASS. Selected evidence: `native_state_snapshot_cpu_check.json`. Python3.10.6 AST and dry-run command assertions PASS: actual native PP2/DP2, four processes, two steps, trace off, loss scale128 and native reduction/state capture flags. The GPU launcher will explicitly use the qualified company interpreter `/opt/conda/envs/megatron_env/bin/python`3.9.18, not the CPU dry-run interpreter. No dependency install is in the worker path.
 
-GPU submission/result are pending at this checkpoint; no model/norm/state or timing PASS is claimed.
+GPU submission:exp-1112-224742-549175,4H800/codesign, launcher62712. Creator i-fengyicheng/local NFS verified; platform Running on gpu-h800-0535. Four step0 snapshot files exist at the expected cloud paths; full execution/state verification remains pending. No model/norm/state or timing PASS is claimed.

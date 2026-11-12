@@ -1,0 +1,18 @@
+{
+  "queried_at": "2026-11-12T15:01:28.173017+00:00",
+  "charged_group": "codesign",
+  "job_count_by_phase": {
+    "Failed": 107,
+    "Succeeded": 2654,
+    "Stopped": 681,
+    "Running": 48,
+    "Starting": 2,
+    "Pending": 1
+  },
+  "query_limit": 500,
+  "available_gpu_quota": "UNKNOWN: inventory does not establish free quota",
+  "task_gpu_commitment_before_submission": 4,
+  "new_task_request_gpus": 4,
+  "returned_job_count": 3493,
+  "query_limit_note": "The API returned more than the requested limit; this is an inventory, not usable GPU capacity."
+}

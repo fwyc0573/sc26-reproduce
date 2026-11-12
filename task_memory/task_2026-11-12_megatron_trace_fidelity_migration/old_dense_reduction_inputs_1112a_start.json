@@ -1,0 +1,20 @@
+{
+  "name": "exp-1112-230128-180401",
+  "created_at": "2026-11-12T23:01:28+08:00",
+  "source_commit": "91555b9",
+  "local_launcher_session": 25334,
+  "launcher_script": "/data/ycfeng/tmp/megatron-dense-reduction-replay-launch.py",
+  "gpu": 4,
+  "cpu": 32,
+  "mem_gb": 256,
+  "charged_group": "codesign",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_reduction_inputs_1112a",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "creator_verified": "i-fengyicheng",
+  "mount_verified": true,
+  "original_job": "exp-1112-224742-549175",
+  "original_launcher_session": 62712,
+  "total_task_gpu_commitment": 8,
+  "business_verification": "PENDING"
+}
