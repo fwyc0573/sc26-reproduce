@@ -1,6 +1,7 @@
 """Attribute CUDA kernels and memory operations through launches and explicit NVTX phases."""
 
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 import importlib.util
 import json
@@ -37,6 +38,7 @@ def summarize(activities):
 
 def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
     ranges = []
+    engine_ranges = []
     steps = []
     columns = {row[1] for row in conn.execute("PRAGMA table_info(NVTX_EVENTS)")}
     text_column = "COALESCE(n.text,s.value)" if "textId" in columns else "n.text"
@@ -50,9 +52,51 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         row = {"start": start, "end": end, "tid": tid, "text": text}
         if text.startswith(step_prefix + "|"):
             steps.append(row)
+        if text.startswith("autograd::engine::evaluate_function: "):
+            engine_ranges.append(row)
         fields = breakdown.parse_cmd_nvtx_label(text, cmd_prefix)
         if fields is not None:
             ranges.append(dict(row, fields=fields))
+    nodes = [row for row in ranges if "autograd_node" in row["fields"]
+             and "phase" not in row["fields"]]
+    nodes_by_thread = defaultdict(list)
+    for node in nodes:
+        nodes_by_thread[node["tid"]].append(node)
+    node_starts = {tid: [node["start"] for node in rows]
+                   for tid, rows in nodes_by_thread.items()}
+    for engine in engine_ranges:
+        thread_nodes = nodes_by_thread[engine["tid"]]
+        starts = node_starts.get(engine["tid"], [])
+        children = [node for node in thread_nodes[
+            bisect_left(starts, engine["start"]):bisect_right(starts, engine["end"])]
+                    if node["end"] <= engine["end"]]
+        command_ids = {node["fields"].get("cmd_uid") for node in children}
+        if len(command_ids) == 1 and None not in command_ids:
+            fields = children[0]["fields"]
+            ranges.append(dict(engine, fields=dict(fields)))
+            ranges.append(dict(engine, fields=dict(fields, phase="compute")))
+    ranges_by_thread = defaultdict(list)
+    for row in ranges:
+        ranges_by_thread[row["tid"]].append(row)
+    range_index = {}
+    for tid, thread_ranges in ranges_by_thread.items():
+        ordered = sorted(thread_ranges, key=lambda row: row["start"])
+        ends = []
+        for row in ordered:
+            ends.append(max(ends[-1] if ends else row["end"], row["end"]))
+        range_index[tid] = ([row["start"] for row in ordered], ends, ordered)
+
+    def enclosing_ranges(tid, launch):
+        starts, ends, ordered = range_index.get(tid, ([], [], []))
+        index = bisect_right(starts, launch) - 1
+        enclosing = []
+        while index >= 0 and ends[index] > launch:
+            row = ordered[index]
+            if launch < row["end"]:
+                enclosing.append(row)
+            index -= 1
+        return enclosing
+
     if not steps:
         raise ValueError("No complete step NVTX ranges for " + step_prefix)
     pids = {breakdown.derive_global_pid(step["tid"]) for step in steps}
@@ -96,7 +140,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
                 continue
             if not step["start"] <= launch < step["end"]:
                 continue
-            enclosing = [r for r in ranges if r["tid"] == tid and r["start"] <= launch < r["end"]]
+            enclosing = enclosing_ranges(tid, launch)
             parents = [r for r in enclosing if "phase" not in r["fields"]]
             parent = min(parents, key=lambda r: r["end"] - r["start"]) if parents else None
             phases = [r for r in enclosing if r["fields"].get("phase") in ("compute", "comm")]

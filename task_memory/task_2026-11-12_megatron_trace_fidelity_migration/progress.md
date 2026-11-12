@@ -175,6 +175,10 @@
 
 107. P4 local finalization rank0 compared against raw saved native:194/194 pre-DP gradients exact both steps; local post-DP scaling reference exact. An initial comparison used the selected native summary without hashes and raised KeyError; switched to existing raw native JSON, without any rerun. Remaining ranks continue1112b. Verified production correction/76-case GPU regression ready for commit; simulator preservation and remote values remain pending.
 
+108. Committed actual fake finalization asd7d6ae1. GPU1112b now has ranks0/1/2 completed, exact local scaling eachstep; rank3 pending in same job. No training-source numerical behavior changed after submission.
+109. Engine capture1112b Succeeded/exit0/restart0; all4 ranks4F/4B/1finish. Same trace node-only versus engine attribution recovers exactly128 adds/rank and0.416479/0.417531/0.415673/0.415001ms of active compute. Unknown count140/176 ->12/48; zero orphan correlations. Remaining4 FP16 zero_ fills and8 replay copies/rank plus36 last-stage loss activities remain unqualified. Report test_report_2026-11-12_model_engine_attribution.md.
+110. Bounded analyzer attempt timed out55s; inspected all-range-per-launch scan and replaced it with exact same-thread sorted-range containment indexing. CPU33/33 PASS2.06s; all4 actual model traces analyze inside bounded read-only30GiB scope. This is the minimum support change to collect P3 actual model evidence, not additional model scope.
+
 ## Next Actions
 
 1. Global norm is committed in e22bb82; inspect current finalization and all-rank NVTX jobs before further production edits.
@@ -201,7 +205,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** action98至action106｜**当前前沿：** P3/P4 finalization全rank验证、engine GPU归属与remote gradient状态
+**检测窗口：** action100至action110｜**当前前沿：** P3/P4 finalization rank3收束、loss/zeroing/replay归属与remote gradient状态
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -227,7 +231,7 @@
 
 **接下去的路线：**
 1. P4 finalization收束→完成标志：4 ranks实际finish/scaling/梯度hash通过，及时提交代码与证据。
-2. P3模型engine归属→完成标志：128 adds按actual frame归属，剩余loss/copies/zero-grad有明确执行范围；与finalization并行使用2≤8 GPUs。
+2. P3模型剩余归属→完成标志：loss/local copies/zero-grad及replay有明确执行范围，全部measured活动有actual来源；engine128 adds已通过。
 3. P3完整模型归属与状态→完成标志：所有measured GPU活动有actual launch provenance，native/fake完整工作符合比较条件。
 4. P3/P4 -> P5b -> P6B→完成标志：逐rank/phase compute≤5%、step≤10%和full fake功能通过。
 
@@ -235,4 +239,4 @@
 
 1. norm修复两rank返回13和精确clipping；这项数值正确性已验证。
 2. rank0实际scaling hashes通过；DP/shared remote sums缺失，local0.5不能宣称完整状态相同。
-3. backward实际函数CPU29项通过；完整GPU模型归属和5/10/3仍待验证。
+3. engine128 adds/rank归属通过；剩余loss/zeroing/replay与正式5/10/3仍未完成。

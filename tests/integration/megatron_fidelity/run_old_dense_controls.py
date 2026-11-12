@@ -1,4 +1,4 @@
-"""Capture original dense fake controls and a scoped Nsight diagnostic."""
+"""Capture complete dense fake controls and scoped Nsight diagnostics."""
 
 import argparse
 import json
@@ -13,11 +13,15 @@ def main():
     parser.add_argument("--cloud-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--native-replay-source", type=Path)
+    parser.add_argument("--initial-loss-scale", type=float)
     parser.add_argument("--modes", nargs="+", choices=("off", "on", "nvtx"),
                         default=("off", "on", "nvtx"))
     options = parser.parse_args()
     cloud = options.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.native_replay_source is not None:
+        options.native_replay_source.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     root = Path(__file__).resolve().parents[3]
     scripts = root / "tests/integration/megatron_fidelity"
     fit = subprocess.run([sys.executable, str(scripts / "old_dense_fit.py"),
@@ -26,6 +30,11 @@ def main():
     fit_configuration = json.loads(fit.stdout)
     common = fit_configuration["commands"][-1]
     common[common.index(str(root / "pretrain_llama.py"))] = str(scripts / "capture_old_dense_controls.py")
+    if options.initial_loss_scale is not None:
+        common.extend(["--initial-loss-scale", str(options.initial_loss_scale)])
+    if options.native_replay_source is not None:
+        common.extend(["--native-replay-directory", str(options.native_replay_source / "native_pipeline_replay"),
+                       "--scaling-strict-grad-replay"])
     commands = []
     for rank in range(4):
         for mode in options.modes:
@@ -43,7 +52,7 @@ def main():
             if mode == "nvtx":
                 commands.append({"tag": tag + "_export", "command": ["nsys", "export", "--type=sqlite",
                     "--output=" + str(cloud / (tag + ".sqlite")), str(cloud / (tag + ".nsys-rep"))]})
-    report = {"scope": "One-warmup/one-measured original sampling diagnostic; not formal 5/10/3 acceptance.",
+    report = {"scope": "One-warmup/one-measured complete-step diagnostic; not formal 5/10/3 acceptance.",
               "source": str(root), "commands": commands}
     if options.dry_run:
         print(json.dumps(report, indent=2))

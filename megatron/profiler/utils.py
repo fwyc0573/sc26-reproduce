@@ -1,4 +1,5 @@
 import os
+from contextlib import nullcontext
 import torch
 from megatron.core.enums import ModelType
 from torch.autograd.variable import Variable
@@ -274,10 +275,13 @@ def sim_backward_step(rank_id, input_tensor, output_tensor, output_tensor_grad, 
 
 
     # with profile_timer(rank_id, "model_bwd"):
-    if config.deallocate_pipeline_outputs:
-        custom_backward(output_tensor[0], output_tensor_grad[0])
-    else:
-        torch.autograd.backward(output_tensor[0], grad_tensors=output_tensor_grad[0])
+    cmd = CMD.get_current_cmd()
+    provenance = cmd.autograd_provenance(output_tensor) if cmd is not None else nullcontext()
+    with provenance:
+        if config.deallocate_pipeline_outputs:
+            custom_backward(output_tensor[0], output_tensor_grad[0])
+        else:
+            torch.autograd.backward(output_tensor[0], grad_tensors=output_tensor_grad[0])
 
     # torch.cuda.synchronize()
     # print(f"Rank {rank_id} after bwd: {torch.cuda.memory_allocated() / 1024**2:.2f} MB")

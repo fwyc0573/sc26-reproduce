@@ -208,3 +208,44 @@ def test_autograd_provenance_off_skips_hook_registration(cuda_calls):
     register.assert_not_called()
     cuda_calls.push.assert_not_called()
     assert weight.grad.item() == 4.0
+
+
+@pytest.mark.parametrize("relative_path,function_name", [
+    ("megatron/core/pipeline_parallel/schedules.py", "backward_step"),
+    ("megatron/profiler/utils.py", "sim_backward_step"),
+])
+@pytest.mark.parametrize("deallocate", [False, True])
+@pytest.mark.parametrize("nvtx_enabled", [False, True])
+def test_production_backward_attaches_node_provenance(relative_path, function_name,
+                                                     deallocate, nvtx_enabled, cuda_calls):
+    import ast
+    import contextlib
+
+    path = cmd_path.parents[2] / relative_path
+    definitions = [node for node in ast.parse(path.read_text()).body
+                   if isinstance(node, ast.FunctionDef) and node.name in
+                   ("custom_backward", function_name)]
+    namespace = {"torch": cmd_module.torch, "Variable": cmd_module.torch.autograd.Variable,
+                 "CMD": CMD, "contextlib": contextlib, "nullcontext": contextlib.nullcontext,
+                 "parallel_state": SimpleNamespace(get_pipeline_model_parallel_world_size=lambda: 1)}
+    exec(compile(ast.Module(body=definitions, type_ignores=[]), str(path), "exec"), namespace)
+    cmd = build_cmd(do_trace=False, nvtx=nvtx_enabled)
+    cmd.name_cmd = "backward_step"
+    CMD.set_current_cmd(cmd)
+    weight = cmd_module.torch.tensor(2.0, requires_grad=True)
+    input_tensor = weight * 1
+    output = input_tensor.square()
+    config = SimpleNamespace(timers=None, grad_scale_func=lambda loss: loss * 3,
+                             deallocate_pipeline_outputs=deallocate)
+    arguments = ([input_tensor], [output], [None], None, config)
+    if function_name == "sim_backward_step":
+        arguments = (0, *arguments)
+    result = namespace[function_name](*arguments)
+    assert weight.grad.item() == 12
+    assert result[0].item() == 12
+    labels = [call.args[0] for call in cuda_calls.push.call_args_list]
+    assert bool(labels) == nvtx_enabled
+    assert all("op=backward_step" in label for label in labels)
+    assert cuda_calls.pop.call_count == len(labels)
+    cuda_calls.event.assert_not_called()
+    cuda_calls.sync.assert_not_called()

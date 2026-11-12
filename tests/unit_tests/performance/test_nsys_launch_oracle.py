@@ -107,3 +107,26 @@ def test_actual_autograd_node_labels_resolve_both_threads_and_memory():
         assert len({row["launch_tid"] for row in sample["kernels"]}) == 2
         assert len(sample["unknown_activities"]) == 0
         assert sample["compute"]["memory_ms"] > 0
+
+
+def test_engine_frame_owns_gradient_add_after_node_hooks():
+    with sqlite3.connect(":memory:") as conn:
+        conn.execute("CREATE TABLE NVTX_EVENTS (start,end,globalTid,text)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start,globalTid,correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start,end,streamId,globalPid,correlationId)")
+        pid = 1 << 24
+        tid = pid + 2
+        node = "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=bwd1|autograd_node=AddBackward0"
+        conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?,?,?,?)", [
+            (0, 1000, pid + 1, "engine_probe|step=0"),
+            (100, 500, tid, "autograd::engine::evaluate_function: AddBackward0"),
+            (150, 300, tid, node), (160, 290, tid, node + "|phase=compute"),
+        ])
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (400,?,7)", (tid,))
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (450,600,7,?,7)", (pid,))
+        report = oracle.analyze(conn, "engine_probe")
+    assert report["qualified"]
+    activity = report["steps"][0]["activities"][0]
+    assert activity["op"] == "backward_step"
+    assert activity["kind"] == "compute"
+    assert activity["outlives_cmd"]
