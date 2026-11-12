@@ -59,6 +59,9 @@
 34. Implemented the minimum existing-control correction: common window/timing predicates, active CMD installation and cleanup, metadata-update/async gating, NVTX-only without drain, fake output guard. Gain: valid off/NVTX-only measurement controls; existing timers alone could not supply them. No timing rescale or capture format change.
 35. After correction27 CMD tests passed. Higher-level DDP/training tests produced4 collection errors from absent transformer_engine on the CPU host; mark pending baseline runtime, not a behavior failure or pass. See test_report_2026-11-12_trace_controls.md for commands and limits.
 
+36. Committed the verified control correction as687a806. Prepared task-specific1-H800 runtime probe and Python RJobBackend submitter; CPU dry-run and Python AST checks passed. Fixed image by the previously verified manifest digest; local source and personal cloud volume are explicit. No worker installation is in this path.
+37. Read stepmind-gpu-worker and the current RJob runbook before auth/inspection. Personal local Python query of codesign inventory succeeded:62 Running job records/137 requested GPUs and2 Pending/16 requested GPUs. This inventory exceeds the stated128 capacity and is not actual available quota; do not infer free capacity or gate the authorized submission from it. Exact inventory is quota_inventory.json.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.

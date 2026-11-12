@@ -1,0 +1,19 @@
+{
+  "charged_group": "codesign",
+  "stated_capacity_gpus": 128,
+  "job_count_by_phase": {
+    "Succeeded": 2531,
+    "Running": 62,
+    "Stopped": 667,
+    "Failed": 83,
+    "Pending": 2
+  },
+  "requested_gpus_by_phase": {
+    "Succeeded": 1345,
+    "Running": 137,
+    "Stopped": 2157,
+    "Failed": 356,
+    "Pending": 16
+  },
+  "caveat": "Requests are an inventory, not guaranteed available quota or reservations."
+}
