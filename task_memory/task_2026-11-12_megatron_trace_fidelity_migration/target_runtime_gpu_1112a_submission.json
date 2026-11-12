@@ -1,0 +1,11 @@
+{
+  "command": "/bin/bash -c 'export PYTHONPATH=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/target_runtime_probe.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_runtime_gpu_1112a.json --cloud-output /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_runtime_gpu_1112a.json --experts 2 --tokens-per-expert 4 --hidden-size 64 --output-size 16'",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "gpu": 1,
+  "cpu": 8,
+  "mem_gb": 64,
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "name": "exp-1112-211837-709477",
+  "final_status": "succeeded"
+}

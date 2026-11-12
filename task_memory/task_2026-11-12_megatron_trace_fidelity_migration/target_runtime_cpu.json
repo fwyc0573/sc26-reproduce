@@ -1,0 +1,29 @@
+{
+  "scope": "Runtime imports and exact kernel arithmetic; not model timing acceptance.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "executable": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "target_source": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "imports": {
+    "megatron.core": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/__init__.py",
+    "megatron.core.models.gpt.gpt_model": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/models/gpt/gpt_model.py",
+    "megatron.core.transformer.moe.experts": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/experts.py",
+    "megatron.training.arguments": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/arguments.py",
+    "megatron.training.training": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py"
+  },
+  "kernels": [],
+  "cpu_only": true,
+  "dimensions": {
+    "experts": 2,
+    "tokens_per_expert": 4,
+    "hidden_size": 64,
+    "output_size": 16
+  },
+  "packages": {
+    "torch": "2.11.0",
+    "transformer_engine": "2.20.2",
+    "transformer_engine_torch": "2.20.2"
+  },
+  "cuda_build": "13.0",
+  "cudnn": 91900,
+  "pass": true
+}
