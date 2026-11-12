@@ -2,15 +2,19 @@ import os
 import torch
 from megatron.core.enums import ModelType
 from torch.autograd.variable import Variable
+from megatron.training import get_num_microbatches
 from megatron.training.utils import unwrap_model
 from megatron.core.utils import get_attr_wrapped_model
 # from easy_timer import CUDATimer  
 from megatron.profiler.cmd import CMD, current_cmd_var
 
 
-def resolve_scaling_replay_path(cache_dir, rank_id, current_iter):
+def resolve_scaling_replay_path(cache_dir, rank_id, current_iter, microbatch=None):
     if cache_dir is None:
         return None
+    if microbatch is not None:
+        path = os.path.join(cache_dir, f"activation_to_rank{rank_id}_iter{current_iter}_mb{microbatch}.pt")
+        return path if os.path.exists(path) else None
     if current_iter is not None:
         iter_path = os.path.join(cache_dir, f"activation_to_rank{rank_id}_iter{current_iter}.pt")
         if os.path.exists(iter_path):
@@ -465,7 +469,8 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
     if not args.is_pre_process:
         cache_dir = getattr(args, "scaling_replay_cache_dir", None)
         replay_path = resolve_scaling_replay_path(
-            cache_dir=cache_dir, rank_id=rank_id, current_iter=getattr(args, "current_iter", None)
+            cache_dir=cache_dir, rank_id=rank_id, current_iter=getattr(args, "current_iter", None),
+            microbatch=getattr(args, "current_microbatch", None)
         )
         if replay_path is not None:
             replay_tensor = torch.load(replay_path, map_location="cpu")
@@ -577,7 +582,8 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
         # torch.cuda.synchronize()
         # print(f"Rank {rank_id} before fwd: {torch.cuda.memory_allocated() / 1024**2:.2f} MB")
 
-        output_tensor = unwrapped_model(tokens, position_ids, attention_mask, labels=labels)
+        with cmd.phase_range("compute"):
+            output_tensor = unwrapped_model(tokens, position_ids, attention_mask, labels=labels)
 
         # torch.cuda.synchronize()
         # print(f"Rank {rank_id} after fwd: {torch.cuda.memory_allocated() / 1024**2:.2f} MB")
@@ -613,7 +619,7 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
         with cmd:
             output_tensor = sim_loss_func(loss_mask=loss_mask, output_tensor=output_tensor, args=args)
             loss, loss_reduced = output_tensor
-            output_tensor = loss / 2
+            output_tensor = loss / get_num_microbatches()
             # forward_data_store.append(loss_reduced)
 
     del tokens, labels, loss_mask, attention_mask, position_ids

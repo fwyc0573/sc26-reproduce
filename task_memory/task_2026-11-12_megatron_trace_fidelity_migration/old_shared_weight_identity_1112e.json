@@ -1,0 +1,13 @@
+{
+  "scope": "Numerical versus byte identity of actual fake initial shared tensor; native reference hash from work1112e.",
+  "shape": [
+    51328,
+    4096
+  ],
+  "original_sha256": "1ca19fb1cf5181dff2342d47829dd94ffd424af133c1651fed5ec61cf453eff1",
+  "plus_zero_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+  "negative_zero_count": 126,
+  "numerically_unchanged_by_zero_addition": true,
+  "native_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+  "native_matches_after_zero_canonicalization": true
+}

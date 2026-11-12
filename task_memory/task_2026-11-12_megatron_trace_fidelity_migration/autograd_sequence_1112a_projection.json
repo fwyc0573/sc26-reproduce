@@ -1,0 +1,1694 @@
+{
+  "business": {
+    "scope": "Autograd launch-provenance diagnostic; not model timing acceptance.",
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2",
+    "cuda": "12.1",
+    "gpu": "NVIDIA H800",
+    "matrix_size": 512,
+    "samples": [
+      {
+        "sample": -1,
+        "expected_grad": 2.0,
+        "actual_grad": 2.0,
+        "gradient_exact": true
+      },
+      {
+        "sample": 0,
+        "expected_grad": 2.0,
+        "actual_grad": 2.0,
+        "gradient_exact": true
+      },
+      {
+        "sample": 1,
+        "expected_grad": 2.0,
+        "actual_grad": 2.0,
+        "gradient_exact": true
+      },
+      {
+        "sample": 2,
+        "expected_grad": 2.0,
+        "actual_grad": 2.0,
+        "gradient_exact": true
+      }
+    ],
+    "trace_records": {}
+  },
+  "nvtx": [
+    {
+      "start": 1916413960,
+      "end": 2001904378,
+      "tid": 281477006753913,
+      "text": "autograd_sequence_probe|sample=-1"
+    },
+    {
+      "start": 2934739815,
+      "end": 2936096577,
+      "tid": 281477006753913,
+      "text": "autograd_sequence_probe|sample=0"
+    },
+    {
+      "start": 2934819572,
+      "end": 2935347641,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=cmd-99516c1c60fb"
+    },
+    {
+      "start": 2934835509,
+      "end": 2935340969,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=cmd-99516c1c60fb|phase=compute"
+    },
+    {
+      "start": 2934894902,
+      "end": 2935124440,
+      "tid": 281477006753913,
+      "text": "aten::mm, seq = 3, op_id = 1"
+    },
+    {
+      "start": 2935141055,
+      "end": 2935219872,
+      "tid": 281477006753913,
+      "text": "aten::square, seq = 4, op_id = 2"
+    },
+    {
+      "start": 2935144416,
+      "end": 2935219555,
+      "tid": 281477006753913,
+      "text": "aten::pow, seq = 4, op_id = 3"
+    },
+    {
+      "start": 2935165084,
+      "end": 2935168395,
+      "tid": 281477006753913,
+      "text": "aten::result_type, op_id = 4"
+    },
+    {
+      "start": 2935176246,
+      "end": 2935177309,
+      "tid": 281477006753913,
+      "text": "aten::to, op_id = 5"
+    },
+    {
+      "start": 2935226270,
+      "end": 2935302465,
+      "tid": 281477006753913,
+      "text": "aten::mean, seq = 5, op_id = 6"
+    },
+    {
+      "start": 2935236999,
+      "end": 2935301413,
+      "tid": 281477006753913,
+      "text": "aten::mean, op_id = 7"
+    },
+    {
+      "start": 2935246733,
+      "end": 2935251318,
+      "tid": 281477006753913,
+      "text": "aten::as_strided, op_id = 8"
+    },
+    {
+      "start": 2935379366,
+      "end": 2936084214,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=cmd-148155fd6cb0"
+    },
+    {
+      "start": 2935387976,
+      "end": 2936073272,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=cmd-148155fd6cb0|phase=compute"
+    },
+    {
+      "start": 2935419134,
+      "end": 2935459837,
+      "tid": 281477006753913,
+      "text": "aten::ones_like, op_id = 9"
+    },
+    {
+      "start": 2935421862,
+      "end": 2935441074,
+      "tid": 281477006753913,
+      "text": "aten::empty_like, op_id = 10"
+    },
+    {
+      "start": 2935430155,
+      "end": 2935439551,
+      "tid": 281477006753913,
+      "text": "aten::empty_strided, op_id = 11"
+    },
+    {
+      "start": 2935443411,
+      "end": 2935459458,
+      "tid": 281477006753913,
+      "text": "aten::fill_, op_id = 12"
+    },
+    {
+      "start": 2935563126,
+      "end": 2935716587,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: MeanBackward0, op_id = 13"
+    },
+    {
+      "start": 2935572830,
+      "end": 2935700710,
+      "tid": 281477006753936,
+      "text": "MeanBackward0, seq = 5, op_id = 14"
+    },
+    {
+      "start": 2935593379,
+      "end": 2935612823,
+      "tid": 281477006753936,
+      "text": "aten::expand, op_id = 15"
+    },
+    {
+      "start": 2935603227,
+      "end": 2935607830,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 16"
+    },
+    {
+      "start": 2935615469,
+      "end": 2935699196,
+      "tid": 281477006753936,
+      "text": "aten::div, op_id = 17"
+    },
+    {
+      "start": 2935629093,
+      "end": 2935697028,
+      "tid": 281477006753936,
+      "text": "aten::div, op_id = 18"
+    },
+    {
+      "start": 2935723910,
+      "end": 2935840954,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: PowBackward0, op_id = 19"
+    },
+    {
+      "start": 2935725580,
+      "end": 2935835829,
+      "tid": 281477006753936,
+      "text": "PowBackward0, seq = 4, op_id = 20"
+    },
+    {
+      "start": 2935729085,
+      "end": 2935792622,
+      "tid": 281477006753936,
+      "text": "aten::pow, op_id = 21"
+    },
+    {
+      "start": 2935732528,
+      "end": 2935733822,
+      "tid": 281477006753936,
+      "text": "aten::result_type, op_id = 22"
+    },
+    {
+      "start": 2935735244,
+      "end": 2935736051,
+      "tid": 281477006753936,
+      "text": "aten::to, op_id = 23"
+    },
+    {
+      "start": 2935750316,
+      "end": 2935791227,
+      "tid": 281477006753936,
+      "text": "aten::copy_, op_id = 24"
+    },
+    {
+      "start": 2935794505,
+      "end": 2935818779,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 25"
+    },
+    {
+      "start": 2935798310,
+      "end": 2935817990,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 26"
+    },
+    {
+      "start": 2935819833,
+      "end": 2935834062,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 27"
+    },
+    {
+      "start": 2935845817,
+      "end": 2935962593,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: MmBackward0, op_id = 28"
+    },
+    {
+      "start": 2935847374,
+      "end": 2935958619,
+      "tid": 281477006753936,
+      "text": "MmBackward0, seq = 3, op_id = 29"
+    },
+    {
+      "start": 2935851082,
+      "end": 2935866338,
+      "tid": 281477006753936,
+      "text": "aten::t, op_id = 30"
+    },
+    {
+      "start": 2935861419,
+      "end": 2935865170,
+      "tid": 281477006753936,
+      "text": "aten::transpose, op_id = 31"
+    },
+    {
+      "start": 2935863271,
+      "end": 2935864321,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 32"
+    },
+    {
+      "start": 2935867638,
+      "end": 2935926279,
+      "tid": 281477006753936,
+      "text": "aten::mm, op_id = 33"
+    },
+    {
+      "start": 2935928669,
+      "end": 2935932067,
+      "tid": 281477006753936,
+      "text": "aten::t, op_id = 34"
+    },
+    {
+      "start": 2935929705,
+      "end": 2935931376,
+      "tid": 281477006753936,
+      "text": "aten::transpose, op_id = 35"
+    },
+    {
+      "start": 2935930481,
+      "end": 2935931119,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 36"
+    },
+    {
+      "start": 2935932663,
+      "end": 2935957999,
+      "tid": 281477006753936,
+      "text": "aten::mm, op_id = 37"
+    },
+    {
+      "start": 2935974683,
+      "end": 2935991534,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad, op_id = 38"
+    },
+    {
+      "start": 2935976961,
+      "end": 2935988781,
+      "tid": 281477006753936,
+      "text": "torch::autograd::AccumulateGrad, op_id = 39"
+    },
+    {
+      "start": 2935979723,
+      "end": 2935988363,
+      "tid": 281477006753936,
+      "text": "aten::detach, op_id = 40"
+    },
+    {
+      "start": 2935981445,
+      "end": 2935988055,
+      "tid": 281477006753936,
+      "text": "detach, op_id = 41"
+    },
+    {
+      "start": 2935995811,
+      "end": 2936002374,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad, op_id = 42"
+    },
+    {
+      "start": 2935997814,
+      "end": 2936000999,
+      "tid": 281477006753936,
+      "text": "torch::autograd::AccumulateGrad, op_id = 43"
+    },
+    {
+      "start": 2935998966,
+      "end": 2936000768,
+      "tid": 281477006753936,
+      "text": "aten::detach, op_id = 44"
+    },
+    {
+      "start": 2935999760,
+      "end": 2936000539,
+      "tid": 281477006753936,
+      "text": "detach, op_id = 45"
+    },
+    {
+      "start": 2936577693,
+      "end": 2937100997,
+      "tid": 281477006753913,
+      "text": "autograd_sequence_probe|sample=1"
+    },
+    {
+      "start": 2936628845,
+      "end": 2936804671,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=1|iter=1|cmd_uid=cmd-37ee299589de"
+    },
+    {
+      "start": 2936641772,
+      "end": 2936801116,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=1|iter=1|cmd_uid=cmd-37ee299589de|phase=compute"
+    },
+    {
+      "start": 2936650848,
+      "end": 2936720186,
+      "tid": 281477006753913,
+      "text": "aten::mm, seq = 6, op_id = 46"
+    },
+    {
+      "start": 2936724581,
+      "end": 2936753164,
+      "tid": 281477006753913,
+      "text": "aten::square, seq = 7, op_id = 47"
+    },
+    {
+      "start": 2936728099,
+      "end": 2936752846,
+      "tid": 281477006753913,
+      "text": "aten::pow, seq = 7, op_id = 48"
+    },
+    {
+      "start": 2936732319,
+      "end": 2936733300,
+      "tid": 281477006753913,
+      "text": "aten::result_type, op_id = 49"
+    },
+    {
+      "start": 2936734409,
+      "end": 2936734947,
+      "tid": 281477006753913,
+      "text": "aten::to, op_id = 50"
+    },
+    {
+      "start": 2936757033,
+      "end": 2936790063,
+      "tid": 281477006753913,
+      "text": "aten::mean, seq = 8, op_id = 51"
+    },
+    {
+      "start": 2936760351,
+      "end": 2936788872,
+      "tid": 281477006753913,
+      "text": "aten::mean, op_id = 52"
+    },
+    {
+      "start": 2936766987,
+      "end": 2936767923,
+      "tid": 281477006753913,
+      "text": "aten::as_strided, op_id = 53"
+    },
+    {
+      "start": 2936828676,
+      "end": 2937097409,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=1|iter=1|cmd_uid=cmd-a760dde3aa99"
+    },
+    {
+      "start": 2936835755,
+      "end": 2937095212,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=1|iter=1|cmd_uid=cmd-a760dde3aa99|phase=compute"
+    },
+    {
+      "start": 2936854786,
+      "end": 2936874780,
+      "tid": 281477006753913,
+      "text": "aten::ones_like, op_id = 54"
+    },
+    {
+      "start": 2936856306,
+      "end": 2936864277,
+      "tid": 281477006753913,
+      "text": "aten::empty_like, op_id = 55"
+    },
+    {
+      "start": 2936857782,
+      "end": 2936863558,
+      "tid": 281477006753913,
+      "text": "aten::empty_strided, op_id = 56"
+    },
+    {
+      "start": 2936865768,
+      "end": 2936874496,
+      "tid": 281477006753913,
+      "text": "aten::fill_, op_id = 57"
+    },
+    {
+      "start": 2936905875,
+      "end": 2936933561,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: MeanBackward0, op_id = 58"
+    },
+    {
+      "start": 2936907317,
+      "end": 2936929546,
+      "tid": 281477006753936,
+      "text": "MeanBackward0, seq = 8, op_id = 59"
+    },
+    {
+      "start": 2936908673,
+      "end": 2936911768,
+      "tid": 281477006753936,
+      "text": "aten::expand, op_id = 60"
+    },
+    {
+      "start": 2936910115,
+      "end": 2936910925,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 61"
+    },
+    {
+      "start": 2936912629,
+      "end": 2936929061,
+      "tid": 281477006753936,
+      "text": "aten::div, op_id = 62"
+    },
+    {
+      "start": 2936915026,
+      "end": 2936928368,
+      "tid": 281477006753936,
+      "text": "aten::div, op_id = 63"
+    },
+    {
+      "start": 2936937705,
+      "end": 2936987803,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: PowBackward0, op_id = 64"
+    },
+    {
+      "start": 2936939213,
+      "end": 2936983808,
+      "tid": 281477006753936,
+      "text": "PowBackward0, seq = 7, op_id = 65"
+    },
+    {
+      "start": 2936940625,
+      "end": 2936959574,
+      "tid": 281477006753936,
+      "text": "aten::pow, op_id = 66"
+    },
+    {
+      "start": 2936942086,
+      "end": 2936942598,
+      "tid": 281477006753936,
+      "text": "aten::result_type, op_id = 67"
+    },
+    {
+      "start": 2936943255,
+      "end": 2936943664,
+      "tid": 281477006753936,
+      "text": "aten::to, op_id = 68"
+    },
+    {
+      "start": 2936947290,
+      "end": 2936958475,
+      "tid": 281477006753936,
+      "text": "aten::copy_, op_id = 69"
+    },
+    {
+      "start": 2936960383,
+      "end": 2936972618,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 70"
+    },
+    {
+      "start": 2936961737,
+      "end": 2936971872,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 71"
+    },
+    {
+      "start": 2936973423,
+      "end": 2936982568,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 72"
+    },
+    {
+      "start": 2936992024,
+      "end": 2937051216,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: MmBackward0, op_id = 73"
+    },
+    {
+      "start": 2936993443,
+      "end": 2937048779,
+      "tid": 281477006753936,
+      "text": "MmBackward0, seq = 6, op_id = 74"
+    },
+    {
+      "start": 2936994550,
+      "end": 2936997419,
+      "tid": 281477006753936,
+      "text": "aten::t, op_id = 75"
+    },
+    {
+      "start": 2936995437,
+      "end": 2936996944,
+      "tid": 281477006753936,
+      "text": "aten::transpose, op_id = 76"
+    },
+    {
+      "start": 2936996093,
+      "end": 2936996740,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 77"
+    },
+    {
+      "start": 2936998144,
+      "end": 2937022606,
+      "tid": 281477006753936,
+      "text": "aten::mm, op_id = 78"
+    },
+    {
+      "start": 2937023940,
+      "end": 2937026441,
+      "tid": 281477006753936,
+      "text": "aten::t, op_id = 79"
+    },
+    {
+      "start": 2937024688,
+      "end": 2937025884,
+      "tid": 281477006753936,
+      "text": "aten::transpose, op_id = 80"
+    },
+    {
+      "start": 2937025300,
+      "end": 2937025712,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 81"
+    },
+    {
+      "start": 2937027140,
+      "end": 2937048080,
+      "tid": 281477006753936,
+      "text": "aten::mm, op_id = 82"
+    },
+    {
+      "start": 2937056314,
+      "end": 2937062247,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad, op_id = 83"
+    },
+    {
+      "start": 2937058099,
+      "end": 2937061099,
+      "tid": 281477006753936,
+      "text": "torch::autograd::AccumulateGrad, op_id = 84"
+    },
+    {
+      "start": 2937059077,
+      "end": 2937060783,
+      "tid": 281477006753936,
+      "text": "aten::detach, op_id = 85"
+    },
+    {
+      "start": 2937059666,
+      "end": 2937060636,
+      "tid": 281477006753936,
+      "text": "detach, op_id = 86"
+    },
+    {
+      "start": 2937066313,
+      "end": 2937074975,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad, op_id = 87"
+    },
+    {
+      "start": 2937067881,
+      "end": 2937073907,
+      "tid": 281477006753936,
+      "text": "torch::autograd::AccumulateGrad, op_id = 88"
+    },
+    {
+      "start": 2937068557,
+      "end": 2937073725,
+      "tid": 281477006753936,
+      "text": "aten::detach, op_id = 89"
+    },
+    {
+      "start": 2937072895,
+      "end": 2937073598,
+      "tid": 281477006753936,
+      "text": "detach, op_id = 90"
+    },
+    {
+      "start": 2937351230,
+      "end": 2937756697,
+      "tid": 281477006753913,
+      "text": "autograd_sequence_probe|sample=2"
+    },
+    {
+      "start": 2937375312,
+      "end": 2937505488,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=2|iter=2|cmd_uid=cmd-4aa53b23519e"
+    },
+    {
+      "start": 2937383869,
+      "end": 2937503004,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=2|iter=2|cmd_uid=cmd-4aa53b23519e|phase=compute"
+    },
+    {
+      "start": 2937392687,
+      "end": 2937443044,
+      "tid": 281477006753913,
+      "text": "aten::mm, seq = 9, op_id = 91"
+    },
+    {
+      "start": 2937446052,
+      "end": 2937467191,
+      "tid": 281477006753913,
+      "text": "aten::square, seq = 10, op_id = 92"
+    },
+    {
+      "start": 2937447645,
+      "end": 2937466712,
+      "tid": 281477006753913,
+      "text": "aten::pow, seq = 10, op_id = 93"
+    },
+    {
+      "start": 2937450650,
+      "end": 2937451475,
+      "tid": 281477006753913,
+      "text": "aten::result_type, op_id = 94"
+    },
+    {
+      "start": 2937452256,
+      "end": 2937452734,
+      "tid": 281477006753913,
+      "text": "aten::to, op_id = 95"
+    },
+    {
+      "start": 2937470770,
+      "end": 2937495030,
+      "tid": 281477006753913,
+      "text": "aten::mean, seq = 11, op_id = 96"
+    },
+    {
+      "start": 2937472693,
+      "end": 2937494168,
+      "tid": 281477006753913,
+      "text": "aten::mean, op_id = 97"
+    },
+    {
+      "start": 2937476991,
+      "end": 2937477716,
+      "tid": 281477006753913,
+      "text": "aten::as_strided, op_id = 98"
+    },
+    {
+      "start": 2937525156,
+      "end": 2937753475,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=2|iter=2|cmd_uid=cmd-521058f2bfd6"
+    },
+    {
+      "start": 2937531197,
+      "end": 2937751721,
+      "tid": 281477006753913,
+      "text": "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=2|iter=2|cmd_uid=cmd-521058f2bfd6|phase=compute"
+    },
+    {
+      "start": 2937542961,
+      "end": 2937558517,
+      "tid": 281477006753913,
+      "text": "aten::ones_like, op_id = 99"
+    },
+    {
+      "start": 2937544272,
+      "end": 2937550153,
+      "tid": 281477006753913,
+      "text": "aten::empty_like, op_id = 100"
+    },
+    {
+      "start": 2937545483,
+      "end": 2937549792,
+      "tid": 281477006753913,
+      "text": "aten::empty_strided, op_id = 101"
+    },
+    {
+      "start": 2937550967,
+      "end": 2937558187,
+      "tid": 281477006753913,
+      "text": "aten::fill_, op_id = 102"
+    },
+    {
+      "start": 2937580929,
+      "end": 2937604970,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: MeanBackward0, op_id = 103"
+    },
+    {
+      "start": 2937582530,
+      "end": 2937600884,
+      "tid": 281477006753936,
+      "text": "MeanBackward0, seq = 11, op_id = 104"
+    },
+    {
+      "start": 2937584097,
+      "end": 2937586292,
+      "tid": 281477006753936,
+      "text": "aten::expand, op_id = 105"
+    },
+    {
+      "start": 2937585203,
+      "end": 2937585749,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 106"
+    },
+    {
+      "start": 2937586818,
+      "end": 2937600596,
+      "tid": 281477006753936,
+      "text": "aten::div, op_id = 107"
+    },
+    {
+      "start": 2937588372,
+      "end": 2937600052,
+      "tid": 281477006753936,
+      "text": "aten::div, op_id = 108"
+    },
+    {
+      "start": 2937609105,
+      "end": 2937652122,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: PowBackward0, op_id = 109"
+    },
+    {
+      "start": 2937610527,
+      "end": 2937648646,
+      "tid": 281477006753936,
+      "text": "PowBackward0, seq = 10, op_id = 110"
+    },
+    {
+      "start": 2937611598,
+      "end": 2937626266,
+      "tid": 281477006753936,
+      "text": "aten::pow, op_id = 111"
+    },
+    {
+      "start": 2937612587,
+      "end": 2937612876,
+      "tid": 281477006753936,
+      "text": "aten::result_type, op_id = 112"
+    },
+    {
+      "start": 2937613337,
+      "end": 2937613569,
+      "tid": 281477006753936,
+      "text": "aten::to, op_id = 113"
+    },
+    {
+      "start": 2937616939,
+      "end": 2937625322,
+      "tid": 281477006753936,
+      "text": "aten::copy_, op_id = 114"
+    },
+    {
+      "start": 2937627196,
+      "end": 2937638068,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 115"
+    },
+    {
+      "start": 2937628518,
+      "end": 2937637612,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 116"
+    },
+    {
+      "start": 2937638780,
+      "end": 2937647585,
+      "tid": 281477006753936,
+      "text": "aten::mul, op_id = 117"
+    },
+    {
+      "start": 2937656238,
+      "end": 2937710625,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: MmBackward0, op_id = 118"
+    },
+    {
+      "start": 2937657518,
+      "end": 2937708149,
+      "tid": 281477006753936,
+      "text": "MmBackward0, seq = 9, op_id = 119"
+    },
+    {
+      "start": 2937658716,
+      "end": 2937661574,
+      "tid": 281477006753936,
+      "text": "aten::t, op_id = 120"
+    },
+    {
+      "start": 2937659818,
+      "end": 2937661201,
+      "tid": 281477006753936,
+      "text": "aten::transpose, op_id = 121"
+    },
+    {
+      "start": 2937660474,
+      "end": 2937661021,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 122"
+    },
+    {
+      "start": 2937662150,
+      "end": 2937683903,
+      "tid": 281477006753936,
+      "text": "aten::mm, op_id = 123"
+    },
+    {
+      "start": 2937685179,
+      "end": 2937687966,
+      "tid": 281477006753936,
+      "text": "aten::t, op_id = 124"
+    },
+    {
+      "start": 2937685895,
+      "end": 2937687511,
+      "tid": 281477006753936,
+      "text": "aten::transpose, op_id = 125"
+    },
+    {
+      "start": 2937686722,
+      "end": 2937687308,
+      "tid": 281477006753936,
+      "text": "aten::as_strided, op_id = 126"
+    },
+    {
+      "start": 2937688434,
+      "end": 2937707673,
+      "tid": 281477006753936,
+      "text": "aten::mm, op_id = 127"
+    },
+    {
+      "start": 2937715545,
+      "end": 2937721715,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad, op_id = 128"
+    },
+    {
+      "start": 2937717345,
+      "end": 2937720542,
+      "tid": 281477006753936,
+      "text": "torch::autograd::AccumulateGrad, op_id = 129"
+    },
+    {
+      "start": 2937718345,
+      "end": 2937720306,
+      "tid": 281477006753936,
+      "text": "aten::detach, op_id = 130"
+    },
+    {
+      "start": 2937719097,
+      "end": 2937720116,
+      "tid": 281477006753936,
+      "text": "detach, op_id = 131"
+    },
+    {
+      "start": 2937725925,
+      "end": 2937731284,
+      "tid": 281477006753936,
+      "text": "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad, op_id = 132"
+    },
+    {
+      "start": 2937727493,
+      "end": 2937730183,
+      "tid": 281477006753936,
+      "text": "torch::autograd::AccumulateGrad, op_id = 133"
+    },
+    {
+      "start": 2937728187,
+      "end": 2937729819,
+      "tid": 281477006753936,
+      "text": "aten::detach, op_id = 134"
+    },
+    {
+      "start": 2937728761,
+      "end": 2937729532,
+      "tid": 281477006753936,
+      "text": "detach, op_id = 135"
+    }
+  ],
+  "kernels": [
+    {
+      "kernel_id": 1,
+      "start": 1915953717,
+      "end": 1915955413,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 142,
+      "launch": 1910592744,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 2,
+      "start": 1916151348,
+      "end": 1916152916,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 155,
+      "launch": 1916142350,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 3,
+      "start": 1948249158,
+      "end": 1948259750,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1270,
+      "launch": 1948221493,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 4,
+      "start": 1948295110,
+      "end": 1948299078,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1272,
+      "launch": 1948253882,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 5,
+      "start": 1974861094,
+      "end": 1974862982,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1282,
+      "launch": 1948536076,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 6,
+      "start": 1984986353,
+      "end": 1984992017,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1303,
+      "launch": 1975310188,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 7,
+      "start": 1985243247,
+      "end": 1985244527,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1316,
+      "launch": 1985233190,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 8,
+      "start": 1993762888,
+      "end": 1993765576,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1329,
+      "launch": 1985969373,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 9,
+      "start": 2000831020,
+      "end": 2000832844,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1359,
+      "launch": 1994169509,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 10,
+      "start": 2000899020,
+      "end": 2000901004,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1369,
+      "launch": 2000875299,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 11,
+      "start": 2001606662,
+      "end": 2001617094,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1419,
+      "launch": 2001594611,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 12,
+      "start": 2001649061,
+      "end": 2001653029,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1421,
+      "launch": 2001606447,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 13,
+      "start": 2001762916,
+      "end": 2001774052,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1438,
+      "launch": 2001756267,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 14,
+      "start": 2001800484,
+      "end": 2001804612,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1440,
+      "launch": 2001761278,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 15,
+      "start": 2002091714,
+      "end": 2002093282,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1467,
+      "launch": 2002079298,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 16,
+      "start": 2011705873,
+      "end": 2011707793,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1478,
+      "launch": 2002177665,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 17,
+      "start": 2024038410,
+      "end": 2024044042,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1495,
+      "launch": 2011787785,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 18,
+      "start": 2024194632,
+      "end": 2024196200,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1516,
+      "launch": 2024184991,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 19,
+      "start": 2024218792,
+      "end": 2024220712,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1527,
+      "launch": 2024211837,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 20,
+      "start": 2024246344,
+      "end": 2024252072,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1544,
+      "launch": 2024239581,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 21,
+      "start": 2935100819,
+      "end": 2935111347,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1586,
+      "launch": 2935049847,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 22,
+      "start": 2935116371,
+      "end": 2935120466,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1588,
+      "launch": 2935107523,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 23,
+      "start": 2935215697,
+      "end": 2935217521,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1598,
+      "launch": 2935205042,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 24,
+      "start": 2935294993,
+      "end": 2935300657,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1615,
+      "launch": 2935286958,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 25,
+      "start": 2935459215,
+      "end": 2935460335,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1628,
+      "launch": 2935451615,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 26,
+      "start": 2935691950,
+      "end": 2935694542,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1641,
+      "launch": 2935662997,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 27,
+      "start": 2935817005,
+      "end": 2935818988,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1667,
+      "launch": 2935809520,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 28,
+      "start": 2935834157,
+      "end": 2935836141,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1677,
+      "launch": 2935827807,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 29,
+      "start": 2935918924,
+      "end": 2935929452,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1695,
+      "launch": 2935911158,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 30,
+      "start": 2935930444,
+      "end": 2935934444,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1697,
+      "launch": 2935918362,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 31,
+      "start": 2935953804,
+      "end": 2935965003,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1711,
+      "launch": 2935947320,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 32,
+      "start": 2935965899,
+      "end": 2935969963,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1713,
+      "launch": 2935952695,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 33,
+      "start": 2936282313,
+      "end": 2936283913,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1744,
+      "launch": 2936261413,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 34,
+      "start": 2936316169,
+      "end": 2936318153,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1755,
+      "launch": 2936308250,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 35,
+      "start": 2936357000,
+      "end": 2936362920,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1772,
+      "launch": 2936348778,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 36,
+      "start": 2936419592,
+      "end": 2936421128,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1793,
+      "launch": 2936413439,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 37,
+      "start": 2936429959,
+      "end": 2936431847,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1804,
+      "launch": 2936424153,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 38,
+      "start": 2936446023,
+      "end": 2936451591,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1821,
+      "launch": 2936439477,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 39,
+      "start": 2936710117,
+      "end": 2936720645,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1863,
+      "launch": 2936700246,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 40,
+      "start": 2936721541,
+      "end": 2936725637,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1865,
+      "launch": 2936710272,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 41,
+      "start": 2936751717,
+      "end": 2936753669,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1875,
+      "launch": 2936744500,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 42,
+      "start": 2936788036,
+      "end": 2936793860,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1892,
+      "launch": 2936781337,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 43,
+      "start": 2936875108,
+      "end": 2936876420,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1905,
+      "launch": 2936868462,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 44,
+      "start": 2936928611,
+      "end": 2936931139,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1918,
+      "launch": 2936921383,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 45,
+      "start": 2936972771,
+      "end": 2936974723,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1944,
+      "launch": 2936967164,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 46,
+      "start": 2936983427,
+      "end": 2936985411,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1954,
+      "launch": 2936977912,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 47,
+      "start": 2937019299,
+      "end": 2937029730,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1972,
+      "launch": 2937012538,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 48,
+      "start": 2937030722,
+      "end": 2937034818,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1974,
+      "launch": 2937017708,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 49,
+      "start": 2937045251,
+      "end": 2937056450,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1988,
+      "launch": 2937039296,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 50,
+      "start": 2937057666,
+      "end": 2937061730,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 1990,
+      "launch": 2937043383,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 51,
+      "start": 2937165121,
+      "end": 2937166690,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2021,
+      "launch": 2937158046,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 52,
+      "start": 2937178881,
+      "end": 2937180833,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2032,
+      "launch": 2937173006,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 53,
+      "start": 2937199905,
+      "end": 2937205601,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2049,
+      "launch": 2937192672,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 54,
+      "start": 2937237633,
+      "end": 2937239137,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2070,
+      "launch": 2937231847,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 55,
+      "start": 2937247137,
+      "end": 2937248993,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2081,
+      "launch": 2937241095,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 56,
+      "start": 2937260801,
+      "end": 2937266272,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2098,
+      "launch": 2937254671,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 57,
+      "start": 2937435647,
+      "end": 2937446175,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2140,
+      "launch": 2937428041,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 58,
+      "start": 2937447199,
+      "end": 2937451199,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2142,
+      "launch": 2937434778,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 59,
+      "start": 2937465823,
+      "end": 2937467775,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2152,
+      "launch": 2937459967,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 60,
+      "start": 2937493343,
+      "end": 2937499007,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2169,
+      "launch": 2937487112,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 61,
+      "start": 2937559038,
+      "end": 2937560318,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2182,
+      "launch": 2937553211,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 62,
+      "start": 2937600670,
+      "end": 2937603230,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2195,
+      "launch": 2937593565,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 63,
+      "start": 2937638397,
+      "end": 2937640381,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2221,
+      "launch": 2937632907,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 64,
+      "start": 2937648477,
+      "end": 2937650429,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2231,
+      "launch": 2937642484,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 65,
+      "start": 2937680925,
+      "end": 2937691325,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2249,
+      "launch": 2937675332,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 66,
+      "start": 2937692573,
+      "end": 2937696669,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2251,
+      "launch": 2937679258,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 67,
+      "start": 2937705277,
+      "end": 2937716477,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2265,
+      "launch": 2937699393,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 68,
+      "start": 2937717501,
+      "end": 2937721469,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2267,
+      "launch": 2937703617,
+      "tid": 281477006753936
+    },
+    {
+      "kernel_id": 69,
+      "start": 2937806108,
+      "end": 2937807644,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2298,
+      "launch": 2937799668,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 70,
+      "start": 2937817916,
+      "end": 2937819836,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2309,
+      "launch": 2937811905,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 71,
+      "start": 2937834556,
+      "end": 2937840508,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2326,
+      "launch": 2937828452,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 72,
+      "start": 2937867100,
+      "end": 2937868604,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2347,
+      "launch": 2937861799,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 73,
+      "start": 2937876411,
+      "end": 2937878299,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2358,
+      "launch": 2937870691,
+      "tid": 281477006753913
+    },
+    {
+      "kernel_id": 74,
+      "start": 2937890459,
+      "end": 2937895931,
+      "stream": 7,
+      "pid": 281477006753792,
+      "correlation": 2375,
+      "launch": 2937884188,
+      "tid": 281477006753913
+    }
+  ],
+  "activity_tables": [
+    "CUPTI_ACTIVITY_KIND_RUNTIME",
+    "CUPTI_ACTIVITY_KIND_KERNEL",
+    "CUPTI_ACTIVITY_KIND_SYNCHRONIZATION",
+    "CUPTI_ACTIVITY_KIND_MEMSET",
+    "CUPTI_ACTIVITY_KIND_MEMCPY"
+  ]
+}

@@ -10,6 +10,21 @@ from pathlib import Path
 import sys
 
 
+def tensor_identity(tensor):
+    """Compare finite values while preserving the original storage fingerprint."""
+    if tensor is None:
+        return None
+    cpu = tensor.detach().contiguous().cpu()
+    array = cpu.numpy()
+    raw_sha256 = hashlib.sha256(array.tobytes()).hexdigest()
+    if cpu.is_floating_point():
+        array = array.copy()
+        array[array == 0] = 0
+    return {"shape": list(cpu.shape), "dtype": str(cpu.dtype),
+            "sha256": hashlib.sha256(array.tobytes()).hexdigest(),
+            "raw_sha256": raw_sha256}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-directory", type=Path, required=True)
@@ -43,13 +58,6 @@ def main():
                    "batches": []}
         report["steps"].append(current)
 
-    def tensor_identity(tensor):
-        if tensor is None:
-            return None
-        cpu = tensor.detach().contiguous().cpu()
-        return {"shape": list(cpu.shape), "dtype": str(cpu.dtype),
-                "sha256": hashlib.sha256(cpu.numpy().tobytes()).hexdigest()}
-
     def observe_batch(function):
         @wraps(function)
         def observed(*args, **kwargs):
@@ -66,7 +74,7 @@ def main():
     def observe_work(function, kind, starts_step=False):
         @wraps(function)
         def observed(*args, **kwargs):
-            if starts_step:
+            if starts_step and (current is None or "optimizer" in current):
                 begin_step()
             if current is not None:
                 current[kind + "_count"] += 1
@@ -103,9 +111,10 @@ def main():
                 report["shared_weights"].append({"pre_process": chunk.pre_process,
                     "post_process": chunk.post_process, "shape": list(weight.shape),
                     "norm": float(weight.norm()),
-                    "first_values": weight.flatten()[:16].cpu().tolist()})
-            report["parameter_shapes"].extend({"name": name, "shape": list(param.shape),
-                "dtype": str(param.dtype)} for name, param in chunk.named_parameters())
+                    "first_values": weight.flatten()[:16].cpu().tolist(),
+                    "sha256": tensor_identity(weight)["sha256"]})
+            report["parameter_shapes"].extend({"name": name, **tensor_identity(param)}
+                                             for name, param in chunk.named_parameters())
         original_step = optimizer.step
         original_unscale = optimizer._unscale_main_grads_and_check_for_nan
         original_scaler_update = optimizer.grad_scaler.update
@@ -155,7 +164,8 @@ def main():
                             if model_param.data_ptr() == weight.data_ptr())
                 report["shared_weights_after_replay"].append({"norm": float(weight.norm()),
                     "first_values": weight.flatten()[:16].cpu().tolist(),
-                    "fp32_main_matches_model": torch.equal(main, weight.float())})
+                    "fp32_main_matches_model": torch.equal(main, weight.float()),
+                    "sha256": tensor_identity(weight)["sha256"]})
         return result
     training._initialize_scaling_shared_embeddings = shared_init
     entry.train_valid_test_datasets_provider.is_distributed = True

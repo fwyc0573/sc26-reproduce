@@ -122,11 +122,23 @@
 71. P3/P4 restored unscale exposes the next distinct cause: fake grad_scale_func remains unset, producing about1e-7/1e-8 gradient norms and successful updates while native skips. Native4F/B versus fake1F/B persists. Do not treat correctness of restored AMP preparation as finite/matched reference PASS. Next cause tests must use matching loss normalization/scaling and complete microbatch accumulation/replay.
 72. P3 retained backward-thread diagnosis in old_dense_autograd_threads.json:620 rank0 kernels/13.248104ms launch on the autograd CPU thread, while main thread has1175/83.411654ms. Same-thread-only CMD attribution cannot qualify these kernels. Need actual autograd operation provenance before assigning cross-thread launches; host-time coincidence is insufficient. Work1112c selected failure RCA archived with15s audit timeouts and UNKNOWN initiating stop fields.
 
+73. Committed verified AMP/shared initialization and actual-model evidence as246461d; original controls/autograd limits as149ba84. P4 next correction uses existing logical microbatch calculator (already fake_dp-aware): fake 1F1B pipeline warmup/steady/cooldown now executes every microbatch and exactly one optimizer per complete step. Warmup/profile use one step loop; iteration and microbatch replay keys are distinct, and exact per-microbatch resolution never substitutes a legacy cache. Existing DDP no_sync covers all but final backward. No simulator format change or timing coefficient.
+74. P3/P4 scalar production-function CPU replay demonstrates hardcoded loss/2 yields2x gradient at4 microbatches and4x at8; all4 original cases FAIL and corrected loss/get_num_microbatches cases PASS across scales1/16. Fake config now uses optimizer.scale_loss as native does. Added call-seam regression and exact replay-key check. CPU result old_scaling_loss_probe.json is arithmetic only, not runtime qualification.
+75. Prepared work1112e4-H800 same-image audit and62-case suite. Pre-run predictions: each native/fake round4F/4B; exactly one optimizer/scaler update; last-stage scaling present and nonfinite skip at unchanged default2^32; exact batch fingerprints now align native step/microbatch. First-stage synthetic gradient fallback may still prevent matched gradients/optimizer. Record that failure rather than modifying timings. Full parameter-byte identities are retained only to prevent expensive measured runs on unmatched initial weights. CPU AST/launcher dry-run PASS; no other task GPU job active.
+
+76. Work1112e exact job exp-1112-203202-589310 remains Starting in personal API snapshot; one submission and launcher61629 retained. Prepared independent1-H800 autograd sequence probe (total requested5<=8): official PyTorch v2.1.2 profiler.py documents forward seq/backward stashed-seq linkage and thread-local sequence caveats; HTTP fetch succeeded after web-tool empty responses. CPU exact-gradient oracle PASS; --help/AST PASS. Pre-run prediction: second-thread backward CUDA launches will be enclosed by stashed-seq ranges linked to forward nodes; unresolved/thread-collision cases remain unqualified rather than assigned by time. Three diagnostic samples, not5/10/3 model acceptance.
+
+77. Work1112e exp-1112-203202-589310 completed:62/62 tests,8.382s; native and four fake workloads returned0; creator/local NFS/four H800/Succeeded/exit0/restart0 verified. Each of two steps now has4F/4B and one optimizer; all input fingerprints match exact step/microbatch. Fake last stages match native scaler/skip; first stages still synthetic-gradient updates versus native nonfinite skip. No timing acceptance.
+78. Signed-zero RCA confirms actual shared tensor has126 negative zeros; canonicalized full hash equals native and torch.equal=True. Original raw-byte False remains preserved as storage evidence; audit now normalizes zero only for CPU identity and retains raw_sha256. Actual function CPU check passes equality, raw difference and nonzero mutation detection. No model weight edit.
+79. Autograd sequence probe exp-1112-203336-451018 Succeeded,1 H800; three measured samples each have5 main-thread+7 backward-thread kernels, exact gradient2. All backward launches have actual node ranges, but Torch2.1.2 uses seq/op_id labels rather than literal stashed-seq. Explicit operator/phase linkage still required; timing/thread-window guesses remain invalid. Both jobs ended; no task GPU job active.
+80. Target CPU runtime preparation: Python3.12.13/Torch2.6.0+cu124 and TE2.20.2 core wheels installed; official CUDA12.3.2 nvcc/cudart/cccl manifests verified. TE extension build1 lacked nccl/cusparse headers; build2 lacked cublas_v2.h. Before build3 inspected official source get_cuda_include_dirs and every required NVIDIA wheel header; use supported NVTE_BUILD_USE_NVIDIA_WHEELS=1 plus toolkit CPATH. Hypothesis: all wheel header paths become visible, eliminating missing-header failures; build3 session43124/log /data/ycfeng/tmp/megatron-target-te-torch-build-wheels.log. Target imports/GPU runtime not qualified; PyPI TE is not the target dev pin.
+
 ## Next Actions
 
-1. P3: preserve original fake on/off/NVTX timing and independent complete-kernel evidence, explicitly labelled one-F/B sampling and unmatched native work.
-2. P3/P4: test loss-scale/unscale, shared-weight initialization, replay and complete-step accumulation hypotheses; establish matched finite training state before acceptance.
-3. P4 -> P5b -> P6B: verify corrections, migrate fixed target and pass B matrix. A resources and full-model timing remain pending.
+1. P4: commit verified complete-step schedule/loss/replay-key changes and selected evidence.
+2. P3/P4: native activation/gradient replay plus shared/DP gradient and optimizer state; require finite matched full work before timing acceptance.
+3. P3: independent autograd/compute/comm provenance, including memcpy/memset; run formal5/10/3 only when qualified.
+4. Target runtime build/import qualification can advance on CPU alongside P3/P4. P5b/P6B still require old-model measurement/correction; A resources remain separate.
 
 ## 1. 规划完成情况
 
@@ -134,32 +146,32 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 固定身份和分支已有提交。 |
-| P2 方案和授权 | PASS | Q1–Q6/B 协议已记录，无需再询问。 |
-| P3 旧实现测量和 RCA | TODO | 原始 controls、四 rank 工作量和 autograd 线程差异已观察；独立 compute 归属未合格。 |
-| P4 修正偏差 | TODO | AMP preparation 和 shared-weight replay 通过53项及实际模型复验；完整步骤和梯度仍不匹配。 |
-| P5a 目标映射 | PASS | 固定目标 API/group 对比已完成。 |
-| P5b 迁移 | TODO | 旧模型测量与修复尚未完成。 |
-| P6B 小模型精度/full fake | TODO | 正式5/10/3和误差验收未运行。 |
-| P6A full真实精度 | TODO | B 后明确资源。 |
-| P7 skills/归档 | TODO | 依赖经验证的迁移与 A 经验。 |
+| P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。 |
+| P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。 |
+| P3 旧实现测量和 RCA | TODO | 原始 controls、完整工作量和跨线程证据已有；compute oracle 未合格。 |
+| P4 修正偏差 | TODO | AMP/shared 初始化和完整 schedule/loss 已复验；梯度仍不匹配。 |
+| P5a 目标映射 | PASS | 固定目标兼容性映射已有报告。 |
+| P5b 迁移 | TODO | 等待旧版测量；CPU runtime 正在准备。 |
+| P6B 小模型精度/full fake | TODO | 正式测量和迁移未完成。 |
+| P6A full 真实精度 | TODO | B 后建立资源。 |
+| P7 skills/归档 | TODO | 依赖真实迁移及 B/A 经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** ff6f140/上一 checkpoint 至 work1112d 验证｜**当前前沿：** P3/P4 完整工作量和独立 compute 归属
+**检测窗口：** 246461d/149ba84 至 work1112e 和 autograd probe 验证｜**当前前沿：** P3/P4 匹配训练状态、独立 compute 归属
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | actions61–72 的 controls/audit 直接验证已记录原因；现有 audit 已能观察下一原因，停止无关扩展。 |
-| D2 细节反复重试 | CLEAR | 原始边界重采验证独立 NVTX range；CPU CUDA 测试错误已修复；每次都有前置假设且最新复验成功。 |
-| D3 支线问题修补 | CLEAR | AMP/shared initialization 直接阻断 matched workload，属于 P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | P5a 完成；两个原始 GPU 诊断并行共5卡；B/A 有用户串行指示。 |
-| D5 超范围镀金 | CLEAR | 没有新 simulator 格式、任意比例或未要求模型。 |
-| D6 分析空转 | CLEAR | 原始测量产生两项实际模型因果修复，work1112d 已验证。 |
-| D7 路线违背 | CLEAR | 保留原始证据后按原因修复；阈值和 B/A 顺序不变。 |
+| D1 工具打磨 | CLEAR | actions73–79 直接验证完整 step/身份/归属；现有 audit 已暴露 synthetic gradient，停止无关扩展。 |
+| D2 细节反复重试 | CLEAR | runtime 两次失败定位不同缺失头文件；第三次前读取官方全量 include 选择，检验明确缺失路径假设。 |
+| D3 支线问题修补 | CLEAR | signed-zero 修正避免误判已有模型证据；其余工作直接属于 P3/P4/runtime 前提。 |
+| D4 可并行任务停滞 | CLEAR | 四卡工作和一卡 provenance 同时运行，总5≤8；CPU runtime 独立推进。 |
+| D5 超范围镀金 | CLEAR | 未扩展 simulator 格式、模型或阈值。 |
+| D6 分析空转 | CLEAR | 完整步骤和 loss correction 已有62项/实际模型结果，产生可提交交付物。 |
+| D7 路线违背 | CLEAR | 保留原始证据后逐原因修正；B 先 A 后、固定 target 不变。 |
 
-**文档检查：** S1–S6 均未发现明显缺陷；P3/P4 per-cause loop 已在 plan.md 澄清，当前 checkpoint 替换过时状态。
+**文档检查：** S1–S6 均未发现明显缺陷。最新记录保留未合格梯度和 compute 归属，未把执行 PASS 当精度 PASS。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -169,13 +181,13 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P4：及时提交两项已验证训练语义修复 → 完成标志：代码、实际模型验证和相关测试成为可审阅提交。
-2. P3/P4：complete-step loss scaling、microbatch/replay 和 optimizer 状态 → 完成标志：有限、匹配的逐 rank 完整工作量。
-3. P3：autograd/GPU operation provenance → 完成标志：每次 GPU 操作有独立 phase/compute/comm 归属，无未知工作。
-4. P3/P4 -> P5b -> P6B：正式测量、固定目标迁移 → 完成标志：逐 rank/phase≤5%、step≤10% 及 full fake 验证。
+1. P4：提交完整 schedule/loss/replay keys → 完成标志：代码和已验证证据进入同一可审阅 commit。
+2. P3/P4：native replay、DP/shared gradients 和 optimizer → 完成标志：有限、逐 rank 匹配的完整工作量。
+3. 并行：P3 provenance ‖ CPU runtime qualification → 完成标志：独立完整 compute 归属；目标 imports 可用。
+4. P3/P4 -> P5b -> P6B → 完成标志：逐 rank/phase≤5%、step≤10% 和 full fake 功能验证。
 
 ## 4. 最值得关注的 3 点
 
-1. 53项和实际四 rank 复验支持 AMP preparation/shared initialization 修复，但不支持总体精度 PASS。
-2. fake1F/B、未设置 loss scaling、缓存 step/microbatch 不匹配仍是下一主线问题。
-3. autograd 跨线程13.248104ms 不能用 host 窗口或 kernel name 猜测归属；目标迁移和 A 仍未完成。
+1. 62项和实际四 rank 复验支持完整步骤修复；首级 synthetic gradient 仍阻断训练状态资格。
+2. shared hash 差异只是 signed zero，不应修改模型初始化。
+3. 跨线程节点证据已取得；正式 compute 归属、固定目标 runtime/migration 和 A 均未完成。

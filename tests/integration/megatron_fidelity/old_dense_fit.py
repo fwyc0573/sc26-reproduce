@@ -60,6 +60,8 @@ def main():
                    "tests/unit_tests/test_training_optimizer_microphase.py",
                    "tests/unit_tests/test_mixed_precision_update.py",
                    "tests/unit_tests/test_scaling_shared_embeddings.py",
+                   "tests/unit_tests/test_scaling_loss.py",
+                   "tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
                    "--junitxml=" + str(cloud / "scaling_regressions.xml")]
     report = {
         "scope": "Two-step fit and execution qualification; not accuracy or throughput acceptance.",

@@ -38,3 +38,13 @@ def test_resolve_scaling_replay_path_handles_missing_cache_dir():
     selected = resolve_scaling_replay_path(cache_dir=None, rank_id=1, current_iter=3)
 
     assert selected is None
+
+
+def test_microbatch_replay_selects_only_the_exact_step_and_microbatch(tmp_path):
+    exact = tmp_path / "activation_to_rank4_iter5_mb2.pt"
+    exact.touch()
+    (tmp_path / "activation_to_rank4_iter5.pt").touch()
+    (tmp_path / "activation_to_rank4.pt").touch()
+    assert resolve_scaling_replay_path(str(tmp_path), 4, 5, microbatch=2) == str(exact)
+    assert resolve_scaling_replay_path(str(tmp_path), 4, 5, microbatch=3) is None
+    assert resolve_scaling_replay_path(str(tmp_path), 4, 6, microbatch=2) is None

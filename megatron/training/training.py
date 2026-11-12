@@ -3,7 +3,7 @@
 """Pretrain utilities."""
 
 import dataclasses
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 from datetime import datetime
 import gc
 import logging
@@ -475,25 +475,15 @@ def pretrain(train_valid_test_dataset_provider,
             "optimizer_main_update": -1, "optimizer_state_update": -1, "optimizer_post_update": -1
         }
 
-    def _get_scaling_pipeline_states(rank_instance=None):
-        is_post_process = (
-            rank_instance.is_post_process()
-            if rank_instance is not None
-            else bool(getattr(args, "is_post_process", False))
-        )
-        if is_post_process:
-            return "steady", "steady"
-        return "warmup", "cooldown"
-
     def _build_scaling_output_tensor_grad(output_tensor, step_tag):
         if args.is_post_process:
             return [None]
         grad_cache_paths = []
         if getattr(args, "current_iter", None) is not None:
             grad_cache_paths.append(
-                _get_grad_cache_path(args.fake_current_rank_id, iteration=args.current_iter)
+                _get_grad_cache_path(args.fake_current_rank_id, iteration=args.current_iter,
+                                     microbatch=args.current_microbatch)
             )
-        grad_cache_paths.append(_get_grad_cache_path(args.fake_current_rank_id))
         for grad_cache_path in grad_cache_paths:
             if not os.path.exists(grad_cache_path):
                 continue
@@ -562,14 +552,14 @@ def pretrain(train_valid_test_dataset_provider,
             cache_tag = f"{cache_tag}_{run_tag}"
         return os.path.join("profiler_log", "scaling_replay_cache", cache_tag)
 
-    def _get_activation_cache_path(dst_rank, iteration=None):
-        iter_suffix = f"_iter{iteration}" if iteration is not None else ""
+    def _get_activation_cache_path(dst_rank, iteration, microbatch):
+        iter_suffix = f"_iter{iteration}_mb{microbatch}"
         return os.path.join(
             args.scaling_replay_cache_dir, f"activation_to_rank{dst_rank}{iter_suffix}.pt"
         )
 
-    def _get_grad_cache_path(dst_rank, iteration=None):
-        iter_suffix = f"_iter{iteration}" if iteration is not None else ""
+    def _get_grad_cache_path(dst_rank, iteration, microbatch):
+        iter_suffix = f"_iter{iteration}_mb{microbatch}"
         return os.path.join(args.scaling_replay_cache_dir, f"grad_to_rank{dst_rank}{iter_suffix}.pt")
 
     if args.is_scaling_mode:
@@ -602,7 +592,6 @@ def pretrain(train_valid_test_dataset_provider,
         add_extra_args_kwargs(rank_instance=rank_instance, is_scaling_mode=args.is_scaling_mode)
         args.scaling_replay_cache_dir = _get_scaling_replay_cache_dir()
         os.makedirs(args.scaling_replay_cache_dir, exist_ok=True)
-        fwd_state, bwd_state = _get_scaling_pipeline_states(rank_instance=rank_instance)
 
         # Warmup depth for scaling-mode profiling. Keep historical default (3) unless
         # explicitly overridden by --scaling-min-warmup-iters.
@@ -630,6 +619,7 @@ def pretrain(train_valid_test_dataset_provider,
         # get model and optimizer
         model, optimizer, opt_param_scheduler = setup_model_and_optimizer(model_provider, model_type, args=args)
         config = get_model_config(model[0])
+        config.grad_scale_func = optimizer.scale_loss
         _initialize_scaling_shared_embeddings(
             model, optimizer, rank_instance.pp_groups[0], args.scaling_replay_cache_dir
         )
@@ -638,157 +628,88 @@ def pretrain(train_valid_test_dataset_provider,
             model_chunk.zero_grad_buffer()
         optimizer.zero_grad()
 
-        # warm up
-        # simu_start为False时，上下文管理器不trace; current_cmd 为None时，装饰器不trace
-        if args.simu_start == False:
-            warmup_has_step = False
-            for _ in range(warm_up_iter):
-                warmup_has_step = True
-                args.current_iter = args.iteration + 1
-                pending_grad_replay_write = None
-                # forward_step_func()
-                args.simu_state = fwd_state
-                output_tensor, input_tensor = sim_forward_step(rank_id, model, model_type, args, parallel_state, config, train_data_iterator)
+        memory_tracker = None
+        num_microbatches = get_num_microbatches()
+        num_warmup_microbatches = min(args.fake_pp - args.pp_rank - 1, num_microbatches)
+
+        for global_iter in range(warm_up_iter + profile_iters):
+            args.iteration = global_iter
+            args.current_iter = global_iter
+            args.simu_start = global_iter >= warm_up_iter
+            profile_iter = global_iter - warm_up_iter
+            pending_grad_replay_writes = []
+            if global_iter == warm_up_iter:
+                memory_tracker = get_memory_tracker(args)
+                if memory_tracker is not None:
+                    torch.cuda.empty_cache()
+                    torch.cuda.reset_peak_memory_stats()
+                    torch.cuda.synchronize()
+                    memory_tracker.start()
+            if memory_tracker is not None:
+                memory_tracker.next_iteration(global_iter)
+
+            nvtx.range_push(f"rank:{rank_id}, complete iteration {global_iter}")
+
+            def forward_microbatch(microbatch, state):
+                args.current_microbatch = microbatch
+                args.simu_state = state
+                output_tensor, input_tensor = sim_forward_step(
+                    rank_id, model, model_type, args, parallel_state, config, train_data_iterator
+                )
                 output_tensor = output_tensor.contiguous()
                 if not args.is_post_process and args.pp_next_rank is not None:
                     torch.save(
                         output_tensor.detach().cpu(),
-                        _get_activation_cache_path(args.pp_next_rank, iteration=args.current_iter),
+                        _get_activation_cache_path(args.pp_next_rank, args.current_iter, microbatch),
                     )
-                output_tensor_grad = _build_scaling_output_tensor_grad(output_tensor, step_tag=0)
+                return microbatch, input_tensor, output_tensor
+
+            def backward_microbatch(work, state):
+                microbatch, input_tensor, output_tensor = work
+                args.current_microbatch = microbatch
+                args.simu_state = state
+                output_tensor_grad = _build_scaling_output_tensor_grad(
+                    output_tensor, step_tag=int(args.simu_start)
+                )
                 deallocate_output_tensor(output_tensor, config.deallocate_pipeline_outputs)
-
-                # backward_step_func()
-                args.simu_state = bwd_state
-                input_tensor_grad = sim_backward_step(rank_id, input_tensor, [output_tensor], output_tensor_grad, model_type, config)
+                cmd = CMD(
+                    rank_id=rank_id, mg_state=state, name_cmd="backward_step", use_cuda=True,
+                    stage_operations_trace_dict=args.stage_operations_trace,
+                    micro_batch_ids_dict=args.simu_micro_batch_ids, stage_id=args.pp_rank,
+                    simu_start=args.simu_start, description="simulation", trace_start=args.trace_start,
+                    current_iter=args.current_iter, args=args,
+                )
+                CMD.set_current_cmd(cmd)
+                with ExitStack() as synchronization:
+                    if microbatch != num_microbatches - 1:
+                        for model_chunk in model:
+                            synchronization.enter_context(model_chunk.no_sync())
+                    with cmd:
+                        with cmd.phase_range("compute"):
+                            input_tensor_grad = sim_backward_step(
+                                rank_id, input_tensor, [output_tensor], output_tensor_grad,
+                                model_type, config,
+                            )
                 if not args.is_pre_process and args.pp_prev_rank is not None:
-                    grad_tensor = input_tensor_grad[0] if isinstance(input_tensor_grad, list) else input_tensor_grad
+                    grad_tensor = (input_tensor_grad[0] if isinstance(input_tensor_grad, list)
+                                   else input_tensor_grad)
                     if grad_tensor is not None:
-                        grad_cache_path = _get_grad_cache_path(
-                            args.pp_prev_rank, iteration=args.current_iter
-                        )
+                        path = _get_grad_cache_path(args.pp_prev_rank, args.current_iter, microbatch)
                         if _should_defer_scaling_grad_replay_write(args):
-                            pending_grad_replay_write = (grad_tensor, grad_cache_path)
+                            pending_grad_replay_writes.append((grad_tensor, path))
                         else:
-                            torch.save(grad_tensor.detach().cpu(), grad_cache_path)
+                            torch.save(grad_tensor.detach().cpu(), path)
+                return cmd
 
-                # optimizer.step()
-                args.simu_state = "finalize"
-                _prepare_scaling_optimizer_step(optimizer)
-                update_successful = _scaling_optimizer_step(optimizer)
-                _scaling_scheduler_step(opt_param_scheduler, update_successful)
-
-                if pending_grad_replay_write is not None:
-                    grad_tensor, grad_cache_path = pending_grad_replay_write
-                    torch.save(grad_tensor.detach().cpu(), grad_cache_path)
-
-                for model_chunk in model:
-                    model_chunk.zero_grad_buffer()
-                optimizer.zero_grad()
-                args.iteration += 1
-
-            # clean up warmup
-            args.simu_start = True
-            if warmup_has_step:
-                del output_tensor, input_tensor, output_tensor_grad, input_tensor_grad
-            print(f"rank_id = {rank_id}, finish warm up ...")
-
-        # Prepare for profiling.
-        for model_chunk in model:
-            model_chunk.zero_grad_buffer()
-        optimizer.zero_grad()
-
-        # Start memory tracking after warmup
-        memory_tracker = get_memory_tracker(args)
-        if memory_tracker is not None:
-            print_rank_0(f"Starting memory tracker for fake rank {rank_id}...")
-            # 确保在每个新配置开始时完全重置内存统计
-            torch.cuda.empty_cache()  # 清空缓存
-            torch.cuda.reset_peak_memory_stats()  # 重置峰值统计
-            torch.cuda.synchronize()  # 同步确保重置生效
-            memory_tracker.start()
-        for profile_iter in range(profile_iters):
-            global_iter = warm_up_iter + profile_iter
-            args.iteration = global_iter
-            args.current_iter = global_iter
-            pending_grad_replay_write = None
-            if memory_tracker is not None:
-                memory_tracker.next_iteration(global_iter)
-
-            nvtx.range_push(f"rank:{rank_id}, complete iteration {profile_iter}")
-            nvtx.range_push(f"rank:{rank_id}, model_fwd_step")
-
-            # forward_step_func()
-            # get_batch / FWD (loss_func:dp_allreudce)
-            args.simu_state = fwd_state
-            output_tensor, input_tensor = sim_forward_step(
-                rank_id, model, model_type, args, parallel_state, config, train_data_iterator
-            )
-            output_tensor = output_tensor.contiguous()
-            if not args.is_post_process and args.pp_next_rank is not None:
-                torch.save(
-                    output_tensor.detach().cpu(),
-                    _get_activation_cache_path(args.pp_next_rank, iteration=args.current_iter),
-                )
-            print(
-                f"rank_id = {rank_id}, finish FWD profile iter {profile_iter + 1}/{profile_iters} ..."
-            )
-
-            nvtx.range_pop()
-
-            # backward_step_func()
-            # 生成模拟的 output_tensor_grad(recv grad)
-            args.simu_state = bwd_state
-            output_tensor_grad = _build_scaling_output_tensor_grad(output_tensor, step_tag=1)
-            deallocate_output_tensor(output_tensor, config.deallocate_pipeline_outputs)
-
-            cmd = CMD(
-            rank_id=rank_id,
-            mg_state=args.simu_state,
-            name_cmd="backward_step",
-            use_cuda=True,
-            stage_operations_trace_dict=args.stage_operations_trace,
-            micro_batch_ids_dict=args.simu_micro_batch_ids,
-            stage_id=args.pp_rank,
-            simu_start=args.simu_start,
-            description="simulation", 
-            trace_start=args.trace_start,
-            current_iter=args.current_iter,
-            args=args
-            )
-            CMD.set_current_cmd(cmd)
-            with cmd:
-                with cmd.phase_range("compute"):
-                    nvtx.range_push(f"rank:{rank_id}, model_bwd_step")
-                    # start_event = torch.cuda.Event(enable_timing=True)
-                    # stop_event = torch.cuda.Event(enable_timing=True)
-                    # start_event.record()
-                    input_tensor_grad = sim_backward_step(
-                        rank_id, input_tensor, [output_tensor], output_tensor_grad, model_type, config
-                    )
-                    # stop_event.record()
-                    # torch.cuda.synchronize()
-                    # duration = start_event.elapsed_time(stop_event)
-                    nvtx.range_pop()
-                if args.simu_start == True:
-                #     print(f"rank:{rank_id},bwd time: {duration}")
-                #     print(f"rank:{rank_id}, bwd_subop num: {len(cmd.sub_operations)}, bwd_subop: {cmd.sub_operations}")
-                    print(
-                        f"rank:{rank_id}, finish BWD profile iter {profile_iter + 1}/{profile_iters} ..."
-                    )
-
-            if not args.is_pre_process and args.pp_prev_rank is not None:
-                grad_tensor = (
-                    input_tensor_grad[0] if isinstance(input_tensor_grad, list) else input_tensor_grad
-                )
-                if grad_tensor is not None:
-                    grad_cache_path = _get_grad_cache_path(
-                        args.pp_prev_rank, iteration=args.current_iter
-                    )
-                    if _should_defer_scaling_grad_replay_write(args):
-                        pending_grad_replay_write = (grad_tensor, grad_cache_path)
-                    else:
-                        torch.save(grad_tensor.detach().cpu(), grad_cache_path)
+            pending_microbatches = []
+            for microbatch in range(num_warmup_microbatches):
+                pending_microbatches.append(forward_microbatch(microbatch, "warmup"))
+            for microbatch in range(num_warmup_microbatches, num_microbatches):
+                pending_microbatches.append(forward_microbatch(microbatch, "steady"))
+                cmd = backward_microbatch(pending_microbatches.pop(0), "steady")
+            for work in pending_microbatches:
+                cmd = backward_microbatch(work, "cooldown")
+            pending_microbatches.clear()
 
             # dp_allreduce
             pos_p_t = (args.pp_rank,args.tp_rank)
@@ -914,8 +835,7 @@ def pretrain(train_valid_test_dataset_provider,
                 description="post-optimizer hooks",
             ):
                 pass
-            if pending_grad_replay_write is not None:
-                grad_tensor, grad_cache_path = pending_grad_replay_write
+            for grad_tensor, grad_cache_path in pending_grad_replay_writes:
                 torch.save(grad_tensor.detach().cpu(), grad_cache_path)
             print(
                 f"rank:{rank_id}, finish optimizer.step profile iter {profile_iter + 1}/{profile_iters} ..."
