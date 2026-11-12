@@ -9,6 +9,7 @@
 | 2026-11-12 | Added Q2 acceptance and static verification of model-scope evidence for Q3. |
 | 2026-11-12 | Added Q3 acceptance and Q4 model-size/configuration evidence. |
 | 2026-11-12 | Added Q4 sequence verification and six CPU-only group checks supporting Q5's resource candidates. |
+| 2026-11-12 | Added Q5 acceptance and two synthetic checks of existing comparison accounting for Q6. |
 
 ## Environment
 
@@ -237,3 +238,62 @@ PY
 Final stdout: `PASS: six group layouts; real/sim rank generator ASTs match; Python 3.10.6`. No numerical timing error is reported because no fake or real elapsed-time measurements exist. CPU group checks do not verify model execution, memory fit, communication, profiling, or migration. The eight/four-GPU resource candidates remain proposals awaiting the user's answer.
 
 Document verification: `git diff --check` returned no whitespace errors; `git diff --stat` and `git status --short` showed only this task's five Markdown records. Inspection of the requirements/plan/progress diff confirmed Q4 is accepted, Q5 is pending, and A remains in the dependency graph. Result: PASS. The original branch has no tracked changes; its status lists the required `.worktrees/` directory as untracked.
+
+## Q5 Acceptance and Q6 Accounting Examples
+
+Environment: unchanged task worktree and `/usr/bin/python3` 3.10.6, no conda activation or GPU runtime. Q5 now accepts eight concurrent H800 GPUs across all B-stage jobs; the preceding section preserves the earlier proposal state.
+
+Decisive source reads:
+
+```bash
+sed -n '200,275p' tests/performance/compare_qwen_nsys_compute_only.py
+sed -n '299,410p' tests/performance/compare_qwen_nsys_compute_only.py
+sed -n '455,545p' tests/performance/compare_qwen_nsys_compute_only.py
+sed -n '179,236p' tests/performance/compare_qwen_trace_comp.py
+sed -n '136,145p' tests/performance/analyze_nsys_cmd_kernel_breakdown.py
+sed -n '515,555p' tests/performance/analyze_nsys_cmd_kernel_breakdown.py
+sed -n '312,360p' tests/e2e/compare_ddp_slowdown_reference.py
+sed -n '69,95p' megatron-sim-engine/tests/performance/p2p_alignment_suite.py
+```
+
+Exact executed check with constructed inputs:
+
+```bash
+python3 - <<'PY'
+import runpy
+
+compare = runpy.run_path('tests/performance/compare_qwen_nsys_compute_only.py')
+distributed = {'compute_kernel_name_overlap_ms': {'shared_compute': 90.0, 'distributed_only_compute': 10.0}}
+scaling = {'compute_kernel_name_overlap_ms': {'shared_compute': 90.0}}
+shared = compare['_shared_kernel_names']([distributed], [scaling], shared_kernel_source='all')
+dist_shared = compare['_shared_overlap_metric'](distributed, shared, shared_kernel_source='all')
+scale_shared = compare['_shared_overlap_metric'](scaling, shared, shared_kernel_source='all')
+assert shared == {'shared_compute'}
+assert dist_shared == scale_shared == 90.0
+full_dist = sum(distributed['compute_kernel_name_overlap_ms'].values())
+full_scale = sum(scaling['compute_kernel_name_overlap_ms'].values())
+print(f'SYNTHETIC shared-only: actual={dist_shared}, predicted={scale_shared}, error=0.0%')
+print(f'SYNTHETIC full compute: actual={full_dist}, predicted={full_scale}, error={abs(full_scale-full_dist)/full_dist*100:.1f}%')
+rows = [
+    {'rank': 0, 'dist_compute_ms': 10.0, 'scale_compute_ms': 9.0},
+    {'rank': 0, 'dist_compute_ms': 5.0, 'scale_compute_ms': 6.0},
+]
+lines, failed = compare['build_rank_total_summary'](rows, threshold_pct=5.0)
+assert failed == 0
+print('SYNTHETIC total cancellation: ' + lines[-1])
+print('SYNTHETIC component errors: 10.0%, 20.0%')
+print('PASS: existing comparison functions exhibit both synthetic accounting limits; no GPU timings measured')
+PY
+```
+
+| Check | Expected / passing condition | Observed result | Status |
+| --- | --- | --- | --- |
+| Q5 record | Preserve A's eight-GPU total ceiling without approving A-stage resources | Requirements/plan distinguish total concurrent ceiling, smaller allocations, and pending final matrix | PASS, document inspection |
+| Existing compute targets | Identify actual defaults before proposing targets | Qwen Nsight and trace comparators both default to 5% | PASS, source read |
+| Existing DDP reference scope | Determine whether it gates whole-step accuracy | Selected backward/communication summaries; Nsight path retained as metadata; no whole-step threshold in main | PASS, source read |
+| Constructed shared-kernel example | Shared-only view misses the supplied distributed-only compute | Shared actual/predicted 90/90 ms: 0 ms, 0%; full actual/predicted 100/90 ms: 10 ms, 10% | PASS, synthetic behavior reproduced |
+| Constructed component cancellation | Equal totals can hide opposite component errors | Totals actual/predicted 15/15 ms: 0 ms, 0%; components 10/9 and 5/6 ms: each 1 ms, 10%/20% | PASS, synthetic behavior reproduced |
+
+These checks establish analysis behavior on constructed inputs. They do not measure actual fake bias, profiler perturbation, end-to-end accuracy, repeatability, or compatibility. The 5%/10% and 5%/5% Q6 targets are proposals, not achieved results. No implementation, GPU allocation, or test framework was added.
+
+Document checks: `git diff --check` reported no whitespace issues; `git diff --stat` / `git status --short` showed only the five current task records. The inspected requirements/plan diff records Q5 as accepted and Q6 as pending. The original branch remains free of tracked changes, with only `.worktrees/` listed as untracked. Result: PASS.

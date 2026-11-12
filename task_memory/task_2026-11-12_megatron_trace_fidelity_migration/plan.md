@@ -9,12 +9,13 @@
 | 2026-11-12 | Fixed the accepted target at core_v0.20.0 / 685fb8b and split model-family scope from configuration/resource selection. |
 | 2026-11-12 | Limited mandatory acceptance to GPT and Qwen per Q3; Q4 now selects full-size versus smaller real-reference scope. |
 | 2026-11-12 | Applied Q4's B-before-A order and separated the smaller-resource milestone from full-model real validation and final delivery. |
+| 2026-11-12 | Fixed the accepted B-stage ceiling at eight concurrent H800 GPUs across all jobs; retained the pending matrix and accuracy decisions. |
 
 ## Current Scope
 
 The current phase is investigation and the user-requested `grill-with-docs` interview. The later execution steps below are provisional, not an approved experiment matrix. No tickets were requested.
 
-Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during this task. Mandatory families are dense GPT and Qwen3 MoE; DeepSeek is outside this task's acceptance claims. Q4 requires stage B first, then A because of resource constraints. Exact topology and GPU resources remain separate decisions.
+Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during this task. Mandatory families are dense GPT and Qwen3 MoE; DeepSeek is outside this task's acceptance claims. Q4 requires stage B first, then A because of resource constraints. Q5 fixes the B-stage ceiling at eight H800 GPUs concurrently across all task jobs. Exact topology, per-run allocations, and A-stage resources remain to be finalized.
 
 - **Stage B:** GPT-6.7B and smaller Qwen matched real/fake accuracy, justified capture corrections, migration, and GPT-175B/Qwen full fake functional regression. Record verified experience as it is acquired.
 - **Stage A:** matched real/fake accuracy at GPT-175B and Qwen full dimensions after B, with a separately established feasible resource scope. B does not qualify large-model timing or complete the entire task.
@@ -48,6 +49,7 @@ P3 and P5a can advance independently after the relevant interview decisions. The
 - Accepted in Q2: use the fixed stable-release target above; preserve the public-source identity evidence in `upstream_metadata.json` and record runtime provenance separately.
 - Accepted in Q3: run the required acceptance matrix for GPT and Qwen only. Do not claim DeepSeek qualification from their results.
 - Accepted in Q4: verify smaller-model accuracy and full-model fake functionality in B before full-model real accuracy in A. Do not extrapolate B's measured timing accuracy to the larger models.
+- Accepted in Q5: keep total concurrent B-stage GPU allocation at or below eight H800s, using one/four-GPU allocations where sufficient. Coordinate independent work within the total ceiling.
 - Freeze the existing branch at `f43a0510bf2468c615f53e0848041f63c1f74748`; resolve its exact upstream ancestry rather than equating a package version string with a commit.
 - Match workload, topology, precision, kernels, input/routing behavior, warmup, and measurement interval before comparing fake and real runs.
 - Separate recorded compute totals, compute kernel durations, the union of active compute intervals, host/launch gaps, communication/waits, and end-to-end step time where needed to explain the result.
@@ -59,4 +61,4 @@ P3 and P5a can advance independently after the relevant interview decisions. The
 
 ## Preconditions for GPU Work
 
-P2 owns resource decisions and the experiment matrix. Before platform operations, read the required StepMind handbook and applicable skill. Use the personal RJobBackend identity, approved resources, local workspace mount, and cloud artifact placement required by the user. Verify the supplied company image tag/digest and runtime before relying on it. No submission is part of P1.
+P2 owns the experiment matrix and unresolved resource details; the B-stage total ceiling is already accepted in Q5 and does not require repeated approval. Before platform operations, read the required StepMind handbook and applicable skill. Use the personal RJobBackend identity, approved resources, local workspace mount, and cloud artifact placement required by the user. Verify the supplied company image tag/digest and runtime before relying on it. Submissions await the concrete execution plan's shared-understanding step.

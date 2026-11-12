@@ -9,11 +9,12 @@
 | 2026-11-12 | Recorded Q2 acceptance and prepared the model-family decision from existing code and manifests. |
 | 2026-11-12 | Recorded Q3 choice B and prepared Q4 on model-size accuracy coverage. |
 | 2026-11-12 | Recorded Q4's B-before-A sequence; retained A as unfinished scope and moved B-stage resource limits to the next decision. |
+| 2026-11-12 | Recorded Q5's eight-H800 total ceiling and began preparing numerical accuracy acceptance from existing comparison code. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
-- **in-progress — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. B-stage GPU ceiling, topology, criteria, and execution scope are not finalized.
+- **in-progress — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Numerical criteria, exact topology, runtime, and shared understanding remain unresolved.
 - **pending — P3–P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. No GPU job has been submitted.
 
 ## Actions and Evidence
@@ -37,6 +38,9 @@
 17. Resumed from clean worktree HEAD `ca3ac31` and checked the actual requirements/plan/progress against the handoff. Recorded the user's Q4 answer “先b再a（因为资源限制）”. Reason: preserve full-model accuracy as a later requirement while prioritizing a smaller-resource deliverable. Updated the dependency graph and made B-stage GPU limits the next interview decision; no implementation or allocation was started.
 18. Read real/fake parallel-group initialization, expert-gradient DDP wiring, and configurable launch arguments. Ran a CPU-only `python3` heredoc against the existing simulator group initializer: six layouts passed expected group sizes and complete rank partitions; the real/sim rank-generator ASTs matched. Result: eight GPUs can combine pipeline/expert exchange/expert-replica synchronization; four can split those checks across configurations. Runtime, fit, and timing remain unverified. Prepared eight/four-GPU ceiling options in `notes.md` without recording either as accepted.
 19. Applied `check-progress` after Q4 recording and resumption. Result: retained P2 as the frontier, separated P6B from P6A, and kept GPU allocation and numerical criteria unresolved. The next action is the single resource-ceiling question, not additional release/model-family exploration.
+20. Verified the previous documentation commit `e94d928` and a clean worktree. Recorded Q5 answer “a”: eight concurrent H800 GPUs across all B-stage jobs, allocating fewer where sufficient. This resolves the ceiling only; A-stage resources and the final experiment matrix remain open.
+21. Located existing Qwen Nsight/trace comparison and command/kernel breakdown tools. Inspected thresholds, kernel selection, reductions, and DDP report scope. Ran two CPU-only synthetic cases through existing functions: shared-only filtering hid a constructed 10% full-compute difference, and a constructed 0% total hid 10%/20% component errors. Reason: propose acceptance that measures the user's full compute target and reuses existing tools. No measured runtime bias or implementation fix is claimed.
+22. Refreshed `check-progress` after Q5: eight GPUs is accepted, Q6 remains a proposal, and exact metric accounting/repeats still belong to P2. Kept the next action at one numerical-target question; did not run the old performance scripts as if their outputs already satisfied Q1.
 
 ## Investigation Command Issues
 
@@ -47,7 +51,7 @@
 
 ## Next Actions
 
-1. Ask Q5 for the B-stage concurrent GPU ceiling using the eight/four-GPU candidates in notes; wait for the user's answer and record it.
+1. Ask Q6 on numerical compute/step accuracy targets using the prepared options in notes; wait for and record the user's answer.
 2. Continue the one-at-a-time interview with topology, accuracy, and resource decisions, using further investigation where facts are missing.
 3. After shared understanding, execute the approved measurement and migration plan and commit each verified step.
 
@@ -58,7 +62,7 @@
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 源码、既有报告、上游元数据已记录；新 worktree 已建立。 |
-| P2 逐项访谈 | TODO | Q1–Q4 已记录；下一项是 B 阶段的 GPU 上限。 |
+| P2 逐项访谈 | TODO | Q1–Q5 已记录；下一项是 compute 与整步的数值误差目标。 |
 | P3 旧实现测量和 RCA | TODO | 实验口径与资源范围待 P2 明确。 |
 | P4 修正已证实问题 | TODO | 尚无新测量，不能断言需要修改。 |
 | P5a 目标兼容性分析 | TODO | 稳定版目标及 GPT/Qwen 范围已固定；执行配置仍待确定。 |
@@ -70,19 +74,19 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** Q3 检查点至 Q4 决策记录和 Q5 资源调查｜**当前前沿：** P2
+**检测窗口：** Q4 检查点至 Q5 记录和 Q6 验收调查｜**当前前沿：** P2
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用现有纯 Python 分组函数进行一次检查；未增加测试框架。 |
-| D2 细节反复重试 | CLEAR | 分组检查一次通过；没有配置试错或环境修补。 |
-| D3 支线问题修补 | CLEAR | 检查范围限于资源候选所需的拓扑和专家梯度路径。 |
+| D1 工具打磨 | CLEAR | 复用已有比较函数验证两个验收反例；没有扩展框架或实现新分析器。 |
+| D2 细节反复重试 | CLEAR | 合成检查一次通过；没有反复更换阈值或运行参数。 |
+| D3 支线问题修补 | CLEAR | 调查限于完整 compute 与整步验收；未修复发现的历史工具行为。 |
 | D4 可并行任务停滞 | CLEAR | 独立源码读取已并发；B 后 A 为用户明确的资源约束。 |
 | D5 超范围镀金 | CLEAR | 仅更新任务记录，没有扩展实现或提交 GPU 作业。 |
-| D6 分析空转 | CLEAR | Q4 已变为接受；新增检查区分了 4/8 卡可覆盖的通信组合，直接支持 Q5。 |
-| D7 路线违背 | CLEAR | 保留 A 阶段目标，未把 B 误记为任务结束，未提前启动实现。 |
+| D6 分析空转 | CLEAR | Q5 已接受；发现的现有工具及合成检查直接限定 Q6 的判据，随后提出单个问题。 |
+| D7 路线违背 | CLEAR | 保留 A 目标和 8 卡总上限，未把阈值建议或合成数值写成真实结果。 |
 
-**文档检查：** S1–S6 均未发现明显缺陷。Q4 已同步 requirements/plan；P3–P7 保持暂定，资源与可判定验收标准由 P2 负责，未将未知资源写成已满足的前置条件。
+**文档检查：** S1–S6 均未发现明显缺陷。Q5 已同步 requirements/plan；P2 仍负责数值目标、计时口径和重复性，不能把历史工具默认值当作已接受的验收标准。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -92,11 +96,11 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P2：提交 Q4 决策及 Q5 分组证据，提出单个资源问题 → 完成标志：B 阶段 GPU 上限获得实际回答并写入 requirements.md。
+1. P2：提交 Q5 决策及 Q6 判据证据，提出单个精度目标问题 → 完成标志：数值误差目标获得实际回答并写入 requirements.md。
 2. P2：继续逐项决定并行配置、实验矩阵和验收标准 → 完成标志：具体执行计划达成共同理解。
 
 ## 4. 最值得关注的 3 点
 
 1. Q1 已明确采用真实多卡计算作为参考，但尚无新测量，不能给出偏差百分比或 RCA 结论。
 2. 先 B 后 A 已明确；B 完成后仍不能宣称 GPT-175B 或 Qwen full 的真实精度通过。
-3. 4 卡可拆分覆盖 Qwen 的相关通信，8 卡允许部分组合同时存在；CPU 分组成功不能证明运行或显存可行。
+3. 现有比较工具可复用，但共享 kernel 筛选及仅看总量会隐藏构造出的差异；真实测量仍未开始。

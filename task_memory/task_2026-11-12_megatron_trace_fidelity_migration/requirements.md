@@ -9,6 +9,7 @@
 | 2026-11-12 | Recorded Q2 choice A: pin the latest stable release core_v0.20.0; separated model-family selection from model size and topology decisions. |
 | 2026-11-12 | Recorded Q3 choice B: mandatory dense GPT and Qwen3 MoE only; prepared the full-size real-reference decision. |
 | 2026-11-12 | Recorded Q4: complete the smaller-resource B stage before full-model real-reference stage A; retain both in final scope. |
+| 2026-11-12 | Recorded Q5 choice A: at most eight H800 GPUs concurrently across all B-stage jobs, with smaller allocations when sufficient. |
 
 ## [Original Request]
 
@@ -87,7 +88,21 @@ The answer sets the execution order rather than removing the full-model goal:
 1. **Stage B first:** establish matched real/fake accuracy on GPT-6.7B and the existing smaller Qwen configuration; run GPT-175B and Qwen full fake workflows as functional regressions. Complete the migration and B-stage validation before proceeding to A.
 2. **Stage A afterward:** establish matched real/fake accuracy at GPT-175B and Qwen full model dimensions on feasible, matching topologies when resources permit. The original 1024/256 logical-rank layouts are not a requirement for physical allocations.
 
-B-stage success does not establish full-model timing accuracy or complete the whole task. The resource constraint does not specify a GPU count, GPU-hour budget, or available allocation; these remain unresolved.
+B-stage success does not establish full-model timing accuracy or complete the whole task. At Q4, the resource constraint did not specify a GPU count, GPU-hour budget, or available allocation. Q5 resolves the B-stage concurrent GPU ceiling below.
+
+## [Original Request] Q5 Answer
+
+```text
+a
+```
+
+The answer selects the recommended eight-GPU ceiling:
+
+- Stage B may occupy at most **eight H800 GPUs concurrently in total across this task's jobs**, including capture, reference, and other GPU work. This is not eight GPUs per job.
+- Request only the GPUs a run needs; single-GPU capture and four-GPU reference runs do not require an eight-GPU allocation.
+- The ceiling permits an eight-GPU Qwen configuration that combines pipeline communication, expert exchange, and expert-replica gradient synchronization. The exact acceptance matrix remains to be finalized.
+- Carry this resource decision forward without asking for the same ceiling again. It does not specify a GPU-hour budget, establish currently available quota, or authorize a larger A-stage allocation.
+- Implementation and submissions still follow the invoked interview's shared-understanding step. No GPU job has been submitted.
 
 ## Explicit Decisions and Current Authority
 
@@ -98,9 +113,10 @@ B-stage success does not establish full-model timing accuracy or complete the wh
 - Q2 accepted: migrate to `core_v0.20.0` at `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, validate it, and derive reusable skills from observed migration experience. Keep the target fixed during this task.
 - Q3 accepted: mandatory model families are dense GPT and Qwen3 MoE. Exclude DeepSeek from this task's acceptance claims.
 - Q4 accepted: complete B-stage smaller-model accuracy and full-model fake functional validation first, then A-stage full-model real/fake accuracy. Keep A in the final scope; select resources separately.
+- Q5 accepted: all B-stage jobs together may use at most eight H800 GPUs concurrently; request fewer where sufficient. A-stage resources remain separate.
 - Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The exact company image tag/digest remains unverified.
 - During the invoked interview, investigation and documentation may proceed; implementation awaits shared understanding as required by `grilling`.
-- GPU configuration and resource scope remain interview decisions. No GPU job has been submitted.
+- The B-stage GPU ceiling is fixed; exact configurations, acceptance criteria, runtime prerequisites, and shared understanding remain interview decisions. No GPU job has been submitted.
 
 ## Interview Queue
 
@@ -110,9 +126,9 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 2. **Q2, accepted:** Latest stable release `core_v0.20.0`, exact commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed for this task.
 3. **Q3, accepted:** Dense GPT and Qwen3 MoE are mandatory; DeepSeek is outside this task's acceptance claims.
 4. **Q4, accepted:** B first because of resource limits, then A. Smaller-model real/fake accuracy plus full-model fake functionality is the first milestone; full-model real/fake accuracy remains required afterward.
-5. **Q5, pending:** B-stage GPU resource ceiling. Ground the recommendation in the existing four-GPU GPT reference, configurable Qwen entry point, and actual TP/PP/DP/EP group constraints; do not interpret the stated 128-GPU cluster capacity as this task's budget.
-6. **Pending:** Parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
-7. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
+5. **Q5, accepted:** At most eight H800 GPUs concurrently across all B-stage jobs; allocate fewer where sufficient. This does not approve a larger A-stage allocation or substitute for quota inspection.
+6. **Q6, pending:** Numerical acceptance targets for compute fidelity and end-to-end step time, grounded in the existing comparison tools while keeping their coverage limits explicit.
+7. **Pending:** Parallel configurations, representative-rank coverage, semantic equivalence of inputs/routing/kernels/optimizer/schedules, repeatability, profiling perturbation, and overlap treatment.
 8. **Pending:** Exact image/runtime prerequisites and experiment resource cost, based on the B-stage ceiling and a concrete matrix. Determine A-stage allocation separately when resources permit.
 9. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
 10. **Pending:** Shared understanding and approval of the concrete execution plan.

@@ -9,6 +9,7 @@
 | 2026-11-12 | Recorded Q2 acceptance and inspected existing model implementations and evidence for Q3. |
 | 2026-11-12 | Recorded Q3 acceptance and inspected model-size/reference options for Q4. |
 | 2026-11-12 | Recorded Q4's B-before-A sequence and verified parallel-group layouts to prepare the B-stage GPU ceiling decision. |
+| 2026-11-12 | Recorded Q5's accepted eight-H800 ceiling and inspected existing compute/step comparisons for Q6. |
 
 ## Baseline
 
@@ -185,4 +186,36 @@ The following layouts passed CPU-only checks through the existing `sim_initializ
 
 **Eliminated candidates:** one/two GPUs do not retain the existing four-GPU dense reference and would require a different comparison layout; sixteen or more can combine further parallel dimensions but are not necessary for the current B-stage proposal under the stated resource constraint. These are proposal choices, not hardware capability claims.
 
-The extra check that could have changed the recommendation was whether four GPUs could also exercise cross-rank expert-gradient synchronization. They can with PP=1, so four GPUs remain a legitimate option; do not claim eight is the minimum for all MoE validation. No quota, image runtime, memory fit, or actual communication was tested. The code-backed group check and its exact command are recorded in the initial investigation test report.
+The extra check that could have changed the recommendation was whether four GPUs could also exercise cross-rank expert-gradient synchronization. They can with PP=1, so four GPUs remained a legitimate option; do not claim eight is the minimum for all MoE validation. No quota, image runtime, memory fit, or actual communication was tested. The code-backed group check and its exact command are recorded in the initial investigation test report.
+
+**Q5 outcome:** the user answered “a”, accepting at most eight H800 GPUs concurrently across all B-stage jobs, with smaller allocations where sufficient. This ceiling is a recorded user decision; it does not establish available quota, a GPU-hour budget, A-stage resources, or the complete experiment matrix.
+
+## Q6: Numerical Accuracy Targets
+
+Further scoped discovery found existing compute-analysis tools beyond the DDP workflow identified initially. Reuse these components where their measured quantities fit the final contract; their current defaults are not the contract.
+
+| Inspected component | Observed behavior | Relevance and limit |
+| --- | --- | --- |
+| `tests/performance/compare_qwen_nsys_compute_only.py:318` | Default error threshold is 5%; compares forward/backward/optimizer, supports rank totals and repeated-run summaries. | Concrete existing compute target and reporting machinery; does not prove any current workload passes. |
+| Same file, `:330`, `:362`, `:246` | Distributed samples default to trimmed mean, scaling samples to median; kernel scope defaults to shared names; rank total sums already-reduced rows. | Complete-step totals require matched samples and actual occurrence counts. Shared-only results and sums of reduced rows cannot alone qualify all computation. Existing `--kernel-scope=all` is available. |
+| `tests/performance/analyze_nsys_cmd_kernel_breakdown.py:371` | Emits per-command wall time, kernel sums, all-stream unions, primary-stream unions, phase windows, and stream counts. | Reusable independent GPU execution evidence. Its `classify_kernel_name` currently identifies communication by `nccl` in a name; remaining communication-side kernels and phase attribution need inspection. |
+| `tests/performance/compare_qwen_trace_comp.py:179`, `:436` | Defaults to 5%, derives compute by subtracting communication sub-operation durations, and exposes communication scaling factors. | Useful reported-timer diagnostic. Overlapping intervals cannot be treated as additive without evidence; arbitrary communication scaling is outside the accepted RCA approach. |
+| `tests/e2e/compare_ddp_slowdown_reference.py:167`, `:314` | Compares a selected backward command and DDP launch/finish/wait fields. Nsight path is recorded but not used to derive those durations; main returns success after report writing. | Existing DDP report is not a full-step accuracy gate or an independent compute oracle. |
+| `megatron-sim-engine/tests/performance/p2p_alignment_suite.py:84` | Defaults to a maximum 10% error criterion for P2P calibration/closure. | An existing communication-specific threshold, not a repository-wide end-to-end contract. |
+
+Two CPU-only synthetic checks using the existing Qwen comparison functions confirmed why a total or shared-only metric cannot stand alone:
+
+1. With distributed compute 100 ms (90 ms shared, 10 ms distributed-only) and scaling compute 90 ms, shared-only comparison reports 0% while all compute differs by 10%.
+2. With two components of 10/5 ms in the reference and 9/6 ms in the prediction, the rank-total summary passes at 0%, while component errors are 10% and 20%.
+
+These are constructed accounting examples, not measured Megatron discrepancies. Exact commands and output are in the investigation test report.
+
+**Common proposed acceptance structure:** apply error bounds separately to each required case and representative rank, using matched measurement intervals. Gate both total compute and its forward/backward/optimizer totals to prevent cancellation. Compare simulated whole-step time against the real whole-step reference separately. Report absolute milliseconds and `abs(predicted - actual) / abs(actual)` for nonzero references; relative error is undefined at zero. Missing required work, incomplete kernel coverage, unmatched configurations, or unresolved measurement uncertainty cannot count as a timing pass. Stable repeat aggregation and the exact compute-time accounting remain to be finalized before execution.
+
+**Recommended option A:** total compute and each forward/backward/optimizer total at most 5% relative error; end-to-end step at most 10%. The 5% compute bound reuses the existing compute tools' target. The 10% step bound is a proposed engineering target for the combined compute, communication, scheduling, and overlap result, not a measured guarantee or an automatic consequence of the P2P threshold. This gives capture fidelity a stricter target while bounding the complete simulation.
+
+**Viable option B:** keep the same 5% compute requirements and require end-to-end step at most 5%. This demands closer combined agreement from the existing communication/slowdown/scheduling paths. It may require additional in-scope diagnosis and measurements; no GPU-hour estimate is justified before a baseline. It is a stricter target, not known to be feasible from the current evidence.
+
+Both options reuse existing analysis and preserve RCA obligations for every failed dimension. Neither authorizes rescaling results, filtering away missing compute, loosening bounds after a failure, or calling a noisy/unqualified reference a pass. The final agreed targets will gate corrected/migrated results; baseline failures are evidence to diagnose rather than a reason to conceal the original measurements.
+
+**Eliminated candidates:** a total-only or cross-rank-median-only pass can hide the demonstrated component/rank discrepancies; shared-kernel-only acceptance can omit real work; applying P2P's 10% directly to all compute changes the existing compute target without a task-specific reason; a 1% target lacks repeatability evidence at this stage. The extra lookup before this proposal was the existing Qwen kernel-based comparator and its defaults; this avoided designing a duplicate analyzer or mistaking the DDP backward report for whole-step validation. Q6 has not been answered.
