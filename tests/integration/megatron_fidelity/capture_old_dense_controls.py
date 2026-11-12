@@ -31,7 +31,7 @@ def main():
     from megatron.profiler.cmd import CMD
     from megatron.core.enums import ModelType
 
-    report = {"scope": "Complete-step fake controls; native optimizer-state identity is not qualified.",
+    report = {"scope": "Complete-step fake timing; strict native input qualification is reported separately.",
               "python": sys.version, "torch": torch.__version__, "source": str(root),
               "source_sha256": {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                   for name in ("megatron/training/training.py", "megatron/profiler/utils.py",
@@ -52,12 +52,13 @@ def main():
             current = {"ordinal": len(report["samples"]), "measured": bool(resolved.simu_start),
                        "iteration": resolved.iteration, "current_iter": resolved.current_iter,
                        "commands": [], "forward_count": 0, "backward_count": 0,
-                       "finalization_count": 0,
+                       "finalization_count": 0, "optimizer_count": 0,
                        "trace_start_index": len(resolved.stage_operations_trace.get(
                            resolved.fake_current_rank_id, []))}
             report["samples"].append(current)
-            sample_range = torch.cuda.nvtx.range_start("dense_fake_sample|rank=" + str(resolved.fake_current_rank_id)
-                                      + "|sample=" + str(current["ordinal"]))
+            if resolved.trace_kernel_ground_truth:
+                sample_range = torch.cuda.nvtx.range_start("dense_fake_sample|rank=" + str(resolved.fake_current_rank_id)
+                                          + "|sample=" + str(current["ordinal"]))
             started = time.perf_counter()
         current["forward_count"] += 1
         return original_forward(*args, **kwargs)
@@ -109,10 +110,12 @@ def main():
         def step(*args, **kwargs):
             result = original_step(*args, **kwargs)
             if current is not None:
+                current["optimizer_count"] += 1
                 success, norm, zeros = result
                 value = None if norm is None else float(norm)
                 current["optimizer"] = {"update_successful": bool(success),
-                    "grad_norm": value if value is None or math.isfinite(value) else str(value)}
+                    "grad_norm": value if value is None or math.isfinite(value) else str(value),
+                    "grad_norm_finite": value is not None and math.isfinite(value)}
             return result
 
         @wraps(original_zero)
@@ -122,7 +125,8 @@ def main():
             if current is not None:
                 torch.cuda.synchronize()
                 current["wall_ms"] = (time.perf_counter() - started) * 1000
-                torch.cuda.nvtx.range_end(sample_range)
+                if sample_range is not None:
+                    torch.cuda.nvtx.range_end(sample_range)
                 resolved = get_args()
                 records = resolved.stage_operations_trace.get(resolved.fake_current_rank_id, [])
                 current["trace_records"] = records[current["trace_start_index"]:]

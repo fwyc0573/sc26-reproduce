@@ -12,6 +12,7 @@ from dense_reduction_replay import DenseReductionReplay
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-reduction-input-directory", type=Path, required=True)
+    parser.add_argument("--timing-controls", action="store_true")
     options, remaining = parser.parse_known_args()
     options.native_reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     root = Path(__file__).resolve().parents[3]
@@ -26,7 +27,10 @@ def main():
     from megatron.profiler.parallel_group_manager import ParallelGroupManager
     from megatron.profiler.rank_manager import RankManager
     from megatron.training.utils import unwrap_model
-    import audit_old_dense_work as audit
+    if options.timing_controls:
+        import capture_old_dense_controls as capture
+    else:
+        import audit_old_dense_work as capture
 
     active = None
     step = 0
@@ -106,15 +110,16 @@ def main():
     CMD.no_trace_update = no_trace_update
     torch.distributed.all_reduce = all_reduce
     training.setup_model_and_optimizer = setup
-    sys.argv = [str(Path(audit.__file__)), *remaining]
+    sys.argv = [str(Path(capture.__file__)), *remaining]
     completed = False
     try:
-        audit.main()
+        capture.main()
         completed = True
     finally:
-        output_directory = Path(remaining[remaining.index("--output-directory") + 1])
+        output_directory = (Path(remaining[remaining.index("--output") + 1]).parent if options.timing_controls
+                            else Path(remaining[remaining.index("--output-directory") + 1]))
         output_directory.mkdir(parents=True, exist_ok=True)
-        report = {"scope": "Strict reduction replay and numerical state; not timing acceptance.",
+        report = {"scope": "Strict reduction replay; complete timing qualification is reported separately.",
                   "completed": completed, "steps": results,
                   "native_operands": str(options.native_reduction_input_directory)}
         (output_directory / "reduction_replay.json").write_text(json.dumps(report, indent=2) + "\n")
