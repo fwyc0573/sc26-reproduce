@@ -1,0 +1,354 @@
+[
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=0|sample=0",
+        "host_ms": 20645.503845,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 106.099567,
+          "active_ms": 106.099567
+        },
+        "kernel_count": 2218,
+        "unknown_by_op": {
+          "None": 2218
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 106.099567,
+            "active_ms": 106.099567
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=0|sample=1",
+        "host_ms": 135.308376,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 96.659758,
+          "active_ms": 96.659758
+        },
+        "kernel_count": 1795,
+        "unknown_by_op": {
+          "forward_step": 276,
+          "None": 626,
+          "optimizer_step": 893
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 17.301178,
+            "active_ms": 17.301178
+          },
+          "forward_step": {
+            "kernel_ms": 5.140833,
+            "active_ms": 5.140833
+          },
+          "optimizer_step": {
+            "kernel_ms": 74.217747,
+            "active_ms": 74.217747
+          }
+        },
+        "outlives_cmd_count": 187,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 0
+  },
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=1|sample=0",
+        "host_ms": 1963.569015,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 106.111455,
+          "active_ms": 106.111455
+        },
+        "kernel_count": 2218,
+        "unknown_by_op": {
+          "None": 2218
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 106.111455,
+            "active_ms": 106.111455
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=1|sample=1",
+        "host_ms": 155.554428,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 96.49996,
+          "active_ms": 96.49996
+        },
+        "kernel_count": 1795,
+        "unknown_by_op": {
+          "forward_step": 276,
+          "None": 626,
+          "optimizer_step": 893
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 17.274838,
+            "active_ms": 17.274838
+          },
+          "forward_step": {
+            "kernel_ms": 5.110761,
+            "active_ms": 5.110761
+          },
+          "optimizer_step": {
+            "kernel_ms": 74.114361,
+            "active_ms": 74.114361
+          }
+        },
+        "outlives_cmd_count": 186,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 1
+  },
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=2|sample=0",
+        "host_ms": 2091.125359,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 95.252242,
+          "active_ms": 95.252242
+        },
+        "kernel_count": 2070,
+        "unknown_by_op": {
+          "None": 2070
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 95.252242,
+            "active_ms": 95.252242
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=2|sample=1",
+        "host_ms": 133.839899,
+        "compute": {
+          "kernel_ms": 0.003456,
+          "active_ms": 0.003456
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {
+          "backward_step": {
+            "kernel_ms": 0.003456,
+            "active_ms": 0.003456
+          }
+        },
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 86.020687,
+          "active_ms": 86.020687
+        },
+        "kernel_count": 1645,
+        "unknown_by_op": {
+          "forward_step": 290,
+          "loss_func": 7,
+          "None": 630,
+          "optimizer_step": 716
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 17.018465,
+            "active_ms": 17.018465
+          },
+          "backward_step": {
+            "kernel_ms": 0.003456,
+            "active_ms": 0.003456
+          },
+          "forward_step": {
+            "kernel_ms": 5.514909,
+            "active_ms": 5.514909
+          },
+          "loss_func": {
+            "kernel_ms": 0.013345,
+            "active_ms": 0.013345
+          },
+          "optimizer_step": {
+            "kernel_ms": 63.470512,
+            "active_ms": 63.470512
+          }
+        },
+        "outlives_cmd_count": 63,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 2
+  },
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=3|sample=0",
+        "host_ms": 2078.531826,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 95.240124,
+          "active_ms": 95.240124
+        },
+        "kernel_count": 2070,
+        "unknown_by_op": {
+          "None": 2070
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 95.240124,
+            "active_ms": 95.240124
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=3|sample=1",
+        "host_ms": 138.044817,
+        "compute": {
+          "kernel_ms": 0.003456,
+          "active_ms": 0.003456
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {
+          "backward_step": {
+            "kernel_ms": 0.003456,
+            "active_ms": 0.003456
+          }
+        },
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 86.020899,
+          "active_ms": 86.020899
+        },
+        "kernel_count": 1645,
+        "unknown_by_op": {
+          "forward_step": 290,
+          "loss_func": 7,
+          "None": 630,
+          "optimizer_step": 716
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 16.976352,
+            "active_ms": 16.976352
+          },
+          "backward_step": {
+            "kernel_ms": 0.003456,
+            "active_ms": 0.003456
+          },
+          "forward_step": {
+            "kernel_ms": 5.522441,
+            "active_ms": 5.522441
+          },
+          "loss_func": {
+            "kernel_ms": 0.013441,
+            "active_ms": 0.013441
+          },
+          "optimizer_step": {
+            "kernel_ms": 63.505209,
+            "active_ms": 63.505209
+          }
+        },
+        "outlives_cmd_count": 63,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 3
+  }
+]

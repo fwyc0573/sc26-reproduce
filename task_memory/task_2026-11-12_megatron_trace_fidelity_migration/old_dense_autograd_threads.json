@@ -1,0 +1,57 @@
+{
+  "step_tid": 281477375852687,
+  "launch_threads": [
+    [
+      281477375852687,
+      1175,
+      83.411654,
+      29953973575,
+      30075450174
+    ],
+    [
+      281477375853092,
+      620,
+      13.248104,
+      29987259354,
+      30007914952
+    ]
+  ],
+  "cmd_ranges": [
+    {
+      "start_ms": 0.113843,
+      "end_ms": 0.617289,
+      "tid": 281477375852687,
+      "label": "cmd_trace|rank=0|op=get_batch|state=warmup|stage=0|batch=0|iter=1|cmd_uid=cmd-e57ba7fe8fc4"
+    },
+    {
+      "start_ms": 0.126573,
+      "end_ms": 0.613233,
+      "tid": 281477375852687,
+      "label": "cmd_trace|rank=0|op=get_batch|state=warmup|stage=0|batch=0|iter=1|cmd_uid=cmd-e57ba7fe8fc4|phase=comm"
+    },
+    {
+      "start_ms": 0.667261,
+      "end_ms": 21.69712,
+      "tid": 281477375852687,
+      "label": "cmd_trace|rank=0|op=forward_step|state=warmup|stage=0|batch=0|iter=1|cmd_uid=cmd-033d33b76e21"
+    },
+    {
+      "start_ms": 33.722518,
+      "end_ms": 54.790154,
+      "tid": 281477375852687,
+      "label": "cmd_trace|rank=0|op=backward_step|state=cooldown|stage=0|batch=0|iter=1|cmd_uid=cmd-aacf40a5cd16"
+    },
+    {
+      "start_ms": 33.743789,
+      "end_ms": 54.776047,
+      "tid": 281477375852687,
+      "label": "cmd_trace|rank=0|op=backward_step|state=cooldown|stage=0|batch=0|iter=1|cmd_uid=cmd-aacf40a5cd16|phase=compute"
+    },
+    {
+      "start_ms": 55.310887,
+      "end_ms": 121.69026,
+      "tid": 281477375852687,
+      "label": "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=1|cmd_uid=cmd-679ed63466d5"
+    }
+  ]
+}

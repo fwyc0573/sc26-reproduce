@@ -1,0 +1,34 @@
+[
+  {
+    "rank": 0,
+    "wall_ms": 135.30164118856192,
+    "optimizer": {
+      "update_successful": true,
+      "grad_norm": 1203.987074266165
+    }
+  },
+  {
+    "rank": 1,
+    "wall_ms": 155.54566401988268,
+    "optimizer": {
+      "update_successful": true,
+      "grad_norm": 1175.3775457273293
+    }
+  },
+  {
+    "rank": 2,
+    "wall_ms": 133.83214827626944,
+    "optimizer": {
+      "update_successful": true,
+      "grad_norm": 0.0
+    }
+  },
+  {
+    "rank": 3,
+    "wall_ms": 138.03715258836746,
+    "optimizer": {
+      "update_successful": true,
+      "grad_norm": 0.0
+    }
+  }
+]

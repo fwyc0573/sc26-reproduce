@@ -1,0 +1,224 @@
+[
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=0|sample=0",
+        "host_ms": 2066.843018,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 106.129217,
+          "active_ms": 106.129217
+        },
+        "kernel_count": 2218,
+        "unknown_by_op": {
+          "None": 2218
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 106.129217,
+            "active_ms": 106.129217
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=0|sample=1",
+        "host_ms": 37.83643,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 5.140625,
+          "active_ms": 5.140625
+        },
+        "kernel_count": 276,
+        "unknown_by_op": {
+          "forward_step": 276
+        },
+        "by_parent_op": {
+          "forward_step": {
+            "kernel_ms": 5.140625,
+            "active_ms": 5.140625
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 0
+  },
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=1|sample=0",
+        "host_ms": 2119.562641,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 106.293421,
+          "active_ms": 106.293421
+        },
+        "kernel_count": 2218,
+        "unknown_by_op": {
+          "None": 2218
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 106.293421,
+            "active_ms": 106.293421
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=1|sample=1",
+        "host_ms": 37.738304,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 5.136621,
+          "active_ms": 5.136621
+        },
+        "kernel_count": 276,
+        "unknown_by_op": {
+          "forward_step": 276
+        },
+        "by_parent_op": {
+          "forward_step": {
+            "kernel_ms": 5.136621,
+            "active_ms": 5.136621
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 1
+  },
+  {
+    "steps": [
+      {
+        "label": "dense_fake_sample|rank=2|sample=0",
+        "host_ms": 2142.116983,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 95.403602,
+          "active_ms": 95.403602
+        },
+        "kernel_count": 2070,
+        "unknown_by_op": {
+          "None": 2070
+        },
+        "by_parent_op": {
+          "None": {
+            "kernel_ms": 95.403602,
+            "active_ms": 95.403602
+          }
+        },
+        "outlives_cmd_count": 0,
+        "streams": [
+          7
+        ]
+      },
+      {
+        "label": "dense_fake_sample|rank=2|sample=1",
+        "host_ms": 25.566132,
+        "compute": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "communication": {
+          "kernel_ms": 0.0,
+          "active_ms": 0.0
+        },
+        "phases": {},
+        "qualified": false,
+        "all_launched_kernels": {
+          "kernel_ms": 5.542452,
+          "active_ms": 5.542452
+        },
+        "kernel_count": 297,
+        "unknown_by_op": {
+          "forward_step": 290,
+          "loss_func": 7
+        },
+        "by_parent_op": {
+          "forward_step": {
+            "kernel_ms": 5.528788,
+            "active_ms": 5.528788
+          },
+          "loss_func": {
+            "kernel_ms": 0.013664,
+            "active_ms": 0.013664
+          }
+        },
+        "outlives_cmd_count": 1,
+        "streams": [
+          7
+        ]
+      }
+    ],
+    "orphan_correlations": [],
+    "qualified": false,
+    "rank": 2
+  },
+  {
+    "rank": 3,
+    "error": "unable to open database file"
+  }
+]

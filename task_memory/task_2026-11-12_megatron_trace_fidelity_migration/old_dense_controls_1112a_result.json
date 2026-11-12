@@ -1,0 +1,350 @@
+{
+  "scope": "Original one-warmup/one-measured sampling; no matched native or formal accuracy. Nsight sample marker failed coverage.",
+  "job": "exp-1112-195840-687430",
+  "ranks": [
+    {
+      "rank": 0,
+      "off": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 21364.680017810315,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1174.0912975573917
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 140.55656408891082,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1203.987074266165
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ],
+      "on": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 1960.8895452693105,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1174.0912975573917
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 132.71887693554163,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1203.987074266165
+          },
+          "cmd_ms": {
+            "get_batch": 0.43,
+            "forward_step": 18.33,
+            "backward_step": 15.93,
+            "optimizer_step": 75.02
+          },
+          "cmd_sub_operation_count": {
+            "get_batch": 0,
+            "forward_step": 0,
+            "backward_step": 0,
+            "optimizer_step": 0
+          }
+        }
+      ],
+      "nvtx": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 2066.8229442089796,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1174.0912975573917
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 141.90223580226302,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1203.987074266165
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "off": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 1971.6090941801667,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1182.8972377176303
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 134.26584424450994,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1175.3775457273293
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ],
+      "on": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 1939.0388228930533,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1182.8972377176303
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 133.63779801875353,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1175.3775457273293
+          },
+          "cmd_ms": {
+            "get_batch": 0.45,
+            "forward_step": 17.43,
+            "backward_step": 15.82,
+            "optimizer_step": 75.05
+          },
+          "cmd_sub_operation_count": {
+            "get_batch": 0,
+            "forward_step": 0,
+            "backward_step": 0,
+            "optimizer_step": 0
+          }
+        }
+      ],
+      "nvtx": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 2119.541588705033,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1182.8972377176303
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 142.02486397698522,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1175.3775457273293
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "off": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 1953.5058019682765,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 120.0295421294868,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ],
+      "on": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 1958.6633192375302,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 121.7148769646883,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {
+            "get_batch": 0.44,
+            "forward_step": 18.92,
+            "loss_func": 0.37,
+            "backward_step": 15.41,
+            "optimizer_step": 65.11
+          },
+          "cmd_sub_operation_count": {
+            "get_batch": 0,
+            "forward_step": 0,
+            "loss_func": 1,
+            "backward_step": 0,
+            "optimizer_step": 0
+          }
+        }
+      ],
+      "nvtx": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 2142.0978950336576,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 141.20532805100083,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "off": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 1967.2892191447318,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 134.14365332573652,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ],
+      "on": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 2038.473101798445,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 129.84988512471318,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {
+            "get_batch": 0.42,
+            "forward_step": 17.91,
+            "loss_func": 0.38,
+            "backward_step": 16.01,
+            "optimizer_step": 65.46
+          },
+          "cmd_sub_operation_count": {
+            "get_batch": 0,
+            "forward_step": 0,
+            "loss_func": 1,
+            "backward_step": 0,
+            "optimizer_step": 0
+          }
+        }
+      ],
+      "nvtx": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "wall_ms": 2217.733304016292,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        },
+        {
+          "ordinal": 1,
+          "measured": true,
+          "wall_ms": 146.52816113084555,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0
+          },
+          "cmd_ms": {},
+          "cmd_sub_operation_count": {}
+        }
+      ]
+    }
+  ]
+}
