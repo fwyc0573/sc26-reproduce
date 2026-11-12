@@ -730,3 +730,6 @@
 1. 新分析器unknown不等于现有CMD未记录F/B；scope修正先解决独立验证覆盖。
 2. 跨metric、跨observation mode差值不能直接称为matched fake/native误差。
 3. 原inputs与两个launcher继续运行；正式比较、迁移、A及skills仍未完成。
+
+
+- Automated continuation: native input capture Succeeded/released and60rank-steps/240collectives qualified. Applied the inspected native scope patch; affected CPU checks PASS. Fresh4GPU native controls precede0GPU analysis and1GPU formal fake. Source/application/test details: test_report_2026-11-13_native_scope_correction.md. Timing acceptance remains unfinished.

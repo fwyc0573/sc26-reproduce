@@ -275,7 +275,7 @@ def forward_step(data_iterator, model: GPTModel):
     )
     # token = current_cmd_var.set(cmd)
     CMD.set_current_cmd(cmd)
-    with cmd:
+    with cmd, cmd.phase_range("compute"):
         nvtx.range_push("model_fwd_step")
         # with stimer:
         # start_event = torch.cuda.Event(enable_timing=True)

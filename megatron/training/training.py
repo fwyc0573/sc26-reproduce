@@ -1165,10 +1165,23 @@ def train_step(forward_step_func, data_iterator,
     args = get_args()
     timers = get_timers()
 
-    # Set grad to zero.
-    for model_chunk in model:
-        model_chunk.zero_grad_buffer()
-    optimizer.zero_grad()
+    zero_grad_cmd = CMD(
+        rank_id=args.simu_rank,
+        mg_state=args.simu_state,
+        name_cmd="optimizer_step",
+        use_cuda=True,
+        stage_operations_trace_dict=args.stage_operations_trace,
+        micro_batch_ids_dict=args.simu_micro_batch_ids,
+        stage_id=args.simu_stage_id,
+        simu_start=args.simu_start,
+        trace_start=args.trace_start,
+        current_iter=args.current_iter,
+        args=args,
+    )
+    with zero_grad_cmd.phase_range("compute", extra_tags={"optimizer_phase": "zero_grad"}):
+        for model_chunk in model:
+            model_chunk.zero_grad_buffer()
+        optimizer.zero_grad()
 
 
     if memory_tracker is not None:

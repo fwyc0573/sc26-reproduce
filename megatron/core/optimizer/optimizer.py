@@ -3,6 +3,7 @@
 """Megatron optimizer."""
 
 import math
+from contextlib import nullcontext
 from abc import ABC, abstractmethod
 from itertools import chain
 from logging import getLogger
@@ -11,6 +12,8 @@ from typing import Callable, List, Optional
 import amp_C
 import torch
 from apex.multi_tensor_apply import multi_tensor_applier
+
+from megatron.profiler.cmd import CMD
 
 from .. import parallel_state, tensor_parallel
 from ..dist_checkpointing.mapping import ShardedStateDict
@@ -293,9 +296,11 @@ class MixedPrecisionOptimizer(MegatronOptimizer):
         )
 
         # Update across all model parallel instances.
-        torch.distributed.all_reduce(
-            self.found_inf, op=torch.distributed.ReduceOp.MAX, group=self.get_model_parallel_group()
-        )
+        cmd = CMD.get_current_cmd()
+        with cmd.phase_range("comm") if cmd is not None else nullcontext():
+            torch.distributed.all_reduce(
+                self.found_inf, op=torch.distributed.ReduceOp.MAX, group=self.get_model_parallel_group()
+            )
 
         # Check for nan.
         found_inf_flag = self.found_inf.item() > 0
