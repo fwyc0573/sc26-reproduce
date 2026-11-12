@@ -7,6 +7,7 @@
 | 2026-11-12 | Recorded source findings, existing evidence limits, and upstream discovery. |
 | 2026-11-12 | Resolved the stable tag, compared it with current main, and checked both declared runtime requirements for Q2. |
 | 2026-11-12 | Recorded Q2 acceptance and inspected existing model implementations and evidence for Q3. |
+| 2026-11-12 | Recorded Q3 acceptance and inspected model-size/reference options for Q4. |
 
 ## Baseline
 
@@ -129,3 +130,24 @@ The Qwen full script sets `NUM_QUERY_GROUPS=8` and explains this as a TP=8 scali
 **Viable Q3 option B:** make GPT and Qwen3 mandatory, matching the two archived functional AE workflows. DeepSeek remains outside the task's acceptance claims. This narrows required runtime verification but leaves its additional attention/shared-expert paths unqualified after migration; source existence must not be presented as support evidence.
 
 **Eliminated alternatives:** dense-only coverage omits the existing MoE workflow; substituting the DeepSeek proxy for its MLA path would claim coverage of operations it does not execute; requiring every model newly supported upstream would expand beyond migration of this branch's existing capability. Exact full-scale model allocations are deferred until model scope is known rather than mixed into Q3.
+
+**Q3 outcome:** the user chose B. Mandatory acceptance covers dense GPT and Qwen3 MoE; DeepSeek is outside the task's acceptance claims. The earlier recommendation above is retained as interview evidence, not current scope.
+
+## Q4: Model Size and Real-Reference Scope
+
+| Existing configuration | Source | What it supports as an investigation starting point |
+| --- | --- | --- |
+| GPT 6.7B configuration: 32 layers, hidden size 4096 | `examples/update_pretrain_gpt.sh:123`; `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:19` | An existing smaller dense configuration with paired fake/real entry points for early RCA. |
+| GPT-175B configuration: 96 layers, hidden size 12288, sequence length 2048 | `SC26-AE/lib/task1_trace.sh:96`; `examples/update_pretrain_gpt.sh:115` | Existing full dense workload whose larger kernel shapes and schedule may need separate final validation. |
+| Qwen smoke: 12 layers, hidden size 1024, 32 experts, top-k 4 | `examples/pretrain_qwen3_30b_a3b_moe.sh:93` | Existing smaller MoE configuration for early routing/communication diagnosis. |
+| Qwen full: 48 layers, hidden size 2048, 128 experts, top-k 8 | `examples/pretrain_qwen3_30b_a3b_moe.sh:79`; `SC26-AE/lib/task1_trace.sh:115` | Existing full repository workload, with sequence length 256 in AE. This name does not certify canonical model equivalence. |
+
+Existing GPT-175B capture uses 1024 logical ranks and records a maximum allocated-memory value of 55651.19 MB for one physical capture GPU. Qwen uses 256 logical ranks and records 3165.5 MB. These are manifest observations from fake capture, not proof that real multi-GPU runs or the new runtime fit memory. The user-stated cluster capacity is 128 GPUs; current available quota has not been inspected. Reproducing the exact 1024/256-rank topology as a real allocation cannot be assumed within that stated capacity.
+
+**Recommended Q4 option A:** use existing smaller configurations for early RCA, then require matched real/fake accuracy acceptance at the existing GPT-175B and Qwen full model dimensions. Choose feasible parallel layouts within the eventual approved resources and generate both sides for those same layouts. This validates full-model compute and scheduling behavior at the tested layouts, not the original 1024/256-rank layouts. It requires more memory/resources and measured fit checks; no job allocation is authorized or guaranteed by this proposal.
+
+**Viable Q4 option B:** establish real/fake accuracy only on the smaller GPT 6.7B and Qwen smoke configurations, and run the existing full-model fake workflows as functional regressions. This reduces the required real-reference resource footprint but leaves full-model timing accuracy unverified. Small-model results cannot be extrapolated into a claim that the large models meet the same error bounds.
+
+**Eliminated alternatives:** requiring the original 1024/256-rank physical topology contradicts the stated 128-GPU capacity unless resources change; full-model fake-only tests without any real reference contradict Q1; tiny-only dense checks do not cover the selected MoE family. The strongest smaller-resource option therefore keeps both families and explicit limits on full-size claims.
+
+Configuration equivalence needs field-level checks: `MODEL_SIZE=70` currently means 64 layers/64 heads in `examples/update_pretrain_gpt.sh:114` but 80 layers/80 heads in `examples/realistic_run_gpt.sh:68`. This is a static example of why a shared model label is not a sufficient comparison contract. No GPT-70B work is proposed and no unrelated fix was made.

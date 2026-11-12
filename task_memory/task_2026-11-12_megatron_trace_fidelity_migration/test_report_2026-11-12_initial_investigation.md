@@ -7,6 +7,7 @@
 | 2026-11-12 | Recorded source/worktree checks and public metadata query results. |
 | 2026-11-12 | Added Q1 decision checks and Q2 stable/main source and runtime evidence. |
 | 2026-11-12 | Added Q2 acceptance and static verification of model-scope evidence for Q3. |
+| 2026-11-12 | Added Q3 acceptance and Q4 model-size/configuration evidence. |
 
 ## Environment
 
@@ -135,3 +136,26 @@ rg -n 'MLA|multi.latent|q.lora|kv.lora|qk.nope|shared.expert|proxy|approx|surrog
 | AE manifest interpretation | Separate logical topology from actual capture hardware | GPT: 1024 logical ranks, one physical GPU, eight representatives; Qwen: 256 logical ranks, one physical GPU, 32 representatives | PASS, artifact read |
 
 Limits: no claim that these scripts run unchanged, that the existing named workloads exactly match an external canonical model configuration, or that proxy tests establish MLA coverage. Q3 scope and all real allocations remain undecided.
+
+## Q3 Acceptance and Q4 Model Size
+
+The user subsequently selected Q3 option B. The accepted families are now GPT and Qwen; the preceding section records the earlier candidate investigation.
+
+Key read commands in the unchanged host environment:
+
+```bash
+sed -n '90,137p' SC26-AE/lib/task1_trace.sh
+sed -n '112,124p' examples/update_pretrain_gpt.sh
+sed -n '62,73p' examples/realistic_run_gpt.sh
+sed -n '205,257p' examples/pretrain_qwen3_30b_a3b_moe.sh
+```
+
+| Check | Passing condition | Observed result | Status |
+| --- | --- | --- | --- |
+| Record Q3 | Preserve B's two-family scope and keep sizes/resources pending | GPT/Qwen mandatory, DeepSeek outside acceptance; Q4 pending | PASS |
+| Dense model sizes | Find existing smaller and full configurations | GPT 6.7: 32 layers/hidden 4096; GPT 175: 96 layers/hidden 12288 | PASS, source read |
+| MoE model sizes | Find existing smaller and full configurations | Qwen smoke: 12 layers/32 experts/top-k 4; full: 48 layers/128 experts/top-k 8 | PASS, source read |
+| Large capture evidence | Separate logical topology from real execution and memory claims | GPT: 1024 logical ranks, 55651.19 MB allocated; Qwen: 256 logical ranks, 3165.5 MB allocated; one physical GPU each | PASS, manifest read only |
+| Configuration identity example | Check labels against actual fields before using them as an oracle | GPT-70 label differs between scripts: 64 versus 80 layers and heads | PASS, observed mismatch; no unrelated fix |
+
+No new runtime tests or memory-fit claims were made. Captured fake memory does not establish real-run fit or compatibility with the new environment. Existing logical topology does not authorize physical allocation.

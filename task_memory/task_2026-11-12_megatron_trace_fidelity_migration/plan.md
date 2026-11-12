@@ -7,12 +7,13 @@
 | 2026-11-12 | Established the interview phase and a provisional execution sequence. |
 | 2026-11-12 | Marked the three-way measurement reference as accepted; migration target remains the next interview decision. |
 | 2026-11-12 | Fixed the accepted target at core_v0.20.0 / 685fb8b and split model-family scope from configuration/resource selection. |
+| 2026-11-12 | Limited mandatory acceptance to GPT and Qwen per Q3; Q4 now selects full-size versus smaller real-reference scope. |
 
 ## Current Scope
 
 The current phase is investigation and the user-requested `grill-with-docs` interview. The later execution steps below are provisional, not an approved experiment matrix. No tickets were requested.
 
-Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during this task. Q3 selects required model families; exact sizes, topology, and GPU resources remain separate later decisions.
+Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during this task. Mandatory families are dense GPT and Qwen3 MoE; DeepSeek is outside this task's acceptance claims. Q4 selects required model-size coverage; exact topology and GPU resources remain separate later decisions.
 
 | Step | Status | Deliverable and completion condition |
 | --- | --- | --- |
@@ -38,6 +39,7 @@ P3 and P5a can advance independently after the relevant interview decisions. Rea
 
 - Accepted in Q1: compare fake runs with/without timing instrumentation, fake computation versus matched real distributed computation, and simulated versus real step time. Finalize aggregation and thresholds in P2.
 - Accepted in Q2: use the fixed stable-release target above; preserve the public-source identity evidence in `upstream_metadata.json` and record runtime provenance separately.
+- Accepted in Q3: run the required acceptance matrix for GPT and Qwen only. Do not claim DeepSeek qualification from their results.
 - Freeze the existing branch at `f43a0510bf2468c615f53e0848041f63c1f74748`; resolve its exact upstream ancestry rather than equating a package version string with a commit.
 - Match workload, topology, precision, kernels, input/routing behavior, warmup, and measurement interval before comparing fake and real runs.
 - Separate recorded compute totals, compute kernel durations, the union of active compute intervals, host/launch gaps, communication/waits, and end-to-end step time where needed to explain the result.

@@ -7,6 +7,7 @@
 | 2026-11-12 | Recorded the original request, worktree instruction, and unresolved interview decisions. |
 | 2026-11-12 | Recorded the user's acceptance of Q1: real distributed compute as the reference and separate step-time comparison. |
 | 2026-11-12 | Recorded Q2 choice A: pin the latest stable release core_v0.20.0; separated model-family selection from model size and topology decisions. |
+| 2026-11-12 | Recorded Q3 choice B: mandatory dense GPT and Qwen3 MoE only; prepared the full-size real-reference decision. |
 
 ## [Original Request]
 
@@ -61,6 +62,19 @@ The answer selects option A, the latest stable release identified during the int
 - Keep this target fixed during the task; do not automatically follow later upstream changes.
 - This chooses the source target. It does not finalize workload coverage, new runtime selection, or GPU resource scope.
 
+## [Original Request] Q3 Answer
+
+```text
+b
+```
+
+The answer selects option B:
+
+- Dense GPT and Qwen3 MoE must pass the agreed measurement and migration acceptance.
+- DeepSeek-V3 is outside this task's acceptance claims; neither its MLA path nor its proxy is a required validation workload.
+- This does not authorize deleting unrelated DeepSeek code or changing its behavior for unrelated reasons.
+- Exact model sizes, topology, and resource allocations remain undecided.
+
 ## Explicit Decisions and Current Authority
 
 - This is a new task. Preserve the current implementation as the investigation baseline.
@@ -68,6 +82,7 @@ The answer selects option A, the latest stable release identified during the int
 - Compare measured behavior, perform RCA, and fix demonstrated causes rather than assuming the instrumentation is incorrect.
 - Q1 accepted: use matched real distributed training as the final actual-compute reference, with the three paired comparisons above. Treat compute and end-to-end step time as separate acceptance dimensions.
 - Q2 accepted: migrate to `core_v0.20.0` at `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, validate it, and derive reusable skills from observed migration experience. Keep the target fixed during this task.
+- Q3 accepted: mandatory model families are dense GPT and Qwen3 MoE. Exclude DeepSeek from this task's acceptance claims.
 - Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The exact company image tag/digest remains unverified.
 - During the invoked interview, investigation and documentation may proceed; implementation awaits shared understanding as required by `grilling`.
 - GPU configuration and resource scope remain interview decisions. No GPU job has been submitted.
@@ -78,12 +93,13 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 
 1. **Q1, accepted:** Matched real distributed training is the final actual-compute reference; use paired fake-mode runs to isolate instrumentation perturbation and report compute/step time separately.
 2. **Q2, accepted:** Latest stable release `core_v0.20.0`, exact commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed for this task.
-3. **Q3, pending:** Required model families. Recommended: existing dense GPT, Qwen3 MoE, and DeepSeek-V3 with MLA/shared experts. Alternative: GPT and Qwen3 as mandatory acceptance, with DeepSeek outside this task's acceptance claims. This question does not select full model sizes or GPU allocations.
-4. **Pending after Q3:** Model sizes, parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
-5. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
-6. **Pending:** GPU experiment resources and exact image/runtime prerequisites, based on a concrete matrix and cost estimate.
-7. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
-8. **Pending:** Shared understanding and approval of the concrete execution plan.
+3. **Q3, accepted:** Dense GPT and Qwen3 MoE are mandatory; DeepSeek is outside this task's acceptance claims.
+4. **Q4, pending:** Require real distributed accuracy validation at the existing full-model sizes, or restrict real accuracy claims to smaller diagnostic configurations and use full-model fake runs only for functional regression? Recommendation: smaller configurations for RCA, then full GPT-175B and repository Qwen full configurations for matched real/fake acceptance on a feasible topology. Exact allocations are not selected by Q4.
+5. **Pending after Q4:** Parallel configurations, representative-rank coverage, and semantic equivalence requirements for inputs, routing, kernels, optimizer, and schedules.
+6. **Pending:** Accuracy criteria, repeatability, profiling overhead limits, and the treatment of overlap slowdown in diagnosis and acceptance.
+7. **Pending:** GPU experiment resources and exact image/runtime prerequisites, based on a concrete matrix and cost estimate.
+8. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
+9. **Pending:** Shared understanding and approval of the concrete execution plan.
 
 ## Completion Requirements
 
