@@ -8,6 +8,7 @@ import ast
 import time
 import random
 import logging
+import math
 
 # Set up logger
 logger = logging.getLogger(__name__)
@@ -5676,6 +5677,34 @@ class SimulatorEngine():
                 else:
                     # check torch_graph的当前rank_id是否存在subop_list,有则拆分算子
                     part_override_operations_list, part_not_simulating_cmd_dict = add_sub_ops_according_to_profile_dict(torch_graph_stage_op_dict,                                                      operation, rank_id, self.running_mode, trace_stages_dict)
+
+                if (self.running_mode == MODE_SIMULATE
+                        and operation.name == 'dp_allreduce'
+                        and operation.mg_state == 'finalize'
+                        and operation.op_kind == 'comm'):
+                    base_duration = operation.trace_metadata.get('finalize_base_duration_ms')
+                    if base_duration is not None:
+                        base_duration = float(base_duration)
+                        if not math.isfinite(base_duration) or base_duration < 0:
+                            raise ValueError(
+                                f'Invalid finalize_base_duration_ms={base_duration} '
+                                f'for cmd_uid={operation.cmd_uid}'
+                            )
+                        local_compute = SubOperation(
+                            name='finalize_model_grads', op_kind='comp',
+                            duration=base_duration, wrank_id=rank_id, group_kind=None,
+                            description=operation.description, start_time=None,
+                            pt_start_time=None, pt_duration=base_duration,
+                            tensor_shape=None, tensor_dtype=None,
+                            trace_src_func='finalize_model_grads', comm_func=None,
+                            name_with_id=f'finalize_model_grads_{operation.batch_id}',
+                        )
+                        local_compute.batch_id = operation.batch_id
+                        local_compute.stage_id = stage_id
+                        local_compute.mg_state = operation.mg_state
+                        local_compute.cmd_uid = operation.cmd_uid
+                        part_override_operations_list.insert(0, local_compute)
+                        operation.duration = None
 
                 override_operations_list.extend(part_override_operations_list)
                 not_simulating_cmd_dict.update(part_not_simulating_cmd_dict)

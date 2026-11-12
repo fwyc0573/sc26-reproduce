@@ -248,3 +248,58 @@
 114. Collected all4 finalization ranks:8/8 local-scaling hashes PASS,4F/4B, native-exact pre-DP gradients194/194/195/195 each step. All optimizer-input gradients differ because remote sums remain missing. Selected result and existing finalization report updated; old native norm scalar predates global-norm repair and remains unqualified.
 115. Complete-controls same-source off/on/NVTX: all12 runs completed, numerical optimizer norms match within each rank, measured unknown/orphan0. Raw CMD totals213–217ms versus fake independent active168ms, forward dominates; zeroing4.04ms omitted by CMD, replay0.59–0.68ms separate. One-step off/on wall reverses on rank3; no stable overhead or native timing claim. Report test_report_2026-11-12_complete_step_attribution.md records exact numbers and limits.
 116. Simulator correction consumes existing finalize_base_duration_ms and inserts existing SubOperation compute before normal DP communication; overlap placeholder unchanged. First correction attempt raised NameError from omitted math import, fixed immediately;40 checks PASS2.17s including DP1/DP2/placeholder regressions. Capture metadata emission and actual timeline verification remain next for this correction; no schema/operation category expanded.
+
+117. Metadata regression reaches the actual production finalization scope for normal and overlap CMD: original1FAIL/5PASS (normal trace returned baseNone). Fixed existing base emission for fake finalization only. Actual timeline tests show DP1 retains4.68ms compute with no backend request; DP2 compute0–4.68 followed by backend3.25ms communication4.68–7.93; no duplicate overlap compute. Affected suite75/75 PASS2.52s. New same-mode on_nvtx diagnostic dry-run8commands PASS;1H800, existing native replay, source freeze until completion.
+118. Reduced selected complete-control evidence to44,814bytes by replacing unmeasured warmup activity details with count/time summaries; full raw trace remains at the original durable cloud paths. This corrects overlarge selected evidence in714ef36 without rewriting Git history or losing raw observations.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO5
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 基线与独立worktree固定。 |
+| P2 | PASS | Q1–Q6与B protocol已授权。 |
+| P3 | TODO | 四rank完整活动归属通过；native状态和正式窗口未验收。 |
+| P4 | TODO | local finalization/engine/scopes已验证；simulator75项通过，metadata GPU待验证。 |
+| P5a | PASS | fixed target API和依赖mapping已完成。 |
+| P5b | TODO | 尚未迁移production integration。 |
+| P6B/P6A | TODO | 小模型/overlap/full功能和后续A未完成。 |
+| P7 | TODO | experience skill与English archive待实际迁移证据。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action110至118｜**当前前沿：** P3/P4同模式timer原因、local compute simulator、native remote状态
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | attribution已完成；新对照仅解决同模式event/gap因果证据。 |
+| D2 细节反复重试 | CLEAR | 新红测试分别识别simulator丢失和metadata未发出，一次原因修复。 |
+| D3 支线问题修补 | CLEAR | 改动均影响compute/step验收。 |
+| D4 可并行任务停滞 | CLEAR | simulator CPU与现有GPU结果分析并行；production capture source冲突暂时冻结。 |
+| D5 超范围镀金 | CLEAR | 无新增模型、阈值、schema、registry或额外GPU授权。 |
+| D6 分析空转 | CLEAR | 四rank完整归属与数值结果落档，形成simulator修正。 |
+| D7 路线违背 | CLEAR | B≤8H800、fixed target、原始证据保留。 |
+
+**文档检查：** S1–S6均未发现明显缺陷；过期作业状态已按action113收回结果更新。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P4 metadata与timer对照：收回单卡on_nvtx→完成标志：实际base字段正确、compute保留、event/active/gap证据可解释。
+2. 并行P3 remote状态：检查native DP/shared/norm边界→完成标志：完整工作和optimizer状态可逐rank比较。
+3. P3/P4正式矩阵→P5b→P6B：各rank compute/phase≤5%、step≤10%，迁移与full fake功能通过。
+
+## 4. 最值得关注的 3 点
+
+1. 四rank measured unknown/orphan0；归属机制已可验证完整compute，无须继续扩展通用解析工具。
+2. CMD213–217ms对GPU active168ms需同模式event/gap原因；zeroing4.04ms遗漏已实测。
+3. remote DP/shared输入仍全不同，正式native精度、迁移、Qwen及A仍未完成。
+
+119. Same-mode on_nvtx job exp-1112-222228-752127 Succeeded;8/8 commands exit0,1H800, creator/localNFS verified. All4 measured steps unknown/orphan0,4F/4B/1finish, finite optimizer; normal fake base metadata equals actual event duration. Same trace forward event88–93ms, active21–22ms, gaps67–72ms: confirms elapsed-stream versus active-compute quantity mismatch. Existing simulator actual DP1/DP2 timeline and75regressions PASS; report test_report_2026-11-12_finalization_simulator_and_timer.md. Next: active-duration extraction into existing simulator inputs; profiler perturbation and full native state remain unqualified.

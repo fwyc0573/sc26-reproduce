@@ -18,16 +18,17 @@ CMD = cmd_module.CMD
 
 
 @pytest.mark.parametrize("trace,nvtx", [(False, False), (False, True), (True, True)])
-def test_fake_finalization_calls_the_model_in_all_observation_modes(trace, nvtx):
+@pytest.mark.parametrize("semantics", [None, "metadata_placeholder"])
+def test_fake_finalization_calls_the_model_in_all_observation_modes(trace, nvtx, semantics):
     tree = ast.parse((ROOT / "megatron/training/training.py").read_text())
     scope = next(node for node in ast.walk(tree) if isinstance(node, ast.With)
                  and isinstance(node.items[0].context_expr, ast.Name)
                  and node.items[0].context_expr.id == "dp_allreduce_cmd")
     args = SimpleNamespace(do_trace=trace, trace_kernel_ground_truth=nvtx,
-                           trace_kernel_ground_truth_phase=nvtx)
+                           trace_kernel_ground_truth_phase=nvtx, is_scaling_mode=True)
     cmd = CMD(0, "finalize", "dp_allreduce", use_cuda=False, args=args,
               simu_start=True, trace_start=0, current_iter=0, micro_batch_ids_dict={"dp_allreduce": -1},
-              stage_operations_trace_dict={}, op_semantics="metadata_placeholder")
+              stage_operations_trace_dict={}, op_semantics=semantics, group_kind="dp")
     chunk = SimpleNamespace(finish_grad_sync=mock.Mock())
     namespace = {"model": [chunk], "dp_allreduce_cmd": cmd}
     with mock.patch.object(torch.cuda, "synchronize"), mock.patch.object(

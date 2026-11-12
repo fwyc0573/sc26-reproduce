@@ -433,7 +433,9 @@ class CMD:
                     self.duration = 0.0
             
             self.duration = round(self.duration, 2)
-            if self.op_semantics == "metadata_placeholder":
+            if (self.op_semantics == "metadata_placeholder"
+                    or self.name_cmd == "dp_allreduce" and self.mg_state == "finalize"
+                    and getattr(self.args, "is_scaling_mode", False)):
                 self.finalize_base_duration_ms = self.duration
             self.time_stamp = round(self.stop_time * 1000, 2)
 

@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--native-replay-source", type=Path)
     parser.add_argument("--initial-loss-scale", type=float)
-    parser.add_argument("--modes", nargs="+", choices=("off", "on", "nvtx"),
+    parser.add_argument("--modes", nargs="+", choices=("off", "on", "nvtx", "on_nvtx"),
                         default=("off", "on", "nvtx"))
     options = parser.parse_args()
     cloud = options.cloud_directory.resolve()
@@ -42,14 +42,14 @@ def main():
             command = list(common)
             command[command.index("--fake-current-rank-id") + 1] = str(rank)
             command[command.index("--scaling-replay-cache-tag") + 1] = cloud.name + "_" + mode
-            command[command.index("--do-trace") + 1] = str(mode == "on")
+            command[command.index("--do-trace") + 1] = str(mode in ("on", "on_nvtx"))
             command.extend(["--output", str(cloud / (tag + ".json"))])
-            if mode == "nvtx":
+            if mode in ("nvtx", "on_nvtx"):
                 command.extend(["--trace-kernel-ground-truth", "--trace-kernel-ground-truth-phase"])
                 command = ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none", "--cpuctxsw=none",
                     "--output=" + str(cloud / tag), *command]
             commands.append({"tag": tag, "command": command})
-            if mode == "nvtx":
+            if mode in ("nvtx", "on_nvtx"):
                 commands.append({"tag": tag + "_export", "command": ["nsys", "export", "--type=sqlite",
                     "--output=" + str(cloud / (tag + ".sqlite")), str(cloud / (tag + ".nsys-rep"))]})
     report = {"scope": "One-warmup/one-measured complete-step diagnostic; not formal 5/10/3 acceptance.",
@@ -58,6 +58,8 @@ def main():
         print(json.dumps(report, indent=2))
         return 0
     cloud.mkdir(parents=True, exist_ok=False)
+    report["python"] = sys.version
+    report["nvidia_smi"] = subprocess.check_output(["nvidia-smi", "-L"], text=True)
     env = os.environ.copy()
     env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
     env["CUDA_DEVICE_MAX_CONNECTIONS"] = "1"
