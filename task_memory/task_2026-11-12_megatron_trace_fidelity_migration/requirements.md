@@ -14,6 +14,7 @@
 | 2026-11-12 | Recorded the verified company image identity and retained runtime qualification as a prerequisite. |
 | 2026-11-12 | Updated runtime/submission facts after the failed first probe and interpreter correction; decisions unchanged. |
 | 2026-11-12 | Recorded successful pinned-runtime qualification and the separate fit build-interpreter failure. |
+| 2026-11-13 | Recorded the user's measurement-semantics clarification; retained the agreed coarse operation totals and acceptance criteria. |
 
 ## [Original Request]
 
@@ -178,3 +179,11 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 - Deliver verified commits, test reports, and an English completion archive on the final work branch.
 
 Numerical thresholds and the concrete workload/measurement protocol are accepted. Existing functional AE reports do not satisfy fidelity acceptance.
+
+## [Original Request] Measurement Semantics Clarification
+
+```text
+我没有理解你描述的 native 测量归属的含义是什么？是当前已经写在megatron的已有的插桩/profier吗？我记录的应该是forward、backward 等较大粒度的op，最终组成comp time。我没有理解你所谓的分类是什么含义，我猜测这是overlap slowdown部分的含义，并非一般fwd bwd的测量
+```
+
+This is a request to clarify the existing investigation, not an approval to replace coarse simulator operations or change timing criteria. Native denotes real distributed execution. The existing CMD timer records coarse forward/backward/optimizer event spans; the task's launch-attribution analyzer separately maps GPU activities to those same operation identities and distinguishes compute, communication, and experiment replay I/O. Current Dense baseline controls have overlap disabled. Missing compute-phase NVTX labels invalidate the independent analyzer's coverage; they do not demonstrate a missing forward CMD duration. Trace elapsed spans, active GPU interval unions, and unperturbed step elapsed remain distinct reported quantities. Their numerical differences alone do not establish a fake-versus-native capture error.

@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-12 | Collected all four ranks from the existing complete-control job; recorded measured coverage and original CMD versus GPU active differences. |
+| 2026-11-13 | Clarified elapsed-versus-active diagnostics and relabelled cross-metric differences without changing raw observations. |
 
 ## Change and verification expectation
 
@@ -35,7 +36,9 @@ All four measured Nsight steps: unknown activities0, orphan correlations0, compl
 
 CMD totals versus the same fake workload's independent NVTX-only GPU active union:
 
-| Rank | CMD compute ms | GPU active ms | Signed error ms | Relative error | Zeroing outside CMD ms | Replay IO ms |
+Clarification (2026-11-13): CMD event elapsed and GPU active interval union are different time quantities, obtained here from separate trace-on and NVTX-only controls. The table records their signed and relative numerical differences, including possible observation perturbation. These are not matched fake-versus-native errors and do not alone prove the CMD timer is incorrect. The phase table has the same limitation; optimizer active coverage additionally includes separately observed zeroing outside its original CMD. Raw values are unchanged.
+
+| Rank | CMD compute ms | GPU active ms | Signed difference ms | Relative difference | Zeroing outside CMD ms | Replay IO ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 213.78000 | 167.903407 | 45.876593 | 27.323% | 4.044454 | 0.590622 |
 | 1 | 217.29000 | 167.904148 | 49.385852 | 29.413% | 4.044934 | 0.626652 |
@@ -44,7 +47,7 @@ CMD totals versus the same fake workload's independent NVTX-only GPU active unio
 
 Phase diagnosis (optimizer GPU active includes the separately observed zeroing; its recorded CMD does not):
 
-| Rank | Phase | CMD ms | GPU active ms | Signed error ms | Relative error |
+| Rank | Phase | CMD ms | GPU active ms | Signed difference ms | Relative difference |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 0 | get_batch | 0.98000 | 0.031005 | 0.948995 | 3060.781% |
 | 0 | forward_step | 61.25000 | 20.668119 | 40.581881 | 196.350% |

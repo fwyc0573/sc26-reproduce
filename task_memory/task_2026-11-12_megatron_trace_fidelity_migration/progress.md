@@ -18,6 +18,7 @@
 | 2026-11-12 | Verified all-rank active compute conversion through existing simulator inputs; corrected compute precision and duplicate parent accounting. |
 | 2026-11-13 | Recovered live jobs and verified completed fake ranks1/2; kept strict rank3 and formal measurement pending. |
 | 2026-11-13 | Qualified formal fake preparation; recorded completed native analysis with unknown CUDA work and live15-step input capture. |
+| 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
 
 ## Current State
 
@@ -676,3 +677,56 @@
 
 
 143. Started local continuation launcher26650 at00:58:33HKT using personal Python RJobBackend environment. Receipt old_dense_fidelity_continuation_1113a.json shows waiting_for_native_inputs and jobs=[]; no new GPU job exists. Originalinput launcher50929 remains alive. The continuation owns the next native4GPU→analysis0GPU→fake1GPU sequence after existinginput success/release, checks source/patch integrity before mutation, commits verified source changes and retains each exact job/terminal receipt. Keep both launchers alive; do not submit the same nextjobs independently or edit the guarded source while it waits/runs. Fake comparison/actualsimulator, Qwen/overlap, pinnedtarget migration, full-modelBfunctional, A andskills remain unfinished.
+
+144. User asked whether native attribution refers to existing Megatron profiling or overlap slowdown. Source inspection confirms existing forward model execution is inside CMD; its enabled timer records CUDA-event elapsed, while the independent launch analyzer requires explicit phase labels even when parent op=forward_step is known. Missing labels are observer-coverage failures, not evidence that the original CMD missed forward. Corrected the Nov12 report's cross-metric table headings to signed/relative difference; preserved raw values and all accepted 5%/10% criteria. Existing baseline is overlap-off. No guarded source edits or new GPU submissions. At2026-11-13 01:19:12HKT personal direct-object inspection confirms input exp-1113-003119-326045 Running, creator i-fengyicheng, codesign, correct localNFS, restart0; earlier native analysis remains Succeeded/exit0. Both launchers50929/26650 remain alive and receipt still waits for native inputs with jobs=[]. Formal matched compute/simulator comparison, Qwen/overlap, migration, B full fake, A and skills remain pending.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline/source与worktree已记录。 |
+| P2 | PASS | Q1–Q6和执行授权已记录。 |
+| P3 | TODO | Native step参考已完成；inputs仍Running，正式fake/native compute未配对。 |
+| P4 | TODO | Scope补丁仍待inputs释放后验证；不能称为已证实的F/B timer优化。 |
+| P5a | PASS | 固定target兼容性mapping已完成。 |
+| P5b | TODO | 等P3/P4测量结论。 |
+| P6B | TODO | Qwen/overlap与迁移/full fake未验收。 |
+| P6A | TODO | B后确定资源并测量。 |
+| P7 | TODO | 等实际迁移经验与A证据。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action142至144｜**当前前沿：** P3/P4 matched Dense measurements
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 只解释现有分析器、纠正误导标签；未扩展harness。 |
+| D2 细节反复重试 | CLEAR | 既有launcher存活，一次personal精确状态核查；未重提GPU。 |
+| D3 支线问题修补 | CLEAR | 最新用户明确请求澄清F/B与分类的关系。 |
+| D4 可并行任务停滞 | CLEAR | Native inputs占4GPU；后续测量按host资源约束串行，CPUscope准备已完成。 |
+| D5 超范围镀金 | CLEAR | 未改变coarse ops、阈值、资源、source target或schema。 |
+| D6 分析空转 | CLEAR | 澄清给出具体结论与记录修正，自动接续继续等待已运行的inputs。 |
+| D7 路线违背 | CLEAR | 保持B先于A、固定target、最多8GPU和source冻结。 |
+
+**文档检查：** S1–S6均未发现影响scope/acceptance的缺陷；报告诊断差值的措辞已澄清，未更改标准。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3 inputs：保持现有launcher→完成标志：60rank-steps/240collectives、norm exact与terminal/container exit0。
+2. P4 observer→P3 native/fake：由已有接续执行→完成标志：完整GPU活动归属和正式matched captures；不将缺phase宣称为CMD漏计。
+3. P3/P4 comparison：分别报告CMD spans、active unions与step elapsed→完成标志：解释差值原因并按既定5%/10%标准逐rank验证；随后Qwen/overlap→P5b→P6B。
+
+## 4. 最值得关注的 3 点
+
+1. 新分析器unknown不等于现有CMD未记录F/B；scope修正先解决独立验证覆盖。
+2. 跨metric、跨observation mode差值不能直接称为matched fake/native误差。
+3. 原inputs与两个launcher继续运行；正式比较、迁移、A及skills仍未完成。
