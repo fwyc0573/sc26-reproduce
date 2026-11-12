@@ -158,10 +158,15 @@
 95. Target kernel job exp-1112-211837-709477 Succeeded/exit0/restart0, exact common-parent NFS/creator verified. H800 hostdriver570.124.06 loaded explicit local NVIDIA libcuda580.178.04;6 exact checks PASS across FP16/BF16 Torch GEMM and TE Linear/GroupedLinear forward/dgrad/wgrad. All5 fixed-source core/GPT/MoE/training imports PASS. Runtime qualified for these paths only; native models/capture/migration still pending.
 96. Global-norm original exp-1112-212345-058213 Succeeded as observe-only diagnosis: correct full-vector13, production rank norms5/12, relative errors61.5385%/7.6923% and wrong clipped gradients. This confirms missing model-parallel SUM independently of model replay. All3 new jobs terminal, no active taskGPU allocation. Restore actual norm reduction, verify same two-rank reference, then actual-model finalization/oracle.
 
+97. Verified recovery and target runtime committed as14cfc63/8000c73. Restored production norm SUM after original two-H800 proof; existing CMD comm phase wraps this real collective when an active diagnostic context exists. No numeric rescale or world-size coefficient was added. Prepared corrected same-input2-H800 probe without observe-only; pre-run expectation both ranks norm13, exact full-vector clipping reference, relative norm error0. No other task jobs active.
+
+98. P4 corrected norm exp-1112-213218-624360: both ranks13.0, zero absolute/relative norm error, clipped gradients exactly match complete-vector reference. Personal creator/local NFS/platform+replica Succeeded/exit0/restart0 verified; all task jobs terminal. Numerical probe PASS; formal model timing still pending.
+99. Production native/fake standard/custom backward now enters existing node-provenance scope after loss scaling. CPU29/29 PASS2.18s with NVTX off/on and unchanged scalar gradients. Full-model GPU ownership awaits actual model capture. Do not extrapolate probe ownership to the complete model.
+
 ## Next Actions
 
-1. Commit verified replay recovery and target runtime evidence; node/memory attribution is already in0e0b814.
-2. P3/P4: restore demonstrated global-norm reduction and fake local gradient finalization/logical-DP scaling. Preserve separate missing DP/shared reduction outputs and optimizer-state qualification; verify actual-model work before formal timing.
+1. Commit the verified global-norm correction; replay recovery/runtime/node evidence are already committed.
+2. P3/P4: execute fake local gradient finalization/logical-DP scaling; global-norm correction now passes its actual distributed probe. Preserve separate missing DP/shared reduction outputs and optimizer-state qualification; verify actual-model work before formal timing.
 3. P3: integrate qualified node provenance into actual native/fake backward and test full-model launch/communication coverage. Formal5/10/3 waits for finite matched work.
 4. Target CPU/GPU runtime imports and ordinary dense/grouped kernels pass. Complete native target model prerequisites while old P3/P4 continues; P5b/P6B and A remain unfinished.
 
@@ -173,49 +178,46 @@
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。 |
 | P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。 |
-| P3 旧实现测量和 RCA | TODO | 所有rank完整pre-DP梯度匹配；finalization和正式测量未完成。 |
-| P4 修正偏差 | TODO | replay恢复已验证；DP/scaling/global norm修正待执行。 |
-| P5a 目标映射 | PASS | 固定目标兼容性映射已有报告。 |
-| P5b 迁移 | TODO | CPU/GPU imports及普通dense/grouped kernels通过；native模型和迁移待验证。 |
-| P6B 小模型精度/full fake | TODO | 正式测量和迁移未完成。 |
-| P6A full 真实精度 | TODO | B后建立资源。 |
-| P7 skills/归档 | TODO | 依赖真实迁移及B/A经验。 |
+| P3 旧实现测量和 RCA | TODO | pre-DP匹配；完整状态和正式timing仍未完成。 |
+| P4 修正偏差 | TODO | 实际分布式norm已修正；fake finalization待实现。 |
+| P5a 目标映射 | PASS | fixed target兼容性映射已记录。 |
+| P5b 迁移 | TODO | runtime普通kernels通过；完整模型和port待执行。 |
+| P6B 小模型精度/full fake | TODO | 等待P3/P4/P5b。 |
+| P6A full真实精度 | TODO | B后确定资源。 |
+| P7 skills/归档 | TODO | 等待迁移和验证经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 0e0b814前一次checkpoint至action96｜**当前前沿：** P3/P4匹配训练状态、模型compute归属；CPU目标runtime前提
+**检测窗口：** action96至action99｜**当前前沿：** P3/P4 fake finalization与模型GPU归属
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | node/memory补齐当前oracle缺失能力；停止扩展probe，进入实际模型。 |
-| D2 细节反复重试 | CLEAR | 一次fake启动恢复已通过；TE build/import/GPU组合通过，没有同因重试。 |
-| D3 支线问题修补 | CLEAR | provenance、replay和runtime都清除P3/P4/P5b前提。 |
-| D4 可并行任务停滞 | CLEAR | target kernel和replay并行；norm probe独立推进，GPU最多4≤8。 |
-| D5 超范围镀金 | CLEAR | 未增加模型、format或阈值。 |
-| D6 分析空转 | CLEAR | 产生all-rank梯度比较、64项复验及6组实际target kernels。 |
-| D7 路线违背 | CLEAR | 保留旧证据、逐原因修正，B先A后和fixed target不变。 |
+| D1 工具打磨 | CLEAR | norm原/修正probe结束；不扩展无关probe。 |
+| D2 细节反复重试 | CLEAR | 同输入norm一次修正即通过；CPU29项也通过。 |
+| D3 支线问题修补 | CLEAR | norm和backward归属均影响完整compute验收。 |
+| D4 可并行任务停滞 | CLEAR | CPU检查与两卡norm并行；无额外agent授权。 |
+| D5 超范围镀金 | CLEAR | 未新增模型、阈值或接口。 |
+| D6 分析空转 | CLEAR | action98形成实际修正数值证据。 |
+| D7 路线违背 | CLEAR | 保留原结果、fixed target和B-before-A。 |
 
-**文档检查：** S5 progress.md旧Next Actions仍要求已完成的node提交/replay恢复/target probe；已更新。S1–S4/S6均未发现明显缺陷。
+**文档检查：** S1–S6均未发现明显缺陷；Next Actions已随实际结果更新。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** B：progress存在过期动作，更新后继续。
-
-**文档更新（先执行）：**
-1. progress.md Next Actions：记录已完成replay/runtime，改为global norm、local finalization、模型oracle/native target prerequisites（可直接执行，已执行）。
+**分支：** A：spec/plan合理，无需改动。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3/P4：提交replay/runtime证据，修复global norm/local finalization→完成标志：实际分布式norm与reference一致，local scaling确实执行。
-2. P3/P4：DP/shared reductions和optimizer状态→完成标志：逐rank有限且匹配的完整工作；未匹配边界保持FAIL。
-3. 并行：P3模型provenance ‖ 目标native模型前提→完成标志：实际模型GPU活动归属明确；固定target完整dense/MoE模型可执行。
-4. P3/P4 -> P5b -> P6B→完成标志：compute逐rank/phase≤5%、step≤10%以及full fake功能。
+1. P4提交norm修正→完成标志：实际两rank参考norm13和clipping通过、提交代码及证据。
+2. P3/P4 fake local finalization→完成标志：finish_grad_sync确实调用、逻辑DP scaling执行、物理buffer布局保持正确；远端reduction值仍单独验证。
+3. P3完整模型归属与状态→完成标志：所有measured GPU活动有actual launch provenance，native/fake完整工作符合比较条件。
+4. P3/P4 -> P5b -> P6B→完成标志：逐rank/phase compute≤5%、step≤10%和full fake功能通过。
 
 ## 4. 最值得关注的 3 点
 
-1. 全rank/both-step pre-DP gradients精确一致；差异实测定位在finalization之后。
-2. global norm两卡probe确认缺归约，必须修正而非用timing系数补偿。
-3. target CUDA13/TE普通kernels已通过；完整模型/迁移和正式timing仍待验证。
+1. norm修复两rank返回13和精确clipping；这项数值正确性已验证。
+2. fake只写finalize metadata仍是完整工作阻碍，不能只补0.5便宣称状态相同。
+3. backward实际函数CPU29项通过；完整GPU模型归属和5/10/3仍待验证。

@@ -1,0 +1,66 @@
+{
+  "rank0.json": {
+    "scope": "Actual distributed gradient norm correctness; not timing acceptance.",
+    "rank": 0,
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2",
+    "gpu": "NVIDIA H800",
+    "input_gradients": [
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "clip_grad": 1.0,
+    "expected_norm": 13.0,
+    "actual_norm": 5.0,
+    "absolute_error": 8.0,
+    "relative_error": 0.6153846153846154,
+    "expected_gradient": [
+      0.23076921701431274,
+      0.307692289352417
+    ],
+    "actual_gradient": [
+      0.5999999046325684,
+      0.7999998331069946
+    ],
+    "pass": false,
+    "observe_only": true
+  },
+  "rank1.json": {
+    "scope": "Actual distributed gradient norm correctness; not timing acceptance.",
+    "rank": 1,
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2",
+    "gpu": "NVIDIA H800",
+    "input_gradients": [
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "clip_grad": 1.0,
+    "expected_norm": 13.0,
+    "actual_norm": 12.0,
+    "absolute_error": 1.0,
+    "relative_error": 0.07692307692307693,
+    "expected_gradient": [
+      0.0,
+      0.923076868057251
+    ],
+    "actual_gradient": [
+      0.0,
+      0.9999999403953552
+    ],
+    "pass": false,
+    "observe_only": true
+  }
+}

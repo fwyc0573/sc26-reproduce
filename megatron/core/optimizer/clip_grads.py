@@ -3,12 +3,15 @@
 """Gradient clipping."""
 
 import os
+from contextlib import nullcontext
 from typing import List, Optional, Union
 
 import amp_C
 import torch
 from apex.multi_tensor_apply import multi_tensor_applier
 from torch import inf
+
+from megatron.profiler.cmd import CMD
 
 from ..tensor_parallel import param_is_not_tensor_parallel_duplicate
 from ..transformer.module import param_is_not_shared
@@ -95,9 +98,11 @@ def clip_grad_norm_fp32(
                 total_norm += grad_norm ** norm_type
 
         # Sum across all model-parallel GPUs.
-        # torch.distributed.all_reduce(
-        #     total_norm, op=torch.distributed.ReduceOp.SUM, group=model_parallel_group
-        # )
+        cmd = CMD.get_current_cmd()
+        with cmd.phase_range("comm") if cmd is not None else nullcontext():
+            torch.distributed.all_reduce(
+                total_norm, op=torch.distributed.ReduceOp.SUM, group=model_parallel_group
+            )
         total_norm = total_norm.item() ** (1.0 / norm_type)
 
     # Scale.
