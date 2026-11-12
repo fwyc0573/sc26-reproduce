@@ -4,6 +4,7 @@ import math
 import os
 import time
 import uuid
+from contextlib import nullcontext
 from enum import Enum
 from logging import getLogger
 from typing import Dict, List, Optional
@@ -257,7 +258,8 @@ class Bucket:
                 f'Device: {torch.cuda.current_device()}, node: {os.uname()[1]}'
             )
 
-        self.grad_data *= self.gradient_scaling_factor
+        with current_cmd.phase_range("compute") if current_cmd is not None else nullcontext():
+            self.grad_data *= self.gradient_scaling_factor
         if trace_enabled:
             self.pending_trace['launch_timestamp_ms'] = round(time.perf_counter() * 1000, 2)
             self.pending_trace['launch_source'] = launch_source

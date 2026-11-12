@@ -11,11 +11,13 @@ from pathlib import Path
 import sys
 
 
-def tensor_identity(tensor):
+def tensor_identity(tensor, scale=None):
     """Compare finite values while preserving the original storage fingerprint."""
     if tensor is None:
         return None
     cpu = tensor.detach().contiguous().cpu()
+    if scale is not None:
+        cpu = cpu * scale
     array = cpu.numpy()
     raw_sha256 = hashlib.sha256(array.tobytes()).hexdigest()
     if cpu.is_floating_point():
@@ -147,9 +149,11 @@ def main():
                     "sha256": tensor_identity(weight)["sha256"]})
             report["parameter_shapes"].extend({"name": name, **tensor_identity(param)}
                                              for name, param in chunk.named_parameters())
-        def gradient_identities():
-            return [{"name": name, **tensor_identity(param.main_grad)}
-                    for chunk in unwrap_model(model) for name, param in chunk.named_parameters()
+        def gradient_identities(local_scaling=False):
+            return [{"name": name, **tensor_identity(param.main_grad,
+                        chunk.param_to_buffer[param].gradient_scaling_factor if local_scaling else None)}
+                    for chunk, module in zip(model, unwrap_model(model))
+                    for name, param in module.named_parameters()
                     if hasattr(param, "main_grad")]
 
         for model_chunk in model:
@@ -157,7 +161,14 @@ def main():
 
             def finish_grad_sync(original=original_finish):
                 current["pre_dp_grads"] = gradient_identities()
-                return original()
+                expected = gradient_identities(local_scaling=True) if resolved.is_scaling_mode else None
+                result = original()
+                current["post_dp_grads"] = gradient_identities()
+                if expected is not None:
+                    current["local_gradient_scaling_matches"] = current["post_dp_grads"] == expected
+                current["dp_communication_issued"] = all(bucket.communication_issued
+                    for chunk in model for buffer in chunk.buffers for bucket in buffer.buckets)
+                return result
             model_chunk.finish_grad_sync = finish_grad_sync
 
         report["gradient_scaling_factors"] = [bucket.gradient_scaling_factor

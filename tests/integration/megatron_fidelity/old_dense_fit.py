@@ -71,6 +71,7 @@ def main():
     regressions = [sys.executable, "-m", "pytest", "-q", "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
                    "tests/unit_tests/profiler/test_cmd_trace_controls.py",
                    "tests/unit_tests/distributed/test_ddp_overlap_trace.py",
+                   "tests/unit_tests/distributed/test_ddp_bucketing_scaling_mode.py",
                    "tests/unit_tests/test_training_scaling_ddp_overlap_finalize_base.py",
                    "tests/unit_tests/test_training_optimizer_microphase.py",
                    "tests/unit_tests/test_mixed_precision_update.py",

@@ -14,12 +14,13 @@
 | 2026-11-12 | Archived Q6 acceptance and resumed investigation; narrowed the final interview to the concrete protocol. |
 | 2026-11-12 | Resumed implementation, archived first-probe RCA coverage, and submitted the corrected interpreter probe. |
 | 2026-11-12 | Recovered node attribution, native replay failure RCA, and consistent target CPU runtime results; refreshed next actions/checkpoint. |
+| 2026-11-12 | Recovered running finalization/engine captures, fixture failure RCA, and33-case CPU result; corrected stale current-state text. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. The first 1-H800 probe failed before compute. The interpreter correction is committed in bfb4d6a; corrected probe exp-1112-191356-660772 passed runtime/GEMM and launcher returned succeeded. Baseline Nsight diagnostic passed; initial high-level suite exposed a DDP mode/control coupling, corrected suite44/44 passed. Dense fit job exp-1112-192850-442534 is active (session40289),4 H800. Model timing remains unmeasured.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm reduction is committed and verified (e22bb82); fake local finalization and complete-model launch attribution are under GPU qualification. Current jobs: finalization exp-1112-214723-250070 and engine-NVTX exp-1112-215429-462576, each1 H800/codesign. Full native/fake state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -163,9 +164,20 @@
 98. P4 corrected norm exp-1112-213218-624360: both ranks13.0, zero absolute/relative norm error, clipped gradients exactly match complete-vector reference. Personal creator/local NFS/platform+replica Succeeded/exit0/restart0 verified; all task jobs terminal. Numerical probe PASS; formal model timing still pending.
 99. Production native/fake standard/custom backward now enters existing node-provenance scope after loss scaling. CPU29/29 PASS2.18s with NVTX off/on and unchanged scalar gradients. Full-model GPU ownership awaits actual model capture. Do not extrapolate probe ownership to the complete model.
 
+100. Committed actual global-norm correction/evidence as e22bb82. P4 fake now executes existing finish_grad_sync; DDP factor uses logical fake_dp while buffer groups/shards remain physical. Bucket scaling gets actual compute NVTX provenance; fake overlap placeholder records real CMD duration instead of backward-to-host-gap. Removed the superseded host-inference function; replaced its tests with production finalization-scope execution. First CPU32-case attempt had3 fixture failures because CMD trace_start/current_iter were omitted; fixed fixture only,32/32 PASS2.01s. py_compile first hit root-owned __pycache permission; task-specific /data/ycfeng/tmp prefix passed.
+101. Submitted old_dense_finalization_1112a exp-1112-214505-428749,1 H800/codesign, launcher49395. No native rerun; reuse original finite1112a replay. Predictions:4F/4B eachstep, actual finish call, logical factor0.5, pre-DP gradients remain native-exact, post-DP equals local0.5 reference. Remote DP/shared sums and global model norm remain separate missing values. Expanded audit names both boundaries and local_scaling_matches; not timing acceptance.
+102. Complete-step controls now open one sample on the first forward only and count F/B/finalization until zero_grad. Prepared all4-rank1-H800 NVTX capture with exact native pipeline replay/loss scale128; total requested2≤8. Expected4F/4B/1finish/optimizer per sample. This tests production node provenance; replay artifact copies and zero-grad ownership may remain unknown and must be reported rather than assigned by host time. Formal5/10/3 waits for complete matching state.
+
+103. Resumption recovered CPU session56918:33/33 PASS2.08s for finalization, CMD controls and launch oracle. Before further edits checked existing GPU jobs; no duplicate submission. Finalization1112b rank0 completed2 steps with4F/4B, factor0.5, exact local-scaling hashes and finite norms279.7679423/281.9124421. Other ranks are pending; remote DP/shared sums and global-model norm remain unqualified.
+104. Finalization1112a failed before training:73/76 checks passed,3 mock assertions used wrong positional indices; corrected only fixture group[4]/factor[7]. Replacement1112b actual GPU suite76/76 PASS6.52s. Exact-job failure collector has6 query groups successful,2 audit reads timeout12s, no existing DeepScan. Container exit1 at13:45:54Z precedes critical-task cleanup13:45:57Z; initiating stop fields remain UNKNOWN. Selected RCA saved in old_dense_finalization_1112a_failure_rca.json.
+105. Full-model original node capture1112a Succeeded/exit0/restart0, all4 ranks have2 complete samples of4F/4B/1finish. Measured compute active163.347–163.813ms, unknown140/176 activities and5.111–5.177ms. Unknown128 FP16 adds per rank occur after node posthooks inside engine InputBuffer::add;4 Fill kernels,8/16 memcpy and last-stage36 loss activities remain distinct. Local DP scaling contributes about4.67ms that overlap-off simulator currently drops.
+106. Engine-frame RCA inspected official Torch2.1.2 engine.cpp/InputBuffer.cpp: evaluate_function RECORD_FUNCTION encloses node calls and subsequent InputBuffer::add. Analyzer inherits only an actual same-thread enclosing engine frame with one explicit node cmd_uid. Added official emit_nvtx outside measured samples. CPU regression reproduces missing posthook adds and passes after correction; GPU1112b exp-1112-215429-462576 is Starting, exact creator/local NFS verified. Expected128 unknown adds disappear; remaining activities stay unqualified.
+
+107. P4 local finalization rank0 compared against raw saved native:194/194 pre-DP gradients exact both steps; local post-DP scaling reference exact. An initial comparison used the selected native summary without hashes and raised KeyError; switched to existing raw native JSON, without any rerun. Remaining ranks continue1112b. Verified production correction/76-case GPU regression ready for commit; simulator preservation and remote values remain pending.
+
 ## Next Actions
 
-1. Commit the verified global-norm correction; replay recovery/runtime/node evidence are already committed.
+1. Global norm is committed in e22bb82; inspect current finalization and all-rank NVTX jobs before further production edits.
 2. P3/P4: execute fake local gradient finalization/logical-DP scaling; global-norm correction now passes its actual distributed probe. Preserve separate missing DP/shared reduction outputs and optimizer-state qualification; verify actual-model work before formal timing.
 3. P3: integrate qualified node provenance into actual native/fake backward and test full-model launch/communication coverage. Formal5/10/3 waits for finite matched work.
 4. Target CPU/GPU runtime imports and ordinary dense/grouped kernels pass. Complete native target model prerequisites while old P3/P4 continues; P5b/P6B and A remain unfinished.
@@ -179,7 +191,7 @@
 | P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。 |
 | P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。 |
 | P3 旧实现测量和 RCA | TODO | pre-DP匹配；完整状态和正式timing仍未完成。 |
-| P4 修正偏差 | TODO | 实际分布式norm已修正；fake finalization待实现。 |
+| P4 修正偏差 | TODO | norm已提交；actual fake finalization已实现，rank0通过，其他rank待验证。 |
 | P5a 目标映射 | PASS | fixed target兼容性映射已记录。 |
 | P5b 迁移 | TODO | runtime普通kernels通过；完整模型和port待执行。 |
 | P6B 小模型精度/full fake | TODO | 等待P3/P4/P5b。 |
@@ -189,7 +201,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** action96至action99｜**当前前沿：** P3/P4 fake finalization与模型GPU归属
+**检测窗口：** action98至action106｜**当前前沿：** P3/P4 finalization全rank验证、engine GPU归属与remote gradient状态
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -201,23 +213,26 @@
 | D6 分析空转 | CLEAR | action98形成实际修正数值证据。 |
 | D7 路线违背 | CLEAR | 保留原结果、fixed target和B-before-A。 |
 
-**文档检查：** S1–S6均未发现明显缺陷；Next Actions已随实际结果更新。
+**文档检查：** S5 progress.md Current State曾保留早期fit作业和P4未启动状态，已按实际jobs/commits修正；S1/S2/S3/S4/S6未见缺陷。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/plan合理，无需改动。
+**分支：** B：progress存在过期状态，已修正文档再继续。
+
+**文档更新（先执行）：**
+1. progress.md Current State与P4证据：替换过期job和待实现描述，保留未验收边界（可直接执行，已完成）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P4提交norm修正→完成标志：实际两rank参考norm13和clipping通过、提交代码及证据。
-2. P3/P4 fake local finalization→完成标志：finish_grad_sync确实调用、逻辑DP scaling执行、物理buffer布局保持正确；远端reduction值仍单独验证。
+1. P4 finalization收束→完成标志：4 ranks实际finish/scaling/梯度hash通过，及时提交代码与证据。
+2. P3模型engine归属→完成标志：128 adds按actual frame归属，剩余loss/copies/zero-grad有明确执行范围；与finalization并行使用2≤8 GPUs。
 3. P3完整模型归属与状态→完成标志：所有measured GPU活动有actual launch provenance，native/fake完整工作符合比较条件。
 4. P3/P4 -> P5b -> P6B→完成标志：逐rank/phase compute≤5%、step≤10%和full fake功能通过。
 
 ## 4. 最值得关注的 3 点
 
 1. norm修复两rank返回13和精确clipping；这项数值正确性已验证。
-2. fake只写finalize metadata仍是完整工作阻碍，不能只补0.5便宣称状态相同。
+2. rank0实际scaling hashes通过；DP/shared remote sums缺失，local0.5不能宣称完整状态相同。
 3. backward实际函数CPU29项通过；完整GPU模型归属和5/10/3仍待验证。

@@ -419,6 +419,8 @@ class CMD:
                     self.duration = 0.0
             
             self.duration = round(self.duration, 2)
+            if self.op_semantics == "metadata_placeholder":
+                self.finalize_base_duration_ms = self.duration
             self.time_stamp = round(self.stop_time * 1000, 2)
 
             if self.rank_id not in self.stage_operations_trace_dict:

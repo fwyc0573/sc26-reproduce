@@ -1,0 +1,45 @@
+{
+  "scope": "Two-step fit and execution qualification; not accuracy or throughput acceptance.",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "executable": "/opt/conda/envs/megatron_env/bin/python",
+  "bucket_sha256": "d5805f66dd083ed7654732be87151f719b69cc2e4849a258a9ed015735cff58c",
+  "commands": [
+    {
+      "stage": "scaling_regressions",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
+        "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+        "tests/unit_tests/distributed/test_ddp_overlap_trace.py",
+        "tests/unit_tests/distributed/test_ddp_bucketing_scaling_mode.py",
+        "tests/unit_tests/test_training_scaling_ddp_overlap_finalize_base.py",
+        "tests/unit_tests/test_training_optimizer_microphase.py",
+        "tests/unit_tests/test_mixed_precision_update.py",
+        "tests/unit_tests/test_scaling_shared_embeddings.py",
+        "tests/unit_tests/test_scaling_loss.py",
+        "tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
+        "--junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_finalization_1112a/scaling_regressions.xml"
+      ],
+      "returncode": 1,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_finalization_1112a/scaling_regressions.log"
+    }
+  ],
+  "native_replay_source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_replay_1112a",
+  "fake_distributed_environment": {
+    "MASTER_ADDR": "127.0.0.1",
+    "MASTER_PORT": "0",
+    "RANK": "0",
+    "WORLD_SIZE": "1",
+    "LOCAL_RANK": "0",
+    "TORCHELASTIC_USE_AGENT_STORE": "False"
+  },
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-7f4e1a78-d81d-f16c-64fc-faba5d6826c2)\n",
+  "build_interpreters": {
+    "python3": "/opt/conda/envs/megatron_env/bin/python3",
+    "python3-config": "/opt/conda/envs/megatron_env/bin/python3-config"
+  }
+}
