@@ -146,12 +146,24 @@
 87. Replay1112a personal API confirms Failed/exit1/restart0, gpu-h800-0524, finish13:05:01Z. All4 native audits completed2 steps/4F/4B, finite successful optimizer norms; fake rank0 failed before setup with EADDRINUSE36575. Failure collector exact objects/UIDs and13:04–13:06Z:6 query groups PASS; both all-operation audit reads timed out12s; no existing DeepScan. Incident log explicitly OLD_DENSE_FIT_FAIL fake_rank0 at13:04:58Z. Port owner's identity and initiating stop actor/reason/request time UNKNOWN. Preserve native replay; never rerun native solely for launcher recovery.
 88. Target candidate TE Torch extension build64070 completed0; official wheel build sha2564ec48f0c0b161269613a95630445b953a7b865f88506999c8edf572c183e774b. CPU Python3.12.13/Torch2.11.0+cu130/cuDNN91900/TE2.20.2 core+Torch imports PASS. This is PyPI2.20.2, not target dev pin2.20.2+44f31bbe; CUDA13 driver and target runtime/model validation remain pending. No vendor source bypass.
 
+89. Committed verified node/memory attribution as0e0b814. Before fake recovery, inspected official PyTorchv2.1.2 rendezvous.py: env rank0 TCPStore accepts port0; elastic agent api.py chooses a free socket port then closes it before worker binds. Observed EADDRINUSE confirms bind collision; its owning process is UNKNOWN. Direct physical-world1 Python with env MASTER_PORT0 removes the free-port/close/rebind gap; no retry/fixed port or training source change. CPU actual Torch2.11 gloo/store probe requested0, allocated34171, world1 all-reduce7 PASS. Recovery dry-run has suite+four fake ranks only, all strict native replay; no native rerun.
+90. Prepared replay1112b1-H800/codesign, same company image/source/approved dimensions, initial-loss-scale128. Native replay source remains1112a; new outputs/caches1112b. Pre-run prediction: fake setup succeeds with OS-allocated TCPStore, first-step pipeline inputs/gradients match; complete pre-DP parameter gradients should match native, while missing fake finalization/DP/shared/norm semantics may still prevent optimizer/state equality. Archive exact differences, not timing acceptance.
+
+91. Replay recovery exp-1112-211529-053082 Running, creator/local NFS verified; launcher32140 stays alive. CPU target probe imports exact pinned source core/GPT/MoE/training modules PASS. Prepared1-H800 target kernel probe alongside recovery (total2≤8): Python3.12.13/Torch2.11/cu130/TE2.20.2, explicit existing locally mounted NVIDIA cuda-compat13.0/580.178.04, preserving inherited LD_LIBRARY_PATH/NCCL. Pre-run prediction: actual H800 CUDA13 driver init, FP16/BF16 Torch GEMM and TE Linear/GroupedLinear outputs+dgrad+wgrad match exact integer arithmetic. No worker dependency install, no model/timing acceptance. Common-parent NFS source/data/ycfeng and actual PYTHONPATH are explicit.
+
+92. Recovery rank0 completed both steps, finite update norms559.5358847/563.8248842. Batches and each microbatch input/output/output-gradient exactly match native; all194 native pre-DP parameter gradients equal fake pre-optimizer gradients in both steps. All194 final/native pre-optimizer gradients differ. Native bucket factor0.5 versus fake1; fake never calls finish_grad_sync. This localizes observed divergence after backward. Other ranks remain pending; no timing pass. Reusable comparator explicitly names compared boundaries.
+93. Prepared independent2-H800 global-norm original probe (combined requested4≤8). Input rank vectors[3,4] and[0,12], Torch full-vector reference norm13. Inspected production clip_grad_norm_fp32 skips SUM model-parallel all_reduce; pre-run prediction: actual ranks report5/12 and wrong clipped gradients, while norm reference13. Observe-only probe reports correctness FAIL without converting an intentional diagnostic into a platform failure. Training source unchanged until baseline results are preserved.
+
+94. Recovery1112b Succeeded/exit0/restart0, all4 fake ranks completed both steps.64/64 suite PASS6.08s. All batch/pipeline values and full pre-DP parameter gradients match native exactly:194 each first-stage rank and195 each last-stage rank, both steps. Every pre-optimizer gradient differs; fake pre-DP boundary absent/factor1 versus native0.5. Selected comparison/report retained. New gradient finalization work must preserve these causes and not extrapolate a timing pass.
+95. Target kernel job exp-1112-211837-709477 Succeeded/exit0/restart0, exact common-parent NFS/creator verified. H800 hostdriver570.124.06 loaded explicit local NVIDIA libcuda580.178.04;6 exact checks PASS across FP16/BF16 Torch GEMM and TE Linear/GroupedLinear forward/dgrad/wgrad. All5 fixed-source core/GPT/MoE/training imports PASS. Runtime qualified for these paths only; native models/capture/migration still pending.
+96. Global-norm original exp-1112-212345-058213 Succeeded as observe-only diagnosis: correct full-vector13, production rank norms5/12, relative errors61.5385%/7.6923% and wrong clipped gradients. This confirms missing model-parallel SUM independently of model replay. All3 new jobs terminal, no active taskGPU allocation. Restore actual norm reduction, verify same two-rank reference, then actual-model finalization/oracle.
+
 ## Next Actions
 
-1. Commit verified node/memory attribution and its CPU/GPU evidence.
-2. P3/P4: replace single-process fake torchrun rendezvous with direct Python/env world1 and OS-assigned TCPStore port0; reuse existing native replay in a new output, one H800, and compare exact step0 pre-DP gradients. Diagnose finalization/shared/DP/norm differences separately.
+1. Commit verified replay recovery and target runtime evidence; node/memory attribution is already in0e0b814.
+2. P3/P4: restore demonstrated global-norm reduction and fake local gradient finalization/logical-DP scaling. Preserve separate missing DP/shared reduction outputs and optimizer-state qualification; verify actual-model work before formal timing.
 3. P3: integrate qualified node provenance into actual native/fake backward and test full-model launch/communication coverage. Formal5/10/3 waits for finite matched work.
-4. In parallel on CPU: target runtime imports are qualified; prepare a1-H800 CUDA13/target import/kernel probe. P5b/P6B still wait for old measurements/corrections; A resources remain separate.
+4. Target CPU/GPU runtime imports and ordinary dense/grouped kernels pass. Complete native target model prerequisites while old P3/P4 continues; P5b/P6B and A remain unfinished.
 
 ## 1. 规划完成情况
 
@@ -161,10 +173,10 @@
 | --- | --- | --- |
 | P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。 |
 | P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。 |
-| P3 旧实现测量和 RCA | TODO | node probe归属已合格；实际模型/梯度及正式测量未完成。 |
-| P4 修正偏差 | TODO | 完整步骤已提交375ae0c；replay fake尚未进入模型。 |
+| P3 旧实现测量和 RCA | TODO | 所有rank完整pre-DP梯度匹配；finalization和正式测量未完成。 |
+| P4 修正偏差 | TODO | replay恢复已验证；DP/scaling/global norm修正待执行。 |
 | P5a 目标映射 | PASS | 固定目标兼容性映射已有报告。 |
-| P5b 迁移 | TODO | CPU runtime imports通过；GPU runtime/source migration待验证。 |
+| P5b 迁移 | TODO | CPU/GPU imports及普通dense/grouped kernels通过；native模型和迁移待验证。 |
 | P6B 小模型精度/full fake | TODO | 正式测量和迁移未完成。 |
 | P6A full 真实精度 | TODO | B后建立资源。 |
 | P7 skills/归档 | TODO | 依赖真实迁移及B/A经验。 |
@@ -172,19 +184,19 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 375ae0c前一次checkpoint至action88｜**当前前沿：** P3/P4匹配训练状态、模型compute归属；CPU目标runtime前提
+**检测窗口：** 0e0b814前一次checkpoint至action96｜**当前前沿：** P3/P4匹配训练状态、模型compute归属；CPU目标runtime前提
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | node/memory补齐当前oracle缺失能力；停止扩展probe，进入实际模型。 |
-| D2 细节反复重试 | CLEAR | TE失败分别排除了header/cuDNN/CCCL原因，consistent组合已build/import PASS；fake启动第一次失败已有明确异常。 |
+| D2 细节反复重试 | CLEAR | 一次fake启动恢复已通过；TE build/import/GPU组合通过，没有同因重试。 |
 | D3 支线问题修补 | CLEAR | provenance、replay和runtime都清除P3/P4/P5b前提。 |
-| D4 可并行任务停滞 | CLEAR | CPU runtime与GPU诊断同时推进，GPU最多6≤8。 |
+| D4 可并行任务停滞 | CLEAR | target kernel和replay并行；norm probe独立推进，GPU最多4≤8。 |
 | D5 超范围镀金 | CLEAR | 未增加模型、format或阈值。 |
-| D6 分析空转 | CLEAR | node归属产生21项/真实GPU证据；runtime产生可用extension。 |
+| D6 分析空转 | CLEAR | 产生all-rank梯度比较、64项复验及6组实际target kernels。 |
 | D7 路线违背 | CLEAR | 保留旧证据、逐原因修正，B先A后和fixed target不变。 |
 
-**文档检查：** S5 progress.md旧Next Actions第1项仍要求已完成的375ae0c提交；需更新。S1–S4/S6均未发现明显缺陷。
+**文档检查：** S5 progress.md旧Next Actions仍要求已完成的node提交/replay恢复/target probe；已更新。S1–S4/S6均未发现明显缺陷。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -192,18 +204,18 @@
 **分支：** B：progress存在过期动作，更新后继续。
 
 **文档更新（先执行）：**
-1. progress.md Next Actions：删除已完成schedule提交，写入node提交/一卡fake recovery/模型oracle/runtime probe（可直接执行，已执行）。
+1. progress.md Next Actions：记录已完成replay/runtime，改为global norm、local finalization、模型oracle/native target prerequisites（可直接执行，已执行）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：提交已验证node/memory归属→完成标志：代码、fixtures、命令和结果同一可审阅commit。
-2. P3/P4：复用native补跑fake→完成标志：逐rank有限且匹配的完整工作/梯度；失败须保留具体差异。
-3. 并行：P3模型provenance ‖ 目标GPUruntime资格→完成标志：实际模型GPU活动归属明确；固定target导入/实际H800算子可执行。
+1. P3/P4：提交replay/runtime证据，修复global norm/local finalization→完成标志：实际分布式norm与reference一致，local scaling确实执行。
+2. P3/P4：DP/shared reductions和optimizer状态→完成标志：逐rank有限且匹配的完整工作；未匹配边界保持FAIL。
+3. 并行：P3模型provenance ‖ 目标native模型前提→完成标志：实际模型GPU活动归属明确；固定target完整dense/MoE模型可执行。
 4. P3/P4 -> P5b -> P6B→完成标志：compute逐rank/phase≤5%、step≤10%以及full fake功能。
 
 ## 4. 最值得关注的 3 点
 
-1. node probe已解决明确跨线程归属，实际模型和通信归属仍待测。
-2. native replay已保存且有限；fake只需一卡补跑，不重复四卡native。
-3. CUDA13/TE extension CPU通过，但target dev pin、driver及模型资格不能由此推断。
+1. 全rank/both-step pre-DP gradients精确一致；差异实测定位在finalization之后。
+2. global norm两卡probe确认缺归约，必须修正而非用timing系数补偿。
+3. target CUDA13/TE普通kernels已通过；完整模型/迁移和正式timing仍待验证。

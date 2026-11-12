@@ -1,0 +1,200 @@
+{
+  "native_audit/rank0.json": {
+    "execution_completed": true,
+    "optimizer_norms_finite": true,
+    "gradient_scaling_factors": [
+      0.5
+    ],
+    "steps": [
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 1,
+          "scaler_updates": [
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 534.6456186110572,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65695.25439453125
+        },
+        "pre_dp_gradient_count": 194,
+        "pre_optimizer_gradient_count": 194
+      },
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 2,
+          "scaler_updates": [
+            false,
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 535.0094625331407,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65695.2568359375
+        },
+        "pre_dp_gradient_count": 194,
+        "pre_optimizer_gradient_count": 194
+      }
+    ]
+  },
+  "native_audit/rank1.json": {
+    "execution_completed": true,
+    "optimizer_norms_finite": true,
+    "gradient_scaling_factors": [
+      0.5
+    ],
+    "steps": [
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 1,
+          "scaler_updates": [
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 534.6456186110572,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65695.25439453125
+        },
+        "pre_dp_gradient_count": 194,
+        "pre_optimizer_gradient_count": 194
+      },
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 2,
+          "scaler_updates": [
+            false,
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 535.0094625331407,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65695.2568359375
+        },
+        "pre_dp_gradient_count": 194,
+        "pre_optimizer_gradient_count": 194
+      }
+    ]
+  },
+  "native_audit/rank2.json": {
+    "execution_completed": true,
+    "optimizer_norms_finite": true,
+    "gradient_scaling_factors": [
+      0.5
+    ],
+    "steps": [
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 1,
+          "scaler_updates": [
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 244.91877639586966,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65539.41259765625
+        },
+        "pre_dp_gradient_count": 195,
+        "pre_optimizer_gradient_count": 195
+      },
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 2,
+          "scaler_updates": [
+            false,
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 243.6478712327485,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65539.4150390625
+        },
+        "pre_dp_gradient_count": 195,
+        "pre_optimizer_gradient_count": 195
+      }
+    ]
+  },
+  "native_audit/rank3.json": {
+    "execution_completed": true,
+    "optimizer_norms_finite": true,
+    "gradient_scaling_factors": [
+      0.5
+    ],
+    "steps": [
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 1,
+          "scaler_updates": [
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 244.91877639586966,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65539.41259765625
+        },
+        "pre_dp_gradient_count": 195,
+        "pre_optimizer_gradient_count": 195
+      },
+      {
+        "forward_count": 4,
+        "backward_count": 4,
+        "optimizer": {
+          "unscale_calls_total": 2,
+          "scaler_updates": [
+            false,
+            false
+          ],
+          "update_successful": true,
+          "grad_norm": 243.6478712327485,
+          "grad_norm_finite": true,
+          "num_zeros": null,
+          "grad_scale_func_set": true,
+          "loss_scale": 128.0,
+          "peak_allocated_mb": 65539.4150390625
+        },
+        "pre_dp_gradient_count": 195,
+        "pre_optimizer_gradient_count": 195
+      }
+    ]
+  },
+  "fake_rank0_audit/rank0.json": {
+    "execution_completed": null,
+    "optimizer_norms_finite": false,
+    "gradient_scaling_factors": null,
+    "steps": []
+  }
+}

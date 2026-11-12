@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import os
+import shutil
 from pathlib import Path
 import sys
 
@@ -28,7 +29,10 @@ def tensor_identity(tensor):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--native-replay-directory", type=Path)
     options, training_args = parser.parse_known_args()
+    if options.native_replay_directory is not None:
+        options.native_replay_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     sys.argv = ["pretrain_llama.py", *training_args]
     root = Path(__file__).resolve().parents[3]
@@ -55,7 +59,7 @@ def main():
         args = get_args()
         current = {"iteration": args.iteration, "current_iter": args.current_iter,
                    "simu_start": args.simu_start, "forward_count": 0, "backward_count": 0,
-                   "batches": []}
+                   "batches": [], "pipeline": []}
         report["steps"].append(current)
 
     def observe_batch(function):
@@ -71,20 +75,42 @@ def main():
     entry.get_batch = observe_batch(entry.get_batch)
     fake_work.sim_get_batch = observe_batch(fake_work.sim_get_batch)
 
-    def observe_work(function, kind, starts_step=False):
+    def first_tensor(value):
+        return value[0] if isinstance(value, list) else value
+
+    def observe_work(function, kind, fake=False):
         @wraps(function)
         def observed(*args, **kwargs):
-            if starts_step and (current is None or "optimizer" in current):
+            if fake and kind == "forward" and (current is None or "optimizer" in current):
                 begin_step()
-            if current is not None:
-                current[kind + "_count"] += 1
-            return function(*args, **kwargs)
+            microbatch = current[kind + "_count"]
+            current[kind + "_count"] += 1
+            resolved = get_args()
+            rank = resolved.fake_current_rank_id if fake else resolved.rank
+            step = len(report["steps"]) - 1
+            directory = options.native_replay_directory
+            if kind == "backward":
+                gradient = first_tensor(args[3] if fake else args[2])
+                current["pipeline"][microbatch]["output_gradient"] = tensor_identity(gradient)
+                if directory is not None and not fake and gradient is not None:
+                    torch.save(gradient.detach().cpu(), directory /
+                        f"grad_to_rank{rank}_iter{step}_mb{microbatch}.pt")
+            result = function(*args, **kwargs)
+            if kind == "forward":
+                output = first_tensor(result[0] if fake else result)
+                input_tensor = first_tensor(result[1] if fake else args[4])
+                current["pipeline"].append({"microbatch": microbatch,
+                    "input": tensor_identity(input_tensor), "output": tensor_identity(output)})
+                if directory is not None and not fake and input_tensor is not None:
+                    torch.save(input_tensor.detach().cpu(), directory /
+                        f"activation_to_rank{rank}_iter{step}_mb{microbatch}.pt")
+            return result
         return observed
 
     schedules.forward_step = observe_work(schedules.forward_step, "forward")
     schedules.backward_step = observe_work(schedules.backward_step, "backward")
-    fake_work.sim_forward_step = observe_work(fake_work.sim_forward_step, "forward", starts_step=True)
-    fake_work.sim_backward_step = observe_work(fake_work.sim_backward_step, "backward")
+    fake_work.sim_forward_step = observe_work(fake_work.sim_forward_step, "forward", fake=True)
+    fake_work.sim_backward_step = observe_work(fake_work.sim_backward_step, "backward", fake=True)
     original_train_step = training.train_step
 
     @wraps(original_train_step)
@@ -100,6 +126,12 @@ def main():
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         config = get_model_config(model[0])
         resolved = get_args()
+        if options.native_replay_directory is not None:
+            if resolved.is_scaling_mode:
+                shutil.copytree(options.native_replay_directory,
+                                resolved.scaling_replay_cache_dir, dirs_exist_ok=True)
+            else:
+                options.native_replay_directory.mkdir(parents=True, exist_ok=True)
         report["arguments"] = {name: str(value) for name, value in vars(resolved).items()
                                if name not in ("stage_operations_trace", "global_model_params_dict")}
         report["logical_rank"] = resolved.fake_current_rank_id if resolved.is_scaling_mode else resolved.rank
@@ -115,6 +147,21 @@ def main():
                     "sha256": tensor_identity(weight)["sha256"]})
             report["parameter_shapes"].extend({"name": name, **tensor_identity(param)}
                                              for name, param in chunk.named_parameters())
+        def gradient_identities():
+            return [{"name": name, **tensor_identity(param.main_grad)}
+                    for chunk in unwrap_model(model) for name, param in chunk.named_parameters()
+                    if hasattr(param, "main_grad")]
+
+        for model_chunk in model:
+            original_finish = model_chunk.finish_grad_sync
+
+            def finish_grad_sync(original=original_finish):
+                current["pre_dp_grads"] = gradient_identities()
+                return original()
+            model_chunk.finish_grad_sync = finish_grad_sync
+
+        report["gradient_scaling_factors"] = [bucket.gradient_scaling_factor
+            for chunk in model for buffer in chunk.buffers for bucket in buffer.buckets]
         original_step = optimizer.step
         original_unscale = optimizer._unscale_main_grads_and_check_for_nan
         original_scaler_update = optimizer.grad_scaler.update
@@ -136,6 +183,7 @@ def main():
 
         @wraps(original_step)
         def optimizer_step(*step_args, **step_kwargs):
+            current["grads_before_optimizer"] = gradient_identities()
             result = original_step(*step_args, **step_kwargs)
             successful, norm, zeros = result
             value = None if norm is None else float(norm)

@@ -23,7 +23,8 @@ def main():
     fit = subprocess.run([sys.executable, str(scripts / "old_dense_fit.py"),
         "--cloud-directory", str(cloud), "--local-report", str(options.local_report),
         "--dry-run"], check=True, capture_output=True, text=True)
-    common = json.loads(fit.stdout)["commands"][-1]
+    fit_configuration = json.loads(fit.stdout)
+    common = fit_configuration["commands"][-1]
     common[common.index(str(root / "pretrain_llama.py"))] = str(scripts / "capture_old_dense_controls.py")
     commands = []
     for rank in range(4):
@@ -51,6 +52,7 @@ def main():
     env = os.environ.copy()
     env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
     env["CUDA_DEVICE_MAX_CONNECTIONS"] = "1"
+    env.update(fit_configuration["fake_distributed_environment"])
     for item in commands:
         with (cloud / (item["tag"] + ".log")).open("w") as output:
             result = subprocess.run(item["command"], cwd=cloud, env=env,

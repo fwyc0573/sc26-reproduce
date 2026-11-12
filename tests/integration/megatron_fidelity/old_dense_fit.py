@@ -16,9 +16,18 @@ def main():
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--audit-work", action="store_true")
+    parser.add_argument("--native-pipeline-replay", action="store_true")
+    parser.add_argument("--initial-loss-scale", type=float)
+    parser.add_argument("--native-replay-source", type=Path)
     args = parser.parse_args()
+    if args.native_pipeline_replay and not args.audit_work:
+        parser.error("--native-pipeline-replay requires --audit-work")
     cloud = args.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if args.native_replay_source is not None and not args.native_pipeline_replay:
+        parser.error("--native-replay-source requires --native-pipeline-replay")
+    replay_source = (args.native_replay_source or cloud).resolve()
+    replay_source.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     root = Path(__file__).resolve().parents[3]
     common = [
         str(root / "pretrain_llama.py"), "--use-mcore-models", "--transformer-impl", "local",
@@ -33,9 +42,11 @@ def main():
         "--log-interval", "1", "--eval-iters", "1", "--eval-interval", "100000",
         "--do-trace", "False", "--trace-start", "2",
     ]
+    if args.initial_loss_scale is not None:
+        common.extend(["--initial-loss-scale", str(args.initial_loss_scale)])
     native = [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", "4",
               *common, "--tensor-model-parallel-size", "1", "--pipeline-model-parallel-size", "2"]
-    fake = [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", "1",
+    fake = [sys.executable,
             *common, "--tensor-model-parallel-size", "1", "--pipeline-model-parallel-size", "1",
             "--is-scaling-mode", "--fake-world-size", "4", "--fake-pp", "2", "--fake-tp", "1",
             "--fake-dp", "2", "--fake-exp", "1", "--fake-gpus-per-node", "4", "--fake-local-rank", "0",
@@ -47,7 +58,11 @@ def main():
         native[native.index(str(root / "pretrain_llama.py"))] = audit
         native.extend(["--output-directory", str(cloud / "native_audit")])
         fake[fake.index(str(root / "pretrain_llama.py"))] = audit
-        workloads = [("native", native)]
+        if args.native_pipeline_replay:
+            native.extend(["--native-replay-directory", str(cloud / "native_pipeline_replay")])
+            fake.extend(["--native-replay-directory", str(replay_source / "native_pipeline_replay")])
+            fake.append("--scaling-strict-grad-replay")
+        workloads = [] if args.native_replay_source is not None else [("native", native)]
         for rank in range(4):
             rank_command = list(fake)
             rank_command[rank_command.index("--fake-current-rank-id") + 1] = str(rank)
@@ -67,11 +82,18 @@ def main():
         "scope": "Two-step fit and execution qualification; not accuracy or throughput acceptance.",
         "source": str(root), "python": sys.version, "executable": sys.executable,
         "bucket_sha256": hashlib.sha256((root / "megatron/core/distributed/param_and_grad_buffer.py").read_bytes()).hexdigest(),
-        "commands": [],
+        "commands": [], "native_replay_source": str(replay_source) if args.native_pipeline_replay else None,
+        "fake_distributed_environment": {"MASTER_ADDR": "127.0.0.1", "MASTER_PORT": "0",
+            "RANK": "0", "WORLD_SIZE": "1", "LOCAL_RANK": "0", "TORCHELASTIC_USE_AGENT_STORE": "False"},
     }
     if args.dry_run:
         print(json.dumps(dict(report, commands=[regressions, *[command for _, command in workloads]]), indent=2))
         return 0
+    if args.native_replay_source is not None:
+        for rank in range(4):
+            audit = json.loads((replay_source / "native_audit" / f"rank{rank}.json").read_text())
+            if not audit.get("execution_completed") or not audit.get("optimizer_norms_finite"):
+                raise RuntimeError(f"Native rank{rank} replay source is incomplete or nonfinite")
     cloud.mkdir(parents=True, exist_ok=False)
     report["nvidia_smi"] = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True).stdout
     env = os.environ.copy()
@@ -84,6 +106,7 @@ def main():
         stage_env = env.copy()
         if name.startswith("fake_rank"):
             stage_env["CUDA_VISIBLE_DEVICES"] = "0"
+            stage_env.update(report["fake_distributed_environment"])
         with (cloud / (name + ".log")).open("w") as output:
             result = subprocess.run(command, cwd=root if name == "scaling_regressions" else cloud, env=stage_env, stdout=output, stderr=subprocess.STDOUT)
         report["commands"].append({"stage": name, "command": command, "returncode": result.returncode, "log": str(cloud / (name + ".log"))})
