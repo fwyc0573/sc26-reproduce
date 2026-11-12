@@ -54,6 +54,8 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             steps.append(row)
         if text.startswith("autograd::engine::evaluate_function: "):
             engine_ranges.append(row)
+        if text.startswith("scaling_replay_io|"):
+            ranges.append(dict(row, fields={"phase": "replay_io"}))
         fields = breakdown.parse_cmd_nvtx_label(text, cmd_prefix)
         if fields is not None:
             ranges.append(dict(row, fields=fields))
@@ -135,6 +137,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         compute = []
         communication = []
         unknown = []
+        replay = []
         for activity, activity_id, start, end, stream, pid, correlation, launch, tid in rows:
             if launch is None or pid != breakdown.derive_global_pid(step["tid"]):
                 continue
@@ -143,10 +146,11 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             enclosing = enclosing_ranges(tid, launch)
             parents = [r for r in enclosing if "phase" not in r["fields"]]
             parent = min(parents, key=lambda r: r["end"] - r["start"]) if parents else None
-            phases = [r for r in enclosing if r["fields"].get("phase") in ("compute", "comm")]
+            phases = [r for r in enclosing if r["fields"].get("phase") in ("compute", "comm", "replay_io")]
             phase = min(phases, key=lambda r: r["end"] - r["start"]) if phases else None
             kind = phase["fields"]["phase"] if phase else None
-            op = parent["fields"]["op"] if parent else None
+            identity = phase if phase is not None and kind != "replay_io" else parent
+            op = identity["fields"]["op"] if identity else None
             record = {
                 "activity": activity, "activity_id": activity_id,
                 "correlation_id": correlation, "launch_tid": tid,
@@ -162,11 +166,14 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
                 phase_intervals[op].append(record)
             elif kind == "comm":
                 communication.append(record)
+            elif kind == "replay_io":
+                replay.append(record)
             else:
                 unknown.append(record)
         results.append({
             "label": step["text"], "host_ms": (step["end"] - step["start"]) / 1e6,
             "compute": summarize(compute), "communication": summarize(communication),
+            "replay_io": summarize(replay), "replay_activities": replay,
             "phases": {op: summarize(intervals) for op, intervals in phase_intervals.items()},
             "activities": activities,
             "kernels": [row for row in activities if row["activity"] == "kernel"],

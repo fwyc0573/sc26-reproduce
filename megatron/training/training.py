@@ -442,10 +442,11 @@ def pretrain(train_valid_test_dataset_provider,
         for grad_cache_path in grad_cache_paths:
             if not os.path.exists(grad_cache_path):
                 continue
-            replay_grad = torch.load(grad_cache_path, map_location="cpu")
-            replay_grad = replay_grad.to(
-                device=output_tensor.device, dtype=output_tensor.dtype, non_blocking=True
-            )
+            with CMD.replay_io_range(args):
+                replay_grad = torch.load(grad_cache_path, map_location="cpu")
+                replay_grad = replay_grad.to(
+                    device=output_tensor.device, dtype=output_tensor.dtype, non_blocking=True
+                )
             if replay_grad.shape != output_tensor.shape:
                 raise RuntimeError(
                     f"Cached grad shape mismatch for rank {args.fake_current_rank_id}: "
@@ -613,10 +614,11 @@ def pretrain(train_valid_test_dataset_provider,
                 )
                 output_tensor = output_tensor.contiguous()
                 if not args.is_post_process and args.pp_next_rank is not None:
-                    torch.save(
-                        output_tensor.detach().cpu(),
-                        _get_activation_cache_path(args.pp_next_rank, args.current_iter, microbatch),
-                    )
+                    with CMD.replay_io_range(args):
+                        torch.save(
+                            output_tensor.detach().cpu(),
+                            _get_activation_cache_path(args.pp_next_rank, args.current_iter, microbatch),
+                        )
                 return microbatch, input_tensor, output_tensor
 
             def backward_microbatch(work, state):
@@ -653,7 +655,8 @@ def pretrain(train_valid_test_dataset_provider,
                         if _should_defer_scaling_grad_replay_write(args):
                             pending_grad_replay_writes.append((grad_tensor, path))
                         else:
-                            torch.save(grad_tensor.detach().cpu(), path)
+                            with CMD.replay_io_range(args):
+                                torch.save(grad_tensor.detach().cpu(), path)
                 return cmd
 
             pending_microbatches = []
@@ -776,15 +779,17 @@ def pretrain(train_valid_test_dataset_provider,
                 description="post-optimizer hooks",
             ):
                 pass
-            for grad_tensor, grad_cache_path in pending_grad_replay_writes:
-                torch.save(grad_tensor.detach().cpu(), grad_cache_path)
+            with CMD.replay_io_range(args):
+                for grad_tensor, grad_cache_path in pending_grad_replay_writes:
+                    torch.save(grad_tensor.detach().cpu(), grad_cache_path)
             print(
                 f"rank:{rank_id}, finish optimizer.step profile iter {profile_iter + 1}/{profile_iters} ..."
             )
 
-            for model_chunk in model:
-                model_chunk.zero_grad_buffer()
-            optimizer.zero_grad()
+            with cmd.phase_range("compute", extra_tags={"optimizer_phase": "zero_grad"}):
+                for model_chunk in model:
+                    model_chunk.zero_grad_buffer()
+                optimizer.zero_grad()
             nvtx.range_pop()
 
         if memory_tracker is not None:

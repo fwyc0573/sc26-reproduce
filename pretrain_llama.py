@@ -193,7 +193,7 @@ def get_batch(data_iterator):
     CMD.set_current_cmd(cmd)
     # token = current_cmd_var.set(cmd)
     # print(f"args.simu_micro_batch_ids:{args.simu_micro_batch_ids}")
-    with cmd:
+    with cmd, cmd.phase_range("compute"):
         # get batches based on the TP rank you are on
         batch = get_batch_on_this_tp_rank(data_iterator)
     # current_cmd_var.reset(token)

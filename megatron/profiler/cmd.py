@@ -305,6 +305,20 @@ class CMD:
             if pushed:
                 self._pop_kernel_phase_nvtx()
 
+    @staticmethod
+    @contextmanager
+    def replay_io_range(args):
+        """Identify physical replay transfers without treating them as model compute."""
+        enabled = bool(getattr(args, "trace_kernel_ground_truth", False)
+                       and getattr(args, "trace_kernel_ground_truth_phase", False))
+        if enabled:
+            nvtx.range_push(f"scaling_replay_io|rank={args.fake_current_rank_id}")
+        try:
+            yield
+        finally:
+            if enabled:
+                nvtx.range_pop()
+
     @contextmanager
     def autograd_provenance(self, output_tensors):
         """Emit this CMD's identity on the CPU thread executing each autograd node."""

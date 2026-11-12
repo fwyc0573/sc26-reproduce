@@ -130,3 +130,33 @@ def test_engine_frame_owns_gradient_add_after_node_hooks():
     assert activity["op"] == "backward_step"
     assert activity["kind"] == "compute"
     assert activity["outlives_cmd"]
+
+
+def test_standalone_compute_phase_retains_its_explicit_command_identity():
+    with connection() as conn:
+        row = conn.execute("SELECT start,end,streamId,globalPid,correlationId FROM CUPTI_ACTIVITY_KIND_KERNEL LIMIT 1").fetchone()
+        api = conn.execute("SELECT start,globalTid FROM CUPTI_ACTIVITY_KIND_RUNTIME WHERE correlationId=?", (row[4],)).fetchone()
+        conn.execute("DELETE FROM NVTX_EVENTS WHERE globalTid=? AND start<=? AND end>? AND text LIKE 'cmd_trace|%'", (api[1], api[0], api[0]))
+        label = "cmd_trace|rank=0|op=optimizer_step|state=finalize|stage=0|batch=0|iter=0|cmd_uid=opt1|phase=compute|optimizer_phase=zero_grad"
+        conn.execute("INSERT INTO NVTX_EVENTS (start,end,globalTid,text) VALUES (?,?,?,?)", (api[0],api[0]+1,api[1],label))
+        report = oracle.analyze(conn, "fidelity_oracle_probe")
+    activity = next(row for row in report["steps"][0]["activities"] if row["activity_id"] == 1)
+    assert activity["op"] == "optimizer_step"
+    assert activity["kind"] == "compute"
+
+
+def test_explicit_replay_io_is_accounted_separately_from_compute():
+    with connection() as conn:
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_MEMCPY (start,end,streamId,globalPid,correlationId)")
+        row = conn.execute("SELECT start,end,streamId,globalPid,correlationId FROM CUPTI_ACTIVITY_KIND_KERNEL LIMIT 1").fetchone()
+        api = conn.execute("SELECT start,globalTid FROM CUPTI_ACTIVITY_KIND_RUNTIME WHERE correlationId=?", (row[4],)).fetchone()
+        correlation = 900001
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME (start,globalTid,correlationId) VALUES (?,?,?)", (api[0],api[1],correlation))
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_MEMCPY VALUES (?,?,?,?,?)", (*row[:4],correlation))
+        conn.execute("INSERT INTO NVTX_EVENTS (start,end,globalTid,text) VALUES (?,?,?,?)", (api[0],api[0]+1,api[1],"scaling_replay_io|rank=0"))
+        report = oracle.analyze(conn, "fidelity_oracle_probe")
+    step = report["steps"][0]
+    assert step["qualified"]
+    assert len(step["replay_activities"]) == 2
+    assert step["replay_io"]["active_ms"] > 0
+    assert step["compute"]["memory_ms"] == 0

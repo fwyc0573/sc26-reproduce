@@ -20,7 +20,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm reduction is committed and verified (e22bb82); fake local finalization and complete-model launch attribution are under GPU qualification. Current jobs: finalization exp-1112-214723-250070 and engine-NVTX exp-1112-215429-462576, each1 H800/codesign. Full native/fake state, formal5/10/3 and migration acceptance remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is under regression verification. No task GPU job remains active. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -179,6 +179,9 @@
 109. Engine capture1112b Succeeded/exit0/restart0; all4 ranks4F/4B/1finish. Same trace node-only versus engine attribution recovers exactly128 adds/rank and0.416479/0.417531/0.415673/0.415001ms of active compute. Unknown count140/176 ->12/48; zero orphan correlations. Remaining4 FP16 zero_ fills and8 replay copies/rank plus36 last-stage loss activities remain unqualified. Report test_report_2026-11-12_model_engine_attribution.md.
 110. Bounded analyzer attempt timed out55s; inspected all-range-per-launch scan and replaced it with exact same-thread sorted-range containment indexing. CPU33/33 PASS2.06s; all4 actual model traces analyze inside bounded read-only30GiB scope. This is the minimum support change to collect P3 actual model evidence, not additional model scope.
 
+111. Remaining boundary changes only add existing compute scopes for loss/get-batch/zeroing and explicit physical replay IO NVTX. Two CPU attribution regressions fail before the analyzer fix (missing standalone phase identity/replay accounting); repaired analyzer derives ownership from actual phase cmd_uid and keeps replay activity separate. Scope control test checks no events or synchronization. No model arithmetic, communication values or timer scaling changes.
+112. Prepared1-H800 complete fake on/off/NVTX controls1112c, all4 ranks, same native pipeline tensors and loss scale128. Pre-run predictions: eachstep4F/4B/1finish, zero orphan/unknown measured activities,8 explicit replay copies/rank, local get-batch copies compute and36 last-stage loss activities compute. Recorded optimizer still omits post-CMD zeroing; this diagnostic quantifies that cause and profiler gaps, not formal5/10/3 or native-state acceptance. Existing finalization1112b remains live; combined2≤8.
+
 ## Next Actions
 
 1. Global norm is committed in e22bb82; inspect current finalization and all-rank NVTX jobs before further production edits.
@@ -240,3 +243,8 @@
 1. norm修复两rank返回13和精确clipping；这项数值正确性已验证。
 2. rank0实际scaling hashes通过；DP/shared remote sums缺失，local0.5不能宣称完整状态相同。
 3. engine128 adds/rank归属通过；剩余loss/zeroing/replay与正式5/10/3仍未完成。
+
+113. Resumed HEADdd9e706; recovered existing sessions6027/98780/72336 without duplicate submission. Complete-controls exp-1112-221217-950958 and finalization exp-1112-214723-250070 Succeeded; personal status verifies creator/local NFS/replica exit0/restart0. Original simulator test2FAIL/1PASS: DP1/DP2 local4.68ms absent. No native pipeline replay rerun.
+114. Collected all4 finalization ranks:8/8 local-scaling hashes PASS,4F/4B, native-exact pre-DP gradients194/194/195/195 each step. All optimizer-input gradients differ because remote sums remain missing. Selected result and existing finalization report updated; old native norm scalar predates global-norm repair and remains unqualified.
+115. Complete-controls same-source off/on/NVTX: all12 runs completed, numerical optimizer norms match within each rank, measured unknown/orphan0. Raw CMD totals213–217ms versus fake independent active168ms, forward dominates; zeroing4.04ms omitted by CMD, replay0.59–0.68ms separate. One-step off/on wall reverses on rank3; no stable overhead or native timing claim. Report test_report_2026-11-12_complete_step_attribution.md records exact numbers and limits.
+116. Simulator correction consumes existing finalize_base_duration_ms and inserts existing SubOperation compute before normal DP communication; overlap placeholder unchanged. First correction attempt raised NameError from omitted math import, fixed immediately;40 checks PASS2.17s including DP1/DP2/placeholder regressions. Capture metadata emission and actual timeline verification remain next for this correction; no schema/operation category expanded.

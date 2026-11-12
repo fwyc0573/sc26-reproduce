@@ -477,14 +477,13 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
             microbatch=getattr(args, "current_microbatch", None)
         )
         if replay_path is not None:
-            replay_tensor = torch.load(replay_path, map_location="cpu")
-            # Keep replay copy completion outside forward_step CMD timing window.
-            # This aligns scaling with distributed where recv_forward is timed separately.
-            replay_tensor = replay_tensor.to(
-                device=torch.cuda.current_device(), dtype=config.pipeline_dtype, non_blocking=False
-            )
-            replay_tensor = replay_tensor.contiguous()
-            replay_tensor.requires_grad_(True)
+            with CMD.replay_io_range(args):
+                replay_tensor = torch.load(replay_path, map_location="cpu")
+                replay_tensor = replay_tensor.to(
+                    device=torch.cuda.current_device(), dtype=config.pipeline_dtype, non_blocking=False
+                )
+                replay_tensor = replay_tensor.contiguous()
+                replay_tensor.requires_grad_(True)
             input_tensor = [replay_tensor]
         else:
             # simulate recv tensor
@@ -525,7 +524,7 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
             args=args
         )
         CMD.set_current_cmd(cmd)
-        with cmd:
+        with cmd, cmd.phase_range("compute"):
             tokens, labels, loss_mask, attention_mask, position_ids = sim_get_batch(data_iterator=train_data_iterator, args=args)
             # if args.simu_start == True:
             #     print(f"rank:{rank_id}, getbatch_subop num: {len(cmd.sub_operations)}, getbatch_subop: {cmd.sub_operations}")
@@ -620,7 +619,7 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
         args=args
         )
         CMD.set_current_cmd(cmd)
-        with cmd:
+        with cmd, cmd.phase_range("compute"):
             output_tensor = sim_loss_func(loss_mask=loss_mask, output_tensor=output_tensor, args=args)
             loss, loss_reduced = output_tensor
             output_tensor = loss / get_num_microbatches()

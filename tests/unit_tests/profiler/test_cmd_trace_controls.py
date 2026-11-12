@@ -249,3 +249,17 @@ def test_production_backward_attaches_node_provenance(relative_path, function_na
     assert cuda_calls.pop.call_count == len(labels)
     cuda_calls.event.assert_not_called()
     cuda_calls.sync.assert_not_called()
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_replay_io_scope_is_observation_only_without_cuda_synchronization(enabled, cuda_calls):
+    args = SimpleNamespace(trace_kernel_ground_truth=enabled,
+                           trace_kernel_ground_truth_phase=enabled, fake_current_rank_id=3)
+    with CMD.replay_io_range(args):
+        pass
+    assert cuda_calls.push.call_count == int(enabled)
+    assert cuda_calls.pop.call_count == int(enabled)
+    cuda_calls.sync.assert_not_called()
+    cuda_calls.event.assert_not_called()
+    if enabled:
+        cuda_calls.push.assert_called_once_with("scaling_replay_io|rank=3")

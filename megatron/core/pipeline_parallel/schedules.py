@@ -250,7 +250,7 @@ def forward_step(
                 args=args,
             )
             CMD.set_current_cmd(cmd)
-            with cmd:
+            with cmd, cmd.phase_range("compute"):
                 if not collect_non_loss_data:
                     output_tensor = loss_func(output_tensor)
                     loss, loss_reduced = output_tensor

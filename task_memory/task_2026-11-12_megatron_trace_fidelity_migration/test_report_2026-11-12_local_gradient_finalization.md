@@ -4,7 +4,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-11-12 | Recorded original fixture failure, corrected GPU suite and rank0 local finalization; remaining ranks continue in the same job. |
+| 2026-11-12 | Recorded original fixture failure and corrected GPU suite; collected all four ranks and terminal state. |
 
 ## Change and expected behavior
 
@@ -28,11 +28,18 @@ CPU result:33 passed in2.08s, including finalization, backward controls and laun
 
 ## Actual results
 
-RJob exp-1112-214723-250070 is Running with live launcher. Creator i-fengyicheng and local NFS100.96.128.195:<worktree>:<worktree> verified. Rank0 completed2 steps,4F/4B each, factor0.5 and actual DP metadata issuance. Both post-DP hashes exactly match independent local scaling; all194 pre-DP parameter gradients remain native-exact in both steps. Local numerical/hash error0; timing relative error is not defined by a hash check.
+RJob exp-1112-214723-250070 completed Succeeded; replica Succeeded, exit0, restart0. Creator i-fengyicheng and local NFS100.96.128.195:<worktree>:<worktree> verified. All four ranks completed2 steps,4F/4B each, factor0.5 and actual DP metadata issuance. All8 post-DP hash comparisons exactly match independent local scaling. All194/194/195/195 pre-DP parameter gradients by rank remain native-exact in both steps; pipeline and batch values are exact. Local numerical/hash error0; timing relative error is not defined by a hash check.
 
-Rank0 optimizer norms279.7679423423992/281.9124420808702 are finite. Every native/fake optimizer-input gradient remains different. Local scaling PASS; full native/fake state and formal timing NOT QUALIFIED. Ranks1–3 and terminal state remain pending in this same job.
+| Rank | Step0 norm | Step1 norm | Local scaling | Native pre-DP mismatches | Native optimizer-input mismatches |
+| --- | ---: | ---: | --- | ---: | ---: |
+| 0 | 279.7679423423992 | 281.9124420808702 | PASS2/2 | 0/194 | 194/194 |
+| 1 | 263.5334715458361 | 268.4602071304051 | PASS2/2 | 0/194 | 194/194 |
+| 2 | 126.84139410229021 | 127.69616878919078 | PASS2/2 | 0/195 | 195/195 |
+| 3 | 121.2417845154879 | 122.12637137791944 | PASS2/2 | 0/195 | 195/195 |
 
-Evidence: old_dense_finalization_1112b_partial_result.json; raw native rank0 reference remains in the existing cloud native_audit/rank0.json. Durable outputs: /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_finalization_1112b/.
+Every native/fake optimizer-input gradient remains different in both steps. Local scaling PASS; full native/fake state and formal timing NOT QUALIFIED. The saved native reference predates e22bb82; its global norm scalar is not a qualified full-model norm oracle.
+
+Evidence: old_dense_finalization_1112b_result.json and old_dense_finalization_1112b_status.json. Raw native references remain in old_dense_replay_1112a/native_audit/rank{0,1,2,3}.json. Durable outputs: /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_finalization_1112b/. Read-only comparison: /data/ycfeng/tmp/megatron-finalization-1112b-analysis.py, timeout60s/MemoryMax30G; no native pipeline rerun.
 
 ## Original failure and RCA
 
