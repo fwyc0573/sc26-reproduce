@@ -19,6 +19,7 @@
 | 2026-11-13 | Recovered live jobs and verified completed fake ranks1/2; kept strict rank3 and formal measurement pending. |
 | 2026-11-13 | Qualified formal fake preparation; recorded completed native analysis with unknown CUDA work and live15-step input capture. |
 | 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
+| 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
 
 ## Current State
 
@@ -733,3 +734,57 @@
 
 
 - Automated continuation: native input capture Succeeded/released and60rank-steps/240collectives qualified. Applied the inspected native scope patch; affected CPU checks PASS. Fresh4GPU native controls precede0GPU analysis and1GPU formal fake. Source/application/test details: test_report_2026-11-13_native_scope_correction.md. Timing acceptance remains unfinished.
+
+145. Full native input window completed: exp-1113-003119-326045 Succeeded/released at01:24:43HKT, container exit0/restart0,60rank-steps/240collectives qualified with exact norms against the native reference. Launcher50929 exit0. Existing continuation applied the observation patch only after release;70CPU checks PASS2.80s, commit20e4ffe. It created native4GPU exp-1113-012518-000384; direct personal API verifies correct creator/group/NFS, node0102, ContainerCreating/restart0. Launcher26650 remains alive; receipt jobs may stay empty until spawn_tasks returns, so the creation log/status proves this job already exists. Do not duplicate it.
+146. Added the formal Dense comparison entry by reusing existing launch/phase/trace mechanisms. Raw coarse CMD spans remain separate from active unions and strict replay I/O; per-step sums precede run medians; unknown/missing work cannot qualify.13 new calculation/completeness checks PASS0.33s; affected44 checks PASS0.31s and AST3.9 PASS. Initial combined command referenced an absent native timing test and exited4, corrected to actual existing files. No timer/source behavior change. Test report test_report_2026-11-13_matched_compute_preparation.md. Native/fake numeric comparison remains pending actual captures.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和worktree已记录。 |
+| P2 | PASS | 用户确认澄清后继续；Q1–Q6保持。 |
+| P3 | TODO | Native inputs60/240已合格；重测已创建，正式fake与compute对比待执行。 |
+| P4 | TODO | Scope correction20e4ffe已提交/70CPU通过；GPU验证待完成。 |
+| P5a | PASS | 固定target mapping已完成。 |
+| P5b | TODO | 待P3/P4。 |
+| P6B | TODO | Qwen/overlap、迁移、full fake未验收。 |
+| P6A | TODO | B后确定资源。 |
+| P7 | TODO | 等实际迁移和A经验。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action144至146｜**当前前沿：** P3/P4 Dense matched measurements
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 新汇总仅补齐即将到达的正式报告配对；44检查后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 无GPU重提；单次错误test路径已纠正，实际检查通过。 |
+| D3 支线问题修补 | CLEAR | 全部工作服务完整输入、compute对比与RCA。 |
+| D4 可并行任务停滞 | CLEAR | Native输入/重测与CPU汇总准备并行；Qwen8GPU与当前4GPU受总上限约束。 |
+| D5 超范围镀金 | CLEAR | 没有新schema、模型、阈值或资源。 |
+| D6 分析空转 | CLEAR | Inputs实际完成并触发已决定重测；比较计算已有可执行入口。 |
+| D7 路线违背 | CLEAR | B先于A、固定target、最多8GPU与粗粒度op保持。 |
+
+**文档检查：** S1–S6均未发现影响当前路线的缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3/P4 native重测→完成标志：原生检查通过、全测量窗口归属完整、norm与输入参考一致。
+2. P3 formal fake与比较→完成标志：48captures/24exports完整，逐rank计算差异、observer扰动与真实simulator step证据明确。
+3. Qwen/overlap→P5b→P6B；A资源仍在B后确定。
+
+## 4. 最值得关注的 3 点
+
+1. Inputs60/240已完成，原launcher已退出，接续native新作业已创建。
+2. Strict replay可能进入raw CMD窗口；event/active差值保持诊断意义。
+3. 数值准确性、Qwen、迁移及A仍未完成；比较工具准备不计为timing PASS。

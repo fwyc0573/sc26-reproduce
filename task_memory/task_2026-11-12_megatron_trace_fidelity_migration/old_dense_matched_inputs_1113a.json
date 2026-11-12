@@ -1,0 +1,473 @@
+{
+  "scope": "Native operand capture with tensor transfers/hashes; not timing acceptance.",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/capture_old_dense_reduction_inputs.py",
+    "--use-mcore-models",
+    "--transformer-impl",
+    "local",
+    "--num-layers",
+    "32",
+    "--hidden-size",
+    "4096",
+    "--ffn-hidden-size",
+    "16384",
+    "--num-attention-heads",
+    "32",
+    "--seq-length",
+    "256",
+    "--max-position-embeddings",
+    "2048",
+    "--micro-batch-size",
+    "1",
+    "--global-batch-size",
+    "8",
+    "--train-iters",
+    "15",
+    "--lr",
+    "0.00015",
+    "--min-lr",
+    "0.00001",
+    "--lr-decay-iters",
+    "320000",
+    "--lr-decay-style",
+    "cosine",
+    "--weight-decay",
+    "0.01",
+    "--lr-warmup-fraction",
+    "0.01",
+    "--clip-grad",
+    "1.0",
+    "--fp16",
+    "--mock-data",
+    "--dataloader-type",
+    "cyclic",
+    "--tokenizer-type",
+    "NullTokenizer",
+    "--main-tokenizer-type",
+    "NullTokenizer",
+    "--vocab-size",
+    "51200",
+    "--make-vocab-size-divisible-by",
+    "128",
+    "--log-interval",
+    "1",
+    "--eval-iters",
+    "1",
+    "--eval-interval",
+    "100000",
+    "--do-trace",
+    "False",
+    "--trace-start",
+    "6",
+    "--initial-loss-scale",
+    "128.0",
+    "--tensor-model-parallel-size",
+    "1",
+    "--pipeline-model-parallel-size",
+    "2",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_audit",
+    "--native-replay-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay",
+    "--reduction-input-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs"
+  ],
+  "native_controls_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_controls_1112a.json",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-4fd040ef-1544-0511-5a6d-20740d60e8cf)\nGPU 1: NVIDIA H800 (UUID: GPU-68bac969-9c44-80bd-5a37-3d1a7aa7e6e3)\nGPU 2: NVIDIA H800 (UUID: GPU-6bce2025-88bd-7240-0b32-09473a9f2bca)\nGPU 3: NVIDIA H800 (UUID: GPU-3e1bf6ce-2b06-53cc-5c13-bdd4f87ff8e9)\n",
+  "returncode": 0,
+  "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native.log",
+  "execution_completed": true,
+  "qualified_inputs": true,
+  "ranks": [
+    {
+      "rank": 0,
+      "steps": [
+        {
+          "step": 0,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 572.2834743376748
+        },
+        {
+          "step": 1,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 582.3237125946358
+        },
+        {
+          "step": 2,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 619.0268067701107
+        },
+        {
+          "step": 3,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 584.0990391192233
+        },
+        {
+          "step": 4,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 581.9703332215483
+        },
+        {
+          "step": 5,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 582.2349718970855
+        },
+        {
+          "step": 6,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 542.057250205179
+        },
+        {
+          "step": 7,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 111.952626699868
+        },
+        {
+          "step": 8,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 59.52969568180867
+        },
+        {
+          "step": 9,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 99.03416392841412
+        },
+        {
+          "step": 10,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 27.694596253079656
+        },
+        {
+          "step": 11,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 250.1949942669717
+        },
+        {
+          "step": 12,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 292.20064809989725
+        },
+        {
+          "step": 13,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 33.361272267476366
+        },
+        {
+          "step": 14,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 79.85816283809064
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "steps": [
+        {
+          "step": 0,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 572.2834743376748
+        },
+        {
+          "step": 1,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 582.3237125946358
+        },
+        {
+          "step": 2,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 619.0268067701107
+        },
+        {
+          "step": 3,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 584.0990391192233
+        },
+        {
+          "step": 4,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 581.9703332215483
+        },
+        {
+          "step": 5,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 582.2349718970855
+        },
+        {
+          "step": 6,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 542.057250205179
+        },
+        {
+          "step": 7,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 111.952626699868
+        },
+        {
+          "step": 8,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 59.52969568180867
+        },
+        {
+          "step": 9,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 99.03416392841412
+        },
+        {
+          "step": 10,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 27.694596253079656
+        },
+        {
+          "step": 11,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 250.1949942669717
+        },
+        {
+          "step": 12,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 292.20064809989725
+        },
+        {
+          "step": 13,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 33.361272267476366
+        },
+        {
+          "step": 14,
+          "count": 4,
+          "bytes": 7301896228,
+          "optimizer_norm": 79.85816283809064
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "steps": [
+        {
+          "step": 0,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 572.2834743376748
+        },
+        {
+          "step": 1,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 582.3237125946358
+        },
+        {
+          "step": 2,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 619.0268067701107
+        },
+        {
+          "step": 3,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 584.0990391192233
+        },
+        {
+          "step": 4,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 581.9703332215483
+        },
+        {
+          "step": 5,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 582.2349718970855
+        },
+        {
+          "step": 6,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 542.057250205179
+        },
+        {
+          "step": 7,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 111.952626699868
+        },
+        {
+          "step": 8,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 59.52969568180867
+        },
+        {
+          "step": 9,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 99.03416392841412
+        },
+        {
+          "step": 10,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 27.694596253079656
+        },
+        {
+          "step": 11,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 250.1949942669717
+        },
+        {
+          "step": 12,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 292.20064809989725
+        },
+        {
+          "step": 13,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 33.361272267476366
+        },
+        {
+          "step": 14,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 79.85816283809064
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "steps": [
+        {
+          "step": 0,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 572.2834743376748
+        },
+        {
+          "step": 1,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 582.3237125946358
+        },
+        {
+          "step": 2,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 619.0268067701107
+        },
+        {
+          "step": 3,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 584.0990391192233
+        },
+        {
+          "step": 4,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 581.9703332215483
+        },
+        {
+          "step": 5,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 582.2349718970855
+        },
+        {
+          "step": 6,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 542.057250205179
+        },
+        {
+          "step": 7,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 111.952626699868
+        },
+        {
+          "step": 8,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 59.52969568180867
+        },
+        {
+          "step": 9,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 99.03416392841412
+        },
+        {
+          "step": 10,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 27.694596253079656
+        },
+        {
+          "step": 11,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 250.1949942669717
+        },
+        {
+          "step": 12,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 292.20064809989725
+        },
+        {
+          "step": 13,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 33.361272267476366
+        },
+        {
+          "step": 14,
+          "count": 4,
+          "bytes": 7285135396,
+          "optimizer_norm": 79.85816283809064
+        }
+      ]
+    }
+  ]
+}

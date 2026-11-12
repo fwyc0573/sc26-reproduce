@@ -15,6 +15,7 @@
 | 2026-11-12 | Updated runtime/submission facts after the failed first probe and interpreter correction; decisions unchanged. |
 | 2026-11-12 | Recorded successful pinned-runtime qualification and the separate fit build-interpreter failure. |
 | 2026-11-13 | Recorded the user's measurement-semantics clarification; retained the agreed coarse operation totals and acceptance criteria. |
+| 2026-11-13 | Recorded confirmation to continue after the measurement-semantics clarification. |
 
 ## [Original Request]
 
@@ -187,3 +188,11 @@ Numerical thresholds and the concrete workload/measurement protocol are accepted
 ```
 
 This is a request to clarify the existing investigation, not an approval to replace coarse simulator operations or change timing criteria. Native denotes real distributed execution. The existing CMD timer records coarse forward/backward/optimizer event spans; the task's launch-attribution analyzer separately maps GPU activities to those same operation identities and distinguishes compute, communication, and experiment replay I/O. Current Dense baseline controls have overlap disabled. Missing compute-phase NVTX labels invalidate the independent analyzer's coverage; they do not demonstrate a missing forward CMD duration. Trace elapsed spans, active GPU interval unions, and unperturbed step elapsed remain distinct reported quantities. Their numerical differences alone do not establish a fake-versus-native capture error.
+
+## [Original Request] Confirmation After Measurement Clarification
+
+```text
+确认，继续
+```
+
+Continue the accepted investigation and migration. Keep coarse F/B/optimizer totals, distinguish event elapsed, GPU activity and step elapsed, and diagnose their differences before claiming capture bias. Existing B resource limits, fixed target, numerical criteria and B-before-A order remain in force.
