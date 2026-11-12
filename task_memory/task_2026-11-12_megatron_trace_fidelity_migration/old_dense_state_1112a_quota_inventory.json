@@ -1,0 +1,14 @@
+{
+  "queried_at": "2026-11-12T14:47:37.726746+00:00",
+  "charged_group": "codesign",
+  "stated_capacity_gpus": 128,
+  "job_count_by_phase": {
+    "Starting": 8,
+    "Running": 49,
+    "Pending": 1
+  },
+  "query_limit": 500,
+  "available_gpu_quota": "UNKNOWN: job inventory does not establish free quota",
+  "task_gpu_commitment_before_submission": 0,
+  "new_task_request_gpus": 4
+}

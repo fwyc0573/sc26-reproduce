@@ -21,7 +21,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. No task GPU job remains active. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** global norm SUM (e22bb82), fake local finalization (d7d6ae1) and autograd-engine attribution (dd9e706) committed. Finalization1112b and complete-controls1112c both Succeeded; all4 ranks local scaling/pre-DP hashes PASS and measured launch unknown/orphan0. CMD compute213–217ms versus fake GPU active168ms remains a measured discrepancy. Simulator local-finalization preservation is verified in 012e06d. Active compute conversion now passes all4 actual saved traces through the existing profile parser, rank initialization and timeline; 86 CPU regressions PASS. DDP overlap and Qwen conversion remain unqualified. Native state capture exp-1112-224742-549175 is Starting with four H800/codesign GPUs requested; launcher62712 remains alive. Personal creator and local NFS source verified; replica is Unschedulable for a four-GPU gap, not Failed. Worker execution and state results remain pending. Full native/fake optimizer state, formal5/10/3 and migration acceptance remain unfinished.
 
 ## Actions and Evidence
 
@@ -100,7 +100,7 @@
 - Broad initial reads exceeded output limits; follow-up reads targeted relevant line ranges and symbols.
 - The web tool supplied no usable results; public GitHub API reads supplied the recorded upstream metadata.
 
-58. Resumption archived fit1112c and work1112a actual outputs and personal API terminal snapshots: both platform/replica Succeeded. Fit native/fake commands returned0; work audit native plus all4 fake ranks returned0. Build interpreters resolve to the image's Megatron environment. No task GPU job remains active.
+58. Resumption archived fit1112c and work1112a actual outputs and personal API terminal snapshots: both platform/replica Succeeded. Fit native/fake commands returned0; work audit native plus all4 fake ranks returned0. Build interpreters resolve to the image's Megatron environment. Native state capture exp-1112-224742-549175 is Starting with four H800/codesign GPUs requested; launcher62712 remains alive. Personal creator and local NFS source verified; replica is Unschedulable for a four-GPU gap, not Failed. Worker execution and state results remain pending.
 59. P3 work qualification FAIL: all4 corresponding parameter names/shapes/dtypes match, but native4F/4B versus fake1F/1B per round; native all-rank norms NaN while updates succeed; fake ranks0/1 finite and ranks2/3 zero. Native config.grad_scale_func is set, fake unset, both reported loss scale2^32. Fingerprints match native step0 microbatches0/1 rather than matching complete steps. Selected evidence old_dense_work_1112a_result.json; raw CPU copies in /data/ycfeng/tmp/megatron-dense-work-1112a-evidence. Tensor-copy audit is not timing acceptance.
 60. P3 next falsifiable diagnosis: disabled mixed-precision unscale/nonfinite/skip path predicts native NaN still updates; last-stage shared output is explicitly zeroed before a world1 all-reduce, predicting zero fake decoder input gradients. Measure original fake controls first, and probe initial weights/gradients separately before changes. Each issue is owned by P3/P4; no whole-iteration rescale or model accuracy claim.
 
@@ -366,3 +366,62 @@
 
 
 124. Active compute conversion committed as8a6add4. Prepared actual native post-reduction snapshots plus model-parallel scalar reductions and full optimizer/model state fingerprints; no fake tensor injection. CPU round-trip/moment mutation/overwrite rejection3/3 PASS; native two-step four-process trace-off command dry-run/AST PASS. This new source/norm evidence is required because saved native norms predate e22bb82. GPU result remains pending; full timing/optimizer match is not claimed. Test report test_report_2026-11-12_native_state_capture.md.
+
+125. Resumed b3531e4 with launcher62712 alive. Personal Python exact-job query confirms exp-1112-224742-549175 Starting, creator i-fengyicheng, correct100.96.128.195 local NFS source, replica Unschedulable for4GPUs. No duplicate job submitted. Current B commitment4≤8; quota inventory is not available-capacity evidence. Selected status old_dense_state_1112a_status.json.
+126. Formal complete-step extraction needs the full production trace list: previous actual profiler contained one ep_allreduce/rank absent from CMD exit records. Two-step/off-on call-site regression fails2/2 with missing trace_records. Capture now records the list index at the first forward and copies the complete slice after zero-grad; per-sample existing-format text artifacts are written after execution. Expected: metadata retained, no previous/future step records, and no added synchronization in measured scopes. Current native capture uses different unchanged scripts.
+
+127. Complete-step trace slices and existing converter/control checks35/35 PASS3.62s. No further capture-tool expansion is needed for this boundary. Exact report test_report_2026-11-12_complete_step_trace_slices.md. Native state remains queued; prepare actual remote operands independently.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原实现和worktree固定。 |
+| P2 | PASS | Q1–Q6/B协议已授权。 |
+| P3 | TODO | native完整状态作业排队；正式窗口待验证。 |
+| P4 | TODO | active转换和逐step完整trace片段通过CPU验证；native精度未验收。 |
+| P5a | PASS | target兼容性mapping已有证据。 |
+| P5b | TODO | production迁移待P3/P4。 |
+| P6B | TODO | 正式矩阵和full fake未完成。 |
+| P6A | TODO | B后确认资源。 |
+| P7 | TODO | 待迁移经验和A结果。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action124至127｜**当前前沿：** P3/P4完整状态与正式测量边界
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | trace切片修复已实测漏记的通信并支持已要求的多step窗口；35项通过后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 当前原作业只读查询，不因排队重提；切片一次修复通过。 |
+| D3 支线问题修补 | CLEAR | native完整状态与trace完整性均在P3验收路径。 |
+| D4 可并行任务停滞 | CLEAR | GPU排队期间CPU切片验证并行；B资源上限保持。 |
+| D5 超范围镀金 | CLEAR | 无模型、阈值或simulator格式扩展。 |
+| D6 分析空转 | CLEAR | action126–127交付可执行切片。 |
+| D7 路线违背 | CLEAR | fixed target、B先于A和≤8GPU不变。 |
+
+**文档检查：** S5 Current State无active job已按action125修正；S1/S2/S3/S4/S6无明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：progress存在过期状态，已更新文档。
+
+**文档更新（先执行）：**
+1. progress.md Current State：记录实际排队作业与验证边界（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3 native状态：保持launcher存活并收回全部rank两step数据→完成标志：正确norm/完整optimizer state可比较。
+2. P3/P4远端reduction：捕获真实collective输入并严格核对本地输入后重建→完成标志：逐rank梯度/完整状态匹配。
+3. P3/P4正式矩阵→P5b→P6B：total/F/B/optimizer≤5%、step≤10%和full fake通过。
+
+## 4. 最值得关注的 3 点
+
+1. 当前4GPU作业排队，不是业务失败；禁止重复提交。
+2. 完整trace已具备逐step边界；CPU通过不能替代正式GPU验收。
+3. 真实post-reduction快照不能单独重建远端输入；严格replay应先验证本地计算再加入真实远端operand。

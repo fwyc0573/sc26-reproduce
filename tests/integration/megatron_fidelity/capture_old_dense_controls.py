@@ -52,7 +52,9 @@ def main():
             current = {"ordinal": len(report["samples"]), "measured": bool(resolved.simu_start),
                        "iteration": resolved.iteration, "current_iter": resolved.current_iter,
                        "commands": [], "forward_count": 0, "backward_count": 0,
-                       "finalization_count": 0}
+                       "finalization_count": 0,
+                       "trace_start_index": len(resolved.stage_operations_trace.get(
+                           resolved.fake_current_rank_id, []))}
             report["samples"].append(current)
             sample_range = torch.cuda.nvtx.range_start("dense_fake_sample|rank=" + str(resolved.fake_current_rank_id)
                                       + "|sample=" + str(current["ordinal"]))
@@ -121,6 +123,9 @@ def main():
                 torch.cuda.synchronize()
                 current["wall_ms"] = (time.perf_counter() - started) * 1000
                 torch.cuda.nvtx.range_end(sample_range)
+                resolved = get_args()
+                records = resolved.stage_operations_trace.get(resolved.fake_current_rank_id, [])
+                current["trace_records"] = records[current["trace_start_index"]:]
                 current = None
             return result
         optimizer.step = step
@@ -137,6 +142,13 @@ def main():
         if engine_nvtx is not None:
             engine_nvtx.__exit__(*sys.exc_info())
         options.output.parent.mkdir(parents=True, exist_ok=True)
+        for sample in report["samples"]:
+            if sample.get("trace_records"):
+                path = options.output.with_name(options.output.stem + "_sample"
+                    + str(sample["ordinal"]) + "_trace.txt")
+                with path.open("x") as output:
+                    output.write("\n".join(sample["trace_records"]) + "\n")
+                sample["trace_path"] = str(path)
         options.output.write_text(json.dumps(report, indent=2) + "\n")
         print("DENSE_ORIGINAL_CONTROLS", options.output, flush=True)
 

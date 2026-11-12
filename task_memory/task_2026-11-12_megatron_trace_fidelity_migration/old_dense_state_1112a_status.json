@@ -1,0 +1,45 @@
+{
+  "name": "exp-1112-224742-549175",
+  "creator": "i-fengyicheng",
+  "status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replicas": [
+    {
+      "name": "exp-1112-224742-549175-cfcd2084",
+      "ip": "",
+      "phase": "Starting"
+    }
+  ],
+  "replica_states": [
+    {
+      "name": "exp-1112-224742-549175-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T14:47:44Z",
+            "reason": "Unschedulable",
+            "message": "0/4555 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1112-224742-549175-default gets rejected due to Pod exp-1112-224742-549175-cfcd2084 is unschedulable even after PostFilter, assigned 0."
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Starting"
+      }
+    }
+  ],
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  }
+}
