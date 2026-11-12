@@ -1,0 +1,78 @@
+{
+  "scope": "Sequential decided Dense continuation; timing acceptance remains pending.",
+  "created_at": "2026-11-12T16:58:33.042516+00:00",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "input_job": "exp-1113-003119-326045",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
+  "source_sha256_before_patch": {
+    "pretrain_llama.py": "78ef1c4b3601b4dc95cec9edbbffe5ff9971876345aaaf46d7ecbeb859b9d9d7",
+    "megatron/training/training.py": "ccae86df46f4360efee4adf11de9519aa91d021c4ef0f65d76521daba59ecaa4",
+    "megatron/core/optimizer/optimizer.py": "03bf2ff2ed3f87403b8c5172f86cbd36cdcf8f8102374a9961150d31c08fb931",
+    "tests/unit_tests/profiler/test_native_compute_scopes.py": "7be85d33ffa29859308bc74796755f90bf28db8aac362f3e7d9922d7d5f373a8"
+  },
+  "patch": "/data/ycfeng/tmp/megatron-native-scope.patch",
+  "patch_sha256": "1eab7d6f7aaaf3f02253ea2163c16dd8fd4beff81f16f5c5e03c22537ee6b8a5",
+  "planned_jobs": [
+    {
+      "tag": "old_dense_native_scoped_1113a",
+      "gpu": 4,
+      "cpu": 32,
+      "mem_gb": 256,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-c",
+        "import os,subprocess; os.chdir('/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade'); subprocess.run(['/opt/conda/envs/megatron_env/bin/python', '-m', 'pytest', '-q', 'tests/unit_tests/test_mixed_precision_update.py'],check=True); subprocess.run(['/opt/conda/envs/megatron_env/bin/python', '-u', '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/run_old_dense_native_controls.py', '--cloud-directory', '/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113a', '--local-report', '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113a.json'],check=True)"
+      ]
+    },
+    {
+      "tag": "old_dense_native_scoped_compute_1113a",
+      "gpu": 0,
+      "cpu": 8,
+      "mem_gb": 32,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113a.json"
+      ]
+    },
+    {
+      "tag": "old_dense_formal_fake_1113a",
+      "gpu": 1,
+      "cpu": 32,
+      "mem_gb": 256,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/run_old_dense_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_formal_fake_1113a.json",
+        "--native-replay-source",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+        "--initial-loss-scale",
+        "128",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--repetitions",
+        "3",
+        "--strict-reductions",
+        "--modes",
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ]
+    }
+  ],
+  "phase": "waiting_for_native_inputs",
+  "jobs": []
+}

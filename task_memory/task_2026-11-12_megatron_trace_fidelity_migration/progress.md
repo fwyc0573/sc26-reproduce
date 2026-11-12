@@ -673,3 +673,6 @@
 1. Native compute失败有明确launch/source证据；不能强行分类或接受不完整总量。
 2. Currentinput5/15steps/rank，launcher仍活着；本机接续只在成功/释放后执行，不重复申请GPU。
 3. Source patch尚未在active worktree应用；当前3个预期红测试和临时副本6/6通过必须区分，正式accuracy/迁移/A仍unfinished。
+
+
+143. Started local continuation launcher26650 at00:58:33HKT using personal Python RJobBackend environment. Receipt old_dense_fidelity_continuation_1113a.json shows waiting_for_native_inputs and jobs=[]; no new GPU job exists. Originalinput launcher50929 remains alive. The continuation owns the next native4GPU→analysis0GPU→fake1GPU sequence after existinginput success/release, checks source/patch integrity before mutation, commits verified source changes and retains each exact job/terminal receipt. Keep both launchers alive; do not submit the same nextjobs independently or edit the guarded source while it waits/runs. Fake comparison/actualsimulator, Qwen/overlap, pinnedtarget migration, full-modelBfunctional, A andskills remain unfinished.
