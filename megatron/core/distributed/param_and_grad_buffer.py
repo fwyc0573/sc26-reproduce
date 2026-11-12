@@ -117,13 +117,8 @@ class Bucket:
             return None
         if not getattr(current_cmd.args, 'trace_ddp_grad_overlap', False):
             return None
-        if not getattr(current_cmd, 'simu_start', True):
+        if not current_cmd._is_timing_enabled():
             return None
-        trace_start = getattr(current_cmd, 'trace_start', None)
-        current_iter = getattr(current_cmd, 'current_iter', None)
-        if trace_start is not None and current_iter is not None:
-            if current_iter < trace_start - 1:
-                return None
         return current_cmd
 
     def _init_pending_trace(self, current_cmd):
@@ -248,16 +243,8 @@ class Bucket:
         if trace_enabled and self.pending_trace is None:
             self._init_pending_trace(trace_cmd)
 
-        trace_args = None
-        if trace_enabled:
-            trace_args = self.pending_trace['_trace_args']
-        elif current_cmd is not None and current_cmd.args is not None:
-            trace_args = current_cmd.args
-        scaling_metadata_only = bool(
-            trace_args is not None
-            and getattr(trace_args, 'trace_ddp_grad_overlap', False)
-            and getattr(trace_args, 'is_scaling_mode', False)
-        )
+        # Fake execution must bypass collectives even without an active trace window.
+        scaling_metadata_only = CMD.get_current_profile_sign()
 
         # Make sure norm of grads in bucket are not NaN
         # prior to data-parallel all-reduce / reduce-scatter.

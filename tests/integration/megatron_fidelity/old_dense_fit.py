@@ -1,0 +1,80 @@
+"""Check the approved dense B dimensions before matched timing measurements."""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cloud-directory", type=Path, required=True)
+    parser.add_argument("--local-report", type=Path, required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    cloud = args.cloud_directory.resolve()
+    cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    root = Path(__file__).resolve().parents[3]
+    common = [
+        str(root / "pretrain_llama.py"), "--use-mcore-models", "--transformer-impl", "local",
+        "--num-layers", "32", "--hidden-size", "4096", "--ffn-hidden-size", "16384",
+        "--num-attention-heads", "32", "--seq-length", "256", "--max-position-embeddings", "2048",
+        "--micro-batch-size", "1", "--global-batch-size", "8", "--train-iters", "2",
+        "--lr", "0.00015", "--min-lr", "0.00001", "--lr-decay-iters", "320000",
+        "--lr-decay-style", "cosine", "--weight-decay", "0.01", "--lr-warmup-fraction", "0.01",
+        "--clip-grad", "1.0", "--fp16", "--mock-data", "--dataloader-type", "cyclic",
+        "--tokenizer-type", "NullTokenizer", "--main-tokenizer-type", "NullTokenizer",
+        "--vocab-size", "51200", "--make-vocab-size-divisible-by", "128",
+        "--log-interval", "1", "--eval-iters", "0", "--eval-interval", "100000",
+        "--do-trace", "False", "--trace-start", "2",
+    ]
+    native = [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", "4",
+              *common, "--tensor-model-parallel-size", "1", "--pipeline-model-parallel-size", "2"]
+    fake = [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", "1",
+            *common, "--tensor-model-parallel-size", "1", "--pipeline-model-parallel-size", "1",
+            "--is-scaling-mode", "--fake-world-size", "4", "--fake-pp", "2", "--fake-tp", "1",
+            "--fake-dp", "2", "--fake-exp", "1", "--fake-gpus-per-node", "4", "--fake-local-rank", "0",
+            "--fake-current-rank-id", "0", "--scaling-min-warmup-iters", "1", "--scaling-profile-iters", "1",
+            "--scaling-replay-cache-tag", cloud.name]
+    regressions = [sys.executable, "-m", "pytest", "-q", "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
+                   "--junitxml=" + str(cloud / "scaling_regressions.xml")]
+    report = {
+        "scope": "Two-step fit and execution qualification; not accuracy or throughput acceptance.",
+        "source": str(root), "python": sys.version, "executable": sys.executable,
+        "bucket_sha256": hashlib.sha256((root / "megatron/core/distributed/param_and_grad_buffer.py").read_bytes()).hexdigest(),
+        "commands": [],
+    }
+    if args.dry_run:
+        print(json.dumps(dict(report, commands=[regressions, native, fake]), indent=2))
+        return 0
+    cloud.mkdir(parents=True, exist_ok=False)
+    report["nvidia_smi"] = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True).stdout
+    env = os.environ.copy()
+    env["CUDA_DEVICE_MAX_CONNECTIONS"] = "1"
+    env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
+    report["build_interpreters"] = {
+        name: shutil.which(name, path=env["PATH"]) for name in ("python3", "python3-config")
+    }
+    for name, command in [("scaling_regressions", regressions), ("native", native), ("fake_rank0", fake)]:
+        stage_env = env.copy()
+        if name == "fake_rank0":
+            stage_env["CUDA_VISIBLE_DEVICES"] = "0"
+        with (cloud / (name + ".log")).open("w") as output:
+            result = subprocess.run(command, cwd=root if name == "scaling_regressions" else cloud, env=stage_env, stdout=output, stderr=subprocess.STDOUT)
+        report["commands"].append({"stage": name, "command": command, "returncode": result.returncode, "log": str(cloud / (name + ".log"))})
+        for path in (cloud / "fit.json", args.local_report):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report, indent=2) + "\n")
+        if result.returncode:
+            print("OLD_DENSE_FIT_FAIL", name, flush=True)
+            return result.returncode
+    print("OLD_DENSE_FIT_PASS", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

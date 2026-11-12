@@ -84,6 +84,9 @@
 52. Submitted dense fit/protocol job exp-1112-192850-442534,4 H800/codesign,32CPU/256GB, same company image and local NFS source. Native PP2/DP2 with4 microbatches and fake rank0 execute2 training/one warmup+one fake profile iteration respectively, with timing disabled and overlap off. This qualifies fit/control/execution, not the5/10/3 timing protocol. Creator/source/node0083 verified; ContainerCreating snapshot; launcher40289 alive. Durable logs/replay under cloud old_dense_fit_1112a/. Test command vectors and CPU dry-run retained.
 53. Scoped persistent target prerequisite check found CPU-host CPython3.12.13 at /data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin/python. Existing miles-agent-opd-cpu has Torch2.11.0/packaging25.0/numpy2.2.6/pytest9.1.1 but no TE/native extension. These are metadata observations only, not a selected/qualified Megatron runtime; no unrelated env was changed. Target runtime preparation remains necessary.
 
+54. Dense fit1112a failed before model construction. Nine updated DDP scaling cases passed in7.586s. Dataset Makefile selected /opt/conda/bin/python3 via PATH, missing pybind11/includes; native rank0 exited1 at11:33:12Z, worker exit1 at11:33:13Z, platform critical-task cleanup11:33:17Z, launcher stop afterward. Exact objects/events/logs and audit25s timeouts retained in old_dense_fit_1112a_rca.json; no GPU timing result exists.
+55. Corrected fit subprocess PATH by prepending the already selected interpreter directory. This preserves the existing Makefile and image dependency set. CPU Python3.10.6 dry-run passed; next hypothesis test uses identical dimensions/image/resources and must reach model execution with the prescribed python3/python3-config. The44-case GPU suite and updated9-case fixture now qualify the independent fake-profile-sign DDP fix for commit.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -93,7 +96,7 @@
 
 ## Next Actions
 
-1. P3: inspect dense fit/protocol outputs and terminal state; affected scaling fixture reruns first. Preserve all original oracle/failed-suite evidence.
+1. P3: rerun dense fit with the image interpreter directory in PATH; inspect native/fake outputs and terminal state. Preserve all original failure evidence.
 2. P3: run higher-level checks, then old matched measurements and independent Nsight accounting; qualify work counts/replay/routing before acceptance.
 3. P4 -> P5b -> P6B: correct demonstrated causes, migrate, and verify B; A resources remain subsequent work.
 
