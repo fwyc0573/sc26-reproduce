@@ -12,12 +12,13 @@
 | 2026-11-12 | Recorded Q5's eight-H800 total ceiling and began preparing numerical accuracy acceptance from existing comparison code. |
 | 2026-11-12 | Recorded Q6 acceptance and continued source/environment investigation toward the concrete execution protocol. |
 | 2026-11-12 | Archived Q6 acceptance and resumed investigation; narrowed the final interview to the concrete protocol. |
+| 2026-11-12 | Resumed implementation, archived first-probe RCA coverage, and submitted the corrected interpreter probe. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. The first1-H800 runtime probe Failed: launcher selected conda base, which lacks Torch. The repository explicitly fixes /opt/conda/envs/megatron_env/bin/python; correct that selection before another probe. CMD controls pass; GPU timing remains unmeasured.
+- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. The first 1-H800 probe failed before compute. The interpreter correction is committed in bfb4d6a; corrected probe exp-1112-191356-660772 is submitted, launcher session 67531 alive. CMD controls pass; GPU timing remains unmeasured.
 
 ## Actions and Evidence
 
@@ -70,6 +71,9 @@
 42. First probe completed with business marker BASELINE_RUNTIME_PROBE_FAIL and container ExitCode1; exact platform/replica Failed. Runtime report shows H800, CUDA12.1.105, NSys2024.4.2.133, NCU2024.3.0.0, source mount and Python3.9.18. Torch/TE/apex/grouped_gemm/pytest absent from selected /opt/conda/bin/python. No GPU compute measurement ran.
 43. RCA source evidence: SC26-AE/setup-gpu.sh:16 explicitly fixes /opt/conda/envs/megatron_env/bin/python. The new launcher incorrectly used PATH python (conda base), an agent implementation error. Changed only the host submitter to the existing absolute interpreter; retain original runtime_probe.json and give corrected probe its own output path. No worker dependency install or image change. Failure evidence collector invoked for exact job/replica11:01–11:12Z; inspect coverage before final RCA archive.
 
+44. Resumption checked clean HEAD bfb4d6a and actual task/source artifacts. First-probe collector objects confirm user command exit1 at11:05:42Z followed by critical-task-failed cleanup at11:05:46Z. Both audit reads timed out after45 seconds; existing DeepScan count0. Selected records are runtime_probe_first_rca.json; initiating manual-stop fields remain UNKNOWN. No preemption/OOM cause is inferred.
+45. Submitted corrected probe exp-1112-191356-660772 through the personal local Python RJobBackend, same pinned image/NFS source,1 H800/codesign. Hypothesis before submission: image-prescribed /opt/conda/envs/megatron_env/bin/python supplies baseline imports and GPU GEMM; success requires business report and terminal evidence, not placement alone. Launcher session67531 remains alive; original outputs are preserved.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -79,9 +83,9 @@
 
 ## Next Actions
 
-1. P3: fix the reproduced instrumentation-off control with a regression at the actual CMD/decorator seam; preserve trace-on baseline timing semantics.
-2. P3 and P5a: qualify baseline runtime/source mounts and run paired old measurements while independently mapping the fixed target.
-3. P4/P5b/P6B: fix measured causes, migrate, and pass the recorded B accuracy/overlap/full-fake matrix; A remains subsequent work.
+1. P3: qualify the corrected probe's interpreter/imports/GPU/source/output/terminal state; retain audit-query limitations separately.
+2. P3: run higher-level checks, then old matched measurements and independent Nsight accounting; qualify work counts/replay/routing before acceptance.
+3. P4 -> P5b -> P6B: correct demonstrated causes, migrate, and verify B; A resources remain subsequent work.
 
 ## 1. 规划完成情况
 
@@ -89,47 +93,51 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 独立分支及 source/image 身份已记录。 |
-| P2 决策与具体方案 | PASS | 用户已确认进入 B；Q1–Q6 固定。 |
-| P3 旧实现测量和 RCA | TODO | 控制修复27项通过；GPU runtime/耗时未测。 |
-| P4 修正已证实偏差 | TODO | 控制修复不代表性能偏差修正完成。 |
-| P5a 目标兼容性分析 | PASS | source/API/runtime 声明和迁移入口已映射；30组结构对比通过。 |
-| P5b 迁移实现 | TODO | 依赖已证实修正和兼容性映射。 |
-| P6B 小规模精度与 full fake | TODO | 三组矩阵、overlap、full fake 待实测。 |
-| P6A full 真实精度 | TODO | B 后建立资源范围。 |
-| P7 skills 和归档 | TODO | 待实际迁移和测试经验。 |
+| P1 基线和 worktree | PASS | 独立分支/source/image 身份已记录。 |
+| P2 决策与具体方案 | PASS | Q1–Q6及进入实施均已确认。 |
+| P3 旧实现测量和 RCA | TODO | 控制修复27项通过；首次probe失败，修正版待验证。 |
+| P4 修正已证实偏差 | TODO | GPU性能偏差尚未测量。 |
+| P5a 目标兼容性分析 | PASS | b5cb4af映射及30项rank-group结构对比通过。 |
+| P5b 迁移实现 | TODO | P3/P4完成后实施。 |
+| P6B 小规模精度与 full fake | TODO | 三组测量/overlap/full fake未完成。 |
+| P6A full真实精度 | TODO | B后确定资源。 |
+| P7 skills和归档 | TODO | 待迁移实测经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 控制回归通过至 P5a 映射完成｜**当前前沿：** P3
+**检测窗口：** P5a完成/b5cb4af至续接｜**当前前沿：** P3
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | probe 只核对必要 runtime/source/GPU；组实验只覆盖已接受矩阵。 |
-| D2 细节反复重试 | CLEAR | archive link rejection 后明确排除链接一次；无参数盲试或重复作业。 |
-| D3 支线问题修补 | CLEAR | 改动均建立 P3 必需的 off/NVTX 对照。 |
-| D4 可并行任务停滞 | CLEAR | GPU probe 拉取镜像期间完成 P5a；无可执行独立前沿被搁置。 |
-| D5 超范围镀金 | CLEAR | 复用现有 flags，不新增开关/格式/缩放。 |
-| D6 分析空转 | CLEAR | 已产出代码和 red/green 证据。 |
-| D7 路线违背 | CLEAR | 保持 B 后 A、8卡上限，未报 CPU 为精度通过。 |
+| D1 工具打磨 | CLEAR | interpreter修复解除P3实际runtime前提；probe未扩大。 |
+| D2 细节反复重试 | CLEAR | 只发生一次probe失败；修正版检验已有setup脚本规定的解释器。 |
+| D3 支线问题修补 | CLEAR | exact-job RCA和runtime直接服务P3。 |
+| D4 可并行任务停滞 | CLEAR | P5a已完成；其余实现依赖测量，未另占资源。 |
+| D5 超范围镀金 | CLEAR | bfb4d6a只修正launcher解释器。 |
+| D6 分析空转 | CLEAR | RCA形成明确修复并已提交修正版probe。 |
+| D7 路线违背 | CLEAR | B先于A，当前只申请1卡，保留原始失败。 |
 
-**文档检查：** S1–S6 CLEAR；同步 P3 状态，移除旧 checkpoint 的实施待确认文字。TE 缺失由 P3 runtime 前提拥有。资源/threshold/target 均未改变。
-**归因：** 无。
+**文档检查：** S5：requirements.md当前事实仍称未提交GPU且协议未定，progress.md下一步仍列已完成的控制修复，并把首次probe描述为拉镜像；本次同步事实。S1/S2/S3/S4/S6未发现明显缺陷。
+**归因：** 无执行偏离；S5为续接时的状态同步缺陷。
 
 ## 3. 纠正建议
 
-**分支：** A：当前 spec/plan 合理，无需新增范围。
+**分支：** B：更新状态记录，任务范围与验收不变。
+
+**文档更新（先执行）：**
+1. requirements.md当前权限/状态：记录首次失败与修正版提交，移除协议待定文字（可直接执行，已执行）。
+2. progress.md当前状态/下一步/checkpoint：以bfb4d6a和RCA终态替换旧描述（可直接执行，已执行）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：继续观察唯一 probe，取得 image/runtime/GPU/output/terminal 证据，补 higher-level 验证。
-2. P3：probe 通过后执行旧版 paired measurement；失败先按原始错误修复持久环境。P5a 已完成。
-3. P4 -> P5b -> P6B：以测量原因指导修正、迁移及 B 验收；A 保持未完成。
+1. P3：核验唯一修正版probe → 完成标志：解释器/imports/GEMM/source/业务产物及终态证据齐全。
+2. P3：高层测试及matched baseline → 完成标志：工作量与独立oracle合格，原始耗时/误差/RCA可复现。
+3. P4 -> P5b -> P6B：修正后迁移验证 → 完成标志：B各rank/phase及step阈值与功能回归通过。
 
 ## 4. 最值得关注的 3 点
 
-1. Off 修复已验证控制行为，但实际 GPU overhead 及 compute/step 精度仍未知。
-2. probe 已分配 node，但仍在拉取公司镜像；不能报 runtime 通过或重提 duplicate。
-3. Fake 操作次数/replay/routing 差异仍须工作量核对；不能直接按 microbatch 数乘整轮耗时。
+1. 首次probe是launcher解释器错误；GPUcompute/step精度仍未知。
+2. 两项audit超时不阻塞已确认的应用失败修复；保留coverage限制，避免无限查询。
+3. Fake工作次数/输入/routing与独立Nsight归属仍须核对；不把CPU结构通过当作精度通过。

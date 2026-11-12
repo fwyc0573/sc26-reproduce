@@ -12,6 +12,7 @@
 | 2026-11-12 | Recorded Q5 choice A: at most eight H800 GPUs concurrently across all B-stage jobs, with smaller allocations when sufficient. |
 | 2026-11-12 | Recorded Q6 choice A: total and phase compute errors at most 5%, end-to-end step error at most 10%, per case and representative rank. |
 | 2026-11-12 | Recorded the verified company image identity and retained runtime qualification as a prerequisite. |
+| 2026-11-12 | Updated runtime/submission facts after the failed first probe and interpreter correction; decisions unchanged. |
 
 ## [Original Request]
 
@@ -148,9 +149,9 @@ The user sent this after the concrete B-stage topology/measurement/runtime-prere
 - Q4 accepted: complete B-stage smaller-model accuracy and full-model fake functional validation first, then A-stage full-model real/fake accuracy. Keep A in the final scope; select resources separately.
 - Q5 accepted: all B-stage jobs together may use at most eight H800 GPUs concurrently; request fewer where sufficient. A-stage resources remain separate.
 - Q6 accepted: total and phase compute errors at most 5%, end-to-end step error at most 10%, separately for each required case and representative rank.
-- Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The existing image is `hub.i.basemind.com/mg-echo/megatron-h800:v1.2-ae`, with verified linux/amd64 manifest `sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4`. Its config blob/build declarations have been inspected; interpreter execution and runtime package contents remain unverified.
+- Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The existing image is `hub.i.basemind.com/mg-echo/megatron-h800:v1.2-ae`, with verified linux/amd64 manifest `sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4`. Its config blob/build declarations and conda-base execution have been inspected. The first probe selected the wrong interpreter; qualification of the image's prescribed Megatron interpreter remains pending.
 - The latest “continue” confirms proceeding with the concrete B protocol after its direction was shared; investigation, in-scope implementation, and B verification may now proceed.
-- The B-stage ceiling/targets and concrete protocol are recorded. Runtime/input qualification precedes measured acceptance. No GPU job has been submitted.
+- The B-stage ceiling/targets and concrete protocol are recorded. Runtime/input qualification precedes measured acceptance. First probe `exp-1112-190104-281061` failed before compute; corrected 1-H800 probe `exp-1112-191356-660772` was submitted from the same local worktree.
 
 ## Interview Queue
 
@@ -175,4 +176,4 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 - Produce experience-based migration skills with evidence references and applicability limits.
 - Deliver verified commits, test reports, and an English completion archive on the final work branch.
 
-Numerical thresholds are accepted in Q6. The concrete workload and measurement protocol are being finalized; existing functional AE reports do not satisfy fidelity acceptance.
+Numerical thresholds and the concrete workload/measurement protocol are accepted. Existing functional AE reports do not satisfy fidelity acceptance.

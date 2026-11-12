@@ -1,0 +1,28 @@
+{
+  "name": "exp-1112-191356-660772",
+  "creator": "i-fengyicheng",
+  "status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  },
+  "replicas": {
+    "default": [
+      {
+        "name": "exp-1112-191356-660772-cfcd2084",
+        "ip": "10.191.7.12",
+        "phase": "Starting"
+      }
+    ]
+  }
+}
