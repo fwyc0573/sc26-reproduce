@@ -501,6 +501,9 @@
 
 136. Native5/10/3 off/Nsight controls completed all6 runs:360/360 rank-steps,240 measured,4F4B/one finite successful optimizer; allsubprocess exit0 and launcher26624 exit0/Succeeded. Native off distributed median297.657618ms (run medians296.687994/297.657618/297.822138), Nsight+NVTX420.431020ms:122.773401ms/41.246517% perturbation with large profiler outliers. Retained all samples and hashes, no trimming. Selected native_result JSON and dated native step report added. Formal compute/fake/simulator pair still pending; 0GPU analysis follows released containers.
 
+
+137. Submitted existing-profile analysis exp-1113-002534-662473 via personal local Python RJobBackend after native final platform/replica/container Succeeded/exit0/restart0 verification. Zero GPUs/8CPU/32GiB, launcher20145 alive; correct creator/NFS and scheduled0116 ContainerCreating verified, no duplicate. Prepared minimum15-step native input capture from existing fit/capture mechanism. Recorded actual sampler cause for changed2-versus15-step batches:16vs120samples, rank0 first indices[4,0,7,3]vs[44,49,19,3], actual-class CPU PASS. All6 formal native norm sequences exact; new capture must match every norm and4F4B/fourcollectives. AST/dry-run/threepreflight rejections PASS. This enables formal fake inputs rather than reusing mismatched two-step data; GPU capture pending.
+
 ## 1. 规划完成情况
 
 **汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6

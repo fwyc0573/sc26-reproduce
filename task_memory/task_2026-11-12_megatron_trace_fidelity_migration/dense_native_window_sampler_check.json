@@ -1,0 +1,43 @@
+{
+  "source": "megatron/legacy/data/data_samplers.py",
+  "data_sharding": true,
+  "records": [
+    {
+      "train_iters": 2,
+      "total_samples": 16,
+      "first_step_indices": [
+        [
+          4
+        ],
+        [
+          0
+        ],
+        [
+          7
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "train_iters": 15,
+      "total_samples": 120,
+      "first_step_indices": [
+        [
+          44
+        ],
+        [
+          49
+        ],
+        [
+          19
+        ],
+        [
+          3
+        ]
+      ]
+    }
+  ],
+  "scope": "Actual cyclic sampler explains why two-step replay cannot supply fifteen-step native batches."
+}

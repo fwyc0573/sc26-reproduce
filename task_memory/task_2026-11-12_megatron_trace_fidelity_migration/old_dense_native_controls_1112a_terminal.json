@@ -1,0 +1,75 @@
+{
+  "queried_at": "2026-11-12T16:25:34.655695+00:00",
+  "name": "exp-1113-001906-468817",
+  "creator": "i-fengyicheng",
+  "phase": "Succeeded",
+  "replicas": [
+    {
+      "name": "exp-1113-001906-468817-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:19:09Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:23:17Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:23:17Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:19:09Z"
+          }
+        ],
+        "hostIP": "10.191.24.15",
+        "podIP": "10.191.24.15",
+        "podIPs": [
+          {
+            "ip": "10.191.24.15"
+          }
+        ],
+        "startTime": "2026-11-12T16:19:09Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-12T16:19:41Z",
+                "finishedAt": "2026-11-12T16:23:16Z",
+                "containerID": "containerd://dba06b13d7a8472b2c570657d81b9a382226867786acd7bb8bc88866f07f1840"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://dba06b13d7a8472b2c570657d81b9a382226867786acd7bb8bc88866f07f1840",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Succeeded",
+        "nodeName": "gpu-h800-0566.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-12T16:23:18Z"
+      }
+    }
+  ]
+}

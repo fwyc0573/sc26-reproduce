@@ -1,0 +1,56 @@
+{
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "checks": [
+    {
+      "case": "incomplete_reference",
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "tests/integration/megatron_fidelity/capture_old_dense_matched_inputs.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+        "--local-report",
+        "/data/ycfeng/tmp/megatron-matched-inputs-proposed.json",
+        "--native-controls-report",
+        "/data/ycfeng/tmp/megatron-incomplete_reference.json",
+        "--dry-run"
+      ],
+      "exit": 1,
+      "error": "ValueError: Matched inputs require completed native controls with the same step window",
+      "rejected": true
+    },
+    {
+      "case": "wrong_window",
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "tests/integration/megatron_fidelity/capture_old_dense_matched_inputs.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+        "--local-report",
+        "/data/ycfeng/tmp/megatron-matched-inputs-proposed.json",
+        "--native-controls-report",
+        "/data/ycfeng/tmp/megatron-wrong_window.json",
+        "--dry-run"
+      ],
+      "exit": 1,
+      "error": "ValueError: Matched inputs require completed native controls with the same step window",
+      "rejected": true
+    },
+    {
+      "case": "different_repetition_norms",
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "tests/integration/megatron_fidelity/capture_old_dense_matched_inputs.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+        "--local-report",
+        "/data/ycfeng/tmp/megatron-matched-inputs-proposed.json",
+        "--native-controls-report",
+        "/data/ycfeng/tmp/megatron-different_repetition_norms.json",
+        "--dry-run"
+      ],
+      "exit": 1,
+      "error": "ValueError: Native reference norm sequences differ across repetitions",
+      "rejected": true
+    }
+  ]
+}

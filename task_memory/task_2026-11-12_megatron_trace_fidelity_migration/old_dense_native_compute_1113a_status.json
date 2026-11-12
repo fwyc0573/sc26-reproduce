@@ -1,0 +1,92 @@
+{
+  "queried_at": "2026-11-12T16:27:21.851087+00:00",
+  "name": "exp-1113-002534-662473",
+  "creator": "i-fengyicheng",
+  "charged_group": "codesign",
+  "status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replicas": [
+    {
+      "name": "exp-1113-002534-662473-cfcd2084",
+      "ip": "10.191.5.68",
+      "phase": "Starting"
+    }
+  ],
+  "replica_states": [
+    {
+      "name": "exp-1113-002534-662473-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:25:36Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:25:36Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [default]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:25:36Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [default]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T16:25:36Z"
+          }
+        ],
+        "hostIP": "10.191.5.68",
+        "podIP": "10.191.5.68",
+        "podIPs": [
+          {
+            "ip": "10.191.5.68"
+          }
+        ],
+        "startTime": "2026-11-12T16:25:36Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "waiting": {
+                "reason": "ContainerCreating"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "imageID": "",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Starting",
+        "nodeName": "gpu-h800-0116.host.platform.shaipower.com"
+      }
+    }
+  ],
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  }
+}
