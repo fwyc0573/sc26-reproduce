@@ -10,12 +10,14 @@
 | 2026-11-12 | Recorded Q3 choice B and prepared Q4 on model-size accuracy coverage. |
 | 2026-11-12 | Recorded Q4's B-before-A sequence; retained A as unfinished scope and moved B-stage resource limits to the next decision. |
 | 2026-11-12 | Recorded Q5's eight-H800 total ceiling and began preparing numerical accuracy acceptance from existing comparison code. |
+| 2026-11-12 | Recorded Q6 acceptance and continued source/environment investigation toward the concrete execution protocol. |
+| 2026-11-12 | Archived Q6 acceptance and resumed investigation; narrowed the final interview to the concrete protocol. |
 
 ## Current State
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
-- **in-progress — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Numerical criteria, exact topology, runtime, and shared understanding remain unresolved.
-- **pending — P3–P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. No GPU job has been submitted.
+- **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
+- **in-progress — P3; pending — P4–P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. No GPU job has been submitted.
 
 ## Actions and Evidence
 
@@ -42,6 +44,15 @@
 21. Located existing Qwen Nsight/trace comparison and command/kernel breakdown tools. Inspected thresholds, kernel selection, reductions, and DDP report scope. Ran two CPU-only synthetic cases through existing functions: shared-only filtering hid a constructed 10% full-compute difference, and a constructed 0% total hid 10%/20% component errors. Reason: propose acceptance that measures the user's full compute target and reuses existing tools. No measured runtime bias or implementation fix is claimed.
 22. Refreshed `check-progress` after Q5: eight GPUs is accepted, Q6 remains a proposal, and exact metric accounting/repeats still belong to P2. Kept the next action at one numerical-target question; did not run the old performance scripts as if their outputs already satisfied Q1.
 
+23. Recorded Q6 acceptance and completed pending manifest session; resumed scoped source inspection. No GPU operation/code edit occurred.
+24. CPU mocks reproduced unchanged CMD trace-off/inactive-parent defects. Reason: Q1 needs a real instrumentation-off control. Counts/command retained in JSON/test report; GPU overhead remains unmeasured.
+25. Inspected active input/replay, microbatch loss scaling, fixed routing/dispatcher counts. Result: fake iteration differs from accumulated real step; branch-real default Qwen is controlled routing. These inform protocol qualification rather than measured RCA claims.
+26. Verified company image manifest/config SHA256 and old runtime build declarations. Initial blob401 resolved through standard Bearer read-token flow; no daemon repair/pull/build/push. Runtime unexecuted.
+27. Verified missing dense inputs/scaler and model/dataset identity mismatch against archived shared-task2. Existing mock inputs can support declared diagnostics; recover a matching slowdown pair before overlap acceptance. Own prerequisites under P3/P6B; initial overlap-off compute work remains independent.
+28. Completed the concrete B protocol in `plan.md`: three matched topologies, all small logical ranks, true trace-off/NVTX-only controls, complete-step/phase accounting, repeated independent windows, overlap sequence, runtime/scaler recovery, and repository-local skill delivery. Q1–Q6 are fixed; one final shared-understanding confirmation remains. No implementation or GPU measurement has started.
+29. Applied `check-progress` to the resumed task records and actual Git/source evidence. Removed the stale Q6-pending checkpoint and stale image-unverified claim; owned missing prerequisites in the existing plan. Kept P2 as the frontier and reduced the next interaction to the invoked skill's final shared-understanding step.
+30. The user sent “continue” after the concrete B-stage direction was shared. Recorded this as confirmation to close the interview and enter implementation; P2 completed. No repeated permission question is needed for the accepted B work. A allocation and material interface/publication expansions remain separate.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -51,56 +62,57 @@
 
 ## Next Actions
 
-1. Ask Q6 on numerical compute/step accuracy targets using the prepared options in notes; wait for and record the user's answer.
-2. Continue the one-at-a-time interview with topology, accuracy, and resource decisions, using further investigation where facts are missing.
-3. After shared understanding, execute the approved measurement and migration plan and commit each verified step.
+1. P3: fix the reproduced instrumentation-off control with a regression at the actual CMD/decorator seam; preserve trace-on baseline timing semantics.
+2. P3 and P5a: qualify baseline runtime/source mounts and run paired old measurements while independently mapping the fixed target.
+3. P4/P5b/P6B: fix measured causes, migrate, and pass the recorded B accuracy/overlap/full-fake matrix; A remains subsequent work.
 
 ## 1. 规划完成情况
 
-**汇总：** PASS 1｜BLOCKED/FAILED/SKIPPED 0｜TODO 8
+**汇总：** PASS 2｜BLOCKED/FAILED/SKIPPED 0｜TODO 7
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 源码、既有报告、上游元数据已记录；新 worktree 已建立。 |
-| P2 逐项访谈 | TODO | Q1–Q5 已记录；下一项是 compute 与整步的数值误差目标。 |
-| P3 旧实现测量和 RCA | TODO | 实验口径与资源范围待 P2 明确。 |
-| P4 修正已证实问题 | TODO | 尚无新测量，不能断言需要修改。 |
-| P5a 目标兼容性分析 | TODO | 稳定版目标及 GPT/Qwen 范围已固定；执行配置仍待确定。 |
+| P1 基线和 worktree | PASS | 基线固定，独立分支已建立；上游及镜像身份已归档。 |
+| P2 决策与具体方案 | PASS | Q1–Q6 和具体方案已记录；用户在收到 B 阶段方向后回复 continue，进入实施。 |
+| P3 旧实现测量和 RCA | TODO | CPU 已复现 trace-off 控制缺陷；没有 GPU 测量或耗时结论。 |
+| P4 修正已证实问题 | TODO | 控制缺陷与性能偏差分开；实现仍待共同理解。 |
+| P5a 目标兼容性分析 | TODO | 目标固定，源码/runtime 迁移映射待执行。 |
 | P5b 迁移实现 | TODO | 尚未开始。 |
-| P6B 小规模精度与大模型 fake 验证 | TODO | 已确定优先顺序；尚无 GPU 测量。 |
-| P6A 大模型真实精度验证 | TODO | 保留在最终范围内；依赖 B 和可行的后续资源。 |
-| P7 skills 和完成归档 | TODO | 等待实际迁移经验和验证结果。 |
+| P6B 小规模精度与 full fake | TODO | 具体矩阵已提出；runtime、replay 和同源 slowdown 工件有明确归属。 |
+| P6A full 真实精度 | TODO | 保留在范围内；依赖 B 与后续可行资源。 |
+| P7 skills 和归档 | TODO | 仓库内交付位置已提出；等待实际经验和 B/A 验证。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** Q4 检查点至 Q5 记录和 Q6 验收调查｜**当前前沿：** P2
+**检测窗口：** Q5 检查点至 Q6 接受、恢复调查及具体方案形成｜**当前前沿：** P3、P5a
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用已有比较函数验证两个验收反例；没有扩展框架或实现新分析器。 |
-| D2 细节反复重试 | CLEAR | 合成检查一次通过；没有反复更换阈值或运行参数。 |
-| D3 支线问题修补 | CLEAR | 调查限于完整 compute 与整步验收；未修复发现的历史工具行为。 |
-| D4 可并行任务停滞 | CLEAR | 独立源码读取已并发；B 后 A 为用户明确的资源约束。 |
-| D5 超范围镀金 | CLEAR | 仅更新任务记录，没有扩展实现或提交 GPU 作业。 |
-| D6 分析空转 | CLEAR | Q5 已接受；发现的现有工具及合成检查直接限定 Q6 的判据，随后提出单个问题。 |
-| D7 路线违背 | CLEAR | 保留 A 目标和 8 卡总上限，未把阈值建议或合成数值写成真实结果。 |
+| D1 工具打磨 | CLEAR | 一次 CPU 控制复现用于界定必要 off 对照；没有新框架或工具泛化。 |
+| D2 细节反复重试 | CLEAR | Registry401 是标准认证挑战，后续 read-token 请求成功；没有反复替换 workaround。文档 heredoc 一次修正不涉及业务行为。 |
+| D3 支线问题修补 | CLEAR | 输入、routing、scaler、runtime 均影响 P3/P6B；本轮仅调查，没有无关修复。 |
+| D4 可并行任务停滞 | CLEAR | 独立读取已并发；用户最新 continue 已确认进入实施，P3/P5a 可独立推进。B 后 A 为用户资源决定。 |
+| D5 超范围镀金 | CLEAR | 三组拓扑覆盖所选 GPT/MoE 机制；skill 交付在仓库内，未新增模型或全球安装。 |
+| D6 分析空转 | CLEAR | Q6 已形成决定，新证据改变了 off 对照、操作次数、routing 和环境前提；具体协议已完成，停止继续拆普通实施问题。 |
+| D7 路线违背 | CLEAR | 已记录最新 continue 的执行确认；未把 CPU 复现写成 GPU 性能通过。 |
 
-**文档检查：** S1–S6 均未发现明显缺陷。Q5 已同步 requirements/plan；P2 仍负责数值目标、计时口径和重复性，不能把历史工具默认值当作已接受的验收标准。
+**文档检查：** S1–S6 当前均未发现明显缺陷。此前 checkpoint 的 Q6-pending 和 image-unverified 文字已与最新证据同步；plan 明确拥有 P3/P6B 依赖，不将缺失 scaler 放大为所有调查的阻塞。A 资源仍是后续独立条件。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/tickets 合理，无需改动。
+**分支：** A：当前 spec/plan 合理，无需新增范围。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P2：提交 Q5 决策及 Q6 判据证据，提出单个精度目标问题 → 完成标志：数值误差目标获得实际回答并写入 requirements.md。
-2. P2：继续逐项决定并行配置、实验矩阵和验收标准 → 完成标志：具体执行计划达成共同理解。
+1. P3：修正已复现的 off 对照，并保持 trace-on 基线 → 完成标志：实际 CMD/decorator 回归通过，无 off 同步/计时/残留。
+2. P3 与 P5a：确认后独立推进旧实现测量/必要控制修正与固定目标兼容性映射 → 完成标志：测量、差异及来源证据完整，接口改动有实际依据。
+3. P4 -> P5b -> P6B：修正、迁移、执行三组精度/overlap 和 full fake 验收 → 完成标志：按 Q6 分 case/rank 记录通过或失败，A 明确保留未完成。
 
 ## 4. 最值得关注的 3 点
 
-1. Q1 已明确采用真实多卡计算作为参考，但尚无新测量，不能给出偏差百分比或 RCA 结论。
-2. 先 B 后 A 已明确；B 完成后仍不能宣称 GPT-175B 或 Qwen full 的真实精度通过。
-3. 现有比较工具可复用，但共享 kernel 筛选及仅看总量会隐藏构造出的差异；真实测量仍未开始。
+1. 已复现 `do_trace=False` 不关闭计时/同步；GPU 开销大小仍无测量，不能报告偏差百分比。
+2. Fake 每轮不等于真实完整 step；Qwen 默认真实路径固定 routing。协议已明确工作量/语义核对及新版普通 routing 验证。
+3. 镜像 build 声明是旧 runtime，同源 scaler 缺失；这些前提已归属具体步骤，用户已确认继续，先修正控制对照再执行。

@@ -1,0 +1,43 @@
+{
+  "kind": "CPU mock control-flow reproduction; no CUDA execution or measured timing",
+  "source_commit": "f43a0510bf2468c615f53e0848041f63c1f74748",
+  "cases": [
+    {
+      "do_trace": true,
+      "simu_start": true,
+      "calls": {
+        "event_create": 2,
+        "event_record": 2,
+        "function_calls": 1,
+        "global_sync": 2
+      },
+      "recorded_commands": 1,
+      "recorded_suboperations": 1,
+      "current_cmd_left_set": false
+    },
+    {
+      "do_trace": false,
+      "simu_start": true,
+      "calls": {
+        "event_create": 2,
+        "event_record": 2,
+        "function_calls": 1,
+        "global_sync": 2
+      },
+      "recorded_commands": 1,
+      "recorded_suboperations": 1,
+      "current_cmd_left_set": false
+    },
+    {
+      "do_trace": false,
+      "simu_start": false,
+      "calls": {
+        "function_calls": 1,
+        "global_sync": 1
+      },
+      "recorded_commands": 0,
+      "recorded_suboperations": 1,
+      "current_cmd_left_set": true
+    }
+  ]
+}

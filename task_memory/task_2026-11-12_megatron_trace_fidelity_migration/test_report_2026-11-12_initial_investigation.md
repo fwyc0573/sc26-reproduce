@@ -10,6 +10,7 @@
 | 2026-11-12 | Added Q3 acceptance and Q4 model-size/configuration evidence. |
 | 2026-11-12 | Added Q4 sequence verification and six CPU-only group checks supporting Q5's resource candidates. |
 | 2026-11-12 | Added Q5 acceptance and two synthetic checks of existing comparison accounting for Q6. |
+| 2026-11-12 | Recorded Q6 acceptance, CPU trace-control reproduction, remote image-config verification, and asset identity checks. |
 
 ## Environment
 
@@ -60,7 +61,7 @@ PY
 
 ## Verification Limits
 
-No new fake or real timing measurements exist. Compute bias, end-to-end error, profiler perturbation, migration compatibility, and company image contents remain unverified. Source findings establish hypotheses, not causal performance results. Numerical accuracy acceptance remains pending the interview.
+No new fake or real timing measurements exist. Compute bias, end-to-end error, profiler perturbation, migration compatibility, and company image contents remain unverified. Source findings establish hypotheses, not causal performance results. Q6 fixes 5% total/phase compute and 10% whole-step error. The latest continue confirms entering the concrete B protocol; runtime and measurement qualification remain prerequisites.
 
 ## Document Verification
 
@@ -297,3 +298,98 @@ PY
 These checks establish analysis behavior on constructed inputs. They do not measure actual fake bias, profiler perturbation, end-to-end accuracy, repeatability, or compatibility. The 5%/10% and 5%/5% Q6 targets are proposals, not achieved results. No implementation, GPU allocation, or test framework was added.
 
 Document checks: `git diff --check` reported no whitespace issues; `git diff --stat` / `git status --short` showed only the five current task records. The inspected requirements/plan diff records Q5 as accepted and Q6 as pending. The original branch remains free of tracked changes, with only `.worktrees/` listed as untracked. Result: PASS.
+
+
+## Q6 Acceptance and Measurement Prerequisites
+
+Environment: task worktree, `/usr/bin/python3`3.10.6; CPU standard-library mocks, no conda activation/CUDA execution/platform operation/implementation edit. Q6 bounds are accepted targets, not measured results.
+
+Decisive reads: `sed -n '35,130p' megatron/profiler/cmd.py`, `sed -n '425,460p' megatron/profiler/cmd.py`, `sed -n '450,650p' megatron/profiler/cmd.py`, `sed -n '599,925p' megatron/training/training.py`, `sed -n '1830,1960p' megatron/training/training.py`, `cat megatron/profiler/utils.py`, `sed -n '50,118p' pretrain_llama.py`, `sed -n '130,206p' megatron/core/transformer/moe/moe_layer.py`, and `sed -n '355,455p' megatron/core/transformer/moe/token_dispatcher.py`.
+
+Exact CPU reproduction:
+
+```bash
+python3 - <<'PY'
+import importlib.util
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
+from unittest.mock import patch
+
+calls = Counter()
+torch = ModuleType('torch')
+torch.__path__ = []
+torch.Size = type('Size', (tuple,), {})
+cuda = ModuleType('torch.cuda')
+cuda.__path__ = []
+nvtx = ModuleType('torch.cuda.nvtx')
+class Event:
+    def __init__(self, enable_timing=True): calls['event_create'] += 1
+    def record(self): calls['event_record'] += 1
+    def synchronize(self): calls['event_sync'] += 1
+    def elapsed_time(self, other): return 0.25
+cuda.Event = Event
+cuda.synchronize = lambda: calls.update(['global_sync'])
+torch.cuda = cuda
+cuda.nvtx = nvtx
+nvtx.range_push = lambda label: None
+nvtx.range_pop = lambda: None
+with patch.dict(sys.modules, {'torch': torch, 'torch.cuda': cuda, 'torch.cuda.nvtx': nvtx}):
+    spec = importlib.util.spec_from_file_location('investigation_cmd', 'megatron/profiler/cmd.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    CMD = module.CMD
+    rows = []
+    for do_trace, simu_start in [(True, True), (False, True), (False, False)]:
+        calls.clear()
+        trace = {}
+        args = SimpleNamespace(do_trace=do_trace, is_scaling_mode=True,
+                               trace_cmd_sync_mode='global', trace_subop_sync_mode='global',
+                               trace_kernel_ground_truth=False)
+        cmd = CMD(rank_id=0, mg_state='warmup', name_cmd='forward_step', args=args,
+                  simu_start=simu_start, trace_start=2, current_iter=3,
+                  stage_operations_trace_dict=trace, micro_batch_ids_dict={'forward_step': -1})
+        @CMD.get_trace_decorator()
+        def compute():
+            calls['function_calls'] += 1
+        CMD.set_current_cmd(cmd)
+        with cmd:
+            compute()
+        result = {'do_trace': do_trace, 'simu_start': simu_start, 'calls': dict(calls),
+                  'recorded_commands': len(trace.get(0, [])),
+                  'recorded_suboperations': len(cmd.sub_operations),
+                  'current_cmd_left_set': CMD.get_current_cmd() is not None}
+        rows.append(result)
+        print(json.dumps(result, sort_keys=True))
+        CMD.reset_current_cmd()
+    assert rows[0]['calls'] == rows[1]['calls']
+    assert rows[1]['calls']['global_sync'] == 2
+    assert rows[1]['recorded_commands'] == 1
+    assert rows[2]['calls']['global_sync'] == 1
+    assert rows[2]['current_cmd_left_set']
+    result = {'kind': 'CPU mock control-flow reproduction; no CUDA execution or measured timing',
+              'source_commit': 'f43a0510bf2468c615f53e0848041f63c1f74748', 'cases': rows}
+    Path('/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112/cmd_trace_control_check.json').write_text(json.dumps(result, indent=2) + '\n')
+print('PASS: do_trace=False does not disable CMD timing; inactive parent still times decorated suboperations')
+PY
+```
+
+| Check | Expected condition | Observed | Result |
+| --- | --- | --- | --- |
+| Trace off control | No CMD timing/synchronization/records | Same two events/two synchronizations as trace on; one parent/one sub-operation | FAIL, CPU-reproduced control defect |
+| Inactive parent control | No decorator timing; current CMD cleared | One synchronization/sub-operation; current CMD left installed | FAIL, CPU-reproduced control defect |
+| Reproduction assertions | Reproduce both defects from unchanged source | All assertions passed; three records in `cmd_trace_control_check.json` | PASS, investigation only |
+| Image manifest | Verify existing tag/platform identity | linux/amd64, digest in `image_metadata.json`, 24layers | PASS, remote metadata |
+| Image config blob | Raw SHA256 matches manifest | Verified `sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf`; old runtime build declarations | PASS, declarations only |
+| Dense dependencies | Find usable existing input mechanism | GPT2files absent; existing GPT/Qwen mock paths available | PASS, source read only |
+| Slowdown pair | Match model/dataset before archive scaler reuse | Both local files differ; local scaler absent | FAIL for archive-pair reuse; no substitution |
+
+Image command: `docker manifest inspect --verbose hub.i.basemind.com/mg-echo/megatron-h800:v1.2-ae`. Python `urllib.request.urlopen` fetched the config blob under `/v2/mg-echo/megatron-h800/blobs/sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf` from `hub.i.basemind.com`, followed its standard Bearer read-token challenge after HTTP401, and verified raw bytes with `hashlib.sha256`. Only allowlisted build declarations retained. Local `docker image ls` cannot connect to the daemon; RJob registry selection is independent. No pull/build/push occurred.
+
+Asset check: read `SC26-AE/evidence/shared_task2/artifact_manifest.json` with `json.loads`, compare `hashlib.sha256(p.read_bytes()).hexdigest()` and `p.stat().st_size` against its entries. Local dataset:36,173bytes/`a685c7cba21057487fb3cd3141122ac96f8d3310a4dbd75028916aa424759e7d`, archive:39,391bytes/`3f6fd7be758f016eb32cb864611348edee0d6e08d9289bb839c57c87879d7eb3`. Local model:621,165bytes/`0e5c53c0da638f376366beb2d7a66af7889debfd7bf25d4e9cff016cef8ded07`, archive:412,174bytes/`6f9474775b1c60a0489abf1f314af1f9366a87d515bb629f9430a12dc605e06e`. These are provenance differences, not measured prediction errors.
+
+Limits: mock event0.25ms is a placeholder. No GPU elapsed times/relative errors, memory-fit checks, optimizer equivalence, ordinary-routing qualification, or migrated runtime results exist. StepMind skill/runbook were read to prepare operations; no authentication/quota/job action occurred. The initial documentation-update command failed at shell parsing because its outer heredoc reused the embedded report's delimiter; no files were changed by that failed command. A distinct delimiter resolved it.
+
+Document verification before the protocol commit: Python3 checked history tables in all task Markdown files, parsed the embedded Python heredocs with `ast.parse`, loaded both new evidence JSON files, checked three mock-control rows and the pinned source identity. Actual: PASS. `git diff --check`: PASS. Only task records/evidence are included; no capture implementation change in this commit.

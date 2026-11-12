@@ -10,6 +10,8 @@
 | 2026-11-12 | Recorded Q3 choice B: mandatory dense GPT and Qwen3 MoE only; prepared the full-size real-reference decision. |
 | 2026-11-12 | Recorded Q4: complete the smaller-resource B stage before full-model real-reference stage A; retain both in final scope. |
 | 2026-11-12 | Recorded Q5 choice A: at most eight H800 GPUs concurrently across all B-stage jobs, with smaller allocations when sufficient. |
+| 2026-11-12 | Recorded Q6 choice A: total and phase compute errors at most 5%, end-to-end step error at most 10%, per case and representative rank. |
+| 2026-11-12 | Recorded the verified company image identity and retained runtime qualification as a prerequisite. |
 
 ## [Original Request]
 
@@ -104,6 +106,37 @@ The answer selects the recommended eight-GPU ceiling:
 - Carry this resource decision forward without asking for the same ceiling again. It does not specify a GPU-hour budget, establish currently available quota, or authorize a larger A-stage allocation.
 - Implementation and submissions still follow the invoked interview's shared-understanding step. No GPU job has been submitted.
 
+## [Original Request] Q6 Answer
+
+```text
+a
+```
+
+The answer accepts option A's numerical targets:
+
+- Apply bounds separately to each required configuration and representative rank.
+- Total compute and forward/backward/optimizer compute totals must each have relative error at most **5%**.
+- Simulated end-to-end step time must have relative error at most **10%** against the matched real step.
+- Report absolute errors in milliseconds and relative errors. Relative error is undefined when the actual reference is zero.
+- A total or cross-rank average cannot compensate for a failed component or required rank. Incomplete or unmatched work cannot count as a timing pass.
+- These targets apply to corrected/migrated acceptance; original measurements can fail and remain evidence for RCA. No measured pass is claimed.
+
+## [Original Request] Q6 Follow-up
+
+```text
+continue
+```
+
+Continue the active task and preserve all accepted decisions. Remaining technical execution details are being assembled into a concrete plan for the invoked interview's shared-understanding step.
+
+## [Original Request] Concrete Protocol Follow-up
+
+```text
+continue
+```
+
+The user sent this after the concrete B-stage topology/measurement/runtime-prerequisite direction was shared. Proceed with that assembled B protocol: true instrumentation-off control, old baseline measurement/RCA, fixed-target migration, and B verification. Q1–Q6 remain fixed; ordinary execution details follow inspected evidence. This closes the invoked interview and supplies shared understanding for entering implementation. A-stage resources and any material simulator-interface/format changes or external publication still require their separately stated review.
+
 ## Explicit Decisions and Current Authority
 
 - This is a new task. Preserve the current implementation as the investigation baseline.
@@ -114,9 +147,10 @@ The answer selects the recommended eight-GPU ceiling:
 - Q3 accepted: mandatory model families are dense GPT and Qwen3 MoE. Exclude DeepSeek from this task's acceptance claims.
 - Q4 accepted: complete B-stage smaller-model accuracy and full-model fake functional validation first, then A-stage full-model real/fake accuracy. Keep A in the final scope; select resources separately.
 - Q5 accepted: all B-stage jobs together may use at most eight H800 GPUs concurrently; request fewer where sufficient. A-stage resources remain separate.
-- Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The exact company image tag/digest remains unverified.
-- During the invoked interview, investigation and documentation may proceed; implementation awaits shared understanding as required by `grilling`.
-- The B-stage GPU ceiling is fixed; exact configurations, acceptance criteria, runtime prerequisites, and shared understanding remain interview decisions. No GPU job has been submitted.
+- Q6 accepted: total and phase compute errors at most 5%, end-to-end step error at most 10%, separately for each required case and representative rank.
+- Use the existing company image for applicable runs. Do not pull the old image from Docker Hub. The existing image is `hub.i.basemind.com/mg-echo/megatron-h800:v1.2-ae`, with verified linux/amd64 manifest `sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4`. Its config blob/build declarations have been inspected; interpreter execution and runtime package contents remain unverified.
+- The latest “continue” confirms proceeding with the concrete B protocol after its direction was shared; investigation, in-scope implementation, and B verification may now proceed.
+- The B-stage ceiling/targets and concrete protocol are recorded. Runtime/input qualification precedes measured acceptance. No GPU job has been submitted.
 
 ## Interview Queue
 
@@ -127,11 +161,10 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 3. **Q3, accepted:** Dense GPT and Qwen3 MoE are mandatory; DeepSeek is outside this task's acceptance claims.
 4. **Q4, accepted:** B first because of resource limits, then A. Smaller-model real/fake accuracy plus full-model fake functionality is the first milestone; full-model real/fake accuracy remains required afterward.
 5. **Q5, accepted:** At most eight H800 GPUs concurrently across all B-stage jobs; allocate fewer where sufficient. This does not approve a larger A-stage allocation or substitute for quota inspection.
-6. **Q6, pending:** Numerical acceptance targets for compute fidelity and end-to-end step time, grounded in the existing comparison tools while keeping their coverage limits explicit.
-7. **Pending:** Parallel configurations, representative-rank coverage, semantic equivalence of inputs/routing/kernels/optimizer/schedules, repeatability, profiling perturbation, and overlap treatment.
-8. **Pending:** Exact image/runtime prerequisites and experiment resource cost, based on the B-stage ceiling and a concrete matrix. Determine A-stage allocation separately when resources permit.
-9. **Pending:** Migration compatibility and delivery boundaries, and the location/installation scope of experience-based skills.
-10. **Pending:** Shared understanding and approval of the concrete execution plan.
+6. **Q6, accepted:** Compute total and forward/backward/optimizer totals each at most 5% relative error; simulated whole-step time at most 10%, per required case and representative rank.
+7. **Accepted to proceed:** Concrete B matrix/accounting/runtime/prerequisite/delivery protocol is in `plan.md`; latest “continue” closes the interview.
+8. **Completed:** Shared understanding recorded; proceed with authorized B implementation and verification without repeating accepted questions.
+9. **Deferred until after B:** Establish feasible A-stage allocation while preserving full-model accuracy in final scope.
 
 ## Completion Requirements
 
@@ -142,4 +175,4 @@ Ask one decision at a time and record actual answers here. Recommendations are n
 - Produce experience-based migration skills with evidence references and applicability limits.
 - Deliver verified commits, test reports, and an English completion archive on the final work branch.
 
-Numerical thresholds and the workload matrix are deliberately unresolved until the interview supplies decisions. Existing functional AE reports do not satisfy fidelity acceptance.
+Numerical thresholds are accepted in Q6. The concrete workload and measurement protocol are being finalized; existing functional AE reports do not satisfy fidelity acceptance.

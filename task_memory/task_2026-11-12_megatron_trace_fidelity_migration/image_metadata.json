@@ -1,0 +1,40 @@
+{
+  "observed_at_utc": "2026-11-12T10:07:28.102916+00:00",
+  "command": [
+    "docker",
+    "manifest",
+    "inspect",
+    "--verbose",
+    "hub.i.basemind.com/mg-echo/megatron-h800:v1.2-ae"
+  ],
+  "image_ref": "hub.i.basemind.com/mg-echo/megatron-h800:v1.2-ae",
+  "manifest_digest": "sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+    "size": 23050
+  },
+  "layer_count": 24,
+  "compressed_layer_bytes": 13763795983,
+  "verification_limit": "Remote manifest verified; runtime contents and GPU execution not tested. Local Docker daemon unavailable.",
+  "config_inspection": {
+    "blob_sha256_verified": true,
+    "created": "2026-07-17T16:17:44.855689225+08:00",
+    "environment_declarations": {
+      "PATH": "/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "CUDA_VERSION": "12.1.1",
+      "NV_CUDA_CUDART_VERSION": "12.1.105-1",
+      "NV_CUDNN_VERSION": "8.9.0.131"
+    },
+    "version_tokens_in_build_history": [
+      "cuda=12.1",
+      "python=3.9.18",
+      "pytorch=2.1.2"
+    ],
+    "verification_limit": "Image config declarations only; no interpreter execution or runtime package inspection."
+  }
+}

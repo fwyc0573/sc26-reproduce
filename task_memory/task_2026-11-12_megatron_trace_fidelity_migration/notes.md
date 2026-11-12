@@ -10,6 +10,8 @@
 | 2026-11-12 | Recorded Q3 acceptance and inspected model-size/reference options for Q4. |
 | 2026-11-12 | Recorded Q4's B-before-A sequence and verified parallel-group layouts to prepare the B-stage GPU ceiling decision. |
 | 2026-11-12 | Recorded Q5's accepted eight-H800 ceiling and inspected existing compute/step comparisons for Q6. |
+| 2026-11-12 | Recorded Q6 acceptance and investigated fake microbatch accounting, replay, routing, and the company image. |
+| 2026-11-12 | Reproduced inactive-trace synchronization with CPU mocks; verified image build declarations and slowdown artifact provenance differences. |
 
 ## Baseline
 
@@ -73,9 +75,9 @@ The follow-up tag API query resolved `core_v0.20.0` directly to a commit object 
 
 ## Runtime and Image Facts
 
-`SC26-AE/setup-gpu.sh:16` fixes Python 3.9.18 / PyTorch 2.1.2 / CUDA 12.1 for the existing Megatron runtime, plus separate Echo dependencies. This is a repository contract; the supplied company image has not been inspected. Its compatibility with the migration target is unknown.
+`SC26-AE/setup-gpu.sh:16` fixes Python 3.9.18 / PyTorch 2.1.2 / CUDA 12.1 for the existing Megatron runtime, plus separate Echo dependencies. This is a repository contract. Subsequent image-config inspection below verifies matching build declarations, but runtime execution and compatibility with the migration target remain unverified.
 
-The user supplied registry `hub.i.basemind.com`, repository `mg-echo/megatron-h800`, and no exact tag/digest. Do not infer that the company image tag matches the historical Docker Hub tag. No Docker or GPU platform commands were run.
+The user initially supplied the registry/repository without a tag. Later scoped manifest inspection below resolves the existing tag and digest. No GPU platform operation or Docker pull/build/push has occurred.
 
 ## Q1 Recommendation and Alternatives Considered
 
@@ -218,4 +220,16 @@ These are constructed accounting examples, not measured Megatron discrepancies. 
 
 Both options reuse existing analysis and preserve RCA obligations for every failed dimension. Neither authorizes rescaling results, filtering away missing compute, loosening bounds after a failure, or calling a noisy/unqualified reference a pass. The final agreed targets will gate corrected/migrated results; baseline failures are evidence to diagnose rather than a reason to conceal the original measurements.
 
-**Eliminated candidates:** a total-only or cross-rank-median-only pass can hide the demonstrated component/rank discrepancies; shared-kernel-only acceptance can omit real work; applying P2P's 10% directly to all compute changes the existing compute target without a task-specific reason; a 1% target lacks repeatability evidence at this stage. The extra lookup before this proposal was the existing Qwen kernel-based comparator and its defaults; this avoided designing a duplicate analyzer or mistaking the DDP backward report for whole-step validation. Q6 has not been answered.
+**Eliminated candidates:** a total-only or cross-rank-median-only pass can hide the demonstrated component/rank discrepancies; shared-kernel-only acceptance can omit real work; applying P2P's 10% directly to all compute changes the existing compute target without a task-specific reason; a 1% target lacks repeatability evidence at this stage. The extra lookup before this proposal was the existing Qwen kernel-based comparator and its defaults; this avoided designing a duplicate analyzer or mistaking the DDP backward report for whole-step validation. Q6 was subsequently accepted with “a”: 5% total/phase compute and 10% whole-step error. This is an accepted target, not a measured result.
+
+
+## Q6 Follow-up: Measurement Controls and Prerequisites
+
+- **Observed control defect:** `CMD.__enter__/__exit__` use `simu_start/current_iter`, but do not check `args.do_trace`; `set_current_cmd` always installs the command, and `get_trace_decorator` checks only its presence. The real loop sets `simu_start=True` unconditionally (`training.py:1841`); `do_trace` gates final file writing at `:1929`. The fake loop likewise enables tracing and unconditionally writes its file. Thus the advertised off setting is not an instrumentation-off reference.
+- **CPU reproduction:** executing unchanged CMD against mocked CUDA calls gave identical counts with `do_trace=True/False`: two CUDA events, two event records, two global synchronizations, one parent trace, and one sub-operation. With `simu_start=False`, the parent stopped timing but its decorator still performed one global synchronization and left current CMD installed. This establishes control flow, not measured GPU overhead; details/counts are in the test report and `cmd_trace_control_check.json`.
+- **Microbatch semantics:** the fake loop calls one F/B and optimizer per iteration; real `train_step` passes `get_num_microbatches()` to its schedule. `sim_forward_step` divides last-stage loss by literal 2, whereas the real schedule divides by actual microbatch count. Existing dense reference has four microbatches per real step. Fake caches encode rank/iteration, not actual step/microbatch. Equivalent shapes cannot qualify gradient accumulation, optimizer execution, or routing.
+- **Input-path correction:** active fake forward calls `sim_get_batch`; at TP rank0 it uses the dataset iterator. `first_or_last_stage_fake_get_batch` is a separate inactive alternative here. Fake TP ranks above0 synthesize broadcast inputs, and missing pipeline activations/gradients can synthesize tensors. Qualification must inspect the active path.
+- **Qwen routing:** for EP>1, both real/fake configure `pre_fixed_routing_results`. `MoELayer.forward` uses its precomputed expert indices and recomputes scores from current logits, bypassing normal top-k selection. Fake dispatcher preprocess additionally substitutes precomputed token counts. The branch-real reference is controlled routing, including profile `default`; success there alone cannot qualify ordinary model routing after migration.
+- **Image:** existing `v1.2-ae` manifest/config SHA256 verified. Config history declares Python3.9.18/PyTorch2.1.2/CUDA12.1; env declares CUDA12.1.1. Initial blob request returned401; standard Bearer challenge/read-token flow then succeeded. No credential/token printed or retained. No daemon repair or pull is needed for RJob image selection. These are build declarations, not runtime tests; see `image_metadata.json`.
+- **Input assets:** lightweight dense script's GPT2 files are absent. Full GPT/Qwen already support MockGPTDataset/NullTokenizer, and archived full task1 manifests set `mock_data=true`. Shared mock inputs are a viable declared diagnostic workload, without claiming equivalence to the unavailable GPT2-data run.
+- **Slowdown assets:** local dataset/model exist, but both differ in SHA256/size from archived shared-task2 files; scaler absent. Do not attach the archive's scaler to the unrelated local model. Recover a matching pair, or regenerate/qualify one through existing training before overlap acceptance. Initial overlap-off compute measurement is independent. No scaler/model/capture implementation changed.
