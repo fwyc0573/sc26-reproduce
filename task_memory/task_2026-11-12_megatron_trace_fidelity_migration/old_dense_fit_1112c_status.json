@@ -1,0 +1,78 @@
+{
+  "name": "exp-1112-193954-713351",
+  "creator": "i-fengyicheng",
+  "status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replica_status": {
+    "conditions": [
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:40:34Z"
+      },
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:40:34Z",
+        "reason": "ContainersNotReady",
+        "message": "containers with unready status: [default]"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:40:34Z",
+        "reason": "ContainersNotReady",
+        "message": "containers with unready status: [default]"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:40:34Z"
+      }
+    ],
+    "hostIP": "10.191.5.31",
+    "podIP": "10.191.5.31",
+    "podIPs": [
+      {
+        "ip": "10.191.5.31"
+      }
+    ],
+    "startTime": "2026-11-12T11:40:34Z",
+    "containerStatuses": [
+      {
+        "name": "default",
+        "state": {
+          "waiting": {
+            "reason": "ContainerCreating"
+          }
+        },
+        "lastState": {},
+        "ready": false,
+        "restartCount": 0,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "imageID": "",
+        "started": false
+      }
+    ],
+    "qosClass": "Guaranteed",
+    "phase": "Starting",
+    "nodeName": "gpu-h800-0086.host.platform.shaipower.com"
+  },
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
+  }
+}

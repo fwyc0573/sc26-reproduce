@@ -87,6 +87,9 @@
 54. Dense fit1112a failed before model construction. Nine updated DDP scaling cases passed in7.586s. Dataset Makefile selected /opt/conda/bin/python3 via PATH, missing pybind11/includes; native rank0 exited1 at11:33:12Z, worker exit1 at11:33:13Z, platform critical-task cleanup11:33:17Z, launcher stop afterward. Exact objects/events/logs and audit25s timeouts retained in old_dense_fit_1112a_rca.json; no GPU timing result exists.
 55. Corrected fit subprocess PATH by prepending the already selected interpreter directory. This preserves the existing Makefile and image dependency set. CPU Python3.10.6 dry-run passed; next hypothesis test uses identical dimensions/image/resources and must reach model execution with the prescribed python3/python3-config. The44-case GPU suite and updated9-case fixture now qualify the independent fake-profile-sign DDP fix for commit.
 
+56. Fit1112b confirmed PATH fix: helper compiled8.223s with prescribed pybind11 includes; model has3,432,325,120 local parameters per PP shard. Nine scaling cases again passed. An independent configuration failure occurred: eval_iters0 yields mock validation/test sizes0, yet cyclic samplers assert nonempty. CPU exact-constructor reproduction gives0 -> FAIL and1 -> PASS. Set only fit eval_iters1; old train entry never invokes evaluation. Exact RCA retained; audits25s timeout/no DeepScan do not justify speculation.
+57. Submitted fit1112c exp-1112-193954-713351,4 H800/codesign, same image/model/local NFS. Latest snapshot: Starting/ContainerCreating on gpu-h800-0086,creator/source verified; launcher82191 alive. Keep one submission and wait for original run, no duplication. Added pending audit_old_dense_work.py to observe native/fake operation counts, input tensor fingerprints, grad norm and actual loss scaling; AST/--help PASS, runtime not yet tested. It is explicitly a perturbed work audit, not an accuracy oracle.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -94,11 +97,15 @@
 - Broad initial reads exceeded output limits; follow-up reads targeted relevant line ranges and symbols.
 - The web tool supplied no usable results; public GitHub API reads supplied the recorded upstream metadata.
 
+58. Resumption archived fit1112c and work1112a actual outputs and personal API terminal snapshots: both platform/replica Succeeded. Fit native/fake commands returned0; work audit native plus all4 fake ranks returned0. Build interpreters resolve to the image's Megatron environment. No task GPU job remains active.
+59. P3 work qualification FAIL: all4 corresponding parameter names/shapes/dtypes match, but native4F/4B versus fake1F/1B per round; native all-rank norms NaN while updates succeed; fake ranks0/1 finite and ranks2/3 zero. Native config.grad_scale_func is set, fake unset, both reported loss scale2^32. Fingerprints match native step0 microbatches0/1 rather than matching complete steps. Selected evidence old_dense_work_1112a_result.json; raw CPU copies in /data/ycfeng/tmp/megatron-dense-work-1112a-evidence. Tensor-copy audit is not timing acceptance.
+60. P3 next falsifiable diagnosis: disabled mixed-precision unscale/nonfinite/skip path predicts native NaN still updates; last-stage shared output is explicitly zeroed before a world1 all-reduce, predicting zero fake decoder input gradients. Measure original fake controls first, and probe initial weights/gradients separately before changes. Each issue is owned by P3/P4; no whole-iteration rescale or model accuracy claim.
+
 ## Next Actions
 
-1. P3: rerun dense fit with the image interpreter directory in PATH; inspect native/fake outputs and terminal state. Preserve all original failure evidence.
-2. P3: run higher-level checks, then old matched measurements and independent Nsight accounting; qualify work counts/replay/routing before acceptance.
-3. P4 -> P5b -> P6B: correct demonstrated causes, migrate, and verify B; A resources remain subsequent work.
+1. P3: preserve original fake on/off/NVTX timing and independent complete-kernel evidence, explicitly labelled one-F/B sampling and unmatched native work.
+2. P3/P4: test loss-scale/unscale, shared-weight initialization, replay and complete-step accumulation hypotheses; establish matched finite training state before acceptance.
+3. P4 -> P5b -> P6B: verify corrections, migrate fixed target and pass B matrix. A resources and full-model timing remain pending.
 
 ## 1. 规划完成情况
 
@@ -106,47 +113,47 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 独立分支/source/image 身份已记录。 |
-| P2 决策与具体方案 | PASS | Q1–Q6及进入实施均已确认。 |
-| P3 旧实现测量和 RCA | TODO | Runtime/GEMM、44项高层回归及3项实际trace回放通过；dense fit及matched测量未完成。 |
-| P4 修正已证实偏差 | TODO | GPU性能偏差尚未测量。 |
-| P5a 目标兼容性分析 | PASS | b5cb4af映射及30项rank-group结构对比通过。 |
-| P5b 迁移实现 | TODO | P3/P4完成后实施。 |
-| P6B 小规模精度与 full fake | TODO | 三组测量/overlap/full fake未完成。 |
-| P6A full真实精度 | TODO | B后确定资源。 |
-| P7 skills和归档 | TODO | 待迁移实测经验。 |
+| P1 基线和 worktree | PASS | 已固定身份与分支。 |
+| P2 方案和授权 | PASS | Q1–Q6 与 B 执行已记录。 |
+| P3 旧实现测量和 RCA | TODO | fit、DDP 和 oracle 通过；实际工作量与梯度不匹配。 |
+| P4 修正偏差 | TODO | 尚待保留原始时间和验证因果。 |
+| P5a 目标映射 | PASS | API 映射和30项 group 对比完成。 |
+| P5b 迁移 | TODO | 前置测量未完成。 |
+| P6B 小模型精度/full fake | TODO | 全矩阵待验证。 |
+| P6A full真实精度 | TODO | B 后建立资源。 |
+| P7 skills/归档 | TODO | 依赖实际迁移经验。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** runtime通过至7dda402/高层回归通过｜**当前前沿：** P3旧版模型工作量核对和matched测量
+**检测窗口：** 10eb7f7/fit1112b 至工作量 audit 归档｜**当前前沿：** P3 原始测量与训练语义 RCA
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 独立oracle暴露实际裁剪遗漏并已有54-kernel合格证据；已转向dense fit，不再重复profile。 |
-| D2 细节反复重试 | CLEAR | 一次高层失败定位到fake模式依赖活跃CMD；一次原因修正后44项通过。 |
-| D3 支线问题修补 | CLEAR | exact-job RCA和runtime直接服务P3。 |
-| D4 可并行任务停滞 | CLEAR | 等待GPU时完成oracle回放/target环境前提检查；B资源按实际需要4卡。 |
-| D5 超范围镀金 | CLEAR | bfb4d6a只修正launcher解释器。 |
-| D6 分析空转 | CLEAR | RCA形成明确修复并已提交修正版probe。 |
-| D7 路线违背 | CLEAR | B先于A，当前只申请1卡，保留原始失败。 |
+| D1 工具打磨 | CLEAR | audit 已运行并得到 P3 必需的工作量判定，应停止扩展并转入原始测量。 |
+| D2 细节反复重试 | CLEAR | PATH 与空 sampler 是不同原因，前置假设均经实测确认，fit 已成功。 |
+| D3 支线问题修补 | CLEAR | 梯度状态和工作量匹配直接属于验收前提。 |
+| D4 可并行任务停滞 | CLEAR | P5a 已完成；B/A 按用户要求串行，GPU 总量4卡。 |
+| D5 超范围镀金 | CLEAR | 仅加入所需测量与实际原因修复。 |
+| D6 分析空转 | CLEAR | audit 给出明确 FAIL 和下一项可证伪假设。 |
+| D7 路线违背 | CLEAR | 保留 B 先于 A 与数值阈值，没有声称未匹配的精度 PASS。 |
 
-**文档检查：** S1–S6均未发现明显缺陷；续接发现的S5已在a84b82d同步。
+**文档检查：** S1–S6 均未发现明显缺陷；本次已更新 fit 的过时状态。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/plan合理，无需改动范围或验收。
+**分支：** A：spec/plan 合理，无需改动。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：核验dense fit/实际模型工作量 → 完成标志：配置、操作次数、输入/路由/optimizer状态与真实rank对齐，全部业务产物和终态齐全。
-2. P3：高层测试及matched baseline → 完成标志：工作量与独立oracle合格，原始耗时/误差/RCA可复现。
-3. P4 -> P5b -> P6B：修正后迁移验证 → 完成标志：B各rank/phase及step阈值与功能回归通过。
+1. P3：原始 on/off 与独立 oracle → 完成标志：真实观察数值、覆盖和不匹配限制均记录。
+2. P3/P4：验证训练语义因果并修正 → 完成标志：完整步骤、有限梯度、初始状态和输入配对合格。
+3. P5b -> P6B：固定目标迁移并验证 B → 完成标志：每 rank/phase 和 step 阈值及 full fake 功能通过。
 
 ## 4. 最值得关注的 3 点
 
-1. Runtime/高层控制/异步oracle已建立；人工诊断的92–93%裁剪误差不能当作模型误差。
-2. 两项audit超时不阻塞已确认的应用失败修复；保留coverage限制，避免无限查询。
-3. Dense fit正在4卡上准备；正式模型全部kernel归属、工作量匹配、5/10/3与扰动检查仍未完成。
+1. fit 与四 rank audit 已成功执行；这只证明运行和 memory fit。
+2. 当前1F/B versus4F/B、NaN更新和最后一级零梯度使真实/模拟精度对照不合格。
+3. 必须保存原始时间再修复，优化不能用整体乘系数掩盖不同的 optimizer 次数。

@@ -1,0 +1,270 @@
+{
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1112-193654-005997",
+        "uid": "0aec0ec5-8d56-44bd-ac00-00f45d6f54a1",
+        "creationTimestamp": "2026-11-12T11:36:54Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-12T11:38:09Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-12T11:38:09Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1112-193654-005997-cfcd2084",
+        "uid": "b41767ae-930b-44fe-bb0e-3f41f9208cf5",
+        "creationTimestamp": "2026-11-12T11:37:22Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1112-193654-005997",
+            "uid": "0aec0ec5-8d56-44bd-ac00-00f45d6f54a1",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T11:37:22Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T11:38:08Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T11:38:08Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T11:37:22Z"
+          }
+        ],
+        "hostIP": "10.191.5.37",
+        "podIP": "10.191.5.37",
+        "podIPs": [
+          {
+            "ip": "10.191.5.37"
+          }
+        ],
+        "startTime": "2026-11-12T11:37:22Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-12T11:37:36Z",
+                "finishedAt": "2026-11-12T11:38:07Z",
+                "containerID": "containerd://24240a70fb1d3d7d827e6659fc55374104da2803c47bd2d0a343d8fd865163ec"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://24240a70fb1d3d7d827e6659fc55374104da2803c47bd2d0a343d8fd865163ec",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0083.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-12T11:38:09Z"
+      }
+    }
+  },
+  "coverage": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-12T11:37:00+00:00",
+      "end": "2026-11-12T11:39:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": false
+      },
+      {
+        "query": "replica-audit",
+        "ok": false
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "audit_queries": {
+    "rjob-audit": {
+      "query": "rjob-audit",
+      "job": "exp-1112-193654-005997",
+      "replica": "exp-1112-193654-005997-cfcd2084",
+      "rjob_uid": "0aec0ec5-8d56-44bd-ac00-00f45d6f54a1",
+      "replica_uid": "b41767ae-930b-44fe-bb0e-3f41f9208cf5",
+      "started_at": "2026-11-12T11:39:12.767177+00:00",
+      "ok": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=25.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "rjobs",
+          "resourceName": "exp-1112-193654-005997",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 25.0,
+        "scope": "/shai/shai-core"
+      },
+      "finished_at": "2026-11-12T11:39:38.828267+00:00"
+    },
+    "replica-audit": {
+      "query": "replica-audit",
+      "job": "exp-1112-193654-005997",
+      "replica": "exp-1112-193654-005997-cfcd2084",
+      "rjob_uid": "0aec0ec5-8d56-44bd-ac00-00f45d6f54a1",
+      "replica_uid": "b41767ae-930b-44fe-bb0e-3f41f9208cf5",
+      "started_at": "2026-11-12T11:39:12.768057+00:00",
+      "ok": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=25.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "replicas",
+          "resourceName": "exp-1112-193654-005997-cfcd2084",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 25.0,
+        "scope": "/shai/shai-core"
+      },
+      "finished_at": "2026-11-12T11:39:38.734294+00:00"
+    }
+  },
+  "deepscan_count": 0,
+  "cause": "The audit launcher chose eval_iters=0. The old mock builder creates zero-length validation/test datasets; the training loader eagerly constructs their cyclic samplers, which assert total_samples>0.",
+  "original_error": "AssertionError: no sample to consume: 0",
+  "observed_repair_1112a": "Dataset helper compiled with /opt/conda/envs/megatron_env pybind11 includes; fused kernels loaded and model constructed. Each local PP shard has 3432325120 parameters.",
+  "cpu_reproduction": {
+    "python": "3.10.6",
+    "source": "Unchanged get_train_valid_test_num_samples and MegatronPretrainingRandomSampler AST",
+    "eval_iters_0": {
+      "sizes": [
+        16,
+        0,
+        0
+      ],
+      "result": "FAIL no sample to consume: 0"
+    },
+    "eval_iters_1": {
+      "sizes": [
+        16,
+        8,
+        8
+      ],
+      "result": "PASS"
+    }
+  },
+  "fix": "Set eval_iters=1 in the audit run input. The old pretrain/train path does not invoke evaluation; train_iters/GBS and training sample count are unchanged.",
+  "native_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_fit_1112b/native.log",
+  "stop_actor": "UNKNOWN",
+  "initiating_manual_stop_reason": "UNKNOWN",
+  "audited_stop_request_time": "UNKNOWN",
+  "classification_limits": "No positive preemption/OOM finding in returned evidence; audit25s timeouts and no existing DeepScan limit coverage. The application assertion precedes critical-task-failed cleanup."
+}

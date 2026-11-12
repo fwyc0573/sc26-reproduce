@@ -1,0 +1,367 @@
+{
+  "scope": "Unperturbed tensor identity is not asserted. Tensor-copy audit; no timing acceptance.",
+  "job": "exp-1112-194701-226668",
+  "cloud_root": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_work_1112a",
+  "ranks": [
+    {
+      "rank": 0,
+      "parameter_shapes_match": true,
+      "native_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.25439453125
+          },
+          "step_ordinal": 0
+        },
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.2568359375
+          },
+          "step_ordinal": 1
+        }
+      ],
+      "fake_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "simu_start": false,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1174.0912975573917,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.2548828125
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 0
+            },
+            {
+              "native_step_ordinal": 1,
+              "microbatch": 3
+            }
+          ]
+        },
+        {
+          "iteration": 1,
+          "current_iter": 1,
+          "simu_start": true,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1203.987074266165,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.25732421875
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 1
+            }
+          ]
+        }
+      ],
+      "native_grad_scale_func_set": [
+        true,
+        true
+      ]
+    },
+    {
+      "rank": 1,
+      "parameter_shapes_match": true,
+      "native_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.25439453125
+          },
+          "step_ordinal": 0
+        },
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65695.2568359375
+          },
+          "step_ordinal": 1
+        }
+      ],
+      "fake_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "simu_start": false,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1182.8972377176303,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.2548828125
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 0
+            }
+          ]
+        },
+        {
+          "iteration": 1,
+          "current_iter": 1,
+          "simu_start": true,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1175.3775457273293,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65697.25732421875
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 1
+            }
+          ]
+        }
+      ],
+      "native_grad_scale_func_set": [
+        true,
+        true
+      ]
+    },
+    {
+      "rank": 2,
+      "parameter_shapes_match": true,
+      "native_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41259765625
+          },
+          "step_ordinal": 0
+        },
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4150390625
+          },
+          "step_ordinal": 1
+        }
+      ],
+      "fake_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "simu_start": false,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4111328125
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 0
+            },
+            {
+              "native_step_ordinal": 1,
+              "microbatch": 3
+            }
+          ]
+        },
+        {
+          "iteration": 1,
+          "current_iter": 1,
+          "simu_start": true,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41357421875
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 1
+            }
+          ]
+        }
+      ],
+      "native_grad_scale_func_set": [
+        true,
+        true
+      ]
+    },
+    {
+      "rank": 3,
+      "parameter_shapes_match": true,
+      "native_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 0,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41259765625
+          },
+          "step_ordinal": 0
+        },
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "forward_count": 4,
+          "backward_count": 4,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": "nan",
+            "grad_norm_finite": false,
+            "num_zeros": null,
+            "grad_scale_func_set": true,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4150390625
+          },
+          "step_ordinal": 1
+        }
+      ],
+      "fake_steps": [
+        {
+          "iteration": 0,
+          "current_iter": 1,
+          "simu_start": false,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.4111328125
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 0
+            }
+          ]
+        },
+        {
+          "iteration": 1,
+          "current_iter": 1,
+          "simu_start": true,
+          "forward_count": 1,
+          "backward_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.0,
+            "grad_norm_finite": true,
+            "num_zeros": null,
+            "grad_scale_func_set": false,
+            "loss_scale": 4294967296.0,
+            "peak_allocated_mb": 65539.41357421875
+          },
+          "native_batch_matches": [
+            {
+              "native_step_ordinal": 0,
+              "microbatch": 1
+            }
+          ]
+        }
+      ],
+      "native_grad_scale_func_set": [
+        true,
+        true
+      ]
+    }
+  ]
+}

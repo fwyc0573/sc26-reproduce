@@ -1,0 +1,349 @@
+{
+  "replica_status": {
+    "conditions": [
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:40:34Z",
+        "reason": "PodCompleted"
+      },
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:46:13Z",
+        "reason": "PodCompleted"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:46:13Z",
+        "reason": "PodCompleted"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:40:34Z"
+      }
+    ],
+    "hostIP": "10.191.5.31",
+    "podIP": "10.191.5.31",
+    "podIPs": [
+      {
+        "ip": "10.191.5.31"
+      }
+    ],
+    "startTime": "2026-11-12T11:40:34Z",
+    "containerStatuses": [
+      {
+        "name": "default",
+        "state": {
+          "terminated": {
+            "exitCode": 0,
+            "reason": "Completed",
+            "startedAt": "2026-11-12T11:45:11Z",
+            "finishedAt": "2026-11-12T11:46:12Z",
+            "containerID": "containerd://0478c049744a83d9e6f246f0f917bc1a7d8283fb9a2f3248d9e5b36bffef8a8f"
+          }
+        },
+        "lastState": {},
+        "ready": false,
+        "restartCount": 0,
+        "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+        "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "containerID": "containerd://0478c049744a83d9e6f246f0f917bc1a7d8283fb9a2f3248d9e5b36bffef8a8f",
+        "started": false
+      }
+    ],
+    "qosClass": "Guaranteed",
+    "phase": "Succeeded",
+    "nodeName": "gpu-h800-0086.host.platform.shaipower.com",
+    "finishTimestamp": "2026-11-12T11:46:14Z"
+  },
+  "events": [
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4551 nodes are available: 2 Insufficient cpu, 4544 node(s) didn't match Pod's node affinity/selector, 7 Insufficient nvidia.com/gpu. preemption: .",
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "event_time": "2026-11-12 11:39:58.306354+00:00",
+      "source": {
+        "component": null,
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": null,
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719865945",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4551 nodes are available: 2 Insufficient cpu, 4544 node(s) didn't match Pod's node affinity/selector, 7 Insufficient nvidia.com/gpu. preemption: not eligible due to a terminating pod on the nominated node., coscheduling: wait preempted pod terminating.",
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "event_time": "2026-11-12 11:40:03.525664+00:00",
+      "source": {
+        "component": null,
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": null,
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719866052",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4551 nodes are available: 2 Insufficient cpu, 4544 node(s) didn't match Pod's node affinity/selector, 7 Insufficient nvidia.com/gpu. preemption: not eligible due to a terminating pod on the nominated node., coscheduling: wait preempted pod terminating.",
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "event_time": "2026-11-12 11:40:13.547151+00:00",
+      "source": {
+        "component": null,
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": null,
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719869215",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "Scheduled",
+      "message": "Successfully assigned shai-core/exp-1112-193954-713351-cfcd2084 to gpu-h800-0086.host.platform.shaipower.com",
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "event_time": "2026-11-12 11:40:34.604509+00:00",
+      "source": {
+        "component": null,
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": null,
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719869215",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "Pulling",
+      "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+      "first_timestamp": "2026-11-12 11:40:38+00:00",
+      "last_timestamp": "2026-11-12 11:40:38+00:00",
+      "event_time": null,
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0086.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719885729",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\" in 4m31.280936756s (4m31.280950374s including waiting)",
+      "first_timestamp": "2026-11-12 11:45:10+00:00",
+      "last_timestamp": "2026-11-12 11:45:10+00:00",
+      "event_time": null,
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0086.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719885729",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "Created",
+      "message": "Created container default",
+      "first_timestamp": "2026-11-12 11:45:10+00:00",
+      "last_timestamp": "2026-11-12 11:45:10+00:00",
+      "event_time": null,
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0086.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719885729",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "Started",
+      "message": "Started container default",
+      "first_timestamp": "2026-11-12 11:45:11+00:00",
+      "last_timestamp": "2026-11-12 11:45:11+00:00",
+      "event_time": null,
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0086.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45719885729",
+        "uid": "1d46c00d-96bd-4a14-b94f-affbe39d6433"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4551 nodes are available: 2 Insufficient cpu, 4544 node(s) didn't match Pod's node affinity/selector, 7 Insufficient nvidia.com/gpu. preemption: .",
+      "first_timestamp": "2026-11-12 11:39:58+00:00",
+      "last_timestamp": "2026-11-12 11:39:58+00:00",
+      "event_time": null,
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1653464062",
+        "uid": "fb05ac38-7c16-4889-a823-b67d22239abe"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "Waiting for resources to be preempted in node gpu-h800-0086.host.platform.shaipower.com",
+      "first_timestamp": "2026-11-12 11:40:03+00:00",
+      "last_timestamp": "2026-11-12 11:40:03+00:00",
+      "event_time": null,
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1653464066",
+        "uid": "fb05ac38-7c16-4889-a823-b67d22239abe"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4551 nodes are available: 2 Insufficient cpu, 4544 node(s) didn't match Pod's node affinity/selector, 7 Insufficient nvidia.com/gpu. preemption: not eligible due to a terminating pod on the nominated node., coscheduling: wait preempted pod terminating.",
+      "first_timestamp": "2026-11-12 11:40:03+00:00",
+      "last_timestamp": "2026-11-12 11:40:03+00:00",
+      "event_time": null,
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1653464066",
+        "uid": "fb05ac38-7c16-4889-a823-b67d22239abe"
+      }
+    },
+    {
+      "reason": "Pulling",
+      "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+      "first_timestamp": "2026-11-12 11:40:38+00:00",
+      "last_timestamp": "2026-11-12 11:40:38+00:00",
+      "event_time": null,
+      "source": {
+        "component": "rjob-controller",
+        "host": "gpu-h800-0086.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1653465124",
+        "uid": "fb05ac38-7c16-4889-a823-b67d22239abe"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4551 nodes are available: 2 Insufficient cpu, 4544 node(s) didn't match Pod's node affinity/selector, 7 Insufficient nvidia.com/gpu. preemption: not eligible due to a terminating pod on the nominated node., coscheduling: wait preempted pod terminating.",
+      "first_timestamp": "2026-11-12 11:40:13+00:00",
+      "last_timestamp": "2026-11-12 11:40:13+00:00",
+      "event_time": null,
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1653464308",
+        "uid": "fb05ac38-7c16-4889-a823-b67d22239abe"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "Waiting for resources to be preempted in node gpu-h800-0086.host.platform.shaipower.com",
+      "first_timestamp": "2026-11-12 11:40:13+00:00",
+      "last_timestamp": "2026-11-12 11:40:13+00:00",
+      "event_time": null,
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1112-193954-713351-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1653464308",
+        "uid": "fb05ac38-7c16-4889-a823-b67d22239abe"
+      }
+    }
+  ],
+  "continue": null
+}

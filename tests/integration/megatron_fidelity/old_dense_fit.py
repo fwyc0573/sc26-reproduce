@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--cloud-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--audit-work", action="store_true")
     args = parser.parse_args()
     cloud = args.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -29,7 +30,7 @@ def main():
         "--clip-grad", "1.0", "--fp16", "--mock-data", "--dataloader-type", "cyclic",
         "--tokenizer-type", "NullTokenizer", "--main-tokenizer-type", "NullTokenizer",
         "--vocab-size", "51200", "--make-vocab-size-divisible-by", "128",
-        "--log-interval", "1", "--eval-iters", "0", "--eval-interval", "100000",
+        "--log-interval", "1", "--eval-iters", "1", "--eval-interval", "100000",
         "--do-trace", "False", "--trace-start", "2",
     ]
     native = [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", "4",
@@ -40,6 +41,18 @@ def main():
             "--fake-dp", "2", "--fake-exp", "1", "--fake-gpus-per-node", "4", "--fake-local-rank", "0",
             "--fake-current-rank-id", "0", "--scaling-min-warmup-iters", "1", "--scaling-profile-iters", "1",
             "--scaling-replay-cache-tag", cloud.name]
+    workloads = [("native", native), ("fake_rank0", fake)]
+    if args.audit_work:
+        audit = str(root / "tests/integration/megatron_fidelity/audit_old_dense_work.py")
+        native[native.index(str(root / "pretrain_llama.py"))] = audit
+        native.extend(["--output-directory", str(cloud / "native_audit")])
+        fake[fake.index(str(root / "pretrain_llama.py"))] = audit
+        workloads = [("native", native)]
+        for rank in range(4):
+            rank_command = list(fake)
+            rank_command[rank_command.index("--fake-current-rank-id") + 1] = str(rank)
+            rank_command.extend(["--output-directory", str(cloud / ("fake_rank" + str(rank) + "_audit"))])
+            workloads.append(("fake_rank" + str(rank), rank_command))
     regressions = [sys.executable, "-m", "pytest", "-q", "tests/unit_tests/distributed/test_ddp_overlap_trace_scaling.py",
                    "--junitxml=" + str(cloud / "scaling_regressions.xml")]
     report = {
@@ -49,7 +62,7 @@ def main():
         "commands": [],
     }
     if args.dry_run:
-        print(json.dumps(dict(report, commands=[regressions, native, fake]), indent=2))
+        print(json.dumps(dict(report, commands=[regressions, *[command for _, command in workloads]]), indent=2))
         return 0
     cloud.mkdir(parents=True, exist_ok=False)
     report["nvidia_smi"] = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True).stdout
@@ -59,9 +72,9 @@ def main():
     report["build_interpreters"] = {
         name: shutil.which(name, path=env["PATH"]) for name in ("python3", "python3-config")
     }
-    for name, command in [("scaling_regressions", regressions), ("native", native), ("fake_rank0", fake)]:
+    for name, command in [("scaling_regressions", regressions), *workloads]:
         stage_env = env.copy()
-        if name == "fake_rank0":
+        if name.startswith("fake_rank"):
             stage_env["CUDA_VISIBLE_DEVICES"] = "0"
         with (cloud / (name + ".log")).open("w") as output:
             result = subprocess.run(command, cwd=root if name == "scaling_regressions" else cloud, env=stage_env, stdout=output, stderr=subprocess.STDOUT)
