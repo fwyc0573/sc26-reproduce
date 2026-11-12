@@ -17,7 +17,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3; pending — P4–P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. No GPU job has been submitted. CMD control regressions now pass; higher-level CPU collection is blocked by missing TE.
+- **in-progress — P3; completed — P5a; pending — P4/P5b/P6B/P6A/P7:** GPU measurements, RCA, any code correction, migration, B-stage validation, subsequent A-stage real accuracy, and experience-based skills. One1-H800 baseline runtime probe is Starting while pulling the fixed company image; CMD controls pass, higher-level runtime checks remain pending.
 
 ## Actions and Evidence
 
@@ -62,6 +62,11 @@
 36. Committed the verified control correction as687a806. Prepared task-specific1-H800 runtime probe and Python RJobBackend submitter; CPU dry-run and Python AST checks passed. Fixed image by the previously verified manifest digest; local source and personal cloud volume are explicit. No worker installation is in this path.
 37. Read stepmind-gpu-worker and the current RJob runbook before auth/inspection. Personal local Python query of codesign inventory succeeded:62 Running job records/137 requested GPUs and2 Pending/16 requested GPUs. This inventory exceeds the stated128 capacity and is not actual available quota; do not infer free capacity or gate the authorized submission from it. Exact inventory is quota_inventory.json.
 
+38. Committed probe scripts asba2cc24 and submitted through the current host personal Python RJobBackend. Exact job exp-1112-190104-281061; launcher session6982 remains alive. Creator i-fengyicheng and NFS source100.96.128.195:<this worktree>:<this worktree> verified. At11:05:30Z the pod was scheduled to gpu-h800-0162, container waiting ContainerCreating with Pulling event for the fixed image; no worker output yet. Evidence:runtime_platform_status.json.
+39. Downloaded the fixed official target archive, recorded SHA256 and excluded symlinks in target_source.json. Initial extraction stopped on a skill symlink; scoped repeated extraction excluded links and preserved library/training files. No source replacement in the development repository.
+40. P5a completed source/API/dependency/execution mapping in target_compatibility.md and target_api_map.json. Read target's AGENTS and relevant build/dependency/testing skills as required context; company's authorized platform/runtime rules remain controlling. Exact old upstream ancestry cannot be inferred from this repository's root snapshot or declared0.7.0rc0; recorded UNKNOWN, not an assumed release commit.
+41. Compared unchanged target RankGenerator AST with existing sim initializer. All30 ordered group comparisons PASS across3 B and2 full fake topologies. Retained reusable experiment under tests/integration/megatron_fidelity/target_rank_groups.py and results/report. This verifies group structure, not CUDA/process-group injection or timing. Required new seams include config container, explicit group collection, DDP bucket groups and MoE probability all-to-all.
+
 ## Investigation Command Issues
 
 - `python` was absent from PATH; `/usr/bin/python3` 3.10.6 was available and used successfully. No environment change was required.
@@ -77,7 +82,7 @@
 
 ## 1. 规划完成情况
 
-**汇总：** PASS 2｜BLOCKED/FAILED/SKIPPED 0｜TODO 7
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
@@ -85,7 +90,7 @@
 | P2 决策与具体方案 | PASS | 用户已确认进入 B；Q1–Q6 固定。 |
 | P3 旧实现测量和 RCA | TODO | 控制修复27项通过；GPU runtime/耗时未测。 |
 | P4 修正已证实偏差 | TODO | 控制修复不代表性能偏差修正完成。 |
-| P5a 目标兼容性分析 | TODO | 下一步可与 GPU 等待独立推进。 |
+| P5a 目标兼容性分析 | PASS | source/API/runtime 声明和迁移入口已映射；30组结构对比通过。 |
 | P5b 迁移实现 | TODO | 依赖已证实修正和兼容性映射。 |
 | P6B 小规模精度与 full fake | TODO | 三组矩阵、overlap、full fake 待实测。 |
 | P6A full 真实精度 | TODO | B 后建立资源范围。 |
@@ -94,14 +99,14 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** cae8b40 检查点至控制回归通过｜**当前前沿：** P3、P5a
+**检测窗口：** 控制回归通过至 P5a 映射完成｜**当前前沿：** P3
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 回归只锁定真实控制缺陷，27项通过后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 一次基于 ensurepip 错误的环境修复；无参数盲试。 |
+| D1 工具打磨 | CLEAR | probe 只核对必要 runtime/source/GPU；组实验只覆盖已接受矩阵。 |
+| D2 细节反复重试 | CLEAR | archive link rejection 后明确排除链接一次；无参数盲试或重复作业。 |
 | D3 支线问题修补 | CLEAR | 改动均建立 P3 必需的 off/NVTX 对照。 |
-| D4 可并行任务停滞 | CLEAR | 首个必要控制步骤刚验证；GPU 等待期间启动 P5a。 |
+| D4 可并行任务停滞 | CLEAR | GPU probe 拉取镜像期间完成 P5a；无可执行独立前沿被搁置。 |
 | D5 超范围镀金 | CLEAR | 复用现有 flags，不新增开关/格式/缩放。 |
 | D6 分析空转 | CLEAR | 已产出代码和 red/green 证据。 |
 | D7 路线违背 | CLEAR | 保持 B 后 A、8卡上限，未报 CPU 为精度通过。 |
@@ -116,12 +121,12 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P3：提交控制修复，按 runbook 启动1卡 baseline runtime/mount probe，补 higher-level 验证。
-2. P3/P5a 独立：GPU 排队/执行期间进行固定 target 源码兼容性映射；probe 通过后执行旧版 paired measurement。
+1. P3：继续观察唯一 probe，取得 image/runtime/GPU/output/terminal 证据，补 higher-level 验证。
+2. P3：probe 通过后执行旧版 paired measurement；失败先按原始错误修复持久环境。P5a 已完成。
 3. P4 -> P5b -> P6B：以测量原因指导修正、迁移及 B 验收；A 保持未完成。
 
 ## 4. 最值得关注的 3 点
 
 1. Off 修复已验证控制行为，但实际 GPU overhead 及 compute/step 精度仍未知。
-2. CPU TE 缺失阻止4个高层模块收集，必须用已声明 runtime 补验，不绕过依赖。
+2. probe 已分配 node，但仍在拉取公司镜像；不能报 runtime 通过或重提 duplicate。
 3. Fake 操作次数/replay/routing 差异仍须工作量核对；不能直接按 microbatch 数乘整轮耗时。

@@ -1,0 +1,89 @@
+{
+  "observed_at": "2026-11-12T11:05:30.877750+00:00",
+  "name": "exp-1112-190104-281061",
+  "creator": "i-fengyicheng",
+  "phase": "Starting",
+  "replica_status": {
+    "conditions": [
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:01:06Z"
+      },
+      {
+        "type": "Ready",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:01:06Z",
+        "reason": "ContainersNotReady",
+        "message": "containers with unready status: [default]"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "False",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:01:06Z",
+        "reason": "ContainersNotReady",
+        "message": "containers with unready status: [default]"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-12T11:01:06Z"
+      }
+    ],
+    "hostIP": "10.191.8.50",
+    "podIP": "10.191.8.50",
+    "podIPs": [
+      {
+        "ip": "10.191.8.50"
+      }
+    ],
+    "startTime": "2026-11-12T11:01:06Z",
+    "containerStatuses": [
+      {
+        "name": "default",
+        "state": {
+          "waiting": {
+            "reason": "ContainerCreating"
+          }
+        },
+        "lastState": {},
+        "ready": false,
+        "restartCount": 0,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "imageID": "",
+        "started": false
+      }
+    ],
+    "qosClass": "Guaranteed",
+    "phase": "Starting",
+    "nodeName": "gpu-h800-0162.host.platform.shaipower.com"
+  },
+  "events": [
+    {
+      "reason": "Scheduled",
+      "message": "Successfully assigned shai-core/exp-1112-190104-281061-cfcd2084 to gpu-h800-0162.host.platform.shaipower.com",
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "count": null
+    },
+    {
+      "reason": "Pulling",
+      "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+      "first_timestamp": "2026-11-12 11:01:07+00:00",
+      "last_timestamp": "2026-11-12 11:01:07+00:00",
+      "count": 1
+    },
+    {
+      "reason": "Pulling",
+      "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+      "first_timestamp": "2026-11-12 11:01:07+00:00",
+      "last_timestamp": "2026-11-12 11:01:07+00:00",
+      "count": null
+    }
+  ],
+  "events_continue": null
+}

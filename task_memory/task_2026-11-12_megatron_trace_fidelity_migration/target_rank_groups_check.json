@@ -1,0 +1,220 @@
+{
+  "method": "Execute unmodified target RankGenerator AST and old sim initializer; group structure only, no CUDA or distributed execution.",
+  "cases": [
+    {
+      "case": "gpt67b",
+      "world": 4,
+      "tp": 1,
+      "pp": 2,
+      "dp": 2,
+      "ep": 1,
+      "etp": 1,
+      "cp": 1,
+      "gtp_remat": 1,
+      "checks": {
+        "tensor_model_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 4
+        },
+        "pipeline_global_ranks": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 2
+        },
+        "data_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 2
+        },
+        "expert_model_parallel_group": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 4
+        },
+        "data_modulo_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 2
+        },
+        "tensor_and_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 4
+        }
+      }
+    },
+    {
+      "case": "qwen_replicas",
+      "world": 8,
+      "tp": 1,
+      "pp": 2,
+      "dp": 4,
+      "ep": 2,
+      "etp": 1,
+      "cp": 1,
+      "gtp_remat": 1,
+      "checks": {
+        "tensor_model_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 8
+        },
+        "pipeline_global_ranks": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "data_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 4,
+          "target_group_count": 2
+        },
+        "expert_model_parallel_group": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "data_modulo_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "tensor_and_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        }
+      }
+    },
+    {
+      "case": "qwen_tp",
+      "world": 8,
+      "tp": 2,
+      "pp": 2,
+      "dp": 2,
+      "ep": 2,
+      "etp": 2,
+      "cp": 1,
+      "gtp_remat": 1,
+      "checks": {
+        "tensor_model_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "pipeline_global_ranks": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "data_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "expert_model_parallel_group": {
+          "match": true,
+          "target_group_size": 2,
+          "target_group_count": 4
+        },
+        "data_modulo_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 8
+        },
+        "tensor_and_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 4,
+          "target_group_count": 2
+        }
+      }
+    },
+    {
+      "case": "gpt175b_full_fake",
+      "world": 1024,
+      "tp": 8,
+      "pp": 8,
+      "dp": 16,
+      "ep": 1,
+      "etp": 8,
+      "cp": 1,
+      "gtp_remat": 1,
+      "checks": {
+        "tensor_model_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 8,
+          "target_group_count": 128
+        },
+        "pipeline_global_ranks": {
+          "match": true,
+          "target_group_size": 8,
+          "target_group_count": 128
+        },
+        "data_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 16,
+          "target_group_count": 64
+        },
+        "expert_model_parallel_group": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 1024
+        },
+        "data_modulo_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 16,
+          "target_group_count": 64
+        },
+        "tensor_and_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 8,
+          "target_group_count": 128
+        }
+      }
+    },
+    {
+      "case": "qwen_full_fake",
+      "world": 256,
+      "tp": 8,
+      "pp": 8,
+      "dp": 4,
+      "ep": 4,
+      "etp": 8,
+      "cp": 1,
+      "gtp_remat": 1,
+      "checks": {
+        "tensor_model_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 8,
+          "target_group_count": 32
+        },
+        "pipeline_global_ranks": {
+          "match": true,
+          "target_group_size": 8,
+          "target_group_count": 32
+        },
+        "data_parallel_global_ranks": {
+          "match": true,
+          "target_group_size": 4,
+          "target_group_count": 64
+        },
+        "expert_model_parallel_group": {
+          "match": true,
+          "target_group_size": 4,
+          "target_group_count": 64
+        },
+        "data_modulo_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 1,
+          "target_group_count": 256
+        },
+        "tensor_and_expert_parallel_group": {
+          "match": true,
+          "target_group_size": 32,
+          "target_group_count": 8
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+[
+  {
+    "file": "megatron/core/pipeline_parallel/schedules.py",
+    "symbols": {
+      "get_forward_backward_func": {
+        "baseline": {
+          "line": 23,
+          "signature": ""
+        },
+        "target": {
+          "line": 54,
+          "signature": "pp_size: Optional[int]=None, vp_size: Optional[int]=None, schedule_pg_collection: Optional[MultiModuleProcessGroupCollection]=None"
+        }
+      },
+      "forward_step": {
+        "baseline": {
+          "line": 168,
+          "signature": "forward_step_func, data_iterator, model, num_microbatches, input_tensor, forward_data_store, config, collect_non_loss_data=False, checkpoint_activations_microbatch=None, is_first_microbatch=False, current_microbatch=None, args=None"
+        },
+        "target": {
+          "line": 404,
+          "signature": "forward_step_func, data_iterator, model, num_microbatches, input_tensor, forward_data_store, config, cp_group_size, collect_non_loss_data=False, checkpoint_activations_microbatch=None, is_first_microbatch=False, current_microbatch=None, vp_stage=None, is_last_stage=True"
+        }
+      },
+      "backward_step": {
+        "baseline": {
+          "line": 301,
+          "signature": "input_tensor, output_tensor, output_tensor_grad, model_type, config, args=None"
+        },
+        "target": {
+          "line": 540,
+          "signature": "input_tensor, output_tensor, output_tensor_grad, config"
+        }
+      },
+      "forward_backward_no_pipelining": {
+        "baseline": {
+          "line": 385,
+          "signature": "*, forward_step_func, data_iterator: Union[Iterator, List[Iterator]], model: Union[torch.nn.Module, List[torch.nn.Module]], num_microbatches: int, seq_length: int, micro_batch_size: int, decoder_seq_length: int=None, forward_only: bool=False, collect_non_loss_data: bool=False, first_val_step: bool=None"
+        },
+        "target": {
+          "line": 724,
+          "signature": "*, forward_step_func, data_iterator: Union[Iterator, List[Iterator]], model: Union[torch.nn.Module, List[torch.nn.Module]], num_microbatches: int, seq_length: int, micro_batch_size: int, decoder_seq_length: Optional[int]=None, forward_only: bool=False, collect_non_loss_data: bool=False, first_val_step: Optional[bool]=None, adjust_tensor_shapes_fn: Optional[Callable]=None, p2p_communicator: Optional[P2PCommunicator]=None, pg_collection: Optional[ProcessGroupCollection]=None, force_all_reduce: Optional[bool]=False"
+        }
+      },
+      "forward_backward_pipelining_without_interleaving": {
+        "baseline": {
+          "line": 1239,
+          "signature": "*, forward_step_func, data_iterator: Union[Iterator, List[Iterator]], model: Union[torch.nn.Module, List[torch.nn.Module]], num_microbatches: int, seq_length: int, micro_batch_size: int, decoder_seq_length: int=None, forward_only: bool=False, collect_non_loss_data: bool=False, first_val_step: bool=None"
+        },
+        "target": {
+          "line": 2176,
+          "signature": "*, forward_step_func, data_iterator: Union[Iterator, List[Iterator]], model: Union[torch.nn.Module, List[torch.nn.Module]], num_microbatches: int, seq_length: int, micro_batch_size: int, decoder_seq_length: Optional[int]=None, forward_only: bool=False, collect_non_loss_data: bool=False, first_val_step: Optional[bool]=None, adjust_tensor_shapes_fn: Optional[Callable]=None, p2p_communicator: Optional[P2PCommunicator]=None, pg_collection: Optional[Union[ProcessGroupCollection, MultiModuleProcessGroupCollection]]=None, force_all_reduce: Optional[bool]=False"
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/distributed/finalize_model_grads.py",
+    "symbols": {
+      "finalize_model_grads": {
+        "baseline": {
+          "line": 140,
+          "signature": "model: List[torch.nn.Module], args"
+        },
+        "target": {
+          "line": 604,
+          "signature": "model: List[torch.nn.Module], num_tokens: Optional[torch.Tensor]=None, pg_collection: Optional[ProcessGroupCollection]=None, force_all_reduce: Optional[bool]=False"
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/distributed/param_and_grad_buffer.py",
+    "symbols": {
+      "Bucket": {
+        "baseline": {
+          "line": 45,
+          "methods": {
+            "__init__": {
+              "line": 65,
+              "signature": "self, ddp_config: DistributedDataParallelConfig, params: List[torch.nn.Parameter], param_data: Optional[torch.Tensor], grad_data: torch.Tensor, offset: int, numel_unpadded: int, data_parallel_group: torch.distributed.ProcessGroup, data_parallel_world_size: int, gradient_scaling_factor: float, buffer_id: Optional[int]=None, bucket_id: Optional[int]=None"
+            },
+            "start_grad_sync": {
+              "line": 232,
+              "signature": "self, launch_source: str='grad_sync_func'"
+            },
+            "finish_grad_sync": {
+              "line": 328,
+              "signature": "self"
+            }
+          }
+        }
+      },
+      "ParamAndGradBuffer": {
+        "baseline": {
+          "line": 384,
+          "methods": {
+            "__init__": {
+              "line": 403,
+              "signature": "self, ddp_config: DistributedDataParallelConfig, param_dtype: torch.dtype, grad_dtype: torch.dtype, params: List[torch.nn.Parameter], data_parallel_group: torch.distributed.ProcessGroup, bucket_size: int, param_to_name: Dict[torch.nn.Parameter, str], gradient_scaling_factor: float, buffer_id: Optional[int]=None"
+            },
+            "start_grad_sync": {
+              "line": 689,
+              "signature": "self, launch_source: str='grad_sync_func'"
+            },
+            "finish_grad_sync": {
+              "line": 702,
+              "signature": "self"
+            }
+          }
+        }
+      },
+      "_ParamAndGradBucket": {
+        "target": {
+          "line": 92,
+          "methods": {
+            "__init__": {
+              "line": 112,
+              "signature": "self, params: List[torch.nn.Parameter], param_data: Optional[torch.Tensor], grad_data: torch.Tensor, offset: int, numel_unpadded: int, gradient_scaling_factor: float, bucket_id: int, param_index_map: Dict[torch.nn.Parameter, tuple], params_with_extra_main_grads: List[torch.nn.Parameter]"
+            }
+          }
+        }
+      },
+      "_ParamAndGradBucketGroup": {
+        "target": {
+          "line": 222,
+          "methods": {
+            "__init__": {
+              "line": 237,
+              "signature": "self, buckets: List[_ParamAndGradBucket], ddp_config: DistributedDataParallelConfig, collective_group: torch.distributed.ProcessGroup, collective_group_size: int"
+            },
+            "start_grad_sync": {
+              "line": 661,
+              "signature": "self, force_all_reduce: Optional[bool]=False"
+            },
+            "finish_grad_sync": {
+              "line": 848,
+              "signature": "self, force_all_reduce: Optional[bool]=False"
+            },
+            "register_grad_ready": {
+              "line": 924,
+              "signature": "self, param: torch.nn.Parameter, force_all_reduce: Optional[bool]=False"
+            }
+          }
+        }
+      },
+      "_ParamAndGradBuffer": {
+        "target": {
+          "line": 1066,
+          "methods": {
+            "__init__": {
+              "line": 1088,
+              "signature": "self, ddp_config: DistributedDataParallelConfig, param_dtype: torch.dtype, grad_dtype: torch.dtype, params_with_names: List[Tuple[torch.nn.Parameter, str]], data_parallel_group: torch.distributed.ProcessGroup, bucket_size: int, param_to_name: Dict[torch.nn.Parameter, str], gradient_scaling_factor: float, param_indices: List[int], nccl_ub: bool, pg_collection: Optional[ProcessGroupCollection]=None, param_layout: Optional['PerBufferParamLayout']=None"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/distributed/distributed_data_parallel.py",
+    "symbols": {
+      "DistributedDataParallel": {
+        "baseline": {
+          "line": 35,
+          "methods": {
+            "__init__": {
+              "line": 56,
+              "signature": "self, config: TransformerConfig, ddp_config: DistributedDataParallelConfig, module: torch.nn.Module, data_parallel_group: torch.distributed.ProcessGroup, expert_data_parallel_group: Optional[torch.distributed.ProcessGroup]=None, disable_bucketing: bool=False"
+            },
+            "forward": {
+              "line": 227,
+              "signature": "self, *inputs, **kwargs"
+            },
+            "start_grad_sync": {
+              "line": 276,
+              "signature": "self, *unused"
+            },
+            "finish_grad_sync": {
+              "line": 288,
+              "signature": "self"
+            }
+          }
+        },
+        "target": {
+          "line": 87,
+          "methods": {
+            "__init__": {
+              "line": 109,
+              "signature": "self, config: TransformerConfig, ddp_config: DistributedDataParallelConfig, module: torch.nn.Module, disable_bucketing: bool=False, pg_collection: Optional[ProcessGroupCollection]=None, full_param_layout: Optional[FullParamLayout]=None"
+            },
+            "start_grad_sync": {
+              "line": 683,
+              "signature": "self, *unused"
+            },
+            "finish_grad_sync": {
+              "line": 696,
+              "signature": "self, force_all_reduce: Optional[bool]=False"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/transformer/moe/token_dispatcher.py",
+    "symbols": {
+      "MoETokenDispatcher": {
+        "baseline": {
+          "line": 58,
+          "methods": {
+            "__init__": {
+              "line": 63,
+              "signature": "self, config: TransformerConfig"
+            },
+            "token_permutation": {
+              "line": 70,
+              "signature": "self, tokens: torch.Tensor, indices: torch.Tensor"
+            },
+            "token_unpermutation": {
+              "line": 85,
+              "signature": "self, expert_output: torch.Tensor, probs: torch.Tensor, indices: torch.Tensor"
+            }
+          }
+        },
+        "target": {
+          "line": 70,
+          "methods": {
+            "__init__": {
+              "line": 75,
+              "signature": "self, config: TransformerConfig, pg_collection: Optional[ProcessGroupCollection]=None"
+            },
+            "dispatch_preprocess": {
+              "line": 106,
+              "signature": "self, tokens: torch.Tensor, routing_map: torch.Tensor, probs: torch.Tensor"
+            },
+            "token_dispatch": {
+              "line": 130,
+              "signature": "self, hidden_states: torch.Tensor, probs: torch.Tensor"
+            },
+            "dispatch_postprocess": {
+              "line": 146,
+              "signature": "self, hidden_states: torch.Tensor, probs: torch.Tensor"
+            },
+            "combine_preprocess": {
+              "line": 168,
+              "signature": "self, hidden_states"
+            },
+            "token_combine": {
+              "line": 188,
+              "signature": "self, hidden_states"
+            },
+            "combine_postprocess": {
+              "line": 203,
+              "signature": "self, hidden_states"
+            }
+          }
+        }
+      },
+      "MoEAlltoAllTokenDispatcher": {
+        "baseline": {
+          "line": 326,
+          "methods": {
+            "__init__": {
+              "line": 331,
+              "signature": "self, num_local_experts: int, local_expert_indices: List[int], config: TransformerConfig"
+            },
+            "token_permutation": {
+              "line": 459,
+              "signature": "self, hidden_states: torch.Tensor, scores: torch.Tensor, indices: torch.Tensor"
+            },
+            "token_unpermutation": {
+              "line": 529,
+              "signature": "self, hidden_states: torch.Tensor, bias: torch.Tensor=None"
+            }
+          }
+        },
+        "target": {
+          "line": 381,
+          "methods": {
+            "__init__": {
+              "line": 398,
+              "signature": "self, num_local_experts: int, local_expert_indices: List[int], config: TransformerConfig, pg_collection: Optional[ProcessGroupCollection]=None"
+            },
+            "dispatch_preprocess": {
+              "line": 630,
+              "signature": "self, hidden_states: torch.Tensor, routing_map: torch.Tensor, probs: torch.Tensor"
+            },
+            "token_dispatch": {
+              "line": 688,
+              "signature": "self, permutated_local_input_tokens, permuted_probs"
+            },
+            "dispatch_postprocess": {
+              "line": 734,
+              "signature": "self, global_input_tokens, global_probs"
+            },
+            "combine_preprocess": {
+              "line": 802,
+              "signature": "self, hidden_states"
+            },
+            "token_combine": {
+              "line": 843,
+              "signature": "self, hidden_states: torch.Tensor, async_finish: bool=True, allocate_on_comm_stream: bool=True"
+            },
+            "combine_postprocess": {
+              "line": 882,
+              "signature": "self, permutated_local_input_tokens"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/transformer/moe/moe_layer.py",
+    "symbols": {
+      "BaseMoELayer": {
+        "baseline": {
+          "line": 20,
+          "methods": {
+            "__init__": {
+              "line": 27,
+              "signature": "self, config: TransformerConfig, layer_number: int=None"
+            },
+            "forward": {
+              "line": 109,
+              "signature": "self, hidden_states"
+            }
+          }
+        },
+        "target": {
+          "line": 176,
+          "methods": {
+            "__init__": {
+              "line": 183,
+              "signature": "self, config: TransformerConfig, layer_number: Optional[int]=None, pg_collection: Optional[ProcessGroupCollection]=None, is_mtp_layer: bool=False"
+            },
+            "forward": {
+              "line": 219,
+              "signature": "self, hidden_states"
+            }
+          }
+        }
+      },
+      "MoELayer": {
+        "baseline": {
+          "line": 117,
+          "methods": {
+            "__init__": {
+              "line": 124,
+              "signature": "self, config: TransformerConfig, submodules: MLPSubmodules=None, layer_number: int=None"
+            },
+            "forward": {
+              "line": 155,
+              "signature": "self, hidden_states: torch.Tensor"
+            }
+          }
+        },
+        "target": {
+          "line": 229,
+          "methods": {
+            "__init__": {
+              "line": 237,
+              "signature": "self, config: TransformerConfig, submodules: Optional[MoESubmodules]=None, layer_number: Optional[int]=None, pg_collection: Optional[ProcessGroupCollection]=None, is_mtp_layer: bool=False, hash_moe_layer_threshold: Optional[int]=None, name: str | None=None"
+            },
+            "forward": {
+              "line": 691,
+              "signature": "self, hidden_states: torch.Tensor, intermediate_tensors=None, padding_mask: Optional[torch.Tensor]=None, input_ids: Optional[torch.Tensor]=None, packed_seq_params: Optional[PackedSeqParams]=None"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/transformer/moe/router.py",
+    "symbols": {
+      "TopKRouter": {
+        "baseline": {
+          "line": 63,
+          "methods": {
+            "__init__": {
+              "line": 66,
+              "signature": "self, config: TransformerConfig"
+            },
+            "routing": {
+              "line": 249,
+              "signature": "self, logits: torch.Tensor"
+            },
+            "forward": {
+              "line": 303,
+              "signature": "self, input: torch.Tensor"
+            }
+          }
+        },
+        "target": {
+          "line": 180,
+          "methods": {
+            "__init__": {
+              "line": 196,
+              "signature": "self, config: TransformerConfig, pg_collection: Optional[ProcessGroupCollection]=None, is_mtp_layer: bool=False, hash_moe_layer_threshold: Optional[int]=None"
+            },
+            "routing": {
+              "line": 1015,
+              "signature": "self, logits: torch.Tensor, padding_mask: Optional[torch.Tensor]=None, input_ids: Optional[torch.Tensor]=None, packed_seq_params: Optional[PackedSeqParams]=None"
+            },
+            "forward": {
+              "line": 1205,
+              "signature": "self, input: torch.Tensor, padding_mask: Optional[torch.Tensor]=None, input_ids: Optional[torch.Tensor]=None, packed_seq_params: Optional[PackedSeqParams]=None"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/transformer/moe/experts.py",
+    "symbols": {
+      "GroupedMLP": {
+        "baseline": {
+          "line": 25,
+          "methods": {
+            "__init__": {
+              "line": 31,
+              "signature": "self, num_local_experts: int, config: TransformerConfig"
+            },
+            "forward": {
+              "line": 144,
+              "signature": "self, permuted_local_hidden_states, tokens_per_expert"
+            }
+          }
+        }
+      },
+      "TEGroupedMLP": {
+        "target": {
+          "line": 233,
+          "methods": {
+            "__init__": {
+              "line": 240,
+              "signature": "self, num_local_experts: int, config: TransformerConfig, submodules: GroupedMLPSubmodules, pg_collection: Optional[ProcessGroupCollection]=None, name: str | None=None"
+            },
+            "forward": {
+              "line": 931,
+              "signature": "self, permuted_local_hidden_states: torch.Tensor, tokens_per_expert: torch.Tensor, permuted_probs: torch.Tensor, output_buffer: Optional[torch.Tensor]=None, grad_input_buffer: Optional[torch.Tensor]=None"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/models/gpt/gpt_model.py",
+    "symbols": {
+      "GPTModel": {
+        "baseline": {
+          "line": 25,
+          "methods": {
+            "__init__": {
+              "line": 44,
+              "signature": "self, config: TransformerConfig, transformer_layer_spec: ModuleSpec, vocab_size: int, max_sequence_length: int, pre_process: bool=True, post_process: bool=True, fp16_lm_cross_entropy: bool=False, parallel_output: bool=True, share_embeddings_and_output_weights: bool=False, position_embedding_type: Literal['learned_absolute', 'rope']='learned_absolute', rotary_percent: float=1.0, rotary_base: int=10000, seq_len_interpolation_factor: Optional[float]=None"
+            },
+            "forward": {
+              "line": 174,
+              "signature": "self, input_ids: Tensor, position_ids: Tensor, attention_mask: Tensor, decoder_input: Tensor=None, labels: Tensor=None, inference_params: InferenceParams=None, packed_seq_params: PackedSeqParams=None, extra_block_kwargs: dict=None"
+            }
+          }
+        },
+        "target": {
+          "line": 54,
+          "methods": {
+            "__init__": {
+              "line": 100,
+              "signature": "self, config: TransformerConfig, transformer_layer_spec: ModuleSpec, vocab_size: int, max_sequence_length: int, pre_process: bool=True, post_process: bool=True, fp16_lm_cross_entropy: bool=False, logit_dtype: Optional[torch.dtype]=None, parallel_output: bool=True, share_embeddings_and_output_weights: bool=False, position_embedding_type: Literal['learned_absolute', 'rope', 'mrope', 'yarn', 'none']='learned_absolute', rotary_percent: float=1.0, rotary_base: int=10000, rope_scaling: bool=False, rope_scaling_factor: float=8.0, scatter_embedding_sequence_parallel: bool=True, seq_len_interpolation_factor: Optional[float]=None, mtp_block_spec: Optional[ModuleSpec]=None, pg_collection: Optional[ProcessGroupCollection]=None, vp_stage: Optional[int]=None"
+            },
+            "forward": {
+              "line": 600,
+              "signature": "self, input_ids: Tensor, position_ids: Tensor, attention_mask: Tensor, decoder_input: Tensor=None, labels: Tensor=None, inference_context: BaseInferenceContext=None, packed_seq_params: PackedSeqParams=None, extra_block_kwargs: dict=None, runtime_gather_output: Optional[bool]=None, *, inference_params: Optional[BaseInferenceContext]=None, loss_mask: Optional[Tensor]=None, mtp_input_mask: Optional[Tensor]=None, padding_mask: Optional[Tensor]=None, output_processor: Optional[Callable[..., Any]]=None, output_processor_context: Optional[Any]=None"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/tensor_parallel/mappings.py",
+    "symbols": {
+      "_reduce": {
+        "baseline": {
+          "line": 76,
+          "signature": "input_, func=None, op=torch.distributed.ReduceOp.SUM, async_op=False"
+        },
+        "target": {
+          "line": 26,
+          "signature": "input_, group"
+        }
+      },
+      "_gather_along_first_dim": {
+        "baseline": {
+          "line": 193,
+          "signature": "input_"
+        },
+        "target": {
+          "line": 122,
+          "signature": "input_, group, output_split_sizes=None, use_global_buffer=False"
+        }
+      },
+      "_reduce_scatter_along_first_dim": {
+        "baseline": {
+          "line": 224,
+          "signature": "input_, func=None"
+        },
+        "target": {
+          "line": 163,
+          "signature": "input_, group, input_split_sizes=None, use_global_buffer=False"
+        }
+      },
+      "all_to_all": {
+        "baseline": {
+          "line": 801,
+          "signature": "group, input_, output_split_sizes_=None, input_split_sizes_=None, func=None, group_type=None"
+        },
+        "target": {
+          "line": 564,
+          "signature": "group, input_, output_split_sizes_=None, input_split_sizes=None, use_nccl_stream=False"
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/optimizer/optimizer.py",
+    "symbols": {
+      "MegatronOptimizer": {
+        "baseline": {
+          "line": 66,
+          "methods": {
+            "__init__": {
+              "line": 76,
+              "signature": "self, optimizer: torch.optim.Optimizer, config: OptimizerConfig, init_state_fn: Callable=lambda x: None"
+            },
+            "step": {
+              "line": 205,
+              "signature": "self"
+            }
+          }
+        },
+        "target": {
+          "line": 187,
+          "methods": {
+            "__init__": {
+              "line": 200,
+              "signature": "self, optimizer: torch.optim.Optimizer, config: OptimizerConfig, init_state_fn: Callable=lambda x: None"
+            },
+            "prepare_grads": {
+              "line": 376,
+              "signature": "self"
+            },
+            "step_with_ready_grads": {
+              "line": 381,
+              "signature": "self"
+            },
+            "step": {
+              "line": 544,
+              "signature": "self"
+            }
+          }
+        }
+      },
+      "MixedPrecisionOptimizer": {
+        "baseline": {
+          "line": 224,
+          "methods": {
+            "__init__": {
+              "line": 238,
+              "signature": "self, optimizer: torch.optim.Optimizer, config: OptimizerConfig, grad_scaler: Optional[MegatronGradScaler], init_state_fn: Callable"
+            },
+            "step": {
+              "line": 306,
+              "signature": "self"
+            }
+          }
+        },
+        "target": {
+          "line": 685,
+          "methods": {
+            "__init__": {
+              "line": 699,
+              "signature": "self, optimizer: torch.optim.Optimizer, config: OptimizerConfig, grad_scaler: Optional[MegatronGradScaler], init_state_fn: Callable"
+            },
+            "prepare_grads": {
+              "line": 778,
+              "signature": "self"
+            },
+            "step_with_ready_grads": {
+              "line": 814,
+              "signature": "self"
+            },
+            "step": {
+              "line": 853,
+              "signature": "self"
+            }
+          }
+        }
+      },
+      "ChainedOptimizer": {
+        "baseline": {
+          "line": 841,
+          "methods": {
+            "__init__": {
+              "line": 855,
+              "signature": "self, chained_optimizers: List[MegatronOptimizer]"
+            },
+            "step": {
+              "line": 927,
+              "signature": "self"
+            }
+          }
+        },
+        "target": {
+          "line": 1506,
+          "methods": {
+            "__init__": {
+              "line": 1516,
+              "signature": "self, chained_optimizers: List[MegatronOptimizer]"
+            },
+            "prepare_grads": {
+              "line": 1742,
+              "signature": "self"
+            },
+            "step_with_ready_grads": {
+              "line": 1853,
+              "signature": "self"
+            },
+            "step": {
+              "line": 1972,
+              "signature": "self"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/core/parallel_state.py",
+    "symbols": {
+      "RankGenerator": {
+        "baseline": {
+          "line": 216,
+          "methods": {
+            "__init__": {
+              "line": 217,
+              "signature": "self, tp: int, ep: int, dp: int, pp: int, cp: int, order: str"
+            }
+          }
+        },
+        "target": {
+          "line": 490,
+          "methods": {
+            "__init__": {
+              "line": 493,
+              "signature": "self, tp: int, ep: int, dp: int, pp: int, cp: int, order: str, rank_offset: int=0, gtp_remat: int=1"
+            }
+          }
+        }
+      },
+      "initialize_model_parallel": {
+        "baseline": {
+          "line": 298,
+          "signature": "tensor_model_parallel_size: int=1, pipeline_model_parallel_size: int=1, virtual_pipeline_model_parallel_size: Optional[int]=None, pipeline_model_parallel_split_rank: Optional[int]=None, use_sharp: bool=False, context_parallel_size: int=1, expert_model_parallel_size: int=1, nccl_communicator_config_path: Optional[str]=None, distributed_timeout_minutes: int=30, order: str='tp-cp-ep-dp-pp'"
+        },
+        "target": {
+          "line": 625,
+          "signature": "tensor_model_parallel_size: int=1, pipeline_model_parallel_size: int=1, virtual_pipeline_model_parallel_size: Optional[int]=None, pipeline_model_parallel_comm_backend: Optional[str]=None, use_sharp: bool=False, context_parallel_size: int=1, hierarchical_context_parallel_sizes: Optional[List[int]]=None, hybrid_context_parallel: bool=False, expert_model_parallel_size: int=1, gtp_remat_size: int=1, expert_gtp_remat_size: int=1, num_distributed_optimizer_instances: int=1, expert_tensor_parallel_size: Optional[int]=None, nccl_communicator_config_path: Optional[str]=None, distributed_timeout_minutes: int=30, order: str='tp-cp-ep-dp-pp', get_embedding_ranks: Optional[Callable[[List[int], Optional[int]], List[int]]]=None, get_position_embedding_ranks: Optional[Callable[[List[int], Optional[int]], List[int]]]=None, create_gloo_process_groups: bool=True, high_priority_stream_groups: Optional[List[str]]=None, sharp_enabled_group: Optional[str]=None, rank_offset: int=0, local_world_size: Optional[int]=None, dynamic_context_parallel: bool=False, min_dynamic_context_parallel_size: int=1, gtp_remat_num_sequence_shards: int=1"
+        }
+      }
+    }
+  },
+  {
+    "file": "megatron/training/training.py",
+    "symbols": {
+      "pretrain": {
+        "baseline": {
+          "line": 336,
+          "signature": "train_valid_test_dataset_provider, model_provider, model_type, forward_step_func, process_non_loss_data_func=None, extra_args_provider=None, args_defaults={}"
+        },
+        "target": {
+          "line": 1597,
+          "signature": "cfg_container: PretrainConfigContainer, train_valid_test_dataset_provider, model_type, forward_step_func, model_provider=None, process_non_loss_data_func=None, get_embedding_ranks=None, get_position_embedding_ranks=None, non_loss_data_func=None, store=None, inprocess_call_wrapper: Optional[Any]=None, p2p_communicator: Optional[P2PCommunicator]=None, pg_collection: Optional[ProcessGroupCollection | MultiModuleProcessGroupCollection]=None, skip_model_parallel_init=False, callbacks: list[Callback] | CallbackManager | None=None"
+        }
+      },
+      "get_model": {
+        "baseline": {
+          "line": 1021,
+          "signature": "model_provider_func, model_type=ModelType.encoder_or_decoder, wrap_with_ddp=True"
+        },
+        "target": {
+          "line": 2568,
+          "signature": "model_provider_func, model_type=ModelType.encoder_or_decoder, wrap_with_ddp=True, config=None, pg_collection=None"
+        }
+      },
+      "setup_model_and_optimizer": {
+        "baseline": {
+          "line": 1232,
+          "signature": "model_provider_func, model_type, no_wd_decay_cond=None, scale_lr_cond=None, lr_mult=1.0, args=None"
+        },
+        "target": {
+          "line": 2899,
+          "signature": "model_type, model_provider_func=None, checkpointing_context=None, *, cfg_container: PretrainConfigContainer | None=None, pg_collection: ProcessGroupCollection | MultiModuleProcessGroupCollection | None=None"
+        }
+      },
+      "train_step": {
+        "baseline": {
+          "line": 1277,
+          "signature": "forward_step_func, data_iterator, model, optimizer, opt_param_scheduler, config, memory_tracker=None"
+        },
+        "target": {
+          "line": 3309,
+          "signature": "forward_step_func, data_iterator, model, optimizer, opt_param_scheduler, config, forward_backward_func, iteration=None, pg_collection: Optional[ProcessGroupCollection | MultiModuleProcessGroupCollection]=None, p2p_communicator: Optional[P2PCommunicator]=None"
+        }
+      }
+    }
+  }
+]

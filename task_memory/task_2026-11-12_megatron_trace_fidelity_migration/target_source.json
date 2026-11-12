@@ -1,0 +1,29 @@
+{
+  "source_url": "https://codeload.github.com/NVIDIA/Megatron-LM/tar.gz/685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "archive_sha256": "091b2db258583648b23741184ba07ce29f2ae436ae69a53d605620b9809bb0ee",
+  "archive_path": "/data/ycfeng/tmp/megatron-target-685fb8b.tar.gz",
+  "extracted_path": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "excluded_archive_links": [
+    {
+      "path": ".agents/skills",
+      "target": "../skills"
+    },
+    {
+      "path": ".claude/skills",
+      "target": "../skills"
+    },
+    {
+      "path": "CLAUDE.md",
+      "target": "AGENTS.md"
+    },
+    {
+      "path": "examples/post_training/modelopt/conf/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Base.sh",
+      "target": "NVIDIA-Nemotron-Nano-9B-v2.sh"
+    },
+    {
+      "path": "megatron/core/models/hybrid/CLAUDE.md",
+      "target": "AGENTS.md"
+    }
+  ]
+}
