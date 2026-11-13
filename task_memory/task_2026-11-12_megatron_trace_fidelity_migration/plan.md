@@ -140,3 +140,6 @@ P3/P4 reader update,2026-11-13: pipeline, peer query, native GDB and native off 
 
 
 P3/P4 reader update,2026-11-13: original EP probe exp-1113-193724-980744 is Failed/worker exit1/owner75036 exit1, all26 hashes verified unchanged and its freeze released. The minimum native auxiliary-scale correction is CPU-verified; its actual GPU effect remains pending. Existing zero-GPU analyzer exp-1113-193717-443959/owner68990 remains Running; preserve its4-file freeze and original unqualified attribution outputs. No scope, resource ceiling, acceptance threshold or fixed-target change.
+
+
+P3/P4 reader update,2026-11-13: corrected EP exp-1113-202234-211908/owner53434 ended Failed/exit1. All28 hashes verified unchanged and released; auxiliary-scale correction did not eliminate the same exact backward refusal. Existing zero-GPU native analyzer remains active with four frozen source/input files; four projections are complete and TP repetition1 is exporting. P4 next tests backward permutation repeatability with retained native tensors before a further whole-model retry. Scope, fixed target, resources and tolerances are unchanged.
