@@ -86,3 +86,43 @@ def test_hash_only_observation_does_not_require_moe_tensor_capture():
     assert torch.equal(output, inputs * 3)
     assert len(step["moe"]) == 1
     assert step["moe"][0]["output"] == MODULE.tensor_identity(output)
+
+
+def test_native_snapshot_keeps_backward_values_with_the_matching_microbatch(tmp_path):
+    model = MoE()
+    step = {"forward_count": 1}
+    records = []
+    MODULE.observe_module_work([model], lambda: step, MoE, records)
+    first = torch.ones((2, 1, 2), dtype=torch.bfloat16, requires_grad=True)
+    second = torch.full((2, 1, 2), 7, dtype=torch.bfloat16, requires_grad=True)
+    first_output, _ = model(first)
+    step["forward_count"] = 2
+    second_output, _ = model(second)
+    first_gradient = torch.tensor([[[1, 2]], [[3, 4]]], dtype=torch.bfloat16)
+    second_gradient = first_gradient + 5
+    second_output.backward(second_gradient)
+    first_output.backward(first_gradient)
+    for record, gradient, inputs in zip(records, (first_gradient, second_gradient), (first, second)):
+        assert torch.equal(inputs.grad, gradient * 3)
+        assert torch.equal(record["input_gradient"], gradient * 3)
+        assert torch.equal(record["dispatched_input_gradient"], gradient.flatten(0, 1).flip(0) * 3)
+        assert torch.equal(record["expert_output_gradient"], gradient.flatten(0, 1).flip(0))
+        assert torch.equal(record["output_gradient"], gradient)
+    first_gradient.zero_()
+    second_gradient.zero_()
+    assert records[0]["output_gradient"].sum() > 0
+    receipt = MODULE.save_moe_snapshot(records, tmp_path / "step.pt", rank=0, step=0)
+    assert receipt["backward_record_count"] == receipt["record_count"] == 2
+    loaded = torch.load(receipt["path"], weights_only=True)
+    assert torch.equal(loaded["records"][0]["input_gradient"], first.grad)
+
+
+def test_hash_only_observation_preserves_backward_without_tensor_hooks():
+    model = MoE()
+    step = {"forward_count": 1}
+    MODULE.observe_module_work([model], lambda: step, MoE)
+    inputs = torch.ones((2, 1, 2), dtype=torch.bfloat16, requires_grad=True)
+    output, _ = model(inputs)
+    output.sum().backward()
+    assert torch.equal(inputs.grad, torch.full_like(inputs, 3))
+    assert not any(key.endswith("_gradient") for key in step["moe"][0])

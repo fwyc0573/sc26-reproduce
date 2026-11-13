@@ -83,6 +83,7 @@ def main():
                 and row["optimizer"]["update_successful"] and row["optimizer"]["grad_norm_finite"]
                 and row.get("optimizer_state") and row.get("moe")
                 and row.get("native_moe_snapshot", {}).get("record_count") == len(row["moe"])
+                and row["native_moe_snapshot"]["backward_record_count"] == len(row["moe"])
                 and Path(row["native_moe_snapshot"]["path"]).is_file()
                 for row in audit["steps"])
             if not complete:

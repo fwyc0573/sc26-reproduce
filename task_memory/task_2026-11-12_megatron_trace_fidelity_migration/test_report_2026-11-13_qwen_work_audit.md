@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified zero-valued fake dispatch, expert outputs and gradients from the completed corrected-routing audit. |
 | 2026-11-13 | Prepared actual module-layout, MoE routing/dispatch and BF16 optimizer observation for all sixteen approved logical case/ranks. |
 
 ## Purpose and limits
@@ -53,3 +54,25 @@ All-rank work observation is still running. First three expert-replica ranks hav
 PASS for the declared functional observation only. `exp-1113-132342-831565` completed on node0162: all16case/ranks return0; each has2complete steps,8F/8B/1gradient-finalization/1successful finite optimizer update. Each step records552leaf-module calls,48MoE boundaries and3BF16 optimizer parameter groups. Creator i-fengyicheng, current-machine NFS source100.96.128.195 and pinned company image verified; platform/replicaSucceeded,exit0/restart0; launchersession84344exit0. Recorded source hashes still match406a82c. Selected evidence `old_qwen_fake_work_summary_1113a.json`; submission/terminal `old_qwen_fake_work_submission_1113a.json`. Full24,572,224-byte report is retained at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fake_work_1113a/fit.json`, with SHA256 in the selected summary. The raw report is excluded from the commit.
 
 First-layer dispatched token count sums are998/1050 for expert-replica EP ranks0/1;1522/526 for the TP2 EP ranks0/1. These observed count sums equal actual dispatched rows. The controlled fixed-routing profile is asymmetric; no native count identity is inferred. Each step records module layouts and actual routing/input/output fingerprints, but no matching8-GPU native audit has executed. Source is released for the planned merge. The proven TE intermediate mismatch and its isolated correction remain tracked on the TE worktree; ordinary routing, matched remote values, BF16 optimizer state,5%compute and10%step criteria remain unqualified.
+
+
+## Corrected routing still executes zero-valued expert work
+
+The retained corrected report `old_qwen_fixed_routing_fit_1113c.json` is the successful15-step rank0/rank7 audit from exp-1113-141302-026097. Its SHA256 remains `a013da26da7b6d5f46b782d70c4edb902e0c966196d82e9c6a2c4754caea1d25`, identical to the archived cloud receipt. The raw22MB local file remains untracked because the native continuation reads its completion flags. It must be retained while that launcher is waiting.
+
+Exact inspection command: `PYTHONDONTWRITEBYTECODE=1 python3 tests/integration/megatron_fidelity/inspect_qwen_work_values.py --capture task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_fit_1113c.json --output /data/ycfeng/tmp/megatron-qwen-fake-values-1113a.json`. CPU Python3.10.6; no GPU or cloud scan. Selected output `old_qwen_fake_values_1113a.json` retains the immutable capture identity, query identity and every step's counts. The query computes the canonical zero digest for each observed BF16/FP32 layout and compares it with the auditor's numeric-zero-normalized SHA256. Signed zero is therefore treated as zero; the original raw fingerprint remains available in the audit.
+
+| Observed quantity | Rank0, all15steps | Rank7, all15steps |
+| --- | ---: | ---: |
+| MoE calls with nonzero input identities | 720/720 | 720/720 |
+| Dispatched input identities matching zero | 720/720 | 720/720 |
+| Expert output identities matching zero | 720/720 | 720/720 |
+| MoE output identities matching zero | 720/720 | 720/720 |
+| Expert gradients before optimizer matching zero | 180/180 | 180/180 |
+| Successful finite optimizer steps | 15/15 | 15/15 |
+
+Each measured step also has48/48zero dispatched inputs/outputs and12/12zero expert gradients. All15steps include5warmup and10measuredsteps. Dispatched layouts remain996x1024/1052x1024 BF16, matching the corrected routing workloads. Total1440observed nonzero MoE inputs become zero dispatched inputs; all360expert gradient identities are zero. Assertions for all ranks/steps/counts, unchanged capture SHA256 and successful optimizer updates PASS. Independent CPU comparison against the actual `tensor_identity` implementation accepts positive/negative zero and rejects a tensor of ones for both observed dtypes. Python3.9AST anddiffchecksPASS. No measurement or behavior change was made by this query.
+
+Observed code cause: `megatron/core/tensor_parallel/mappings.py::_profiled_all_to_all_single` returns `input_.new_zeros` when fake variable-split exchange has `output_split_sizes`. `MoEAlltoAllTokenDispatcher.token_permutation` feeds this output through local permutation and optional TP gather to the experts; `token_unpermutation` uses the same exchange for returning expert results. Thus a successful full fake optimizer step does not establish matched expert values, gradients or state. This is separate from the fixed-generator row-count correction.
+
+Limits: this is actual fake-value evidence only. Native per-layer values remain pending; no native/fake numerical difference or timing impact has been measured here. Zero-valued tensors can still execute GEMM kernels of the recorded shapes, so zero gradients alone do not quantify compute-time bias. The already-prepared native audit will retain the corresponding forward and backward boundary values before any correction or timing acceptance is claimed.

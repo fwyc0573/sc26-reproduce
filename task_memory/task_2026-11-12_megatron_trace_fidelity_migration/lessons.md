@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Added observed all-zero fake expert values/gradients and limits of functional optimizer success. |
 | 2026-11-13 | Recorded measured TE, RoPE, timing and fixed-routing lessons for the later migration skill. |
 
 ## Compare intermediate work, not only final shapes
@@ -25,3 +26,10 @@ The actual fixed-routing generator had equal native/fake weights, hidden inputs 
 For this generator alone, seed+EP inputs are deliberately replicated across TP ranks, so local generated routes can be repeated using a copied routerconfig that prevents the fake zero gather. CPU regression verifies exact routes/scores and unchanged model config. Corrected H800 table comparison then matches all four TP/EP combinations exactly; full fake steps use996/1052expert rows with complete TE metadata. Do not apply this reconstruction to arbitrary model activations or remote logits that have not been shown equal.
 
 Evidence: `test_report_2026-11-13_qwen_fixed_routing.md`, original GPU comparison exp-1113-140529-307680, regression `tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py`, correction a01eade, corrected GPU jobs exp-1113-141302-877189 and exp-1113-141302-026097.
+
+
+## Finite optimizer success does not establish matched expert values
+
+The corrected15-step fake audit preserves native-equivalent fixed-route row counts996/1052 but every observed dispatched expert input, expert output and final MoE output matches zero storage despite nonzero MoE inputs. All360expert gradient identities are zero. The existing variable-split fake all-to-all returns a zero tensor, so route counts and final layouts can succeed while the model values and gradients change. Compare actual values at dispatch and returning-expert boundaries as well as operation shapes and optimizer status. Retain corresponding backward tensors with their own microbatch identities when collecting native evidence; pipelined backwards need not immediately follow their forward.
+
+Evidence: `test_report_2026-11-13_qwen_work_audit.md`, `old_qwen_fake_values_1113a.json` and source reportSHA256a013da26. Scope: corrected old Qwen TP2/rank0/rank7 fake work. Native values and timing impact remain pending; zero inputs still execute GEMMs of the observed shapes, so this finding alone does not quantify compute bias.

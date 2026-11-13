@@ -85,7 +85,9 @@ def save_moe_snapshot(records, destination, rank, step):
     with destination.open("xb") as output:
         torch.save({"rank": rank, "step": step, "records": records}, output)
     return {"path": str(destination), "bytes": destination.stat().st_size,
-            "rank": rank, "step": step, "record_count": len(records)}
+            "rank": rank, "step": step, "record_count": len(records),
+            "backward_record_count": sum(all(name + "_gradient" in record for name in
+                ("input", "dispatched_input", "expert_output", "output")) for record in records)}
 
 
 def observe_module_work(model, current_step, moe_layer_type, moe_tensors=None):
@@ -96,6 +98,13 @@ def observe_module_work(model, current_step, moe_layer_type, moe_tensors=None):
 
         def retain(value):
             return value.detach().cpu().clone()
+
+        def retain_boundary(record, name, value):
+            record[name] = retain(value)
+            if value.requires_grad:
+                def gradient(grad):
+                    record[name + "_gradient"] = retain(grad)
+                value.register_hook(gradient)
 
         def begin(module, inputs):
             nonlocal active, tensors
@@ -108,15 +117,15 @@ def observe_module_work(model, current_step, moe_layer_type, moe_tensors=None):
                       "fixed_routing": bool(getattr(module.config, "pre_fixed_routing_results", None))}
             step.setdefault("moe", []).append(active)
             if moe_tensors is not None:
-                tensors = {"layer": name, "microbatch": active["microbatch"],
-                           "input": retain(inputs[0])}
+                tensors = {"layer": name, "microbatch": active["microbatch"]}
+                retain_boundary(tensors, "input", inputs[0])
                 moe_tensors.append(tensors)
 
         def end(module, inputs, output):
             if active is not None:
                 active["output"] = tensor_identity(output[0])
                 if tensors is not None:
-                    tensors["output"] = retain(output[0])
+                    retain_boundary(tensors, "output", output[0])
 
         original_permutation = layer.token_dispatcher.token_permutation
         original_unpermutation = layer.token_dispatcher.token_unpermutation
@@ -129,8 +138,9 @@ def observe_module_work(model, current_step, moe_layer_type, moe_tensors=None):
                 active.update(routing_indices=tensor_identity(indices), routing_scores=tensor_identity(scores),
                               dispatched_input=tensor_identity(dispatched), tokens_per_expert=counts.tolist())
                 if tensors is not None:
-                    tensors.update(routing_indices=retain(indices), routing_scores=retain(scores),
-                                   dispatched_input=retain(dispatched), tokens_per_expert=retain(counts))
+                    tensors.update(routing_indices=retain(indices), tokens_per_expert=retain(counts))
+                    retain_boundary(tensors, "routing_scores", scores)
+                    retain_boundary(tensors, "dispatched_input", dispatched)
             return result
 
         @wraps(original_unpermutation)
@@ -138,7 +148,7 @@ def observe_module_work(model, current_step, moe_layer_type, moe_tensors=None):
             if active is not None:
                 active["expert_output"] = tensor_identity(hidden_states)
                 if tensors is not None:
-                    tensors["expert_output"] = retain(hidden_states)
+                    retain_boundary(tensors, "expert_output", hidden_states)
             return original_unpermutation(hidden_states, bias)
 
         layer.register_forward_pre_hook(begin)

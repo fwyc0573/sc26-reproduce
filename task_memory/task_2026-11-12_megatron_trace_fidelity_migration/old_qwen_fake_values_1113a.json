@@ -1,0 +1,653 @@
+{
+  "scope": "Observed fake MoE values and gradients; native identity and timing remain unverified.",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "ranks": [
+    {
+      "case": "tensor_parallel",
+      "rank": 0,
+      "steps": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                996,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        }
+      ]
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 7,
+      "steps": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "moe_records": 48,
+          "nonzero_input_identities": 48,
+          "zero_dispatched_input_identities": 48,
+          "zero_expert_output_identities": 48,
+          "zero_moe_output_identities": 48,
+          "dispatched_layouts": [
+            [
+              [
+                1052,
+                1024
+              ],
+              "torch.bfloat16"
+            ]
+          ],
+          "expert_gradient_count": 12,
+          "zero_expert_gradient_identities": 12,
+          "optimizer_update_successful": true
+        }
+      ]
+    }
+  ],
+  "capture": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_fit_1113c.json",
+  "capture_sha256": "a013da26da7b6d5f46b782d70c4edb902e0c966196d82e9c6a2c4754caea1d25",
+  "query_sha256": "8551967312492a92f98ade542267d34243935bab52f33981f466fc8cd4a435fc",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]"
+}

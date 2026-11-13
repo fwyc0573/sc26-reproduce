@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Added microbatch-specific native backward tensors after observing all-zero fake expert work;11CPUchecksPASS. |
 | 2026-11-13 | Added actual native MoE tensors to the existing replay-directory capture and verified CPU hooks and command construction. |
 | 2026-11-13 | Activated the conditional launcher after its dry-run; no native job submitted yet. |
 | 2026-11-13 | Prepared the retained eight-rank native audit and verified command construction. |
@@ -39,3 +40,16 @@ Validation command: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp /data/ycf
 Expected exact raw values at six observed boundaries for two microbatches, correct BF16 storage, independent tensors after source mutation, exact loaded rank/step/count, and unchanged hash-only outputs. Actual **9 passed in3.50s** on the CPU environment, Python3.12.13/Torch2.11.0+cu130. The new tests invoke the actual observation hooks and snapshot writer with a small CPU MoE; dispatcher/expert calculations are substitutes. They do not qualify distributed CUDA execution.
 
 Repeated the native runner's exact preflight command above, output `/data/ycfeng/tmp/megatron-qwen-native-work-snapshot-dry-run-1113b.json`: two8-rank/8-microbatch commands,15train steps,traceoff/overlapoff,existingnative-replay-directory andoptimizerfingerprints: **PASS**. Python3.9 AST grammar for changed auditor/runner/test and `git diff --check`: **PASS**. Native GPU snapshot collection, model/state identity and5%/10% acceptance remain pending.
+
+
+## Backward values required by the zero-valued expert finding
+
+The completed fake audit shows nonzero MoE inputs but zero dispatched inputs, expert outputs, final MoE outputs and expert gradients at every observed step. Exact counts and limits are recorded in `test_report_2026-11-13_qwen_work_audit.md`. Forward snapshots locate the changed values; corresponding backward tensors are needed to distinguish missing expert output gradients from differences in the local expert calculation. Retain them during the same planned native job instead of discovering their absence after the eight-GPU collection.
+
+The existing native tensor observer registers hooks only when a retained tensor participates in autograd. It copies the gradients of MoE input, dispatched input, expert output and MoE output into the same layer/microbatch record; routing-score gradients are retained when present. Each hook closes over that record, so delayed or reversed microbatch backward execution cannot write into a later forward's record. Hooks return no replacement gradient. Hash-only observation has no such hooks. The existing snapshot receipt counts records with all four required backward boundaries, and the native runner requires that count to match the observed MoE records. No core communication replacement, fake replay, new run flag or timing claim is introduced. Audit CPU copies can perturb execution and remain excluded from timing acceptance.
+
+CPU red command: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_moe_snapshot.py --tb=short`. Before the change:1failed/3passed in2.27s, missing `input_gradient`. Log `/data/ycfeng/tmp/megatron-qwen-native-backward-red-1113a.log`.
+
+CPU green command: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_moe_snapshot.py tests/unit_tests/profiler/test_work_audit_tensor_identity.py tests/unit_tests/profiler/test_work_audit_optimizer.py --tb=short`. **11passed in4.88s**, Python3.12.13/Torch2.11.0+cu130/pytest9.1.1. Log `/data/ycfeng/tmp/megatron-qwen-native-backward-green-1113a.log`. Actual observer/writer checks verify all four analytical gradients for two forwards followed by reversed backwards, unchanged input gradients, independent copied gradients after mutation and save/load, and unchanged hash-only backward. They use the small CPU MoE substitute, not distributed TE or grouped-GEMM CUDA kernels.
+
+Repeated the exact native preflight command above; output `/data/ycfeng/tmp/megatron-qwen-native-backward-dry-run-1113a.json`: two8-rank/8-microbatch cases,15steps,traceoff/overlapoff and existing native replay/optimizer evidence PASS. Python3.9AST anddiffchecksPASS. Unique launcher40574 still waits; Dense remains active and no new GPU allocation exists. The launcher records final source hashes when it submits. Native gradient capture and all matched-value/timing criteria remain pending.
