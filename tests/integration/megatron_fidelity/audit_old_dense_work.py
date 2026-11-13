@@ -15,16 +15,19 @@ def tensor_identity(tensor, scale=None):
     """Compare finite values while preserving the original storage fingerprint."""
     if tensor is None:
         return None
+    import torch
+
     cpu = tensor.detach().contiguous().cpu()
     if scale is not None:
         cpu = cpu * scale
-    array = cpu.numpy()
-    raw_sha256 = hashlib.sha256(array.tobytes()).hexdigest()
+    raw_bytes = cpu.reshape(-1).view(torch.uint8).numpy().tobytes()
+    raw_sha256 = hashlib.sha256(raw_bytes).hexdigest()
     if cpu.is_floating_point():
-        array = array.copy()
-        array[array == 0] = 0
+        cpu = cpu.clone()
+        cpu[cpu == 0] = 0
+    normalized_bytes = cpu.reshape(-1).view(torch.uint8).numpy().tobytes()
     return {"shape": list(cpu.shape), "dtype": str(cpu.dtype),
-            "sha256": hashlib.sha256(array.tobytes()).hexdigest(),
+            "sha256": hashlib.sha256(normalized_bytes).hexdigest(),
             "raw_sha256": raw_sha256}
 
 

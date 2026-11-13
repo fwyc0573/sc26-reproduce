@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Reproduced BF16 tensor-identity failure and verified generic storage-byte hashing with legacy signed-zero behavior. |
 | 2026-11-13 | Prepared the two approved eight-GPU native cases with existing capture/summary mechanisms and verified CPU commands. |
 
 ## Purpose and boundaries
@@ -29,3 +30,23 @@ Actual **PASS**: all six retained Dense native summaries recomputed from primary
 The corrected TP2 fake fit is submitted on oneH800; the original Dense matrix occupies oneH800. Do not submit these native controls while either GPU allocation remains live: an eight-GPU native job would exceed the accepted total8H800ceiling. No native Qwen GPU job was submitted by this preparation.
 
 Before accepting matched Qwen measurements, capture and compare actual per-step/per-microbatch weights, pipeline operands, routing logits/indices/scores, dispatch counts and optimizer outcomes. The Dense identity-audit wrapper assumes an FP16 single optimizer; direct reuse for BF16 MoE needs inspection of BF16 tensor fingerprints and ChainedOptimizer handling. This is an owned P3 prerequisite, not a timing pass or a reason to change the agreed criteria.
+
+## BF16 work-identity prerequisite
+
+While the rank7 GPU diagnosis remained independent, the actual existing `audit_old_dense_work.tensor_identity` failed on a BF16 tensor: `TypeError: Got unsupported ScalarType BFloat16` at cpu.numpy(). The same failure occurred on scalar/noncontiguous BF16 tensors; FP16/FP32/integer cases passed. This blocks the accepted Qwen BF16 identity audit and is unrelated to the model gradient NaN.
+
+Exact red command, environment Python3.12.13/Torch2.11.0+cu130:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_tensor_identity.py --tb=short
+```
+
+Actual **2 FAILED,3 PASSED in2.09s**. Log `/data/ycfeng/tmp/megatron-audit-bfloat16-red-1113.log`. The minimal fix hashes contiguous storage bytes viewed as uint8, normalizes floating signed zeros in Torch, then hashes the normalized bytes. It preserves shape/dtype and the existing two hash fields and adds no dtype-specific branch. Gain: the same identity mechanism supports the required BF16 workload without converting values to another floating dtype.
+
+Exact green command:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_tensor_identity.py tests/unit_tests/profiler/test_dense_state_comparison.py --tb=short
+```
+
+Actual **8 PASSED in1.97s**. Tests require raw hashes to match exact storage bytes, signed zeros to compare equal only in the normalized hash, original scalar/noncontiguous shapes, and unchanged legacy integer NumPy bytes; existing three Dense state-comparison tests pass. Log `/data/ycfeng/tmp/megatron-audit-bfloat16-green-1113.log`. Python3.9 AST and diff checks pass. Full Qwen identity-capture integration and ChainedOptimizer handling are still pending; the hash fix alone is not a work-identity pass.
