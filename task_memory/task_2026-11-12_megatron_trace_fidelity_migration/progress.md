@@ -2941,3 +2941,61 @@ P4 corrected EP submission,2026-11-13: exp-1113-202234-211908, owner53434,8H800/
 
 
 P4 corrected EP consumption,2026-11-13: personal creator, local NFS, company image,8H800, Failed/container exit1/restart0 and owner53434 exit1 verified. All28 source/input hashes unchanged before freeze release. Eight exact RCA queries succeeded with complete pagination and an empty existing DeepScan list. Worker business False precedes launcher cleanup. All160 accepted local/receive exchanges remain exact, and all8 ranks refuse the same layer4/microbatch0/backward_combine with exact splits. Auxiliary scale correction did not remove the residual; preserve its actual CPU gradient PASS without calling it the unique cause. No tolerance, core interface or timer change. Source-identical native/fake MoE permute has a top-k duplicate index_select backward; prepare a single-GPU repeatability experiment using actual native backward operands before another full-model run. Native analyzer owner68990 remains Running, four files frozen; four projections complete, TP1 export in progress.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline、worktrees及source identities保留。 |
+| P2 | PASS | Fixed target、B-before-A、8GPU及5%/10%已确认。 |
+| P3 | TODO | 四份native projections完成；最后两份CPU分析仍运行。 |
+| P4 | TODO | Actual image12/12通过；corrected EP仍拒绝，唯一scale原因被否定。 |
+| P5a | PASS | Fixed-target API/runtime mapping已记录。 |
+| P5b | TODO | Corrections完整work/state/timing验证待完成。 |
+| P6B | TODO | 三轮accuracy、overlap、full fake未完成。 |
+| P6A | TODO | B后选择资源并完成full-model accuracy。 |
+| P7 | TODO | Experience skill、archive及branch consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** c027727至9101d9e｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 只消费existing jobs；下一实验缩为actual permutation boundary。 |
+| D2 细节反复重试 | CLEAR | 启动前scale预测被actual GPU残差否定；先检验更小因果实验，再考虑重跑。 |
+| D3 支线问题修补 | CLEAR | Exact work/state资格直接阻断compute comparison。 |
+| D4 可并行任务停滞 | CLEAR | 独立0GPU analyzer持续推进；singleGPU准备与其文件分离。 |
+| D5 超范围镀金 | CLEAR | 未改变scope、interface、format或tolerances。 |
+| D6 分析空转 | CLEAR | Failed结果、160exact exchanges及28hash释放已交付commit9101d9e。 |
+| D7 路线违背 | CLEAR | 保留实际失败；未用tensor残差替代timing PASS。 |
+
+**文档检查：** S5 progress.md/plan.md的corrected EP运行状态已按终态更新；S1–S4/S6无明显缺陷。
+**归因：** 无执行偏离；S5为实际job状态过期。
+
+## 3. 纠正建议
+
+**分支：** B：先更新已结束reader状态。
+
+**文档更新（先执行）：**
+1. progress.md/plan.md：记录corrected EP Failed、释放28hash freeze，保留CPU analyzer4文件freeze（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. 并行P4/P3：actual retained permutation backward重复性实验；消费现有六份native analyzer→完成标志：重复性影响已测量，原始six-profile输出和owner/hashes完整。
+2. P3：释放freeze后应用已验证scalar attribution，复用SQLite重算→完成标志：全部measured case/ranks完整compute归属。
+3. P4：依据actual first mismatch修正或准备必要设计决定→完成标志：完整matched DP/TP/state；随后正式5%/10%，再migration/B/A/skill。
+
+## 4. 最值得关注的 3 点
+
+1. Auxiliary scale修正必要但不充分；相同拒绝不能被反复完整重跑消除。
+2. 先验证actual GPU重复累加，任何bitwise残差的处理均需因果证据；当前equality保持不变。
+3. 原native analyzer仍运行，禁止编辑其4个source/input文件；完整timing与migration仍未完成。
+
+
+P4 minimized permutation preflight,2026-11-13: probe_qwen_permutation_backward.py executes the actual production permute and the exact native backward_dispatch assembled receive; selected native rank0/layer5/microbatch0. It repeats identical BF16 operands with default and deterministic algorithms, without modifying core execution or equality. Source-identical native/fake permutation uses repeated top-k token indices. Local CPU Python3.10.6/Torch2.1.0+cu121 invokes the actual AST function: default/deterministic3 repeats pass exact expected gradients; Python3.9 grammar and diff checks pass. This is CPU harness qualification, not CUDA repeatability evidence. GPU experiment requests1H800,20repeats per mode,6source/input files frozen; full native snapshot readiness already passed384 boundaries/1152 exact checks. Competing hypotheses: (1)duplicate-index gradient accumulation repeatability, (2)fixed-router score/aux gradient, (3)other attention/residual backward. Default repeat mismatch with deterministic equality supports(1); all modes exact would leave(2)/(3)open. No threshold or full-model retry is changed.
