@@ -1,0 +1,455 @@
+{
+  "scope": "Parallel fake work audit only; independent GPUs do not qualify timing accuracy.",
+  "created_at": "2026-11-13T10:39:10.998145+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "workers": [
+    {
+      "rank": 0,
+      "device_ordinal": 0,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "0",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "5f8bd5331047d04f7e8b53750b27d27aa4ebe6dd4b7bfd2fcf7948a00233b62b",
+      "execution_completed": true
+    },
+    {
+      "rank": 1,
+      "device_ordinal": 1,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "1",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "eb1dd89a8f78cc599ad40e1576be9d26bd36f5ab0d6d7aa55220acbff0e9f1b3",
+      "execution_completed": true
+    },
+    {
+      "rank": 2,
+      "device_ordinal": 2,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "2",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "75af8c89c3d6c0e8eb1b481312b8b02425cf6a866836b252ba07d090cd7eac62",
+      "execution_completed": true
+    },
+    {
+      "rank": 3,
+      "device_ordinal": 3,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "3",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "204c16be257c2a473847e00a48d308fa372fc58241bb8bc114f703b5903c5034",
+      "execution_completed": true
+    },
+    {
+      "rank": 4,
+      "device_ordinal": 4,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "4",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "effcd8402a05c7a7736b94ce0a12fb7a8f7b6ea1eeeb9481b1545cdf3cb11727",
+      "execution_completed": true
+    },
+    {
+      "rank": 5,
+      "device_ordinal": 5,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "5",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "e519835784aa801e4d275db24167995e2d47c8957b140012216a9ede626c8f51",
+      "execution_completed": true
+    },
+    {
+      "rank": 6,
+      "device_ordinal": 6,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "6",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "d5ebdeeba05cdb7187b783ccc5503cc5c272392c0d0de4462086ab31bd2f6d3a",
+      "execution_completed": true
+    },
+    {
+      "rank": 7,
+      "device_ordinal": 7,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/fit.json",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/fit.json",
+        "--cases",
+        "expert_replicas",
+        "tensor_parallel",
+        "--ranks",
+        "7",
+        "--warmup-steps",
+        "5",
+        "--measured-steps",
+        "10",
+        "--audit-work",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json"
+      ],
+      "returncode": 0,
+      "report_sha256": "30fd08b1f9f2dd50eabe4426131da048ee1c7028d5fdcc81be8d37d1adfe9bac",
+      "execution_completed": true
+    }
+  ],
+  "case_ranks": [
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/expert_replicas_rank0/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 0,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/tensor_parallel_rank0/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/expert_replicas_rank1/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/tensor_parallel_rank1/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/expert_replicas_rank2/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 2,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/tensor_parallel_rank2/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/expert_replicas_rank3/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 3,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/tensor_parallel_rank3/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/expert_replicas_rank4/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 4,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/tensor_parallel_rank4/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/expert_replicas_rank5/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 5,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/tensor_parallel_rank5/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/expert_replicas_rank6/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 6,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/tensor_parallel_rank6/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/expert_replicas_rank7/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 7,
+      "functional_fit_pass": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/tensor_parallel_rank7/rank0.json",
+      "complete_steps": 15,
+      "source_sha256": {
+        "megatron/training/training.py": "2ded5533072d70b84ffb5e19ff2c5829725bd4ee9023ed531ad3c0019d76f7eb",
+        "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+        "tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d"
+      }
+    }
+  ],
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-c0c4ae5b-ceba-fe04-1136-f2a61d7c5352)\nGPU 1: NVIDIA H800 (UUID: GPU-893957a5-245c-ead2-58b3-d137d008f7f1)\nGPU 2: NVIDIA H800 (UUID: GPU-ea42aca3-e3ed-48fa-02ef-fc2609035e18)\nGPU 3: NVIDIA H800 (UUID: GPU-ca249ee1-f54e-ec70-f97e-f982853c5384)\nGPU 4: NVIDIA H800 (UUID: GPU-94a49fd0-53b5-53b2-f9f4-280c10b3b441)\nGPU 5: NVIDIA H800 (UUID: GPU-36f3ecdb-7f14-2dd1-097a-3344d4c6f294)\nGPU 6: NVIDIA H800 (UUID: GPU-d6ef1fce-f1a2-370c-7380-354640be3941)\nGPU 7: NVIDIA H800 (UUID: GPU-ef6ddce8-cdca-dba7-a1b8-83287da61797)\n",
+  "execution_completed": true,
+  "finished_at": "2026-11-13T10:50:39.237841+00:00"
+}

@@ -55,7 +55,7 @@
 - **completed P4 vocab/sequence/RNG CUDA verification:** `exp-1113-164832-263216` Succeeded on node0002, one H800, Python3.9.18/Torch2.1.2, 16:54:54–17:00:44 HKT on 2026-11-13. Exit0/restart0; creator, current local NFS, image digest and all17 frozen code/test hashes match. Launcher has ended. Both logical ranks0/7 completed15steps with8F/8B/1finalization/1finite successful optimizer. Native/fake initial parameters are exact55/55 and56/56 respectively; each rank's552 module calls have exact input/output layouts on all15steps. Vocab shard24704 and rank7 output256x1x24704 pass. Selected evidence: `old_qwen_output_shape_comparison_1113b.json` and `old_qwen_output_shape_fit_terminal_1113b.json`; raw22MB result remains in personal cloud and as an active local comparison input.
 - **completed P4 all-rank self-exchange audit:** `exp-1113-174002-141817` Succeeded/exit0/restart0/node0320/eightH800/currentlocalNFS/image/creator; all21frozenhashes verified beforeownerended/sourcefreeze released. All16case/ranks x15steps complete with8F/8B/finiteoptimizers. Initial888/888andallmodulelayoutsPASS; routes/experts/counts11520/11520. NonzeroMoEvalues on14ranks; TP2ranks1/3 eachretain720zeroinputs/dispatch/expert/outputs. Pipeline/fullnumerical/stateidentityFAIL andtimingpending. Selected `old_qwen_self_exchange_comparison_1113c.json`.
 - **completed CPU native-pipeline staging:** `exp-1113-175244-157518` Succeeded/exit0/restart0/node0174/Python3.9.18/Torch2.1.2;creator/NFS/image/sourcehashesverified andownerended. All1920native tensorsvalidated againstactualaudit,757589760serializedbytes/16case-ranks. READYretained;18:09:17HKT cheapchange-since-validationchecksPASS forall1920files.
-- **in-progress P3/P4 native pipeline work and residual values:** outerfit/parallelrunners now reuseexisting `--native-replay-directory` viaCPU READY,with16actualcase/rankcommands andmetadata/window/AST/statpreflightPASS. ActualeightH800replayaudit `exp-1113-181146-417877` is submitted afteroldcontainersended;launcher20391/PID4006584alive,source07b0f3e/16frozenfiles. Latest personal API Running/node0080; manifest verifies eight H800s, completed case/rank collection pending. B total8 and all16 frozen hashes unchanged. RemoteTP/EPandstate differenceswill remainvisible. Analyzerverificationcomplete; noextensionsneeded. Corrected5/10/3 per-case/rank5%compute/10%step acceptance stillunfinished.
+- **completed P3/P4 native pipeline replay; residual values pending:** outerfit/parallelrunners now reuseexisting `--native-replay-directory` viaCPU READY,with16actualcase/rankcommands andmetadata/window/AST/statpreflightPASS. ActualeightH800replayaudit `exp-1113-181146-417877` is submitted afteroldcontainersended;launcher20391/PID4006584alive,source07b0f3e/16frozenfiles. Actual Succeeded/node0080/exit0/restart0; all16case/ranks complete, owner verifies16 hashes and ends. All1920 actual received pipeline tensors match; outgoing/remote work and state remain mismatched. RemoteTP/EPandstate differenceswill remainvisible. Analyzerverificationcomplete; noextensionsneeded. Corrected5/10/3 per-case/rank5%compute/10%step acceptance stillunfinished.
 
 - **completed P3 native-exit debugger prerequisite:** basic image check `exp-1113-181416-868927` and two-rank check `exp-1113-182739-179859` both Succeeded/exit0/restart0 on nodes0256/0104. Image Python3.9.18 passes 0/7/SIGABRT255 and torchrun normal0/abort1 with actual stack. Both owners ended after creator/image/local parent NFS and four/six source hashes verified. Native GPU exit diagnosis remains pending; corrupting component UNKNOWN.
 
@@ -2469,3 +2469,71 @@ P3 debugger prerequisite milestone, 2026-11-13: consumed the existing basic and 
 1. Debugger在实际公司镜像和torchrun下已证明保留异常，不再需要CPU工具扩展。
 2. Pipeline job仍占用本task全部八GPU额度，先消费结果再提交native诊断。
 3. Full numerical/state、三轮timing、migration、overlap、A和skills仍未完成。
+
+
+P3 native exit diagnostic preparation, 2026-11-13: exact launcher `/data/ycfeng/tmp/megatron-qwen-native-exit-launch-1113d.py` passes personal SDK dry-run and Python3.9AST;8H800/64CPU/256GB, company pinned image, parent local NFS,21 source/runtime/input hashes, unchanged native receipt sources. All CPU prerequisite result checks pass. First host parse caught one multiline shell-string SyntaxError before submission; corrected the representation, then parsed actual generated code/SDK config successfully. Three expert-replicas diagnostic repetitions reuse the original failing native command, with5/10 windows and8microbatches. Launcher explicitly rejects submission until current GPU audit and containers are Succeeded and its owner terminal receipt exists. No GPU diagnostic submitted yet; current job must finish first.
+
+
+P3/P4 expert pipeline milestone, 2026-11-13: all8expert-replicas audits completed. Existing compare_rank and separate received-field comparison validate960 actual native incoming tensors (480 activations/480 gradients), all960 matching; None slots also match. Outgoing outputs and all5760 dispatch/expert/output values remain mismatched. Every rank's first MoE input/routes/scores match, but first dispatch differs; this narrows the next hypothesis to missing EP peer payload. Exact command `timeout 60s python3 /data/ycfeng/tmp/megatron-qwen-pipeline-full-compare-1113d.py /data/ycfeng/tmp/megatron-qwen-pipeline-expert-comparison-1113d.json`, Python3.10.6, peak RSS411928KiB. No timing acceptance or full-case completion claimed; TP case still running.
+
+P3/P4 recorded peer hypothesis before execution: reconstruct the first native dispatch by expert and sender order from actual native inputs/routes. It must equal native dispatch; self-only assembly must equal actual fake dispatch. If either fails, missing peer values alone do not explain the first mismatch. Prepared CPU-only `inspect_qwen_expert_peer_values.py` using the actual native RankGenerator; Python3.9AST and realgroups[[0,1],[2,3],[4,5],[6,7]] PASS. Inputs are existing eight native step0 snapshots and eight completed fake audits. Cheap exact snapshot-size/completion preflight passes all8; no GPU or new native capture is needed. Planned0GPU/8CPU/16GB company-image query, four source hashes, no training behavior changes.
+
+
+P3/P4 complete pipeline CUDA milestone, 2026-11-13: existing GPU job Succeeded/exit0/restart0/node0080; owner20391 ended after all16 hashes verified. All16case/ranks x15steps x8microbatches now pass received inputs/gradients:960 actual activations +960 actual gradients =1920exact tensors. Initial888parameters/layouts/11520routes-counts/used batch fields pass. Outgoing outputs, remote MoE values and all gradient/state boundaries remain mismatched. Compare command/report and RSS412064KiB are in `test_report_2026-11-13_qwen_native_pipeline_replay.md`. No timing acceptance. Receipt and complete business manifest retained locally; active22MB comparison input remains untouched.
+
+P3/P4 next submissions, 2026-11-13: CPU peer reconstruction `exp-1113-185141-645929` (0GPU/8CPU/16GB, launcher62571) and native exit diagnostic `exp-1113-185210-797611` (8H800/64CPU/256GB, launcher50550) submitted from this host through personal Python RJobBackend. Native submission explicitly verified previous GPU audit's Succeeded containers/owner receipt; total B GPUs remains8. Keep four CPU query hashes and21 native diagnostic hashes unchanged while readers run. Native work uses the retained replay worktree's unchanged files; its debugger samples are diagnostic only. Receipts `qwen_expert_peer_submission_1113d.json` and `old_qwen_native_exit_diagnostic_submission_1113d.json`. Exact launchers and raw logs stay under `/data/ycfeng/tmp`. Both launcher lifetimes remain required; consume these jobs before any further submission.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始基线和worktrees保留。 |
+| P2 | PASS | 固定target/B先A/八GPU/5%和10%保持。 |
+| P3 | TODO | Pipeline和CPU debugger验证完成；native reference成功/完整timing待完成。 |
+| P4 | TODO | 1920 received tensors通过；remote TP/EP、state和timing未完成。 |
+| P5a | PASS | 固定target runtime/API映射已记录。 |
+| P5b | TODO | 依赖P3/P4。 |
+| P6B | TODO | Accuracy、overlap、fullfake待完成。 |
+| P6A | TODO | B后full-model资源和accuracy待完成。 |
+| P7 | TODO | Skills、archive、最终整合待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 401c08a至完整pipeline CUDA比较｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Pipeline已完成验证；CPU peer query只检验实际首处dispatch残差，debugger不再扩展。 |
+| D2 细节反复重试 | CLEAR | 已有audit先消费；新CPU/GPU各一次，假设在执行前记录。 |
+| D3 支线问题修补 | CLEAR | Missing peer输入和native exit均直接阻塞P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | 零GPU peer query和八GPU exit诊断并行，总额度8。 |
+| D5 超范围镀金 | CLEAR | 无core接口、格式、阈值变化。 |
+| D6 分析空转 | CLEAR | 交付全部16rank/1920实际operand比较，剩余首处差异明确。 |
+| D7 路线违背 | CLEAR | 固定target/B先A保持，原native Failed和诊断的timing限制保留。 |
+
+**文档检查：** S5 Current State和pipeline报告过期Running已更新为Succeeded。S1–S4/S6未发现缺陷。
+**归因：** 无执行偏离；S5是过期运行状态。
+
+## 3. 纠正建议
+
+**分支：** B：先按实际终态更新文档。
+
+**文档更新（先执行）：**
+1. progress.md Current State和pipeline报告：记录Succeeded、owner结束、1920exact和残差（可直接执行，已完成）。
+2. plan.md worktree角色：pipeline reader已结束，native诊断和CPU query的source freezes仍有效（可直接执行）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3/P4：消费现有CPU peer query → 完成标志：native完整dispatch及fake self-only assembly的实际tensor比较得出明确结果。
+2. 并行P3：消费native exit diagnostic → 完成标志：失败栈或完整无失败诊断执行和真实terminal记录，保持正式timing独立。
+3. P3/P4：根据peer/native栈证据解决剩余work/reference，再三轮5%/10%，之后固定target迁移。
+
+## 4. 最值得关注的 3 点
+
+1. 1920实际pipeline tensors现在全部一致；没有把computed outgoing差异误判为replay失败。
+2. 新CPU/GPU任务分别检验首处EP差异和native退出问题；保持owner和冻结文件。
+3. Remote/state、三轮timing、migration/overlap/Bfullfake/A/skills仍未完成。
