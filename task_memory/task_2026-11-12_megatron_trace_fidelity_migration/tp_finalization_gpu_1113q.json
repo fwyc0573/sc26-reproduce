@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "Actual GPU local finalization and metadata only; complete-model state/timing remains pending.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "cuda": "12.1",
+  "device": "NVIDIA H800",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-8ac61165-85ce-cf46-965e-301fb007ee42)\n",
+  "physical_world_size": 1,
+  "fake_tp": 2,
+  "rank": 7,
+  "stage": 1,
+  "elements": 1024,
+  "gradient_buffers": 2,
+  "gradient_exact": true,
+  "commands": [
+    "rank:7:tp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=6.52,description=Synchronize sequence-parallel and QK layernorm gradients,group_kind=None,cmd_uid=cmd-7fad382c687b,op_semantics=None,finalize_base_duration_ms=None,input__shape=[2048],input__dtype=torch.float32,timestamp=2861061408.12,sub_operations=['trace_src_func=reduce_wrapper,duration=0.0,timestamp=2861061407.63,input__shape=[2048],input__dtype=torch.float32,func_name=_allreduce_layernorm_grads,group=tp,comm_func=allreduce'])"
+  ]
+}

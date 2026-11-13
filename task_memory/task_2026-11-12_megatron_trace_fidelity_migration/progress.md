@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified the completed H800 TP primitive and kept the five-file native reanalysis freeze active. |
 | 2026-11-13 | Qualified the corrected single-rank observation launcher and original-error preservation. |
 | 2026-11-13 | Verified native BF16 permutation backward numerical variability on1H800 and released6 unchanged source files. |
 | 2026-11-13 | Consumed corrected EP refusal and released28 unchanged source files; auxiliary scale is required but not sufficient. |
@@ -3182,3 +3183,57 @@ P3 existingSQLite reanalysis submitted,2026-11-13: exp-1113-210237-533668/owner2
 1. Layer5首个差异仅input_gradient1.49e-08；后续3.81e-06放大仍需验证，strict sends不变。
 2. Native原六份都有unknown；当前重算无export或GPU，但资格仍待结果。
 3. TP correction的CPU/module/simulator通过不能替代actualGPU/fullmodel和formalaccuracy。
+
+
+P4 actual TP primitive milestone,2026-11-13: exp-1113-210655-002424/owner26915 exited0; personal API reinspection confirms Succeeded/container0/restart0/node0002, exact company image/current local NFS. Actual H800/Python3.9.18/Torch2.1.2/CUDA12.1, two separately allocated1024-element FP32 gradients, physicalworld1/logicalTP2/rank7/stage1. Gradients exact; one coarse tp_allreduce with2048-element flattened input and one reduce_wrapper metadata; physical all_reduce invocation would raise. All7frozenhashes verified before release; primitive report/test report retained. First-use6.52ms is not formal compute accuracy. Native CPU reanalysis exp-1113-210237-533668/owner2867 remainsRunning/node0451/restart0 with5hashes unchanged; retain freeze and do not duplicate exports/submission.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原source与worktrees保留。 |
+| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%不变。 |
+| P3 | TODO | 六份native SQLite重算Running；完整覆盖待验。 |
+| P4 | TODO | TP primitive已实测通过；local backward和完整state仍待验。 |
+| P5a | PASS | Target mapping已有记录。 |
+| P5b | TODO | 依赖完成old-source correction。 |
+| P6B | TODO | 正式三轮accuracy、overlap、full fake待验。 |
+| P6A | TODO | B后资源和full-model accuracy待验。 |
+| P7 | TODO | Experience skill、archive、最终consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** e934f55至TP primitive消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 直接消费已提交primitive，没有扩展测试工具。 |
+| D2 细节反复重试 | CLEAR | 未重跑full strict模型；下一实验分解first backward差异。 |
+| D3 支线问题修补 | CLEAR | TP finalization是已观察的实际compute/metadata缺口。 |
+| D4 可并行任务停滞 | CLEAR | CPU reanalysis继续，已消费独立1GPU primitive；5filefreeze是真实依赖。 |
+| D5 超范围镀金 | CLEAR | 无coreAPI、trace schema、threshold或scope扩展。 |
+| D6 分析空转 | CLEAR | TP实际GPU结果已形成验证交付。 |
+| D7 路线违背 | CLEAR | Coarseops、strict equality、B-before-A均保留。 |
+
+**文档检查：** S1–S6未发现明显缺陷；P4仍未标成完整PASS。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：在actual layer5 operands上分开验证permutation/router backward → 完成标志：default/deterministic两分支、合并梯度和native/fake对比有明确结果。
+2. 并行P3：消费六份现有SQLite重算 → 完成标志：480measured rank-steps覆盖、终态、owner、5hashes全部核验。
+3. P3/P4：完善完整DP/TP/optimizer state和正式5%/10%；随后migration、B、A、skill。
+
+## 4. 最值得关注的 3 点
+
+1. TP primitive证实本地flatten/copy与唯一通信metadata；不能替代完整模型验收。
+2. Native reanalysis仍在执行，sourcefreeze尚未释放。
+3. Layer5inputgradient1.49e-08差异和layer4后续放大仍需因果检验；strict equality不变。
