@@ -1,4 +1,4 @@
-"""Exercise the first complete fake Qwen step with strict native EP receive replay."""
+"""Exercise complete matched fake Qwen steps with strict native EP receive replay."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--native-work-report", type=Path, required=True)
     parser.add_argument("--ranks", type=int, nargs="+")
     parser.add_argument("--native-pipeline-ready", type=Path, required=True)
-    parser.add_argument("--native-expert-ready", type=Path, required=True)
+    parser.add_argument("--native-expert-ready", type=Path, nargs="+", required=True)
     parser.add_argument("--native-expert-audit-directory", type=Path, required=True)
     parser.add_argument("--cloud-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
@@ -41,6 +41,13 @@ def main():
     ranks = list(range(case["world_size"])) if options.ranks is None else options.ranks
     if len(set(ranks)) != len(ranks) or any(rank < 0 or rank >= case["world_size"] for rank in ranks):
         parser.error("ranks must be unique members of the native topology")
+    steps = native_work["warmup_steps"] + native_work["measured_steps"]
+    readiness = [json.loads(path.read_text()) for path in options.native_expert_ready]
+    if sorted(row["step"] for row in readiness) != list(range(steps)):
+        raise ValueError("Expert readiness must qualify every complete native step exactly once")
+    if any(not row["passed"] or not set(ranks) <= {item["rank"] for item in row["boundaries"]}
+           for row in readiness):
+        raise ValueError("Native expert receive inputs must pass CPU assembly checks for all selected ranks and steps")
     deterministic = native_work["deterministic_backward"]
     expected_audits = {rank: options.native_expert_audit_directory / ("rank" + str(rank) + ".json")
                        for rank in range(case["world_size"])}
@@ -63,10 +70,10 @@ def main():
         entry = command.index(str(scripts / "audit_old_dense_work.py"))
         command[entry] = str(scripts / "replay_qwen_expert_receives.py")
         for flag, value in (("--trace-start", "1"), ("--scaling-min-warmup-iters", "0"),
-                            ("--scaling-profile-iters", "1")):
+                            ("--scaling-profile-iters", str(steps))):
             command[command.index(flag) + 1] = value
         command.extend(["--native-expert-audit-directory", str(options.native_expert_audit_directory),
-                        "--native-expert-ready", str(options.native_expert_ready)])
+                        "--native-expert-ready", *[str(path) for path in options.native_expert_ready]])
         if options.native_reduction_input_directory is not None:
             command.extend(["--native-reduction-input-directory", str(options.native_reduction_input_directory),
                             "--native-reduction-ring-schedule", str(options.native_reduction_ring_schedule)])
@@ -75,15 +82,12 @@ def main():
         for flag in ("--train-iters", "--lr-decay-iters"):
             if command[command.index(flag) + 1] != native_case["command"][native_case["command"].index(flag) + 1]:
                 raise ValueError("Fake and native scheduler configuration differs: " + flag)
-    report = {"scope": "First complete-step EP receive diagnostic only; 5/10/3 timing, TP2 and DP state remain unqualified.",
-              "python": sys.version, "commands": fit["commands"], "ranks": [],
+    report = {"scope": "Complete native-step EP receive and optional optimizer-state diagnostic; formal timing and TP2 remain unqualified.",
+              "python": sys.version, "commands": fit["commands"], "ranks": [], "steps": steps,
               "native_work_report": str(options.native_work_report), "deterministic_backward": deterministic}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
-    ready = json.loads(options.native_expert_ready.read_text())
-    if not ready["passed"] or not set(ranks) <= {row["rank"] for row in ready["boundaries"]}:
-        raise ValueError("Native expert receive inputs must pass the CPU assembly checks before GPU execution")
     cloud.mkdir(parents=True, exist_ok=False)
     report["nvidia_smi"] = subprocess.check_output(["nvidia-smi", "-L"], text=True)
     devices = os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",")
@@ -120,7 +124,7 @@ def main():
                 fake = json.loads(audit_path.read_text())
                 native = json.loads((options.native_expert_audit_directory / ("rank" + str(row["rank"]) + ".json")).read_text())
                 result["successful_step"] = (fake.get("execution_completed")
-                    and fake["deterministic_backward"] == deterministic and len(fake["steps"]) == 1
+                    and fake["deterministic_backward"] == deterministic and len(fake["steps"]) == steps
                     and all(step["forward_count"] == step["backward_count"] == case["microbatches"]
                             and step["finalization_count"] == step["optimizer_count"] == 1
                             and step["backward_deterministic_modes"] == [deterministic] * case["microbatches"]
@@ -128,7 +132,7 @@ def main():
                             for step in fake["steps"]))
                 result["audit"] = str(audit_path)
                 if fake.get("execution_completed"):
-                    reference = dict(native, steps=native["steps"][:1])
+                    reference = native
                     result["comparison"] = compare_rank(reference, fake, warmup_steps=0)
                     if options.native_reduction_input_directory is not None:
                         reductions = json.loads((directory / "reduction_replay.json").read_text())

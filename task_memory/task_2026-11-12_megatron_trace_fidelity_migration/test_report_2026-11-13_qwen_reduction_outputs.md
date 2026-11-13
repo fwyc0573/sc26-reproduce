@@ -98,3 +98,15 @@ Command: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatro
 Expected: one complete matched rank0 native step,8F/8B/onefinalization/oneoptimizer,192exact expert exchanges, exact gradients before/after DP, optimizer moments/main weights, model weights, scheduler and scalar decisions. Actual: all PASS, execution_completed=true and exact_state=true in qwen_strict_state_1113ai.json.55 initial parameters exact; all14 state checks PASS. This is a state comparison, not a predicted/actual time comparison; no timing pass follows. Step0 LR0 means nonzero-LR subsequent steps and other ranks remain unverified.
 
 Exact query command: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-query-strict-state-1113ai.py. Events query used megatron-strict-state-events-1113ai.py. A literal Failed/configmap-not-found Event was observed after completion; exact business/platform remain Succeeded. Initiating Event time/cause is UNKNOWN. No duplicate job or failure-recovery substitute was submitted.
+
+
+Complete native-step replay CPU checks, 2026-11-13
+
+Both integration scripts now consume the qualified native step window and expert readiness for every included step. Existing reductions are instantiated per current_iter; optimizer reports and EP exchanges retain their step. Whole-window native/fake state is compared. This replaces the successor's fixed step0 restriction. The earlier first-step result remains immutable evidence.
+
+- Same28 regression command recorded above: **28 PASS in1.78s**, local Python3.10.6/Torch2.1.0+cu121.
+- Python3.9 grammar for both scripts and git diff --check: **PASS**.
+- CPU generated command: same1113ai arguments, plus step1 readiness, successor cloud/report paths and --dry-run. Expected/actual train-iters2,lr-decay-iters2,profile-iters2,warmup-iters0 and both step readiness paths: **PASS**. Exact generated check at /data/ycfeng/tmp/megatron-qwen-two-step-command-check-1113ak.json.
+- Removing step1 readiness from that exact dry-run: expected refusal before any GPU; actual ValueError, 'Expert readiness must qualify every complete native step exactly once', **PASS**.
+
+Actual second-step GPU state and all-rank coverage remain pending.

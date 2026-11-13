@@ -4008,3 +4008,8 @@ A Failed configmap Event was observed after successful container completion. Exa
 1. Rank0 第一完整步骤的 gradients 和全部 optimizer/model state exact，但 LR0 不能验证后续更新。
 2. Dense measured samples 已合格，仍需全 ranks/三轮和 profiler perturbation。
 3. 迁移、B/A、skills 保持未完成；下一次 GPU retry 只能由具体新假设驱动。
+
+
+P4 complete-native-step replay CPU change, 2026-11-13: removed the successor runner's fixed step0-only path. Native warmup+measured counts now determine replay length; both CPU-qualified expert step receipts are required before execution. Existing replay switches local/peer expert snapshots and DP4/DP2/MP reducers by actual current_iter and checks every expected exchange across the supplied steps. Existing native/fake state comparator receives the whole native window. This change is needed to verify the actual nonzero-LR second update; first-step-only behavior cannot establish it. No core schema or timer changed.
+
+Verification: TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python -m pytest tests/unit_tests/profiler/test_dense_state_comparison.py tests/unit_tests/profiler/test_dense_reduction_replay.py tests/unit_tests/performance/test_qwen_backward_observation.py -q:28PASS1.78s. Python3.9AST PASS. Actual command-generation dry-run preserves train-iters2/lr-decay-iters2/scaling-profile-iters2/scaling-min-warmup-iters0 and both step readiness paths; missing step1 CPU receipt refuses before GPU. Exact generated check retained at /data/ycfeng/tmp/megatron-qwen-two-step-command-check-1113ak.json. GPU effect pending. Next1H800 job will invoke this unchanged runner sequentially for all8logical ranks; it remains a two-step state diagnostic rather than formal5/10/3 timing.

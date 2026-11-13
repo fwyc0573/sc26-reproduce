@@ -15,7 +15,7 @@ from qwen_expert_replay import EXCHANGES, load_native_pair, native_exchanges
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-expert-audit-directory", type=Path, required=True)
-    parser.add_argument("--native-expert-ready", type=Path, required=True)
+    parser.add_argument("--native-expert-ready", type=Path, nargs="+", required=True)
     parser.add_argument("--native-reduction-input-directory", type=Path)
     parser.add_argument("--native-reduction-ring-schedule", type=Path)
     options, remaining = parser.parse_known_args()
@@ -27,9 +27,10 @@ def main():
         options.native_reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     directory = options.native_expert_audit_directory.resolve()
     directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    ready = json.loads(options.native_expert_ready.read_text())
-    if not ready["passed"] or ready["step"] != 0:
-        raise ValueError("This diagnostic requires the complete native step0 expert assembly checks")
+    readiness = {row["step"]: row for row in
+                 (json.loads(path.read_text()) for path in options.native_expert_ready)}
+    if len(readiness) != len(options.native_expert_ready) or not all(row["passed"] for row in readiness.values()):
+        raise ValueError("Expert readiness must contain unique, qualified native steps")
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(root))
     import torch
@@ -48,14 +49,15 @@ def main():
     first = json.loads((directory / "rank0.json").read_text())
     audits = {rank: json.loads((directory / ("rank" + str(rank) + ".json")).read_text())
               for rank in range(int(first["arguments"]["world_size"]))}
-    expected = {(rank, row["layer"], row["microbatch"]) for rank, audit in audits.items()
-                for row in audit["steps"][0]["moe"]}
-    checked = [(row["rank"], row["layer"], row["microbatch"]) for row in ready["boundaries"]]
-    if len(checked) != len(expected) or set(checked) != expected:
-        raise ValueError("CPU readiness does not cover every native rank/layer/microbatch")
     groups, group_hash = expert_groups(Path(audits[0]["source"]), audits[0]["arguments"])
-    if groups != ready["expert_groups"] or group_hash != ready["rank_generator_sha256"]:
-        raise ValueError("Native expert groups changed since CPU validation")
+    for step, ready in readiness.items():
+        expected = {(rank, row["layer"], row["microbatch"]) for rank, audit in audits.items()
+                    for row in audit["steps"][step]["moe"]}
+        checked = [(row["rank"], row["layer"], row["microbatch"]) for row in ready["boundaries"]]
+        if len(checked) != len(expected) or set(checked) != expected:
+            raise ValueError("CPU readiness does not cover every native rank/layer/microbatch at step " + str(step))
+        if groups != ready["expert_groups"] or group_hash != ready["rank_generator_sha256"]:
+            raise ValueError("Native expert groups changed since CPU validation")
     rank, members, snapshots, experts = None, None, None, None
     current = None
     reduction = None
@@ -63,27 +65,31 @@ def main():
     model_parallel_group = None
     bucket_members = {}
     reduction_steps = []
+    snapshot_step = None
     original_reduce = torch.distributed.all_reduce
     original_bucket_sync = Bucket.start_grad_sync
     original_forward = fake_work.sim_forward_step
     original_setup = training.setup_model_and_optimizer
     original_exchange = mappings._profiled_all_to_all_single
-    report = {"scope": "Strict remote expert receive diagnostic; DP reductions and timing remain separate.",
+    report = {"scope": "Strict remote expert receives and optional reductions for qualified native steps; not timing acceptance.",
               "completed": False, "exchanges": [], "rejected": None,
-              "native_audit_directory": str(directory), "cpu_ready": str(options.native_expert_ready),
-              "cpu_ready_sha256": hashlib.sha256(options.native_expert_ready.read_bytes()).hexdigest()}
+              "native_audit_directory": str(directory), "native_steps": sorted(readiness),
+              "cpu_ready_sha256": {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                                   for path in options.native_expert_ready}}
 
     @wraps(original_forward)
     def forward(*args, **kwargs):
-        nonlocal snapshots, experts, reduction
+        nonlocal snapshots, experts, reduction, snapshot_step
         resolved = get_args()
-        if resolved.current_iter != 0:
-            raise ValueError("This qualified diagnostic covers native step0 only")
-        if snapshots is None:
-            snapshots, experts = load_native_pair(audits, members, 0)
-            if ring_schedule is not None:
-                reduction = DenseReductionReplay(options.native_reduction_input_directory, rank, 0,
-                                                 ring_schedule=ring_schedule)
+        if resolved.current_iter not in readiness:
+            raise ValueError("Native expert operands have not been qualified for step " + str(resolved.current_iter))
+        if snapshot_step != resolved.current_iter:
+            with CMD.replay_io_range(resolved):
+                snapshots, experts = load_native_pair(audits, members, resolved.current_iter)
+                if ring_schedule is not None:
+                    reduction = DenseReductionReplay(options.native_reduction_input_directory, rank,
+                                                     resolved.current_iter, ring_schedule=ring_schedule)
+            snapshot_step = resolved.current_iter
         return original_forward(*args, **kwargs)
 
     def begin(module, inputs, label):
@@ -170,7 +176,7 @@ def main():
             @wraps(original_step)
             def optimizer_step(*step_args, **step_kwargs):
                 result = original_step(*step_args, **step_kwargs)
-                reduction_steps.append({"step": 0, "collectives": reduction.finish()})
+                reduction_steps.append({"step": snapshot_step, "collectives": reduction.finish()})
                 return result
             optimizer.step = optimizer_step
         for chunk_index, chunk in enumerate(unwrap_model(model)):
@@ -187,7 +193,7 @@ def main():
             raise ValueError("Fake expert collective is outside a native MoE boundary")
         name = EXCHANGES[current["ordinal"]]
         flow = current["flows"][name]
-        check = {"layer": current["key"][0], "microbatch": current["key"][1], "exchange": name}
+        check = {"step": snapshot_step, "layer": current["key"][0], "microbatch": current["key"][1], "exchange": name}
         with CMD.replay_io_range(get_args()):
             local = input_.detach().cpu()
             check["splits_exact"] = (list(input_split_sizes) == flow["input_splits"]
@@ -227,16 +233,16 @@ def main():
     sys.argv = [str(Path(capture.__file__)), *remaining]
     try:
         capture.main()
-        expected = len(snapshots[rank]) * len(EXCHANGES)
+        expected = sum(len(audits[rank]["steps"][step]["moe"]) for step in readiness) * len(EXCHANGES)
         if len(report["exchanges"]) != expected:
-            raise ValueError("Fake did not consume every native step0 expert exchange")
+            raise ValueError("Fake did not consume every qualified native expert exchange")
         report["completed"] = True
     finally:
         destination = Path(remaining[remaining.index("--output-directory") + 1])
         destination.mkdir(parents=True, exist_ok=True)
         (destination / "expert_receive_replay.json").write_text(json.dumps(report, indent=2) + "\n")
         if ring_schedule is not None:
-            reduction_report = {"scope": "Exact reduction replay for the first matched Qwen step; not timing acceptance.",
+            reduction_report = {"scope": "Exact reduction replay for matched Qwen steps; not timing acceptance.",
                 "completed": report["completed"], "steps": reduction_steps,
                 "native_operands": str(options.native_reduction_input_directory),
                 "ring_schedule_sha256": hashlib.sha256(options.native_reduction_ring_schedule.read_bytes()).hexdigest()}
