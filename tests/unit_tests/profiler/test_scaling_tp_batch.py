@@ -61,7 +61,7 @@ def test_fake_tp_batch_uses_dataset_and_finite_loss(monkeypatch, tp_rank, stage,
     tokens, labels, mask, attention, positions = functions["sim_get_batch"](args, dataset())
     if args.is_post_process:
         weight = torch.nn.Parameter(torch.tensor(2.0))
-        losses = weight * torch.ones(1, 128)
+        losses = weight * torch.ones(1, 256)
         loss, _ = functions["sim_loss_func"](mask, losses, args)
         loss.backward()
         assert torch.isfinite(loss), "Uninitialized fake TP mask produces a nonfinite loss"
@@ -69,12 +69,10 @@ def test_fake_tp_batch_uses_dataset_and_finite_loss(monkeypatch, tp_rank, stage,
         torch.testing.assert_close(loss, torch.tensor(2.0))
         torch.testing.assert_close(weight.grad, torch.tensor(1.0))
     assert consumed == [True]
-    start = tp_rank * 128
-    end = start + 128
     torch.testing.assert_close(tokens, fields["tokens"])
-    torch.testing.assert_close(labels, fields["labels"][:, start:end])
-    torch.testing.assert_close(mask, fields["loss_mask"][:, start:end])
-    torch.testing.assert_close(attention, fields["attention_mask"][:, :, start:end, start:end])
+    torch.testing.assert_close(labels, fields["labels"])
+    torch.testing.assert_close(mask, fields["loss_mask"])
+    torch.testing.assert_close(attention, fields["attention_mask"])
     torch.testing.assert_close(positions, fields["position_ids"])
     expected = {
         "single": ["tokens", "labels", "loss_mask", "attention_mask", "position_ids"],

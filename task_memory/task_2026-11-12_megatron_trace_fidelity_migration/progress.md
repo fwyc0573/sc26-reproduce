@@ -2147,7 +2147,7 @@ P3/P4 resumption,2026-11-13 16:40HKT: new worktree `trace-fidelity-qwen-output-s
 | P1 | PASS | 原始来源和隔离worktrees已记录。 |
 | P2 | PASS | 固定target、B先A、8GPU和5%/10%保持。 |
 | P3 | TODO | Nativeaudit和完整已有fake比较完成；matchedwork与timing仍待完成。 |
-| P4 | TODO | VocabCPU修正已验证；sequence、RNG和GPU验收未完成。 |
+| P4 | TODO | Vocab/sequenceCPU修正已验证；RNG/value和GPU验收未完成。 |
 | P5a | PASS | 固定target runtime/API已调查。 |
 | P5b | TODO | 依赖P3/P4。 |
 | P6B | TODO | Overlap/fullfake/完整B待完成。 |
@@ -2191,3 +2191,8 @@ P3/P4 resumption,2026-11-13 16:40HKT: new worktree `trace-fidelity-qwen-output-s
 1. 实际fakeoutput少一半sequence行且vocabshard偏小；timingimpact尚未测得。
 2. 完整comparison仅有2/16fakecase/ranks，不能声称全覆盖或matchedwork。
 3. Nativeoffreference仍排队，未改变8GPU总上限；migration/overlap/A/skill未完成。
+
+
+P4 outputsequence correction,2026-11-13: actual-method and full-batch red loop18fail/8pass -> affected61pass in4.83s. Ordinarycolumnlinear fakeTP2 now reuses existing logical first-dimension gather/reduce-scatter inforward/backward, including supportedfused/deferredwgrad. Nativeasync collectives/waits andnonsequence shape unchanged. Removed superseded61-line labels/loss/attention slicing. Gain: actual native-equivalent256projectionrows/128localgradientrows; no newcommmechanism,format or scalingfactor. Python3.9AST/diffPASS. A test-only initial unsupported fusion-off/deferred combination was removed after inspecting explicit config validation, not handled in core. CPUworkload shape verification completed; requiredCUDA audit/timing pending.
+
+Check-progress atthis milestone: P1/P2/P5aPASS; P3/P4/P5b/P6B/P6A/P7TODO. D1–D7CLEAR: verified shape regression stops here, RNG/remotevalue diagnosis isnextfrontier, sole8GPUreference retainsresourcepriority. S1–S6CLEAR after the previous state updates. Continue P3 seed/value evidence and GPUpreflight, then corrected5%/10%; do not reopenanalyzer or expandtests beyond newconcerns.

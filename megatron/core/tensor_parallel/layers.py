@@ -34,6 +34,9 @@ from ..dist_checkpointing.mapping import ShardedStateDict
 from ..transformer.utils import make_sharded_tensors_for_checkpoint
 from ..utils import make_tp_sharded_tensor_for_checkpoint, prepare_input_tensors_for_wgrad_compute
 from .mappings import (
+    _gather_along_first_dim,
+    _get_sequence_parallel_world_size_and_rank,
+    _reduce_scatter_along_first_dim,
     copy_to_tensor_model_parallel_region,
     gather_from_sequence_parallel_region,
     gather_from_tensor_model_parallel_region,
@@ -379,16 +382,21 @@ class LinearWithGradAccumulationAndAsyncCommunication(torch.autograd.Function):
         ctx.sequence_parallel = sequence_parallel
         ctx.grad_output_buffer = grad_output_buffer
 
+        ctx.fake_sequence_parallel = False
         if sequence_parallel:
-            world_size = get_tensor_model_parallel_world_size()
-            dim_size = list(input.size())
-            dim_size[0] = dim_size[0] * world_size
+            world_size, _ = _get_sequence_parallel_world_size_and_rank()
+            ctx.fake_sequence_parallel = world_size != get_tensor_model_parallel_world_size()
+            if ctx.fake_sequence_parallel:
+                total_input = _gather_along_first_dim(input)
+            else:
+                dim_size = list(input.size())
+                dim_size[0] = dim_size[0] * world_size
 
-            all_gather_buffer = get_global_memory_buffer().get_tensor(dim_size, input.dtype, "mpu")
-            torch.distributed._all_gather_base(
-                all_gather_buffer, input, group=get_tensor_model_parallel_group()
-            )
-            total_input = all_gather_buffer
+                all_gather_buffer = get_global_memory_buffer().get_tensor(dim_size, input.dtype, "mpu")
+                torch.distributed._all_gather_base(
+                    all_gather_buffer, input, group=get_tensor_model_parallel_group()
+                )
+                total_input = all_gather_buffer
         else:
             total_input = input
 
@@ -460,25 +468,27 @@ class LinearWithGradAccumulationAndAsyncCommunication(torch.autograd.Function):
 
         if wgrad_compute:
             if ctx.sequence_parallel:
-                world_size = get_tensor_model_parallel_world_size()
-                dim_size = list(input.size())
-                dim_size[0] = dim_size[0] * world_size
+                if ctx.fake_sequence_parallel:
+                    total_input = _gather_along_first_dim(input)
+                else:
+                    world_size = get_tensor_model_parallel_world_size()
+                    dim_size = list(input.size())
+                    dim_size[0] = dim_size[0] * world_size
 
-                all_gather_buffer = get_global_memory_buffer().get_tensor(
-                    dim_size, input.dtype, "mpu"
-                )
-                handle = torch.distributed._all_gather_base(
-                    all_gather_buffer, input, group=get_tensor_model_parallel_group(), async_op=True
-                )
+                    all_gather_buffer = get_global_memory_buffer().get_tensor(
+                        dim_size, input.dtype, "mpu"
+                    )
+                    handle = torch.distributed._all_gather_base(
+                        all_gather_buffer, input, group=get_tensor_model_parallel_group(), async_op=True
+                    )
 
-                # Here we rely on CUDA_DEVICE_MAX_CONNECTIONS=1 to ensure that the
-                # gather is scheduled before the input gradient computation
-                total_input = all_gather_buffer
+                    # CUDA_DEVICE_MAX_CONNECTIONS=1 schedules the gather before dgrad.
+                    total_input = all_gather_buffer
             else:
                 total_input = input
         grad_input = grad_output.matmul(weight)
 
-        if ctx.sequence_parallel and wgrad_compute:
+        if ctx.sequence_parallel and wgrad_compute and not ctx.fake_sequence_parallel:
             handle.wait()
 
         if wgrad_compute:
@@ -520,16 +530,17 @@ class LinearWithGradAccumulationAndAsyncCommunication(torch.autograd.Function):
 
         if ctx.sequence_parallel:
             assert not ctx.async_grad_allreduce
-            dim_size = list(input.size())
-            sub_grad_input = torch.empty(
-                dim_size, dtype=input.dtype, device=torch.cuda.current_device(), requires_grad=False
-            )
-            # reduce_scatter
-            handle = torch.distributed._reduce_scatter_base(
-                sub_grad_input, grad_input, group=get_tensor_model_parallel_group(), async_op=True
-            )
-            # Here we rely on CUDA_DEVICE_MAX_CONNECTIONS=1 to ensure that the
-            # reduce scatter is scheduled before the weight gradient computation
+            if ctx.fake_sequence_parallel:
+                sub_grad_input = _reduce_scatter_along_first_dim(grad_input)
+            else:
+                dim_size = list(input.size())
+                sub_grad_input = torch.empty(
+                    dim_size, dtype=input.dtype, device=torch.cuda.current_device(), requires_grad=False
+                )
+                handle = torch.distributed._reduce_scatter_base(
+                    sub_grad_input, grad_input, group=get_tensor_model_parallel_group(), async_op=True
+                )
+                # CUDA_DEVICE_MAX_CONNECTIONS=1 schedules reduce-scatter before wgrad.
 
         if ctx.gradient_accumulation_fusion:
             if wgrad_compute:
@@ -575,7 +586,8 @@ class LinearWithGradAccumulationAndAsyncCommunication(torch.autograd.Function):
         # )
 
         if ctx.sequence_parallel:
-            handle.wait()
+            if not ctx.fake_sequence_parallel:
+                handle.wait()
             # Need to return None's as gradient has to flow for all the input arguments
             # provided during forward
             return sub_grad_input, grad_weight, grad_bias, None, None, None, None

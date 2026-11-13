@@ -25,3 +25,19 @@ Method: use `fake_tp` for the padding divisor during scaling; preserve native pa
 Temporary exact logs: `/data/ycfeng/tmp/megatron-qwen-vocab-{red,green}-1113a.log`.
 
 The CPU result establishes the shape correction only. CUDA kernel duration, numerical equality, complete-rank coverage,5% compute and10% step acceptance are still pending.
+
+## Ordinary Column Linear Sequence and Batch Fields
+
+Expected native projection sequence256 fromlocal128/TP2. Actual custom autograd method before correction projects128 rows in fake physicalworld1; its ordinary fused sequence collectives bypass the already-correct logical mapping. The old batch path slices labels/masks to128 to fit that erroneous output.
+
+Actual-method CPU command:
+`/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_scaling_column_parallel_linear.py tests/unit_tests/profiler/test_scaling_tp_batch.py`.
+Before: **FAIL**,18failed/8passed in4.30s, including all6supported fake sequence-linear variants and all12full-batch expectations. An earlier test matrix included2unsupported native fusion-off/deferred-wgrad cases: model_parallel_config.py explicitly rejects this combination. Restricted the test to reachable configurations before the reported red run; no core workaround was added.
+
+Affected verification command adds `tests/unit_tests/profiler/test_scaling_vocab_padding.py tests/unit_tests/transformer/test_te_sequence_parallel_interception.py tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py`.
+After: **PASS**,61passed in4.83s. NativeTP2 gather/async-backward/reduce-scatter handles and waits retained. FakeTP2 uses existing decorated first-dimension mappings for256-row forward/wgrad operands and128-row local dgrad; plain matrix multiplication independently verifies output, dgrad, wgrad and biasgrad. Fusion and supported deferred-wgrad are exercised with CPU kernel substitutes, not claimed as CUDA kernel validation. Nonsequence output/gradients retain local shape. Full256-row labels/loss masks and256x256attention masks retain actual dataset values, including allocator-poison cases. Removed the superseded batch slicing path.
+
+Logs: `/data/ycfeng/tmp/megatron-qwen-sequence-{red,green}-1113a.log`.
+Python3.9 AST and `git diff --check`: **PASS**.
+
+Gain: restore native output-projection GEMM row count and backward workload using existing fake communication representation. Remote TP operands remain zero-filled by those existing mappings; complete native/fake numerical identity remains unqualified. No compute/step error or slowdown claim is made from CPU regression.
