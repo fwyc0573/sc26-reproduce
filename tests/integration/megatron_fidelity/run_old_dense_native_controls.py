@@ -9,16 +9,16 @@ import subprocess
 import sys
 
 
-def summarize_ranks(ranks, warmup_steps, measured_steps):
+def summarize_ranks(ranks, warmup_steps, measured_steps, world_size=4, microbatches=4):
     """Keep rank samples and form distributed step maxima before taking medians."""
-    complete = len(ranks) == 4 and {rank["rank"] for rank in ranks} == set(range(4))
+    complete = len(ranks) == world_size and {rank["rank"] for rank in ranks} == set(range(world_size))
     for rank in ranks:
         samples = rank["samples"]
         complete = complete and rank.get("execution_completed", False)
         complete = complete and len(samples) == warmup_steps + measured_steps
         complete = complete and all(sample["ordinal"] == ordinal
             and sample["measured"] == (ordinal >= warmup_steps)
-            and sample["forward_count"] == sample["backward_count"] == 4
+            and sample["forward_count"] == sample["backward_count"] == microbatches
             and sample["optimizer_count"] == 1
             and sample.get("optimizer", {}).get("update_successful") is True
             and sample.get("optimizer", {}).get("grad_norm_finite") is True

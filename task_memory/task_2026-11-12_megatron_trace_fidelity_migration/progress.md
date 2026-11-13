@@ -1167,3 +1167,59 @@ Isolated continuation, 2026-11-13:
 Isolated continuation,2026-11-13: archived all corrected Dense rank0 business/analysis/terminal JSON and full-model timing report. Mechanism reproduced and corrected: marked replay no longer inflates dp_allreduce. OrdinaryCMD launch gaps remain and no full-matrix pass is claimed. Qwen shared-node interval recorded as a limitation from file-mtime/wall-time estimates, not proof of measured GPU contention. Read-only original-job inspection confirms1H800 remains allocated; source stays frozen.
 
 Isolated Qwen correction,2026-11-13: the actual MoELayer/TopKRouter CPU seam reproduces indices[256,4] versus logits[128,32] in four scaling/native TP-rank cases. Declared hypotheses before changing behavior: missing fixed-branch gather, double pre-routing gather, inconsistent configured/local row count. Inspected pre-routing input128rows and default router single gather256rows; all-to-all dispatch requires256indices. Restored existing sequence-parallel gather only for TP>1/alltoall; final11CPU checks pass and expected local gradients match. Primary branch unchanged. Copied existing Qwen fit runner and added affected-case selection; dry-run verifies TP2 rank0/7 only. Report test_report_2026-11-13_qwen_fixed_routing.md; real H800 fit remains next.
+
+Isolated native Qwen preparation,2026-11-13: added run_old_qwen_native_controls.py using the retained resolved workload arguments and existing native capture. Extended only the summary helper's world_size/microbatch arguments, Dense defaults preserved; all six actual archived Dense summaries are unchanged. Native dry-run yields12commands for2cases/3repetitions/off+NVTX,8GPU/8microbatches,15train/15decay steps, CMDoff/no observer sync. Missing rank/incomplete microbatch CPU fixtures fail as required. Exact dry-run and report paths are recorded in test_report_2026-11-13_qwen_native_preparation.md. No8GPU submission while original and corrected-fit allocations are live. Native MoE work/routing identity remains P3 work; Dense FP16-specific audit assumptions require a supported Qwen capture.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始baseline和worktree已记录。 |
+| P2 | PASS | 固定target、8H800上限及5%/10%阈值保持。 |
+| P3 | TODO | Native Dense合格，fake8/48；Qwen TP1fit通过，TP2修正fit已提交。 |
+| P4 | TODO | replay修正完整rank0通过；fixed routing CPU11项通过，GPU待结果。 |
+| P5a | PASS | 固定target兼容性mapping已完成。 |
+| P5b | TODO | 旧版完整测量/RCA后迁移。 |
+| P6B | TODO | Qwen准确性、overlap和迁移后fullfake未验收。 |
+| P6A | TODO | B后确定资源并验证fullmodel。 |
+| P7 | TODO | Skill与English archive待迁移实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** isolated d4b0fbb至当前准备｜**当前前沿：** P3/P4原矩阵与TP2修正fit。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 修正回归和native runner直接用于必需的Qwen case；复用现有capture/summary。 |
+| D2 细节反复重试 | CLEAR | TP2先确定复现与三种假设，再以shape/dispatch/gradient验证一次修正。 |
+| D3 支线问题修补 | CLEAR | replay和TP2均阻塞P3/P4；没有追查无关模型。 |
+| D4 可并行任务停滞 | CLEAR | Dense正式矩阵与单卡TP2fit并行；8GPU native受总资源上限约束，CPU准备已完成。 |
+| D5 超范围镀金 | CLEAR | 没有新核心schema或迁移前扩展能力。 |
+| D6 分析空转 | CLEAR | 已取得完整Dense修正实测，TP2代码已提交并启动GPU回归。 |
+| D7 路线违背 | CLEAR | 主测量源码冻结，保持B先A后与固定target。 |
+
+**文档检查：** S5：隔离顶部仍保存早期2/48状态，已更新实际8/48和修正结果；S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新隔离进度并继续已批准前沿。
+
+**文档更新（先执行）：**
+1. progress.md当前状态：记录完整Dense修正、当前baseline进度和TP2GPU提交（已执行，无范围变更）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 检查已提交TP2fit → 完成标志：rank0/7每个两步都完整且optimizer成功。
+2. 保持原矩阵和analysis/simulator接续 → 完成标志：逐rank/phase5%及逐sample10%可判定。
+3. GPU释放后运行Qwen8GPU native controls和工作身份capture；矩阵停止读源码后合并分支。
+
+## 4. 最值得关注的 3 点
+
+1. 修正后GPU work接近native，普通CMD elapsed的剩余差异仍未解决。
+2. TP2fixed routing漏gather已在原方法体定位；CPU不替代实际GPUfit。
+3. Qwen身份、完整精度、overlap、迁移和最终skill均未完成，不能用准备报告代替验收。
