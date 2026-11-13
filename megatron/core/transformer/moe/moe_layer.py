@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 import torch
 
 from megatron.core import parallel_state
+from megatron.core.tensor_parallel import gather_from_sequence_parallel_region
 from megatron.core.transformer.mlp import MLPSubmodules
 from megatron.core.transformer.module import MegatronModule
 from megatron.core.transformer.moe.experts import GroupedMLP, SequentialMLP
@@ -170,6 +171,10 @@ class MoELayer(BaseMoELayer):
             logits = self.router.gating(hidden_states)
             logits = logits.view(-1, self.config.num_moe_experts)
             logits = self.router.apply_z_loss(logits)
+            tp_size = (self.config.fake_tp if self.config.is_scaling_mode
+                       else self.config.tensor_model_parallel_size)
+            if tp_size > 1 and self.config.moe_token_dispatcher_type == "alltoall":
+                logits = gather_from_sequence_parallel_region(logits)
 
             indices = pre_fixed_routing_results[exp_rank]['indices']
             indices = indices.to(device=logits.device, non_blocking=True)
