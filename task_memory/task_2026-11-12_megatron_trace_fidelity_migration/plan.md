@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Isolated the measured TE sequence-parallel correction while the Dense baseline and Qwen audit retain their sources. |
 | 2026-11-13 | Isolated the evidence-backed replay timer correction so the running baseline matrix keeps its original source. |
 | 2026-11-12 | Established the interview phase and a provisional execution sequence. |
 | 2026-11-12 | Marked the three-way measurement reference as accepted; migration target remains the next interview decision. |
@@ -36,6 +37,8 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |
 
 ## Dependencies
+
+P4 TE sequence-parallel role: `trace-fidelity-te-sequence-parallel` starts at406a82c and owns the demonstrated TE internal gather/reduce-scatter work mismatch. The Dense baseline remains on the primary branch; the16-rank Qwen audit remains on `trace-fidelity-replay-timing`. Both running sources stay frozen. Merge this correction and its task records into the replay branch after its audit finishes, and consolidate both into the final branch after Dense stops reading source. This is the existing P3/P4 cause/correction loop, without changing core interfaces, trace formats, resources or acceptance.
 
 P4 replay-timing worktree role: implement and verify exclusion of explicitly marked experiment replay in `trace-fidelity-replay-timing`. The active matrix remains in `trace-fidelity-megatron-upgrade`. The isolated timer regression and CPU controls can complete now; merging code and task records into the final branch waits until the baseline capture subprocesses finish reading their frozen source. Full-model correction validation, normal launch-gap diagnosis and P5b remain pending under the dependencies below.
 

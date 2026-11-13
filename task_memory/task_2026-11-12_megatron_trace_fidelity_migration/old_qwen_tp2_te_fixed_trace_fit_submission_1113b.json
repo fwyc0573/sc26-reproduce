@@ -1,0 +1,121 @@
+{
+  "scope": "Qwen fake first/last-rank complete-step runtime fit; not native work or accuracy qualification.",
+  "gpu": 1,
+  "total_task_gpus_during_fit": 2,
+  "cpu": 16,
+  "mem_gb": 128,
+  "charged_group": "codesign",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-c",
+    "import os,sys; assert os.environ['NODE_NAME'] != 'gpu-h800-0301.host.platform.shaipower.com', 'Concurrent baseline uses this node'; os.execv(sys.argv[1],sys.argv[1:])",
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/tests/integration/megatron_fidelity/run_old_qwen_fit.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_te_trace_fit_commands_1113.json",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_tp2_te_fixed_trace_fit_1113b.json",
+    "--ranks",
+    "0",
+    "7",
+    "--cases",
+    "tensor_parallel",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10"
+  ],
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/megatron/profiler/cmd.py": "35527a8b440f2329f2302c155277116fe3d4b4383d714e5a4c91bf44be2c1ebf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/megatron/core/transformer/moe/moe_layer.py": "36ccb3e940cca514bb0728f90840f75e717aba464f384eaab552543ba2027c10",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/megatron/profiler/utils.py": "2303e2cba8c8d07cd6c8243cf97e43cba8e69a74ae2425ab904f18fad55b9806",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/tests/integration/megatron_fidelity/run_old_qwen_fit.py": "33d3f52c982bff0f416df7d2fd00016840c54466a0d25c2ff71d2107fe2b93fc",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/megatron/core/transformer/custom_layers/transformer_engine.py": "5ddf6dd28942569715f3ca4a01a38f408be8ccd93b81a9caed36229a38261a5f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/megatron/core/tensor_parallel/mappings.py": "3bf8bd60b76761af461761a247316bf70098088955785428bf2a7be92bf1a7ee",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/megatron/core/models/common/embeddings/rotary_pos_embedding.py": "42c5c5a14704ed091c590b9c904769f6366a05f1b37dbb85fcc628c9f498ddde"
+  },
+  "original_job_phase": "Running",
+  "name": "exp-1113-134352-078567",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel"
+    },
+    "replicas": [
+      {
+        "name": "exp-1113-134352-078567-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T05:44:02Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T05:49:03Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T05:49:03Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T05:43:54Z"
+            }
+          ],
+          "hostIP": "10.191.6.31",
+          "podIP": "10.191.6.31",
+          "podIPs": [
+            {
+              "ip": "10.191.6.31"
+            }
+          ],
+          "startTime": "2026-11-13T05:44:02Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-13T05:48:17Z",
+                  "finishedAt": "2026-11-13T05:49:02Z",
+                  "containerID": "containerd://d5c0993f858d0e571a8e8a4b839fa83c50f9dcb43c466bf65bd603f321440ab2"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://d5c0993f858d0e571a8e8a4b839fa83c50f9dcb43c466bf65bd603f321440ab2",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0018.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-13T05:49:04Z"
+        }
+      }
+    ]
+  }
+}
