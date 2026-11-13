@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified the completed backward-only native job and prepared a one-GPU strict fake continuation with matched scheduler and input provenance. |
 | 2026-11-13 | Recorded actual TP/backward branch milestones and the next matched deterministic native/fake work audit. |
 | 2026-11-13 | Updated completed reader freezes and recorded independent native Nsight capture before the serial EP GPU probe. |
 | 2026-11-13 | Recorded completed output-shape audit and removed its expired runtime freeze; values/timing remain P3/P4. |
@@ -155,3 +156,5 @@ P3/P4 reader update,2026-11-13: original native analyzer endedSucceeded with all
 
 
 P4 control scope correction,2026-11-13: the initial global deterministic native admission was intentionally stopped, without a native work result, because reachable forward histc is documented as incompatible. Its source/stop receipt remains intact. The successor enables deterministic algorithms only inside the existing actual native/fake backward observer, records each mode and restores the prior state. All five CPU scope/failure checks passed. The whole task still requires complete state, formal timing, migration, B, A and final skills; this two-step work reference does not satisfy those criteria.
+
+P4 deterministic native milestone,2026-11-13: exp-1113-213051-270158/owner28344 endedSucceeded/exit0, all12hashes verified and released. All8ranks have two complete steps with8F/8B/onefinalization/oneoptimizer and successful updates. CPU operand validation1113u is submitted after its prerequisite dry-run; retain its8-filefreeze until terminal/hash checks. The existing strict expert probe now uses the actual native step window/mode and input provenance and can select rank0 on oneH800. Its six CPU command checks pass; actual fake/state/timing remains pending.

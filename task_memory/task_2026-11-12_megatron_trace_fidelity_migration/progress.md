@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified the completed backward-only native job and prepared a one-GPU strict fake continuation with matched scheduler and input provenance. |
 | 2026-11-13 | Verified the completed H800 TP primitive and kept the five-file native reanalysis freeze active. |
 | 2026-11-13 | Qualified the corrected single-rank observation launcher and original-error preservation. |
 | 2026-11-13 | Verified native BF16 permutation backward numerical variability on1H800 and released6 unchanged source files. |
@@ -3361,3 +3362,58 @@ P4 global-mode admission correction,2026-11-13: exp-1113-212126-972725 intention
 
 
 P4 successor submitted,2026-11-13: exp-1113-213051-270158/owner28344/source77002d4,8H800/64CPU/256GB/codesign/exactcompanyimage/currentlocalNFS;12filesfrozen. Latest personalinspectionStarting; business/device/terminalresults pending. Existingaffectedregressions16PASS3.19s/Python3.10.6Torch2.1.0+cu121,oneTypedStoragewarning. CPUreplay/expertpreparation scripts1113u prepared but notsubmitted; they require completednativebusiness/Succeeded/freezeReleased and validate128pipeline tensors/384step0expertboundaries before futurefakeallocation. Current task remainsP3/P4 in-progress, migration/formalB/A/skills pending.
+
+
+P4 matched deterministic native milestone,2026-11-13: exp-1113-213051-270158/owner28344exit0, Succeeded/container0/restart0/node0571/exactimage/currentlocalNFS. All12hashesverified/released. Nativebusinesscomplete:16rank-steps,8F/8B/onefinalization/oneoptimizer each, allupdates/normsqualified,768MoEboundaries. Forwarddefault/backwarddeterministic ischeckedinsideactualcalls. No fake/state/timing claim. CPU1113u launcher prerequisite/dry-runpassed and submitted with0GPU/8CPU/32GB;8filesfrozen. Existingexpertprobe gains actualnativewindow/mode/provenance andselectedrankdeviceassignment; sixhostcommandchecksPASS, includingrank7ononeGPUandstaleinputrefusal. Reason: avoid mismatched2vs15scheduler and isolatefirstgradientcausality with1H800. Fullstate/formalaccuracy/migration/B/A/skills remainpending.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原source与隔离worktrees保留。 |
+| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%保持。 |
+| P3 | TODO | Native oracle完整；matchedfake、unperturbedstep未验。 |
+| P4 | TODO | 两步native backward-only reference已成功；CPU operands和fake/state待验。 |
+| P5a | PASS | Target compatibility mapping已记录。 |
+| P5b | TODO | Old-source fidelity仍未完成。 |
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
+| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
+| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 26a1c01接续至native backward-only终态消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 修改existingprobe只为匹配实际2-step native scheduler和1GPUfirstboundary；六项CPU检查已停止。 |
+| D2 细节反复重试 | CLEAR | 消费预记录expert-accumulation假设的matchednative control；没有重复提交或重新试defaultfullmodel。 |
+| D3 支线问题修补 | CLEAR | Starting状态读取修正仅保证正确消费当前job，未改变business行为。 |
+| D4 可并行任务停滞 | CLEAR | Native8卡终态后CPUinputs已提交；fake必须等待READY，遵守8卡总上限。 |
+| D5 超范围镀金 | CLEAR | 未改core接口、equality、measurement标准或scope。 |
+| D6 分析空转 | CLEAR | Native16完整rank-steps、真实container/owner终态与12hashes已形成交付。 |
+| D7 路线违背 | CLEAR | 两侧matchedmode、coarseops、strict、B-before-A均保留。 |
+
+**文档检查：** S1–S6未发现明显缺陷；plan已记录native终态、CPU8filefreeze与1GPUroute。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费CPUexp-1113-214259-617821/owner83289 → 完成标志：128pipeline tensors、384expert boundaries、8rankactualmodes、business/terminal/hashes核验。
+2. P4：1H800rank0strictfake，matchingnative2-step scheduler/backwardmode → 完成标志：原firstbackward与后续完整传播有exact结果；DP/state残差保留。
+3. P3/P4：完善全部work/state与formal5%/10%、profilerperturbation；随后migration、B、A、skill。
+
+## 4. 最值得关注的 3 点
+
+1. Nativebackward-only control已成功，16rank-steps与所有optimizerupdates完整；不是formal timing pass。
+2. CPU输入仍在验证，8-filefreeze需保留；fake不得提前配置旧inputs替代。
+3. Strictfake使用真实2-step scheduler和相同backwardmode，先用1H800验证rank0；完整DP/TP/state和最终范围仍未完成。

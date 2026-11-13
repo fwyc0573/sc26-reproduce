@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,8 @@ from compare_qwen_work_audits import compare_rank
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-command-report", type=Path, required=True)
+    parser.add_argument("--native-work-report", type=Path, required=True)
+    parser.add_argument("--ranks", type=int, nargs="+")
     parser.add_argument("--native-pipeline-ready", type=Path, required=True)
     parser.add_argument("--native-expert-ready", type=Path, required=True)
     parser.add_argument("--native-expert-audit-directory", type=Path, required=True)
@@ -26,14 +29,30 @@ def main():
     scripts = Path(__file__).resolve().parent
     native = json.loads(options.native_command_report.read_text())
     case = next(row for row in native["cases"] if row["case"] == "expert_replicas")
-    ranks = list(range(case["world_size"]))
+    native_work = json.loads(options.native_work_report.read_text())
+    native_case = next(row for row in native_work["commands"] if row["case"] == case["case"])
+    if not native_work["execution_completed"] or native_case["world_size"] != case["world_size"]:
+        raise ValueError("The native work report must cover the selected topology completely")
+    ranks = list(range(case["world_size"])) if options.ranks is None else options.ranks
+    if len(set(ranks)) != len(ranks) or any(rank < 0 or rank >= case["world_size"] for rank in ranks):
+        parser.error("ranks must be unique members of the native topology")
+    deterministic = native_work["deterministic_backward"]
+    expected_audits = {rank: options.native_expert_audit_directory / ("rank" + str(rank) + ".json")
+                       for rank in range(case["world_size"])}
+    actual_audits = {row["rank"]: Path(row["raw_audit"]) for row in native_case["ranks"]}
+    if actual_audits != expected_audits:
+        raise ValueError("Expert audit operands do not belong to the selected native work report")
+    pipeline = json.loads(options.native_pipeline_ready.read_text())
+    if pipeline["native_work_sha256"] != hashlib.sha256(options.native_work_report.read_bytes()).hexdigest():
+        raise ValueError("Pipeline readiness belongs to a different native work report")
     fit = json.loads(subprocess.check_output([
         sys.executable, str(scripts / "run_old_qwen_fit.py"),
         "--native-command-report", str(options.native_command_report),
         "--native-pipeline-ready", str(options.native_pipeline_ready),
         "--cloud-directory", str(cloud), "--local-report", str(options.local_report),
         "--cases", "expert_replicas", "--ranks", *[str(rank) for rank in ranks],
-        "--warmup-steps", "5", "--measured-steps", "10", "--audit-work", "--dry-run"], text=True))
+        "--warmup-steps", str(native_work["warmup_steps"]),
+        "--measured-steps", str(native_work["measured_steps"]), "--audit-work", "--dry-run"], text=True))
     for row in fit["commands"]:
         command = row["command"]
         entry = command.index(str(scripts / "audit_old_dense_work.py"))
@@ -43,13 +62,19 @@ def main():
             command[command.index(flag) + 1] = value
         command.extend(["--native-expert-audit-directory", str(options.native_expert_audit_directory),
                         "--native-expert-ready", str(options.native_expert_ready)])
+        if deterministic:
+            command.append("--deterministic-backward")
+        for flag in ("--train-iters", "--lr-decay-iters"):
+            if command[command.index(flag) + 1] != native_case["command"][native_case["command"].index(flag) + 1]:
+                raise ValueError("Fake and native scheduler configuration differs: " + flag)
     report = {"scope": "First complete-step EP receive diagnostic only; 5/10/3 timing, TP2 and DP state remain unqualified.",
-              "python": sys.version, "commands": fit["commands"], "ranks": []}
+              "python": sys.version, "commands": fit["commands"], "ranks": [],
+              "native_work_report": str(options.native_work_report), "deterministic_backward": deterministic}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
     ready = json.loads(options.native_expert_ready.read_text())
-    if not ready["passed"] or {row["rank"] for row in ready["boundaries"]} != set(ranks):
+    if not ready["passed"] or not set(ranks) <= {row["rank"] for row in ready["boundaries"]}:
         raise ValueError("Native expert receive inputs must pass the CPU assembly checks before GPU execution")
     cloud.mkdir(parents=True, exist_ok=False)
     report["nvidia_smi"] = subprocess.check_output(["nvidia-smi", "-L"], text=True)
@@ -64,8 +89,8 @@ def main():
         (cloud / "expert_receive_probe.json").write_text(text)
         options.local_report.write_text(text)
 
-    def run(row):
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=devices[row["rank"]], OMP_NUM_THREADS="1",
+    def run(row, device):
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=device, OMP_NUM_THREADS="1",
                    CUDA_DEVICE_MAX_CONNECTIONS="1")
         env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
         with (cloud / (row["tag"] + ".log")).open("x") as log:
@@ -73,7 +98,7 @@ def main():
 
     save()
     with ThreadPoolExecutor(max_workers=len(devices)) as executor:
-        futures = [executor.submit(run, row) for row in report["commands"]]
+        futures = [executor.submit(run, row, device) for row, device in zip(report["commands"], devices)]
         for row, future in zip(report["commands"], futures):
             row["returncode"] = future.result()
             directory = cloud / row["tag"]
@@ -86,9 +111,11 @@ def main():
             if audit_path.exists():
                 fake = json.loads(audit_path.read_text())
                 native = json.loads((options.native_expert_audit_directory / ("rank" + str(row["rank"]) + ".json")).read_text())
-                result["successful_step"] = (fake.get("execution_completed") and len(fake["steps"]) == 1
+                result["successful_step"] = (fake.get("execution_completed")
+                    and fake["deterministic_backward"] == deterministic and len(fake["steps"]) == 1
                     and all(step["forward_count"] == step["backward_count"] == case["microbatches"]
                             and step["finalization_count"] == step["optimizer_count"] == 1
+                            and step["backward_deterministic_modes"] == [deterministic] * case["microbatches"]
                             and step["optimizer"]["update_successful"] and step["optimizer"]["grad_norm_finite"]
                             for step in fake["steps"]))
                 result["audit"] = str(audit_path)
