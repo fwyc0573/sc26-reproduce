@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified native BF16 permutation backward numerical variability on1H800 and released6 unchanged source files. |
 | 2026-11-13 | Consumed corrected EP refusal and released28 unchanged source files; auxiliary scale is required but not sufficient. |
 | 2026-11-13 | Consumed original EP refusal, released its source freeze, and CPU-verified native auxiliary gradient normalization. |
 | 2026-11-13 | Qualified both unchanged native off cases across three repetitions; released all 15 source freezes and retained observed step spread. |
@@ -2999,3 +3000,6 @@ P4 corrected EP consumption,2026-11-13: personal creator, local NFS, company ima
 
 
 P4 minimized permutation preflight,2026-11-13: probe_qwen_permutation_backward.py executes the actual production permute and the exact native backward_dispatch assembled receive; selected native rank0/layer5/microbatch0. It repeats identical BF16 operands with default and deterministic algorithms, without modifying core execution or equality. Source-identical native/fake permutation uses repeated top-k token indices. Local CPU Python3.10.6/Torch2.1.0+cu121 invokes the actual AST function: default/deterministic3 repeats pass exact expected gradients; Python3.9 grammar and diff checks pass. This is CPU harness qualification, not CUDA repeatability evidence. GPU experiment requests1H800,20repeats per mode,6source/input files frozen; full native snapshot readiness already passed384 boundaries/1152 exact checks. Competing hypotheses: (1)duplicate-index gradient accumulation repeatability, (2)fixed-router score/aux gradient, (3)other attention/residual backward. Default repeat mismatch with deterministic equality supports(1); all modes exact would leave(2)/(3)open. No threshold or full-model retry is changed.
+
+
+P4 native permutation repeatability result,2026-11-13: exp-1113-203046-323769 Succeeded/exit0/restart0/node0346; owner95625 exit0, creator/image/local NFS/nvidia-smi and all6 source/input hashes unchanged, freeze released. Actual native rank0/layer5/microbatch0 input256x1024BF16 and assembled permutation gradient1024x1024BF16, topk4. Default20repeats are not bitwise identical: up to8919/262144 elements differ and max absolute2.9802322387695312e-08. Deterministic20repeats all exact, max0. Mode first-result difference1843elements/max2.9802322387695312e-08. This demonstrates actual same-operand numerical variability at production permutation backward, not complete-model cause or a timing defect. Existing full-model residual is larger; no tolerance relaxation. Next single-rank retained gradient observation will compare native/fake layer5 score/expert/input gradients before the existing layer4 strict refusal, distinguishing router and duplicate-index accumulation. Native analyzer remains independently active with4-file freeze.

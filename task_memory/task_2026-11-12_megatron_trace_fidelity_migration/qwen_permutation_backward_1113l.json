@@ -1,0 +1,242 @@
+{
+  "scope": "Production permutation backward repeatability only; no model, state or timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "cuda": "12.1",
+  "device": "NVIDIA H800",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-1c37940d-5e71-90a1-fe42-ae624ec39abb)\n",
+  "rank": 0,
+  "members": [
+    0,
+    1
+  ],
+  "layer": "0.decoder.layers.5.mlp",
+  "microbatch": 0,
+  "native_step": 0,
+  "token_shape": [
+    256,
+    1024
+  ],
+  "gradient_shape": [
+    1024,
+    1024
+  ],
+  "dtype": "torch.bfloat16",
+  "topk": 4,
+  "native_ready": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_exchanges_1113f.json",
+  "native_ready_sha256": "6842630fb3f91d9f57194fcd58c234be86dfb86fe36c0fbd972fb03b5c65b729",
+  "permute_source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/moe/moe_utils.py",
+  "permute_source_sha256": "21b63dfc20080c1aa35845c76acb6eb339e4326763c7525e21955863d69cdb7f",
+  "modes": [
+    {
+      "deterministic": false,
+      "repetitions": 20,
+      "all_exact": false,
+      "comparisons": [
+        {
+          "exact": false,
+          "different_elements": 6083,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7455,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7563,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7940,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8919,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7498,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8367,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8748,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7972,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8702,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8677,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8564,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7808,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8828,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7917,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7933,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 7764,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8698,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "exact": false,
+          "different_elements": 8203,
+          "max_absolute_difference": 2.9802322387695312e-08
+        }
+      ]
+    },
+    {
+      "deterministic": true,
+      "repetitions": 20,
+      "all_exact": true,
+      "comparisons": [
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        },
+        {
+          "exact": true,
+          "different_elements": 0,
+          "max_absolute_difference": 0.0
+        }
+      ]
+    }
+  ],
+  "mode_difference": {
+    "exact": false,
+    "different_elements": 1843,
+    "max_absolute_difference": 2.9802322387695312e-08
+  },
+  "execution_completed": true
+}

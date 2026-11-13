@@ -1,0 +1,130 @@
+{
+  "created_at": "2026-11-13T12:30:39.709244+00:00",
+  "scope": "Native rank0/layer5/microbatch0 BF16 permutation backward repeatability only.",
+  "gpu": 1,
+  "cpu": 8,
+  "mem_gb": 32,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/probe_qwen_permutation_backward.py",
+    "--native-expert-audit-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit",
+    "--native-expert-ready",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_exchanges_1113f.json",
+    "--rank",
+    "0",
+    "--layer",
+    "0.decoder.layers.5.mlp",
+    "--microbatch",
+    "0",
+    "--repetitions",
+    "20",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_permutation_backward_1113l",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_permutation_backward_1113l.json"
+  ],
+  "prediction": "Default repeated index_select backward may differ with identical native gradient; deterministic repeated output should be identical if duplicate-index accumulation is the cause. No whole-model equality or timing claim.",
+  "source_commit": "3c9372eac148cadf9640973ed1f8c2da50b1191a",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/probe_qwen_permutation_backward.py": "1aaf988abe8ede11d92a0da81ec4546c8b7875e3197b57cdba8f635c9c7714f6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/qwen_expert_replay.py": "be8a6cddb82f3b95d0b058618128fc1c008181e68638cf67edf94a28266c1bb1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/audit_old_dense_work.py": "cdb6133fd3472083eb09553387cac914f0c85cccfdc88cb51c374a566d6cb45d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/moe/moe_utils.py": "21b63dfc20080c1aa35845c76acb6eb339e4326763c7525e21955863d69cdb7f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_exchanges_1113f.json": "6842630fb3f91d9f57194fcd58c234be86dfb86fe36c0fbd972fb03b5c65b729"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "previous_gpu": {
+    "name": "exp-1113-202234-211908",
+    "phase": "Failed"
+  },
+  "prior_native_ready": "qwen_expert_exchanges_1113f.json",
+  "name": "exp-1113-203046-323769",
+  "phase": "permutation_backward_ended",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1113-203046-323769-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:31:40Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:31:56Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:31:56Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:31:40Z"
+            }
+          ],
+          "hostIP": "10.191.0.67",
+          "podIP": "10.191.0.67",
+          "podIPs": [
+            {
+              "ip": "10.191.0.67"
+            }
+          ],
+          "startTime": "2026-11-13T12:31:40Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-13T12:31:43Z",
+                  "finishedAt": "2026-11-13T12:31:55Z",
+                  "containerID": "containerd://16a417ee16cb49c00a3ded3a6ef6878ce79284d38edbf94f62263698c14e9d31"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://16a417ee16cb49c00a3ded3a6ef6878ce79284d38edbf94f62263698c14e9d31",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0346.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-13T12:32:12Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "launcher": {
+    "session": 95625,
+    "exit_code": 0
+  },
+  "freeze_released": true
+}
