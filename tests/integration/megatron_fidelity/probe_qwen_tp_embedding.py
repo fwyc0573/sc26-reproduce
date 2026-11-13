@@ -1,6 +1,7 @@
 """Verify the actual TP2 embedding reduction and strict peer-operand replay."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,11 @@ def main():
     parser.add_argument("--worker-mode", choices=("native", "fake"))
     parser.add_argument("--logical-rank", type=int)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--native-directory", type=Path)
+    parser.add_argument("--native-ready", type=Path)
     options = parser.parse_args()
+    if (options.native_directory is None) != (options.native_ready is None):
+        parser.error("Existing native operands require their CPU qualification report")
     configuration = json.loads(options.configuration.read_text())
     dimensions = configuration["dimensions"]
     tp = dimensions["tp"]
@@ -27,17 +32,33 @@ def main():
         raise ValueError("This diagnostic requires the recorded Qwen TP2 vocabulary and batch")
     output = options.output_directory.resolve()
     output.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    native_directory = output if options.native_directory is None else options.native_directory.resolve()
+    native_directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.native_ready is not None:
+        ready = json.loads(options.native_ready.read_text())
+        if (not ready["passed"] or ready["native_directory"] != str(native_directory)
+                or ready["configuration_sha256"] != hashlib.sha256(options.configuration.read_bytes()).hexdigest()):
+            raise ValueError("Native operands are not qualified for this configuration")
+        if not options.dry_run:
+            for name, expected in ready["files"].items():
+                if hashlib.sha256((native_directory / name).read_bytes()).hexdigest() != expected:
+                    raise ValueError("Native operand or metadata changed since CPU qualification: " + name)
     if options.worker_mode is None:
         commands = []
         common = [str(Path(__file__).resolve()), "--configuration", str(options.configuration.resolve()),
                   "--output-directory", str(output), "--local-report", str(options.local_report.resolve())]
-        commands.append({"mode": "native", "command": [sys.executable, "-m", "torch.distributed.run",
-                         "--standalone", "--nproc-per-node", str(tp), *common, "--worker-mode", "native"]})
+        if options.native_ready is None:
+            commands.append({"mode": "native", "command": [sys.executable, "-m", "torch.distributed.run",
+                             "--standalone", "--nproc-per-node", str(tp), *common, "--worker-mode", "native"]})
+        else:
+            common.extend(["--native-directory", str(native_directory), "--native-ready", str(options.native_ready.resolve())])
         for rank in range(tp):
             commands.append({"mode": "fake", "rank": rank, "command": [sys.executable, "-u", *common,
                              "--worker-mode", "fake", "--logical-rank", str(rank)]})
         report = {"scope": "Isolated TP2 embedding with explicit synthetic token profiles; no full-model or timing pass.",
-                  "configuration": configuration, "commands": commands}
+                  "configuration": configuration, "commands": commands,
+                  "native_directory": str(native_directory),
+                  "native_ready": None if options.native_ready is None else str(options.native_ready.resolve())}
         if options.dry_run:
             print(json.dumps(report, indent=2))
             return 0
@@ -56,7 +77,7 @@ def main():
         report["ranks"] = []
         if report["execution_completed"]:
             for rank in range(tp):
-                native = json.loads((output / ("native_rank" + str(rank) + ".json")).read_text())
+                native = json.loads((native_directory / ("native_rank" + str(rank) + ".json")).read_text())
                 fake = json.loads((output / ("fake_rank" + str(rank) + ".json")).read_text())
                 exact = native["weight_identity"] == fake["weight_identity"]
                 exact = exact and [row["name"] for row in native["profiles"]] == ["lower_vocab", "both_vocab_shards"]
@@ -117,7 +138,7 @@ def main():
     original_reduce = torch.distributed.all_reduce
     original_wrapper = profiler.reduce_wrapper
     capture = DenseReductionCapture(output / "operands", rank, 0) if not fake else None
-    replay = DenseReductionReplay(output / "operands", rank, 0) if fake else None
+    replay = DenseReductionReplay(native_directory / "operands", rank, 0) if fake else None
 
     def native_reduce(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
         if group is not parallel_state.get_tensor_model_parallel_group() or async_op:

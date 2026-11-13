@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Isolated the physical-guard correction and qualified original native inputs for a one-GPU replay; formal readers remain separate. |
 | 2026-11-14 | Consumed the failed TP2 probe; native operands qualify the next minimal isolated-source correction while Dense remains frozen. |
 | 2026-11-14 | Prepared corrected formal analysis and queued the source-bound TP2 embedding diagnostic; both source readers remain frozen. |
 | 2026-11-13 | Consumed all eight Qwen ranks with two exact state steps; released 40 hashes while retaining the independent Dense formal reader. |
@@ -180,3 +181,6 @@ P3/P4 next reader, 2026-11-14: unique TP2 embedding probe exp-1114-000233-262573
 
 
 P4 TP2 reader outcome,2026-11-14: exp-1114-000233-262573 endedFailed/containerexit1/restart0/owner95121exit1 onnode0401. Native2-rank capture completed; fake rank0 skipped both logical reductions and failedcompleteconsumption; fake rank1notrun. All280hashesunchanged; thisreaderreleased, Dense276remainfrozen. Real autogradCPUentry reproduces3failures/7passes. Nextremove outerphysicalsingleton guard bydelegating toexistinglogical_reduce innewisolatedcheckout; reuseactualnativeoperandsafterCPUqualification and runbothlogicalranks ononeH800. NofullTP2/state/timingPASS. Denseowner65086continues; formalanalysiswaitsfortheoriginaluniquejob.
+
+
+P4 isolatedsource,2026-11-14: branchtrace-fidelity-tp-embedding atworktree/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding owns theouterphysicalguardremoval,30affectedCPUPASSand4exactnative-outputCPUchecks. OriginalDense exp-1113-233310-179776/owner65086 continues toreadoutput-shapes checkout with276frozenhashes; do not mergecorecode into itwhileactive. Native1113aqcaptureisreusedafter8filehashqualification; preparedoneH800fake0/1successor waitsforactualCPU/SDKpreflight, thenactualplacement/business/owner/container/hashconsumption. Consolidatecorrectionandrecordsafterreadersend. FullTP2backward/state/default/formaltiming remainsP4.

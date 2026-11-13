@@ -338,9 +338,6 @@ class _ReduceFromModelParallelRegion(torch.autograd.Function):
     def forward(ctx, input_, func='embedding_fwd'):
         nvtx.range_push("row_g_fwd")
         try:
-            if get_tensor_model_parallel_world_size() == 1:
-                return input_
-            # "embedding_fwd"
             return _reduce(input_, func=func)
         finally:
             nvtx.range_pop()

@@ -1,0 +1,76 @@
+{
+  "scope": "Actual native embedding operands and input-only CPU reconstruction; no CUDA or timing pass.",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "torch": "2.1.0+cu121",
+  "configuration_sha256": "089cfdd7607dc1f82a9204d64afad0e8cf4c9cb26873f81edae3f1cd21317a64",
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp_embedding_1113aq",
+  "files": {
+    "native_rank0.json": "a1590c8fba27979fcebbe9c7914e16dab4993de1a26242e7d87f382f1f6a5f03",
+    "operands/rank0/step0/collectives.json": "5dd598308e580d902bf5d147b6ecc9062dd6174214e89e3150d8987e96e3c654",
+    "operands/rank0/step0/collective0.pt": "2bc708f67725d74ca990271b705231d55da16c2ce4c23d7b6361ae7b1e0ee160",
+    "operands/rank0/step0/collective1.pt": "4f8eabf0b5c9e6024b9bd1d9035f604741081f7bedfa1b571c3f136309ae4998",
+    "native_rank1.json": "ae22bda70a3dfbd39b30bb99832a0f2e3cd9fed99824f7e25381450f8dacba8f",
+    "operands/rank1/step0/collectives.json": "1b2dd5f33f69f2deb9df1850a44f2c4dce648bd33287538c620df48da8daf5b6",
+    "operands/rank1/step0/collective0.pt": "6bc67c2a0f54271b819056ebd4aeb52e1185bc6e8be4202528102b2d528ff417",
+    "operands/rank1/step0/collective1.pt": "e1cb0c756758b2bc597661ed44416f88a3200aeb5a61f4fe088d55469a0dae6d"
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "profiles": [
+        "lower_vocab",
+        "both_vocab_shards"
+      ],
+      "collectives": 2,
+      "weight_identity": {
+        "shape": [
+          24704,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "sha256": "199ab231d044cb2a0707225860ad9ba709d913a9a685ba924638658f4e6eb1fe",
+        "raw_sha256": "199ab231d044cb2a0707225860ad9ba709d913a9a685ba924638658f4e6eb1fe"
+      }
+    },
+    {
+      "rank": 1,
+      "profiles": [
+        "lower_vocab",
+        "both_vocab_shards"
+      ],
+      "collectives": 2,
+      "weight_identity": {
+        "shape": [
+          24704,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "sha256": "6aacca84f257ef4690c49a99291abd3e330333b82a4475db7df20ddfbd0395ff",
+        "raw_sha256": "6aacca84f257ef4690c49a99291abd3e330333b82a4475db7df20ddfbd0395ff"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "rank": 0,
+      "profile": "lower_vocab",
+      "output_exact": true
+    },
+    {
+      "rank": 1,
+      "profile": "lower_vocab",
+      "output_exact": true
+    },
+    {
+      "rank": 0,
+      "profile": "both_vocab_shards",
+      "output_exact": true
+    },
+    {
+      "rank": 1,
+      "profile": "both_vocab_shards",
+      "output_exact": true
+    }
+  ],
+  "passed": true
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Verified the isolated logical-TP embedding dispatch correction and reused actual native operands on CPU. |
 | 2026-11-14 | Resumed both existing readers; identified the outer physical-TP singleton guard as the isolated embedding replay failure. |
 | 2026-11-14 | Prepared the isolated TP2 embedding SUM/replay diagnostic with actual native dimensions; Dense formal reader remains active. |
 | 2026-11-13 | Consumed successful all-rank Qwen two-step state and released its 40-file freeze; Dense formal reader remains active. |
@@ -4154,3 +4155,60 @@ P4 TP2 probe failure diagnosis, 2026-11-14: exp-1114-000233-262573 native two-ra
 
 
 P4 failure consumption milestone,2026-11-14: owner95121exit1 and platform/replicaFailed/containerexit1/restart0 verified.280hashesunchanged; originalprobe freeze released while Dense276remain. ActualCPUautograd entry reproduces3FAIL/7PASS5.08s; this now detects the physicalsingleton bypass. Failurecollectorobjects/live/historicalevents/incidentlogs/DeepScanPASS, bothauditsReadTimeout18s; actor/manualrequestUNKNOWN, noadditionalplatformretry. Next fix only outerguard onanisolatedsource and reusecompletednativeoperandsforoneH800verification. TheinitialfullTP2capturepreparation isdeferred untilthisembeddinggatepasses.
+
+
+P4 correctionCPUstep,2026-11-14: newworktreetrace-fidelity-tp-embedding basef5d3c40 separates the demonstrated outerguardfixfromDense'sfrozenoutput-shapessource. RemoveonlytheduplicatephysicalTP1returnanddelegateexistinglogical_reduce; expectedfakeTP2wrappercallsareverifiedbyactualautogradred3fail/7pass→green10pass4.41s. Affectedembedding+TEsequencechecks30PASS3.83s. Native1113aqtwo-rank/two-profileinput-onlyCPUreconstruction4/4exact;8filehashesbindexistingoperands. Existingprobeacceptsqualifiednativeinputs,soGPUverificationneedsoneH800fortwologicalrankswithoutnativeGPUrecapture. Python3.9grammar/commandplan/SDKserializerPASS. ActualGPUstillpending; preservefullP3/P4andmigration/B/A/skillsasunfinished.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline source 和各隔离 worktrees 已保留。 |
+| P2 | PASS | Fixed target、B-before-A、8H800 和标准不变。 |
+| P3 | TODO | Dense 正式矩阵继续 Running，2/72命令完成。 |
+| P4 | TODO | TP1两步state已通过；TP2外层guard已CPU修正，GPU待验。 |
+| P5a | PASS | Fixed target compatibility/runtime 已记录。 |
+| P5b | TODO | 按依赖等待必要capture corrections验证。 |
+| P6B | TODO | Accuracy、overlap/full fake未完成。 |
+| P6A | TODO | B之后验证，资源未确定。 |
+| P7 | TODO | Skills、archive/consolidation未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 359e9be 至f5d3c40和本次guard修正｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 原GPU拒绝证明旧CPU seam过浅；实际autograd回归和2MB原输入qualification直接验证当前P4原因。 |
+| D2 细节反复重试 | CLEAR | 唯一原probe失败后测试明确physicalguard假设；CPUred/green已经缩小原因，没有盲目重提。 |
+| D3 支线问题修补 | CLEAR | ConfigMap startup事件只记录，未修改平台；业务错误先于launcher cleanup。 |
+| D4 可并行任务停滞 | CLEAR | Dense正式矩阵与独立CPU修正并行；8卡native与Dense1卡受已批准总量冲突。 |
+| D5 超范围镀金 | CLEAR | 三行guard移除复用既有_reduce；native复用只服务实际失败后的oneGPU验证。 |
+| D6 分析空转 | CLEAR | 已得到actualautograd3FAIL→10PASS和4actualnative输出exact，下一步GPU验证。 |
+| D7 路线违背 | CLEAR | Dense276source未改，strict equality/5-10-3/5%/10%/scope保持。 |
+
+**文档检查：** S5 plan仍记录probeStarting，实际已Failed/ownerexit1/hash释放；已追加最终结果和隔离source责任。S1/S2/S3/S4/S6未发现新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：状态记录存在缺陷，已同步后继续。
+
+**文档更新（先执行）：**
+1. plan.md reader和worktree记录：同步失败终态、源冻结释放、native复用与isolatedcorrection（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：oneH800固定guard的fake0/1验证 → 完成标志：initialweights、profiles、strictSUM/output、owner/container/hash全部有结果。
+2. 并行：P3唯一Dense正式矩阵 ‖ P4上述GPU gate，节点隔离、total2≤8。
+3. Gate之后完整TP2collectives/backward/state/default/formaltiming → fixed-target迁移/B → A → skills/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. 实际autograd入口证实逻辑TP2被physicalTP1早退；修正复用现有_reduce。
+2. 原native输出4/4由输入SUM exact重建，可以复用并把下一次验证降为1GPU。
+3. Dense仍Running，完整TP2及formal compute/simulator与migration/B/A/skills尚未完成。
