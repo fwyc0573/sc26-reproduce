@@ -1,0 +1,59 @@
+{
+  "job": "exp-1114-015218-166448",
+  "owner_exit_code": 1,
+  "phase": "Failed",
+  "replica": "exp-1114-015218-166448-cfcd2084",
+  "node": "gpu-h800-0381.host.platform.shaipower.com",
+  "container": {
+    "exitCode": 1,
+    "reason": "Error",
+    "message": "user command: exit status 1",
+    "startedAt": "2026-11-13T17:56:25Z",
+    "finishedAt": "2026-11-13T17:56:36Z",
+    "containerID": "containerd://cd7071924e0458e8eba476625c89477baeac01e43b261109a603e1cf39994195"
+  },
+  "initiating_cause": "The new CPU entry imported megatron.profiler before megatron.core, triggering the existing circular import.",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114e.py\", line 28, in <module>\n    import megatron.profiler as profiler\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py\", line 7, in <module>\n    from .v1.communication_hooks import CommunicationHook, comm_hook\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/v1/communication_hooks.py\", line 9, in <module>\n    from megatron.core import parallel_state\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/__init__.py\", line 1, in <module>\n    import megatron.core.tensor_parallel\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/__init__.py\", line 3, in <module>\n    from .layers import (\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/layers.py\", line 22, in <module>\n    from megatron.profiler import trace_decorator\nImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler' (most likely due to a circular import) (/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py)\nExitCode= 1\n",
+  "source_hashes_unchanged": true,
+  "source_hash_count": 15,
+  "queries": {
+    "rjob-live-events": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/rjob-live-events.json"
+    },
+    "replica-live-events": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/replica-live-events.json"
+    },
+    "incident-logs": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/incident-logs.json"
+    },
+    "existing-deepscan": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/existing-deepscan.json"
+    },
+    "replica-historical-events": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/replica-historical-events.json"
+    },
+    "rjob-historical-events": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/rjob-historical-events.json"
+    },
+    "replica-audit": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/replica-audit.json"
+    },
+    "rjob-audit": {
+      "ok": true,
+      "file": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e/rjob-audit.json"
+    }
+  },
+  "query_limit": "Personal incident logs returned empty at collection time; exact-replica remote read-only logs supplied the traceback.",
+  "stop_actor": "UNKNOWN",
+  "manual_stop_reason": "UNKNOWN",
+  "manual_stop_requested_at": "UNKNOWN",
+  "launcher_cleanup_at": "2026-11-14T01:56:57+08:00",
+  "launcher_cleanup_role": "After the worker and platform failure; not the initiating cause."
+}

@@ -115,8 +115,8 @@ def replay_parallel_mappings(active, groups, replay_range):
     from unittest.mock import patch
 
     import torch
-    import megatron.profiler as profiler
     from megatron.core.tensor_parallel import layers, mappings
+    import megatron.profiler as profiler
 
     def replay_output(output, kind, input_, group_type="tp", last_dimension=False, in_place=False, **details):
         replay = active()

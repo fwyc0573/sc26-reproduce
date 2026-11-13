@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Consumed the company CPU entry failure; retained11passing tests and corrected its import order. |
 | 2026-11-14 | Verified the fake TP/EP call-site adapter on CPU and prepared the company-runtime prerequisite. |
 
 ## Scope and acceptance
@@ -50,3 +51,11 @@ Next: consume this company CPU prerequisite; then consume the existing native TP
 ## Experience draft check
 
 The existing repository skill reference now records the verified CPU function-binding and input-view findings with this report as evidence. `skill-creator/scripts/quick_validate.py skills/megatron-capture-migration` and every local Markdown reference target pass. No global installation or final migration-skill completion is claimed.
+
+## First company result and import-order correction
+
+Job`exp-1114-015218-166448` is **FAIL** overall, with owner/containerexit1 and restart0. Worker01:56:25–01:56:36HKT on2026-11-14. Its11new tests **PASS in2.10s**; the separate real-module entry then failed on `ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler'`. The entry imported profiler first, reaching profiler->communication_hooks->core->layers->profiler before initialization finished. Existing successful model entries load core first. The adapter and new CPU entry now use that order; no package/environment or production Megatron code changed.
+
+All15source hashes are unchanged and that reader is released after consuming owner1, platformFailed and containerexit1. Selected evidence: `qwen_parallel_mapping_failure_1114e.json`. Failure collector: `/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e`, all eight queriesPASS; the incident query returned no logs. The personal exact-replica read also returned no business log. The allowed exact-replica remote read supplied the original traceback in `/data/ycfeng/tmp/megatron-parallel-mapping-worker-remote-1114e.log`. Initiating manual stop actor/reason/time remainUNKNOWN; observed launcher cleanup01:56:57HKT followed the failure.
+
+Corrected worker/launcher: `/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114f.py` and `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114f.py`. Python3.9grammar and personal SDKdry-runPASS. Local affected11tests pass after the import-order edit; company actual-module verification remains pending.

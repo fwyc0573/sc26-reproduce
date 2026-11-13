@@ -41,7 +41,92 @@
     "MC_DISABLE_METACACHE": "1"
   },
   "prediction": "Eleven new mapping/autograd checks and eight actual imported-runtime results must pass; this does not qualify GPU model state or timing.",
-  "freeze_released": false,
+  "freeze_released": true,
   "name": "exp-1114-015218-166448",
-  "phase": "parallel_replay_cpu_preflight_running"
+  "phase": "parallel_replay_cpu_preflight_ended",
+  "terminal": {
+    "phase": "Failed",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1114-015218-166448-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T17:52:19Z"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T17:56:37Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T17:56:37Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T17:52:19Z"
+            }
+          ],
+          "hostIP": "10.191.1.9",
+          "podIP": "10.191.1.9",
+          "podIPs": [
+            {
+              "ip": "10.191.1.9"
+            }
+          ],
+          "startTime": "2026-11-13T17:52:19Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-13T17:56:25Z",
+                  "finishedAt": "2026-11-13T17:56:36Z",
+                  "containerID": "containerd://cd7071924e0458e8eba476625c89477baeac01e43b261109a603e1cf39994195"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://cd7071924e0458e8eba476625c89477baeac01e43b261109a603e1cf39994195",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Failed",
+          "nodeName": "gpu-h800-0381.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-13T17:56:38Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_exit_code": 1,
+  "failed_stage": "imported_runtime_entry",
+  "cpu_pytest": {
+    "passed": 11,
+    "elapsed_seconds": 2.1
+  },
+  "initiating_error": "ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler'",
+  "rca_directory": "/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e"
 }
