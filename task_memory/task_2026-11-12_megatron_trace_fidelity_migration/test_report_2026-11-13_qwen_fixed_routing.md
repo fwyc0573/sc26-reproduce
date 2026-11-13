@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | GPU rank0 passed both complete steps; rank7 failed native NaN validation and enters autograd diagnosis. |
 | 2026-11-13 | Reproduced the TP2 router failure at actual methods, restored the missing gather and verified CPU layout/gradient checks. |
 
 ## Failure and feedback loop
@@ -45,3 +46,18 @@ The integration runner copies the existing primary `run_old_qwen_fit.py` impleme
 ## GPU acceptance remaining
 
 Rerun affected TP2 ranks0/7 on oneH800 from this isolated worktree, require two complete8F/8B/1finalization/1optimizer steps each and finite successful updates. This remains a functional fit, not formal5/10/3 accuracy, native routing identity or complete migration acceptance. Keep primary baseline source frozen until its original matrix ends; consolidate code and both branches' task records afterward.
+
+## GPU regression result and next failure
+
+Job `exp-1113-125007-491543`, launcher89656,1H800/16CPU/128GB/codesign, source8cc2f29, expected local NFS and pinned image verified on node0240. Worker Python3.9.18/Torch2.1.2+cu121. Invocation: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-tp2-corrected-fit-launch-1113.py`; its receipt `old_qwen_tp2_corrected_fit_submission_1113a.json` contains exact worker arguments/source hashes.
+
+| Case/rank | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| TP2/rank0 | Two complete8F/8B/1finalization/1optimizer steps | Both match, successful updates, finite norms268.8209208748456 and273.43770714277866 | PASS, functional fit only |
+| TP2/rank7 | Same complete work | First finalization rejects NaN local grad norm before DP communication | FAIL |
+
+Rank7 passed the earlier router seam, then failed in `param_and_grad_buffer.py:255`. This is the first observed rank7 outcome, not evidence that the gather change introduced NaN: rank7 was never reached in the original failing run. Preserve the successful rank0 without averaging away rank7.
+
+Original rank7 traceback: `/data/ycfeng/tmp/megatron-qwen-tp2-rank7-failure-1113.log`; raw cloud log is `old_qwen_tp2_corrected_fit_1113a/tensor_parallel_rank7.log` under the task cloud root. Business/terminal JSON are retained locally. Container exit1/restart0 at12:52:12HKT precedes system stop12:54:10HKT. Collector used exact job/replica,04:51:30Z–04:54:30Z incident window and40s timeout; raw output `/data/ycfeng/tmp/rca-exp-1113-125007-491543`. Selected evidence `old_qwen_tp2_corrected_failure_rca_1113a.json` preserves positive workload evidence and both audit timeouts; initiating controller actor and numerical root cause remain UNKNOWN.
+
+A separate one-H800 expected-failure diagnostic is submitted as `exp-1113-125911-178693`, launcher84366. It runs the same rank7 command with autograd anomaly detection and separate output/cache paths. It preserves native NaN validation. The diagnostic can pass only when the model exits nonzero and names a backward function returning NaN; such a diagnostic pass is never a functional fit pass. CPU CLI/command/Python3.9AST checks pass; first-NaN GPU result is pending. Source `tests/integration/megatron_fidelity/probe_qwen_autograd_nan.py`; exact dry-run `/data/ycfeng/tmp/megatron-qwen-rank7-anomaly-dry-run-1113.json`.

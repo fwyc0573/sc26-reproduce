@@ -1,0 +1,171 @@
+{
+  "job": "exp-1113-125007-491543",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-125007-491543",
+        "uid": "8aeee2ab-9e6e-487a-869b-70780de7e6f9",
+        "creationTimestamp": "2026-11-13T04:50:07Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-13T04:54:10Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-13T04:54:11Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-125007-491543-cfcd2084",
+        "uid": "49aad8c7-b10d-4dde-9ee5-5fdccd21a34f",
+        "creationTimestamp": "2026-11-13T04:50:13Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1113-125007-491543",
+            "uid": "8aeee2ab-9e6e-487a-869b-70780de7e6f9",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T04:50:45Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T04:52:13Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T04:52:13Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T04:50:45Z"
+          }
+        ],
+        "hostIP": "10.191.9.49",
+        "podIP": "10.191.9.49",
+        "podIPs": [
+          {
+            "ip": "10.191.9.49"
+          }
+        ],
+        "startTime": "2026-11-13T04:50:45Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-13T04:51:42Z",
+                "finishedAt": "2026-11-13T04:52:12Z",
+                "containerID": "containerd://3d547e34b99b1e7839bf51699d8b07a623a8392dbf1c521fe26493f021aec828"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://3d547e34b99b1e7839bf51699d8b07a623a8392dbf1c521fe26493f021aec828",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0240.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T04:54:09Z"
+      }
+    }
+  },
+  "sources": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false
+    },
+    {
+      "query": "replica-audit",
+      "ok": false
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "business_failure": "TP2/rank7 first gradient finalization: local grad norm NaN before the data-parallel collective.",
+  "business_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_corrected_fit_1113a/tensor_parallel_rank7.log",
+  "local_traceback": "/data/ycfeng/tmp/megatron-qwen-tp2-rank7-failure-1113.log",
+  "root_cause": "UNKNOWN pending first-NaN backward attribution.",
+  "timeline_conclusion": "Model rank0 fit passed. Rank7 model traceback and container exit1 at04:52:12Z precede the system stop04:54:10Z.",
+  "limits": [
+    "RJob and replica audit reads timeout40s; initiating controller actor UNKNOWN.",
+    "A successful rank0 cannot compensate for the rank7 failure.",
+    "Routing fix passes runtime for rank0, but full TP2/native-work accuracy remains unqualified."
+  ]
+}
