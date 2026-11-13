@@ -1,0 +1,39 @@
+{
+  "scope": "CPU-host native debugger qualification; old company-image qualification pending.",
+  "prepared": {
+    "created_at": "2026-11-13T10:06:38.525984+00:00",
+    "scope": "CPU-prepared native debugger only; does not change Megatron or inferior runtime.",
+    "root": "/data/ycfeng/envs/megatron-native-gdb-12.1",
+    "gdb_version": "GNU gdb (Ubuntu 12.1-0ubuntu1~22.04) 12.1",
+    "files": 840,
+    "bytes": 120630030,
+    "executables": {
+      "/data/ycfeng/envs/megatron-native-gdb-12.1/bin/gdb": "2a2f167b5f9c9053732f79a0f4418ed75c211e00275da6090ab64a05b81a12e0",
+      "/data/ycfeng/envs/megatron-native-gdb-12.1/lib/ld-linux-x86-64.so.2": "ee7aa16bd8443a946286c9ab84a0af0cbc47aa53a8f00477bf8ada5c38580a36"
+    }
+  },
+  "checks": [
+    {
+      "name": "normal_exit",
+      "expected_returncode": 0,
+      "returncode": 0,
+      "passed": true,
+      "abort_stack_seen": false
+    },
+    {
+      "name": "nonzero_exit",
+      "expected_returncode": 7,
+      "returncode": 7,
+      "passed": true,
+      "abort_stack_seen": false
+    },
+    {
+      "name": "abort",
+      "expected_returncode": 255,
+      "returncode": 255,
+      "passed": true,
+      "abort_stack_seen": true
+    }
+  ],
+  "host_probe": "/data/ycfeng/tmp/megatron-native-gdb-host-probe-1113c.json"
+}
