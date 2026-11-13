@@ -1,5 +1,6 @@
 """Capture native collective operands and replay qualified local-plus-peer reductions."""
 
+from itertools import combinations
 import json
 from pathlib import Path
 
@@ -49,6 +50,19 @@ class DenseReductionCapture:
         return destination
 
 
+def four_member_sums(inputs):
+    """Evaluate the fifteen distinct binary FP32 addition trees for four operands."""
+    for pair in combinations(range(4), 2):
+        remaining = [index for index in range(4) if index not in pair]
+        for third, last in (remaining, remaining[::-1]):
+            name = f"((({pair[0]}+{pair[1]})+{third})+{last})"
+            yield name, ((inputs[pair[0]] + inputs[pair[1]]) + inputs[third]) + inputs[last]
+    for second in range(1, 4):
+        remaining = [index for index in range(1, 4) if index != second]
+        name = f"((0+{second})+({remaining[0]}+{remaining[1]}))"
+        yield name, (inputs[0] + inputs[second]) + (inputs[remaining[0]] + inputs[remaining[1]])
+
+
 def simple_ring_sum(inputs, schedule):
     """Apply one fixed SIMPLE ring schedule to the complete qualified FP32 buffer."""
     import torch
@@ -89,9 +103,10 @@ def simple_ring_sum(inputs, schedule):
 class DenseReductionReplay:
     """Validate local work before adding an actual remote operand; never copy a result."""
 
-    def __init__(self, directory, rank, step, ring_schedule=None):
+    def __init__(self, directory, rank, step, ring_schedule=None, scalar_schedule=None):
         self.directory = Path(directory)
         self.ring_schedule = ring_schedule
+        self.scalar_schedule = scalar_schedule
         self.rank = rank
         self.step = step
         self.ordinal = 0
@@ -111,10 +126,22 @@ class DenseReductionReplay:
             raise ValueError("Fake issued more collectives than native")
         record = self.records[self.ordinal]
         members = list(members)
-        if len(members) not in (2, 4) or self.rank not in members:
-            raise ValueError("Qualified replay requires a two- or four-member logical group")
+        if len(members) not in (1, 2, 4) or self.rank not in members:
+            raise ValueError("Qualified replay requires a one-, two- or four-member logical group")
         schedule = None
-        if len(members) == 4:
+        scalar_tree = None
+        if len(members) == 4 and tensor.numel() == 1:
+            if self.scalar_schedule is None or op != "SUM" or tensor.dtype != torch.float32:
+                raise ValueError("Four-member FP32 scalar SUM requires a qualified scalar schedule")
+            qualified = self.scalar_schedule
+            if (not qualified["passed"] or not qualified["execution_completed"]
+                    or Path(qualified["native_input_directory"]).resolve() != self.directory.resolve()):
+                raise ValueError("Scalar schedule is unqualified or belongs to different native operands")
+            group = next((row for row in qualified["groups"] if row["members"] == members), None)
+            if group is None or self.step not in group["steps"]:
+                raise ValueError("Native scalar group or step is absent from the qualified schedule")
+            scalar_tree = group["tree"]
+        elif len(members) == 4:
             if self.ring_schedule is None or op != "SUM":
                 raise ValueError("Four-member SUM replay requires an explicit qualified ring schedule")
             if Path(self.ring_schedule["native_input_directory"]).resolve() != self.directory.resolve():
@@ -147,14 +174,22 @@ class DenseReductionReplay:
                     or remote["input"].dtype != tensor.dtype):
                 raise ValueError("Remote collective rank/shape/dtype differs from local")
             inputs[remote_rank] = remote["input"]
-        if schedule is not None:
+        if scalar_tree is not None:
+            values = [inputs[rank] for rank in members]
+            candidate = next((value for name, value in four_member_sums(values) if name == scalar_tree), None)
+            if candidate is None:
+                raise ValueError("Qualified scalar addition tree is unknown")
+            tensor.copy_(candidate.to(device=tensor.device))
+        elif schedule is not None:
             tensor.copy_(simple_ring_sum([inputs[rank] for rank in members], schedule).to(device=tensor.device))
-        else:
+        elif len(members) == 2:
             remote_rank = next(rank for rank in members if rank != self.rank)
             reducers = {"SUM": tensor.add_, "MAX": lambda value: tensor.copy_(torch.maximum(tensor, value))}
             if op not in reducers:
                 raise ValueError("Dense native workload has an unsupported reduction operation")
             reducers[op](inputs[remote_rank].to(device=tensor.device))
+        elif op != "SUM":
+            raise ValueError("Singleton expert gradient replay requires SUM")
         actual = tensor_identity(tensor)
         expected = record["output_identity"]
         matches = all(actual[key] == expected[key] for key in ("shape", "dtype", "sha256"))

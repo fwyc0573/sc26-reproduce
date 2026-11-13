@@ -67,7 +67,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with12/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. TP2 embedding, native capture CPU/runtime, strict parallel replay CPU/runtime and mapping adapter CPU/runtime gates PASS; complete fake-step integration, MP4 scalar qualification and full TP2 GPU state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with13/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. TP2 embedding, native capture CPU/runtime, strict parallel replay CPU/runtime and mapping adapter CPU/runtime gates PASS; complete fake-step integration, MP4 scalar qualification and full TP2 GPU state/default/timing remain pending.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4678,3 +4678,61 @@ P4 mapping adapter company validation consumed,2026-11-14: exp-1114-015945-08701
 1. 新adapter有公司真实模块调用证据，但还没有完整TP2GPU训练结果。
 2. 原三个owners仍存活，仅Dense占用1H800，native尚无jobname。
 3. 四rankscalar算术、完整state与正式计时仍是必需验收，不由CPU通过替代。
+
+P4 TP2 optimizer replay preparation, 2026-11-14: inspected the actual approved TP2/PP2/DP2/EP2 case, Bucket.start_grad_sync and optimizer.clip_grad_norm_fp32. Native captures dense DP2 buffers, singleton expert-replica buffers and FP32 model-parallel scalar SUMs over four ranks; existing DenseReductionReplay accepts only groups of two/four and routes every four-rank SUM through the TP1 buffer ring. Hypothesis: singleton identity plus a scalar addition tree selected from the first captured step and held fixed for later steps can reconstruct these boundaries. CPU qualification must reject any unsupported operation, incomplete peer set, changed local input or later-step mismatch. No native arithmetic success is assumed before actual operands arrive. Reuse existing capture, fifteen-tree evaluator and strict replay; keep all five native CPU-qualified inputs and original Dense sources unchanged. New functionality will be exercised with non-associative scalar fixtures, singleton buffers, existing DP2/ring regressions and complete-consumption failures before full fake integration. Live personal query at 2026-11-13T18:20:09Z confirms Dense Running on0346,13/72successfulcommands, creator/localNFS/image correct; owners65086/76600/87199 alive, no native job and no analysis job.
+
+P4 optimizer replay CPU step completed,2026-11-14:33PASS1.77s covers singleton identity, all four scalar ranks with one fixed non-associative tree, refusal paths and existing DP2/ring behavior. New qualifier selects on step0 and fails rather than changing the tree on later steps. Actual native TP2 operands and complete fake state remain pending. Native five CPU-qualified source files and owner script remain unchanged. Evidence:test_report_2026-11-14_qwen_optimizer_replay.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和隔离工作区已保留。 |
+| P2 | PASS | Scope、资源和阈值固定。 |
+| P3 | TODO | Dense13/72，analysis等待完整结果。 |
+| P4 | TODO | Singleton/MP4 CPU33PASS；native实测和完整fake/state待验。 |
+| P5a | PASS | Fixed target兼容性图已完成。 |
+| P5b | TODO | 等待必要P3/P4验证。 |
+| P6B | TODO | Formal compute/simulator/overlap和full fake待验。 |
+| P6A | TODO | B之后的full-model accuracy和资源待定。 |
+| P7 | TODO | Final skills/archive/consolidation待交付。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 86ce9a7至optimizer CPU33PASS｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 补齐当前TP2完整state的实际singleton/MP4边界；不扩展已通过mapping harness。 |
+| D2 细节反复重试 | CLEAR | Fixed-tree假设先记录，首次33checks全过；未重复GPU试跑。 |
+| D3 支线问题修补 | CLEAR | 修改仅服务P4完整state。 |
+| D4 可并行任务停滞 | CLEAR | Dense1/native8资源冲突；CPU完整入口准备继续。 |
+| D5 超范围镀金 | CLEAR | 复用capture/strict replay和现有算术，无新core接口。 |
+| D6 分析空转 | CLEAR | 可执行qualifier与replay能力已通过CPU检查。 |
+| D7 路线违背 | CLEAR | 保持coarse ops、strict equality、8GPU和B-before-A。 |
+
+**文档检查：** S5 progress当前Dense12/72已更新为13/72；S1–S4/S6无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：同步实际状态后继续。
+
+**文档更新（先执行）：**
+1. progress.md：同步Dense13/72与CPU33PASS（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：把已验证mapping和optimizer replay接入现有完整训练入口 → 完成标志：命令覆盖和受影响回归通过；真实native operands仍是GPUstate前置。
+2. 并行：P3保留Dense65086/analysis87199 ‖ P4保留native76600；消费各自真实业务和终态。
+3. Full state/default/formal accuracy → migration/B → A → final skills/archive/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. 当前TP2 topology需要singleton gradient和MP4scalar，已由实际代码确认。
+2. 固定tree重建目前只有CPU证据；不得套用TP1buffer ring或宣称NCCL/state通过。
+3. 三个原owners继续保留，native未提交，Dense仅占1H800。

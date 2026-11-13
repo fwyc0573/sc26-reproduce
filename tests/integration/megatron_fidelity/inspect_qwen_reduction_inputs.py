@@ -3,26 +3,12 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
-from itertools import combinations
 import json
 from pathlib import Path
 import sys
 
 from audit_old_dense_work import tensor_identity
-from dense_reduction_replay import DenseReductionReplay
-
-
-def four_member_sums(inputs):
-    """Evaluate the fifteen distinct binary FP32 addition trees for four operands."""
-    for pair in combinations(range(4), 2):
-        remaining = [index for index in range(4) if index not in pair]
-        for third, last in (remaining, remaining[::-1]):
-            name = f"((({pair[0]}+{pair[1]})+{third})+{last})"
-            yield name, ((inputs[pair[0]] + inputs[pair[1]]) + inputs[third]) + inputs[last]
-    for second in range(1, 4):
-        remaining = [index for index in range(1, 4) if index != second]
-        name = f"((0+{second})+({remaining[0]}+{remaining[1]}))"
-        yield name, (inputs[0] + inputs[second]) + (inputs[remaining[0]] + inputs[remaining[1]])
+from dense_reduction_replay import DenseReductionReplay, four_member_sums
 
 
 def inspect(native, threads, chunk_mask_directory=None):
@@ -82,7 +68,7 @@ def inspect(native, threads, chunk_mask_directory=None):
                     raise ValueError("Native input fingerprint or finiteness failed")
                 item = {"case": case["case"], "rank": rank, "step": step, "ordinal": ordinal,
                         "members": list(members), "op": op, "path": str(path), "bytes": record["bytes"],
-                        "manifest_sha256": manifest_sha256, "input_identity": identity,
+                        "manifest_sha256": manifest_sha256, "mtime_ns": path.stat().st_mtime_ns, "input_identity": identity,
                         "output_identity": record["output_identity"], "payload_exact": True}
                 if "output_path" in record:
                     output_path = Path(record["output_path"]).resolve()
@@ -110,23 +96,23 @@ def inspect(native, threads, chunk_mask_directory=None):
             result = {"case": case["case"], "step": step, "ordinal": ordinal, "members": list(members),
                       "op": op, "shape": list(tensors[0].shape), "dtype": str(tensors[0].dtype),
                       "output_identity": expected, "candidates": []}
-            if len(members) == 2:
+            if len(members) in (1, 2):
                 for rank, tensor in zip(members, tensors):
                     replay = DenseReductionReplay(directories[rank], rank, step)
                     replay.ordinal = ordinal
                     replay.all_reduce(tensor.clone(), op, members)
-                    result.setdefault("two_member_replay", []).append(dict(rank=rank, **replay.results[0]))
+                    result.setdefault("two_member_replay" if len(members) == 2 else "singleton_replay", []).append(dict(rank=rank, **replay.results[0]))
                 result["exact_reconstruction"] = True
             elif len(members) == 4 and op == "SUM" and tensors[0].dtype == torch.float32:
                 candidate_masks = (torch.zeros_like(reduced_output, dtype=torch.int32)
-                                   if reduced_output is not None else None)
-                if reduced_output is not None and chunk_mask_directory is None:
+                                   if reduced_output is not None and tensors[0].numel() > 1 else None)
+                if candidate_masks is not None and chunk_mask_directory is None:
                     raise ValueError("Reduced-tensor diagnosis requires a chunk mask directory")
                 for candidate_index, (name, value) in enumerate(four_member_sums(tensors)):
                     identity = tensor_identity(value)
                     exact = all(identity[key] == expected[key] for key in ("shape", "dtype", "sha256"))
                     candidate = {"tree": name, "identity": identity, "output_exact": exact}
-                    if reduced_output is not None:
+                    if candidate_masks is not None:
                         # Preserve tensor_identity equality, which normalizes signed zeros.
                         matches = value == reduced_output
                         candidate_masks.bitwise_or_(matches.to(torch.int32) * (1 << candidate_index))
