@@ -1,0 +1,385 @@
+{
+  "scope": "Isolated TP2 embedding with explicit synthetic token profiles; no full-model or timing pass.",
+  "configuration": {
+    "scope": "Actual native TP2 Qwen dimensions and initialization; isolated diagnostic tokens are synthetic, not the native dataset.",
+    "native_audit": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank1.json",
+    "native_audit_sha256": "99947d2b78d7be0de70ba24aae5e956410cd2d13839eacbf845dd94cf9cdcfe7",
+    "seed": 1234,
+    "init_method_std": 0.02,
+    "dimensions": {
+      "tp": 2,
+      "vocab": 49408,
+      "hidden": 1024,
+      "sequence": 256,
+      "micro_batch_size": 1,
+      "layers": 12,
+      "heads": 16
+    }
+  },
+  "commands": [
+    {
+      "mode": "fake",
+      "rank": 0,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/probe_qwen_tp_embedding.py",
+        "--configuration",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_configuration_1113aq.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp_embedding_fixed_1114b",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_fixed_1114b.json",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp_embedding_1113aq",
+        "--native-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_native_ready_1114b.json",
+        "--worker-mode",
+        "fake",
+        "--logical-rank",
+        "0"
+      ],
+      "returncode": 0
+    },
+    {
+      "mode": "fake",
+      "rank": 1,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/probe_qwen_tp_embedding.py",
+        "--configuration",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_configuration_1113aq.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp_embedding_fixed_1114b",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_fixed_1114b.json",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp_embedding_1113aq",
+        "--native-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_native_ready_1114b.json",
+        "--worker-mode",
+        "fake",
+        "--logical-rank",
+        "1"
+      ],
+      "returncode": 0
+    }
+  ],
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp_embedding_1113aq",
+  "native_ready": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp_embedding_native_ready_1114b.json",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-765e9826-0127-cf86-ff3b-04e5f79356a9)\n",
+  "execution_completed": true,
+  "ranks": [
+    {
+      "rank": 0,
+      "initial_weight_exact": true,
+      "native": {
+        "mode": "native",
+        "rank": 0,
+        "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+        "torch": "2.1.2",
+        "device": "NVIDIA H800",
+        "weight_identity": {
+          "shape": [
+            24704,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "199ab231d044cb2a0707225860ad9ba709d913a9a685ba924638658f4e6eb1fe",
+          "raw_sha256": "199ab231d044cb2a0707225860ad9ba709d913a9a685ba924638658f4e6eb1fe"
+        },
+        "profiles": [
+          {
+            "name": "lower_vocab",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f",
+              "raw_sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f"
+            },
+            "output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1",
+              "raw_sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1"
+            }
+          },
+          {
+            "name": "both_vocab_shards",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06",
+              "raw_sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06"
+            },
+            "output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be",
+              "raw_sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be"
+            }
+          }
+        ]
+      },
+      "fake": {
+        "mode": "fake",
+        "rank": 0,
+        "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+        "torch": "2.1.2",
+        "device": "NVIDIA H800",
+        "weight_identity": {
+          "shape": [
+            24704,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "199ab231d044cb2a0707225860ad9ba709d913a9a685ba924638658f4e6eb1fe",
+          "raw_sha256": "199ab231d044cb2a0707225860ad9ba709d913a9a685ba924638658f4e6eb1fe"
+        },
+        "profiles": [
+          {
+            "name": "lower_vocab",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f",
+              "raw_sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f"
+            },
+            "raw_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1",
+              "raw_sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1"
+            },
+            "raw_zero": false,
+            "replayed_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1",
+              "raw_sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1"
+            },
+            "raw_matches_replayed": true
+          },
+          {
+            "name": "both_vocab_shards",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06",
+              "raw_sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06"
+            },
+            "raw_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "a1556dcc29554a1e2b3ec4326047e203c17997a1c2fc1044bc7cd0862cee145b",
+              "raw_sha256": "a1556dcc29554a1e2b3ec4326047e203c17997a1c2fc1044bc7cd0862cee145b"
+            },
+            "raw_zero": false,
+            "replayed_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be",
+              "raw_sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be"
+            },
+            "raw_matches_replayed": false
+          }
+        ],
+        "strict_replay_complete": true
+      },
+      "exact": true
+    },
+    {
+      "rank": 1,
+      "initial_weight_exact": true,
+      "native": {
+        "mode": "native",
+        "rank": 1,
+        "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+        "torch": "2.1.2",
+        "device": "NVIDIA H800",
+        "weight_identity": {
+          "shape": [
+            24704,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "6aacca84f257ef4690c49a99291abd3e330333b82a4475db7df20ddfbd0395ff",
+          "raw_sha256": "6aacca84f257ef4690c49a99291abd3e330333b82a4475db7df20ddfbd0395ff"
+        },
+        "profiles": [
+          {
+            "name": "lower_vocab",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f",
+              "raw_sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f"
+            },
+            "output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1",
+              "raw_sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1"
+            }
+          },
+          {
+            "name": "both_vocab_shards",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06",
+              "raw_sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06"
+            },
+            "output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be",
+              "raw_sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be"
+            }
+          }
+        ]
+      },
+      "fake": {
+        "mode": "fake",
+        "rank": 1,
+        "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+        "torch": "2.1.2",
+        "device": "NVIDIA H800",
+        "weight_identity": {
+          "shape": [
+            24704,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "6aacca84f257ef4690c49a99291abd3e330333b82a4475db7df20ddfbd0395ff",
+          "raw_sha256": "6aacca84f257ef4690c49a99291abd3e330333b82a4475db7df20ddfbd0395ff"
+        },
+        "profiles": [
+          {
+            "name": "lower_vocab",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f",
+              "raw_sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f"
+            },
+            "raw_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+              "raw_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+            },
+            "raw_zero": true,
+            "replayed_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1",
+              "raw_sha256": "28a324b7b7a8802b6bfa89d4f57484f6d4c5adc347f3e760d23401d74efd2bf1"
+            },
+            "raw_matches_replayed": false
+          },
+          {
+            "name": "both_vocab_shards",
+            "input_identity": {
+              "shape": [
+                1,
+                256
+              ],
+              "dtype": "torch.int64",
+              "sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06",
+              "raw_sha256": "5e5dc5e2a7f4259b408047ea69b9a39c1c02faea03700f0263620b963349bb06"
+            },
+            "raw_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "0225ea299eda081ad26a4781496fb50d24fe43c026d8b460080b8c3ce10837a1",
+              "raw_sha256": "0225ea299eda081ad26a4781496fb50d24fe43c026d8b460080b8c3ce10837a1"
+            },
+            "raw_zero": false,
+            "replayed_output_identity": {
+              "shape": [
+                1,
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be",
+              "raw_sha256": "f46e6eb92fe0e616453923f940d8a9a665b6b4ab048a1b14caf983590424c7be"
+            },
+            "raw_matches_replayed": false
+          }
+        ],
+        "strict_replay_complete": true
+      },
+      "exact": true
+    }
+  ],
+  "raw_missing_peer_reproduced": true,
+  "qualified_embedding_replay": true
+}

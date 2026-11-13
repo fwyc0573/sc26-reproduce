@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Closed the fixed embedding GPU gate and source release; checkpoint retains P3/P4 and the resource dependency. |
 | 2026-11-14 | Verified the isolated logical-TP embedding dispatch correction and reused actual native operands on CPU. |
 | 2026-11-14 | Resumed both existing readers; identified the outer physical-TP singleton guard as the isolated embedding replay failure. |
 | 2026-11-14 | Prepared the isolated TP2 embedding SUM/replay diagnostic with actual native dimensions; Dense formal reader remains active. |
@@ -4212,3 +4213,59 @@ P4 correctionCPUstep,2026-11-14: newworktreetrace-fidelity-tp-embedding basef5d3
 1. 实际autograd入口证实逻辑TP2被physicalTP1早退；修正复用现有_reduce。
 2. 原native输出4/4由输入SUM exact重建，可以复用并把下一次验证降为1GPU。
 3. Dense仍Running，完整TP2及formal compute/simulator与migration/B/A/skills尚未完成。
+
+P4 fixed embedding GPU milestone, 2026-11-14: consumed prior query session96370 exit0. Job exp-1114-001911-853203/owner14049 endedSucceeded/ownerexit0/containerexit0/restart0 onnode0240, actualoneH800. Bothfake logical0/1consume twostrictnativeSUMseach; initializedweights,synthetictokens/profiles andall4outputsareexact. Rawrank1lower-vocabzero andmixed-vocabmissingpeervaluesremainobserved. ThreecloudJSONhashescheckedread-only; businessSHA256775e797a3c794f39634e3c49ee00597a4c3c194080ef10f845e7369a197a0a67. All273source/inputhashesunchanged,freeze released. Dense65086isstillaliveandRunning;276hashesfrozen. Report records exactcommands/runtime/results andlimits. Re-pollingcompletedowner14049 returnsUnknownprocessid; priorconsumedexit0 remains explicitly identified as prior-turn evidence rather than a new exit observation.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始 source 和隔离 worktrees 保留。 |
+| P2 | PASS | Target、B-before-A、8H800 和阈值保持。 |
+| P3 | TODO | Dense 正式矩阵 Running，完整结果和 simulator 待验。 |
+| P4 | TODO | TP2 embedding GPU gate 通过；完整 collectives/backward/state 和正式 timing 待验。 |
+| P5a | PASS | 固定 target compatibility/runtime 已记录。 |
+| P5b | TODO | 等待必要 capture corrections 和 P3/P4 完整验证。 |
+| P6B | TODO | Accuracy、overlap/full fake 未完成。 |
+| P6A | TODO | B 后验证；资源未确定。 |
+| P7 | TODO | Skills、archive/consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** a01d42b 至 fixed embedding 终态消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 现有 probe 的 actual GPU gate 已消费，停止扩展 embedding tooling。 |
+| D2 细节反复重试 | CLEAR | 原 physical guard 假设经 CPU red/green 和唯一 fixed GPU job 验证。 |
+| D3 支线问题修补 | CLEAR | 未修平台和无关代码。 |
+| D4 可并行任务停滞 | CLEAR | Dense 正式矩阵与 embedding GPU 验证并行；8卡 TP2 capture 存在总量冲突。 |
+| D5 超范围镀金 | CLEAR | 修正仅删三行 guard，复用既有逻辑 resolution 和严格 replay。 |
+| D6 分析空转 | CLEAR | 两 logical ranks 的实际 GPU 输出通过；转完整 TP2 capture。 |
+| D7 路线违背 | CLEAR | 不合并到 Dense 活跃 reader；strict equality/5-10-3/5%/10% 保持。 |
+
+**文档检查：** S5 plan/report 仍称 fixed GPU pending，已同步实际成功、273hash release 和完整 TP2 frontier。S1/S2/S3/S4/S6 无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：结果记录滞后，已同步后继续。
+
+**文档更新（先执行）：**
+1. plan.md 和 embedding report：同步实际 fixed GPU PASS、终态和 source release，明确完整 TP2 待验（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：准备完整 native TP2 operands → 完成标志：真实 gather/reduce-scatter/TP/EP/pipeline/backward/state 可由已准备的 exact inputs 验证。
+2. 并行：P3 唯一 Dense 正式矩阵 ‖ P4 CPU capture 准备；8卡 native job 等待 Dense 释放其1卡。
+3. P3/P4 formal compute/observer/simulator → fixed-target migration/B → A → skills/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. Physical guard 的遗漏已由实际 GPU call path 修正并验证。
+2. 原 Dense reader 和276hashes继续冻结；不能合并 core 或重复提交。
+3. Embedding PASS 不代表完整 TP2/default/formal timing；这些仍在主线。

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Consumed the fixed embedding GPU PASS and released its source freeze; complete TP2 operands/state remains the next P4 gate. |
 | 2026-11-14 | Isolated the physical-guard correction and qualified original native inputs for a one-GPU replay; formal readers remain separate. |
 | 2026-11-14 | Consumed the failed TP2 probe; native operands qualify the next minimal isolated-source correction while Dense remains frozen. |
 | 2026-11-14 | Prepared corrected formal analysis and queued the source-bound TP2 embedding diagnostic; both source readers remain frozen. |
@@ -184,3 +185,5 @@ P4 TP2 reader outcome,2026-11-14: exp-1114-000233-262573 endedFailed/containerex
 
 
 P4 isolatedsource,2026-11-14: branchtrace-fidelity-tp-embedding atworktree/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding owns theouterphysicalguardremoval,30affectedCPUPASSand4exactnative-outputCPUchecks. OriginalDense exp-1113-233310-179776/owner65086 continues toreadoutput-shapes checkout with276frozenhashes; do not mergecorecode into itwhileactive. Native1113aqcaptureisreusedafter8filehashqualification; preparedoneH800fake0/1successor waitsforactualCPU/SDKpreflight, thenactualplacement/business/owner/container/hashconsumption. Consolidatecorrectionandrecordsafterreadersend. FullTP2backward/state/default/formaltiming remainsP4.
+
+P4 isolated embedding reader completed, 2026-11-14: fixed job exp-1114-001911-853203/owner14049 is Succeeded/ownerexit0/containerexit0/restart0 on node0240. Both singleton fake logical ranks match actual initialized weights, profiles, two native SUMs each and all four outputs exactly. All273hashes unchanged; fixed-source freeze released after business/terminal/hash consumption. Dense exp-1113-233310-179776/owner65086 remains Running with276unchanged frozen files in the original output-shapes checkout. Complete TP2 native collectives, gather/reduce-scatter, EP exchanges, backward and optimizer-state is now the P4 frontier. CPU preparation can run alongside Dense; the full eightH800 native allocation waits for Dense to end because 8+1 exceeds the approved ceiling. Core consolidation waits for the original Dense reader to finish. No formal timing, migration, B/A or skill completion is claimed.
