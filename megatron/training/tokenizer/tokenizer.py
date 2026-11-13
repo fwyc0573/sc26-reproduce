@@ -61,8 +61,8 @@ def _vocab_size_with_padding(orig_vocab_size, args):
     still having GPU friendly size."""
 
     after = orig_vocab_size
-    multiple = args.make_vocab_size_divisible_by * \
-        args.tensor_model_parallel_size
+    tp_size = args.fake_tp if getattr(args, "is_scaling_mode", False) else args.tensor_model_parallel_size
+    multiple = args.make_vocab_size_divisible_by * tp_size
     while (after % multiple) != 0:
         after += 1
     if args.rank == 0:

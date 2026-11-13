@@ -47,6 +47,8 @@ P4 TE sequence-parallel worktree role: `trace-fidelity-te-sequence-parallel` pre
 
 P4 replay-timing worktree role: `trace-fidelity-replay-timing` contains the verified exclusion of explicitly marked experiment replay and the combined Qwen corrections. The stopped original matrix remains in `trace-fidelity-megatron-upgrade` as partial evidence. The current branch also owns the CPU analysis prerequisite for both eight-rank Qwen timing cases: reuse native launch attribution and coarse F/B/optimizer summaries with recorded case/rank/repetition identities. This analyzer does not alter the running native auditor. Final branch consolidation remains required after the current readers finish. Full-matrix corrected validation, ordinary launch-gap diagnosis and P5b remain pending under the dependencies below.
 
+P4 output-shapes worktree role: `trace-fidelity-qwen-output-shapes`, base `a8aa770`, isolates the native-evidenced vocab/sequence/RNG corrections from the active replay-branch native off reference. The completed zero-GPU comparison and actual native audit are retained as immutable evidence; the replay source remains frozen. Consolidate code and task records after runtime readers finish.
+
 ```text
 P1 -> P2 -> {P3, P5a}
 P3 (original evidence for each cause) -> P4 (correction for that cause)
