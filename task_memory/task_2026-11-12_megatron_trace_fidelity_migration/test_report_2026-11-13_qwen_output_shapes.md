@@ -9,7 +9,7 @@
 ## Scope and Environment
 
 Worktree: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes`; base: `a8aa770`.
-CPU interpreter: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python`.
+CPU interpreter: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python`; Python 3.12.13, Torch 2.11.0+cu130, pytest 9.1.1.
 GPU baseline: old image Python3.9.18, Torch2.1.2, H800; no corrected GPU run yet.
 
 ## Tokenizer Padding
@@ -53,3 +53,15 @@ After: affected command fromtheprevioussection adds this file: **PASS**,66passed
 Logs: `/data/ycfeng/tmp/megatron-qwen-rng-{red,green}-1113a.log`.
 Python3.9 AST anddiff: **PASS**.
 Gain: apply native shard/expert initialization seeds once logicalrank exists, using the existing seed function andtracker; avoid resetting defaultwarmup state or adding a separate initialization mechanism.
+
+## Native Reference Incident and Corrected GPU Submission
+
+Native reference `exp-1113-162740-083100`: eight H800, node0571, company image as above; worker 2026-11-13 16:38:48–16:40:20 HKT, exit1/restart0. Expert-replicas repetitions0/1 complete successfully: distributed step medians340.9174522385001 and352.21477411687374ms, ranges331.24370127916336–396.4738231152296 and327.22865510731936–365.68405386060476ms. These are actual step values only; prediction/absolute/relative errors are unavailable because matching simulated steps have not run. Third repetition emits all eight final rank files at16:40:14HKT, then rank2/PID6368 aborts with `double free or corruption (fasttop)`/SIGABRT at16:40:20HKT. The corrupting native component remains UNKNOWN. The three tensor-parallel commands are unexecuted. Formal reference: **FAIL/incomplete**, not reclassified from its partial measurements.
+
+RCA command: `timeout 60s bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/codex-home/skills/stepmind-gpu-worker/scripts/collect_failure_evidence.py exp-1113-162740-083100 --replica exp-1113-162740-083100-cfcd2084 --expected-creator i-fengyicheng --credential-dir /data/ycfeng/tmp/brainctl-auth-i-fengyicheng --start 2026-11-13T08:38:00Z --end 2026-11-13T08:43:00Z --timeout 25 --output /data/ycfeng/tmp/megatron-qwen-native-off-rca-1113a`.
+Result: collector exit1 because both all-operation audits time out25s. Exact objects, live/historical Events and incident logs succeed; existing DeepScan count0. Selected original records are in `old_qwen_native_off_controls_1113a_rca.json`. Launcher cleanup occurs after failure at16:41:54HKT; it is not the initiating signal. No error suppression or teardown patch has been applied.
+
+Corrected audit command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-output-shape-fit-launch-1113a.py`; dry-run and actual Qwen command builder passed. Exact prerequisite/source hashes and command vectors are in `qwen_output_shape_cpu_preflight_1113a.json`. This preflight also reuses the previously image-qualified CPython3.9 dataset helper after source/Makefile equality, avoiding CPU compilation inside the GPU allocation.
+Submitted job `exp-1113-164832-263216`: one H800,16CPU,128GB,codesign, source commit0386c81 and current local output-shapes NFS. Scope: rerun66CPUchecks on the old worker, then actual CUDA fake rank0/7 audits with5warmup+10measured identities. Expected: complete steps, finite optimizer, native24704 vocab shard and256-row output, and native initial TP/EP weight hashes where their source state is matched. Native/fake remote communication values and numerical timing remain independently unqualified. Latest16:49:26HKT: Starting/Pending, no assigned node; **GPU verification pending**.
+
+Third-repetition output recovery reuses `summarize_ranks` on all eight emitted final files: complete15-step data and finite successful optimizers; distributed step median380.32095693051815ms, range342.4401730298996–397.78308011591434ms. Expected successful subprocess exit remains unmet. The exact subprocess/job stay Failed; this is retained diagnostic data only. Exact source/file identities are in `old_qwen_native_off_third_step_1113a.json`. Read-only scan of `core*` in that exact cloud directory returns no file; faulting native library remains UNKNOWN.

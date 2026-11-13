@@ -1,0 +1,3628 @@
+{
+  "scope": "Read-only final files emitted before SIGABRT; failed subprocess is not qualified as a successful formal run.",
+  "ranks": [
+    {
+      "rank": 0,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.30914556437128,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3603.1567556783557
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.4340870705613,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.5307577252388
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.386661975029575,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.6391010507941
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.07733358271176,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.8429038077593
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.478199941320185,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.48017141222954
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.28065155641769,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.80824929475784
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.193451961255645,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.15102902054787
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.684214573502686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.42798709124327
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.239033783903545,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.16504487395287
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.422913528786563,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.4345264211297
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.774712968108357,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.15722943097353
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.38213681307848213,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.94502544403076
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28627128365998833,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.50418066978455
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48517204664377866,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.376923173666
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.7018665899998098,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.31937823444605
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank0.json",
+      "audit_sha256": "4eabaf515e6a8bb7048d658f94a7cfa8be39885a7cd89645d43d5a7e6760acec"
+    },
+    {
+      "rank": 1,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.2284093041714,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3630.96378184855
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.38487503459865,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.51804703474045
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.37860313800942,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.72092239558697
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.072717589859123,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.86127880215645
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.41890359793962,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.64160779863596
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.269672383730686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 345.9492549300194
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.18377121774394,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.1849710717797
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.680793832038161,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.39403665810823
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.2380866672242696,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.17178485542536
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.421984626957858,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.42756105959415
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.7675223794605905,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.1589840427041
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.3821898343497517,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.9747644364834
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28614737493763587,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.7722879499197
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48471531120938965,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.3530505821109
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.698442189442417,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.24376974254847
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank1.json",
+      "audit_sha256": "4973a8f8c5522eac28ecb6d8a4a0ecff77603b82ff8d0344dd1f5c1b98c1ebfb"
+    },
+    {
+      "rank": 2,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.30914556437128,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3635.1927015930414
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.4340870705613,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.5775548219681
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.386661975029575,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.6819716915488
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.07733358271176,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.84721676260233
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.478199941320185,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.51644549518824
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.28065155641769,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 345.955858938396
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.193451961255645,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.17916986346245
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.684214573502686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.4018132016063
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.239033783903545,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.1814659535885
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.422913528786563,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.40400698035955
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.774712968108357,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.14472549408674
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.38213681307848213,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.95292492210865
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28627128365998833,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.50940166413784
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48517204664377866,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.3455478474498
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.7018665899998098,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.3366971090436
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank2.json",
+      "audit_sha256": "3c792c828500bbe80025711534377317751ad1fae134fc92336b3747ee736681"
+    },
+    {
+      "rank": 3,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.2284093041714,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3630.0612837076187
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.38487503459865,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.51692385971546
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.37860313800942,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.71244084089994
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.072717589859123,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.8341745212674
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.41890359793962,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.6804122850299
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.269672383730686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 345.9459124132991
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.18377121774394,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.1815130710602
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.680793832038161,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.44408593326807
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.2380866672242696,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.1541586443782
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.421984626957858,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.4401730298996
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.7675223794605905,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.1498598754406
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.3821898343497517,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.9343552812934
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28614737493763587,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.58515171706676
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48471531120938965,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.3860706239939
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.698442189442417,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.2531863451004
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank3.json",
+      "audit_sha256": "2088ad96be2213c93999607849f66d4af31191e8553aa58f72913676ac44a67c"
+    },
+    {
+      "rank": 4,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.30914556437128,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3603.2440727576613
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.4340870705613,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.5138067230582
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.386661975029575,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.66812478750944
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.07733358271176,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.8495888411999
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.478199941320185,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.49719878286123
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.28065155641769,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.9070523753762
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.193451961255645,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.1608088389039
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.684214573502686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.40720369666815
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.239033783903545,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.1739632189274
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.422913528786563,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.43847988545895
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.774712968108357,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.15145709365606
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.38213681307848213,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.9420806020498
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28627128365998833,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.50216249376535
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48517204664377866,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.3568699359894
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.7018665899998098,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.3277629315853
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank4.json",
+      "audit_sha256": "7515aac52e1367ba290a5024ecaa586b22f576d670b3d042b1bc8ec17f8e23fa"
+    },
+    {
+      "rank": 5,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.2284093041714,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3631.212906911969
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.38487503459865,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.4787414968014
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.37860313800942,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.7264283746481
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.072717589859123,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.8557663038373
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.41890359793962,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.65528147667646
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.269672383730686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 345.9514267742634
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.18377121774394,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.1660289019346
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.680793832038161,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.3907174244523
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.2380866672242696,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.14132595062256
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.421984626957858,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.40694623440504
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.7675223794605905,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.1559656262398
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.3821898343497517,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.9914062395692
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28614737493763587,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.78308011591434
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48471531120938965,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.34024024009705
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.698442189442417,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.2426456362009
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank5.json",
+      "audit_sha256": "03cd2b90cec55abc2f6ca2bf3a8d14ba4e7ecede7a0ae56e1c011e7020849565"
+    },
+    {
+      "rank": 6,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.30914556437128,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3635.3852981701493
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.4340870705613,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.516949005425
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.386661975029575,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.6642961204052
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.07733358271176,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.85223845392466
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.478199941320185,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.5027028992772
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.28065155641769,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 345.9670627489686
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.193451961255645,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.18399132043123
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.684214573502686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.41253738105297
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.239033783903545,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.17252991348505
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.422913528786563,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.40401070564985
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.774712968108357,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.1625146865845
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.38213681307848213,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.93582025170326
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28627128365998833,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.5100554525852
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48517204664377866,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.3538580387831
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.7018665899998098,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.3340847492218
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank6.json",
+      "audit_sha256": "9be43aa004a3e9980aef1866029acdaf0f66de41e8fc4d97b004916498deed3a"
+    },
+    {
+      "rank": 7,
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 170.2284093041714,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 3631.461854092777
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 171.38487503459865,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.4732597321272
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 45.37860313800942,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 378.7139328196645
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.072717589859123,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 347.82330971211195
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 63.41890359793962,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 353.6787945777178
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 17.269672383730686,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 345.93141358345747
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 12.18377121774394,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.1724093928933
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.680793832038161,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 390.4335079714656
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 2.2380866672242696,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 384.1420831158757
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.421984626957858,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 342.4263121560216
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 4.7675223794605905,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 391.1383440718055
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.3821898343497517,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 394.92959063500166
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.28614737493763587,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 397.57455978542566
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48471531120938965,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 376.4604479074478
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 1.698442189442417,
+            "grad_norm_finite": true,
+            "num_zeros": 0
+          },
+          "wall_ms": 368.22324711829424
+        }
+      ],
+      "execution_completed": true,
+      "source_sha256": {
+        "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+        "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+      },
+      "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank7.json",
+      "audit_sha256": "79fdee91933a7550c5cd02f72255280a074fe45938f519b456725ddb006e16c1"
+    }
+  ],
+  "retained_core_files": [],
+  "measured_data_summary": {
+    "qualified_work": true,
+    "ranks": [
+      {
+        "rank": 0,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.30914556437128,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3603.1567556783557
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.4340870705613,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.5307577252388
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.386661975029575,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.6391010507941
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.07733358271176,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.8429038077593
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.478199941320185,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.48017141222954
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.28065155641769,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.80824929475784
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.193451961255645,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.15102902054787
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.684214573502686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.42798709124327
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.239033783903545,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.16504487395287
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.422913528786563,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.4345264211297
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.774712968108357,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.15722943097353
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.38213681307848213,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.94502544403076
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28627128365998833,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.50418066978455
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48517204664377866,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.376923173666
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.7018665899998098,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.31937823444605
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank0.json",
+        "audit_sha256": "4eabaf515e6a8bb7048d658f94a7cfa8be39885a7cd89645d43d5a7e6760acec"
+      },
+      {
+        "rank": 1,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.2284093041714,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3630.96378184855
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.38487503459865,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.51804703474045
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.37860313800942,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.72092239558697
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.072717589859123,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.86127880215645
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.41890359793962,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.64160779863596
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.269672383730686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 345.9492549300194
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.18377121774394,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.1849710717797
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.680793832038161,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.39403665810823
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.2380866672242696,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.17178485542536
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.421984626957858,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.42756105959415
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.7675223794605905,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.1589840427041
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.3821898343497517,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.9747644364834
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28614737493763587,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.7722879499197
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48471531120938965,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.3530505821109
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.698442189442417,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.24376974254847
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank1.json",
+        "audit_sha256": "4973a8f8c5522eac28ecb6d8a4a0ecff77603b82ff8d0344dd1f5c1b98c1ebfb"
+      },
+      {
+        "rank": 2,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.30914556437128,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3635.1927015930414
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.4340870705613,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.5775548219681
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.386661975029575,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.6819716915488
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.07733358271176,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.84721676260233
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.478199941320185,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.51644549518824
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.28065155641769,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 345.955858938396
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.193451961255645,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.17916986346245
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.684214573502686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.4018132016063
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.239033783903545,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.1814659535885
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.422913528786563,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.40400698035955
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.774712968108357,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.14472549408674
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.38213681307848213,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.95292492210865
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28627128365998833,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.50940166413784
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48517204664377866,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.3455478474498
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.7018665899998098,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.3366971090436
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank2.json",
+        "audit_sha256": "3c792c828500bbe80025711534377317751ad1fae134fc92336b3747ee736681"
+      },
+      {
+        "rank": 3,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.2284093041714,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3630.0612837076187
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.38487503459865,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.51692385971546
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.37860313800942,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.71244084089994
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.072717589859123,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.8341745212674
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.41890359793962,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.6804122850299
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.269672383730686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 345.9459124132991
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.18377121774394,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.1815130710602
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.680793832038161,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.44408593326807
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.2380866672242696,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.1541586443782
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.421984626957858,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.4401730298996
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.7675223794605905,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.1498598754406
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.3821898343497517,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.9343552812934
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28614737493763587,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.58515171706676
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48471531120938965,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.3860706239939
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.698442189442417,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.2531863451004
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank3.json",
+        "audit_sha256": "2088ad96be2213c93999607849f66d4af31191e8553aa58f72913676ac44a67c"
+      },
+      {
+        "rank": 4,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.30914556437128,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3603.2440727576613
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.4340870705613,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.5138067230582
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.386661975029575,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.66812478750944
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.07733358271176,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.8495888411999
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.478199941320185,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.49719878286123
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.28065155641769,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.9070523753762
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.193451961255645,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.1608088389039
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.684214573502686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.40720369666815
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.239033783903545,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.1739632189274
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.422913528786563,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.43847988545895
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.774712968108357,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.15145709365606
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.38213681307848213,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.9420806020498
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28627128365998833,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.50216249376535
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48517204664377866,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.3568699359894
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.7018665899998098,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.3277629315853
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank4.json",
+        "audit_sha256": "7515aac52e1367ba290a5024ecaa586b22f576d670b3d042b1bc8ec17f8e23fa"
+      },
+      {
+        "rank": 5,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.2284093041714,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3631.212906911969
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.38487503459865,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.4787414968014
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.37860313800942,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.7264283746481
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.072717589859123,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.8557663038373
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.41890359793962,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.65528147667646
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.269672383730686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 345.9514267742634
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.18377121774394,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.1660289019346
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.680793832038161,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.3907174244523
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.2380866672242696,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.14132595062256
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.421984626957858,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.40694623440504
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.7675223794605905,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.1559656262398
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.3821898343497517,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.9914062395692
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28614737493763587,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.78308011591434
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48471531120938965,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.34024024009705
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.698442189442417,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.2426456362009
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank5.json",
+        "audit_sha256": "03cd2b90cec55abc2f6ca2bf3a8d14ba4e7ecede7a0ae56e1c011e7020849565"
+      },
+      {
+        "rank": 6,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.30914556437128,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3635.3852981701493
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.4340870705613,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.516949005425
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.386661975029575,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.6642961204052
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.07733358271176,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.85223845392466
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.478199941320185,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.5027028992772
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.28065155641769,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 345.9670627489686
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.193451961255645,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.18399132043123
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.684214573502686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.41253738105297
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.239033783903545,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.17252991348505
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.422913528786563,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.40401070564985
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.774712968108357,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.1625146865845
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.38213681307848213,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.93582025170326
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28627128365998833,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.5100554525852
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48517204664377866,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.3538580387831
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.7018665899998098,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.3340847492218
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank6.json",
+        "audit_sha256": "9be43aa004a3e9980aef1866029acdaf0f66de41e8fc4d97b004916498deed3a"
+      },
+      {
+        "rank": 7,
+        "samples": [
+          {
+            "ordinal": 0,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 170.2284093041714,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 3631.461854092777
+          },
+          {
+            "ordinal": 1,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 171.38487503459865,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.4732597321272
+          },
+          {
+            "ordinal": 2,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 45.37860313800942,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 378.7139328196645
+          },
+          {
+            "ordinal": 3,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.072717589859123,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 347.82330971211195
+          },
+          {
+            "ordinal": 4,
+            "measured": false,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 63.41890359793962,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 353.6787945777178
+          },
+          {
+            "ordinal": 5,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 17.269672383730686,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 345.93141358345747
+          },
+          {
+            "ordinal": 6,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 12.18377121774394,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.1724093928933
+          },
+          {
+            "ordinal": 7,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.680793832038161,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 390.4335079714656
+          },
+          {
+            "ordinal": 8,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 2.2380866672242696,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 384.1420831158757
+          },
+          {
+            "ordinal": 9,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.421984626957858,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 342.4263121560216
+          },
+          {
+            "ordinal": 10,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 4.7675223794605905,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 391.1383440718055
+          },
+          {
+            "ordinal": 11,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.3821898343497517,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 394.92959063500166
+          },
+          {
+            "ordinal": 12,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.28614737493763587,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 397.57455978542566
+          },
+          {
+            "ordinal": 13,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 0.48471531120938965,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 376.4604479074478
+          },
+          {
+            "ordinal": 14,
+            "measured": true,
+            "forward_count": 8,
+            "backward_count": 8,
+            "optimizer_count": 1,
+            "optimizer": {
+              "update_successful": true,
+              "grad_norm": 1.698442189442417,
+              "grad_norm_finite": true,
+              "num_zeros": 0
+            },
+            "wall_ms": 368.22324711829424
+          }
+        ],
+        "execution_completed": true,
+        "source_sha256": {
+          "pretrain_llama.py": "61bca7d1d8e6478b1fe988cc9931089b0bcac1ea3d138595eea451f4349d7e5b",
+          "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+          "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+          "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512",
+          "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "9b6eb053a1612a9e824e7f377978350e9af0216ca6491659ab57f755fa2c67fb"
+        },
+        "cloud_file": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_off_controls_1113a/expert_replicas_repetition2_off_samples/rank7.json",
+        "audit_sha256": "79fdee91933a7550c5cd02f72255280a074fe45938f519b456725ddb006e16c1"
+      }
+    ],
+    "distributed_step_ms": [
+      347.9070523753762,
+      376.1849710717797,
+      390.44408593326807,
+      384.1814659535885,
+      342.4401730298996,
+      391.1625146865845,
+      394.9914062395692,
+      397.78308011591434,
+      376.4604479074478,
+      368.3366971090436
+    ],
+    "distributed_step_median_ms": 380.32095693051815,
+    "distributed_step_min_ms": 342.4401730298996,
+    "distributed_step_max_ms": 397.78308011591434
+  },
+  "job_phase": "Failed",
+  "subprocess_returncode": 1
+}
