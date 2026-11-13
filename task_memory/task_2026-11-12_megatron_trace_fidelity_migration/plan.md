@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Started the unique native resource waiter after verifying the post-wait CPU source hash gate. |
 | 2026-11-14 | CPU native-capture prerequisite is complete; native8GPU waits for actual Dense release and verified experience is retained as a draft. |
 | 2026-11-14 | Prepared complete native TP2/EP2 operand capture and CPU reconstruction; company-runtime prerequisite runs without GPUs. |
 | 2026-11-14 | Consumed the fixed embedding GPU PASS and released its source freeze; complete TP2 operands/state remains the next P4 gate. |
@@ -197,3 +198,5 @@ Company-runtime prerequisite completed, 2026-11-14: **PASS**. Job exp-1114-00334
 Prepared native submission is now a retained script, tests/integration/megatron_fidelity/submit_qwen_parallel_capture.py. SDK dry-run /data/ycfeng/tmp/megatron-qwen-tp2-native-launch-dry-run-1114c.json verifies8GPUs/64CPUs/256000Mi, original company image, local NFS and personal codesign backend. It waits for successful CPU business/owner/source consumption, then requires the existing Dense RJob to be terminal and its archived container evidence to show all containers ended. It does not query an expired historical Dense Pod, and any Failed/Stopped Dense result remains its actual result. The dependency is resource release, not Dense timing success. The retained owner-script hash prevents changed launcher code from being submitted after a wait. No native GPU job has yet been created.
 
 Repository skill draft skills/megatron-capture-migration/SKILL.md and references/verified-findings.md records the verified P4 call-path, value, arithmetic and measurement lessons with exact evidence links. Skill frontmatter validation and all reference targets PASS. This is supporting experience documentation; P7 final skill validation/delivery, target-version execution, formal B/A and final archive remain pending. The draft is not installed globally.
+
+P4 resource waiter active, 2026-11-14: native owner76600 runs the retained submit_qwen_parallel_capture.py at3512603 and has not created a job. Its report qwen_tp2_native_submission_1114c.json observes Dense Running and containers_ended=false. Dense65086 remains the unique oneH800 allocation; six of72 commands have succeeded and276source hashes remain unchanged. Keep the waiter script and five CPU-qualified inputs unchanged. CPU preparation of strict TP2 replay can proceed in separate files while waiting; native GPU qualification and fake state acceptance still require the captured operands. Do not change the original Dense runtime or start another native owner.

@@ -64,6 +64,8 @@
 
 ## Current State
 
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086 and deferred native76600. Dense is Running with6/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding and native capture CPU/runtime gates PASS, while full TP2 replay/state/default/timing remain pending.
+
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
 - **retained — P3 original Dense diagnosis:** `exp-1113-093713-924416` is Stopped under explicit user approval. Its worker exited at 15:42:57 HKT, replica finished at 15:47:53 HKT and RJob finished at 15:47:56 HKT on 2026-11-13. Retained coverage is 18 captures / 8 exports; only repetition0 is complete (16 captures / 8 exports). All 80 measured GPU samples qualify and all 32 per-rank total/F/B/optimizer active comparisons differ by at most 0.287120750%. Original CMD totals retain 59–74 seconds of experiment replay; the first repetition's measured wall samples total 3.387453672 hours. Original source `5664818` is preserved. Original Dense/simulator/native owners ended with truthful dependency failures. This is partial original diagnosis, not formal corrected acceptance.
@@ -4387,3 +4389,59 @@ P4 company-runtime milestone, 2026-11-14: exp-1114-003341-094857/owner5913 is Su
 3. Full TP2、formal accuracy、target migration、B/A 和 final delivery仍未完成。
 
 P4 deferred native submission check, 2026-11-14: actual source hashes are rechecked after Dense resource release. The isolated main-flow probe rejects a source mutation during the wait before any spawn_tasks call and submits exactly once when unchanged; both PASS, Python3.9 grammar PASS. Personal SDK dry-run remains8GPU/64CPU/256000Mi. Dense65086 remains alive; actual platform Running/node0346 and276/276 hashes unchanged, business6/72 commands successful. CPU prerequisite remains Succeeded/node0298 and5/5 hashes unchanged. No new native job has been submitted yet; the next action is to start the unique retained waiter after this verified code commit. Exact commands/evidence are in test_report_2026-11-14_qwen_parallel_capture.md.
+
+P4 native resource waiter started, 2026-11-14: owner76600 runs the exact prepared native command without --dry-run; log /data/ycfeng/tmp/megatron-qwen-tp2-native-launch-1114d.log. Submission qwen_tp2_native_submission_1114c.json has no name, observes the original Dense Running and containers_ended=false, and retains the launcher3512603 hash. Dense65086 remains alive and sole task GPU allocation. Preserve both owners; do not modify the native owner script or its five CPU-qualified source files. Separate-file strict TP2 replay preparation remains independent CPU work.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 与隔离分支保留。 |
+| P2 | PASS | Fixed target、8GPU、B-before-A 与阈值已确认。 |
+| P3 | TODO | Dense Running；6/72 commands 成功，正式分析待全量完成。 |
+| P4 | TODO | Embedding GPU、capture CPU/runtime 与提交复核通过；native waiter 无新 allocation。 |
+| P5a | PASS | Target API/runtime map 已记录。 |
+| P5b | TODO | 等待 P3/P4 必要验证。 |
+| P6B | TODO | Formal compute/simulator/overlap/full fake 未完成。 |
+| P6A | TODO | B 后 full-model accuracy 与资源未完成。 |
+| P7 | TODO | 最终 skills、archive 与分支合并未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** fb7f1f2 至3512603与 native waiter 启动｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 仅修正等待期间 source 变更的真实提交缺口，验证后已启动 owner。 |
+| D2 细节反复重试 | CLEAR | Changed/unchanged 两个 main-flow 检查直接判定同一个 hypothesis，没有重复 GPU 尝试。 |
+| D3 支线问题修补 | CLEAR | 没有修改 host 或不相关组件。 |
+| D4 可并行任务停滞 | CLEAR | Dense1 与 native8有明确资源冲突；CPU strict replay可独立准备。 |
+| D5 超范围镀金 | CLEAR | 没有新 flag、core interface 或接受标准。 |
+| D6 分析空转 | CLEAR | 已 commit 并启动唯一 waiter；下一步准备可执行 replay。 |
+| D7 路线违背 | CLEAR | Dense freeze、coarse ops、strict equality、8GPU 与B-before-A保持。 |
+
+**文档检查：** S5 plan仍称 native owner未启动，已更新真实 waiting状态；Current State明确历史记录和当前 owners。S1–S4/S6无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：已同步实际状态后继续。
+
+**文档更新（先执行）：**
+1. plan.md/progress.md：记录native76600已等待、无GPU job、Dense6/72与保持输入冻结（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：在独立文件准备 strict TP2 input replay → 完成标志：当前四种 primitives按发送输入重建、错误输入拒绝、完整消费检查通过CPU验证；GPU/state仍等native。
+2. 并行：P3唯一Dense矩阵 ‖ P4 native waiter；真实释放后仅提交一次8GPU capture。
+3. Full compute/simulator/default/state → migration/B → A → final skills/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. 等待期间 CPU source变化已有实际拒绝验证，native owner已启动。
+2. Dense完成6/72命令，单个rank0结果仍不能算正式全矩阵PASS。
+3. Native8与Dense1不能同时提交；CPU replay准备可继续推进P4。
