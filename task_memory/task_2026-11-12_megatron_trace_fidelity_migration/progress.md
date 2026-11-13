@@ -2661,3 +2661,66 @@ P3 native off reference qualification, 2026-11-13: consumed existing job without
 1. All48 native ranks and720 complete steps now have successful no-GDB off references; original abort remains unresolved.
 2. Native step repetition-median spread is10.42%/10.85%; report it during comparisons instead of treating it as a proven capture error.
 3. Next change must address actual missing remote payload; migration/A/skills remain incomplete.
+
+
+P4 minimal EP receive preparation,2026-11-13: first-dispatch peer cause already proved. Implemented test-scoped native send reconstruction only for the measured TP1/EP2 topology, using existing MoE snapshots and native group generation; no new simulator interface or collective capture format. It derives forward dispatch/combine and backward combine/dispatch sends, including routing-score multiplication and native sender/expert order. Independent CPU differentiable expert graph confirms all three observable assemblies and full input gradients. Actual-data prediction: reconstructed sends must reproduce native dispatch, combine output and expert-output gradients for all384 step0 MoE boundaries before any GPU receive replay. If a field fails, do not substitute native received outputs or relax local equality. Planned CPU8/mem16/0GPU company-image validation; six frozen source files, existing snapshots remain immutable.
+
+
+P3 native compute preparation,2026-11-13: CPU exchange query remainsStarting/0GPU; prepared existing `run_old_qwen_native_controls.py --modes nvtx` forbothcases x3repetitions/5warmup/10measured. This required native compute reference is independent of fake remote replay, uses the unchanged native source and qualified offline inputs, and can run concurrently with the0GPU CPU query. PreviousnativeoffSucceeded/ownerended is verified before submission. GPUtotalremains8; EP GPUprobe waits for this run to terminate. Native Nsight overhead must be measured against the completed off references; profiles do not replace the unperturbed step reference. Reuse existing native analyzer on a CPU worker after capture. No target/runtime/threshold change.
+
+
+P4 actual native exchange assembly milestone,2026-11-13: CPU job `exp-1113-190931-194197` Succeeded/exit0/restart0/node0513, Python3.9.18/Torch2.1.2. All384 first-step MoE boundaries reproduce native forward dispatch, forward combine and expert-output gradients (1152 exact checks) using only sender-derived payloads. Six source hashes unchanged; owner48366 exited0. Independent host autograd also verifies full dispatch input gradients. Backward-dispatch receive has no separately saved native collective output, so its complete model gradient remains a GPU check. Prepared actual8-rank one-step replay requires CPU READY and prior native Nsight terminal/owner evidence; no GPU probe submitted. Native Nsight `exp-1113-191433-477177` runs independently with8H800/64CPU/256GB and15 native source/input hashes frozen.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline and worktrees retained. |
+| P2 | PASS | Fixed target, B-before-A,8GPU and5%/10% retained. |
+| P3 | TODO | Complete native off qualified; native Nsight compute running. |
+| P4 | TODO |1152 exact actual send-assembly checks; GPU local work/state and timing remain. |
+| P5a | PASS | Fixed-target API/runtime mapping recorded. |
+| P5b | TODO | Requires established capture correction. |
+| P6B | TODO | Accuracy, overlap, full fake pending. |
+| P6A | TODO | Full-model resources/accuracy after B. |
+| P7 | TODO | Skill/archive/branch consolidation pending. |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：**98f7bda至实际1152项 native assembly核验｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Test-scoped sender reconstruction directly enables missing peer receives; no generic format added. |
+| D2 细节反复重试 | CLEAR | Independent autograd and actual snapshot checks test recorded sender/gradient predictions once. |
+| D3 支线问题修补 | CLEAR | Changes address the proven P4 first-boundary cause. |
+| D4 可并行任务停滞 | CLEAR | Native Nsight captures run independently of zero-GPU CPU assembly; GPU probes serialized by8GPU quota. |
+| D5 超范围镀金 | CLEAR | Only supported TP1/EP2 inputs; no simulator interface/format/tolerance changes. |
+| D6 分析空转 | CLEAR | Delivered384 boundaries/1152 exact checks and prepared actual execution. |
+| D7 路线违背 | CLEAR | CPU evidence does not claim timing; Failed reference preserved and GPU ceiling enforced. |
+
+**文档检查：** S5 plan.md reader update had expired source freezes; updated to current native Nsight15-file freeze. S1–S4/S6 checked; no defects found.
+**归因：** 无执行偏离；S5为运行记录过期。
+
+## 3. 纠正建议
+
+**分支：** B：更新实际 reader状态后继续。
+
+**文档更新（先执行）：**
+1. plan.md reader update and progress.md: release completed freezes; retain native Nsight freeze and enforce GPU serialization（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3: consume native Nsight controls, then existing CPU analyzer → 完成标志：allcases/ranks/steps have qualified native compute attribution and measured profiling perturbation.
+2. P4: after native GPU exit, execute prepared EP receive probe → 完成标志：all local sends checked, peer payload restored; first residual gradient/state mismatch remains explicit.
+3. P3/P4: complete matched work/state and three-repetition5%/10% comparisons before migration.
+
+## 4. 最值得关注的 3 点
+
+1. All1152 actual forward/backward assembly checks passed without copying native collective outputs.
+2. Native compute capture advances independently; only one eight-GPU workload may run at once.
+3. Whole-model gradients/state and timing still require execution; CPU success is a prerequisite.
