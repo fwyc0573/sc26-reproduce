@@ -9,14 +9,14 @@
 The same production permutation backward on identical native BF16 operands produces numerical variation in the default mode. Deterministic mode repeated results are exact. This is evidence about one gradient accumulation boundary, not full-model correctness or compute timing.
 
 ```bash
-timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python <CPU_preflight_script>
+timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python /data/ycfeng/tmp/megatron-qwen-permutation-cpu-preflight-1113l.py
 bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-permutation-launch-1113l.py --dry-run
 bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-permutation-launch-1113l.py
 ```
 
 The CPU preflight executes actual moe_utils.py permute via AST, with3x4BF16 tokens/3x2indices/6x4BF16 backward operands, three repeats per mode, and exact manually accumulated expected gradients. Both modes PASS. CPU Python3.10.6/Torch2.1.0+cu121. The submitted command is preserved completely in qwen_permutation_backward_submission_1113l.json; worker entrypoint is tests/integration/megatron_fidelity/probe_qwen_permutation_backward.py.
 
-Worker exp-1113-203046-323769:1H800/8CPU/32GB,codesign,creator i-fengyicheng,node0346,company image b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4,local NFS100.96.128.195:/data/ycfeng:/data/ycfeng. Python3.9.18,Torch2.1.2,CUDA12.1. Source3c9372e. Platform/replicaSucceeded,exit0,restart0; launcher95625exit0. All6 source/input hashes unchanged before release. Container ran12:31:43–12:31:55UTC. Eight previous EP GPU containers are ended before submission; this job occupied only1GPU.
+Worker exp-1113-203046-323769:1H800/8CPU/32GB,codesign,creator i-fengyicheng,node0346,company image b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4,local NFS100.96.128.195:/data/ycfeng:/data/ycfeng. Python3.9.18,Torch2.1.2,CUDA12.1. Source3c9372e. Platform/replicaSucceeded,exit0,restart0; launcher95625exit0. All6 source/input hashes unchanged before release. Container ran12:31:43–12:31:55UTC. The previous EP GPU container is ended before submission; this job occupied only1GPU.
 
 Inputs: actual native rank0/layer5/microbatch0/step0, EP members[0,1],256x1024BF16 input,1024x1024BF16 gradient after the exact native backward_dispatch receive,topk4. Existing CPU readiness covers all384native boundaries/1152exact assembly checks. Production function source hash21b63dfc20080c1aa35845c76acb6eb339e4326763c7525e21955863d69cdb7f. No model execution, source change, equality relaxation or timer adjustment.
 
