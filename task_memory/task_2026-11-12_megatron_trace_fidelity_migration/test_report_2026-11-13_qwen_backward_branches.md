@@ -50,3 +50,15 @@ Personal API reinspection confirms creator i-fengyicheng, exact approved company
 
 
 Matched native preparation after the local result: audit_old_dense_work.py adds an audit-only --deterministic-algorithms flag and records the actual Torch mode; run_old_qwen_native_work.py forwards that flag and checks each native audit mode. CPU CLI/guarded actual Torch-call preflight PASS. Actual runner dry-run selects exactly expert_replicas/world8/microbatches8, trace-off/overlap-off, two complete steps (1warmup+1observed). The two-step reference is a causal work audit and does not replace formal5warmup/10measured/3repetitions. CUBLAS_WORKSPACE_CONFIG=:4096:8 and CUDA_DEVICE_MAX_CONNECTIONS=1 match the local probe; native GPU/state qualification is pending.
+
+
+Global-mode admission correction: exp-1113-212126-972725 was intentionally stopped through the required personal rjob_stop.sh after recognizing that reachable native forward uses CUDA torch.histc, listed as unsupported by the installed Torch2.1.0 deterministic-mode documentation. No native business result or histc exception was observed; company runtime is Torch2.1.2, so the decision is a compatibility preflight based on documented behavior and inspected reachable code, not a measured native failure. Stop requested2026-11-13T21:26:09+08:00 by i-fengyicheng, after platform transitioned toRunning. Platform/replicaStopped; owner71324exit0;12hashes verified before source edit. The returned container snapshot remainsrunning; direct Pod GET was forbidden403. No unreturned exit code, device result or initial GPU work is inferred. Receipt qwen_native_deterministic_work_submission_1113s.json preserves the original mode, source hashes and stop evidence.
+
+The global --deterministic-algorithms audit path is replaced by --deterministic-backward. The existing native/fake observe_work wrapper enables Torch deterministic algorithms only during the actual backward call, records every observed mode and restores the previous mode after success or failure. Forward remains under its original mode, including native histc. The native runner checks the actual modes for all8backwards/rank/step. CPU preflight5/5PASS: forward mode unchanged with histogram call, actual backward gradient/mode, failure restoration, existing-mode restoration and the actual native/fake phase call site. Python3.10.6/Torch2.1.0+cu121.
+
+```bash
+timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python /data/ycfeng/tmp/megatron-deterministic-backward-preflight-1113t.py
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-deterministic-backward-launch-1113t.py --dry-run
+```
+
+Prepared successor is one8H800/codesign replica,64CPU/256GB, exact company image/local NFS,1warmup+1observed complete steps in expert_replicas only. Both native and future fake use CUDA_DEVICE_MAX_CONNECTIONS=1 and CUBLAS_WORKSPACE_CONFIG=:4096:8. Native GPU/work/state results remain pending; formal5/10/3 and strict equality are unchanged.

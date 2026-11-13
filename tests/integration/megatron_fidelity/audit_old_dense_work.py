@@ -1,6 +1,7 @@
 """Observe dense native/fake work identity before accepting timing comparisons."""
 
 import argparse
+from contextlib import contextmanager
 from functools import wraps
 import hashlib
 import json
@@ -9,6 +10,22 @@ import os
 import shutil
 from pathlib import Path
 import sys
+
+
+
+@contextmanager
+def deterministic_backward(enabled):
+    """Control Torch gradient algorithms without changing the forward path."""
+    import torch
+
+    previous = torch.are_deterministic_algorithms_enabled()
+    if enabled:
+        torch.use_deterministic_algorithms(True)
+    try:
+        yield
+    finally:
+        if enabled:
+            torch.use_deterministic_algorithms(previous)
 
 
 def tensor_identity(tensor, scale=None):
@@ -181,7 +198,7 @@ def main():
     parser.add_argument("--native-replay-directory", type=Path)
     parser.add_argument("--native-reduction-directory", type=Path)
     parser.add_argument("--optimizer-state-fingerprints", action="store_true")
-    parser.add_argument("--deterministic-algorithms", action="store_true")
+    parser.add_argument("--deterministic-backward", action="store_true")
     options, training_args = parser.parse_known_args()
     if options.native_replay_directory is not None:
         options.native_replay_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -193,8 +210,6 @@ def main():
     sys.path.insert(0, str(root))
 
     import torch
-    if options.deterministic_algorithms:
-        torch.use_deterministic_algorithms(True)
     import pretrain_llama as entry
     from megatron.training import get_args
     import megatron.training.training as training
@@ -207,7 +222,8 @@ def main():
 
     report = {"scope": "Work identity audit with tensor copies; not timing acceptance.",
               "source": str(root), "python": sys.version, "torch": torch.__version__,
-              "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+              "deterministic_algorithms_at_start": torch.are_deterministic_algorithms_enabled(),
+              "deterministic_backward": options.deterministic_backward,
               "steps": [], "parameter_shapes": [], "shared_weights": [],
               "source_sha256": {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                   for name in ("megatron/training/training.py", "megatron/core/optimizer/clip_grads.py",
@@ -259,7 +275,11 @@ def main():
                 if directory is not None and not fake and gradient is not None:
                     torch.save(gradient.detach().cpu(), directory /
                         f"grad_to_rank{rank}_iter{step}_mb{microbatch}.pt")
-            result = function(*args, **kwargs)
+            with deterministic_backward(options.deterministic_backward and kind == "backward"):
+                if kind == "backward":
+                    current.setdefault("backward_deterministic_modes", []).append(
+                        torch.are_deterministic_algorithms_enabled())
+                result = function(*args, **kwargs)
             if kind == "forward":
                 output = first_tensor(result[0] if fake else result)
                 input_tensor = first_tensor(result[1] if fake else args[4])

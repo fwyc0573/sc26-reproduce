@@ -3301,3 +3301,60 @@ P4 actuallocal backward branches,2026-11-13: exp-1113-211533-581415/owner35237ex
 
 
 P3 six-profile reanalysis milestone,2026-11-13: exp-1113-210237-533668/owner2867exit0, Succeeded/container0/restart0/node0451/currentlocalNFS/exactimage;5hashesverified/released. No GPU and no newexport. All6profilescomplete/qualified:720rank-steps/480measured,0unknown/unclassified/orphans. EPtotalactive rankmedians60.936–63.964ms; TP94.663–141.726ms. CoveragecorrectionaddsEP0.030–0.032ms/TP0.075–0.078ms, notfakebias. Allperrankphase/repetition/rawsamplesretained; report/compactaggregatewritten. Nativeprofiledstep786.292/1036.381ms remainsdistinct fromcompute/unperturbedstep. Matchedfake/stateandformal5%/10% stillpending.
+
+
+P4 global-mode admission correction,2026-11-13: exp-1113-212126-972725 intentionally stopped via requiredrjob_stop.sh/selfpersonal at21:26:09HKT; owner71324exit0, platform/replicaStopped,12hasheschecked/released. Originalbusinessresultabsent;initialGPUworkUNKNOWN. Containerstatusretainsstalerunning;directPodGET403,coverageunavailable. Cause is preflight compatibility of reachableCUDAhistc with documented globaldeterministic mode, not an observedhistcexception. Replaced supersededglobalauditflag with backward-only control inexistingnative/fakephasewrapper; no forward/corekernel/timingchange. All5CPU checksPASS:forwardhistogram/mode,actualbackwardmode/gradient,exceptionrestore,prior-moderestore,actualphasecallsite. Successor1113t8H800/64CPU/256GB/1warm+1observed prepared; strict equality andformal5/10/3 stayunchanged.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Original source与worktrees保留。 |
+| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10%保持。 |
+| P3 | TODO | Six-profile oracle已完整；matchedfake及unperturbedstep仍未验。 |
+| P4 | TODO | TP与localbranch验证完成；backward-only native/fake与state待验。 |
+| P5a | PASS | Compatibility mapping已记录。 |
+| P5b | TODO | Old-source correction/accuracy仍未完成。 |
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
+| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
+| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 4226581至native oracle消费/backward-control纠正｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 直接消费完整oracle；scope检查针对已识别可达CUDAhistc限制。 |
+| D2 细节反复重试 | CLEAR | Globaladmission未产nativework并主动停止；下一配置基于文档/代码定位具体forward限制。 |
+| D3 支线问题修补 | CLEAR | Matchedcontrol仍用于firstgradient资格，不修无关行为。 |
+| D4 可并行任务停滞 | CLEAR | CPUoracle与GPUroute并进；GPUadmission受总8卡限制串行。 |
+| D5 超范围镀金 | CLEAR | Globalmode被同一步移除；backwardscope复用existingobserver，formalcriteria不变。 |
+| D6 分析空转 | CLEAR | 480samples完整qualified和16rankphase数值形成P3交付。 |
+| D7 路线违背 | CLEAR | Nativecoverage不称fakeaccuracy；主动stop的actualstate/Pod403限制保留。 |
+
+**文档检查：** S5：plan的globalmode描述已按实际control修正；S1–S4/S6无明显缺陷。
+**归因：** 无执行偏离。
+
+## 3. 纠正建议
+
+**分支：** B：更新已完成oracle与backward-only route后继续。
+
+**文档更新（先执行）：**
+1. plan.md/progress.md：记录oracle终态、480samples、stop验证限制及backward-only控制（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：two-step native backward-only deterministic audit → 完成标志：8ranks工作与actualmode、完整业务结果、终态及12hashes核验。
+2. P4：CPU准备nativepipeline/expert operands，再strict fake → 完成标志：完整inputs/state及原strict equality结果。
+3. P3/P4：settle正式5%compute/10%step与profilerperturbation，再migration、B、A、skills。
+
+## 4. 最值得关注的 3 点
+
+1. Native480measured samples已有完整compute/phase覆盖；fakeprediction仍pending。
+2. Globaldetmode会碰到可达forwardhistc；backward-only控制已通过5CPU检查。
+3. IntentionalStopped保留stalerunning/Pod403和无business/device结果限制；不推断未返回的exit或GPU工作。

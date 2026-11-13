@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--measured-steps", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--deterministic-algorithms", action="store_true")
+    parser.add_argument("--deterministic-backward", action="store_true")
     options = parser.parse_args()
     if min(options.warmup_steps, options.measured_steps) <= 0:
         parser.error("warmup and measured step counts must be positive")
@@ -46,14 +46,14 @@ def main():
                    *arguments, "--output-directory", str(cloud / case["case"] / "audit"),
                    "--native-replay-directory", str(cloud / case["case"] / "pipeline_replay"),
                    "--optimizer-state-fingerprints"]
-        if options.deterministic_algorithms:
-            command.append("--deterministic-algorithms")
+        if options.deterministic_backward:
+            command.append("--deterministic-backward")
         commands.append({"case": case["case"], "world_size": case["world_size"],
                          "microbatches": case["microbatches"], "command": command})
     report = {"scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
               "python": sys.version, "source": str(scripts.parents[2]), "commands": commands,
               "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
-              "deterministic_algorithms": options.deterministic_algorithms}
+              "deterministic_backward": options.deterministic_backward}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
@@ -80,10 +80,11 @@ def main():
             path = cloud / item["case"] / "audit" / ("rank" + str(rank) + ".json")
             audit = json.loads(path.read_text())
             complete = (audit.get("execution_completed") and audit["logical_rank"] == rank
-                        and audit["deterministic_algorithms"] == options.deterministic_algorithms)
+                        and audit["deterministic_backward"] == options.deterministic_backward)
             complete = complete and len(audit["steps"]) == steps
             complete = complete and all(
                 row["forward_count"] == row["backward_count"] == item["microbatches"]
+                and row["backward_deterministic_modes"] == [options.deterministic_backward] * item["microbatches"]
                 and row["finalization_count"] == row["optimizer_count"] == 1
                 and row["optimizer"]["update_successful"] and row["optimizer"]["grad_norm_finite"]
                 and row.get("optimizer_state") and row.get("moe")
