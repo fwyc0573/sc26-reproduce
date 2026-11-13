@@ -1,0 +1,35 @@
+{
+  "scope": "CPU readiness for two-step native pipeline and step0 expert send reconstruction; no GPU/state/timing pass.",
+  "execution_completed": true,
+  "commands": [
+    [
+      "/opt/conda/envs/megatron_env/bin/python",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py",
+      "--native-work-report",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_deterministic_backward_1113t.json",
+      "--cloud-directory",
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_deterministic_operands_1113u/pipeline",
+      "--local-report",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_deterministic_pipeline_ready_1113u.json"
+    ],
+    [
+      "/opt/conda/envs/megatron_env/bin/python",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+      "--native-source",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes",
+      "--native-audit-directory",
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_deterministic_backward_1113t/expert_replicas/audit",
+      "--step",
+      "0",
+      "--output",
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_deterministic_operands_1113u/expert_step0_READY.json"
+    ]
+  ],
+  "returncodes": [
+    0,
+    0
+  ],
+  "native_work": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_deterministic_backward_1113t.json",
+  "pipeline_tensors": 128,
+  "expert_boundaries": 384
+}

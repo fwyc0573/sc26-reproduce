@@ -30,7 +30,7 @@ Command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatr
 | Finalization/optimizer calls per rank-step | 1/1 | 1/1 on all16 | PASS |
 | Optimizer successful and finite norm | All16 | All16 | PASS |
 | Native MoE boundary records | 48 per rank-step | 48 on all16; total768 | PASS |
-| Actual deterministic backward modes | Eight true values per rank-step | Native runner checks each retained raw audit | PASS, independently rechecked by the operand preparation |
+| Actual deterministic backward modes | Eight true values per rank-step | Native runner checks each retained raw audit | PASS; independently rechecked by completed operand preparation |
 | Business completion | Complete eight-rank report | `execution_completed=true`, one case, all8 ranks | PASS |
 
 Artifacts: `qwen_native_deterministic_backward_1113t.json` and its submission receipt. Large native tensors and raw audits remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_deterministic_backward_1113t`.
@@ -54,3 +54,23 @@ Python3.10.6; six checks PASS: rank0 has matching two-step train/decay settings,
 The next CPU-only job uses `/data/ycfeng/tmp/megatron-qwen-deterministic-prepare-launch-1113u.py` and `/data/ycfeng/tmp/megatron-qwen-deterministic-prepare-1113u.py`. Its launcher dry-run passed after native terminal/hash/freeze checks. Expected outputs are128 validated pipeline tensors and384 validated step0 expert boundaries. Actual CPU readiness and the one-H800 strict fake comparison will be appended after their results exist.
 
 No compute or simulated-step prediction is available for this matched pair yet. Absolute and relative timing errors are therefore pending, not PASS. Exact equality, complete DP/TP/optimizer state, the formal5%compute/10%step protocol, profiler perturbation, overlap, fixed-target migration, B full fake, A and final skills remain required.
+
+
+## Completed CPU operands and actual-input command verification
+
+Job `exp-1113-214259-617821`, launcher83289, Succeeded/containerexit0/restart0/launcherexit0. Actual node0316, creator `i-fengyicheng`, exact company image/localNFS; all8source/input hashes unchanged and freeze released after personal API/business verification. Container start13:46:54Z, finish13:47:11Z. Both independent preparation commands exited0. Runtime Python3.9.18/Torch2.1.2, as recorded in the pipeline and expert reports.
+
+| CPU check | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| Pipeline tensor count | 128 | 128,16 per each8rank | PASS |
+| Pipeline retained bytes | Record actual | 67,284,352 | Observed |
+| Expert step0 boundary count | 384 | 384 | PASS |
+| Dispatch/combine/combine-gradient assemblies | All exact | All384 exact on all three checks | PASS |
+| Native backward modes | 8 true values per each16rank-step, forward initial modefalse | CPU preparation reread all8raw audits and checked all16steps | PASS |
+| Input provenance | Readiness tied to this native business report | SHA256 and raw-audit identities checked | PASS |
+
+Artifacts: `qwen_deterministic_pipeline_ready_1113u.json`, `qwen_deterministic_expert_ready_1113u.json`, `qwen_deterministic_operands_ready_1113u.json`, `qwen_deterministic_operands_submission_1113u.json`. Cloud preparation outputs: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_deterministic_operands_1113u`.
+
+Exact preparation command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-deterministic-prepare-launch-1113u.py`. Its two child commands are retained in READY and the submission receipt.
+
+The prepared one-H800 launcher `/data/ycfeng/tmp/megatron-qwen-deterministic-fake-launch-1113v.py --dry-run` passed with actual successful CPU/native prerequisites, not synthetic business inputs. The actual-input probe command dry-run used `/data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python`, replaced only the company's worker interpreter for command construction, and verified one logicalrank0 command, train/decay2, one replaystep, minwarmup0 and a single deterministicbackward flag. Exact command output: `/data/ycfeng/tmp/megatron-qwen-deterministic-fake-commands-1113v.json`; launcher record: `/data/ycfeng/tmp/megatron-qwen-deterministic-fake-dry-run-1113v.json`. PASS;33source/input files will be frozen at submission. Actual GPU local gradients, complete propagation, DP/state and all timing acceptance remain pending.

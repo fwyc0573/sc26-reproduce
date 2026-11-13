@@ -3417,3 +3417,57 @@ P4 matched deterministic native milestone,2026-11-13: exp-1113-213051-270158/own
 1. Nativebackward-only control已成功，16rank-steps与所有optimizerupdates完整；不是formal timing pass。
 2. CPU输入仍在验证，8-filefreeze需保留；fake不得提前配置旧inputs替代。
 3. Strictfake使用真实2-step scheduler和相同backwardmode，先用1H800验证rank0；完整DP/TP/state和最终范围仍未完成。
+
+
+P4 CPU deterministic operands milestone,2026-11-13: exp-1113-214259-617821/owner83289exit0, Succeeded/container0/restart0/node0316/exactimage/currentlocalNFS;8hashesverified/released. ActualPython3.9.18/Torch2.1.2. Bothchildcommands0;128pipeline tensors(16/rank,67,284,352bytes),384step0expertboundaries(all3assembliesexact),all16nativebackwardmodes qualified. Local READY manifests and cloudpathretained. Actual-input1H800rank0 launcher/probecommanddry-runsPASS:train/decay2,replay1,warmup0,matchedbackwardTrue,33candidatefrozenfiles. NoGPUfake/state/timing resultyet.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原source与worktrees保留。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%保持。 |
+| P3 | TODO | Nativeoracle完整；matchedfake和unperturbedstep待验。 |
+| P4 | TODO | Nativecontrol与CPUoperands已完成；strictfake/state仍待验。 |
+| P5a | PASS | Compatibilitymapping已记录。 |
+| P5b | TODO | Old-sourcefidelity尚未完成。 |
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
+| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
+| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** b98400d至CPUoperands终态消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 只消费CPUready和当前1GPUprobe必要的actual-inputdryrun。 |
+| D2 细节反复重试 | CLEAR | CPUjob一次成功，无重复提交；待验证预记录matchedgradient假设。 |
+| D3 支线问题修补 | CLEAR | 没有新sidefix。 |
+| D4 可并行任务停滞 | CLEAR | Fake依赖实际READY；native/CPU已结束，1GPUroute现在可执行。 |
+| D5 超范围镀金 | CLEAR | 没有coreAPI/threshold/scope扩展。 |
+| D6 分析空转 | CLEAR | 128tensors/384boundaries与16actualbackwardmode验证交付已形成。 |
+| D7 路线违背 | CLEAR | Exactequality、matchedmode/window和B资源保持。 |
+
+**文档检查：** S1–S6未发现明显缺陷；plan已更新CPUterminal/8hashrelease/1GPUroute。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：执行已准备的1H800rank0 strictfake → 完成标志：原layer5/layer4backward与所有后续expertlocal/receiveexact结果，actualmode、业务/terminal/33hashes核验。
+2. P4：按实际结果继续完整work和DP/TP/optimizerstate → 完成标志：所有requiredranks完整state资格。
+3. P3/P4：formal5%/10%、profilerperturbation，再migration、B、A、skills。
+
+## 4. 最值得关注的 3 点
+
+1. CPUinputs与actualnative模式已完整qualified；没有用旧defaultinputs替代。
+2. 1H800rank0dryrun通过，GPUstrictcomparison未运行；不得先称gradientcauseclosed。
+3. 完整state、正式5/10/3、migration/B/A/skills仍未完成。
