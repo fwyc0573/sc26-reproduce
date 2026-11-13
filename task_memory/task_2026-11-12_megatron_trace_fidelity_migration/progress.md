@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recovered rank7 anomaly at attention projection; prepared falsifiable loss/operand observations. |
 | 2026-11-13 | Archived corrected full Dense rank0 regression and remaining elapsed/active discrepancy; recorded possible early shared-node overlap. |
 | 2026-11-13 | Prepared isolated full-step corrected rank0 controls with unchanged formal windows; kept the primary measurement source frozen. |
 | 2026-11-13 | Verified isolated replay timing correction with 43 CPU cases and a real H800 event comparison; merging remains pending the live baseline. |
@@ -1227,3 +1228,5 @@ Isolated native Qwen preparation,2026-11-13: added run_old_qwen_native_controls.
 Isolated GPU fit result,2026-11-13: exp-1113-125007-491543 isFailed/exit1/restart0. TP2rank0 passes two8F/8B/1finalization/1optimizer steps with finite norms268.8209208748456/273.43770714277866; original fixed-routing shape failure is absent. TP2rank7 first enters the corrected router successfully, then native local-grad NaN validation fails beforeDPcollective. Numerical cause isUNKNOWN; rank7 was untested before this change. Completed personal failure collector with exact incident binding; two audits timeout40s, selected RCA archived. Submitted exp-1113-125911-178693/launcher84366 for expected-failure autograd diagnosis on1H800, retaining exact rank7 workload/native guard. Total task requests2H800 with baseline; GPU diagnosis pending. Next work is first-NaN attribution, not more native-runner changes.
 
 Independent P3 BF16 prerequisite,2026-11-13: actual tensor_identity rejects QwenBF16 cpu.numpy() withunsupportedScalarType; deterministic regression2failed/3passed. Fixed existing hashes by viewing exact contiguous storage bytes asuint8 and normalizing signed zeros inTorch, retaining shape/dtype/hash fields. Eight identity/state checks pass, Python3.9AST/diff checks pass. This supports later Qwen identity comparisons; it is not a modelNaN fix or fullQwen qualification. The rank7 GPU anomaly probe remains independent and pending; no extra GPU submitted.
+
+Isolated continuation,2026-11-13: expected-failure diagnostic exp-1113-125911-178693 completed with platform/replicaSucceeded, containerexit0/restart0, modelsubprocessexit1. First NaN `_LinearBackward`0thoutput comes from attention.linear_proj. Raw cloud log and exact receipts are retained; no functional/timing pass. Three next predictions are recorded in test_report_2026-11-13_qwen_nan_rca.md before loss/projection observation: uninitialized nonzero-TP loss_mask, nonfinite projection operands/gradient, or TE backward despite finite operands. Original Dense remains9/48captures/4/24exports; launchers63909/22631 preserved.
