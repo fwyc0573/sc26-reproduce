@@ -76,13 +76,29 @@ def tensor_layout(value):
     return None
 
 
-def observe_module_work(model, current_step, moe_layer_type):
-    """Observe actual leaf-module layouts and MoE routing/dispatch boundaries."""
+def save_moe_snapshot(records, destination, rank, step):
+    """Retain actual MoE values for diagnosis without changing model execution."""
+    import torch
+
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("xb") as output:
+        torch.save({"rank": rank, "step": step, "records": records}, output)
+    return {"path": str(destination), "bytes": destination.stat().st_size,
+            "rank": rank, "step": step, "record_count": len(records)}
+
+
+def observe_module_work(model, current_step, moe_layer_type, moe_tensors=None):
+    """Observe leaf layouts and optionally retain actual native MoE values."""
     def install_moe(layer, name):
         active = None
+        tensors = None
+
+        def retain(value):
+            return value.detach().cpu().clone()
 
         def begin(module, inputs):
-            nonlocal active
+            nonlocal active, tensors
             step = current_step()
             if step is None:
                 return
@@ -91,10 +107,16 @@ def observe_module_work(model, current_step, moe_layer_type):
                       "local_expert_indices": list(module.local_expert_indices),
                       "fixed_routing": bool(getattr(module.config, "pre_fixed_routing_results", None))}
             step.setdefault("moe", []).append(active)
+            if moe_tensors is not None:
+                tensors = {"layer": name, "microbatch": active["microbatch"],
+                           "input": retain(inputs[0])}
+                moe_tensors.append(tensors)
 
         def end(module, inputs, output):
             if active is not None:
                 active["output"] = tensor_identity(output[0])
+                if tensors is not None:
+                    tensors["output"] = retain(output[0])
 
         original_permutation = layer.token_dispatcher.token_permutation
         original_unpermutation = layer.token_dispatcher.token_unpermutation
@@ -106,12 +128,17 @@ def observe_module_work(model, current_step, moe_layer_type):
                 dispatched, counts = result
                 active.update(routing_indices=tensor_identity(indices), routing_scores=tensor_identity(scores),
                               dispatched_input=tensor_identity(dispatched), tokens_per_expert=counts.tolist())
+                if tensors is not None:
+                    tensors.update(routing_indices=retain(indices), routing_scores=retain(scores),
+                                   dispatched_input=retain(dispatched), tokens_per_expert=retain(counts))
             return result
 
         @wraps(original_unpermutation)
         def unpermutation(hidden_states, bias=None):
             if active is not None:
                 active["expert_output"] = tensor_identity(hidden_states)
+                if tensors is not None:
+                    tensors["expert_output"] = retain(hidden_states)
             return original_unpermutation(hidden_states, bias)
 
         layer.register_forward_pre_hook(begin)
@@ -173,9 +200,12 @@ def main():
                                "tests/integration/megatron_fidelity/audit_old_dense_work.py")}}
     current = None
     config = None
+    moe_tensors = None
 
     def begin_step():
         nonlocal current
+        if moe_tensors is not None:
+            moe_tensors.clear()
         args = get_args()
         current = {"iteration": args.iteration, "current_iter": args.current_iter,
                    "simu_start": args.simu_start, "forward_count": 0, "backward_count": 0,
@@ -242,11 +272,13 @@ def main():
 
     @wraps(original_setup)
     def setup(*args, **kwargs):
-        nonlocal config
+        nonlocal config, moe_tensors
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         config = get_model_config(model[0])
         resolved = get_args()
-        observe_module_work(unwrap_model(model), lambda: current, MoELayer)
+        if options.native_replay_directory is not None and not resolved.is_scaling_mode:
+            moe_tensors = []
+        observe_module_work(unwrap_model(model), lambda: current, MoELayer, moe_tensors)
         if options.native_reduction_directory is not None and resolved.is_scaling_mode:
             raise ValueError("Native reduction capture requires real distributed execution")
         if options.native_replay_directory is not None:
@@ -355,6 +387,11 @@ def main():
                 "grad_scale_func_set": config.grad_scale_func is not None,
                 "loss_scale": float(optimizer.get_loss_scale()),
                 "peak_allocated_mb": torch.cuda.max_memory_allocated() / 1024**2}
+            if moe_tensors:
+                step = len(report["steps"]) - 1
+                destination = options.native_replay_directory / "moe" / f"rank{resolved.rank}" / f"step{step}.pt"
+                current["native_moe_snapshot"] = save_moe_snapshot(
+                    moe_tensors, destination, resolved.rank, step)
             if options.optimizer_state_fingerprints:
                 current["optimizer_state"] = optimizer_state_identities(optimizer)
                 current["model_weights_after_optimizer"] = [

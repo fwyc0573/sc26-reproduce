@@ -81,7 +81,10 @@ def main():
                 row["forward_count"] == row["backward_count"] == item["microbatches"]
                 and row["finalization_count"] == row["optimizer_count"] == 1
                 and row["optimizer"]["update_successful"] and row["optimizer"]["grad_norm_finite"]
-                and row.get("optimizer_state") for row in audit["steps"])
+                and row.get("optimizer_state") and row.get("moe")
+                and row.get("native_moe_snapshot", {}).get("record_count") == len(row["moe"])
+                and Path(row["native_moe_snapshot"]["path"]).is_file()
+                for row in audit["steps"])
             if not complete:
                 raise ValueError("Native Qwen work is incomplete or unsuccessful: " + item["case"] + "/rank" + str(rank))
             ranks.append({"rank": rank, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
@@ -91,6 +94,7 @@ def main():
                               "finalization_count": row["finalization_count"], "optimizer_count": row["optimizer_count"],
                               "optimizer": row["optimizer"], "module_calls": len(row.get("module_calls", [])),
                               "moe_records": len(row.get("moe", [])),
+                              "native_moe_snapshot": row["native_moe_snapshot"],
                           } for ordinal, row in enumerate(audit["steps"])]})
         item["ranks"] = ranks
         save()

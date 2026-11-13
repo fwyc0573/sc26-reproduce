@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Added actual native MoE tensors to the existing replay-directory capture and verified CPU hooks and command construction. |
 | 2026-11-13 | Activated the conditional launcher after its dry-run; no native job submitted yet. |
 | 2026-11-13 | Prepared the retained eight-rank native audit and verified command construction. |
 
@@ -24,3 +25,17 @@ Expected runtime acceptance: every rank completes15steps, each8F/8B/1finalizatio
 `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-work-continuation-1113a.py > /data/ycfeng/tmp/megatron-qwen-native-work-continuation-1113a.log 2>&1` started session40574. The preceding `--dry-run` session19852 exited0 and verified two retained8-rank commands, existing personal-cloud paths, exact worker interpreter, and all three current GPU dependencies. Local SDK environment is Python3.10.6/brainpp2.8.6.
 
 Receipt `old_qwen_native_work_continuation_1113a.json` remains `waiting_for_current_task_gpu_jobs`, no job name. Both corrected Qwen dependencies are now Succeeded; Dense `exp-1113-093713-924416` remains Running. The launcher reads successful terminal receipts and then uses personal Python API to require Succeeded replicas and terminated exit0 containers before requesting8H800/64CPU/256GB/codesign. This keeps the total task allocation within8. Preserve session40574 and the Dense63909/22631 launchers. Native GPU results, matching and timing are still pending.
+
+## Native MoE values for the remaining identity diagnosis
+
+Observed gap in available evidence: the completed fake audit has hashes for dispatched MoE inputs and expert outputs, while the native runner originally retained only those hashes plus pipeline operands. A differing hash can identify a value mismatch but cannot recover the values needed to locate the first differing expert row. Preserve those values during the already-planned native allocation rather than requiring a second eight-GPU collection.
+
+`audit_old_dense_work.py` reuses `--native-replay-directory`: in native mode it retains actual MoE inputs, routing indices/scores, dispatched inputs, token counts, expert outputs and final outputs, labelled by layer/microbatch. Each complete step writes one tensor snapshot under `<native-replay-directory>/moe/rank<R>/step<S>.pt`; the audit JSON contains its path, size, rank, step and record count. CPU copies are independent so later tensor mutation cannot alter the snapshot. The normal hash-only observer remains available. This adds diagnosis evidence without replacing native values or collectives, and it does not supply fake replay outputs or timing measurements.
+
+`run_old_qwen_native_work.py` requires the snapshot file and a record count equal to that step's actual MoE records, then retains the small receipt. The existing waiting launcher uses the same command and captures source hashes at submission; no new GPU job or flag is introduced. Snapshot buffers live only for the current step in worker memory; completed tensor files stay in the personal cloud directory.
+
+Validation command: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_moe_snapshot.py tests/unit_tests/profiler/test_work_audit_tensor_identity.py tests/unit_tests/profiler/test_work_audit_optimizer.py --tb=short`.
+
+Expected exact raw values at six observed boundaries for two microbatches, correct BF16 storage, independent tensors after source mutation, exact loaded rank/step/count, and unchanged hash-only outputs. Actual **9 passed in3.50s** on the CPU environment, Python3.12.13/Torch2.11.0+cu130. The new tests invoke the actual observation hooks and snapshot writer with a small CPU MoE; dispatcher/expert calculations are substitutes. They do not qualify distributed CUDA execution.
+
+Repeated the native runner's exact preflight command above, output `/data/ycfeng/tmp/megatron-qwen-native-work-snapshot-dry-run-1113b.json`: two8-rank/8-microbatch commands,15train steps,traceoff/overlapoff,existingnative-replay-directory andoptimizerfingerprints: **PASS**. Python3.9 AST grammar for changed auditor/runner/test and `git diff --check`: **PASS**. Native GPU snapshot collection, model/state identity and5%/10% acceptance remain pending.
