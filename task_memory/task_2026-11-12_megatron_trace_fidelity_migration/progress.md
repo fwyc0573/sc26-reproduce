@@ -3896,3 +3896,55 @@ P3 independent CPU prerequisite, 2026-11-13: regenerated Dense corrected formal 
 P4 original-image CPU prerequisite completed, 2026-11-13: only exp-1113-231544-681639 was submitted,0GPU/8CPU/32GB/codesign, owner48567 exit0, Succeeded/container0/restart0. All12 hashes and creator/image/current local NFS verified; freeze released. Actual old-image Python3.9.18/Torch2.1.2 validates128 pipeline tensors,768 expert boundaries at steps0/1, and16/16 fixed-ring output fingerprints. Evidence `qwen_reduction_operands_ready_1113ah.json`, per-step readiness and `qwen_reduction_ring_reconstruction_1113ah.json`. New native run provenance required this preparation; no new native capture or Dense input scan was performed.
 
 P4 first-step state integration CPU step completed, 2026-11-13: existing expert-receive replay now invokes the qualified reducer for dense DP4, expert-replica DP2 and MP optimizer scalars, using the actual bucket category and existing logical groups. The existing state comparator verifies moments/main weights, model weights, gradients, scheduler and scalars; failures remain failures.28 relevant regressions PASS1.87s, Python3.9 grammar PASS, launcher and matched native-scheduler command dry-run PASS. Actual GPU effect is pending; prepared1H800/8CPU/64GB launcher `/data/ycfeng/tmp/megatron-qwen-strict-state-launch-1113ai.py` uses1113z and1113ah only.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始证据和隔离 worktrees 保留。 |
+| P2 | PASS | Target、资源、顺序和数值条件保持。 |
+| P3 | TODO | Dense 正式命令复核通过，实际 timing/perturbation 未完成。 |
+| P4 | TODO | 原镜像 DP4 和两步输入已通过；GPU 完整状态待验。 |
+| P5a | PASS | Target compatibility/runtime 已记录。 |
+| P5b | TODO | 等待已验证捕获能力迁移。 |
+| P6B | TODO | 正式 accuracy、overlap 和 full fake 未完成。 |
+| P6A | TODO | B 后 full-model accuracy 和资源未完成。 |
+| P7 | TODO | Skills、archive 和 consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 03c0e94 至 03e4320 原镜像资格和 first-step integration｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 新能力只补现有 DP4/state 缺口；28 个相关 checks 后进入实际 GPU 验证。 |
+| D2 细节反复重试 | CLEAR | 固定预测在两种 CPU runtimes 的 16 次完整重构均通过；没有更改 equality。 |
+| D3 支线问题修补 | CLEAR | 未修复无关组件。 |
+| D4 可并行任务停滞 | CLEAR | P3 正式命令复核与 P4 CPU 重构同时推进；CPU 先于 GPU。 |
+| D5 超范围镀金 | CLEAR | 原粗粒度 operations、schema 和正式条件保持。 |
+| D6 分析空转 | CLEAR | 重构和原镜像输入完成，已提交可执行 state integration。 |
+| D7 路线违背 | CLEAR | B 总量维持 1 H800；first-step state 没有被称为正式 timing 或 A 完成。 |
+
+**文档检查：** S1–S6 未发现新的明显缺陷；plan 已同步 1113ah 资格和 GPU state 前置条件。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan 合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费唯一 1 H800 first-step state job → 完成标志：8F/8B、全部 strict exchanges/reductions、完整 state、worker/owner 终态和冻结 hashes 均有结果。
+2. P4：已有 step1 inputs 用于非零 LR 后续步，再覆盖其他 ranks → 完成标志：保留 strict，本地计算和更新 state exact。
+3. P3：隔离的 Dense corrected 源/runtime 资格和正式 5/10/3，随后 profiler perturbation、simulator step，再 migration/B/A/skills。
+
+## 4. 最值得关注的 3 点
+
+1. 原镜像 16 次完整 DP4 重构已通过，128 pipeline tensors 和两步 768 expert boundaries 已准备。
+2. GPU state 尚未通过；1 H800 实际运行将检验 post-DP、moments/main weights 和 scalar decisions。
+3. 正式测量、migration、B/A 和 skills 仍需完成，不从 first-step 结果外推。
