@@ -4445,3 +4445,55 @@ P4 native resource waiter started, 2026-11-14: owner76600 runs the exact prepare
 1. 等待期间 CPU source变化已有实际拒绝验证，native owner已启动。
 2. Dense完成6/72命令，单个rank0结果仍不能算正式全矩阵PASS。
 3. Native8与Dense1不能同时提交；CPU replay准备可继续推进P4。
+
+P4 strict parallel replay CPU capability, 2026-11-14: new qwen_parallel_replay.py reuses the qualified assembler and capture format in a separate file, leaving all live inputs unchanged. It verifies current local sends, CPU coverage/native identity, per-group order and file metadata before using only peer sends, then verifies independent results and complete consumption. Local48PASS13.68s includes12new checks and six actual Gloo outputs; removing saved result tensors from loaded payloads still passes all four primitives for both ranks. Python3.9 grammar and diff-check PASS. Complete TP2 fake integration/state and native four-member model-parallel scalar arithmetic remain pending; company-runtime CPU verification is next. No timing/kernel/metadata/core-schema change, no new GPU allocation. Evidence: test_report_2026-11-14_qwen_parallel_replay.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和隔离source保留。 |
+| P2 | PASS | Scope/resources/thresholds固定。 |
+| P3 | TODO | Dense全量formal结果等待中。 |
+| P4 | TODO | Strict parallel replay CPU48PASS；nativeGPU和完整fake/state待验。 |
+| P5a | PASS | Target map已记录。 |
+| P5b | TODO | 等待必要capture验证。 |
+| P6B | TODO | 正式accuracy/overlap/full fake待验。 |
+| P6A | TODO | B后full-model real/fake待验。 |
+| P7 | TODO | 最终skills/archive/consolidation待交付。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 8e4e9ad至strict replay CPU48PASS｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Replay是完整TP2 strict gate缺失的能力；复用原assembler和Gloo捕获，不扩展其它topology。 |
+| D2 细节反复重试 | CLEAR | 初始10checks和final48checks均通过；新增检查针对跨组顺序和实际sends。 |
+| D3 支线问题修补 | CLEAR | 只实现P4必需的TP/EP边界；未修host或不相关模块。 |
+| D4 可并行任务停滞 | CLEAR | Dense1/native8有资源冲突；CPU replay独立推进。 |
+| D5 超范围镀金 | CLEAR | 四个primitive来自已准备的native case，没有新格式、flag或core改动。 |
+| D6 分析空转 | CLEAR | 已产出可调用strict class与48PASS；下一步直接验证公司runtime。 |
+| D7 路线违背 | CLEAR | 未将CPU能力当作完整GPU/state或formal PASS；保留既定阈值和owners。 |
+
+**文档检查：** S1–S6无新缺陷；MP4 scalar/native/fake integration尚待验证，仍归P4。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：公司runtime运行12个新检查 → 完成标志：实际business/owner/container/hash全部消费；结束通过的CPU harness扩展。
+2. 并行：P3原Dense全量矩阵 ‖ P4 native资源wait；实际结束后仅一个8GPU capture。
+3. Native operands/MP4 arithmetic/strict full fake/state → formal compute/simulator/default/overlap → migration/B/A/skills。
+
+## 4. 最值得关注的 3 点
+
+1. 当前local input与peer sends独立重建已PASS，保存的native output不参与计算。
+2. Four-member MP scalar和真实TP2 fake call path仍需native证据，不能外推CPU结果。
+3. Dense仍6/72；nativewaiter没有分配新GPU，资源顺序保持。
