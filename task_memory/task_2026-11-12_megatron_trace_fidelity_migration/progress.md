@@ -52,7 +52,8 @@
 
 - **completed P4 vocab/sequence/RNG CUDA verification:** `exp-1113-164832-263216` Succeeded on node0002, one H800, Python3.9.18/Torch2.1.2, 16:54:54–17:00:44 HKT on 2026-11-13. Exit0/restart0; creator, current local NFS, image digest and all17 frozen code/test hashes match. Launcher has ended. Both logical ranks0/7 completed15steps with8F/8B/1finalization/1finite successful optimizer. Native/fake initial parameters are exact55/55 and56/56 respectively; each rank's552 module calls have exact input/output layouts on all15steps. Vocab shard24704 and rank7 output256x1x24704 pass. Selected evidence: `old_qwen_output_shape_comparison_1113b.json` and `old_qwen_output_shape_fit_terminal_1113b.json`; raw22MB result remains in personal cloud and as an active local comparison input.
 - **in-progress all-rank P4 CUDA audit:** `exp-1113-174002-141817`, eight H800/64CPU/512GB/codesign, sourcea3a6a7e/21frozen hashes, currentlocalNFS/creator verified. Launcher session59560/PID3282821 alive; personal API18:00:51HKT confirmsRunning/node0320/containerstarted17:54:05HKT/restart0. Worker89checksPASS/1warning in9.78s. Bothexpert_replicas/tensor_parallel xall8ranks are requested. Bounded18:02:31HKT cloud read finds all8expert_replicas final audit files; tensor_parallel outputs are not yet present. No terminal16case/rank or timing pass yet.
-- **in-progress P3/P4 values and timing:** All1440 corresponding MoE records have equal fixed routes, expert identities and counts, but no matched input/scores/dispatch/expert/output values. Each fake rank has720 zero dispatch, expert and output records; native has none. Rank0 raw batches match15/15steps; rank7 raw metadata differs only in unused tokens/position_ids. Both ranks' actually used batch fields match15/15steps. Pipeline values still differ. All module shapes and initial weights now match, which is a completed correction milestone, not numerical/timing acceptance. The actual unequal-split/equal-split all-to-all self correction isCPUverified and worker89checks pass. Next: compare all16case/rank CUDA outcomes, then restore/qualify required remote operands and native-reference coverage. Analyzer verification remains complete; stop extending it. Corrected5/10/3 per-case/rank5% compute/10%step acceptance is unfinished.
+- **completed partial P4 self-exchange CUDA diagnosis:** expert_replicas ranks0–7 have444/444exactinitialparameters and15/15matchingmodulelayouts/batches perrank. All5760MoE dispatch/expert/output records are nonzero withmatchingroutes/experts/counts. Native fullvalueidentitystillfails0/5760dispatch/expert/outputmatches; firststagefirst-layerinput/scorematches16/720perrank anddivergesatdispatch, whilelaststagepipelineinputsalreadydiffer. Selected `old_qwen_self_expert_comparison_1113c.json`. Tensorparallelstillrunning; this is apartialcorrectionmilestone,notcompleteauditortimingacceptance.
+- **in-progress — P3/P4 numerical values and timing:** selfcontributioncorrectionhasactualCUDAeffectbutremoteEP/TP/pipelinevalues andstate remainunmatched. Nextconsumeall16case/ranksandCPU READY, thenreuseexisting nativepipeline replay beforedecidingremoteexchange changes. Analyzerverificationiscomplete;stop extendingit. Corrected5/10/3 per-case/rank5%compute/10%step acceptance remainsunfinished.
 
 - **in-progress CPU native-pipeline staging — P3/P4:** `exp-1113-175244-157518`,0GPU/4CPU/16GB/codesign, launcher session41272/PID3570105 alive. Personal API18:00:51HKT confirmsStarting/node0174/ContainerCreating. Source099036b freezes only `prepare_qwen_pipeline_replay.py` and `audit_old_dense_work.py`;1920tensors/16case-ranks/754974720payloadbytes are metadata-preflightqualified, not yet content-qualified. No READY exists.
 
@@ -2290,3 +2291,60 @@ P3 batch comparison refinement: exactnative/fake ranks0/7 used fields matchall15
 P3 nativepipelineCPUpreflight: `prepare_qwen_pipeline_replay.py` selectsactual receivedinput/output-gradient tensors fromexistingnativeauditmetadata andstagesunchangedper-step/per-microbatch.ptfiles afterexacttensoridentityvalidation. Actual16case/ranks yield1920uniquereplaytensors/754974720payloadbytes, noMoEsnapshots copied. Metadata/filename/step/microbatch preflight andPython3.9ASTPASS; actualCPUcontentvalidation/staging stillpending. Reuseexistingreplayformat andcoreloader; this is the prerequisite forreplacingfakepipeline fallbackoperand values. No newGPUallocation orsimulatorinterface. PlannedCPU0GPUcodesignjobalso reads existinggdb/core_pattern for the open native teardown diagnostic; no runtime install or teardown behavior change.
 
 P3/P4 resumption,2026-11-13 18:02HKT: inspectedactualHEAD099036b/worktree/taskrecords andconsumedexistingpersonalAPIquerieswithoutsubmission. Worker89checksPASS;GPUauditRunning/node0320 andall8expert auditfiles arealreadyavailable. CPUstageStarting/node0174/ContainerCreating;READYmissing. Sourcefreezesandbothlaunchersretained. Nextimmediatecomparisonusesexistingnativecopiesandboundedexactfakefiles,notanotherGPUallocation. NativeabortcomponentremainsUNKNOWN;three-repetitiontiming/migration/overlap/Bfullfake/A/skillsandfinalintegrationremainunfinished.
+
+P4 expert-replicas CUDA milestone,2026-11-13 18:03HKT: boundedexactreadcompleted all8audits usingexistingcomparator/immutable nativecopies. Initial444/444andall15modulelayoutsPASS. All5760dispatch/expert/output recordsarenonzero; remotevalues/stateFAIL remainvisible. First-stageinput/scoresagreebeforefirstdispatch;thisnarrows the nextcause tomissingpeercontributions. NoGPUsubmission,sourceedit,scaleortimingpass. Report `test_report_2026-11-13_qwen_self_exchange.md` andselectedcomparisonarchiveactualcounts;peakRSS421304KiB.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 基线和 worktrees 已记录。 |
+| P2 | PASS | 固定 target、B先A、八GPU和5%/10%已确定。 |
+| P3 | TODO | 原始证据齐备；native第三轮退出失败，完整 timing仍待完成。 |
+| P4 | TODO | Self correction的八rankCUDA结果通过；remote值/state及另一case待验证。 |
+| P5a | PASS | 固定 target runtime/API 已调查。 |
+| P5b | TODO | 依赖P3/P4完成。 |
+| P6B | TODO | Timing、overlap和fullfake尚未完成。 |
+| P6A | TODO | B完成后再确定fullmodel资源和测量。 |
+| P7 | TODO | Skills、archive和最终branch整合尚未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 099036b至八rankself诊断｜**当前前沿：** P3/P4值和timing。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 复用compare_rank和实际audit文件；没有扩展analyzer。 |
+| D2 细节反复重试 | CLEAR | 消费现有jobs，已有self假设得到了CUDA实证；无重提。 |
+| D3 支线问题修补 | CLEAR | Self/remote输入和state直接属于既定workload身份要求。 |
+| D4 可并行任务停滞 | CLEAR | 同时推进零GPUstaging和已有GPU结果；八GPU已占满。 |
+| D5 超范围镀金 | CLEAR | 无core接口、format、阈值或runtime变化。 |
+| D6 分析空转 | CLEAR | 实际444参数及5760records验证推进P4，且定位首次dispatch差异。 |
+| D7 路线违背 | CLEAR | 保持target、B先A和资源；nativeFailed不改成PASS。 |
+
+**文档检查：** S5 progress Current State旧称全部fake专家值为零；现有5760nonzero证据已替换。S1–S4/S6未发现缺陷。
+**归因：** 无执行偏离；S5是过期运行状态。
+
+## 3. 纠正建议
+
+**分支：** B：先按当前证据更新记录。
+
+**文档更新（先执行）：**
+1. progress.md Current State：记录expert case实际nonzero和剩余remote/state失败（可直接执行，已完成）。
+2. test_report_2026-11-13_qwen_self_exchange.md：保留实际89workerchecks、八rank结果和timing验证限制（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3/P4：消费tensorparallel八rank及CPU READY → 完成标志：全部16case/rank和1920实际pipeline tensors得到验证，terminal状态核实。
+2. P3/P4：复用已有nativepipeline replay并定位remoteEP/TP残差 → 完成标志：实际对应输入/操作/state具备可比较证据。
+3. P3/P4：保留native退出失败并补足成功reference/三轮5%/10% → 达标后开始P5b。
+
+## 4. 最值得关注的 3 点
+
+1. Self correction后5760expertrecords全部nonzero；初始444参数和modulelayouts完全一致。
+2. Remote values和gradients/state仍不匹配；没有timingPASS。
+3. 当前八GPU/零GPUjobs须先消费；migration/overlap/A/skill和最终整合仍待完成。
