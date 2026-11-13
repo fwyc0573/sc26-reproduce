@@ -3237,3 +3237,6 @@ P4 actual TP primitive milestone,2026-11-13: exp-1113-210655-002424/owner26915 e
 1. TP primitive证实本地flatten/copy与唯一通信metadata；不能替代完整模型验收。
 2. Native reanalysis仍在执行，sourcefreeze尚未释放。
 3. Layer5inputgradient1.49e-08差异和layer4后续放大仍需因果检验；strict equality不变。
+
+
+P4 local backward branch preparation,2026-11-13: added tests/integration/megatron_fidelity/probe_qwen_backward_branches.py, using actual initialized router/permute and independently checked native operands. Pre-recorded three hypotheses: expert accumulation variability, router/aux discrepancy, or final BF16 addition. CPU preflight actualpermute/default3/deterministic3/manualtoken-gradient/branchsum PASS; faultinjection preserveserror/restoresmode PASS. OneH800 launcher1113r prepared with CUDA_DEVICE_MAX_CONNECTIONS=1 and CUBLAS_WORKSPACE_CONFIG=:4096:8,20repeats/mode. It validates native router initialweight, native/fake leaf operands and native loss/microbatch scaling before local evaluation, then stops before fulltraining. NativeCPUreanalysis stillRunning and5filefreeze retained. GPUresults pending.
