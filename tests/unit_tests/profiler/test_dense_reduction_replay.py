@@ -3,6 +3,7 @@
 from pathlib import Path
 import sys
 
+import json
 import pytest
 import torch
 
@@ -69,7 +70,7 @@ def test_wrong_remote_operand_fails_native_output_comparison(tmp_path):
 
 
 @pytest.mark.parametrize("group_name,scalar,captured", [("dp", False, True),
-    ("dp_cp", False, True), ("embedding", False, True), ("model", True, True),
+    ("dp_cp", False, True), ("expert_dp", False, True), ("embedding", False, True), ("model", True, True),
     ("dp", True, False), ("model", False, False)])
 def test_native_hook_selects_gradient_and_optimizer_boundaries(group_name, scalar, captured):
     import ast
@@ -81,7 +82,7 @@ def test_native_hook_selects_gradient_and_optimizer_boundaries(group_name, scala
     function = next(node for node in ast.walk(tree)
                     if isinstance(node, ast.FunctionDef) and node.name == "all_reduce")
     function.decorator_list = []
-    groups = {name: object() for name in ("dp", "dp_cp", "embedding", "model")}
+    groups = {name: object() for name in ("dp", "dp_cp", "expert_dp", "embedding", "model")}
     observed = Mock()
     original = Mock(return_value="original-result")
     namespace = {"active": observed, "original_reduce": original,
@@ -89,6 +90,7 @@ def test_native_hook_selects_gradient_and_optimizer_boundaries(group_name, scala
             get_process_group_ranks=lambda group: [0, 1])),
         "parallel_state": SimpleNamespace(get_model_parallel_group=lambda: groups["model"],
             get_embedding_group=lambda: groups["embedding"],
+            get_data_modulo_expert_parallel_group=lambda: groups["expert_dp"],
             get_data_parallel_group=lambda with_context_parallel=False:
                 groups["dp_cp"] if with_context_parallel else groups["dp"])}
     exec(compile(ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[])),
@@ -97,3 +99,25 @@ def test_native_hook_selects_gradient_and_optimizer_boundaries(group_name, scala
     namespace["all_reduce"](tensor, group=groups[group_name])
     assert observed.all_reduce.call_count == int(captured)
     assert original.call_count == int(not captured)
+
+
+def test_four_member_capture_keeps_local_operand_and_real_collective_result(tmp_path):
+    from audit_old_dense_work import tensor_identity
+
+    original = torch.tensor([1.0, 2.0, 3.0])
+    tensor = original.clone()
+    reduced = torch.tensor([10.0, 20.0, 30.0])
+    capture = DenseReductionCapture(tmp_path, 2, 0)
+
+    def execute():
+        tensor.copy_(reduced)
+        return "actual-collective-result"
+
+    assert capture.all_reduce(tensor, "SUM", [0, 1, 2, 3], execute) == "actual-collective-result"
+    manifest = json.loads(capture.finish().read_text())
+    record = manifest["records"][0]
+    payload = torch.load(record["path"], weights_only=True)
+    assert torch.equal(payload["input"], original)
+    assert torch.equal(tensor, reduced)
+    assert record["members"] == [0, 1, 2, 3]
+    assert record["output_identity"] == tensor_identity(reduced)

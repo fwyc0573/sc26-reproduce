@@ -32,7 +32,7 @@ def main():
         nonlocal active, step
         resolved = get_args()
         if resolved.is_scaling_mode or resolved.overlap_grad_reduce:
-            raise ValueError("Native Dense operand capture requires real execution with overlap off")
+            raise ValueError("Native operand capture requires real execution with overlap off")
         active = DenseReductionCapture(options.reduction_input_directory, resolved.rank, step)
         try:
             result = original_step(*args, **kwargs)
@@ -53,11 +53,12 @@ def main():
         is_gradient = tensor.numel() > 1 and any(group is candidate for candidate in (
             parallel_state.get_data_parallel_group(),
             parallel_state.get_data_parallel_group(with_context_parallel=True),
+            parallel_state.get_data_modulo_expert_parallel_group(),
             parallel_state.get_embedding_group()))
         if not (is_model_scalar or is_gradient):
             return execute()
         if async_op:
-            raise ValueError("Native Dense operand capture requires synchronous collectives")
+            raise ValueError("Native operand capture requires synchronous collectives")
         members = torch.distributed.get_process_group_ranks(group)
         return active.all_reduce(tensor, str(op).split(".")[-1], members, execute)
 

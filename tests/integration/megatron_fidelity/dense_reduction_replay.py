@@ -18,8 +18,8 @@ class DenseReductionCapture:
     def all_reduce(self, tensor, op, members, original):
         import torch
 
-        if len(members) != 2 or self.rank not in members:
-            raise ValueError("Dense B operand capture requires the actual two-member group")
+        if self.rank not in members:
+            raise ValueError("Native operand capture rank is absent from its collective group")
         ordinal = len(self.records)
         record = {"rank": self.rank, "step": self.step, "ordinal": ordinal,
                   "op": op, "members": list(members), "input_identity": tensor_identity(tensor)}

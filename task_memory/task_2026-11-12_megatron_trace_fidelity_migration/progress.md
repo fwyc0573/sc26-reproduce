@@ -3525,3 +3525,6 @@ P4 matched deterministic strict fake milestone,2026-11-13: exp-1113-215002-45393
 1. Rank0完整firststep的192collectives和55preDPgradients已exact，原earlybackward原因有实际matched证据。
 2. DP之后55/55不exact；lr0使weightsTrue不能证明optimizerstate。
 3. 其他ranks、后续steps与formal5/10/3仍未验证；migration/B/A/skills保持未完成。
+
+
+P4 native reduction capture preparation,2026-11-13: two new regressions initiallyFAIL(1.60s): native4-member operand guard and omittedexpert-replica group. Minimumfix removes capture-onlygroup-size assumption, adds existingexpertDPgetter tocentralnativegradientselection, and givesexistingnativeQwenrunner --reduction-input-directory for thatsamecaptureentry/manifests. All14affectedtestsPASS1.69s. FouractualGlooranks+two-member subgroup produce6PASS captures withpreinputs/reducedidentities/originalreturns;noGPU/NCCLclaim. NativeQwen2step/8rank/8microbatch/backwarddeterministic/captureentrydry-runPASS. IndependentDensecorrected5warm/10measured/3rep/all4rank/all4modecommandcoveragePASS:48captures/24exports; actualnativeinputreadiness/sourcequalificationandGPUrunsremainpending. Scope/equality/formalthresholds unchanged.

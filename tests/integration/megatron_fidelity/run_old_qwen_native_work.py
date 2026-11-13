@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--measured-steps", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--deterministic-backward", action="store_true")
+    parser.add_argument("--reduction-input-directory", type=Path)
     options = parser.parse_args()
     if min(options.warmup_steps, options.measured_steps) <= 0:
         parser.error("warmup and measured step counts must be positive")
@@ -27,6 +28,8 @@ def main():
         parser.error("cases must be unique names in the native command report")
     cloud = options.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.reduction_input_directory is not None:
+        options.reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     scripts = Path(__file__).resolve().parent
     commands = []
     steps = options.warmup_steps + options.measured_steps
@@ -42,18 +45,22 @@ def main():
         if arguments[arguments.index("--do-trace") + 1] != "False" or "--overlap-grad-reduce" in arguments:
             parser.error("native work capture requires the retained trace-off, overlap-off case")
         command = [sys.executable, "-m", "torch.distributed.run", "--standalone",
-                   "--nproc-per-node", str(case["world_size"]), str(scripts / "audit_old_dense_work.py"),
+                   "--nproc-per-node", str(case["world_size"]), str(scripts / ("audit_old_dense_work.py" if options.reduction_input_directory is None
+                       else "capture_old_dense_reduction_inputs.py")),
                    *arguments, "--output-directory", str(cloud / case["case"] / "audit"),
                    "--native-replay-directory", str(cloud / case["case"] / "pipeline_replay"),
                    "--optimizer-state-fingerprints"]
         if options.deterministic_backward:
             command.append("--deterministic-backward")
+        if options.reduction_input_directory is not None:
+            command.extend(["--reduction-input-directory", str(options.reduction_input_directory / case["case"])])
         commands.append({"case": case["case"], "world_size": case["world_size"],
                          "microbatches": case["microbatches"], "command": command})
     report = {"scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
               "python": sys.version, "source": str(scripts.parents[2]), "commands": commands,
               "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
-              "deterministic_backward": options.deterministic_backward}
+              "deterministic_backward": options.deterministic_backward,
+              "reduction_input_directory": str(options.reduction_input_directory) if options.reduction_input_directory is not None else None}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
@@ -94,7 +101,15 @@ def main():
                 for row in audit["steps"])
             if not complete:
                 raise ValueError("Native Qwen work is incomplete or unsuccessful: " + item["case"] + "/rank" + str(rank))
-            ranks.append({"rank": rank, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
+            reductions = []
+            if options.reduction_input_directory is not None:
+                for ordinal in range(steps):
+                    manifest_path = options.reduction_input_directory / item["case"] / f"rank{rank}" / f"step{ordinal}" / "collectives.json"
+                    manifest = json.loads(manifest_path.read_text())
+                    if not manifest["completed"] or manifest["rank"] != rank or manifest["step"] != ordinal or not manifest["records"]:
+                        raise ValueError("Native Qwen collective capture is incomplete: " + str(manifest_path))
+                    reductions.append({"step": ordinal, "manifest": str(manifest_path), "collective_count": len(manifest["records"])})
+            ranks.append({"rank": rank, "reduction_collectives": reductions, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
                           "complete_steps": len(audit["steps"]), "steps": [{
                               "ordinal": ordinal, "measured": ordinal >= options.warmup_steps,
                               "forward_count": row["forward_count"], "backward_count": row["backward_count"],
