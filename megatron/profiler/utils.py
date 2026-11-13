@@ -324,76 +324,29 @@ def get_batch_on_this_tp_rank(data_iterator, args):
        if args.fake_tp > 1:
            broadcast_wrapper(input_, func=func, tp_group=None, tp_src_rank=None)
 
-    if args.tp_rank  == 0:
-       if data_iterator is not None:
-           data = next(data_iterator)
-       else:
-           data = None
+    data = next(data_iterator)
+    batch = {
+        'tokens': data["tokens"].cuda(non_blocking=True),
+        'labels': data["labels"].cuda(non_blocking=True),
+        'loss_mask': data["loss_mask"].cuda(non_blocking=True),
+        'attention_mask': None if "attention_mask" not in data else data["attention_mask"].cuda(non_blocking=True),
+        'position_ids': data["position_ids"].cuda(non_blocking=True),
+    }
 
-       batch = {
-           'tokens': data["tokens"].cuda(non_blocking = True),
-           'labels': data["labels"].cuda(non_blocking = True),
-           'loss_mask': data["loss_mask"].cuda(non_blocking = True),
-           'attention_mask': None if "attention_mask" not in data else data["attention_mask"].cuda(non_blocking = True),
-           'position_ids': data["position_ids"].cuda(non_blocking = True)
-       }
-
-       if args.fake_pp == 1:
-            _broadcast(batch['tokens'],func="tokens")
-            _broadcast(batch['labels'],func="labels")
-            _broadcast(batch['loss_mask'],func="loss_mask")
-            _broadcast(batch['attention_mask'],func="attention_mask")
-            _broadcast(batch['position_ids'],func="position_ids")
-       elif args.is_pre_process:
-            _broadcast(batch['tokens'],func="tokens")
-            _broadcast(batch['attention_mask'],func="attention_mask")
-            _broadcast(batch['position_ids'],func="position_ids")
-
-       elif args.is_post_process:
-            _broadcast(batch['labels'],func="labels")
-            _broadcast(batch['loss_mask'],func="loss_mask")
-            _broadcast(batch['attention_mask'],func="attention_mask")
-
-    else:
-       # load_batch_memcpy, 考虑到没有真实执行broadcast，因此将empty替换为randint
-       tokens = torch.randint(1, 1001, (args.micro_batch_size, args.seq_length), dtype=torch.int64, device=torch.cuda.current_device())
-       labels = torch.randint(1, 1001, (args.micro_batch_size, args.seq_length), dtype=torch.int64, device=torch.cuda.current_device())
-       loss_mask=torch.empty((args.micro_batch_size,args.seq_length), dtype = torch.float32 , device = torch.cuda.current_device())
-       if args.create_attention_mask_in_dataloader:
-            attention_mask = torch.randint(0, 2, (args.micro_batch_size, 1, args.seq_length, args.seq_length), dtype=torch.bool, device=torch.cuda.current_device())
-       else:
-           attention_mask=None
-       position_ids = torch.randint(0, args.seq_length, (args.micro_batch_size, args.seq_length), dtype=torch.int64, device=torch.cuda.current_device())
-
-       if args.fake_pp == 1:
-            _broadcast(tokens,func="tokens")
-            _broadcast(labels,func="labels")
-            _broadcast(loss_mask,func="loss_mask")
-            _broadcast(attention_mask,func="attention_mask")
-            _broadcast(position_ids,func="position_ids")
-            
-       elif args.is_pre_process:
-            labels = None
-            loss_mask = None
-            
-            _broadcast(tokens,func="tokens")
-            _broadcast(attention_mask,func="attention_mask")
-            _broadcast(position_ids,func="position_ids")
-       elif args.is_post_process:
-            tokens = None
-            position_ids = None
-            
-            _broadcast(labels,func="labels")
-            _broadcast(loss_mask,func="loss_mask")
-            _broadcast(attention_mask,func="attention_mask")
-
-       batch = {
-           'tokens': tokens,
-           'labels': labels,
-           'loss_mask': loss_mask,
-           'attention_mask': attention_mask,
-           'position_ids': position_ids
-       }
+    if args.fake_pp == 1:
+        _broadcast(batch['tokens'], func="tokens")
+        _broadcast(batch['labels'], func="labels")
+        _broadcast(batch['loss_mask'], func="loss_mask")
+        _broadcast(batch['attention_mask'], func="attention_mask")
+        _broadcast(batch['position_ids'], func="position_ids")
+    elif args.is_pre_process:
+        _broadcast(batch['tokens'], func="tokens")
+        _broadcast(batch['attention_mask'], func="attention_mask")
+        _broadcast(batch['position_ids'], func="position_ids")
+    elif args.is_post_process:
+        _broadcast(batch['labels'], func="labels")
+        _broadcast(batch['loss_mask'], func="loss_mask")
+        _broadcast(batch['attention_mask'], func="attention_mask")
 
     return batch
 

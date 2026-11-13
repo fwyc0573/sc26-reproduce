@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified and archived the corrected TP2 rank1/rank7 15-step fit after proving the uninitialized mask causes real main-gradient NaNs. |
 | 2026-11-13 | Recovered rank7 anomaly at attention projection; prepared falsifiable loss/operand observations. |
 | 2026-11-13 | Archived corrected full Dense rank0 regression and remaining elapsed/active discrepancy; recorded possible early shared-node overlap. |
 | 2026-11-13 | Prepared isolated full-step corrected rank0 controls with unchanged formal windows; kept the primary measurement source frozen. |
@@ -32,8 +33,8 @@
 ## Current State
 
 - **completed — P1/P2/P5a:** baseline, accepted scope/resources/criteria and pinned-target compatibility map are recorded.
-- **in-progress — P3/P4:** this worktree isolates corrections from the primary branch's running48-capture Dense baseline. Replay exclusion passed the complete Dense rank0 regression; GPU-active total/F/B/optimizer errors are below0.3% in that window, while ordinary CMD elapsed gaps remain. TP2 fixed routing passed the original shape seam and rank0 fit; rank7 native validation still fails. Anomaly identifies attention projection `_LinearBackward`; targeted loss/operand observations are running as exp-1113-130736-314960. CPU batch/loss seam reproduces nonfinite loss under zero/NaN allocator contents:6failed/6passed before any fix. Native Qwen runtime/work identity and timing remain pending.
-- **Primary baseline:** exp-1113-093713-924416 remainsRunning on node0301;9/48captures and4/24exports complete. Launcher63909 and conditional simulator launcher22631 remain live. Source is frozen. Completed native Dense measurements and inputs are retained; do not rerun them.
+- **in-progress — P3/P4:** this worktree isolates corrections from the primary branch's running48-capture Dense baseline. Replay exclusion passed the complete Dense rank0 regression; GPU-active total/F/B/optimizer errors are below0.3% in that window, while ordinary CMD elapsed gaps remain. Qwen fixed-routing gather is corrected. Actual-gradient observation proved the nonzero-TP uninitialized mask yields sum0 -> lossNaN ->44/56nonfinite main_grads ->native rejection. The shared dataset-batch correction passed23CPUchecks and TP2rank1/rank7 each15complete GPUsteps with the native guard; matched-native work/routing/state and timing remain unqualified.
+- **Primary baseline:** exp-1113-093713-924416 remainsRunning on node0301;10/48captures and4/24exports complete. Launcher63909 and conditional simulator launcher22631 remain live. Source is frozen. Completed native Dense measurements and inputs are retained; do not rerun them.
 - **pending — P5b/P6B/P6A/P7:** migration, Qwen complete accuracy, overlap qualification and Bfullfake remain; Aresources/accuracy and final skill/archive follow B. Isolated code and task records must merge after the primary measurement stops reading source.
 
 ## Actions and Evidence
@@ -1285,3 +1286,61 @@ Isolated continuation,2026-11-13: expected-failure diagnostic exp-1113-125911-17
 Isolated RCA correction,2026-11-13: boundaryprobe1113b shows finite first loss/projection operands/incoming gradients. Exact TE5b90b7fsource maps backwardoutput0to wgrad; fused accumulation can return unused torch.empty placeholder. Thus anomaly observation does not establish realmain_grad failure. Next native-gradient observation retains original batch/native guard and removes only diagnostic anomaly; loss/mask/nonfinitemain_grad afteractualB distinguishes production failure. CPU datasetbatchfix23checks passes but core restored toHEADfor this probe. No TE behavioral fix, zero_out_wgrad or epsilon is applied.
 
 IndependentP3prerequisite,2026-11-13: actualChainedOptimizerstate=None breaks existing optimizerfingerprints (1FAILED/1PASS). Existing observer now reads eachchildstate retainingreportformat;10CPUchecks pass. BF16audit skips absentFP16lossscaler hooks and includesexpertbuffers in DDP summaries. These are inspected/CPUpreparations, notQwenidentityverification. Native-gradientprobe76207 remainsindependent; originalutils retaineduntilits captureends.
+
+IsolatedP4causeconfirmed,2026-11-13: nativegradientprobeexp-1113-131225-079970 reproduces realfailure withoutanomaly: iteration0all8Bfinite; iteration1mb0mask.sum0 -> lossNaN ->44/56main_gradsnonfinite ->nativeNaNguard. ApplieddatasetbatchpathforallfakeTPranks;23CPUchecks pass. PreparingaffectedTP2rank1/7each15stepfit with5warm/10measured, preservingguard andtraceoff. Dense10/48captures/4/24exports; originalsource/launchersremainuntouched.
+
+Isolated P4 verified deliverable,2026-11-13: checked exp-1113-131550-154755 business and post-launcher platform state. TP2rank1/rank7 each15steps pass8F/8B/1finalization/1successful finite optimizer; rank1norm0 with unqualified generated pipeline gradients and rank7norm0.33464628293494986..2.9183935956616986. Both modelreturn0; platform/replicaSucceeded, exit0/restart0, node0162 distinct from Dense0301. Exact worker source hashes match current files. Affected23CPUchecks rerunPASS3.05s. This closes the mask regression, not Qwen native identity/timing. Original launchers and frozen source retained; active task allocation returns to1H800.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与worktree已有记录。 |
+| P2 | PASS | 固定target、资源、协议和阈值已确认。 |
+| P3 | TODO | Dense10/48；Qwen rank1/rank7完整fit通过，严格身份未完成。 |
+| P4 | TODO | Replay、routing和mask已因果验证；普通CMD差异仍待解释和修正。 |
+| P5a | PASS | 固定target兼容性mapping完成。 |
+| P5b | TODO | 旧版完整测量与RCA后迁移。 |
+| P6B | TODO | Qwen准确性、overlap和fullfake待验收。 |
+| P6A | TODO | B后确定资源并验证全尺寸。 |
+| P7 | TODO | Migration skill与English archive待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 2cfa466至本次mask GPU回归｜**当前前沿：** P3/P4 Dense完整矩阵与Qwen严格身份。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 实际batch/loss seam及一次15-step回归直接验证已复现的阻塞。 |
+| D2 细节反复重试 | CLEAR | Native-main-gradient观测区分占位wgrad与真实失败，单次因果修正后通过。 |
+| D3 支线问题修补 | CLEAR | Mask使Qwen原生guard拒绝，属于P3/P4必要前置。 |
+| D4 可并行任务停滞 | CLEAR | Dense矩阵持续；8GPU native与当前1GPU冲突，CPU身份准备可继续。 |
+| D5 超范围镀金 | CLEAR | 无新增核心schema、fallback或无关功能。 |
+| D6 分析空转 | CLEAR | 原始真实失败链已转为通过的代码修正与GPU回归。 |
+| D7 路线违背 | CLEAR | 原源码冻结、粗粒度compute、固定target及B先A后保持。 |
+
+**文档检查：** S5：隔离Current State仍记anomaly观测运行，实际mask回归已通过；已更新。S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新陈旧状态后继续。
+
+**文档更新（先执行）：**
+1. progress.md Current State与NaN报告：记录真实因果链、15-step回归和身份限制（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 提交已验证mask修正和原始因果证据 → 完成标志：源码、CPU/GPU证据一并提交。
+2. 并行：保持Dense矩阵/自动模拟 ‖ 检查Qwen严格身份所需batch、TP/EP routing、pipeline及BF16 optimizer实际路径；仅对缺失的必要能力做最小准备。
+3. 资源释放后8GPU Qwen native；主矩阵停止读源码后合并双方交付，再完成受影响精度回归与迁移。
+
+## 4. 最值得关注的 3 点
+
+1. Mask问题已实测修正，rank1零梯度仅属于generated-pipeline functional范围，不能作native身份通过。
+2. 普通CMD elapsed/active差异、完整Dense及Qwen5%/10%均未验收。
+3. 原矩阵两条launcher保留；迁移、overlap、A和最终skill仍待完成。

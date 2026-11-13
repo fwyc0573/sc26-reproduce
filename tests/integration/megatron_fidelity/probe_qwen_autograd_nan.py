@@ -14,12 +14,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 
 
-if len(sys.argv) > 1 and sys.argv[1] == "--anomaly-worker":
+if len(sys.argv) > 1 and sys.argv[1] in ("--anomaly-worker", "--native-gradient-worker"):
+    anomaly = sys.argv[1] == "--anomaly-worker"
     del sys.argv[1]
     sys.path.insert(0, str(ROOT))
     import torch
 
-    torch.autograd.set_detect_anomaly(True, check_nan=True)
+    torch.autograd.set_detect_anomaly(anomaly, check_nan=True)
     import megatron.training.training as training
     import megatron.profiler.utils as fake_work
     from megatron.training import get_args
@@ -48,10 +49,24 @@ if len(sys.argv) > 1 and sys.argv[1] == "--anomaly-worker":
 
     fake_work.sim_loss_func = loss
     original_setup = training.setup_model_and_optimizer
+    parameters = []
+    original_backward = fake_work.sim_backward_step
+
+    def backward(*args, **kwargs):
+        result = original_backward(*args, **kwargs)
+        nonfinite = [{"name": name, **tensor_values(param.main_grad)}
+                     for name, param in parameters if not torch.isfinite(param.main_grad).all()]
+        observe("main_gradients_after_backward", nonfinite=nonfinite,
+                parameter_count=len(parameters))
+        return result
+
+    fake_work.sim_backward_step = backward
 
     def setup(*args, **kwargs):
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         for chunk in model:
+            parameters.extend((name, param) for name, param in chunk.named_parameters()
+                              if hasattr(param, "main_grad"))
             for name, module in chunk.named_modules():
                 if not name.endswith("self_attention.linear_proj"):
                     continue
@@ -80,6 +95,8 @@ else:
         parser.add_argument("--cloud-directory", type=Path, required=True)
         parser.add_argument("--local-report", type=Path, required=True)
         parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument("--native-gradients", action="store_true",
+                            help="Observe actual main_grad with the native guard, without anomaly checks")
         options = parser.parse_args()
         cloud = options.cloud_directory.resolve()
         cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -88,7 +105,8 @@ else:
         command = list(item["command"])
         entry = next(index for index, value in enumerate(command)
                      if Path(value).name == "capture_old_dense_controls.py")
-        command[entry:entry + 1] = [str(Path(__file__).resolve()), "--anomaly-worker"]
+        worker_mode = "--native-gradient-worker" if options.native_gradients else "--anomaly-worker"
+        command[entry:entry + 1] = [str(Path(__file__).resolve()), worker_mode]
         command[0] = sys.executable
         command[command.index("--output") + 1] = str(cloud / "samples.json")
         command[command.index("--scaling-replay-cache-tag") + 1] = cloud.name
@@ -99,7 +117,7 @@ else:
             "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in (
                 "megatron/core/transformer/moe/moe_layer.py", "megatron/core/tensor_parallel/mappings.py",
                 "tests/integration/megatron_fidelity/capture_old_dense_controls.py")},
-            "functional_fit_pass": False,
+            "functional_fit_pass": False, "anomaly_detection": not options.native_gradients,
         }
         if options.dry_run:
             print(json.dumps(report, indent=2))
@@ -119,11 +137,16 @@ else:
         report.update(model_returncode=result.returncode, log=str(log), nan_backward_operations=matches,
                       anomaly_identified=result.returncode != 0 and bool(matches),
                       observations=observations)
+        report["native_gradients_nonfinite"] = any(
+            row["nonfinite"] for row in observations if row["kind"] == "main_gradients_after_backward")
+        report["native_guard_rejected"] = "found NaN in local grad norm" in text
+        report["diagnosis_identified"] = (report["native_gradients_nonfinite"] and report["native_guard_rejected"]
+                                          if options.native_gradients else report["anomaly_identified"])
         payload = json.dumps(report, indent=2) + "\n"
         (cloud / "diagnosis.json").write_text(payload)
         options.local_report.write_text(payload)
         print("QWEN_AUTOGRAD_NAN", json.dumps(matches), flush=True)
-        return 0 if report["anomaly_identified"] else 1
+        return 0 if report["diagnosis_identified"] else 1
 
     if __name__ == "__main__":
         raise SystemExit(main())
