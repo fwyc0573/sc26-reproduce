@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Reproduced actual chained-optimizer state failure; preserved each child state and prepared BF16 audit hooks. |
 | 2026-11-13 | Reproduced BF16 tensor-identity failure and verified generic storage-byte hashing with legacy signed-zero behavior. |
 | 2026-11-13 | Prepared the two approved eight-GPU native cases with existing capture/summary mechanisms and verified CPU commands. |
 
@@ -50,3 +51,13 @@ PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m py
 ```
 
 Actual **8 PASSED in1.97s**. Tests require raw hashes to match exact storage bytes, signed zeros to compare equal only in the normalized hash, original scalar/noncontiguous shapes, and unchanged legacy integer NumPy bytes; existing three Dense state-comparison tests pass. Log `/data/ycfeng/tmp/megatron-audit-bfloat16-green-1113.log`. Python3.9 AST and diff checks pass. Full Qwen identity-capture integration and ChainedOptimizer handling are still pending; the hash fix alone is not a work-identity pass.
+
+## Chained optimizer audit prerequisite
+
+The actual ChainedOptimizer class initializes param_groups from its children and leaves state=None. The existing optimizer_state_identities directly indexed optimizer.state and cannot observe MoE moments. A regression constructs the actual ChainedOptimizer class body with two Adam state-bearing children; optional GPU imports are excluded, but the real chain constructor is exercised.
+
+Red command: `PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_optimizer.py --tb=short`. Python3.12.13/Torch2.11.0+cu130; actual1FAILED/1PASSED in17.45s, TypeError at optimizer.state[param]. Log `/data/ycfeng/tmp/megatron-qwen-optimizer-audit-red-1113.log`.
+
+Correction reads each existing child state's parameters/groups, preserving the flat existing report format and the single-optimizer path. Green command adds existing tensor identity and Dense state comparison checks; actual10PASSED in2.96s. Every main weight, step, exp_avg and exp_avg_sq is present; both distinct children remain distinguishable. Log `/data/ycfeng/tmp/megatron-qwen-optimizer-audit-green-1113.log`.
+
+Inspected MixedPrecisionOptimizer only owns a live grad_scaler in the FP16 path; BF16 uses grad_scaler=None, and ChainedOptimizer does not expose child unscale methods. The audit now attaches those existing callbacks only when resolved.fp16 is true. Counts/history remain empty for BF16 and unchanged for FP16. It also includes expert_parallel_buffers in communication-issued and gradient-scaling summaries, matching DDP's actual finish_grad_sync traversal. These changes prepare supported BF16/MoE runtime observation; the full native/fake audit has not yet executed, so it is not qualified work identity, routing/dispatch coverage or GPU acceptance.

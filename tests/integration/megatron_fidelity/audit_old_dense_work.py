@@ -50,14 +50,15 @@ def optimizer_state_identities(optimizer):
     import torch
 
     groups = []
-    for group in optimizer.param_groups:
-        states = []
-        for param in group["params"]:
-            state = {key: tensor_identity(value) if torch.is_tensor(value) else value
-                     for key, value in optimizer.state[param].items()}
-            states.append({"main_parameter": tensor_identity(param), "state": state})
-        groups.append({"settings": {key: value for key, value in group.items() if key != "params"},
-                       "parameters": states})
+    for child in getattr(optimizer, "chained_optimizers", [optimizer]):
+        for group in child.param_groups:
+            states = []
+            for param in group["params"]:
+                state = {key: tensor_identity(value) if torch.is_tensor(value) else value
+                         for key, value in child.state[param].items()}
+                states.append({"main_parameter": tensor_identity(param), "state": state})
+            groups.append({"settings": {key: value for key, value in group.items() if key != "params"},
+                           "parameters": states})
     return groups
 
 
@@ -209,12 +210,12 @@ def main():
                 if expected is not None:
                     current["local_gradient_scaling_matches"] = current["post_dp_grads"] == expected
                 current["dp_communication_issued"] = all(bucket.communication_issued
-                    for chunk in model for buffer in chunk.buffers for bucket in buffer.buckets)
+                    for chunk in model for buffer in chunk.buffers + chunk.expert_parallel_buffers for bucket in buffer.buckets)
                 return result
             model_chunk.finish_grad_sync = finish_grad_sync
 
         report["gradient_scaling_factors"] = [bucket.gradient_scaling_factor
-            for chunk in model for buffer in chunk.buffers for bucket in buffer.buckets]
+            for chunk in model for buffer in chunk.buffers + chunk.expert_parallel_buffers for bucket in buffer.buckets]
         if options.native_reduction_directory is not None:
             original_all_reduce = torch.distributed.all_reduce
             model_parallel_group = optimizer.get_model_parallel_group()
@@ -235,23 +236,24 @@ def main():
             torch.distributed.all_reduce = all_reduce
 
         original_step = optimizer.step
-        original_unscale = optimizer._unscale_main_grads_and_check_for_nan
-        original_scaler_update = optimizer.grad_scaler.update
         unscale_calls = 0
         scaler_updates = []
+        if resolved.fp16:
+            original_unscale = optimizer._unscale_main_grads_and_check_for_nan
+            original_scaler_update = optimizer.grad_scaler.update
 
-        @wraps(original_unscale)
-        def unscale():
-            nonlocal unscale_calls
-            unscale_calls += 1
-            return original_unscale()
-        optimizer._unscale_main_grads_and_check_for_nan = unscale
+            @wraps(original_unscale)
+            def unscale():
+                nonlocal unscale_calls
+                unscale_calls += 1
+                return original_unscale()
+            optimizer._unscale_main_grads_and_check_for_nan = unscale
 
-        @wraps(original_scaler_update)
-        def scaler_update(found_inf):
-            scaler_updates.append(bool(found_inf))
-            return original_scaler_update(found_inf)
-        optimizer.grad_scaler.update = scaler_update
+            @wraps(original_scaler_update)
+            def scaler_update(found_inf):
+                scaler_updates.append(bool(found_inf))
+                return original_scaler_update(found_inf)
+            optimizer.grad_scaler.update = scaler_update
 
         @wraps(original_step)
         def optimizer_step(*step_args, **step_kwargs):
