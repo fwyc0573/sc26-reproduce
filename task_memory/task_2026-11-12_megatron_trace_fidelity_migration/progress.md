@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Consumed strict replay company-runtime PASS and released8hashes; retained Dense/native/analysis owners. |
 | 2026-11-14 | Revalidated live Dense/CPU sources and verified the deferred native submission hash gate. |
 | 2026-11-14 | Consumed company capture prerequisite, prepared resource-gated native submission and retained verified skill experience. |
 | 2026-11-14 | Verified TP2/EP2 capture and reconstruction on CPU; preserved the original alias failure and real Gloo evidence. |
@@ -64,7 +65,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086 and deferred native76600. Dense is Running with6/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding and native capture CPU/runtime gates PASS, while full TP2 replay/state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with6/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4497,3 +4498,59 @@ P4 strict parallel replay CPU capability, 2026-11-14: new qwen_parallel_replay.p
 1. 当前local input与peer sends独立重建已PASS，保存的native output不参与计算。
 2. Four-member MP scalar和真实TP2 fake call path仍需native证据，不能外推CPU结果。
 3. Dense仍6/72；nativewaiter没有分配新GPU，资源顺序保持。
+
+P4 company-runtime strict replay completed, 2026-11-14: exp-1114-005801-623972/owner54923 succeeded on0451 with0GPU/8CPU/64GB. Actual Python3.9.18/Torch2.1.2/pytest8.4.1:12PASS3.65s, workerelapsed5.121897987s; owner/containerexit0/restart0. Personal API confirms creator/image/localNFS/requiredDense0346exclusion and8/8sourcehashes unchanged. Local/cloudbusiness SHA256matches; source freeze released. Final native GPU/state/default and formal accuracy remain unfinished. Dense analysis87199 starts the already prepared complete-matrix owner withjobs=[], and native76600 still has no jobname; Dense65086 remains Running6/72commands/276unchangedhashes. Keep all three owners alive and avoid core consolidation until original readers finish. Commands/evidence in test_report_2026-11-14_qwen_parallel_replay.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与隔离sources保留。 |
+| P2 | PASS | Fixed target/B-before-A/resources/thresholds固定。 |
+| P3 | TODO | Dense6/72；analysis87199等待全量。 |
+| P4 | TODO | Local48/company12PASS，GPU operands/full state/default/timing待验。 |
+| P5a | PASS | Target map已记录。 |
+| P5b | TODO | 必要P3/P4验证完成后迁移。 |
+| P6B | TODO | Formal accuracy/overlap/full fake待完成。 |
+| P6A | TODO | B后full-model accuracy与资源待完成。 |
+| P7 | TODO | Final skills/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** e9036ad至company-runtime消费与Dense analysis waiter启动｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 新replay在实际公司runtime验证后停止harness扩展，未复跑原已通过GPU embedding。 |
+| D2 细节反复重试 | CLEAR | 唯一CPU runtime job12checks直接通过，未重提GPU。 |
+| D3 支线问题修补 | CLEAR | 只运行P4新能力的必要前置与P3已有正式分析owner。 |
+| D4 可并行任务停滞 | CLEAR | Dense、CPU验证与waiter准备并行；native8与Dense1存在资源冲突。 |
+| D5 超范围镀金 | CLEAR | 无额外topology/schema或性能阈值；原分析命令未扩展。 |
+| D6 分析空转 | CLEAR | 实际12PASS和8hashrelease已消费，Dense完整后的分析已自动化等待。 |
+| D7 路线违背 | CLEAR | B≤8GPU、coarse ops、strict equality、正式阈值、B-before-A保持。 |
+
+**文档检查：** S5 report/plan的company-runtime pending与analysis未启动已同步实际结果/owner。S1–S4/S6无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：同步实际状态后继续。
+
+**文档更新（先执行）：**
+1. report/plan/progress：记录company12PASS、8hashrelease、analysis87199等待与native76600无job（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：保留Dense65086和analysis87199 → 完成标志：72commands/48captures/24exports与完整compute/simulator结果消费。
+2. P4：保留native76600 → 实际Dense容器结束后唯一8GPU capture，随后CPU native operands/MP4 arithmetic与strict full fake GPU/state。
+3. Formal compute/default/overlap → fixed-target迁移/B → A → final skills/archive/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. 新strict replay的实际公司runtime已通过，8hashreader释放；不再扩展CPU harness。
+2. Dense和两个waiters继续运行，任务仍只占用1H800，没有native duplicate。
+3. MP4 scalar、完整TP2 GPU/state与5%/10%正式验收尚未完成，不能宣称migration或B/A PASS。

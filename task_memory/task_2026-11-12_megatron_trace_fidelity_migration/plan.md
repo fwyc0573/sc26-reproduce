@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Strict TP2 replay passes local/company CPU checks; native and Dense analysis waiters retain resource and completeness gates. |
 | 2026-11-14 | Started the unique native resource waiter after verifying the post-wait CPU source hash gate. |
 | 2026-11-14 | CPU native-capture prerequisite is complete; native8GPU waits for actual Dense release and verified experience is retained as a draft. |
 | 2026-11-14 | Prepared complete native TP2/EP2 operand capture and CPU reconstruction; company-runtime prerequisite runs without GPUs. |
@@ -200,3 +201,7 @@ Prepared native submission is now a retained script, tests/integration/megatron_
 Repository skill draft skills/megatron-capture-migration/SKILL.md and references/verified-findings.md records the verified P4 call-path, value, arithmetic and measurement lessons with exact evidence links. Skill frontmatter validation and all reference targets PASS. This is supporting experience documentation; P7 final skill validation/delivery, target-version execution, formal B/A and final archive remain pending. The draft is not installed globally.
 
 P4 resource waiter active, 2026-11-14: native owner76600 runs the retained submit_qwen_parallel_capture.py at3512603 and has not created a job. Its report qwen_tp2_native_submission_1114c.json observes Dense Running and containers_ended=false. Dense65086 remains the unique oneH800 allocation; six of72 commands have succeeded and276source hashes remain unchanged. Keep the waiter script and five CPU-qualified inputs unchanged. CPU preparation of strict TP2 replay can proceed in separate files while waiting; native GPU qualification and fake state acceptance still require the captured operands. Do not change the original Dense runtime or start another native owner.
+
+P4 strict TP2 replay prerequisite completed, 2026-11-14: qwen_parallel_replay.py reuses the existing four-primitive assembler and native capture format, checking exact current local sends, readiness and group order before using peer sends. Local48checks and actual company-runtime12checks PASS, including six actual Gloo outputs; saved result tensors are not used. Company0GPU job exp-1114-005801-623972/owner54923 is Succeeded/exit0/restart0,8source hashes released. Do not extend the passed CPU harness further. Complete native TP2/EP2 GPU capture, MP4 scalar arithmetic qualification, strict full fake/backward/state/default and formal timing remain P4.
+
+P3 automatic analysis owner87199 now runs the existing /data/ycfeng/tmp/megatron-dense-formal-analysis-launch-1114a.py. Its original-worktree receipt dense_formal_analysis_submission_1114a.json has jobs=[] and waits for Dense full completion before compute/projection/90simulator comparisons; no new capture or GPU allocation. Preserve the original Dense source until its capture and analysis readers end. Native resource owner76600 remains waiting with no job name, and Dense65086 remains the single task H800 allocation. Consolidate both worktrees' code and task records after readers finish.

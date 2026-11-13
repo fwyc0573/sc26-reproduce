@@ -1,0 +1,17 @@
+{
+  "scope": "Company-runtime CPU strict replay prerequisites; no GPU, full-model or timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "pytest": "8.4.1",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "pytest",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_parallel_replay.py",
+    "-q"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 5.121897986973636,
+  "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_parallel_replay_image_preflight_1114d/pytest.log",
+  "execution_completed": true
+}
