@@ -1,0 +1,854 @@
+{
+  "scope": "First completed formal trace-off capture; complete experiment and timing comparisons remain pending.",
+  "recorded_at": "2026-11-13T02:15:41.087181+00:00",
+  "job": "exp-1113-093713-924416",
+  "tag": "repetition0_rank0_off",
+  "capture_returncode": 0,
+  "qualified_work": true,
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "completed_capture_count": 1,
+  "required_capture_count": 48,
+  "completed_export_count": 0,
+  "required_export_count": 24,
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-7e61a83d-7a2f-c45e-5818-15910f40d236)\n",
+  "source_sha256": {
+    "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+    "megatron/profiler/utils.py": "cba3f1e47beb88d1f576f4c451a4e1d6a0c4271cf88f39f866ed29c3a7135fb7",
+    "megatron/profiler/cmd.py": "35527a8b440f2329f2302c155277116fe3d4b4383d714e5a4c91bf44be2c1ebf",
+    "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512"
+  },
+  "wall_summary": {
+    "qualified_work": true,
+    "wall_samples_ms": [
+      128154.71189189702,
+      258764.17171489447,
+      172746.05393921956,
+      119373.30708373338,
+      106283.59044296667,
+      115589.68581119552,
+      107768.13467685133,
+      124536.03692119941,
+      122972.61047689244,
+      118664.63020723313
+    ],
+    "wall_median_ms": 121172.95878031291,
+    "wall_min_ms": 106283.59044296667,
+    "wall_max_ms": 258764.17171489447,
+    "scope": "Complete local/reduced work and norms; replay I/O is included in fake wall time."
+  },
+  "steps": [
+    {
+      "ordinal": 0,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 572.2834743376748,
+      "native_norm": 572.2834743376748,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 133114.5922448486
+    },
+    {
+      "ordinal": 1,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 582.3237125946358,
+      "native_norm": 582.3237125946358,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 106822.01867504045
+    },
+    {
+      "ordinal": 2,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 619.0268067701107,
+      "native_norm": 619.0268067701107,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 109901.52944996953
+    },
+    {
+      "ordinal": 3,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 584.0990391192233,
+      "native_norm": 584.0990391192233,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 155834.53117171302
+    },
+    {
+      "ordinal": 4,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 581.9703332215483,
+      "native_norm": 581.9703332215483,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 215042.92211774737
+    },
+    {
+      "ordinal": 5,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 582.2349718970855,
+      "native_norm": 582.2349718970855,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 128154.71189189702
+    },
+    {
+      "ordinal": 6,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 542.057250205179,
+      "native_norm": 542.057250205179,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 258764.17171489447
+    },
+    {
+      "ordinal": 7,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 111.952626699868,
+      "native_norm": 111.952626699868,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 172746.05393921956
+    },
+    {
+      "ordinal": 8,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 59.52969568180867,
+      "native_norm": 59.52969568180867,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 119373.30708373338
+    },
+    {
+      "ordinal": 9,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 99.03416392841412,
+      "native_norm": 99.03416392841412,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 106283.59044296667
+    },
+    {
+      "ordinal": 10,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 27.694596253079656,
+      "native_norm": 27.694596253079656,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 115589.68581119552
+    },
+    {
+      "ordinal": 11,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 250.1949942669717,
+      "native_norm": 250.1949942669717,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 107768.13467685133
+    },
+    {
+      "ordinal": 12,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 292.20064809989725,
+      "native_norm": 292.20064809989725,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 124536.03692119941
+    },
+    {
+      "ordinal": 13,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 33.361272267476366,
+      "native_norm": 33.361272267476366,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 122972.61047689244
+    },
+    {
+      "ordinal": 14,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "optimizer_count": 1,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "norm": 79.85816283809064,
+      "native_norm": 79.85816283809064,
+      "norm_absolute_difference": 0.0,
+      "norm_relative_difference": 0.0,
+      "wall_ms_including_replay": 118664.63020723313
+    }
+  ],
+  "samples_cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a/repetition0_rank0_off/samples.json",
+  "replay_cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a/repetition0_rank0_off/reduction_replay.json"
+}
