@@ -1,6 +1,8 @@
 """Reconstruct qualified TP2/EP2 results after checking the current local send."""
 
 from collections import Counter
+from contextlib import contextmanager, ExitStack
+from functools import wraps
 import hashlib
 import json
 from pathlib import Path
@@ -105,3 +107,79 @@ class ParallelCollectiveReplay:
         if len(self.results) != len(self.indexes[self.rank]):
             raise ValueError("Fake did not consume every qualified native parallel boundary")
         return self.results
+
+
+@contextmanager
+def replay_parallel_mappings(active, groups, replay_range):
+    """Connect fake TP/EP call sites to strict replay before constructing the model."""
+    from unittest.mock import patch
+
+    import torch
+    import megatron.profiler as profiler
+    from megatron.core.tensor_parallel import layers, mappings
+
+    def replay_output(output, kind, input_, group_type="tp", last_dimension=False, in_place=False, **details):
+        replay = active()
+        if replay is None:
+            return output
+        with replay_range(), torch.no_grad():
+            members = groups()[group_type]
+            value = replay.reconstruct(kind, input_, members, **details)
+            if last_dimension:
+                value = torch.cat(value.chunk(len(members), dim=0), dim=-1).contiguous()
+            if output.shape != value.shape or output.dtype != value.dtype:
+                raise ValueError("Fake parallel output layout differs from reconstructed native output")
+            if in_place:
+                output.copy_(value)
+                return output
+            return value
+
+    original_reduce = profiler.reduce_wrapper
+    original_allreduce = profiler.allreduce_wrapper
+    original_exchange = mappings._profiled_all_to_all_single
+
+    @wraps(original_reduce)
+    def reduce(input_, func=None, op=torch.distributed.ReduceOp.SUM, async_op=False, tp_group=None):
+        result = original_reduce(input_, func=func, op=op, async_op=async_op, tp_group=tp_group)
+        replay_output(input_, "all_reduce", input_, in_place=True, op=str(op).split(".")[-1])
+        return result
+
+    @wraps(original_allreduce)
+    def allreduce(input_, tp_group=None, async_op=False, func=None, overlap_op=None):
+        result = original_allreduce(input_, tp_group=tp_group, async_op=async_op,
+                                   func=func, overlap_op=overlap_op)
+        replay_output(input_, "all_reduce", input_, in_place=True)
+        return result
+
+    def mapping(original, kind, last_dimension):
+        @wraps(original)
+        def collective(input_, *args, **kwargs):
+            output = original(input_, *args, **kwargs)
+            return replay_output(output, kind, input_, last_dimension=last_dimension)
+        return collective
+
+    @wraps(original_exchange)
+    def exchange(input_, output_split_sizes, input_split_sizes, group, group_type, is_scaling_mode=False):
+        output = original_exchange(input_, output_split_sizes, input_split_sizes,
+                                   group, group_type, is_scaling_mode)
+        if not is_scaling_mode:
+            return output
+        return replay_output(output, "all_to_all", input_, group_type,
+                    input_splits=input_split_sizes, output_splits=output_split_sizes)
+
+    operations = {
+        "_gather_along_first_dim": ("all_gather", False),
+        "_gather_along_last_dim": ("all_gather", True),
+        "_reduce_scatter_along_first_dim": ("reduce_scatter", False),
+    }
+    with ExitStack() as patches:
+        patches.enter_context(patch.object(profiler, "reduce_wrapper", reduce))
+        patches.enter_context(patch.object(profiler, "allreduce_wrapper", allreduce))
+        patches.enter_context(patch.object(layers, "allreduce_wrapper", allreduce))
+        patches.enter_context(patch.object(mappings, "_profiled_all_to_all_single", exchange))
+        for name, (kind, last_dimension) in operations.items():
+            replacement = mapping(getattr(mappings, name), kind, last_dimension)
+            patches.enter_context(patch.object(mappings, name, replacement))
+            if name in ("_gather_along_first_dim", "_reduce_scatter_along_first_dim"):
+                patches.enter_context(patch.object(layers, name, replacement))
+        yield

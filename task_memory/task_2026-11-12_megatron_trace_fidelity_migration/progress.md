@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Verified TP2 mapping/autograd replay locally; company CPU runtime and complete GPU state remain pending. |
 | 2026-11-14 | Consumed strict replay company-runtime PASS and released8hashes; retained Dense/native/analysis owners. |
 | 2026-11-14 | Revalidated live Dense/CPU sources and verified the deferred native submission hash gate. |
 | 2026-11-14 | Consumed company capture prerequisite, prepared resource-gated native submission and retained verified skill experience. |
@@ -65,7 +66,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with7/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with10/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4558,3 +4559,61 @@ P4 company-runtime strict replay completed, 2026-11-14: exp-1114-005801-623972/o
 Final continuation checkpoint for this turn, 2026-11-14: write_stdin confirms Dense65086/native76600/analysis87199 remain alive. Native owner script and all five original CPU-qualified hashes remain unchanged; Dense276/276hashes unchanged. Native has no jobname, analysisjobs=[]; the task still occupies only1H800. Strict replay source/company-runtime verification is committed at e9036ad/2398484, and original Dense analysis record is committed at19cb10c without core edits. Native waiting receipt is retained as a live snapshot; future owner writes may modify it. Complete Dense formal results, native TP2 operands/MP4 arithmetic/full fake state/default/formal timing, fixed-target migration/B/A and final skills remain unfinished. Next actions: consume the existing Dense+analysis owners, consume the unique native capture after resource release, then integrate strict full fake replay using qualified operands. Do not repeat GPU jobs or passed CPU checks.
 
 Final business reinspection, 2026-11-14: Dense now has7/72successfulcommands; repetition0_rank1_off completed withreturncode0. All three owners remain retained.
+
+P4 TP2 call-site integration in progress, 2026-11-14: the first actual mapping/autograd CPU run produced5PASS/6FAIL. Four failures expose an alias in the new adapter: fake reduce-scatter returns a contiguous input slice, so copying reconstructed results into it changes the caller's gradient or saved input. Hypothesis for the correction: retain native in-place all-reduce semantics, but return independently reconstructed gather/scatter/exchange tensors; the same forward/backward checks must then pass without changing caller sends. Two other failures are the CPU fixture's missing production split_tensor_along_last_dim binding; bind that existing function. Original Dense sources and native waiter inputs remain unchanged.
+
+P4 call-site adapter CPU step completed,2026-11-14:57checksPASS5.23s,including11newchecks of actual TP/EP mapping forward/backward, logical reduction, output-projection aliases and TE bridge installation. New adapter now returns separate gather/scatter/exchange results after the first test exposed caller-input alias mutation; in-place all-reduce semantics are preserved. No core source or native frozen input changed. Company-runtime0GPU11checks plus8actual imported-module outputs is prepared and SDKdry-runPASS. Exact commands and limits: test_report_2026-11-14_qwen_parallel_mapping_replay.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与隔离分支保留。 |
+| P2 | PASS | Scope、资源与验收标准已固定。 |
+| P3 | TODO | Dense10/72commands完成；analysis等待全量。 |
+| P4 | TODO | Mapping/autograd CPU57PASS；完整native/fake GPU state待验。 |
+| P5a | PASS | 固定target兼容性图已记录。 |
+| P5b | TODO | 依赖必要capture验证。 |
+| P6B | TODO | Formal compute/simulator/overlap/full fake未完成。 |
+| P6A | TODO | B后full-model accuracy和资源待确认。 |
+| P7 | TODO | Final skill/archive/consolidation待交付。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 024f860至mapping57PASS｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 新adapter解决完整TP2运行缺少调用连接的问题；既有assembler与格式复用。 |
+| D2 细节反复重试 | CLEAR | FirstFAIL确定input-view mutation；一次行为修正通过，fixture缺失单独定位。 |
+| D3 支线问题修补 | CLEAR | 只修改P4诊断调用连接。 |
+| D4 可并行任务停滞 | CLEAR | Dense1/native8有资源冲突；CPU adapter独立推进。 |
+| D5 超范围镀金 | CLEAR | 没有新core接口、trace格式、topology或容差。 |
+| D6 分析空转 | CLEAR | 产出可调用adapter与实际forward/backward检查，下一步消费公司runtime。 |
+| D7 路线违背 | CLEAR | Strict equality、coarse ops、8GPU与B-before-A保持。 |
+
+**文档检查：** S5 current snapshot已由7/72更新10/72；S1–S4/S6未见新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：同步实际状态后继续。
+
+**文档更新（先执行）：**
+1. progress.md与plan.md：记录mapping57PASS、Dense10/72及company runtime待验（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费公司CPU prerequisite → 完成标志：11checks/8imported outputs与owner/container/source全部验证。
+2. 并行：P3 Dense全量与analysis ‖ P4 native资源waiter；保留三个owners。
+3. Native operands/MP4 arithmetic/complete fake state → formal timing/default/overlap → migration/B/A/final skills。
+
+## 4. 最值得关注的 3 点
+
+1. Output-projection aliases与TE安装时机已由实际方法测试覆盖。
+2. 新adapter的input-view mutation已修正；native算术与完整GPU state仍待验证。
+3. 原有Dense和两个waiters继续运行，没有额外GPU占用。

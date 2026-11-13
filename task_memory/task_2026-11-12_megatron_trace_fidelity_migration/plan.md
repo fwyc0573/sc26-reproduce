@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | TP2 call-site adapter passes57local checks; company CPU validation and native operands precede complete fake state. |
 | 2026-11-14 | Strict TP2 replay passes local/company CPU checks; native and Dense analysis waiters retain resource and completeness gates. |
 | 2026-11-14 | Started the unique native resource waiter after verifying the post-wait CPU source hash gate. |
 | 2026-11-14 | CPU native-capture prerequisite is complete; native8GPU waits for actual Dense release and verified experience is retained as a draft. |
@@ -205,3 +206,5 @@ P4 resource waiter active, 2026-11-14: native owner76600 runs the retained submi
 P4 strict TP2 replay prerequisite completed, 2026-11-14: qwen_parallel_replay.py reuses the existing four-primitive assembler and native capture format, checking exact current local sends, readiness and group order before using peer sends. Local48checks and actual company-runtime12checks PASS, including six actual Gloo outputs; saved result tensors are not used. Company0GPU job exp-1114-005801-623972/owner54923 is Succeeded/exit0/restart0,8source hashes released. Do not extend the passed CPU harness further. Complete native TP2/EP2 GPU capture, MP4 scalar arithmetic qualification, strict full fake/backward/state/default and formal timing remain P4.
 
 P3 automatic analysis owner87199 now runs the existing /data/ycfeng/tmp/megatron-dense-formal-analysis-launch-1114a.py. Its original-worktree receipt dense_formal_analysis_submission_1114a.json has jobs=[] and waits for Dense full completion before compute/projection/90simulator comparisons; no new capture or GPU allocation. Preserve the original Dense source until its capture and analysis readers end. Native resource owner76600 remains waiting with no job name, and Dense65086 remains the single task H800 allocation. Consolidate both worktrees' code and task records after readers finish.
+
+P4 mapping integration checkpoint,2026-11-14: replay_parallel_mappings connects existing TP/EP profiler/mapping call sites and imported output-projection aliases before TE model construction. Actual mapping/autograd CPU57PASS; company0GPU11checks and8imported-module outputs are prepared. Complete GPU step/state integration and MP4 scalar qualification still need native operands. Dense10/72commandscompleted; owners65086/76600/87199remain unchanged, onlyDense1GPUallocated. No core merge into the original Dense worktree until its runtime readers end.
