@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Consumed the failed TP2 probe; native operands qualify the next minimal isolated-source correction while Dense remains frozen. |
 | 2026-11-14 | Prepared corrected formal analysis and queued the source-bound TP2 embedding diagnostic; both source readers remain frozen. |
 | 2026-11-13 | Consumed all eight Qwen ranks with two exact state steps; released 40 hashes while retaining the independent Dense formal reader. |
 | 2026-11-13 | Verified rank0 first-step GPU state and source release; advanced to nonzero-LR later steps and Dense formal controls. |
@@ -176,3 +177,6 @@ P3/P4 reader checkpoint, 2026-11-13: Dense formal exp-1113-233310-179776/owner65
 
 
 P3/P4 next reader, 2026-11-14: unique TP2 embedding probe exp-1114-000233-262573/owner95121 requests2H800/16CPU/64GB and is Starting. It executes the production VocabParallelEmbedding reduction with synthetic tokens at actual native dimensions, captures both actual TP2 operands and reuses strict DenseReductionReplay for fake ranks0/1. Required nodeAffinity excludesDense0346. Its280hashes and Dense's276hashes remain frozen and verifiedunchanged; task GPU commitment3≤8. Four scoped CPU regressions pass, but actual GPU parameter/collective/output/terminal qualification is pending. Keep this isolated forward gate distinct from full TP2 backward/state, default-algorithm and formal5/10/3 acceptance. Prepared /data/ycfeng/tmp/megatron-dense-formal-analysis-launch-1114a.py binds existing analyzers and90simulator cases to corrected Dense1113al and native scoped1113b; it has notstarted orallocatedresources. Continue consuming existing jobs and their evidence, then complete remainingTP2/default/formalcriteria beforemigration.
+
+
+P4 TP2 reader outcome,2026-11-14: exp-1114-000233-262573 endedFailed/containerexit1/restart0/owner95121exit1 onnode0401. Native2-rank capture completed; fake rank0 skipped both logical reductions and failedcompleteconsumption; fake rank1notrun. All280hashesunchanged; thisreaderreleased, Dense276remainfrozen. Real autogradCPUentry reproduces3failures/7passes. Nextremove outerphysicalsingleton guard bydelegating toexistinglogical_reduce innewisolatedcheckout; reuseactualnativeoperandsafterCPUqualification and runbothlogicalranks ononeH800. NofullTP2/state/timingPASS. Denseowner65086continues; formalanalysiswaitsfortheoriginaluniquejob.

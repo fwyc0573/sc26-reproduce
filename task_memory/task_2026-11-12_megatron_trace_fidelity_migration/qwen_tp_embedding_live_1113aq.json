@@ -1,7 +1,7 @@
 {
-  "observed_at": "2026-11-13T16:05:03.396927+00:00",
+  "observed_at": "2026-11-13T16:14:04.377702+00:00",
   "name": "exp-1114-000233-262573",
-  "phase": "Starting",
+  "phase": "Failed",
   "creator": "i-fengyicheng",
   "mounts": {
     "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
@@ -10,7 +10,68 @@
     {
       "name": "exp-1114-000233-262573-cfcd2084",
       "status": {
-        "phase": "Pending"
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:08:54Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:10:19Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:10:19Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:08:54Z"
+          }
+        ],
+        "hostIP": "10.191.4.17",
+        "podIP": "10.191.4.17",
+        "podIPs": [
+          {
+            "ip": "10.191.4.17"
+          }
+        ],
+        "startTime": "2026-11-13T16:08:54Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-13T16:09:59Z",
+                "finishedAt": "2026-11-13T16:10:19Z",
+                "containerID": "containerd://2ea1cb9dfd25b9cc536366958cefe45d767f15e945d1f5e675c5cbf4b60de44b"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://2ea1cb9dfd25b9cc536366958cefe45d767f15e945d1f5e675c5cbf4b60de44b",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0401.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T16:12:32Z"
       }
     }
   ],

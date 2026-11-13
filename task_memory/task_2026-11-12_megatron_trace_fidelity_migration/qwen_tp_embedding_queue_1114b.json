@@ -1,0 +1,82 @@
+{
+  "observed_at": "2026-11-13T16:10:48.450736+00:00",
+  "name": "exp-1114-000233-262573",
+  "job_status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "events": [
+    {
+      "name": "exp-1114-000233-262573",
+      "reason": "Failed",
+      "message": "Error: configmaps \"exp-1114-000233-262573-default\" not found",
+      "count": null,
+      "first_timestamp": "2026-11-13 16:09:46+00:00",
+      "last_timestamp": "2026-11-13 16:09:46+00:00"
+    },
+    {
+      "name": "exp-1114-000233-262573",
+      "reason": "Start replica",
+      "message": "Start replica/exp-1114-000233-262573-cfcd2084",
+      "count": 1,
+      "first_timestamp": "2026-11-13 16:02:40+00:00",
+      "last_timestamp": "2026-11-13 16:02:40+00:00"
+    },
+    {
+      "name": "exp-1114-000233-262573-cfcd2084",
+      "reason": "Scheduled",
+      "message": "Successfully assigned shai-core/exp-1114-000233-262573-cfcd2084 to gpu-h800-0401.host.platform.shaipower.com",
+      "count": null,
+      "first_timestamp": "None",
+      "last_timestamp": "None"
+    },
+    {
+      "name": "exp-1114-000233-262573-cfcd2084",
+      "reason": "Pulled",
+      "message": "Container image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\" already present on machine",
+      "count": 6,
+      "first_timestamp": "2026-11-13 16:08:58+00:00",
+      "last_timestamp": "2026-11-13 16:09:58+00:00"
+    },
+    {
+      "name": "exp-1114-000233-262573-cfcd2084",
+      "reason": "Failed",
+      "message": "Error: configmaps \"exp-1114-000233-262573-default\" not found",
+      "count": 5,
+      "first_timestamp": "2026-11-13 16:09:04+00:00",
+      "last_timestamp": "2026-11-13 16:09:46+00:00"
+    },
+    {
+      "name": "exp-1114-000233-262573-cfcd2084",
+      "reason": "Created",
+      "message": "Created container default",
+      "count": 1,
+      "first_timestamp": "2026-11-13 16:09:58+00:00",
+      "last_timestamp": "2026-11-13 16:09:58+00:00"
+    },
+    {
+      "name": "exp-1114-000233-262573-cfcd2084",
+      "reason": "Started",
+      "message": "Started container default",
+      "count": 1,
+      "first_timestamp": "2026-11-13 16:09:59+00:00",
+      "last_timestamp": "2026-11-13 16:09:59+00:00"
+    },
+    {
+      "name": "exp-1114-000233-262573-cfcd2084",
+      "reason": "Failed",
+      "message": "Error: configmaps \"exp-1114-000233-262573-default\" not found",
+      "count": null,
+      "first_timestamp": "2026-11-13 16:09:46+00:00",
+      "last_timestamp": "2026-11-13 16:09:46+00:00"
+    }
+  ]
+}

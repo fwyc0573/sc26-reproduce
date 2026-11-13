@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Resumed both existing readers; identified the outer physical-TP singleton guard as the isolated embedding replay failure. |
 | 2026-11-14 | Prepared the isolated TP2 embedding SUM/replay diagnostic with actual native dimensions; Dense formal reader remains active. |
 | 2026-11-13 | Consumed successful all-rank Qwen two-step state and released its 40-file freeze; Dense formal reader remains active. |
 | 2026-11-13 | Consumed successful rank0 strict state, released 37 source hashes and advanced to complete native steps and Dense formal controls. |
@@ -4147,3 +4148,9 @@ P3 independent preparation completed, 2026-11-14: first Dense rank0/off formalca
 
 
 P4 CPU embedding regression step completed, 2026-11-14:4checks PASS1.90s using actualVocabParallelEmbedding.forward on BF16CPUshards with explicit mathematical fixtures. Allthree tokenprofiles recover exactoutputs viaexistingstrictpeer replay; alteredlocalweights are refused. TheseCPUfixtures do notestablishNCCLarithmetic orfullTP2work. GPUprobe exp-1114-000233-262573/owner95121 remainsStarting with280hashesfrozen; Denseformal exp-1113-233310-179776/owner65086remainsRunningwith276hashesfrozen. Noexistingproductionfile changed. Next consume actualGPUplacement/business andterminal, then formalcompute/observer/simstep andTP2fullwork; migration/B/A/skillsremainunfinished.
+
+
+P4 TP2 probe failure diagnosis, 2026-11-14: exp-1114-000233-262573 native two-rank command returned0 and retained exactly two TP SUM operands/profiles perrank on node0401. Fake rank0 returned1 at DenseReductionReplay.finish: "Fake did not consume every native collective". Inspected _ReduceFromModelParallelRegion.forward has a physical get_tensor_model_parallel_world_size()==1 return before the already-correct logical _reduce. A singleton fake therefore never reaches the injected reduce_wrapper; the initial embedding-only CPU tests substituted that outer call and could not detect this bypass. Preserve original source/native operands, validate the actual autograd call path on CPU, then fix the redundant physical guard in an isolated source checkout while Dense's276-file reader remains frozen. This is a communication-trigger omission and a diagnostic replay blocker; no timer defect or full TP2 numerical/timing pass follows. Job/owner terminal and source release are not yet verified.
+
+
+P4 failure consumption milestone,2026-11-14: owner95121exit1 and platform/replicaFailed/containerexit1/restart0 verified.280hashesunchanged; originalprobe freeze released while Dense276remain. ActualCPUautograd entry reproduces3FAIL/7PASS5.08s; this now detects the physicalsingleton bypass. Failurecollectorobjects/live/historicalevents/incidentlogs/DeepScanPASS, bothauditsReadTimeout18s; actor/manualrequestUNKNOWN, noadditionalplatformretry. Next fix only outerguard onanisolatedsource and reusecompletednativeoperandsforoneH800verification. TheinitialfullTP2capturepreparation isdeferred untilthisembeddinggatepasses.

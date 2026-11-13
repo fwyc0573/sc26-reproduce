@@ -1,0 +1,209 @@
+{
+  "observed_at": "2026-11-13T16:14:54.445700+00:00",
+  "name": "exp-1114-000233-262573",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-000233-262573",
+        "uid": "0f13808d-9ddb-4656-b8ee-a3551e21d793",
+        "creationTimestamp": "2026-11-13T16:02:34Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-13T16:12:33Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-13T16:12:34Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-000233-262573-cfcd2084",
+        "uid": "f2030d12-b9ce-4ff4-99f5-176e72ebfbbb",
+        "creationTimestamp": "2026-11-13T16:02:40Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1114-000233-262573",
+            "uid": "0f13808d-9ddb-4656-b8ee-a3551e21d793",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:08:54Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:10:19Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:10:19Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:08:54Z"
+          }
+        ],
+        "hostIP": "10.191.4.17",
+        "podIP": "10.191.4.17",
+        "podIPs": [
+          {
+            "ip": "10.191.4.17"
+          }
+        ],
+        "startTime": "2026-11-13T16:08:54Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-13T16:09:59Z",
+                "finishedAt": "2026-11-13T16:10:19Z",
+                "containerID": "containerd://2ea1cb9dfd25b9cc536366958cefe45d767f15e945d1f5e675c5cbf4b60de44b"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://2ea1cb9dfd25b9cc536366958cefe45d767f15e945d1f5e675c5cbf4b60de44b",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0401.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T16:12:32Z"
+      }
+    }
+  },
+  "collector": {
+    "command": "bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/stepcode-codex-home/.stepcode/codex/skills/stepmind-gpu-worker/scripts/collect_failure_evidence.py exp-1114-000233-262573 --replica exp-1114-000233-262573-cfcd2084 --expected-creator i-fengyicheng --credential-dir /data/ycfeng/tmp/brainctl-auth-i-fengyicheng --start 2026-11-13T16:09:00Z --end 2026-11-13T16:13:30Z --timeout 18 --output /data/ycfeng/tmp/rca-exp-1114-000233-262573",
+    "exit_code": 1,
+    "index": {
+      "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+      "brainpp": "2.8.6",
+      "namespace": "shai-core",
+      "cluster_entry": "https://platform.shaipower.com",
+      "creator": "i-fengyicheng",
+      "log_window": {
+        "start": "2026-11-13T16:09:00+00:00",
+        "end": "2026-11-13T16:13:30+00:00"
+      },
+      "log_limit": 3000,
+      "sources": [
+        {
+          "query": "rjob-historical-events",
+          "ok": true
+        },
+        {
+          "query": "replica-historical-events",
+          "ok": true
+        },
+        {
+          "query": "rjob-live-events",
+          "ok": true
+        },
+        {
+          "query": "replica-live-events",
+          "ok": true
+        },
+        {
+          "query": "incident-logs",
+          "ok": true
+        },
+        {
+          "query": "rjob-audit",
+          "ok": false
+        },
+        {
+          "query": "replica-audit",
+          "ok": false
+        },
+        {
+          "query": "existing-deepscan",
+          "ok": true
+        }
+      ],
+      "limitations": [
+        "Empty or failed queries do not establish absence of an incident.",
+        "A full log-limit response may be truncated; narrow the time window.",
+        "DeepScan findings are returned text, not original Kubernetes Event objects.",
+        "RJob finishTime is not an audited stop-request timestamp.",
+        "Stopped phase alone does not identify the actor or the initiating cause.",
+        "All-operation audit rows may lack changed fields or an initiating reason.",
+        "A controller update after SIGTERM is not an initiating stop request.",
+        "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+      ]
+    }
+  },
+  "worker_traceback": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/attention.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.\n  from pkg_resources import packaging\nfinish init EP group: {0: [0]}\nTraceback (most recent call last):\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/probe_qwen_tp_embedding.py\", line 170, in <module>\n    raise SystemExit(main())\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/probe_qwen_tp_embedding.py\", line 160, in main\n    report[\"strict_replay_complete\"] = len(replay.finish()) == len(profiles)\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/dense_reduction_replay.py\", line 169, in finish\n    raise ValueError(\"Fake did not consume every native collective\")\nValueError: Fake did not consume every native collective\n",
+  "native_command_returncode": 0,
+  "fake_rank0_returncode": 1,
+  "fake_rank1_executed": false,
+  "cause": "The outer _ReduceFromModelParallelRegion.forward physical singleton guard bypasses the logical _reduce and therefore consumes zero replay operands.",
+  "cause_kind": "Communication-trigger omission; no timer defect or timing claim.",
+  "original_mapping_sha256": "afd674ca23fc24ed75ee1007532e3ea22fc8ad6115a0b2599e149150f9370754",
+  "cpu_regression": {
+    "log": "/data/ycfeng/tmp/megatron-tp-embedding-autograd-red-1114b.log",
+    "failed": 3,
+    "passed": 7,
+    "seconds": 5.08
+  },
+  "manual_stop_actor": "UNKNOWN",
+  "initiating_manual_stop_request_time": "UNKNOWN",
+  "launcher_cleanup_stop": "2026-11-14T00:12:37.389+08:00",
+  "limits": [
+    "Both all-operation audits timed out18s; no audited actor or manual-stop request is inferred.",
+    "The startup ConfigMap event precedes a successful container start and is not the business failure.",
+    "Native operand outputs are retained; fake replay/embedding gate did not pass."
+  ]
+}

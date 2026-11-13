@@ -82,3 +82,75 @@ def test_changed_local_embedding_weights_are_refused_by_the_existing_replay(tmp_
     with pytest.raises(ValueError, match="local collective input differs"):
         embedding_forward(reduce)(shard(altered, 0), tokens)
     assert replay.ordinal == 0
+
+
+def model_parallel_reduce(monkeypatch, args, physical_tp, wrapper):
+    """Execute the actual autograd entry and logical reduction dispatcher."""
+    from types import ModuleType
+
+    training = ModuleType("megatron.training")
+    training.get_args = lambda: args
+    profiler = ModuleType("megatron.profiler")
+    profiler.reduce_wrapper = wrapper
+    monkeypatch.setitem(sys.modules, "megatron.training", training)
+    monkeypatch.setitem(sys.modules, "megatron.profiler", profiler)
+    monkeypatch.setattr(torch.cuda.nvtx, "range_push", lambda label: None)
+    monkeypatch.setattr(torch.cuda.nvtx, "range_pop", lambda: None)
+    path = ROOT / "megatron/core/tensor_parallel/mappings.py"
+    names = {"_get_tensor_parallel_world_size_and_rank", "_reduce",
+             "_ReduceFromModelParallelRegion", "reduce_from_tensor_model_parallel_region"}
+    nodes = [node for node in ast.parse(path.read_text()).body
+             if getattr(node, "name", None) in names]
+    scope = {"torch": torch, "nvtx": torch.cuda.nvtx,
+             "get_tensor_model_parallel_world_size": lambda: physical_tp,
+             "get_tensor_model_parallel_rank": lambda: args.tp_rank,
+             "get_tensor_model_parallel_group": lambda: None}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), "exec"), scope)
+    return scope["reduce_from_tensor_model_parallel_region"]
+
+
+@pytest.mark.parametrize("rank", [0, 1])
+def test_actual_embedding_autograd_consumes_every_logical_tp_sum(tmp_path, monkeypatch, rank):
+    weight = torch.arange(1, 33, dtype=torch.bfloat16).reshape(8, 4)
+    profiles = [torch.tensor([[0, 1, 2]]), torch.tensor([[3, 4, 5]])]
+    for member in range(2):
+        capture = DenseReductionCapture(tmp_path, member, 0)
+        for tokens in profiles:
+            expected = weight[tokens]
+            local = embedding_forward(lambda value: value)(shard(weight, member), tokens)
+            capture.all_reduce(local, "SUM", [0, 1], lambda: local.copy_(expected))
+        capture.finish()
+    replay = DenseReductionReplay(tmp_path, rank, 0)
+
+    def wrapper(value, **kwargs):
+        replay.all_reduce(value, "SUM", [0, 1])
+        return value
+
+    args = SimpleNamespace(is_scaling_mode=True, fake_tp=2, tp_rank=rank)
+    reduce = model_parallel_reduce(monkeypatch, args, physical_tp=1, wrapper=wrapper)
+    forward = embedding_forward(reduce)
+    for tokens in profiles:
+        assert torch.equal(forward(shard(weight, rank), tokens), weight[tokens])
+    assert len(replay.finish()) == len(profiles)
+
+
+@pytest.mark.parametrize("scaling,physical_tp,logical_tp,expected_calls", [
+    (False, 1, 1, 0), (False, 2, 2, 1), (True, 1, 1, 0), (True, 1, 2, 1)])
+def test_actual_autograd_reduce_preserves_tp1_and_native_delegation(
+        monkeypatch, scaling, physical_tp, logical_tp, expected_calls):
+    calls = []
+
+    def wrapper(value, **kwargs):
+        calls.append(kwargs)
+        return value
+
+    args = SimpleNamespace(is_scaling_mode=scaling, fake_tp=logical_tp, tp_rank=0)
+    reduce = model_parallel_reduce(monkeypatch, args, physical_tp, wrapper)
+    value = torch.arange(6.0, requires_grad=True).reshape(2, 3)
+    output = reduce(value)
+    assert torch.equal(output, value)
+    assert len(calls) == expected_calls
+    gradient = torch.ones_like(value)
+    actual, = torch.autograd.grad(output, value, gradient)
+    assert torch.equal(actual, gradient)
+    assert len(calls) == expected_calls
