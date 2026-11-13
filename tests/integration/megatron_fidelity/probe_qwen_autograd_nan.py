@@ -20,6 +20,57 @@ if len(sys.argv) > 1 and sys.argv[1] == "--anomaly-worker":
     import torch
 
     torch.autograd.set_detect_anomaly(True, check_nan=True)
+    import megatron.training.training as training
+    import megatron.profiler.utils as fake_work
+    from megatron.training import get_args
+
+    def tensor_values(tensor):
+        value = tensor.detach().float()
+        finite = torch.isfinite(value)
+        return {"shape": list(tensor.shape), "dtype": str(tensor.dtype),
+                "finite": bool(finite.all()), "nan_count": int(torch.isnan(value).sum()),
+                "inf_count": int(torch.isinf(value).sum()), "sum": float(value.sum()),
+                "min": float(value.min()), "max": float(value.max())}
+
+    def observe(kind, **values):
+        args = get_args()
+        print("[DEBUG-qwen-nan]", json.dumps({"kind": kind, "iteration": args.current_iter,
+              "microbatch": args.current_microbatch, **values}), flush=True)
+
+    original_loss = fake_work.sim_loss_func
+
+    def loss(loss_mask, output_tensor, args):
+        observe("loss_inputs", loss_mask=tensor_values(loss_mask),
+                losses=tensor_values(output_tensor))
+        result = original_loss(loss_mask, output_tensor, args)
+        observe("loss_result", loss=tensor_values(result[0]))
+        return result
+
+    fake_work.sim_loss_func = loss
+    original_setup = training.setup_model_and_optimizer
+
+    def setup(*args, **kwargs):
+        model, optimizer, scheduler = original_setup(*args, **kwargs)
+        for chunk in model:
+            for name, module in chunk.named_modules():
+                if not name.endswith("self_attention.linear_proj"):
+                    continue
+
+                def projection(layer, inputs, output, name=name):
+                    tensor = output[0] if isinstance(output, tuple) else output
+                    observe("projection_forward", module=name, input=tensor_values(inputs[0]),
+                            weight=tensor_values(layer.weight), output=tensor_values(tensor))
+
+                    def gradient(value):
+                        observe("projection_grad_output", module=name, gradient=tensor_values(value))
+                        return value
+
+                    tensor.register_hook(gradient)
+
+                module.register_forward_hook(projection)
+        return model, optimizer, scheduler
+
+    training.setup_model_and_optimizer = setup
     runpy.run_path(str(Path(__file__).with_name("capture_old_dense_controls.py")), run_name="__main__")
 else:
     def main():
@@ -63,8 +114,11 @@ else:
             result = subprocess.run(command, cwd=cloud, env=env, stdout=output, stderr=subprocess.STDOUT)
         text = log.read_text()
         matches = re.findall(r"Function '([^']+)' returned nan values", text)
+        observations = [json.loads(line.split("[DEBUG-qwen-nan]", 1)[1])
+                        for line in text.splitlines() if "[DEBUG-qwen-nan]" in line]
         report.update(model_returncode=result.returncode, log=str(log), nan_backward_operations=matches,
-                      anomaly_identified=result.returncode != 0 and bool(matches))
+                      anomaly_identified=result.returncode != 0 and bool(matches),
+                      observations=observations)
         payload = json.dumps(report, indent=2) + "\n"
         (cloud / "diagnosis.json").write_text(payload)
         options.local_report.write_text(payload)

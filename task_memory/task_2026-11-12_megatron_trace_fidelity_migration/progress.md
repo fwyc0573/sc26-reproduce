@@ -31,13 +31,10 @@
 
 ## Current State
 
-This worktree owns only the isolated P4 replay-timer correction. The active matrix and its newest reports remain in `../trace-fidelity-megatron-upgrade`; at this checkpoint it has3/48captures and1/24exports and is running on+NVTX. Its rank0/repetition0 measured GPU activity matches native within0.15%for every required phase. Keep original launchers63909/22631 and partial-analysis launcher51715 alive. The inherited baseline notes below are the state at the isolation point; the preceding worktree's progress owns subsequent matrix updates.
-
-**Completed within P4:** explicit replay exclusion, deterministic red/green test and real H800 marker regression. CPU43/43pass. Job exp-1113-105658-626532 Succeeded/exit0/restart0; baseline60.33ms versus corrected10.16ms and independent10.124448ms, absolute difference0.035552ms. The original source hash remains unchanged. Full Dense/Qwen acceptance, final consolidation, migration and A are unfinished.
-
-- **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
-- **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Original baseline exp-1113-093713-924416 remains Running on node0301,8/48captures and4/24exports at12:41HKT; both original launchers63909/22631 remain alive. This isolated branch6d3bca5 contains the replay-timer correction. Full Dense rank0/on andon_nvtx5warmup/10measured regression completed with strict native work, capture exp-1113-111350-909691 and analyzer exp-1113-115446-500798 both Succeeded/exit0/restart0. Corrected finalization CMD4.81ms/on and4.94ms/on_nvtx versus4.6730155ms GPU active. Matched GPU total/F/B/optimizer differences0.178891/0.282402/0.090114/0.274606%; coarse elapsed total/F/B still differ34.249891/230.071708/19.314124%. Early unprofiled same-node Qwen overlap is possible; preserve as diagnostics. On+NVTX measured window is much later. Qwen TP1 fit passed on primary; fixed TP2 rank0 now passes both complete steps, while rank7 fails local-grad NaN validation and is under autograd diagnosis here. No full5%/10% acceptance or migration pass is claimed. Merge code and both task records only once the original matrix stops reading primary source.
+- **completed — P1/P2/P5a:** baseline, accepted scope/resources/criteria and pinned-target compatibility map are recorded.
+- **in-progress — P3/P4:** this worktree isolates corrections from the primary branch's running48-capture Dense baseline. Replay exclusion passed the complete Dense rank0 regression; GPU-active total/F/B/optimizer errors are below0.3% in that window, while ordinary CMD elapsed gaps remain. TP2 fixed routing passed the original shape seam and rank0 fit; rank7 native validation still fails. Anomaly identifies attention projection `_LinearBackward`; targeted loss/operand observations are running as exp-1113-130736-314960. CPU batch/loss seam reproduces nonfinite loss under zero/NaN allocator contents:6failed/6passed before any fix. Native Qwen runtime/work identity and timing remain pending.
+- **Primary baseline:** exp-1113-093713-924416 remainsRunning on node0301;9/48captures and4/24exports complete. Launcher63909 and conditional simulator launcher22631 remain live. Source is frozen. Completed native Dense measurements and inputs are retained; do not rerun them.
+- **pending — P5b/P6B/P6A/P7:** migration, Qwen complete accuracy, overlap qualification and Bfullfake remain; Aresources/accuracy and final skill/archive follow B. Isolated code and task records must merge after the primary measurement stops reading source.
 
 ## Actions and Evidence
 
@@ -1230,3 +1227,59 @@ Isolated GPU fit result,2026-11-13: exp-1113-125007-491543 isFailed/exit1/restar
 Independent P3 BF16 prerequisite,2026-11-13: actual tensor_identity rejects QwenBF16 cpu.numpy() withunsupportedScalarType; deterministic regression2failed/3passed. Fixed existing hashes by viewing exact contiguous storage bytes asuint8 and normalizing signed zeros inTorch, retaining shape/dtype/hash fields. Eight identity/state checks pass, Python3.9AST/diff checks pass. This supports later Qwen identity comparisons; it is not a modelNaN fix or fullQwen qualification. The rank7 GPU anomaly probe remains independent and pending; no extra GPU submitted.
 
 Isolated continuation,2026-11-13: expected-failure diagnostic exp-1113-125911-178693 completed with platform/replicaSucceeded, containerexit0/restart0, modelsubprocessexit1. First NaN `_LinearBackward`0thoutput comes from attention.linear_proj. Raw cloud log and exact receipts are retained; no functional/timing pass. Three next predictions are recorded in test_report_2026-11-13_qwen_nan_rca.md before loss/projection observation: uninitialized nonzero-TP loss_mask, nonfinite projection operands/gradient, or TE backward despite finite operands. Original Dense remains9/48captures/4/24exports; launchers63909/22631 preserved.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 已记录baseline与worktree。 |
+| P2 | PASS | 固定target、资源、阈值与顺序已确认。 |
+| P3 | TODO | Dense9/48；Qwen rank7尚未fit通过。 |
+| P4 | TODO | replay/routing修正已实测；NaN正在按假设定位。 |
+| P5a | PASS | pinned source兼容性mapping完成。 |
+| P5b | TODO | 待旧版完整测量与修正。 |
+| P6B | TODO | Qwen、overlap和迁移后fullfake待验收。 |
+| P6A | TODO | B后确定资源并验证。 |
+| P7 | TODO | skill与English archive待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** ff60eaf至rank7 anomaly提交1e4e9dd及CPU红测｜**当前前沿：** P3/P4完整Dense矩阵与Qwen NaN RCA。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 一次targeted probe和实际batch/loss seam直接定位rank7阻塞。 |
+| D2 细节反复重试 | CLEAR | 先捕获首个autograd节点，再按记录的三种预测观测；尚未交换修复。 |
+| D3 支线问题修补 | CLEAR | NaN使完整Qwen步无法验证，归属P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | Dense与单GPU诊断并行；8GPU native受总8GPU约束。 |
+| D5 超范围镀金 | CLEAR | 未改变core接口、schema或验收标准。 |
+| D6 分析空转 | CLEAR | 首个NaN节点和确定性CPU红测提供新证据。 |
+| D7 路线违背 | CLEAR | 保持主源码冻结、B先A后和粗粒度compute语义。 |
+
+**文档检查：** S5：隔离Current State继承旧数据，已更新责任和实际状态。S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新陈旧状态后继续。
+
+**文档更新（先执行）：**
+1. progress.md Current State：标明隔离职责、9/48矩阵与rank7诊断结果（可直接执行，已执行）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 查看已提交loss/projection观测 → 完成标志：区分坏mask、坏operand和TE内部NaN；只修实证原因。
+2. 保持正式Dense矩阵/analysis/simulator → 完成标志：逐rank/phase5%和step10%可判定。
+3. GPU释放后Qwen native与严格身份capture；主矩阵结束后合并隔离交付。
+
+## 4. 最值得关注的 3 点
+
+1. 第一NaN节点已明确；CPU原始mask分支能产生相同非有限loss/gradient，但本次GPU因果仍待观测。
+2. 原矩阵自动链保持；当前2H800总请求没有超过8卡。
+3. Qwen、迁移、overlap和A尚未验收，诊断成功不构成functional或timing通过。
+
+Isolated RCA correction,2026-11-13: boundaryprobe1113b shows finite first loss/projection operands/incoming gradients. Exact TE5b90b7fsource maps backwardoutput0to wgrad; fused accumulation can return unused torch.empty placeholder. Thus anomaly observation does not establish realmain_grad failure. Next native-gradient observation retains original batch/native guard and removes only diagnostic anomaly; loss/mask/nonfinitemain_grad afteractualB distinguishes production failure. CPU datasetbatchfix23checks passes but core restored toHEADfor this probe. No TE behavioral fix, zero_out_wgrad or epsilon is applied.

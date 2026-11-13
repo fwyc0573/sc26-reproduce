@@ -1,0 +1,541 @@
+{
+  "scope": "Expected-failure autograd diagnosis; this is not a functional or timing pass.",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_qwen_autograd_nan.py",
+    "--anomaly-worker",
+    "--kv-channels",
+    "128",
+    "--qk-layernorm",
+    "--use-mcore-models",
+    "--transformer-impl",
+    "transformer_engine",
+    "--mock-data",
+    "--dataloader-type",
+    "cyclic",
+    "--tokenizer-type",
+    "NullTokenizer",
+    "--vocab-size",
+    "49152",
+    "--make-vocab-size-divisible-by",
+    "128",
+    "--tensor-model-parallel-size",
+    "2",
+    "--pipeline-model-parallel-size",
+    "2",
+    "--context-parallel-size",
+    "1",
+    "--expert-model-parallel-size",
+    "2",
+    "--sequence-parallel",
+    "--num-layers",
+    "12",
+    "--hidden-size",
+    "1024",
+    "--ffn-hidden-size",
+    "3072",
+    "--num-attention-heads",
+    "16",
+    "--group-query-attention",
+    "--num-query-groups",
+    "4",
+    "--position-embedding-type",
+    "rope",
+    "--rotary-percent",
+    "1.0",
+    "--rotary-base",
+    "1000000",
+    "--max-position-embeddings",
+    "8192",
+    "--normalization",
+    "RMSNorm",
+    "--norm-epsilon",
+    "1e-6",
+    "--swiglu",
+    "--untie-embeddings-and-output-weights",
+    "--disable-bias-linear",
+    "--num-experts",
+    "32",
+    "--moe-layer-freq",
+    "1",
+    "--moe-ffn-hidden-size",
+    "512",
+    "--moe-router-load-balancing-type",
+    "aux_loss",
+    "--moe-router-topk",
+    "4",
+    "--moe-grouped-gemm",
+    "--moe-aux-loss-coeff",
+    "1e-3",
+    "--moe-token-dispatcher-type",
+    "alltoall",
+    "--seq-length",
+    "256",
+    "--micro-batch-size",
+    "1",
+    "--global-batch-size",
+    "16",
+    "--train-iters",
+    "2",
+    "--lr",
+    "1.2e-4",
+    "--min-lr",
+    "1.2e-5",
+    "--lr-decay-style",
+    "cosine",
+    "--lr-decay-iters",
+    "2",
+    "--lr-warmup-iters",
+    "1",
+    "--attention-dropout",
+    "0.0",
+    "--hidden-dropout",
+    "0.0",
+    "--weight-decay",
+    "0.1",
+    "--clip-grad",
+    "1.0",
+    "--log-interval",
+    "1",
+    "--eval-interval",
+    "10000",
+    "--bf16",
+    "--do-trace",
+    "False",
+    "--trace-start",
+    "2",
+    "--trace-subop-sync-mode",
+    "event",
+    "--tensor-model-parallel-size",
+    "1",
+    "--pipeline-model-parallel-size",
+    "1",
+    "--expert-model-parallel-size",
+    "1",
+    "--global-batch-size",
+    "16",
+    "--is-scaling-mode",
+    "--fake-world-size",
+    "8",
+    "--fake-wrank",
+    "0",
+    "--fake-gpus-per-node",
+    "8",
+    "--fake-local-rank",
+    "0",
+    "--fake-pp",
+    "2",
+    "--fake-dp",
+    "2",
+    "--fake-tp",
+    "2",
+    "--fake-exp",
+    "2",
+    "--fake-num-experts",
+    "32",
+    "--fake-current-rank-id",
+    "7",
+    "--scaling-comm-adjacent-copy-iters",
+    "0",
+    "--scaling-min-warmup-iters",
+    "1",
+    "--scaling-profile-iters",
+    "1",
+    "--scaling-replay-cache-tag",
+    "old_qwen_tp2_rank7_anomaly_1113b",
+    "--output",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_rank7_anomaly_1113b/samples.json"
+  ],
+  "source_command_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_tp2_corrected_fit_1113a.json",
+  "tag": "tensor_parallel_rank7",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "source_sha256": {
+    "megatron/core/transformer/moe/moe_layer.py": "36ccb3e940cca514bb0728f90840f75e717aba464f384eaab552543ba2027c10",
+    "megatron/core/tensor_parallel/mappings.py": "5a526cabdfc6adb451a109cde17333b727ed50c22801844fa3dc9009ea82316f",
+    "tests/integration/megatron_fidelity/capture_old_dense_controls.py": "2e2723e730f873b2abe08c55ce16430f463e7114a5d2c15df4d75ef095d4b09f"
+  },
+  "functional_fit_pass": false,
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-8b08dd7f-858d-7c40-feed-bcebce0f6e69)\n",
+  "model_returncode": 1,
+  "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_rank7_anomaly_1113b/anomaly.log",
+  "nan_backward_operations": [
+    "_LinearBackward"
+  ],
+  "anomaly_identified": true,
+  "observations": [
+    {
+      "kind": "projection_forward",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.0.self_attention.linear_proj",
+      "input": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 264.2104797363281,
+        "min": -1.8828125,
+        "max": 1.6484375
+      },
+      "weight": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 2.2003331184387207,
+        "min": -0.0185546875,
+        "max": 0.02099609375
+      },
+      "output": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 28.720077514648438,
+        "min": -0.2216796875,
+        "max": 0.259765625
+      }
+    },
+    {
+      "kind": "projection_forward",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.1.self_attention.linear_proj",
+      "input": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -288.8056335449219,
+        "min": -1.828125,
+        "max": 1.796875
+      },
+      "weight": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -0.19354486465454102,
+        "min": -0.019287109375,
+        "max": 0.01953125
+      },
+      "output": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 146.07920837402344,
+        "min": -0.2890625,
+        "max": 0.2470703125
+      }
+    },
+    {
+      "kind": "projection_forward",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.2.self_attention.linear_proj",
+      "input": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -3058.045654296875,
+        "min": -1.6796875,
+        "max": 1.8046875
+      },
+      "weight": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 4.692753791809082,
+        "min": -0.0186767578125,
+        "max": 0.01904296875
+      },
+      "output": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -74.68663024902344,
+        "min": -0.26171875,
+        "max": 0.23828125
+      }
+    },
+    {
+      "kind": "projection_forward",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.3.self_attention.linear_proj",
+      "input": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -2123.033203125,
+        "min": -2.015625,
+        "max": 2.515625
+      },
+      "weight": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 4.141215801239014,
+        "min": -0.0223388671875,
+        "max": 0.0198974609375
+      },
+      "output": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 44.269996643066406,
+        "min": -0.302734375,
+        "max": 0.294921875
+      }
+    },
+    {
+      "kind": "projection_forward",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.4.self_attention.linear_proj",
+      "input": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -1639.7265625,
+        "min": -1.78125,
+        "max": 1.8359375
+      },
+      "weight": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -4.966732025146484,
+        "min": -0.018798828125,
+        "max": 0.019775390625
+      },
+      "output": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 339.97906494140625,
+        "min": -0.244140625,
+        "max": 0.26171875
+      }
+    },
+    {
+      "kind": "projection_forward",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.5.self_attention.linear_proj",
+      "input": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -2029.775634765625,
+        "min": -1.75,
+        "max": 1.765625
+      },
+      "weight": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 2.2088093757629395,
+        "min": -0.0230712890625,
+        "max": 0.0198974609375
+      },
+      "output": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 767.6475830078125,
+        "min": -0.265625,
+        "max": 0.271484375
+      }
+    },
+    {
+      "kind": "loss_inputs",
+      "iteration": 0,
+      "microbatch": 0,
+      "loss_mask": {
+        "shape": [
+          1,
+          128
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 128.248046875,
+        "min": 1.0019378662109375,
+        "max": 1.0019378662109375
+      },
+      "losses": {
+        "shape": [
+          1,
+          128
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 990.9202880859375,
+        "min": 7.103930473327637,
+        "max": 8.07512378692627
+      }
+    },
+    {
+      "kind": "loss_result",
+      "iteration": 0,
+      "microbatch": 0,
+      "loss": {
+        "shape": [],
+        "dtype": "torch.float32",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": 7.741564750671387,
+        "min": 7.741564750671387,
+        "max": 7.741564750671387
+      }
+    },
+    {
+      "kind": "projection_grad_output",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.5.self_attention.linear_proj",
+      "gradient": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -0.0022051683627068996,
+        "min": -5.662441253662109e-06,
+        "max": 4.649162292480469e-06
+      }
+    },
+    {
+      "kind": "projection_grad_output",
+      "iteration": 0,
+      "microbatch": 0,
+      "module": "module.module.decoder.layers.4.self_attention.linear_proj",
+      "gradient": {
+        "shape": [
+          128,
+          1,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "sum": -0.002645389409735799,
+        "min": -1.0907649993896484e-05,
+        "max": 1.043081283569336e-05
+      }
+    }
+  ]
+}
