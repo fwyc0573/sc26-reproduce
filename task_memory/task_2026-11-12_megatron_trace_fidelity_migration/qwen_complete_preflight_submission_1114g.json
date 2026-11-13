@@ -1,0 +1,135 @@
+{
+  "created_at": "2026-11-13T18:32:05.022219+00:00",
+  "scope": "CPU company-runtime prerequisites for strict TP2 collective replay; no GPU allocation or timing acceptance.",
+  "gpu": 0,
+  "cpu": 8,
+  "mem_gb": 64,
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-complete-qwen-image-preflight-1114g.py"
+  ],
+  "source_commit": "2f36facdfffcff2f83ffb861d42753f2c3a8ab6b",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-complete-qwen-image-preflight-1114g.py": "c7cbb08dfe18397137d3437ddbe8992e1197ad62c71170ece5fab75be39ce64c",
+    "/data/ycfeng/tmp/megatron-complete-qwen-preflight-launch-1114g.py": "e3d46ba67bc5511d8dc55d0090cf9f1e93755b17494feacdfd3ec9d8b4be7490",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3a5a51f34c0a81ad5f189c4c1dca217f3c3861dd6b412417a70172ee6ac4d9b2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/inspect_qwen_reduction_inputs.py": "b393836fab069780abcd765b79947668c12fd09c57315d292d9fc328b041622f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_optimizer_inputs.py": "47975f87336c501edcefb0a80cabd7ca6a5e69568464cd9bd78789f4f8639051",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/replay_qwen_expert_receives.py": "2f47ad8b6da8cc5db0fa503215bfc33d7cd3db98c3d141d5c12096c661eefb99",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py": "86bf9b5001d4955bd2fc1b1f887694784ad69e52e6b039e673b200d97adaf6b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/run_old_qwen_fit.py": "76f479627c5084967e94f66963cee619518f8f97ab94c66f8a1d71558a7f3a49",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "29f28a0abbe0cddf44eabf3633298cad9bc9ae39189621420f0bab275db4ebe7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/parallel_collective_replay.py": "f9b67773099fba965cd21fea87b4d9f5cdf7bd075e42ad6f84b7bf014d60cc94",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qwen_expert_replay.py": "be8a6cddb82f3b95d0b058618128fc1c008181e68638cf67edf94a28266c1bb1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/inspect_qwen_expert_peer_values.py": "9120d6246d66c3db93919f25b136822f04205371ab1c053c04fb05f5ebbc227f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qwen_pipeline_replay.py": "2a7a3c3485b541d05aeb2e373bfee1c3a1f6767a78eb27280479a4e1b825ae19",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/compare_dense_state.py": "c11840ff733aa17607866433f627ae5108f2bb45de1e8fb7ddefbbb12c5d8cd4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/compare_qwen_work_audits.py": "8a69052afd8bb5c23148e4311095ad6c223301f77ac900d3646294e60b097d76",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_optimizer_replay.py": "a431a9eda706c083e608306a65fd89e0a5a5d821d8d5a2eb747424401f26a644",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_complete_replay.py": "56acca98d28c9a7683eaeb10aaf3d509d726f18647d720c2597775f433ea756b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/examples/pretrain_qwen3_30b_a3b_moe.sh": "fadabde12f129c4390bf140583ced16be59572e1bda39da2edd956127369b980"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "measurement_isolation": {
+    "excluded_measurement_node": "gpu-h800-0346.host.platform.shaipower.com",
+    "measurement_job": "exp-1113-233310-179776"
+  },
+  "task_gpu_commitment_before_submission": 1,
+  "task_gpu_commitment_after_submission": 1,
+  "envs": {
+    "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+    "MC_DISABLE_METACACHE": "1"
+  },
+  "prediction": "Twenty-three new CPU checks plus48synthetic native-format optimizer reductions must pass; no actual NCCL or GPU state claim.",
+  "freeze_released": true,
+  "name": "exp-1114-023205-051111",
+  "phase": "parallel_replay_cpu_preflight_ended",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1114-023205-051111-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T18:32:06Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T18:33:02Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T18:33:02Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T18:32:05Z"
+            }
+          ],
+          "hostIP": "10.191.9.32",
+          "podIP": "10.191.9.32",
+          "podIPs": [
+            {
+              "ip": "10.191.9.32"
+            }
+          ],
+          "startTime": "2026-11-13T18:32:06Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-13T18:32:53Z",
+                  "finishedAt": "2026-11-13T18:33:02Z",
+                  "containerID": "containerd://72af32395b7d6932bbcf2cc2a16464bfce06d4b5002417c232017096c65560e3"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://72af32395b7d6932bbcf2cc2a16464bfce06d4b5002417c232017096c65560e3",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0221.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-13T18:33:03Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_session": 86653,
+  "owner_exit_code": 0,
+  "verified_at": "2026-11-13T18:35:03.255355+00:00",
+  "business_sha256": "5fc10a7f3c09412539f0619527d027bf4de72b9d5903fdbcafbc1e024ec2baf1",
+  "cloud_business_sha256": "5fc10a7f3c09412539f0619527d027bf4de72b9d5903fdbcafbc1e024ec2baf1",
+  "pytest_log_sha256": "ea1f746a6e4dcde89ecf7d2ae5949cbb2b8662761efc367995ca9fcc923ba3ba"
+}

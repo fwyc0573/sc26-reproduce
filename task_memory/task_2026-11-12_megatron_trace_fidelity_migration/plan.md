@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Complete-entry companyCPU prerequisite23PASS/48synthetic reductions finished; actualnative/state remains the next P4 gate. |
 | 2026-11-14 | Connected complete TP2 replay entry and fixed scalar qualification; local51checksPASS, actual native/state validation remains pending. |
 | 2026-11-14 | TP2 adapter company runtime passes11tests/8imported outputs with18hashes released; Dense12/72continues. |
 | 2026-11-14 | TP2 call-site adapter passes57local checks; company CPU validation and native operands precede complete fake state. |
@@ -214,3 +215,5 @@ P4 mapping integration checkpoint,2026-11-14: replay_parallel_mappings connects 
 P4 mapping company validation completed,2026-11-14: correctedCPUjobexp-1114-015945-087016/owner69582isSucceeded/exit0/restart0,node0381;11testsPASS1.89s and8importedMegatronoutputsareexact. All18sourcehashesunchangedandreaderreleased. FirstCPUjob's11PASSwithentrycircularImportErrorisretained;core-firststartupresolveditwithoutenvironmentchanges. This closes the adapter prerequisite; do not expand its passing CPU harness. Dense12/72commandscompletedand276hashesremainfrozen;native76600stillawaitsactualDenserelease,analysis87199awaitscompleteformaloutputs. The next P4 work is actualnativeTP2/MP4qualification andcompletefake/state execution.
 
 P4 complete-entry preparation,2026-11-14:existing expert receive entry and runner now support the approved TP2 case with parallel/optimizer qualification, preserving TP1 behavior, native pipeline replay and strict full-state comparisons. Local51checksPASS; singleton/MP4 arithmetic remains synthetic CPU evidence until actual native operands arrive. Prepared company0GPU prerequisite runs23newchecks and48synthetic reductions. Dense65086/native76600/analysis87199 remain the only GPU-related owners, Dense13/72 and1H800; do not merge into original Dense sources or duplicate native submission. Next consume this runtime prerequisite, then actual native operand/pipeline qualification and complete fake GPU state.
+
+P4 complete-entry runtime prerequisite completed,2026-11-14:exp-1114-023205-051111/owner86653Succeeded/exit0/restart0;23newCPUchecksPASS2.62s and48synthetic native-format reductions exact. All20sources unchanged andfreeze released. The completeTP2entry is connected and runtime-checked, but real native operands/NCCL/fullGPUstate are not yet verified. End this passingCPUharness. PreserveDense65086/native76600/analysis87199;consumeactualnativeTP2,qualifyparallel/pipeline/optimizerinputsandrunstrictfullfake/statebeforeformalaccuracyandmigration.

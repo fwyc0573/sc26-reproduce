@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Consumed successful company CPU run,48synthetic reductions and20unchanged source hashes; released its source freeze. |
 | 2026-11-14 | Connected TP2 mapping and optimizer replay to the existing complete-training entry; verified local command/lifecycle checks. |
 
 ## Change and scope
@@ -40,4 +41,25 @@ Launcher: `/data/ycfeng/tmp/megatron-complete-qwen-preflight-launch-1114g.py`.
 bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-complete-qwen-preflight-launch-1114g.py --dry-run > /data/ycfeng/tmp/megatron-complete-qwen-preflight-dry-run-1114g.json
 ```
 
-SDK dry-run PASS:0GPU/8CPU/64GB, personal codesign backend, existing company image/localNFS, required nodeAffinity excluding Dense0346. The prepared worker runs only the23new CPU checks and an end-to-end native-format synthetic optimizer qualification/replay (8ranks ×2steps ×3reductions=48). Synthetic outputs are produced for this fixture; they must never be described as actual native NCCL evidence. Actual submission/result remains pending.
+SDK dry-run PASS:0GPU/8CPU/64GB, personal codesign backend, existing company image/localNFS, required nodeAffinity excluding Dense0346. The prepared worker runs only the23new CPU checks and an end-to-end native-format synthetic optimizer qualification/replay (8ranks ×2steps ×3reductions=48). Synthetic outputs are produced for this fixture; they must never be described as actual native NCCL evidence. The actual result is recorded below.
+
+## Company-runtime result
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-complete-qwen-preflight-launch-1114g.py > /data/ycfeng/tmp/megatron-complete-qwen-preflight-launch-1114g.log 2>&1
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-query-complete-qwen-dense-1114g.py
+```
+
+Job `exp-1114-023205-051111`, owner86653: **Succeeded**, owner/container exit0, restart0. Worker ran2026-11-14 02:32:53–02:33:02 HKT on node0221, distinct from Dense0346. Actual Python3.9.18, Torch2.1.2, pytest8.4.1. New checks: **23PASS,1warning,2.62s**. End-to-end CPU fixture: **48/48 input-only reduction outputs exact**,28peer groups,8ranks ×2steps, full worker6.879424833s. All synthetic scalar outputs equal7 with absolute/relative error0. These values are CPU arithmetic evidence; no simulator or actual native GPU comparison was performed.
+
+PersonalAPI verifies creator i-fengyicheng, company image digest b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4, current localNFS source `/data/ycfeng`,0GPU/8CPU/64GB and required node exclusion. All20source hashes are unchanged. Owner exit0 was consumed through `write_stdin`; its source freeze is released. The native waiter's five original inputs and owner source remain unchanged, and the original Dense reader's276hashes remain unchanged.
+
+Cloud directory: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_complete_image_preflight_1114g`.
+
+Local business: `qwen_complete_image_preflight_1114g.json`; live/platform receipt: `qwen_complete_preflight_live_1114g.json`; final owner receipt: `qwen_complete_preflight_submission_1114g.json`.
+
+Local/cloud business SHA256: `5fc10a7f3c09412539f0619527d027bf4de72b9d5903fdbcafbc1e024ec2baf1`.
+Cloud pytest log SHA256: `ea1f746a6e4dcde89ecf7d2ae5949cbb2b8662761efc367995ca9fcc923ba3ba`.
+The exact cloud qualification is `fixture/optimizer_ready.json`; synthetic raw inputs remain under `fixture/inputs/tensor_parallel` and must not be used as the actual native reference.
+
+This closes the new CPU prerequisite. Do not extend or rerun the passing CPU harness. Next: consume the existing real native TP2 capture, qualify its actual parallel/pipeline/optimizer operands and execute complete fake GPU steps with strict state comparisons. Formal compute/observer/simulator/default/overlap, migration,B,A and final skill remain unfinished.

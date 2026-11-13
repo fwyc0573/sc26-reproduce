@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Completed company full-entry CPU validation23PASS/48synthetic reductions, released20hashes; preserved three original owners. |
 | 2026-11-14 | Completed company TP2 adapter validation and released18hashes; preserve three original owners. |
 | 2026-11-14 | Verified TP2 mapping/autograd replay locally; company CPU runtime and complete GPU state remain pending. |
 | 2026-11-14 | Consumed strict replay company-runtime PASS and released8hashes; retained Dense/native/analysis owners. |
@@ -67,7 +68,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with13/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. TP2 embedding, native capture CPU/runtime, strict parallel replay CPU/runtime and mapping adapter CPU/runtime gates PASS; complete fake-step integration, MP4 scalar qualification and full TP2 GPU state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with13/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. TP2 embedding, native capture CPU/runtime, strict replay/mapping and complete-entry CPU/runtime gates PASS. Actual native MP4 arithmetic qualification, complete TP2 GPU state/default/timing remain pending. The full entry is connected but has not executed the actual TP2 GPU workload.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4740,3 +4741,55 @@ P4 optimizer replay CPU step completed,2026-11-14:33PASS1.77s covers singleton i
 P4 complete-entry CPU validation,2026-11-14:initial8command/readinesschecksPASS; both new lifecycle cases fail before entry with KeyError inspection. The command-only synthetic readiness fixture omitted the payload metadata used by the actual pre-start check. Add the fixture field; keep production qualification strict. Expected result: healthy two-step lifecycle completes, injected incomplete parallel consumption leaves completed=false and exits its mapping context. NoGPUfailureorresubmission.
 
 P4 complete-entry local prerequisite completed,2026-11-14:51PASS2.13s, including16generated TP1/TP2 rank commands and two actual entry lifecycle/refusal scenarios with injected boundaries. The existing entry now connects parallel mappings before construction and uses strict per-step optimizer/parallel completion. No core source changed. Company0GPU23newchecks plus48synthetic native-format reductions are prepared; SDKdry-runPASS with Dense0346excluded. Actual native TP2 arithmetic/state and formal timing remain pending. Report:test_report_2026-11-14_qwen_complete_replay.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与隔离分支保留。 |
+| P2 | PASS | Scope/resources/thresholds已固定。 |
+| P3 | TODO | Dense13/72，analysis等待全量。 |
+| P4 | TODO | Local51/company23及48synthetic reductionsPASS；实际native/state待验。 |
+| P5a | PASS | Fixed target兼容性图完成。 |
+| P5b | TODO | 必要P3/P4验证之后迁移。 |
+| P6B | TODO | 正式accuracy/overlap/full fake待完成。 |
+| P6A | TODO | B后full-model accuracy与资源待完成。 |
+| P7 | TODO | Final skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 065ed80至完整入口公司CPU验证与20hashrelease｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 完整入口的必要公司runtime检查已结束，未扩展旧mapping tests或重复GPU工作。 |
+| D2 细节反复重试 | CLEAR | 两个fixture缺字段错误一次修正通过；无生产行为放宽。 |
+| D3 支线问题修补 | CLEAR | 全部修改服务P4完整state前置。 |
+| D4 可并行任务停滞 | CLEAR | Dense1/native8资源冲突保持；独立CPU入口已推进。 |
+| D5 超范围镀金 | CLEAR | 沿用已有runner/entry/state比较，没有额外模型或core接口。 |
+| D6 分析空转 | CLEAR | 实际16rankcommands、生命周期和公司48synthetic输出已验证并归档。 |
+| D7 路线违背 | CLEAR | 原sources、8GPU、B-before-A、coarse ops和strict equality保持。 |
+
+**文档检查：** S1–S6未发现新缺陷；plan已明确本次为CPU前置，不是GPU/state验收。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费唯一实际nativeTP2capture并CPU验证其parallel/pipeline/optimizeroperands → 完成标志：全部实际发送值独立重建通过，source/owner/container确认。
+2. 并行：P3原Dense/analysis ‖ P4native资源waiter；实际native完成后CPU验证operands/pipeline和固定scalar算术，再做完整fakeGPU/state。
+3. Formal default/overlap/5%/10% → fixed-target migration/B → A → skills/archive/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. 完整入口和qualifier在公司Python3.9/Torch2.1.2完成23checks与48synthetic输出；CPUowner结束且20hashrelease。
+2. 实际NCCL和完整GPU/state仍需真实nativeoperands；公司fixture已明确标注synthetic。
+3. 保留三个原owners；CPUjob已Succeeded，任务仍仅Dense占1H800。
+
+P4 complete-entry company CPU prerequisite consumed,2026-11-14:exp-1114-023205-051111/owner86653Succeeded on0221,0GPU/8CPU/64GB;owner/containerexit0/restart0. ActualPython3.9.18/Torch2.1.2/pytest8.4.1 runs23PASS2.62s and48/48synthetic native-format reductions across28groups/8ranks/2steps;workerelapsed6.879424833s. Actualnode/image/creator/localNFS/exclusionand20hashesPASS;local/cloudbusinessSHA256matches;sourcefreezereleased. This is synthetic CPU evidence, not actual native NCCL or full GPU state. Stop expansion of this passedCPUharness. Existing Dense65086/native76600/analysis87199 remain alive;Dense13/72/276unchangedhashes;nativehasnojobandanalysisjobs=[]. Next consume actualnativeTP2 operands/pipeline/MP4 qualification, then the connected strict full fake entry and all state comparisons. Formal default/overlap/5%/10%, fixed-target migration/B/A/final skills remain pending. Report:test_report_2026-11-14_qwen_complete_replay.md.
