@@ -1,0 +1,41 @@
+{
+  "scope": "Fixed source-compatible arithmetic for the exact qualified native run; executed physical protocol is not identified.",
+  "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+  "ready_sha256": "d0ba6d4012755ae9fd97aa3481708aaf5c43a8031773fc9d9d17512f49cbc4db",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024
+  },
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cycle": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cycle": [
+        0,
+        1,
+        3,
+        2
+      ]
+    }
+  ]
+}

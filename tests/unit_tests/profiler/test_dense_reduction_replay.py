@@ -148,3 +148,52 @@ def test_output_capture_preserves_native_inputs_and_actual_reduced_tensor(tmp_pa
     for key in ("rank", "step", "ordinal", "op", "members"):
         assert original[key] == output[key] == record[key]
     assert record["output_bytes"] == Path(record["output_path"]).stat().st_size
+
+
+def four_member_ring_capture(directory):
+    values = [1e20, -1e20, 3.0, 4.0]
+    inputs = [torch.full((33,), value, dtype=torch.float32) for value in values]
+    expected = torch.tensor(([0.0] * 8 + [4.0] * 4 + [7.0] * 4) * 2 + [0.0])
+    members = [4, 5, 6, 7]
+    for rank, value in zip(members, inputs):
+        capture = DenseReductionCapture(directory, rank, 0)
+        tensor = value.clone()
+        capture.all_reduce(tensor, "SUM", members, lambda: tensor.copy_(expected))
+        capture.finish()
+    schedule = {"native_input_directory": str(directory),
+        "parameters": {"protocol": "SIMPLE", "channels": 2, "chunk_elements": 4,
+                       "minimum_chunk_elements": 1},
+        "groups": [{"members": members, "cycle": [0, 1, 3, 2]}]}
+    return inputs, expected, schedule
+
+
+def test_fixed_ring_replays_nonassociative_chunks_and_tail_for_every_member(tmp_path):
+    inputs, expected, schedule = four_member_ring_capture(tmp_path)
+    for rank, value in zip([4, 5, 6, 7], inputs):
+        replay = DenseReductionReplay(tmp_path, rank, 0, ring_schedule=schedule)
+        replay.all_reduce(value, "SUM", [4, 5, 6, 7])
+        assert torch.equal(value, expected)
+        assert replay.finish()[0]["output_exact"]
+
+
+def test_ring_schedule_does_not_consume_native_outputs_or_candidate_masks(tmp_path):
+    inputs, expected, schedule = four_member_ring_capture(tmp_path)
+    schedule.update(output_path="missing-output.pt", candidate_masks="missing-mask.npy")
+    replay = DenseReductionReplay(tmp_path, 4, 0, ring_schedule=schedule)
+    replay.all_reduce(inputs[0], "SUM", [4, 5, 6, 7])
+    assert torch.equal(inputs[0], expected)
+
+
+def test_wrong_fixed_ring_fails_strict_native_output_identity(tmp_path):
+    inputs, _, schedule = four_member_ring_capture(tmp_path)
+    schedule["groups"][0]["cycle"] = [0, 1, 2, 3]
+    with pytest.raises(ValueError, match="differs from native"):
+        DenseReductionReplay(tmp_path, 4, 0, ring_schedule=schedule).all_reduce(inputs[0], "SUM", [4, 5, 6, 7])
+
+
+def test_four_member_replay_without_schedule_refuses_before_mutation(tmp_path):
+    inputs, _, _ = four_member_ring_capture(tmp_path)
+    before = inputs[0].clone()
+    with pytest.raises(ValueError, match="explicit qualified ring schedule"):
+        DenseReductionReplay(tmp_path, 4, 0).all_reduce(inputs[0], "SUM", [4, 5, 6, 7])
+    assert torch.equal(inputs[0], before)

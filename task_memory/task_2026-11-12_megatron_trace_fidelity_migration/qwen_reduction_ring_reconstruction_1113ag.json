@@ -1,0 +1,285 @@
+{
+  "scope": "Read-only actual operand reconstruction by the unchanged replay implementation; no reduced payload or mask reads.",
+  "created_at": "2026-11-13T15:12:48.701748+00:00",
+  "python": "3.12.3",
+  "torch": "2.5.1+cu124",
+  "threads": 8,
+  "groups": [
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elements": 82130432,
+      "comparisons": [
+        {
+          "rank": 0,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "elements": 82131456,
+      "comparisons": [
+        {
+          "rank": 4,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 5,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elements": 82130432,
+      "comparisons": [
+        {
+          "rank": 0,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "elements": 82131456,
+      "comparisons": [
+        {
+          "rank": 4,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 5,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/dense_reduction_replay.py": "e245d5f7f24c2048eca6ece96021ae3568d0bdb1e1669490350d2a94d2515e6a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/verify_qwen_reduction_schedule.py": "136d81bb84d555d5a7ae698443851fb3d94570402f6d851472182a2e27769189"
+  },
+  "ready_sha256": "d0ba6d4012755ae9fd97aa3481708aaf5c43a8031773fc9d9d17512f49cbc4db",
+  "schedule_sha256": "f104a613e566d404185b02937acbe234589408a6b11addd01460d7422a2463fe",
+  "two_member_evidence_reused": true,
+  "all_outputs_exact": true,
+  "execution_completed": true,
+  "remote_writes": false,
+  "gpu": 0
+}

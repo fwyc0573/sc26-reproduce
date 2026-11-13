@@ -3884,3 +3884,10 @@ P4 inspection repair: readonlyNFS/JuiceFS np.load(mmap_mode="r") raised OSError1
 1. 64/64 inputs 跨 native jobs 相同，DP4 outputs 不同；引用的算术顺序必须绑定到具体 run。
 2. SIMPLE 固定组级 cycle 兼容所有已检查元素，但一个 channel 的物理 ring 仍有歧义，完整 input-only 重构尚未执行。
 3. 正式 timing、完整 optimizer state、migration、B/A 和 skills 仍未完成。
+
+
+P4 fixed DP4 reconstruction completed, 2026-11-13: the existing reduction replay gained an explicit, input-directory-bound four-member FP32 SUM schedule. The gain is exact local-plus-peer arithmetic for optimizer-state qualification; the existing DP2 reducer cannot supply it. The implementation consumes no reduced payload or masks. All20 CPU regression tests passed in1.65s, including cancellation, multiple channels, chunk tail, four members, strict wrong-cycle refusal and missing-schedule rejection. The initial test command used the StepMind venv without pytest; the recorded CPU test environment resolved it without installation.
+
+Actual read-only reconstruction command `python3 /data/ycfeng/tmp/megatron-readonly-ring-verify-1113ag.py` passed16/16 full-buffer output fingerprints across two groups and two steps. Remote Python3.12.3/Torch2.5.1+cu124, CPU8, MemoryMax30G, four separate timeout60s inspections. All three source hashes remained unchanged; no GPU or remote output write. Evidence `qwen_reduction_ring_reconstruction_1113ag.json`. The original48 DP2 exact checks are reused. Physical protocol/channel15 ambiguity and actual fake-state/timing qualification remain explicit limitations.
+
+P3 independent CPU prerequisite, 2026-11-13: regenerated Dense corrected formal commands with5warmup/10measured/3repetitions and strict reductions. `/data/ycfeng/tmp/megatron-dense-corrected-commands-check-1113ag.json` exactly equals the prepared1113x command report:48captures plus24exports,72commands. No Dense input rescan/capture or formal PASS is implied. Actual worker interpreter/source qualification is next.
