@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-11-13T07:55:07.540974+00:00",
+  "name": "exp-1113-155151-483041",
+  "uid": "10abe837-b1eb-4c94-a980-c10244b2cf97",
+  "phase": "Starting",
+  "creator": "i-fengyicheng",
+  "charged_group": "codesign",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing"
+  },
+  "replicas": [
+    {
+      "name": "exp-1113-155151-483041-cfcd2084",
+      "status": {
+        "phase": "Starting"
+      }
+    }
+  ]
+}

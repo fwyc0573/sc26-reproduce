@@ -2001,3 +2001,61 @@ P3/P4 stop request, 2026-11-13 15:37:54 HKT: prescribed personal-auth `rjob_stop
 
 
 P3/P4 native continuation preparation, 2026-11-13 15:47 HKT: reviewed candidate session62913 stays alive until the old owner writes its actual dependency failure; no native RJob exists yet. Added only a wait for this reachable pending prerequisite to the temporary script; exact8-H800/two-case command and all submission guards unchanged. Comparison commitc0192c9 reuses existing identity/gradient/zero checks and records explicit layer/microbatch differences and missing fake coverage. CPU import/3.9AST, retained fake first-step self-comparison and a changed-dispatch identity detection PASS. Gain: consume prepared native evidence to locate the first actual value/state mismatch; no core or observer change. Updated existing `test_report_2026-11-13_qwen_native_work.md` after an initial new-file assertion correctly found it already existed. A log inspection received a Response rather than str; inspected SDK and corrected only the temporary reader to use `.text`. Actual Dense container termination remains pending.
+
+
+P3/P4 approved route executed, 2026-11-13: exact Dense workerExitCode=-1 at15:42:57HKT, replicaStopped finish15:47:53 and RJobStopped finish15:47:56; originalDense/simulator/native waiting PIDs all ended. Source original5664818 remains frozen and selected18captures/8exports retains repetition0complete and two later captures. OriginalDense/simulator receipts preserve actual dependency failures. The first unsubmitted replacement owner62913 refused the staleRunning container snapshot and retains its failure. Actual incident log supplies the required exit proof; new temporary owner verifies actor/job/replicaStopped/noactive/objectUIDs/exitwithin stop-finish, with five invalid-evidence CPU checks rejected. No exception suppression or invented container exit field. Nativeowner26293 submittedexp-1113-155151-483041 at15:51:51HKT,8H800/64CPU/256GB/codesign. Personal platform15:52:44Starting/Pending;creator/current-hostNFS match. Seven sourcehashes853c036 are frozen for the native workload. Zero-GPUcomparison preflight/3.9ASTPASS; session37080 waits for exact nativeSucceeded before submitting existing-evidence comparison. Sherlock reusedSSOuserinfo401 and directPodread403 are access limits; no new login or public/external write requested. Companyzombie/permissionsdocs did not prove a separate cause and no unverified handbook fix was added. Native business output/valueidentity/timing remainpending.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始 source 和 worktrees 已保存。 |
+| P2 | PASS | 原始 stop/native 接续获批准，5%/10%、8GPU 和 B先A 保持。 |
+| P3 | TODO | 原始首轮完整，旧 Dense 已停止；native8卡已提交，实际值待完成。 |
+| P4 | TODO | 已验证修正保持；完整 corrected timing 尚未完成。 |
+| P5a | PASS | 固定 target runtime 和兼容性已记录。 |
+| P5b | TODO | 依赖 P3/P4 的实证完成。 |
+| P6B | TODO | 完整 accuracy、overlap、full fake 未完成。 |
+| P6A | TODO | B 后全尺寸 accuracy 和资源未完成。 |
+| P7 | TODO | 最终 skill 和 completion archive 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 1285539 至 native提交/CPU比较接续｜**当前前沿：** P3/P4 的实际 MoE 值和计时。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 已停止状态调查在 worker exit+Stopped证明后结束；native比较只读取本次已有审计，0GPU。 |
+| D2 细节反复重试 | CLEAR | 单次stop成功；实际ExitCode和Stopped证明解决已知旧container快照的错误前提，没有重复stop/模型试错。 |
+| D3 支线问题修补 | CLEAR | teardown证明是native8卡的真实资源依赖；MoE比较直接属于P3。 |
+| D4 可并行任务停滞 | CLEAR | B的8卡总额度被唯一native占用；CPU比较等待实际native文件，已有real/fake读依赖。 |
+| D5 超范围镀金 | CLEAR | 没有改变core/schema/observer、验收阈值或资源范围。 |
+| D6 分析空转 | CLEAR | native jobexp-1113-155151-483041已创建，结束stop调查，直接等待并消费实际值。 |
+| D7 路线违背 | CLEAR | 旧Dense缩减来自明确批准；旧失败和部分覆盖真实保留，corrected三轮不变。 |
+
+**文档检查：** S5 plan的worktree角色段落仍称旧Dense矩阵active；已直接更新为Stopped/partial evidence和当前native源冻结。S1–S4/S6未发现当前缺陷。
+**归因：** 无执行偏离；旧角色描述是S5，现已修正。
+
+## 3. 纠正建议
+
+**分支：** B：plan角色状态过时，先更新文档再继续。
+
+**文档更新（先执行）：**
+1. plan.md worktree roles：把旧Dense active改为Stopped/partial，将native两个8-rank cases标为当前冻结运行源（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. P3 native工作身份：核实worker H800、全部16ranks/15steps及native forward/backward/state产物和终态。
+2. P3/P4比较：nativeSucceeded后0GPU读取两个已有fake ranks，定位首次值/工作差异；测量影响并修正，再做完整corrected验收。
+3. 固定target迁移和B：依P3/P4实证完成条件前进；不重开观察工具或停止记录调查。
+
+## 4. 最值得关注的 3 点
+
+1. native已提交但最新15:55平台Starting，不能称business completion或accuracy通过。
+2. stopped container缓存没有被伪造；实际worker退出、对象UID和Stopped终态共同确认当前stop。
+3. 完整timing、migration、overlap、full fake、A和最终skill仍未完成。

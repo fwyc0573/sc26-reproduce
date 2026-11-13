@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-11-13T07:46:08.740842+00:00",
+  "scope": "Preserve the stopped original baseline as partial evidence and run the unchanged eight-rank native work audit.",
+  "required_user_approval": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_baseline_stop_approval_1113a.json",
+  "expected_stopped_dense_job": "exp-1113-093713-924416",
+  "phase": "native_work_continuation_failed",
+  "gpu": 8,
+  "cpu": 64,
+  "mem_gb": 256,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/run_old_qwen_native_work.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_work_1113a.json",
+    "--cases",
+    "expert_replicas",
+    "tensor_parallel",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10"
+  ],
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing",
+  "dependencies": [
+    {
+      "name": "exp-1113-141302-877189",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_submission_1113c.json",
+      "kind": "routing"
+    },
+    {
+      "name": "exp-1113-141302-026097",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_fit_submission_1113c.json",
+      "kind": "fit"
+    }
+  ],
+  "approval": {
+    "recorded_at": "2026-11-13T07:37:48.885462+00:00",
+    "user_approved": true,
+    "job": "exp-1113-093713-924416",
+    "original_baseline_repetitions_retained": 1,
+    "user_response": "continue",
+    "approved_proposal": [
+      "Preserve the complete original Dense first repetition and existing partial later evidence.",
+      "Stop only exp-1113-093713-924416 and confirm all GPU containers terminated.",
+      "Then launch the already prepared eight-H800 native Qwen work audit.",
+      "Keep corrected acceptance at three repetitions, 5% compute error and 10% step error."
+    ],
+    "authority": "The user replied continue to the concrete Dense-stop/native-continuation proposal, carried forward in the session handoff.",
+    "formal_original_acceptance_complete": false
+  },
+  "replaces_unsubmitted_owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_work_continuation_1113a.json",
+  "error": {
+    "type": "AssertionError",
+    "message": ""
+  }
+}

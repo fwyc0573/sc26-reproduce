@@ -1,7 +1,7 @@
 {
   "created_at": "2026-11-13T06:23:46.591917+00:00",
   "scope": "Wait for all current task GPU jobs, then run only the eight-rank native work audit.",
-  "phase": "waiting_for_current_task_gpu_jobs",
+  "phase": "native_work_continuation_failed",
   "gpu": 8,
   "cpu": 64,
   "mem_gb": 256,
@@ -42,5 +42,9 @@
       "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_fit_submission_1113c.json",
       "kind": "fit"
     }
-  ]
+  ],
+  "error": {
+    "type": "RuntimeError",
+    "message": "Existing Dense continuation failed; preserve its evidence"
+  }
 }

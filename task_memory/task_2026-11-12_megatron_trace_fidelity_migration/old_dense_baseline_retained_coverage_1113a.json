@@ -1,0 +1,43 @@
+{
+  "scope": "Preserved original Dense coverage after the approved stop; no formal acceptance.",
+  "source_controls": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_formal_fake_1113a.json",
+  "completed_capture_count": 18,
+  "completed_export_count": 8,
+  "complete_original_repetitions": [
+    0
+  ],
+  "completed_captures": [
+    "repetition0_rank0_off",
+    "repetition0_rank0_on",
+    "repetition0_rank0_nvtx",
+    "repetition0_rank0_on_nvtx",
+    "repetition0_rank1_off",
+    "repetition0_rank1_on",
+    "repetition0_rank1_nvtx",
+    "repetition0_rank1_on_nvtx",
+    "repetition0_rank2_off",
+    "repetition0_rank2_on",
+    "repetition0_rank2_nvtx",
+    "repetition0_rank2_on_nvtx",
+    "repetition0_rank3_off",
+    "repetition0_rank3_on",
+    "repetition0_rank3_nvtx",
+    "repetition0_rank3_on_nvtx",
+    "repetition1_rank0_off",
+    "repetition1_rank0_on"
+  ],
+  "completed_exports": [
+    "repetition0_rank0_nvtx_export",
+    "repetition0_rank0_on_nvtx_export",
+    "repetition0_rank1_nvtx_export",
+    "repetition0_rank1_on_nvtx_export",
+    "repetition0_rank2_nvtx_export",
+    "repetition0_rank2_on_nvtx_export",
+    "repetition0_rank3_nvtx_export",
+    "repetition0_rank3_on_nvtx_export"
+  ],
+  "formal_acceptance_complete": false,
+  "job": "exp-1113-093713-924416",
+  "actual_terminal_phase": "Stopped",
+  "worker_exit_evidence": "old_dense_baseline_worker_exit_1113a.json"
+}

@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-11-13T07:50:36.665290+00:00",
+  "job": "exp-1113-093713-924416",
+  "rjob_uid": "3b3d0313-9c85-455f-b8ff-3a5b181b9f21",
+  "replica": "exp-1113-093713-924416-cfcd2084",
+  "replica_uid": "a5770942-e10c-4389-b2c4-d2c939fdbc36",
+  "job_status": {
+    "phase": "Stopped",
+    "reason": "RJobStopped",
+    "message": "RJob stopped",
+    "taskStatuses": {
+      "default": {
+        "stopped": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "finishTime": "2026-11-13T07:47:56Z",
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replica_status": {
+    "conditions": [
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-13T01:37:32Z"
+      },
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-13T01:38:35Z"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-13T01:38:35Z"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-13T01:37:32Z"
+      }
+    ],
+    "hostIP": "10.191.7.62",
+    "podIP": "10.191.7.62",
+    "podIPs": [
+      {
+        "ip": "10.191.7.62"
+      }
+    ],
+    "startTime": "2026-11-13T01:37:32Z",
+    "containerStatuses": [
+      {
+        "name": "default",
+        "state": {
+          "running": {
+            "startedAt": "2026-11-13T01:38:34Z"
+          }
+        },
+        "lastState": {},
+        "ready": true,
+        "restartCount": 0,
+        "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+        "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "containerID": "containerd://7f1af675711f40b73eee3a04739ee8ef46cd476c8d846d23226b10957bf7d65f",
+        "started": true
+      }
+    ],
+    "qosClass": "Guaranteed",
+    "phase": "Stopped",
+    "nodeName": "gpu-h800-0301.host.platform.shaipower.com",
+    "finishTimestamp": "2026-11-13T07:47:53Z"
+  },
+  "path": "/kapis/rjob.brainpp.cn/v1alpha1/tenants/shai/projects/shai-core/rjobs/exp-1113-093713-924416/logs/query_range",
+  "parameters": {
+    "replicas": "exp-1113-093713-924416-cfcd2084",
+    "start": "1794555420000000000",
+    "end": "1794556236465472000",
+    "direction": "forward",
+    "limit": 200
+  },
+  "status_code": 200,
+  "body": {
+    "status": "Success",
+    "code": 200,
+    "data": [
+      {
+        "timestamp": "1794555777142017000",
+        "line": "[2026-11-13T15:42:57+08:00] exp-1113-093713-924416-cfcd2084 >> ExitCode= -1",
+        "pod": "exp-1113-093713-924416-cfcd2084",
+        "node": "gpu-h800-0301.host.platform.shaipower.com",
+        "message": "ExitCode= -1"
+      }
+    ],
+    "has_more": false,
+    "next_cursor": "",
+    "cursor_paging": true
+  }
+}

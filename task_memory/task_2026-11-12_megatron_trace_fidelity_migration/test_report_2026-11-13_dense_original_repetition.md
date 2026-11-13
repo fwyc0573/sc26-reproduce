@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded the approved stop, retained18captures/8exports and truthful incomplete original coverage. |
 | 2026-11-13 | Inspected all four ranks in the completed original repetition and prepared an approval-dependent resource route. |
 
 ## Scope and result
@@ -119,3 +120,10 @@ PASS: exact name, creator `i-fengyicheng`, codesign, phaseRunning. The output ac
 Prepared candidate launcher: `/data/ycfeng/tmp/megatron-qwen-native-work-after-approved-baseline-stop-1113a.py`; dry-run `/data/ycfeng/tmp/megatron-qwen-native-work-after-approved-baseline-stop-dry-run-1113a.json`. It preserves the existing native command and checks explicit approval, archived partial-baseline evidence, the original unsubmitted native owner's failed terminal receipt, actual Dense Stopped, all Dense containers terminated and both corrected dependencies Succeeded. It creates no success marker for the stopped baseline. Python3.9 grammar and command dry-run PASS. Executing its actual prerequisite path with approval absent returns the expected FileNotFoundError before receipt creation or submission; log `/data/ycfeng/tmp/megatron-qwen-native-work-after-approved-stop-guard-1113a.log`. No replacement native owner was started and no GPU stop was performed.
 
 Authorization remains pending because the user previously instructed retention of the current Dense run and supplied approval requirements for external job control. The live original Dense source/launcher, original simulator waiter and native waiter remain in place until that decision.
+
+
+## Approved stop and final retained original coverage
+
+The user approved the concrete stop/native continuation proposal with `continue`. The prescribed stop request for onlyexp-1113-093713-924416 was accepted15:37:54HKT. Incident-bound worker exit is15:42:57HKT; replicaStopped finish15:47:53 and RJobStopped finish15:47:56. The original Dense and simulator owners exited with their actual dependency failures. Selected coverage `old_dense_baseline_retained_coverage_1113a.json` preserves18completed captures and8exports, including all16/8 from repetition0 and two additional rank0 controls from repetition1. No original formal validator or completion flag was changed.
+
+The corrected/migrated protocol remains5warmup/10measured/3repetitions with5%compute/10%step. Stopping this contaminated original baseline does not complete those criteria.

@@ -73,3 +73,28 @@ Launcher session62913 now waits for the original native owner's real dependency-
 CPU checks used `PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -` with `sys.path.insert(0, 'tests/integration/megatron_fidelity')`: import PASS; source `ast.parse(..., feature_version=(3,9))` PASS. Loaded `old_qwen_fixed_routing_fit_1113c.json`, retained its first command's first audit step, and called `compare_rank(audit, audit, 5)`. Initial-parameter equality, every work check and each gradient comparison are exact: PASS. A deep copy changed only the first MoE `dispatched_input.sha256` to `diagnostic-mismatch`; that record's dispatched-input check and the step `moe_values` check both fail: PASS. These checks use retained fake evidence only and establish no native result.
 
 Native collection, actual value/state comparison, timing impact and full three-repetition5%/10% acceptance remain pending. No core or native-observer extension was added.
+
+
+## Worker-exit verification and native submission
+
+The first approved continuation attempt created no native job and rejected the stopped replica's stale Running container snapshot. Its failure is preserved in `old_qwen_native_work_after_baseline_stop_1113a.json`. The prescribed runbook documents that stopped replicas can retain older running container fields. No container exit code is invented from that snapshot.
+
+A personal Python incident-log query for the exact RJob/replica returned HTTP200 and one row after the approved stop: at2026-11-13T07:42:57.142017Z, the same pod/node reports `ExitCode= -1`. Replica finishTimestamp is07:47:53Z, RJob finishTime07:47:56Z; both phases areStopped and no task is active. Evidence `old_dense_baseline_worker_exit_1113a.json` binds object UIDs, replica/node, exact request path/window and the original exit row. This establishes worker exit separately from the retained container snapshot; it is an intentional stop, not a successful business completion.
+
+The new temporary continuation verifies the exact approved job/actor, Stopped job and replica, no active task, matching object UIDs and exactly one same-pod/node worker exit between replica stop and finish timestamps. Direct Python execution of `verify_dense_worker_exit` with the actual retained evidence passes. Five altered inputs—Running replica, missing exit, wrong UID, exit before the stop and active task—are each rejected. Python3.9 AST passes. Previous receipts remain unchanged.
+
+Executed command:
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-work-after-approved-baseline-stop-1113b.py
+```
+
+Session26293 submitted `exp-1113-155151-483041` at15:51:51HKT:8H800/64CPU/256GB,codesign. Its15:52:44 platform read showsStarting/Pending, creator i-fengyicheng, and exact current-host NFS source100.96.128.195 to the replay worktree. Native business completion remains pending. The seven captured source hashes must remain stable during this run.
+
+Zero-GPU comparison command:
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-fake-work-comparison-launch-1113a.py
+```
+
+Dry-run session38135 and Python3.9 AST pass:0GPU/8CPU/32GB, the same company image, local replay worktree and personal cloud output. Session37080 waits for the exact native job's Succeeded receipt and complete business outputs before submitting the comparison; it allocates no waiting GPU. Native collection, comparisons and timing impact remain pending.
