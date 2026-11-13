@@ -58,24 +58,41 @@ def main():
         replay.main()
     finally:
         capture.observe_module_work = original_observation
-        records = [row for row in retained if (row["layer"], row["microbatch"]) == key]
-        if len(records) != 1:
-            raise ValueError("The selected fake MoE boundary was not observed exactly once")
-        actual = records[0]
-        report = {"scope": "Actual backward-boundary observation; strict replay still refuses mismatched local sends.",
-                  "rank": rank, "layer": key[0], "microbatch": key[1],
-                  "comparisons": {name: tensor_comparison(value, expected[name])
-                                  for name, value in actual.items() if torch.is_tensor(value)},
-                  "missing_native_gradients": sorted(name for name in expected
-                                                     if name.endswith("_gradient") and name not in actual),
-                  "python": sys.version, "torch": torch.__version__}
-        destination = Path(remaining[remaining.index("--output-directory") + 1])
-        destination.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
-        with (destination / "observed_moe_gradients.pt").open("xb") as output:
-            torch.save(actual, output)
-        with (destination / "observed_moe_gradients.json").open("x") as output:
-            output.write(json.dumps(report, indent=2) + "\n")
-        print("QWEN_MOE_GRADIENT_OBSERVATION", json.dumps(report), flush=True)
+        replay_error = sys.exc_info()[1]
+        try:
+            records = [row for row in retained if (row["layer"], row["microbatch"]) == key]
+            report = {"scope": "Actual backward-boundary observation; strict replay still refuses mismatched local sends.",
+                      "rank": rank, "layer": key[0], "microbatch": key[1],
+                      "observed_boundary_count": len(records), "qualified_observation": False,
+                      "comparisons": {},
+                      "python": sys.version, "torch": torch.__version__}
+            destination = Path(remaining[remaining.index("--output-directory") + 1])
+            destination.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+            destination.mkdir(parents=True, exist_ok=True)
+            if replay_error is not None:
+                report["replay_error"] = {"type": type(replay_error).__name__, "message": str(replay_error)}
+            if len(records) == 1:
+                actual = records[0]
+                report["comparisons"] = {name: tensor_comparison(value, expected[name])
+                                         for name, value in actual.items() if torch.is_tensor(value)}
+                report["missing_native_gradients"] = sorted(name for name in expected
+                    if name.endswith("_gradient") and name not in actual)
+                report["qualified_observation"] = not report["missing_native_gradients"]
+                with (destination / "observed_moe_gradients.pt").open("xb") as output:
+                    torch.save(actual, output)
+            else:
+                report["observation_error"] = "The selected fake MoE boundary was not observed exactly once"
+            with (destination / "observed_moe_gradients.json").open("x") as output:
+                output.write(json.dumps(report, indent=2) + "\n")
+            print("QWEN_MOE_GRADIENT_OBSERVATION", json.dumps(report), flush=True)
+            if len(records) != 1 and replay_error is None:
+                raise ValueError(report["observation_error"])
+        except Exception as observation_error:
+            if replay_error is None:
+                raise
+            print("QWEN_MOE_GRADIENT_OBSERVATION_ERROR", type(observation_error).__name__,
+                  str(observation_error), file=sys.stderr, flush=True)
+
 
 
 if __name__ == "__main__":

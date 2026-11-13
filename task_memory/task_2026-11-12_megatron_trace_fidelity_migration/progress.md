@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Qualified the corrected single-rank observation launcher and original-error preservation. |
 | 2026-11-13 | Verified native BF16 permutation backward numerical variability on1H800 and released6 unchanged source files. |
 | 2026-11-13 | Consumed corrected EP refusal and released28 unchanged source files; auxiliary scale is required but not sufficient. |
 | 2026-11-13 | Consumed original EP refusal, released its source freeze, and CPU-verified native auxiliary gradient normalization. |
@@ -3063,3 +3064,57 @@ P4 next-boundary preparation,2026-11-13: observe_qwen_expert_backward.py reuses 
 P3 actual TP0 coverage,2026-11-13: bounded streaming read of completed1,565,689,035-byte tensor_parallel repetition0 preserves120rank-steps/80measured. Original unknowns4520,18unknown kernels and56/57activities per measured step,orphan0. Forward candidate owns1920;2600 remain outside forward. Exact SQLite launch queries prove the residual flatten kernel, native NCCL all_reduce and4096-byte D2Dcopy are inside actual2_finalize_model_grads_func, with c10d::allreduce_/nccl:all_reduce provenance for communication. Existing _allreduce_layernorm_grads guards on physical TP size and has no CMD scope; fake logicalTP2/physicalTP1 therefore skips real finalization compute/metadata. This is an observed missing TP-finalization path, not inferred ordinaryF/B timer error. Prepare minimal correction through existingTP _reduce wrapper and CMD registry; original analyzer still frozen while lastTP2export runs. Forward scalar alone cannot qualifyTP coverage.
 
 P4 observation preflight failure,2026-11-13: exp-1113-203844-933366 Failed/exit1/restart0/node0346,owner4090exit1;7hashes verified unchanged before release. EightRCAqueries succeed. Before model setup, validate_args rejects missingCUDA_DEVICE_MAX_CONNECTIONS=1,which the original run_qwen_expert_receive_probe sets in its subprocess env and the new directtorchrun omitted. No observed gradient/strict send result. Finally's absent-boundary check masks the initial traceback; preserve originalerror and an explicit unqualified absence. Restore existingprescribed env in nextlauncher; no model,threshold or packagechange. SelectedRCA retained, oldFailed receipttruthful.
+
+
+P4 observation preflight correction,2026-11-13: actual finally path records unqualified absent boundary and preserves original replay errors, including observation-write failures; no equality/model change. Five fault-injection cases PASS in1.77s on CPU Python3.10.6/Torch2.1.0+cu121. New launcher1113o carries the existing required CUDA_DEVICE_MAX_CONNECTIONS=1 in ResourceConfig.envs, verified actual StepMind dry-run,1H800/8CPU/32GB/current local NFS/company image/new paths. Original failed observation remains intact. Existing native analyzer exp-1113-193717-443959 is actually Running on node0451/restart0; owner68990 alive, four-file freeze retained. Next: one-rank actual layer5 observation, then minimum TP finalization correction and native coverage reanalysis after freeze release.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原source/worktrees保留。 |
+| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10%不变。 |
+| P3 | TODO | Native analyzer仍Running；TP finalization缺口已实证。 |
+| P4 | TODO | 原observation启动失败已修正并CPU验证；完整梯度原因待实测。 |
+| P5a | PASS | Fixed-target mapping已记录。 |
+| P5b | TODO | 完整old-source correction与migration待验证。 |
+| P6B | TODO | 三轮accuracy、overlap和full fake待完成。 |
+| P6A | TODO | B后资源与full-model accuracy待完成。 |
+| P7 | TODO | Skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** cd45cd6至observation CPU preflight｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 五个fault-injection检查覆盖已发生的startup/finally缺陷，直接解阻P4。 |
+| D2 细节反复重试 | CLEAR | 原始missing env已确认；下一GPU沿原梯度因果预测执行。 |
+| D3 支线问题修补 | CLEAR | TP finalization缺口直接影响P3 capture/coverage。 |
+| D4 可并行任务停滞 | CLEAR | 0GPU analyzer与1GPU准备并进；四文件冻结仍是真实依赖。 |
+| D5 超范围镀金 | CLEAR | 无core接口、format、threshold或scope扩展。 |
+| D6 分析空转 | CLEAR | 2f64d15交付TP证据；当前preflight产生实际修正。 |
+| D7 路线违背 | CLEAR | 原Failed和unqualified保留；未把数值差异称为timer缺陷。 |
+
+**文档检查：** S1–S6均未发现明显缺陷；最新plan/progress已包含TP缺口与observer失败。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：实际1GPU observation → 完成标志：原strict send保持exact，首个layer5 backward差异来源有tensor证据。
+2. 并行P3：消费原六份analyzer并释放四文件freeze；补齐TP finalization与scalar归属，复用SQLite重算 → 完成标志：480measured rank-steps覆盖完整。
+3. P3/P4：完整matched state/work后验证三轮5%/10%，再migration、B、A、skill。
+
+## 4. 最值得关注的 3 点
+
+1. Missing CUDA_DEVICE_MAX_CONNECTIONS是launcher缺陷；原启动失败没有任何gradient结果。
+2. TP finalization确实遗漏flatten/copy及TP通信；scalar-only重算不能通过TP coverage。
+3. Same-operand2.98e-08 variability仍不足以解释完整模型3.81e-06残差；equality未放宽。
