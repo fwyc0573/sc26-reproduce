@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Prepared corrected formal analysis and queued the source-bound TP2 embedding diagnostic; both source readers remain frozen. |
 | 2026-11-13 | Consumed all eight Qwen ranks with two exact state steps; released 40 hashes while retaining the independent Dense formal reader. |
 | 2026-11-13 | Verified rank0 first-step GPU state and source release; advanced to nonzero-LR later steps and Dense formal controls. |
 | 2026-11-13 | Qualified CPU AA64 pairs and narrowed DP4 to a fixed source-compatible group schedule; retained per-channel ambiguity and exact reconstruction gate. |
@@ -172,3 +173,6 @@ P4 internal diagnosis gate correction,2026-11-13: requiring every channel to ide
 
 
 P3/P4 reader checkpoint, 2026-11-13: Dense formal exp-1113-233310-179776/owner65086 remains Running on node0346, oneH800/32CPU/256GB, allfourranks/fourmodes/5warmup/10measured/3repetitions. Reuse437GB qualifiedinputs; its276 source/input files remain frozen. Qwen complete-step exp-1113-233725-518729/owner31971 is Succeeded, owner/container exit0, restart0, on distinct node0162. All eight logical TP1/EP2 ranks have two exact native/fake state steps, 384 strict EP exchanges perrank and3072 total. All13 state checks pass at every rank-step, including post-DP gradients, optimizer moments/main weights, model weights, scheduler and scalar decisions. Rank0's actual step1 groupLR0.00012 and changed weights were independently verified. The40 hashes are unchanged and released after business/terminal/owner verification; files also covered by Dense remain frozen. This deterministic-backward two-step gate is complete; default-algorithm work, TP2 and formal timing/observer/simulator acceptance remain unfinished. No new GPU submission is needed for this completed gate.
+
+
+P3/P4 next reader, 2026-11-14: unique TP2 embedding probe exp-1114-000233-262573/owner95121 requests2H800/16CPU/64GB and is Starting. It executes the production VocabParallelEmbedding reduction with synthetic tokens at actual native dimensions, captures both actual TP2 operands and reuses strict DenseReductionReplay for fake ranks0/1. Required nodeAffinity excludesDense0346. Its280hashes and Dense's276hashes remain frozen and verifiedunchanged; task GPU commitment3≤8. Four scoped CPU regressions pass, but actual GPU parameter/collective/output/terminal qualification is pending. Keep this isolated forward gate distinct from full TP2 backward/state, default-algorithm and formal5/10/3 acceptance. Prepared /data/ycfeng/tmp/megatron-dense-formal-analysis-launch-1114a.py binds existing analyzers and90simulator cases to corrected Dense1113al and native scoped1113b; it has notstarted orallocatedresources. Continue consuming existing jobs and their evidence, then complete remainingTP2/default/formalcriteria beforemigration.

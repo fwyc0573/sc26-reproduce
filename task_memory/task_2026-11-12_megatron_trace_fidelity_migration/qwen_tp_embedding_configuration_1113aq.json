@@ -1,0 +1,16 @@
+{
+  "scope": "Actual native TP2 Qwen dimensions and initialization; isolated diagnostic tokens are synthetic, not the native dataset.",
+  "native_audit": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank1.json",
+  "native_audit_sha256": "99947d2b78d7be0de70ba24aae5e956410cd2d13839eacbf845dd94cf9cdcfe7",
+  "seed": 1234,
+  "init_method_std": 0.02,
+  "dimensions": {
+    "tp": 2,
+    "vocab": 49408,
+    "hidden": 1024,
+    "sequence": 256,
+    "micro_batch_size": 1,
+    "layers": 12,
+    "heads": 16
+  }
+}

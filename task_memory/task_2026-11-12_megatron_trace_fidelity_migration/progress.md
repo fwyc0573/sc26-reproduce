@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Prepared the isolated TP2 embedding SUM/replay diagnostic with actual native dimensions; Dense formal reader remains active. |
 | 2026-11-13 | Consumed successful all-rank Qwen two-step state and released its 40-file freeze; Dense formal reader remains active. |
 | 2026-11-13 | Consumed successful rank0 strict state, released 37 source hashes and advanced to complete native steps and Dense formal controls. |
 | 2026-11-13 | Consumed AA and tested whole-buffer LL/SIMPLE hypotheses; recorded fixed-schedule reconstruction prediction. |
@@ -4137,3 +4138,12 @@ P3 runtime query completed, 2026-11-13: dense_cmd_runtime_calls_1113ap.json cove
 1. 16rank-steps和208statechecks全部exact；实际非零LR更新已验证。
 2. CMD elapsed、GPUactive和profiled spans仍不同；runtime查询没有证明新的timer缺陷。
 3. Dense唯一在途job保持oneH800；TP2/default/formal timing和迁移/B/A/skills仍未完成。
+
+
+P4 TP2 first-boundary verification started, 2026-11-14: production VocabParallelEmbedding masks remote vocab rows and the existing scaling reduce_wrapper returns only the local operand. Existing exact parameter/batch/layout evidence narrows the zero-input finding to missing remote TP values, not timer behavior. New probe_qwen_tp_embedding.py uses actual native dimensions and explicit synthetic profiles. CPU3.9grammar/probecommand/SDKserialization PASS; actual2H800/16CPU/64GB launch owner95121 initiated on the same local source, excludingDense0346, total3H800≤8. Native/fake weight and strict local+peer SUM/output comparisons remain pending. Exactcommands andacceptance limits in test_report_2026-11-14_qwen_tp_embedding.md; no production source or existing schema changed.
+
+
+P3 independent preparation completed, 2026-11-14: first Dense rank0/off formalcapture exits0 and qualifies15strict steps; measured wallmedian72110.912098ms includes replay. Prepared existing analyzer/projection/simulator flow at /data/ycfeng/tmp/megatron-dense-formal-analysis-launch-1114a.py; CPU3.9grammar/SDKdry-run/exactcorrectedinputbinding PASS. It waits for realDenseSucceeded, unchangedsources, all72successfulcommands and strictwork before anyzeroGPUanalysis. Not started, no newCPU/GPUjob oraccuracyclaim. Native scoped1113b5/10/3controls/computearequalifiedandunchanged; computation5%andstep10%remainpending. Exactoutputs/commandsin test_report_2026-11-13_dense_formal_controls.md.
+
+
+P4 CPU embedding regression step completed, 2026-11-14:4checks PASS1.90s using actualVocabParallelEmbedding.forward on BF16CPUshards with explicit mathematical fixtures. Allthree tokenprofiles recover exactoutputs viaexistingstrictpeer replay; alteredlocalweights are refused. TheseCPUfixtures do notestablishNCCLarithmetic orfullTP2work. GPUprobe exp-1114-000233-262573/owner95121 remainsStarting with280hashesfrozen; Denseformal exp-1113-233310-179776/owner65086remainsRunningwith276hashesfrozen. Noexistingproductionfile changed. Next consume actualGPUplacement/business andterminal, then formalcompute/observer/simstep andTP2fullwork; migration/B/A/skillsremainunfinished.
