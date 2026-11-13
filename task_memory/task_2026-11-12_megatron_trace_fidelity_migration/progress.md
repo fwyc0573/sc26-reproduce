@@ -65,7 +65,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with6/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with7/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4556,3 +4556,5 @@ P4 company-runtime strict replay completed, 2026-11-14: exp-1114-005801-623972/o
 3. MP4 scalar、完整TP2 GPU/state与5%/10%正式验收尚未完成，不能宣称migration或B/A PASS。
 
 Final continuation checkpoint for this turn, 2026-11-14: write_stdin confirms Dense65086/native76600/analysis87199 remain alive. Native owner script and all five original CPU-qualified hashes remain unchanged; Dense276/276hashes unchanged. Native has no jobname, analysisjobs=[]; the task still occupies only1H800. Strict replay source/company-runtime verification is committed at e9036ad/2398484, and original Dense analysis record is committed at19cb10c without core edits. Native waiting receipt is retained as a live snapshot; future owner writes may modify it. Complete Dense formal results, native TP2 operands/MP4 arithmetic/full fake state/default/formal timing, fixed-target migration/B/A and final skills remain unfinished. Next actions: consume the existing Dense+analysis owners, consume the unique native capture after resource release, then integrate strict full fake replay using qualified operands. Do not repeat GPU jobs or passed CPU checks.
+
+Final business reinspection, 2026-11-14: Dense now has7/72successfulcommands; repetition0_rank1_off completed withreturncode0. All three owners remain retained.
