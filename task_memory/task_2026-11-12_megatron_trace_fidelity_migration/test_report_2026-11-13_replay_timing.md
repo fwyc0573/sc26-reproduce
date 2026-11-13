@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded corrected full Dense rank0 results, remaining CMD errors and same-node overlap limits. |
 | 2026-11-13 | Prepared a complete rank0 GPT regression using the existing capture runner and formal5/10 window. |
 | 2026-11-13 | Recorded the failing regression, isolated timer correction, 43 CPU checks and real H800 CUDA-event validation. |
 
@@ -67,3 +68,50 @@ The probe executes GPU work before, during and after a marked replay scope, with
 The existing `run_old_dense_controls.py` now accepts `--ranks` to select affected logical ranks. The default remains all four. `/usr/bin/python3`3.10.6 executed its actual dry-run interface: default three-repetition/four-mode matrix remains72commands; `--ranks 0 --repetitions 1 --modes on on_nvtx` produces exactly `rank0_on`, `rank0_on_nvtx`, and `rank0_on_nvtx_export`. Both captures retain15train iterations with5warmup/10measured, strict native reductions, original TP1/PP2/DP2 dimensions and initial loss scale128. Duplicate rank0 arguments exit2 with the explicit parser error. Python3.9AST parsing and `git diff --check` pass.
 
 Exact selected dry-run JSON: `/data/ycfeng/tmp/megatron-corrected-dry-run.json`. These checks verify command construction only. GPU strict-work and timing comparisons remain pending.
+
+## Corrected full Dense rank0 regression
+
+Capture job `exp-1113-111350-909691` Succeeded, container exit0/restart0, creator i-fengyicheng, codesign,1H800/32CPU/256GB. Source is this isolated worktree at6d3bca5; exact NFS and image are in `old_dense_corrected_rank0_submission_1113a.json`. Worker Python3.9.18/Torch2.1.2+cu121 selected the approved company image. Actual worker invocation:
+
+```bash
+/opt/conda/envs/megatron_env/bin/python -u tests/integration/megatron_fidelity/run_old_dense_controls.py --cloud-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_corrected_rank0_1113a --local-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_corrected_rank0_1113a.json --native-replay-source /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a --initial-loss-scale 128 --warmup-steps 5 --measured-steps 10 --repetitions 1 --strict-reductions --ranks 0 --modes on on_nvtx
+```
+
+A node guard rejected sharing the original baseline node0301. Capture ran on node0240. Both on/on_nvtx contain all15complete steps, every4F/4B/1finalization/1optimizer, exact native norms and strict local/reduced collective equality. Export exit0. Reused zero-GPU analyzer job `exp-1113-115446-500798` also Succeeded/exit0/restart0; exact analysis invocation and terminal evidence are in `old_dense_corrected_analysis_continuation_1113a.json`. Selected analysis is `old_dense_corrected_rank0_on_nvtx_gpu_1113a.json`. All ten measured samples have qualified GPU activity and zero unknown/unclassified/orphan correlations; the all15 qualification flag remainsfalse because warmup is outside the configured NVTX command window.
+
+| Check | Expected | Observed | Result |
+| --- | --- | --- | --- |
+| Original finalization replay pollution | Reproduce material replay in raw CMD | Baseline dp_allreduce median59012.22ms | Reproduced |
+| Corrected on finalization | Exclude marked replay and retain local compute | 4.80–4.82ms, median4.81ms | PASS, diagnostic window limit below |
+| Corrected on+NVTX finalization | Same exclusion, actual model | CMD median4.94ms; compute active4.6730155ms | PASS for replay mechanism |
+| Native work and measured activity | Complete matched work and coverage | Every step matches, every measured activity qualified | PASS |
+
+Rank0/repetition0 medians; each quantity aggregated separately.
+
+| GPU active quantity | Corrected fake ms | Native ms | Absolute difference ms | Relative difference |
+| --- | ---: | ---: | ---: | ---: |
+| Total | 167.823097 | 167.5234135 | 0.2996835 | 0.178891% |
+| Forward | 20.702298 | 20.643999 | 0.058299 | 0.282402% |
+| Backward | 58.297897 | 58.2454095 | 0.0524875 | 0.090114% |
+| Optimizer | 88.867471 | 88.624104 | 0.243367 | 0.274606% |
+
+These partial matched GPU quantities are below5%, with corresponding activity counts still equal to native. This is one rank/repetition, not full-matrix acceptance.
+
+| Unprofiled corrected CMD quantity | Fake elapsed ms | Native active ms | Absolute difference ms | Relative difference |
+| --- | ---: | ---: | ---: | ---: |
+| Total | 224.90 | 167.5234135 | 57.3765865 | 34.249891% |
+| Forward | 68.14 | 20.643999 | 47.496001 | 230.071708% |
+| Backward including finalization | 69.495 | 58.2454095 | 11.2495905 | 19.314124% |
+| Optimizer | 86.96 | 88.624104 | 1.664104 | 1.877710% |
+
+These are elapsed-versus-active diagnostics. The original coarse CMD metric still fails the agreed active-compute5% criterion for total/F/B; the replay fix alone does not qualify it. On+NVTX CMD total353.185ms/forward96.38ms/backward167.555ms/optimizer88.44ms is further perturbed. Same-capture ordinary forward GPU active20.672379ms lies within summed command spans93.2551675ms; backward53.6250415ms within141.978654ms; optimizer88.867471ms within98.0924705ms. Native profiled spans also have ordinary gaps. Do not call every event-minus-active difference a timer defect or an overlap-slowdown effect.
+
+### Shared-node limitation
+
+The Qwen functional fit was separately allocated on node0240 and its container ran11:21:34–11:22:31HKT. It overlapped part of the Dense capture job. Sample-file mtime minus summed measured step wall durations estimates the unprofiled measured-window start at11:22:19.350573HKT; this estimate omits between-step gaps and final-write latency. Thus overlap near the first measured step is plausible but is not an exact observed interval. Keep those samples diagnostic, without claiming an isolated unperturbed window.
+
+On+NVTX measured-window start is estimated11:42:47.185421HKT, long after the Qwen container exited. This task-local overlap does not apply to the on+NVTX measured GPU comparison. Selected estimates and their method are in `old_dense_corrected_window_estimates_1113a.json`; Qwen terminal timestamps are recorded on the primary branch.
+
+### Remaining acceptance
+
+Original48capture/24export matrix and automatic simulator chain remain running on the frozen primary source. Corrected code remains isolated. Full-rank/repetition compute and simulated step acceptance are unresolved; Qwen/overlap/migration also remain pending.

@@ -1,0 +1,20 @@
+{
+  "on": {
+    "mtime_utc": "2026-11-13T03:36:43.800242+00:00",
+    "measured_wall_sum_seconds": 864.4496687855572,
+    "measured_start_estimate_utc": "2026-11-13T03:22:19.350573+00:00",
+    "warmup_wall_sum_seconds": 424.5884513799101
+  },
+  "on_nvtx": {
+    "mtime_utc": "2026-11-13T03:54:12.601618+00:00",
+    "measured_wall_sum_seconds": 685.4161963704973,
+    "measured_start_estimate_utc": "2026-11-13T03:42:47.185421+00:00",
+    "warmup_wall_sum_seconds": 341.9987370381132
+  },
+  "method": "Sample-file mtime minus summed measured wall duration; an estimate because between-step gaps and final write latency are not captured.",
+  "qwen_container_interval_utc": [
+    "2026-11-13T03:21:34Z",
+    "2026-11-13T03:22:31Z"
+  ],
+  "qualification": "Potential same-node overlap near the first unprofiled measured step. Preserve all samples as diagnostics; this is not a verified isolated acceptance window. On+NVTX starts much later."
+}

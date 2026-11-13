@@ -1,0 +1,101 @@
+{
+  "scope": "Read the first rank exports with existing analyzers while the original matrix continues. No new GPU capture.",
+  "created_at": "2026-11-13T03:21:24.874715+00:00",
+  "original_job": "exp-1113-111350-909691",
+  "phase": "partial_diagnostics_completed_full_matrix_pending",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "jobs": [
+    {
+      "mode": "on_nvtx",
+      "gpu": 0,
+      "cpu": 8,
+      "mem_gb": 32,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/tmp/megatron-corrected-dense-analysis-1113.py",
+        "--mode",
+        "on_nvtx"
+      ],
+      "name": "exp-1113-115446-500798",
+      "terminal": {
+        "phase": "Succeeded",
+        "creator": "i-fengyicheng",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1113-115446-500798-cfcd2084",
+            "status": {
+              "conditions": [
+                {
+                  "type": "Initialized",
+                  "status": "True",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-13T03:56:22Z",
+                  "reason": "PodCompleted"
+                },
+                {
+                  "type": "Ready",
+                  "status": "False",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-13T03:56:56Z",
+                  "reason": "PodCompleted"
+                },
+                {
+                  "type": "ContainersReady",
+                  "status": "False",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-13T03:56:56Z",
+                  "reason": "PodCompleted"
+                },
+                {
+                  "type": "PodScheduled",
+                  "status": "True",
+                  "lastProbeTime": null,
+                  "lastTransitionTime": "2026-11-13T03:56:22Z"
+                }
+              ],
+              "hostIP": "10.191.5.37",
+              "podIP": "10.191.5.37",
+              "podIPs": [
+                {
+                  "ip": "10.191.5.37"
+                }
+              ],
+              "startTime": "2026-11-13T03:56:22Z",
+              "containerStatuses": [
+                {
+                  "name": "default",
+                  "state": {
+                    "terminated": {
+                      "exitCode": 0,
+                      "reason": "Completed",
+                      "startedAt": "2026-11-13T03:56:51Z",
+                      "finishedAt": "2026-11-13T03:56:55Z",
+                      "containerID": "containerd://43a1819d68e6f918144554add8b2438e95d3e149529a986d90648b27d91d5d82"
+                    }
+                  },
+                  "lastState": {},
+                  "ready": false,
+                  "restartCount": 0,
+                  "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+                  "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+                  "containerID": "containerd://43a1819d68e6f918144554add8b2438e95d3e149529a986d90648b27d91d5d82",
+                  "started": false
+                }
+              ],
+              "qosClass": "Guaranteed",
+              "phase": "Succeeded",
+              "nodeName": "gpu-h800-0083.host.platform.shaipower.com",
+              "finishTimestamp": "2026-11-13T03:57:26Z"
+            }
+          }
+        ]
+      },
+      "result": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_corrected_rank0_on_nvtx_gpu_1113a.json"
+    }
+  ]
+}
