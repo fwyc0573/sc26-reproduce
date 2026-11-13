@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified debugger exit propagation in the company image, including a two-rank torchrun abort. |
 | 2026-11-13 | Prepared a mounted debugger and verified exact inferior exit propagation on the CPU host. |
 
 ## Purpose and Recorded Hypothesis
@@ -21,3 +22,19 @@ timeout 60s python3 tests/integration/megatron_fidelity/probe_native_gdb.py --ru
 Python3.10.6. Expected/actual normalexit0/0, explicitnonzero7/7, SIGABRTdebugger255/255 withactualSIGABRTandnative`#0`stack. **PASS3/3**. The debugger's255 is its signal-stop outcome and is not claimed to be the inferior's normal exitcode. Fullcommand/logs remain in the exacttemporaryreport. Source passesPython3.9AST anddiffchecks.
 
 The nextzero-GPU company-image check must run the same probe against thatimage's selected CPython3.9.18, including realptrace/loader/library behavior. GPU diagnosis remains conditional on thatcheck; noGPU allocated to wait for preparation. Formalnativeoff reference, native faulting component andthree successfulrepetitions remainunqualified.
+
+## Company-Image CPU Submission
+
+Prepared actual launcher `/data/ycfeng/tmp/megatron-native-gdb-image-launch-1113c.py`,0GPU/2CPU/8GB/codesign/companyimage andcurrentlocalparentNFS `100.96.128.195:/data/ycfeng:/data/ycfeng` so the preparedruntime andsource are bothavailable. FirstCPU dry-run caught a newline escapingSyntaxError in itsinlineartifact writerbeforeanysubmission; replaced itwith astructuredmultilinePythonstring andactualPython3.9AST/SDK dry-runPASS. Source/inferiorcodeunchanged.
+
+`exp-1113-181416-868927` completed with platform/replica **Succeeded**, worker exit0/restart0 on node0256. The company image's Python3.9.18 passed all three checks: normal0, explicit7, and SIGABRT debugger255 with an actual stack. Creator, company image, current-local parent NFS and four source/runtime hashes were verified before the owner ended. Selected evidence: `native_gdb_image_probe_1113c.json` and `native_gdb_image_submission_1113c.json`.
+
+## Distributed Exit Propagation
+
+Exact CPU-only launcher: `/data/ycfeng/tmp/megatron-native-gdb-distributed-launch-1113c.py`; 0GPU/2CPU/8GB/codesign, same company image and local parent NFS. Its worker executed `tests/integration/megatron_fidelity/probe_native_gdb_distributed.py` through the image's Python3.9.18/Torch2.1.2. The exact two torchrun command vectors are retained in `native_gdb_distributed_probe_1113c.json`.
+
+`exp-1113-182739-179859` completed with platform/replica **Succeeded**, worker exit0/restart0 on node0104. Expected/actual: two normal ranks produce torchrun0/0; rank1 SIGABRT produces torchrun1/1 and an actual rank1 SIGABRT/#0 stack. **PASS2/2**. Creator, company image, parent NFS and all six source/runtime hashes passed; owner ended normally. Receipt: `native_gdb_distributed_submission_1113c.json`. This establishes failure propagation for this actual launcher, without CUDA initialization or any timing claim.
+
+`native_gdb_rank.py` saves each rank's debugger output to the personal cloud and returns the debugger's failure. `run_qwen_native_exit_diagnostic.py` reuses the unchanged native command builder and inserts that wrapper into torchrun. CPU dry-run on Python3.10.6 passes three expert-replicas repetitions, eight ranks, eight microbatches and the accepted5/10 window; Python3.9 AST passes for all three diagnostic scripts. Exact command output: `/data/ycfeng/tmp/megatron-native-exit-dry-1113d.json`. No training teardown, library or native exit behavior is changed.
+
+The debugger preparation is complete. The next GPU execution tests the recorded native teardown hypothesis by capturing the actual failing native call stack. GDB perturbs execution, so its samples cannot satisfy formal timing acceptance. The original reference remains Failed and its corrupting component remains UNKNOWN until incident evidence identifies it. The next eight-GPU diagnostic waits for the current eight-GPU pipeline audit to terminate; no additional B allocation is made meanwhile.

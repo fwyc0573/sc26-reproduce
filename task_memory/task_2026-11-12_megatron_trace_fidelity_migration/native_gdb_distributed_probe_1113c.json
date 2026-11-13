@@ -1,0 +1,59 @@
+{
+  "scope": "Two-rank CPU launch and abort propagation; no CUDA initialization or timing.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "checks": [
+    {
+      "name": "normal",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "2",
+        "--no-python",
+        "/opt/conda/envs/megatron_env/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/native_gdb_rank.py",
+        "--runtime",
+        "/data/ycfeng/envs/megatron-native-gdb-12.1",
+        "--log-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_gdb_distributed_probe_1113c/normal",
+        "--inferior",
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-c",
+        "import sys; sys.exit(0)"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "abort_rank1",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "2",
+        "--no-python",
+        "/opt/conda/envs/megatron_env/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/native_gdb_rank.py",
+        "--runtime",
+        "/data/ycfeng/envs/megatron-native-gdb-12.1",
+        "--log-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_gdb_distributed_probe_1113c/abort_rank1",
+        "--inferior",
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-c",
+        "import os,signal; os.kill(os.getpid(),signal.SIGABRT) if int(os.environ['RANK']) == 1 else None"
+      ],
+      "expected_returncode": 1,
+      "returncode": 1,
+      "passed": true,
+      "abort_stack_seen": true
+    }
+  ],
+  "execution_completed": true,
+  "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_gdb_distributed_probe_1113c/result.json"
+}

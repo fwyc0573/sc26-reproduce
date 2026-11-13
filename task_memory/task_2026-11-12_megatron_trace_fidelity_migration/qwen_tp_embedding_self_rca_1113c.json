@@ -1,0 +1,15 @@
+{
+  "scope": "CPU actual VocabParallelEmbedding.forward on every reachable mock token ID; reduced hidden2 and identity fake reduction. Not a GPU model or timing test.",
+  "source_sha256": "bc94ce30f2dac09acb39d17412d4cf33604aa1dc3552b05241bdc0a851ce5fda",
+  "torch": "2.11.0+cu130",
+  "possible_token_ids": [
+    0,
+    255
+  ],
+  "native_shard1_start": 24704,
+  "shard0_nonzero_elements": 512,
+  "fake_shard1_nonzero_elements": 0,
+  "real_reduction_nonzero_elements": 512,
+  "expected": "Rank1 fake output stays zero after its local shard masks all mock tokens; real all-reduce restores peer0 contribution.",
+  "passed": true
+}

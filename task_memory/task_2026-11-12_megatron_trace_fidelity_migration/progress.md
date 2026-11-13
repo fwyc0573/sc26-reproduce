@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified company-image distributed debugger failure propagation; resumed the existing pipeline audit. |
+| 2026-11-13 | Completed16case/rank/CPUstaging verification, integrated nativepipeline replay and submittedGPU/CPU follow-ups. |
 | 2026-11-13 | Recorded actual worker89-check PASS and assigned all-rank/CPU-stage nodes; comparisons proceed from existing outputs. |
 | 2026-11-13 | Corrected fake TP/expert all-to-all self placement;80CPUchecks pass and all16case/rank audit commands are prepared. |
 | 2026-11-13 | Verified corrected H800 audit terminal state, exact initial weights and all module layouts; retained remaining value mismatches. |
@@ -53,7 +55,9 @@
 - **completed P4 vocab/sequence/RNG CUDA verification:** `exp-1113-164832-263216` Succeeded on node0002, one H800, Python3.9.18/Torch2.1.2, 16:54:54–17:00:44 HKT on 2026-11-13. Exit0/restart0; creator, current local NFS, image digest and all17 frozen code/test hashes match. Launcher has ended. Both logical ranks0/7 completed15steps with8F/8B/1finalization/1finite successful optimizer. Native/fake initial parameters are exact55/55 and56/56 respectively; each rank's552 module calls have exact input/output layouts on all15steps. Vocab shard24704 and rank7 output256x1x24704 pass. Selected evidence: `old_qwen_output_shape_comparison_1113b.json` and `old_qwen_output_shape_fit_terminal_1113b.json`; raw22MB result remains in personal cloud and as an active local comparison input.
 - **completed P4 all-rank self-exchange audit:** `exp-1113-174002-141817` Succeeded/exit0/restart0/node0320/eightH800/currentlocalNFS/image/creator; all21frozenhashes verified beforeownerended/sourcefreeze released. All16case/ranks x15steps complete with8F/8B/finiteoptimizers. Initial888/888andallmodulelayoutsPASS; routes/experts/counts11520/11520. NonzeroMoEvalues on14ranks; TP2ranks1/3 eachretain720zeroinputs/dispatch/expert/outputs. Pipeline/fullnumerical/stateidentityFAIL andtimingpending. Selected `old_qwen_self_exchange_comparison_1113c.json`.
 - **completed CPU native-pipeline staging:** `exp-1113-175244-157518` Succeeded/exit0/restart0/node0174/Python3.9.18/Torch2.1.2;creator/NFS/image/sourcehashesverified andownerended. All1920native tensorsvalidated againstactualaudit,757589760serializedbytes/16case-ranks. READYretained;18:09:17HKT cheapchange-since-validationchecksPASS forall1920files.
-- **in-progress P3/P4 native pipeline work and residual values:** outerfit/parallelrunners now reuseexisting `--native-replay-directory` viaCPU READY,with16actualcase/rankcommands andmetadata/window/AST/statpreflightPASS. NextprepareandsubmitactualeightH800replayauditaftercheckingoldcontainersended;remain within eighttotal. RemoteTP/EPandstate differenceswill remainvisible. Analyzerverificationcomplete; noextensionsneeded. Corrected5/10/3 per-case/rank5%compute/10%step acceptance stillunfinished.
+- **in-progress P3/P4 native pipeline work and residual values:** outerfit/parallelrunners now reuseexisting `--native-replay-directory` viaCPU READY,with16actualcase/rankcommands andmetadata/window/AST/statpreflightPASS. ActualeightH800replayaudit `exp-1113-181146-417877` is submitted afteroldcontainersended;launcher20391/PID4006584alive,source07b0f3e/16frozenfiles. Latest personal API Running/node0080; manifest verifies eight H800s, completed case/rank collection pending. B total8 and all16 frozen hashes unchanged. RemoteTP/EPandstate differenceswill remainvisible. Analyzerverificationcomplete; noextensionsneeded. Corrected5/10/3 per-case/rank5%compute/10%step acceptance stillunfinished.
+
+- **completed P3 native-exit debugger prerequisite:** basic image check `exp-1113-181416-868927` and two-rank check `exp-1113-182739-179859` both Succeeded/exit0/restart0 on nodes0256/0104. Image Python3.9.18 passes 0/7/SIGABRT255 and torchrun normal0/abort1 with actual stack. Both owners ended after creator/image/local parent NFS and four/six source hashes verified. Native GPU exit diagnosis remains pending; corrupting component UNKNOWN.
 
 - **pending — P5b/P6B/P6A/P7:** migrate the fixed target, validate overlap and B full fake workflows, establish A resources and full-model accuracy, then deliver the experience skill and English archive. Final branch consolidation remains required; no source needed by the native job or comparison waiter may change during their execution.
 
@@ -2352,3 +2356,116 @@ P3/P4 all-rankandCPUstaging milestone,2026-11-13 18:09HKT: both existingjobsSucc
 Check-progress at this verified deliverable: P1/P2/P5aPASS;P3/P4/P5b/P6B/P6A/P7TODO. D1–D7CLEAR: currentwork consumesexistingjobs, deliversall-rankselfevidence andrequiredpipelineinputs, then minimallyconnectsexistingreplay;debuggerqualificationowns theexplicitnativeFailedreference blocker. S5obsoleteall-rankaudit/CPUStarting descriptions were updated toactualSucceeded;S1–S4/S6CLEAR. BranchBcorrectionapplied beforecontinuing. Nextfrontier: actualpipelineworkaudit andCPUdebuggerqualification inparallel under8totalH800, thenremoteTP/EPresidualRCA andsuccessfullycompletednativecontrols. Migration/overlap/Bfullfake/A/skills andbranchconsolidation remainpending.
 
 P3 nativeabortCPU prerequisite,2026-11-13: oldimageCPUpattern/gdbinspection showsgdbmissing,so preparingactualstackcapture isrequired to make thenextnativeexecutionfalsifiable. HostGDB12.1runtime copiedunderpersistent `/data/ycfeng/envs/megatron-native-gdb-12.1/`(120630030bytes);actualinferiornormal/nonzero/abortchecksPASS3/3 with0/7/255 andnativeSIGABRTstack. `probe_native_gdb.py` usesexplicitdebuggerloader andremovesPYTHONHOMEfrominferior. NoMegatronchanges,nativeexit suppression,orGPUdiagnosticsubmission. NextCPU-onlycompany-imagechecksettlesptrace/loadercompatibilitybeforeanyGPUdiagnosis.
+
+P3/P4 currentlaunchers,2026-11-13 18:15HKT: eight-GPU nativepipeline auditexp-1113-181146-417877 andzero-GPU debuggerqualificationexp-1113-181416-868927 submitted via localpersonalPythonRJobBackend,afterexactpreviouscontainersended. Query `/data/ycfeng/tmp/megatron-qwen-pipeline-and-gdb-status-1113c.py` confirmsbothcreatori-fengyicheng/companyimage/currentlocalNFS;pipelineStarting/noassignednode,CPUStarting/node0256. Keep20391/PID4006584 and95017/PID4056149alive;donotrepeatsubmitormodify16/fourfrozenfiles. Pipelineexpectedreceivedinput/gradidentityisdistinctfromstillcomputedoutgoingvalues. NoGPUresultorcompute/stepPASS.
+
+P3/P4 remainingTPinputRCA,2026-11-13: all16case/rank actuallyusedbatchfields match15steps x8microbatches,whileunusedrawmetadataFalse remains. Actualmocksource boundsalltokenIDs<256;TP1embedding starts24704. ActualVocabParallelEmbedding.forward CPUprobe on all256reachableIDs givesownerTP0nonzero512,fakeTP1zero0,andtruepeer-sum512,confirmingmissingremoteembeddingreduction causeszeroMoEinputonTP2ranks1/3. Sourceunmodified/frozen. This isworkloadRCA,notmeasuredtimingbias;actualnativeembedding/EP/TPremoteoperandqualificationremainsnextafterpipelineaudits. ExactreportsandcommandsretainCPUreducedhidden2limitation.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始基线和worktrees已保存。 |
+| P2 | PASS | 固定target、B先A、八GPU和5%/10%保持。 |
+| P3 | TODO | Native完整work已记录；reference第三轮退出Failed，完整timing待完成。 |
+| P4 | TODO | 16case/rankself修正、1920pipeline tensors和TP零输入RCA已验证；remote/state/timing未完成。 |
+| P5a | PASS | 固定target runtime/API映射已完成。 |
+| P5b | TODO | 依赖P3/P4完成。 |
+| P6B | TODO | 完整accuracy、overlap和fullfake未完成。 |
+| P6A | TODO | B后再确定fullmodel资源并验证。 |
+| P7 | TODO | Skills、archive和最终branch整合待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** ba8c829至8a8af19/实际GPU和CPU提交｜**当前前沿：** P3/P4匹配work和timing。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 最小接入既有pipeline loader；gdb仅解决已记录nativeFailed取证前置条件。 |
+| D2 细节反复重试 | CLEAR | 已有两个jobs都先消费；新任务各提交一次；inline语法故障在CPU预检中一次修正。 |
+| D3 支线问题修补 | CLEAR | Pipeline、TP输入和native退出失败都直接属于P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | 8GPUwork audit与0GPUdebugger check同时推进；八GPU总上限保持。 |
+| D5 超范围镀金 | CLEAR | 复用原.pt/replay/audit机制，无core接口、simulator格式或阈值变化。 |
+| D6 分析空转 | CLEAR | 实际888参数/11520records/1920tensors已交付，并有actual-methodTP零值证明。 |
+| D7 路线违背 | CLEAR | 固定target/B先A/资源保持，nativeFailed未转PASS；未越序启动迁移/A。 |
+
+**文档检查：** S1–S6均未发现当前缺陷；原S5过期运行状态已按两个Succeeded和两个新jobs更新。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：当前spec/plan合理，无需修改范围。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3/P4：先消费`exp-1113-181146-417877` → 完成标志：全部16case/rank实际received pipeline inputs/gradients匹配，完整业务和terminal状态核验，剩余TP/EP/state差异保留。
+2. 并行P3：消费0GPU`exp-1113-181416-868927` → 完成标志：旧镜像实际gdb/ptrace/0/7/SIGABRT检查通过，之后才安排nativeGPU退出诊断。
+3. P3/P4：根据实际remote输入与native栈解决剩余work/reference问题，完成三轮5%/10%；随后进入P5b/P6B。
+
+## 4. 最值得关注的 3 点
+
+1. 16case/rank的初始888参数、所有layouts和usedbatchfields一致；self修正已有CUDA效果。
+2. TP2ranks1/3缺失remote embedding contribution已证明；fullvalues/state和timing仍待验证。
+3. 两个新jobs和冻结文件须保持；migration/overlap/Bfullfake/A/skills与最终整合仍未完成。
+
+
+P3 debugger prerequisite milestone, 2026-11-13: consumed the existing basic and distributed CPU jobs; both Succeeded and owners ended. Actual distributed normal0/abort1 and SIGABRT/#0 evidence passes2/2, with six unchanged hashes. Prepared three exact8-rank native command vectors/5warmup/10measured repetitions; Python3.9AST PASS. Gain: the next native run can distinguish teardown fault components while preserving failure, rather than making an ordinary retry. No GPU submission or native behavior change yet. Existing pipeline job remains Running/node0080, eight actual H800s and all16 frozen files unchanged. Exact read command: `timeout 60s bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-pipeline-and-distributed-gdb-status-1113d.py`; snapshot remains under local tmp. The overbroad tmp filename inspection was stopped and narrowed to top-level task filenames; no files were modified.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 基线和隔离worktrees已保存。 |
+| P2 | PASS | 固定target、B先A、八GPU和5%/10%保持。 |
+| P3 | TODO | Debugger前置验证完成；native reference第三轮Failed，完整timing未完成。 |
+| P4 | TODO | Self/shape/RNG和pipeline输入已准备；GPU replay、remote值/state未完成。 |
+| P5a | PASS | 固定target runtime/API映射已记录。 |
+| P5b | TODO | 依赖P3/P4完成。 |
+| P6B | TODO | Accuracy、overlap和fullfake待完成。 |
+| P6A | TODO | B之后full-model资源和accuracy待完成。 |
+| P7 | TODO | Skills、archive和branch整合待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 8a8af19至实际distributed debugger结果｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Native Failed无栈直接阻塞P3；实际two-rank验证已通过，停止扩展debugger工具。 |
+| D2 细节反复重试 | CLEAR | 消费既有GPU/CPU jobs，无重复提交；下一诊断以实际栈检验已记录teardown假设。 |
+| D3 支线问题修补 | CLEAR | Debugger和received operands均属于P3/P4既定验收路径。 |
+| D4 可并行任务停滞 | CLEAR | 唯一8GPU audit运行，CPU诊断已交付；八GPU资源冲突约束串行提交。 |
+| D5 超范围镀金 | CLEAR | 未改变core接口、format或阈值。 |
+| D6 分析空转 | CLEAR | 实际image及distributed失败传播交付；下一步消费GPU结果及native栈。 |
+| D7 路线违背 | CLEAR | 保留Failed、固定target/B先A和资源限制。 |
+
+**文档检查：** S5 Current State和debugger报告过期Starting已按实际Succeeded/Running更新。S1–S4/S6未发现缺陷。
+**归因：** 无执行偏离；S5是过期运行状态。
+
+## 3. 纠正建议
+
+**分支：** B：先更新过期运行记录。
+
+**文档更新（先执行）：**
+1. progress.md Current State及native_exit_debugger报告：记录两个CPU jobs成功、owner结束及实际失败传播（可直接执行，已完成）。
+2. pipeline replay报告：记录Running/node0080和现有source冻结（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3/P4：消费全部16case/rank replay audits → 完成标志：received inputs/output gradients逐项验证，业务/terminal核验，剩余值/state差异明确。
+2. P3：现有八GPU audit结束后提交准备好的native exit diagnostic → 完成标志：实际native失败栈或完整无失败执行，保持诊断与timing acceptance分离。
+3. P3/P4：实证remote TP/EP修正和成功native controls、三轮5%/10%，之后P5b/P6B。
+
+## 4. 最值得关注的 3 点
+
+1. Debugger在实际公司镜像和torchrun下已证明保留异常，不再需要CPU工具扩展。
+2. Pipeline job仍占用本task全部八GPU额度，先消费结果再提交native诊断。
+3. Full numerical/state、三轮timing、migration、overlap、A和skills仍未完成。

@@ -26,8 +26,12 @@ TMPDIR=/data/ycfeng/tmp python3 tests/integration/megatron_fidelity/run_old_qwen
 
 **PASS**,16case/rank commands each select exactly `<case>/rankN/` and8microbatches. Direct metadata resolution passes16/16; requested14stepwindow correctly raises `Native pipeline replay does not cover the selected complete-step window`. Python3.9AST and `git diff --check`: **PASS**. No source used by the completed audit was changed before its owner verified frozen hashes and ended.
 
-GPU work replay qualification remains pending. Expected: native pipeline identity at every step/microbatch; remote TP/EP work/state differences remain explicit. This audit will not provide5%compute/10%step acceptance.
+GPU work replay qualification remains pending. Expected: native received pipeline input/output-gradient identity at every step/microbatch; computed outgoing tensors and remote TP/EP work/state differences remain explicit. This audit will not provide5%compute/10%step acceptance.
 
 ## Native Exit Diagnostic Prerequisite
 
 The CPU image has no installedgdb. Its node0174 `core_pattern` routes to apport; this is thatCPUworker's observation and does not establish the futureGPU node's core policy. Native failed component remainsUNKNOWN. A debugger is being prepared separately on theCPUhost; no native exit is suppressed and no formal reference is relabelled.
+
+## GPU Submission
+
+Prepared exact launcher `/data/ycfeng/tmp/megatron-qwen-native-pipeline-launch-1113c.py`; actualSDK dry-run passes eightH800/64CPU/512GB/currentlocalNFS,16frozen source/helper/input hashes and explicitCPU READY. Existing audit/staging exactSucceeded containers were checkedterminated/exit0 before submission. Submitted `exp-1113-181146-417877` at18:11:46HKT on2026-11-13, source07b0f3e, launcher session20391/PID4006584 alive. Personal API on resumption confirms Running on node0080, with actual eight H800 devices in the work manifest. All16 source hashes remain unchanged; completed case/rank collection is still pending. Receipt `old_qwen_native_pipeline_submission_1113c.json`; raw futureaudits under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/`. Preserveall16frozenfiles andkeepthisoneGPUjob; Btotalremains8.
