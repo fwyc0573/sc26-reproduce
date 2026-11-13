@@ -1,18 +1,77 @@
-# Qwen Fixed Routing Generation Diagnostic
+# Qwen fixed routing with tensor parallelism
 
 ## Modification History
 
 | Date | Change |
 | --- | --- |
-| 2026-11-13 | Prepared the actual native/fake routing-table comparison and recorded pre-run hypotheses. |
+| 2026-11-13 | Added the native/fake routing-generation diagnostic; preserved earlier layout and failure evidence. |
+| 2026-11-13 | GPU rank0 passed both complete steps; rank7 failed native NaN validation and enters autograd diagnosis. |
+| 2026-11-13 | Reproduced the TP2 router failure at actual methods, restored the missing gather and verified CPU layout/gradient checks. |
 
-## Scope and expected result
+## Failure and feedback loop
+
+The original one-H800 Qwen fit on the primary branch failed at `MoELayer.forward -> TopKRouter.compute_scores_from_logits_and_indices -> torch.gather`. Fixed indices had256rows/top-k4, while logits had128rows/32experts. Original business log and platform RCA are retained on the primary branch in `old_qwen_failure_rca_1113a.json`. TP1 rank0/7 had already passed their two complete fake steps; TP2 rank7 was not executed after rank0 failed.
+
+A CPU feedback loop loads the actual `MoELayer.forward` and `TopKRouter.compute_scores_from_logits_and_indices` method bodies with AST, without importing optional GPU runtime packages. Gating/communication/experts are substitutes; the real gather and score call sites are exercised. Direct full import on this CPU environment fails because transformer_engine is absent; this method-body check does not claim runtime or distributed execution qualification.
+
+Environment: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python`, Python3.12.13/Torch2.11.0+cu130. Initial command:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py --tb=short
+```
+
+Expected: full256routing rows passed to the all-to-all dispatcher, with gradients returning to the128local rows. Original result: **4 FAILED in2.74s**, both TP ranks in scaling/native branches fail at the exact torch.gather seam with indices[256,4] versus logits[128,32]. Log: `/data/ycfeng/tmp/megatron-qwen-routing-red-1113.log`.
+
+## Ranked hypotheses and observed cause
+
+1. Fixed routing skipped the ordinary router's TP logits gather. Prediction: restoring that gather aligns256indices with256logits while preserving local router gradients.
+2. Pre-generated routing gathered twice. Prediction: pre-routing input should already have256rows before the ordinary router gather, producing512indices.
+3. Configured routing shape differs from the real sequence partition. Prediction: `routing_hidden_states_shape` and local hidden states have different row counts before routing.
+
+Inspected `pretrain_llama.py` explicitly sets routing sequence length to seq_length/TP,128for the failing configuration. The default `sim_routing -> TopKRouter.routing` gathers those128logits once into256. The all-to-all dispatcher converts local128row hidden states to256rows with hidden width divided byTP before applying routing. Thus256fixed indices are required. The fixed branch alone omitted the same gather that `TopKRouter.routing` already performs. Evidence supports hypothesis1 and rules out the predicted shapes of2/3.
+
+## Change and CPU verification
+
+`megatron/core/transformer/moe/moe_layer.py` reuses `gather_from_sequence_parallel_region` after z-loss for TP>1/alltoall, resolving TP size through the existing scaling/native fields. It keeps full routing indices and existing dispatch counts. Gain: fixed routing uses the same token layout as ordinary routing and executes the supported TP2 Qwen path. No new configuration, trace format or scaling factor is introduced.
+
+Final command:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py tests/unit_tests/profiler/test_sim_routing_skew.py --tb=short
+```
+
+Actual **11 PASSED in2.21s**. Eight fixed-routing scenarios cover scaling/native TP2 ranks0/1, TP1 and allgather. Checks require unchanged routing indices and token counts, exact softmax scores, finite nonzero local gradients equal to the independently computed expected gradients, and one gather only for TP2/alltoall. Existing three routing-profile checks pass. Log: `/data/ycfeng/tmp/megatron-qwen-routing-green-1113.log`.
+
+The integration runner copies the existing primary `run_old_qwen_fit.py` implementation and adds `--cases` to select an affected case from the retained native command report. This avoids repeating the already passed TP1 fit. Default case behavior is unchanged. The actual dry-run interface with `--cases tensor_parallel --ranks 0 7 --warmup-steps 1 --measured-steps 1` returns exactly two commands, one physical GPU, TP2/PP2/DP2/EP2,8microbatches, trace/overlap off. Native command-report bytes match the primary branch. Python3.9 AST and `git diff --check` pass. Exact dry-run JSON: `/data/ycfeng/tmp/megatron-qwen-tp2-corrected-fit-dry-run-1113.json`.
+
+## GPU acceptance remaining
+
+Rerun affected TP2 ranks0/7 on oneH800 from this isolated worktree, require two complete8F/8B/1finalization/1optimizer steps each and finite successful updates. This remains a functional fit, not formal5/10/3 accuracy, native routing identity or complete migration acceptance. Keep primary baseline source frozen until its original matrix ends; consolidate code and both branches' task records afterward.
+
+## GPU regression result and next failure
+
+Job `exp-1113-125007-491543`, launcher89656,1H800/16CPU/128GB/codesign, source8cc2f29, expected local NFS and pinned image verified on node0240. Worker Python3.9.18/Torch2.1.2+cu121. Invocation: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-tp2-corrected-fit-launch-1113.py`; its receipt `old_qwen_tp2_corrected_fit_submission_1113a.json` contains exact worker arguments/source hashes.
+
+| Case/rank | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| TP2/rank0 | Two complete8F/8B/1finalization/1optimizer steps | Both match, successful updates, finite norms268.8209208748456 and273.43770714277866 | PASS, functional fit only |
+| TP2/rank7 | Same complete work | First finalization rejects NaN local grad norm before DP communication | FAIL |
+
+Rank7 passed the earlier router seam, then failed in `param_and_grad_buffer.py:255`. This is the first observed rank7 outcome, not evidence that the gather change introduced NaN: rank7 was never reached in the original failing run. Preserve the successful rank0 without averaging away rank7.
+
+Original rank7 traceback: `/data/ycfeng/tmp/megatron-qwen-tp2-rank7-failure-1113.log`; raw cloud log is `old_qwen_tp2_corrected_fit_1113a/tensor_parallel_rank7.log` under the task cloud root. Business/terminal JSON are retained locally. Container exit1/restart0 at12:52:12HKT precedes system stop12:54:10HKT. Collector used exact job/replica,04:51:30Z–04:54:30Z incident window and40s timeout; raw output `/data/ycfeng/tmp/rca-exp-1113-125007-491543`. Selected evidence `old_qwen_tp2_corrected_failure_rca_1113a.json` preserves positive workload evidence and both audit timeouts; initiating controller actor and numerical root cause remain UNKNOWN.
+
+A separate one-H800 expected-failure diagnostic is submitted as `exp-1113-125911-178693`, launcher84366. It runs the same rank7 command with autograd anomaly detection and separate output/cache paths. It preserves native NaN validation. The diagnostic can pass only when the model exits nonzero and names a backward function returning NaN; such a diagnostic pass is never a functional fit pass. CPU CLI/command/Python3.9AST checks pass; first-NaN GPU result is pending. Source `tests/integration/megatron_fidelity/probe_qwen_autograd_nan.py`; exact dry-run `/data/ycfeng/tmp/megatron-qwen-rank7-anomaly-dry-run-1113.json`.
+
+## Fixed-routing generation identity follow-up
+
+### Scope and expected result
 
 Exercise the actual `sim_routing` and `TopKRouterWrapper` at the retained tensor_parallel case: TP2, EP2, BF16, sequence256, MBS1, hidden1024,32experts,topk4,seed1234. Run native2processes then fake logicalTP0/TP1,one process each. This is a routing generation diagnostic, not full native work/state identity or timing acceptance. A nonmatching table is a valid diagnostic outcome rather than a worker execution failure.
 
 H1 predicts matching router weights, hidden inputs and local gating logits, matching local selected indices, and differing nonlocal selected indices/counts due to the fake collective's zero-filled remote logits. H2 predicts a mismatch before the gather. H3 predicts that direct per-expert counts will match despite previously different reported dispatch totals. Preserve actual weights,inputs,logits,scores,indices in the personal cloud directory for comparison.
 
-## Preflight
+### Preflight
 
 Command: `/usr/bin/python3 tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py --native-command-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json --case tensor_parallel --seed 1234 --output-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_1113a --local-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_1113a.json --dry-run`.
 
