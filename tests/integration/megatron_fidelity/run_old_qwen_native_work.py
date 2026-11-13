@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--measured-steps", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--deterministic-algorithms", action="store_true")
     options = parser.parse_args()
     if min(options.warmup_steps, options.measured_steps) <= 0:
         parser.error("warmup and measured step counts must be positive")
@@ -45,11 +46,14 @@ def main():
                    *arguments, "--output-directory", str(cloud / case["case"] / "audit"),
                    "--native-replay-directory", str(cloud / case["case"] / "pipeline_replay"),
                    "--optimizer-state-fingerprints"]
+        if options.deterministic_algorithms:
+            command.append("--deterministic-algorithms")
         commands.append({"case": case["case"], "world_size": case["world_size"],
                          "microbatches": case["microbatches"], "command": command})
     report = {"scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
               "python": sys.version, "source": str(scripts.parents[2]), "commands": commands,
-              "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps}
+              "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
+              "deterministic_algorithms": options.deterministic_algorithms}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
@@ -75,7 +79,8 @@ def main():
         for rank in range(item["world_size"]):
             path = cloud / item["case"] / "audit" / ("rank" + str(rank) + ".json")
             audit = json.loads(path.read_text())
-            complete = audit.get("execution_completed") and audit["logical_rank"] == rank
+            complete = (audit.get("execution_completed") and audit["logical_rank"] == rank
+                        and audit["deterministic_algorithms"] == options.deterministic_algorithms)
             complete = complete and len(audit["steps"]) == steps
             complete = complete and all(
                 row["forward_count"] == row["backward_count"] == item["microbatches"]

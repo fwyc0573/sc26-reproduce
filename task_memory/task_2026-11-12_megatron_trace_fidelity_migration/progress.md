@@ -3243,3 +3243,58 @@ P4 local backward branch preparation,2026-11-13: added tests/integration/megatro
 
 
 P4 actuallocal backward branches,2026-11-13: exp-1113-211533-581415/owner35237exit0, Succeeded/container0/restart0/node0240/currentlocalNFS/exactimage;9hashesverified/released. Actualrouterweighthash/nativeoperands/scores qualify, scale1/microbatch8/aux0.125. Default20: expert19nonexact/max2.98e-08, routerallexact, combined19nonexact/max1.19e-07; deterministic20: allbranches/combinedexact andallbranchsumexact. Deterministiccombinedstilldiffersnative863/max1.49e-08 andoldfake598/max1.49e-08. Supports expertaccumulationvariability; routervariationnotobserved. Laterlayer4causalityandfullstateunproven. Next: matchednative/fakedeterministicwork, notfake-onlychangeorstrictrelaxation. Added audit-only --deterministic-algorithms with actualmodefield; ordinarydefaulttrainingandcoretimersunchanged. CPU reanalysis stillrunning/fivefilesfrozen.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Original source和隔离worktrees保留。 |
+| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%不变。 |
+| P3 | TODO | 六份corrected native reanalysis仍待最终消费。 |
+| P4 | TODO | Actual TP和local backward已验证；matched deterministic full-work/state待验。 |
+| P5a | PASS | Target mapping已有记录。 |
+| P5b | TODO | Old-source fidelity仍未完成。 |
+| P6B | TODO | Formal timing、overlap和full fake待验。 |
+| P6A | TODO | B后资源和full-model accuracy待验。 |
+| P7 | TODO | Skills、archive、最终consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** abd3dc1至4226581｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Branch probe直接区分first backward原因，并已停止；新增mode仅服务matched work。 |
+| D2 细节反复重试 | CLEAR | 预记录三假设，实际结果定位expert重复累加并排除观察到的router变化；下一步匹配两侧mode。 |
+| D3 支线问题修补 | CLEAR | 首个backward差异阻止exact replay/state资格，归P4。 |
+| D4 可并行任务停滞 | CLEAR | CPU reanalysis与GPU分支诊断并行；GPU下一步串行遵守总8卡上限。 |
+| D5 超范围镀金 | CLEAR | Audit-only mode属于已发生计算差异验证，没有core schema/threshold扩展。 |
+| D6 分析空转 | CLEAR | 实际branch结果收窄原因，产生matched-control决策。 |
+| D7 路线违背 | CLEAR | 不用fake-onlydeterminism声称native匹配；strict和正式标准保持。 |
+
+**文档检查：** S5 plan读者状态已补充实际终态与新route；S1–S4/S6无明显缺陷。
+**归因：** 无执行偏离。
+
+## 3. 纠正建议
+
+**分支：** B：更新实际reader状态与matched-control路径后继续。
+
+**文档更新（先执行）：**
+1. plan.md：记录已完成primitive/probe、仍在执行的5filefreeze及matched native/fake deterministic路径（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：两步native deterministic expert-replicas work → 完成标志：8rank完整F/B/state、实际mode、参数/输出和终态核验；只作为causal reference。
+2. 并行P3：消费六份read-only重算 → 完成标志：480measured rank-steps全部覆盖，保存perrankphase值，核验终态/hashes/owner。
+3. P4：以新native inputs准备strict fake对比 → 完成标志：first boundary及后续work/state的exact结果；随后formal5%/10%、migration、B、A、skill。
+
+## 4. 最值得关注的 3 点
+
+1. Default expert backward存在同一输入的实测变化；router分支20次及跨mode都是exact。
+2. Deterministic local结果仍与old default native不exact，必须匹配两侧控制。
+3. 两步native work audit不能代替正式5warmup/10measured/3repetitions。

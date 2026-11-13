@@ -47,3 +47,6 @@ bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-consume
 ```
 
 Personal API reinspection confirms creator i-fengyicheng, exact approved company image/current local NFS, Succeeded/container0/restart0 and launcher35237exit0. All9source/input hashes were checked before release. Complete local experiment and qualified operands PASS; full-model state/timing remain pending. Local artifacts: qwen_backward_branches_1113r.json and qwen_backward_branches_submission_1113r.json. Durable cloud artifacts: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_backward_branches_1113r/backward_branches.json` and `backward_branch_tensors.pt`.
+
+
+Matched native preparation after the local result: audit_old_dense_work.py adds an audit-only --deterministic-algorithms flag and records the actual Torch mode; run_old_qwen_native_work.py forwards that flag and checks each native audit mode. CPU CLI/guarded actual Torch-call preflight PASS. Actual runner dry-run selects exactly expert_replicas/world8/microbatches8, trace-off/overlap-off, two complete steps (1warmup+1observed). The two-step reference is a causal work audit and does not replace formal5warmup/10measured/3repetitions. CUBLAS_WORKSPACE_CONFIG=:4096:8 and CUDA_DEVICE_MAX_CONNECTIONS=1 match the local probe; native GPU/state qualification is pending.
