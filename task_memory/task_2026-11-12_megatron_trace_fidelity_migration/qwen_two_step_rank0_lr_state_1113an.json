@@ -1,0 +1,50 @@
+{
+  "scope": "Selected metadata from the actual native/fake rank0 two-step audits; complete strict state is in the GPU business report. No timing PASS.",
+  "rank": 0,
+  "reports": {
+    "native": {
+      "audit_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit/rank0.json",
+      "audit_sha256": "db5298a0ae8e483c539dd24b48e34631634ca31e5017559c5d61063108157d0c",
+      "step_group_learning_rates": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.00012,
+          0.00012,
+          0.00012
+        ]
+      ],
+      "step_scheduler_num_steps": [
+        0,
+        32
+      ],
+      "model_weights_after_step1_equal_step0": false
+    },
+    "fake": {
+      "audit_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank0/expert_replicas_rank0/rank0.json",
+      "audit_sha256": "0060464f374a7b7f40c7df1b89e397b24f16a9db42674d46f9be86ccffcaf151",
+      "step_group_learning_rates": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.00012,
+          0.00012,
+          0.00012
+        ]
+      ],
+      "step_scheduler_num_steps": [
+        0,
+        32
+      ],
+      "model_weights_after_step1_equal_step0": false
+    }
+  },
+  "nonzero_lr_second_update": true
+}
+

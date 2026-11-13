@@ -1,0 +1,85 @@
+{
+  "name": "exp-1113-233725-518729",
+  "phase": "Running",
+  "source_hashes": 40,
+  "replicas": [
+    {
+      "name": "exp-1113-233725-518729-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:37:45Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:37:59Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:37:59Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:37:45Z"
+          }
+        ],
+        "hostIP": "10.191.8.50",
+        "podIP": "10.191.8.50",
+        "podIPs": [
+          {
+            "ip": "10.191.8.50"
+          }
+        ],
+        "startTime": "2026-11-13T15:37:45Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T15:37:59Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://7cca7eef7a778d87df8be5db1009335a2a24d9ccb5214a0f217e15323f131239",
+            "started": true
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Running",
+        "nodeName": "gpu-h800-0162.host.platform.shaipower.com"
+      }
+    }
+  ],
+  "node_affinity": {
+    "nodeAffinity": {
+      "requiredDuringSchedulingIgnoredDuringExecution": {
+        "nodeSelectorTerms": [
+          {
+            "matchFields": [
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0346.host.platform.shaipower.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

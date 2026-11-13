@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-11-13T15:35:29.741188+00:00",
+  "name": "exp-1113-233310-179776",
+  "phase": "Running",
+  "creator": "i-fengyicheng",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "replicas": [
+    {
+      "name": "exp-1113-233310-179776-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:33:13Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:33:54Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:33:54Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T15:33:13Z"
+          }
+        ],
+        "hostIP": "10.191.0.67",
+        "podIP": "10.191.0.67",
+        "podIPs": [
+          {
+            "ip": "10.191.0.67"
+          }
+        ],
+        "startTime": "2026-11-13T15:33:13Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T15:33:54Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://2ed9e35ef7143f305681b67f4c7c58fd680e367f066b99d7530fd8285bde8927",
+            "started": true
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Running",
+        "nodeName": "gpu-h800-0346.host.platform.shaipower.com"
+      }
+    }
+  ]
+}

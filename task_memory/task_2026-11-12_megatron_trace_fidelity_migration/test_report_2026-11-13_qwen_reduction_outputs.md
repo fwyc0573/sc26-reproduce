@@ -110,3 +110,12 @@ Both integration scripts now consume the qualified native step window and expert
 - Removing step1 readiness from that exact dry-run: expected refusal before any GPU; actual ValueError, 'Expert readiness must qualify every complete native step exactly once', **PASS**.
 
 Actual second-step GPU state and all-rank coverage remain pending.
+
+
+Actual complete-step verification in progress, 2026-11-13
+
+Command: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-two-step-launch-1113ak.py; worker /data/ycfeng/tmp/megatron-qwen-two-step-worker-1113ak.py. One H800/8CPU/64GB/codesign, same fixed original image, Python3.9.18/Torch2.1.2,currentlocalNFS. Uniquejob exp-1113-233725-518729/owner31971 Running onnode0162; required serialized/actualnodeAffinity excludesDense0346.40source/input files remainfrozen. CPUcommand qualificationcoversall8logicalranks,twoactualnative schedulersteps,per-stepEPreadiness andstrictDP4/DP2/MPstate replay.
+
+Rank0 observedPASS: two complete steps,384exactEPexchanges, all13statechecksperstep exact, complete native/fake optimizer/model state. Selectedactualauditmetadata qwen_two_step_rank0_lr_state_1113an.json confirms allthreegroupLRs0 atstep0 and0.00012 atstep1,schedulersteps0/32,andchangedmodelweightsafterstep1inbothnative/fake. The previousLR0 limitation isresolvedforrank0; allotherranksmustqualifyindependently. Fullrawreport `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank0/expert_receive_probe.json`.
+
+Overalljob completion/terminal/source-release, allranks, TP2, default-algorithm formal5/10/3timing,migration/B/A/skills remainpending.

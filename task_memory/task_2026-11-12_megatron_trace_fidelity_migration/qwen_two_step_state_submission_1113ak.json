@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-11-13T15:37:13.574770+00:00",
+  "scope": "One H800, all eight logical expert-replicas ranks sequentially, two complete matched native steps with strict EP receives, DP4/DP2 reductions and full state comparison; no formal timing acceptance.",
+  "gpu": 1,
+  "cpu": 8,
+  "mem_gb": 64,
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-qwen-two-step-worker-1113ak.py"
+  ],
+  "source_commit": "d0983ab3db01cad5e4c51d4fc0e3fc4265a7e2f1",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fake_work.py": "6e415a6abc293cdf0e119b0938962908f93935cd5e857e41a5d9fb13f3388e8c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_old_qwen_fit.py": "76f479627c5084967e94f66963cee619518f8f97ab94c66f8a1d71558a7f3a49",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/training/tokenizer/tokenizer.py": "118661230750cf2b322d6ebd925937abbcfe981c52e2e53eb7b4eb2a2dfd887e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/layers.py": "bc94ce30f2dac09acb39d17412d4cf33604aa1dc3552b05241bdc0a851ce5fda",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/random.py": "ea90b03206f3b7908ab3a37fb27472c49ca1d0d10562fee41116e60626edff7f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/mappings.py": "afd674ca23fc24ed75ee1007532e3ea22fc8ad6115a0b2599e149150f9370754",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/utils.py": "ff196cbfe88037ab1ddc578721a9d93d582d590211d8a0bcd0f372f27ba39ea9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/custom_layers/transformer_engine.py": "5ddf6dd28942569715f3ca4a01a38f408be8ccd93b81a9caed36229a38261a5f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/moe/router.py": "02b0d2eb390918cd182051b94712382f61aaca214ea997fe8f23b505b9623ab4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/moe/moe_layer.py": "36ccb3e940cca514bb0728f90840f75e717aba464f384eaab552543ba2027c10",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/qwen_pipeline_replay.py": "2a7a3c3485b541d05aeb2e373bfee1c3a1f6767a78eb27280479a4e1b825ae19",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_pipeline_replay_ready_1113b.json": "7a20ec515a4b899fdac94393e78a5b13d9c74c9435ef8cba0d9f4a8f40182679",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json": "8e7cdeeaedacd42434bc57e2f8b17eebcea17f21584b9a2b7cd6fe8e2ebf7ceb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/datasets/helpers.cpython-39-x86_64-linux-gnu.so": "970322a1c8e587c391515bf1842672429bbd5c21b74ea0e7d30ff474ee0c2da4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/qwen_expert_replay.py": "be8a6cddb82f3b95d0b058618128fc1c008181e68638cf67edf94a28266c1bb1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/replay_qwen_expert_receives.py": "29bdd7d64c23cfe05d9604474f43c365330dc9963fce7c712337289771577446",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py": "b1b711b7a9b567fdf4d4291056d982acac382c82f7c2fa6333f625897de1ec08",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/compare_qwen_work_audits.py": "8a69052afd8bb5c23148e4311095ad6c223301f77ac900d3646294e60b097d76",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/inspect_qwen_expert_peer_values.py": "9120d6246d66c3db93919f25b136822f04205371ab1c053c04fb05f5ebbc227f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py": "55c8cc5e93b45cc6c528baf227f4454abfa288c95a3c4929767dacb93e66331a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_auxiliary_regression_result_1113j.json": "24de398444c17dd0c666e87dcd932ffd2e1a3f2d03760df9d3020872b214633e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/moe/token_dispatcher.py": "ba4e9834852985768a6691975f66b1eec39196aaf4b228ae2348cc218e7ad009",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/megatron/core/parallel_state.py": "b78b9ce871c3df29c6b84beb9fda119061d721bd781bc65f30cd02ca2d8449c9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_exchanges_1113f.json": "6842630fb3f91d9f57194fcd58c234be86dfb86fe36c0fbd972fb03b5c65b729",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json": "fcb4588deb5a9ee4e71810a00a51561a0a1a5141679c4b91a61cb1d4fbcc1354",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json": "1648807536776768a45b43499a79fcc6430a71c26f38d7330229489455aebf2a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json": "cdf7d10b1774035c4277c01bcad90ac3ed039ed3f897f3cb728d202c8683d0d1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_operands_ready_1113ah.json": "b55f73181b71c2c4470fbfc1c11007fd24917f44dc5ec643140141d24ad0ec01",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/distributed/finalize_model_grads.py": "97b50b424c6497941b184f3df338db7d734d8882cf9bd40a89321678fe5e15e3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/dense_reduction_replay.py": "e245d5f7f24c2048eca6ece96021ae3568d0bdb1e1669490350d2a94d2515e6a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/compare_dense_state.py": "c11840ff733aa17607866433f627ae5108f2bb45de1e8fb7ddefbbb12c5d8cd4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json": "f104a613e566d404185b02937acbe234589408a6b11addd01460d7422a2463fe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_reconstruction_1113ah.json": "c6353a1c047febe942ea00c3a1c451eefa6a3d77a809d034efa8748efa8b1aae",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json": "b781da6d8b5d323553737127f3c477978ed8b80fa9f5e618e5a3e04da71259a0",
+    "/data/ycfeng/tmp/megatron-qwen-two-step-worker-1113ak.py": "5cc3749b7be65621f98d3506fdcdc77ccce009a9ab223fb6919495e92924f1d8",
+    "/data/ycfeng/tmp/megatron-qwen-two-step-configuration-1113ak.json": "ddd0162241013ea11e3046efabc561cd8a0db079ffe2a069c631d5c90f090739"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "envs": {
+    "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "MC_DISABLE_METACACHE": "1"
+  },
+  "native_prerequisite": {
+    "name": "exp-1113-222840-328883",
+    "phase": "Succeeded"
+  },
+  "cpu_prerequisite": {
+    "name": "exp-1113-231544-681639",
+    "phase": "Succeeded"
+  },
+  "prediction": "The actual native step1 operands and persistent step0 moments should produce exact nonzero-LR second-step gradients/moments/main weights/model weights/scalars at each selected rank. Every rank must pass independently. A strict refusal is a failure, not a timing result.",
+  "measurement_isolation": {
+    "excluded_measurement_node": "gpu-h800-0346.host.platform.shaipower.com",
+    "measurement_job": "exp-1113-233310-179776",
+    "observed_at": "2026-11-13T15:33:53.653308+00:00"
+  },
+  "name": "exp-1113-233725-518729",
+  "phase": "running_deterministic_strict_fake",
+  "owner_session": 31971,
+  "freeze_released": false
+}

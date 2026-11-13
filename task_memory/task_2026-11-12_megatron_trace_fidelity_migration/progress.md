@@ -4013,3 +4013,64 @@ A Failed configmap Event was observed after successful container completion. Exa
 P4 complete-native-step replay CPU change, 2026-11-13: removed the successor runner's fixed step0-only path. Native warmup+measured counts now determine replay length; both CPU-qualified expert step receipts are required before execution. Existing replay switches local/peer expert snapshots and DP4/DP2/MP reducers by actual current_iter and checks every expected exchange across the supplied steps. Existing native/fake state comparator receives the whole native window. This change is needed to verify the actual nonzero-LR second update; first-step-only behavior cannot establish it. No core schema or timer changed.
 
 Verification: TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python -m pytest tests/unit_tests/profiler/test_dense_state_comparison.py tests/unit_tests/profiler/test_dense_reduction_replay.py tests/unit_tests/performance/test_qwen_backward_observation.py -q:28PASS1.78s. Python3.9AST PASS. Actual command-generation dry-run preserves train-iters2/lr-decay-iters2/scaling-profile-iters2/scaling-min-warmup-iters0 and both step readiness paths; missing step1 CPU receipt refuses before GPU. Exact generated check retained at /data/ycfeng/tmp/megatron-qwen-two-step-command-check-1113ak.json. GPU effect pending. Next1H800 job will invoke this unchanged runner sequentially for all8logical ranks; it remains a two-step state diagnostic rather than formal5/10/3 timing.
+
+
+P3 Dense formal pre-submission inspection, 2026-11-13: generated48captures/24exports exactly match the prepared1113x commands after artifact-name normalization,5/10/3, fourranks/fourmodes,1H800/32CPU/256GB. Launcher /data/ycfeng/tmp/megatron-dense-formal-launch-1113al.py exited before receipt creation or submission: historical native input Pod exp-1113-003119-326045-cfcd2084 returns404. No GPU was allocated. Diagnosis: the copied prerequisite inspection unnecessarily queries an expired historical live replica, despite archived validated completion and437GB input readiness. Retain existing immutable qualification and check the historical RJob phase/creator directly; current new job/replica/container checks remain required. Original traceback retained at /data/ycfeng/tmp/megatron-dense-formal-launch-1113al.log. No input recapture, error suppression or new tolerance.
+
+
+P3/P4 parallel GPU verification started, 2026-11-13: Dense formal exp-1113-233310-179776/owner65086,1H800/32CPU/256GB,codesign, node0346; Qwen all-rank two-step exp-1113-233725-518729/owner31971,1H800/8CPU/64GB,codesign,node0162. BothRunning, creator/image/currentlocalNFS verified. Dense276 andQwen40source/input hashes areunchanged andremainfrozen. Total2H800≤8. Required native nodeAffinity excludesDense0346 fromQwen; serializedpayload,actualRJob andworkeractualnode areverified. Source files remainreadonly.
+
+QwenCPUlauncher isolation check initially inspected Job.to_dict andfailed KeyError taskSpecs; the inspected primaryclient usesJob.to_k8s_template(namespace) forsubmission. Switchingthe dry-run tothatactualserialization method verifiedthe intendednodeAffinity; nopackaging/submissionmethodchanged. NoGPUallocatedbythefailedCPUcheck. All8logicalrankcommands preserve2native schedulersteps,actualper-stepreadiness,andstrictreduction/statearguments. Commands at /data/ycfeng/tmp/megatron-qwen-two-step-all-ranks-commands-1113ak.json. Actualjob usesoneGPU sequentially, notreducinglogicalrankcoverage.
+
+P4 nonzero-LR rank0 milestone: bothnative/fake havegroupLRs[0,0,0] atstep0 and[0.00012,0.00012,0.00012] atstep1, scheduler num_steps[0,32]. All55modelweights identifiers arecompared,andstep1 modelstate differsfromstep0inboth. GPUbusiness confirmsall13per-stepstatechecks exact atbothsteps,384exactexchanges,and8F/8B/onefinalization/oneoptimizerperstep. ReadonlySSH selectedmetadata atqwen_two_step_rank0_lr_state_1113an.json; fullGPUrawreportiscloud qwen_two_step_state_1113ak/rank0/expert_receive_probe.json. Whole8rankjob remainsRunning; do not releaseitsfreeze orclaimformalPASSfromthepartialaggregate.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始源与隔离分支保留。 |
+| P2 | PASS | Target、资源、顺序和 criteria 保持。 |
+| P3 | TODO | Dense 正式 5/10/3 job 已 Running，完整结果待验。 |
+| P4 | TODO | Rank0 两步 state exact，非零 LR 更新通过；全 ranks 和 timing 待验。 |
+| P5a | PASS | 固定 target compatibility/runtime 已记录。 |
+| P5b | TODO | 等待已验证捕获能力迁移。 |
+| P6B | TODO | 正式 accuracy、overlap/full fake 未完成。 |
+| P6A | TODO | B 后完成，资源待确定。 |
+| P7 | TODO | Skills、archive/consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 223a67b 至 d0983ab 和两条实际 GPU jobs｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 两步支持用于真实非零 LR gate；node exclusion 用于正式测量隔离。 |
+| D2 细节反复重试 | CLEAR | CPU 历史 Pod404和错误序列化检查各有具体修正；两条GPU jobs均唯一。 |
+| D3 支线问题修补 | CLEAR | 不修改平台或无关组件。 |
+| D4 可并行任务停滞 | CLEAR | P3/P4在不同nodes同步推进，总2H800。 |
+| D5 超范围镀金 | CLEAR | 未改core接口、trace格式或标准。 |
+| D6 分析空转 | CLEAR | 非零LR与状态由实际GPU结果验证。 |
+| D7 路线违背 | CLEAR | 原source冻结、strict equality、5/10/3和B-before-A保留。 |
+
+**文档检查：** S1–S6 未发现新缺陷；plan已同步实际jobs和partialrank0完成。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费唯一Qwenjob → 完成标志：全8ranks/两步/state及owner/container终态、40hashes核验。
+2. 并行：P3 Dense正式运行 ‖ 已有Dense elapsed/active证据RCA；276共享文件保持只读。
+3. P3/P4正式compute/observer/simstep与TP验证 → migration/B → A → skills。
+
+## 4. 最值得关注的 3 点
+
+1. Rank0的非零LR第二步和完整optimizer/modelstate已exact。
+2. 两个GPUjobs真实隔离且都保持唯一，不能重复提交或提前释放源。
+3. Raw CMD elapsed与GPUactive差异仍须RCA；当前active诊断不能代替simulator和正式trace-duration验收。
