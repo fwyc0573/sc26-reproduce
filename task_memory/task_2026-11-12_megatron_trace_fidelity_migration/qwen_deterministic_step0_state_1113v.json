@@ -1,0 +1,100 @@
+{
+  "native": {
+    "audit": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_deterministic_backward_1113t/expert_replicas/audit/rank0.json",
+    "audit_sha256": "148032ca7879e465afff3a6789b25c943b2528a37fb8621af8a51c1dcb82ebd9",
+    "torch": "2.1.2",
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "device": "NVIDIA H800",
+    "deterministic_algorithms_at_start": false,
+    "deterministic_backward": true,
+    "backward_modes": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gradient_scaling_factors": [
+      0.25,
+      0.25
+    ],
+    "learning_rates": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scheduler": {
+      "max_lr": 0.00012,
+      "lr_warmup_steps": 32,
+      "num_steps": 0,
+      "lr_decay_style": "cosine",
+      "lr_decay_steps": 64,
+      "min_lr": 1.2e-05,
+      "start_wd": 0.1,
+      "end_wd": 0.1,
+      "wd_incr_style": "constant",
+      "wd_incr_steps": 64
+    },
+    "local_gradient_scaling_matches": null,
+    "dp_communication_issued": true,
+    "topology": {
+      "rank": "0",
+      "world_size": "8",
+      "data_parallel_size": "4",
+      "expert_model_parallel_size": "2",
+      "is_scaling_mode": "False"
+    }
+  },
+  "fake": {
+    "audit": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_deterministic_fake_1113v/expert_replicas_rank0/rank0.json",
+    "audit_sha256": "1fa1084b044d03b0d1d8466ee2bba07d522126ef37b55868f52622ae02269c1f",
+    "torch": "2.1.2",
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "device": "NVIDIA H800",
+    "deterministic_algorithms_at_start": false,
+    "deterministic_backward": true,
+    "backward_modes": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gradient_scaling_factors": [
+      0.25,
+      0.25
+    ],
+    "learning_rates": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scheduler": {
+      "max_lr": 0.00012,
+      "lr_warmup_steps": 32,
+      "num_steps": 0,
+      "lr_decay_style": "cosine",
+      "lr_decay_steps": 64,
+      "min_lr": 1.2e-05,
+      "start_wd": 0.1,
+      "end_wd": 0.1,
+      "wd_incr_style": "constant",
+      "wd_incr_steps": 64
+    },
+    "local_gradient_scaling_matches": true,
+    "dp_communication_issued": true,
+    "topology": {
+      "rank": "0",
+      "world_size": "1",
+      "data_parallel_size": "1",
+      "expert_model_parallel_size": "1",
+      "is_scaling_mode": "True"
+    }
+  }
+}

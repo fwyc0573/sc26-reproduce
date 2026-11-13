@@ -74,3 +74,30 @@ Artifacts: `qwen_deterministic_pipeline_ready_1113u.json`, `qwen_deterministic_e
 Exact preparation command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-deterministic-prepare-launch-1113u.py`. Its two child commands are retained in READY and the submission receipt.
 
 The prepared one-H800 launcher `/data/ycfeng/tmp/megatron-qwen-deterministic-fake-launch-1113v.py --dry-run` passed with actual successful CPU/native prerequisites, not synthetic business inputs. The actual-input probe command dry-run used `/data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python`, replaced only the company's worker interpreter for command construction, and verified one logicalrank0 command, train/decay2, one replaystep, minwarmup0 and a single deterministicbackward flag. Exact command output: `/data/ycfeng/tmp/megatron-qwen-deterministic-fake-commands-1113v.json`; launcher record: `/data/ycfeng/tmp/megatron-qwen-deterministic-fake-dry-run-1113v.json`. PASS;33source/input files will be frozen at submission. Actual GPU local gradients, complete propagation, DP/state and all timing acceptance remain pending.
+
+
+## Actual one-H800 strict fake result
+
+Command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-deterministic-fake-launch-1113v.py`. Exact worker command and all33frozen source/input hashes are retained in `qwen_deterministic_fake_submission_1113v.json`.
+
+Job `exp-1113-215002-453934`, source532581e, launcher8288, oneH800/8CPU/64GB/codesign. Platform and replica Succeeded, nonempty containerexit0/restart0, launcherexit0. Actual node0002/companyimage/currentlocalNFS/creator checked by the personal API. Container start13:50:58Z, finish13:51:45Z. All33hashes verified unchanged and freeze released. Both actual raw audits report NVIDIA H800, Python3.9.18, Torch2.1.2, initial deterministicmodefalse and eight deterministicbackwardtrue calls. This47-second container runtime includes setup, replay and observation and is not compute timing evidence.
+
+| Work/state check for rank0 step0 | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| Initial parameter identities | All exact | 55/55, no missing/extra/mismatches | PASS |
+| Expert exchange checks | 48 boundaries×4 exchanges=192 | 192; splits/localinput/receive all exact; no rejection | PASS |
+| F/B/finalization/optimizer calls | 8/8/1/1 | 8/8/1/1 | PASS |
+| Batch/pipeline/modulelayout/MoE records and forward values | All exact | All exact | PASS |
+| Pre-DP parameter gradients | All exact | 55/55 exact | PASS |
+| Post-DP and pre-optimizer gradients | All exact for complete-state qualification | 0/55 exact on each boundary | FAIL; complete state remains unqualified |
+| Optimizer state | Exact | Nonexact | FAIL |
+| Scheduler before step | Exact | Exact | PASS |
+| Model weights after optimizer | Interpret with learning rate | Exact, but all three parameter groups have lr0 | Does not qualify optimizer update/state |
+
+The local-gradient result is stronger than a successful subprocess: the complete expert exchange sequence passed, and all55parameter gradients match before any DP synchronization. Observations support default expert accumulation variation as the cause of the original rank0 early backward refusal; matching deterministic algorithms on both sides removes it through the complete first backward step. Other ranks, later optimizer steps and ordinary default-algorithm timing remain unverified.
+
+The first remaining value mismatch is after DP reduction. Both native/fake buffers use gradient_scaling_factor0.25; the fake audit confirms post-DP values equal its local scaled gradients. Inspected `Bucket.start_grad_sync` scales locally and returns a metadata-only handle in fake mode, while native executes the real all-reduce. This supports missing remote reduction contributions as the next work/state gap. Nativegradnorm175.34038569163747 and fake40.58492612487303 are state observations, not milliseconds or compute timing errors. No arbitrary factor or tolerance change is applied.
+
+Artifacts: `qwen_deterministic_fake_1113v.json`, its submission/consumption receipt, and `qwen_deterministic_step0_state_1113v.json`. The selected state evidence records exact source audit hashes, actual modes/runtimes, scaling factors, group learning rates and scheduler; raw audits stay in their cloud directories. GPU comparison directory: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_deterministic_fake_1113v`.
+
+Next: capture actual native DP/expert-replica/optimizer collective operands using the existing strict reduction mechanism, validate them before fake allocation and reconstruct remote contributions only after exact local-input checks. The existing Dense capture/replay is limited to two-member groups and must account for the actual four-member Qwen dense DP group. Complete state, formal5%/10%, profiler perturbation, overlap, migration/B/A and skills remain pending.

@@ -3471,3 +3471,57 @@ P4 CPU deterministic operands milestone,2026-11-13: exp-1113-214259-617821/owner
 1. CPUinputs与actualnative模式已完整qualified；没有用旧defaultinputs替代。
 2. 1H800rank0dryrun通过，GPUstrictcomparison未运行；不得先称gradientcauseclosed。
 3. 完整state、正式5/10/3、migration/B/A/skills仍未完成。
+
+
+P4 matched deterministic strict fake milestone,2026-11-13: exp-1113-215002-453934/owner8288exit0/Succeeded/container0/restart0/node0002/exactimage/currentlocalNFS;1H800,33hashesverified/released. Native/fakeactualPython3.9.18/Torch2.1.2/H800/startmodefalse/eightbackwardtrue verified. Rank0step0:all192exchangesexact,55initialparamsexact,8F/8B/onefinalization/oneoptimizer,batches/pipeline/modulelayouts/MoEexact,all55preDPgradients exact. Thisremovestheobservedearlybackwardrefusal under matched controls; other7ranks/latersteps/defaulttimingunverified. FirstremainingboundarypostDP:55mismatches andoptimizerstateFalse, nativegradnorm175.34038569163747/fake40.58492612487303. Bothgradbuffersscaling0.25; fakepostDPexactlylocal-scaled. PostoptimizerweightsTruehaslr0inall3groupsanddoesnotqualifystate. P4nextactualnativeDP/expert-replica/MPscalarinputswithstrictlocalreplay; nofactor/equalityrelaxation orordinaryF/Btimerbiasclaim.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与worktrees保留。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%保持。 |
+| P3 | TODO | Nativeoracle完整；matchedtiming与unperturbedstep待验。 |
+| P4 | TODO | Rank0firstbackward与全部55preDPgradients已exact；remoteDP/state待验。 |
+| P5a | PASS | Compatibilitymapping已记录。 |
+| P5b | TODO | Old-sourcefidelity尚未完成。 |
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
+| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
+| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 532581e至actualstrictfake消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 没有扩展probe；直接执行actualinputs与strictcomparison并消费结果。 |
+| D2 细节反复重试 | CLEAR | Matchedcontrol一次成功，192exchanges/55preDPexact将原因收窄至下一个真实DPboundary。 |
+| D3 支线问题修补 | CLEAR | Selectedlr/scaling证据只用于解释当前optimizer资格。 |
+| D4 可并行任务停滞 | CLEAR | Runtime33core/inputfreeze是真实共享文件依赖；后续native8卡与其他GPU工作仍须串行。 |
+| D5 超范围镀金 | CLEAR | 未改coreAPI/threshold/scope。 |
+| D6 分析空转 | CLEAR | Actualcompletefirststep和exactpreDP形成P4验证交付。 |
+| D7 路线违背 | CLEAR | 不把lr0weightsTrue、DP残差或auditwalltime当完整state/timingpass。 |
+
+**文档检查：** S1–S6未发现明显缺陷；plan已更新33hashrelease、actualfirststep与DPfrontier。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：复用现有native reduction capture，覆盖QwendenseDP4/expert-replicaDP2/MPscalars → 完成标志：actualgroups/localoperands/reducedidentities，CPUvalidation后strictfake可重构远端贡献。
+2. P3：在等待上述GPU资源时准备Densecorrectedformalcommands/inputs；GPU测量保持隔离并遵守总8卡。
+3. P4：完整全部ranks/state，随后formal5%/10%、profilerperturbation、migration、B、A、skills。
+
+## 4. 最值得关注的 3 点
+
+1. Rank0完整firststep的192collectives和55preDPgradients已exact，原earlybackward原因有实际matched证据。
+2. DP之后55/55不exact；lr0使weightsTrue不能证明optimizerstate。
+3. 其他ranks、后续steps与formal5/10/3仍未验证；migration/B/A/skills保持未完成。
