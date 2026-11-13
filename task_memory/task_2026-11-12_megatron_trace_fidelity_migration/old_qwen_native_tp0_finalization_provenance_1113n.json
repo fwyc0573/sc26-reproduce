@@ -1,0 +1,195 @@
+{
+  "scope": "Actual TP native finalization launches; core correction not applied.",
+  "activities": [
+    {
+      "activity": {
+        "activity": "kernel",
+        "activity_id": 625925,
+        "correlation_id": 1905697,
+        "launch_tid": 281647178065944,
+        "launch_ns": 23372458547
+      },
+      "runtime": [
+        [
+          23372458547,
+          23372470293,
+          "cudaLaunchKernel_v7000"
+        ]
+      ],
+      "enclosing_nvtx": [
+        [
+          23372436222,
+          23372474909,
+          "aten::cat, seq = 22144, op_id = 317006"
+        ],
+        [
+          23372365276,
+          23372480757,
+          "aten::flatten_dense_tensors, seq = 22144, op_id = 316975"
+        ],
+        [
+          23358144070,
+          23373509010,
+          "2_finalize_model_grads_func"
+        ],
+        [
+          22343453168,
+          23373594816,
+          "fwd_bwd_func"
+        ],
+        [
+          22343033013,
+          23378431082,
+          "dense_native_sample|rank=2|sample=5"
+        ],
+        [
+          22343010404,
+          23378436150,
+          "iteration:5"
+        ]
+      ],
+      "gpu_detail": [
+        [
+          23372470445,
+          23372473965,
+          "void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<float, unsigned int, (int)1, (int)128, (int)1>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)"
+        ]
+      ]
+    },
+    {
+      "activity": {
+        "activity": "kernel",
+        "activity_id": 625927,
+        "correlation_id": 1905718,
+        "launch_tid": 281647178065944,
+        "launch_ns": 23372548205
+      },
+      "runtime": [
+        [
+          23372548205,
+          23372558824,
+          "cudaLaunchKernelExC_v11060"
+        ]
+      ],
+      "enclosing_nvtx": [
+        [
+          23372530801,
+          23372564237,
+          "ncclGroupEnd"
+        ],
+        [
+          23372521733,
+          23372584980,
+          "nccl:all_reduce, op_id = 317009"
+        ],
+        [
+          23372507041,
+          23372590127,
+          "record_param_comms, op_id = 317008"
+        ],
+        [
+          23372500547,
+          23372592550,
+          "c10d::allreduce_, seq = 22144, op_id = 317007"
+        ],
+        [
+          23358144070,
+          23373509010,
+          "2_finalize_model_grads_func"
+        ],
+        [
+          22343453168,
+          23373594816,
+          "fwd_bwd_func"
+        ],
+        [
+          22343033013,
+          23378431082,
+          "dense_native_sample|rank=2|sample=5"
+        ],
+        [
+          22343010404,
+          23378436150,
+          "iteration:5"
+        ]
+      ],
+      "gpu_detail": [
+        [
+          23372558766,
+          23373582444,
+          "ncclKernel_AllReduce_TREE_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)"
+        ]
+      ]
+    },
+    {
+      "activity": {
+        "activity": "memcpy",
+        "activity_id": 54709,
+        "correlation_id": 1905756,
+        "launch_tid": 281647178065944,
+        "launch_ns": 23372864633
+      },
+      "runtime": [
+        [
+          23372864633,
+          23372884248,
+          "cudaMemcpyAsync_v3020"
+        ]
+      ],
+      "enclosing_nvtx": [
+        [
+          23372856854,
+          23372887956,
+          "aten::copy_, seq = 22144, op_id = 317132"
+        ],
+        [
+          23358144070,
+          23373509010,
+          "2_finalize_model_grads_func"
+        ],
+        [
+          22343453168,
+          23373594816,
+          "fwd_bwd_func"
+        ],
+        [
+          22343033013,
+          23378431082,
+          "dense_native_sample|rank=2|sample=5"
+        ],
+        [
+          22343010404,
+          23378436150,
+          "iteration:5"
+        ]
+      ],
+      "gpu_detail": [
+        [
+          23373583596,
+          23373584972,
+          2,
+          1,
+          0,
+          7,
+          1905756,
+          281647178055680,
+          4096,
+          8,
+          null,
+          2,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "source_function": "megatron/core/distributed/finalize_model_grads.py:_allreduce_layernorm_grads",
+  "source_condition": "Physical get_tensor_model_parallel_world_size()>1 skips fake TP2 in physical TP1.",
+  "native_phase_missing": true
+}

@@ -143,3 +143,6 @@ P3/P4 reader update,2026-11-13: original EP probe exp-1113-193724-980744 is Fail
 
 
 P3/P4 reader update,2026-11-13: corrected EP exp-1113-202234-211908/owner53434 ended Failed/exit1. All28 hashes verified unchanged and released; auxiliary-scale correction did not eliminate the same exact backward refusal. Existing zero-GPU native analyzer remains active with four frozen source/input files; four projections are complete and TP repetition1 is exporting. P4 next tests backward permutation repeatability with retained native tensors before a further whole-model retry. Scope, fixed target, resources and tolerances are unchanged.
+
+
+P3/P4 reader update,2026-11-13: originalnative analyzer now has5projections complete and lastTPexportinprogress; its4source/inputfilesremainfrozen. TP0originalcoveragehas2600measured activities beyond the scalarforwardcandidate,proven inside realTPgradientfinalization,so scalar-onlyreanalyzerdelivery isinsufficient. P3/P4 owns minimumTPfinalization metadata/compute correctionviaexistingCMDandTPwrapper. Single-rankgradientobservation failedbeforemodel for missingprescribedCUDA_DEVICE_MAX_CONNECTIONS;7hashesreleased,originalerrorretained,correctenvironmentbeforeanyretry. Scope/acceptance/resources unchanged.

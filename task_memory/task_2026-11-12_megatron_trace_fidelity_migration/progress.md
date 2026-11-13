@@ -3006,3 +3006,60 @@ P4 native permutation repeatability result,2026-11-13: exp-1113-203046-323769 Su
 
 
 P4 next-boundary preparation,2026-11-13: observe_qwen_expert_backward.py reuses the existing observe_module_work tensor/gradient hooks and the unchanged strict receive entrypoint. It retains the actual fake layer5/microbatch0 tensor gradients, writes them under the new cloud output even when layer4 refuses, and compares them to the complete native snapshot. Existing local-send equality remains exact and native operands are unchanged. Local Python3.9 grammar and actual CPU comparison checks pass for equal/different/dtype/zero-reference cases; no model gradient verdict yet. Run only rank0 with1H800, not another full8-rank retry. Gain: locate the first complete backward boundary's discrepancy before changing any behavior; metadata-only existing fake audits do not retain these gradients.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原source/worktrees保留。 |
+| P2 | PASS | Fixed target、8GPU、B-before-A、5%/10%不变。 |
+| P3 | TODO | 第五份export完成；原六份完整归属仍待最终输出。 |
+| P4 | TODO | 实际BF16 permutation重复性已验证；完整梯度残差未解释。 |
+| P5a | PASS | Fixed-target mapping完成。 |
+| P5b | TODO | Migration依赖完整old-source correction验证。 |
+| P6B | TODO | 三轮accuracy、overlap及full fake待完成。 |
+| P6A | TODO | B后full-model resources/accuracy待完成。 |
+| P7 | TODO | Skill/archive/branch consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 9101d9e至cd45cd6｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 两个观测脚本分别验证actual primitive和首次完整梯度边界，复用现有hooks；只有1GPU。 |
+| D2 细节反复重试 | CLEAR | 先记录default/deterministic预测，再测出actual variation；下一实验区分不同梯度来源。 |
+| D3 支线问题修补 | CLEAR | Numerical repeatability直接约束matched-work资格。 |
+| D4 可并行任务停滞 | CLEAR | CPU原analyzer持续运行；GPU诊断文件独立。 |
+| D5 超范围镀金 | CLEAR | 未加入production flags、core format、scaling或relaxed equality。 |
+| D6 分析空转 | CLEAR | 1H800实测交付8f4a77a；新观测脚本CPU验证完成cd45cd6。 |
+| D7 路线违背 | CLEAR | Primitive差异未被当成完整梯度原因或timing PASS。 |
+
+**文档检查：** S1–S6无明显缺陷；原scope已有P3/P4 per-cause loop及source freeze。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：1GPU actual layer5 gradient observation→完成标志：score/expert/input梯度first deviation明确；现有strict refusal保留。
+2. 并行P3：消费六份完整native analyzer，释放4-file freeze，再应用已验证scalar归属并复用SQLite重算→完成标志：480measured rank-steps完整归属。
+3. P4/P3：按actual cause完善matched state后正式5%/10%；再migration、B、A、skill。
+
+## 4. 最值得关注的 3 点
+
+1. 默认permutation同一输入已有2.98e-08实测差异，完整模型3.81e-06残差尚待解释。
+2. 所有existing equality保持exact；新观测不修改计算或timing。
+3. 原CPU analyzer第四第五份之间仍有输出生成时间；不能提前释放freeze或重提export。
+
+
+P3 actual TP0 coverage,2026-11-13: bounded streaming read of completed1,565,689,035-byte tensor_parallel repetition0 preserves120rank-steps/80measured. Original unknowns4520,18unknown kernels and56/57activities per measured step,orphan0. Forward candidate owns1920;2600 remain outside forward. Exact SQLite launch queries prove the residual flatten kernel, native NCCL all_reduce and4096-byte D2Dcopy are inside actual2_finalize_model_grads_func, with c10d::allreduce_/nccl:all_reduce provenance for communication. Existing _allreduce_layernorm_grads guards on physical TP size and has no CMD scope; fake logicalTP2/physicalTP1 therefore skips real finalization compute/metadata. This is an observed missing TP-finalization path, not inferred ordinaryF/B timer error. Prepare minimal correction through existingTP _reduce wrapper and CMD registry; original analyzer still frozen while lastTP2export runs. Forward scalar alone cannot qualifyTP coverage.
+
+P4 observation preflight failure,2026-11-13: exp-1113-203844-933366 Failed/exit1/restart0/node0346,owner4090exit1;7hashes verified unchanged before release. EightRCAqueries succeed. Before model setup, validate_args rejects missingCUDA_DEVICE_MAX_CONNECTIONS=1,which the original run_qwen_expert_receive_probe sets in its subprocess env and the new directtorchrun omitted. No observed gradient/strict send result. Finally's absent-boundary check masks the initial traceback; preserve originalerror and an explicit unqualified absence. Restore existingprescribed env in nextlauncher; no model,threshold or packagechange. SelectedRCA retained, oldFailed receipttruthful.
