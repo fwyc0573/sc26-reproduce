@@ -1,9 +1,10 @@
-# Native Qwen Work-Capture Preparation
+# Native Qwen Work Audit
 
 ## Modification History
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified complete native16rank/240step work and first-step fake discrepancies; queued full comparison and native step references. |
 | 2026-11-13 | Recorded native placement on node0320 and verified the separate eight-rank timing analysis prerequisite. |
 | 2026-11-13 | Prepared retained native/fake comparison and activated the explicitly approved Dense-stop continuation. |
 | 2026-11-13 | Added microbatch-specific native backward tensors after observing all-zero fake expert work;11CPUchecksPASS. |
@@ -111,3 +112,16 @@ Local source check confirms all seven native workload SHA256 identities unchange
 Personal API command `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-platform-1113b.py` at2026-11-13 16:12:20HKT observes the same exact job, UID, creator and local NFS source. PodScheduled=True, node0320; container state remains waiting/ContainerCreating, imageID empty, restart0. Evidence `old_qwen_native_platform_1113c.json`. Placement is observed; actual worker GPU, native tensors, business completion and terminal success are still pending. Both existing launcher PIDs remain alive.
 
 Independent CPU timing preflight corrected the existing analyzer's four-rank/fixed-Dense-filename assumptions for the required two eight-rank cases. Exact four-rank summaries remain unchanged,43affectedCPUchecks and actual Qwen12command dry-run pass. Evidence `test_report_2026-11-13_native_compute_manifest.md`. This is not a native observer extension and all seven active native/comparator source identities remain unchanged. No second GPU job or timing measurement was submitted.
+
+
+## Completed native audit and first-step comparison
+
+Native `exp-1113-155151-483041` completed both expert_replicas and tensor_parallel. Each case has eight actual H800 ranks, each15steps (five warmup and ten measured identities). Every step contains8F/8B/1finalization/1successful finiteoptimizer and48MoE layer/microbatch records with all four required backward tensors. Total240ranksteps/11,520MoErecords. Actual worker Python3.9.18/Torch2.1.2, eightH800confirmed by nvidia-smi, node0320, pinned company imageID and current-hostNFS match. Container started16:11:06HKT and exited16:22:13HKT with exit0/restart0; replicaSucceeded finish16:24:21HKT, owner completed16:24:26HKT. Exact source hashes remain unchanged. Evidence `old_qwen_native_work_1113a.json` and completed owner `old_qwen_native_work_after_baseline_stop_1113b.json`. Raw tensors/audits remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/`.
+
+The existing zeroGPU/8CPU/32GB comparison waiter submitted `exp-1113-162428-011074` at16:24:28HKT. Full comparison remains queued. Because native files are complete, a bounded read-only SSH query selected first-step metadata from native tensor_parallel ranks0/7 and reused actual `compare_rank` on corresponding fake first steps. Exact commands are in progress.md; selected native reads stay in `/data/ycfeng/tmp/megatron-qwen-native-first-step-1113a.json`, compact diagnostic in `old_qwen_native_fake_first_step_1113a.json`. No native snapshot was modified and no extra GPU/CPU job was submitted for this selection. Complete-run coverage is not inferred from the selection.
+
+Observed first-step defects: rank0 initial embedding shape24704x1024 versus fake24640x1024; native/fake output-layer rank7 layouts256x1x24704 versus128x1x24640. Native labels/loss-mask/attention-mask retain256sequence, fake slices them to128. Native dispatched inputs, expert outputs and MoE outputs are nonzero; fake counterparts are zero at the first record of both ranks. Routing indices/counts match, scores differ. Initial parameter comparison differs in one of55rank0 parameters and25of56rank7 parameters; all55/56gradient identities differ at each recorded boundary. Native/fake batch and pipeline values differ. These are work/value qualification failures, not numerical timing failures or measured timing-impact estimates.
+
+Source inspection identifies physical-TP vocabulary padding and the ordinary fused ColumnParallelLinear sequence gather as separate structural causes to test. Rank7 physical-versus-logical RNG remains a hypothesis. Continue from the earliest initial/layout mismatch before claiming all downstream differences arise from fake all-to-all. The first-step evidence still establishes no5%/10%pass.
+
+After native containers ended, off-only native step reference `exp-1113-162740-083100` was submitted at16:27:40HKT, eightH800/64CPU/256GB/codesign; zeroGPUcomparison runs independently. Existing native control runner uses both cases,5warmup/10measured/3repetitions, noCMD/noNVTX/noNsight/nointeriorboundarysync. CPU actual-command construction and Python3.9AST pass. Scope is unperturbed native step reference only; compute oracle, matched fake work and simulator accuracy remain pending. Launcher51257 remains alive and owns the eightGPUceiling. Receipt `old_qwen_native_off_controls_submission_1113a.json`; script `/data/ycfeng/tmp/megatron-qwen-native-off-controls-launch-1113a.py`. Keep its recorded sources frozen during this run; use a separate worktree for demonstrated fake fixes.

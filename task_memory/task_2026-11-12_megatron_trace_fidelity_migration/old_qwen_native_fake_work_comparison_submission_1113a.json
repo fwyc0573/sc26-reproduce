@@ -1,0 +1,103 @@
+{
+  "created_at": "2026-11-13T07:54:26.302762+00:00",
+  "scope": "Compare completed native and retained fake Qwen work; no timing capture or GPU allocation.",
+  "gpu": 0,
+  "cpu": 8,
+  "mem_gb": 32,
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/compare_qwen_work_audits.py",
+    "--native-work",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_work_1113a.json",
+    "--fake-work",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_fit_1113c.json",
+    "--output",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/native_fake_work_comparison_1113a.json",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_fake_work_comparison_1113a.json"
+  ],
+  "source_commit": "853c0361698becf178b4fcf4c1cfc0371cf877e8",
+  "query_sha256": "8a69052afd8bb5c23148e4311095ad6c223301f77ac900d3646294e60b097d76",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing",
+  "name": "exp-1113-162428-011074",
+  "phase": "work_comparison_completed_qualification_and_timing_pending",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing"
+    },
+    "replicas": [
+      {
+        "name": "exp-1113-162428-011074-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T08:27:04Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T08:30:51Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T08:30:51Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T08:27:04Z"
+            }
+          ],
+          "hostIP": "10.191.1.46",
+          "podIP": "10.191.1.46",
+          "podIPs": [
+            {
+              "ip": "10.191.1.46"
+            }
+          ],
+          "startTime": "2026-11-13T08:27:04Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-13T08:30:48Z",
+                  "finishedAt": "2026-11-13T08:30:49Z",
+                  "containerID": "containerd://190f85037df161809a3d244bd851dac630a06ccca9c8437a1e52177f6361bc20"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://190f85037df161809a3d244bd851dac630a06ccca9c8437a1e52177f6361bc20",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0457.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-13T08:31:41Z"
+        }
+      }
+    ]
+  }
+}
