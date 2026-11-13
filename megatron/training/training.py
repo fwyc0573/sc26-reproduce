@@ -546,6 +546,8 @@ def pretrain(train_valid_test_dataset_provider,
         print_rank_0(f"===> Megatron-LM Single GPU Simulation: Processing Fake Rank {rank_id} <===")
 
         add_extra_args_kwargs(rank_instance=rank_instance, is_scaling_mode=args.is_scaling_mode)
+        with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+            tensor_parallel.model_parallel_cuda_manual_seed(args.seed)
         args.scaling_replay_cache_dir = _get_scaling_replay_cache_dir()
         os.makedirs(args.scaling_replay_cache_dir, exist_ok=True)
 

@@ -41,3 +41,15 @@ Logs: `/data/ycfeng/tmp/megatron-qwen-sequence-{red,green}-1113a.log`.
 Python3.9 AST and `git diff --check`: **PASS**.
 
 Gain: restore native output-projection GEMM row count and backward workload using existing fake communication representation. Remote TP operands remain zero-filled by those existing mappings; complete native/fake numerical identity remains unqualified. No compute/step error or slowdown claim is made from CPU regression.
+
+## Logical TP/EP RNG Selection
+
+The existing bootstrap calls `model_parallel_cuda_manual_seed` before fake rank fields exist. Later `add_extra_args_kwargs` sets actual logicalTP/EP ranks but previously never initializes their RNG trackers. The actual seed function usesphysicalTP0/EP0; e.g.seed42/rank7logicalTP1/EP1 needsmodel2761/expert1167 but previously uses2760/1066. `_initialize_affine_weight_gpu` uses these trackers for shard/expert weights. The full native/fake audit observes25/56initial parameter mismatches onrank7,1/55onrank0; it does not yet prove how many mismatches this correction removes.
+
+Command: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_scaling_rng.py`.
+Before: **FAIL**,3failed/2passed in1.95s. Actual bootstrap/rank-selected source statements reproduce physical-seed persistence forlogicalTP/EP(1,0),(0,1),(1,1).
+After: affected command fromtheprevioussection adds this file: **PASS**,66passed in6.09s. Exact tracker seed maps matchnative(0,0),(1,0),(0,1),(1,1). Bootstrap before rank selection and native standalone core usage remain supported. The actual fake rank transition reinitializes the trackers inside `torch.random.fork_rng`, preserving defaultCPU/CUDA RNG already advanced by JITwarmup. The CPU regression checks this preservation with a generator substitute. CUDA initialized parameter hashes remain to be compared in the affected GPU audit.
+
+Logs: `/data/ycfeng/tmp/megatron-qwen-rng-{red,green}-1113a.log`.
+Python3.9 AST anddiff: **PASS**.
+Gain: apply native shard/expert initialization seeds once logicalrank exists, using the existing seed function andtracker; avoid resetting defaultwarmup state or adding a separate initialization mechanism.

@@ -197,9 +197,22 @@ def model_parallel_cuda_manual_seed(seed):
     default state: This is for data parallelism and is the same among a set of model parallel GPUs but different across different model paralle groups. This is used for example for dropout in the non-tensor-model-parallel regions.
     tensor-model-parallel state: This state is different among a set of model parallel GPUs, but the same across data parallel groups. This is used for example for dropout in model parallel regions.
     """
+    tp_rank = get_tensor_model_parallel_rank()
+    ep_rank = get_expert_model_parallel_rank()
+    try:
+        from megatron.training import get_args
+
+        args = get_args()
+    except (AssertionError, ImportError):
+        args = None
+    # Bootstrap precedes fake rank selection; model setup reinitializes these trackers.
+    if args is not None and getattr(args, "is_scaling_mode", False) and getattr(args, "tp_rank", None) is not None:
+        tp_rank = args.tp_rank
+        ep_rank = args.exp_rank
+
     # 2718 is just for fun and any POSITIVE value will work.
     offset = seed + 2718
-    tensor_model_parallel_seed = offset + get_tensor_model_parallel_rank()
+    tensor_model_parallel_seed = offset + tp_rank
     # Data parallel gets the original seed.
     data_parallel_seed = seed
 
@@ -212,9 +225,7 @@ def model_parallel_cuda_manual_seed(seed):
     # and model parallel state.
     _CUDA_RNG_STATE_TRACKER.add(_MODEL_PARALLEL_RNG_TRACKER_NAME, tensor_model_parallel_seed)
 
-    expert_parallel_seed = (
-        seed + 1024 + 100 * get_expert_model_parallel_rank() + get_tensor_model_parallel_rank()
-    )
+    expert_parallel_seed = seed + 1024 + 100 * ep_rank + tp_rank
     _CUDA_RNG_STATE_TRACKER.add(_EXPERT_PARALLEL_RNG_TRACKER_NAME, expert_parallel_seed)
 
 
