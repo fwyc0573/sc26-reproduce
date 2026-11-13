@@ -1,0 +1,3056 @@
+{
+  "scope": "Fake runtime and complete-step fit only; native work, routing identity and accuracy are unqualified.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel",
+  "native_command_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_te_trace_fit_commands_1113.json",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "audit_work": false,
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-f20e5b49-b4e0-0879-4e36-1727c1693d92)\n",
+  "execution_completed": true,
+  "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/fit.json",
+  "raw_bytes": 11037804,
+  "raw_sha256": "5acfd6f779acde2412e83031f5b61b1359c46fa655fa6b00be63cfbcab5a30ca",
+  "commands": [
+    {
+      "tag": "tensor_parallel_rank0",
+      "rank": 0,
+      "case": "tensor_parallel",
+      "expected_microbatches": 8,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "1",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/tests/integration/megatron_fidelity/capture_old_dense_controls.py",
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "2",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--train-iters",
+        "15",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "15",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16",
+        "--do-trace",
+        "True",
+        "--trace-start",
+        "6",
+        "--trace-subop-sync-mode",
+        "event",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--is-scaling-mode",
+        "--fake-world-size",
+        "8",
+        "--fake-wrank",
+        "0",
+        "--fake-gpus-per-node",
+        "8",
+        "--fake-local-rank",
+        "0",
+        "--fake-pp",
+        "2",
+        "--fake-dp",
+        "2",
+        "--fake-tp",
+        "2",
+        "--fake-exp",
+        "2",
+        "--fake-num-experts",
+        "32",
+        "--fake-current-rank-id",
+        "0",
+        "--scaling-comm-adjacent-copy-iters",
+        "0",
+        "--scaling-min-warmup-iters",
+        "5",
+        "--scaling-profile-iters",
+        "10",
+        "--scaling-replay-cache-tag",
+        "old_qwen_tp2_te_fixed_trace_fit_1113b_tensor_parallel_rank0",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples.json"
+      ],
+      "returncode": 0,
+      "functional_fit_pass": true,
+      "source_sha256": {
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/utils.py": "2303e2cba8c8d07cd6c8243cf97e43cba8e69a74ae2425ab904f18fad55b9806",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512"
+      },
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 252.3412480526123,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 2391.845519654453
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 276.23703306671246,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 358.1012934446335
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 261.2976631162246,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 405.0984503701329
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 253.26971172052927,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 358.46524126827717
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 250.93846512890366,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 354.37607392668724
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 254.42075755527495,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 427.09242552518845,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample5_trace.txt"
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 253.98139849455512,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 422.35403787344694,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample6_trace.txt"
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 253.18571802631365,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 413.942102342844,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample7_trace.txt"
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 253.53596268576968,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 674.4638988748193,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample8_trace.txt"
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 254.0018762233854,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 428.14279068261385,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample9_trace.txt"
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 247.03816601640727,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 439.58112969994545,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample10_trace.txt"
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 223.2364392577968,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 429.28751092404127,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample11_trace.txt"
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 235.0406214891375,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 422.4133621901274,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample12_trace.txt"
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 236.02072207753284,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 440.45193772763014,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample13_trace.txt"
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 231.70057455690522,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 430.13345543295145,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 8
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                1522
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank0/samples_sample14_trace.txt"
+        }
+      ],
+      "gradient_norm_range": [
+        223.2364392577968,
+        276.23703306671246
+      ]
+    },
+    {
+      "tag": "tensor_parallel_rank7",
+      "rank": 7,
+      "case": "tensor_parallel",
+      "expected_microbatches": 8,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "1",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/tests/integration/megatron_fidelity/capture_old_dense_controls.py",
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "2",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--train-iters",
+        "15",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "15",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16",
+        "--do-trace",
+        "True",
+        "--trace-start",
+        "6",
+        "--trace-subop-sync-mode",
+        "event",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--is-scaling-mode",
+        "--fake-world-size",
+        "8",
+        "--fake-wrank",
+        "0",
+        "--fake-gpus-per-node",
+        "8",
+        "--fake-local-rank",
+        "0",
+        "--fake-pp",
+        "2",
+        "--fake-dp",
+        "2",
+        "--fake-tp",
+        "2",
+        "--fake-exp",
+        "2",
+        "--fake-num-experts",
+        "32",
+        "--fake-current-rank-id",
+        "7",
+        "--scaling-comm-adjacent-copy-iters",
+        "0",
+        "--scaling-min-warmup-iters",
+        "5",
+        "--scaling-profile-iters",
+        "10",
+        "--scaling-replay-cache-tag",
+        "old_qwen_tp2_te_fixed_trace_fit_1113b_tensor_parallel_rank7",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples.json"
+      ],
+      "returncode": 0,
+      "functional_fit_pass": true,
+      "source_sha256": {
+        "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+        "megatron/profiler/utils.py": "2303e2cba8c8d07cd6c8243cf97e43cba8e69a74ae2425ab904f18fad55b9806",
+        "megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+        "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512"
+      },
+      "samples": [
+        {
+          "ordinal": 0,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.048266547921304796,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 1314.8645777255297
+        },
+        {
+          "ordinal": 1,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.04592393613241345,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 352.91142761707306
+        },
+        {
+          "ordinal": 2,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.08599643420434254,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 365.94017781317234
+        },
+        {
+          "ordinal": 3,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.15791514759750602,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 707.5618961825967
+        },
+        {
+          "ordinal": 4,
+          "measured": false,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.21499533940686458,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 363.36556635797024
+        },
+        {
+          "ordinal": 5,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.2319122545564745,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 450.60043502599,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample5_trace.txt"
+        },
+        {
+          "ordinal": 6,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.24676697093688593,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 434.6709968522191,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample6_trace.txt"
+        },
+        {
+          "ordinal": 7,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.25426444683365773,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 432.36945383250713,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample7_trace.txt"
+        },
+        {
+          "ordinal": 8,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.33147367896652496,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 432.88823403418064,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample8_trace.txt"
+        },
+        {
+          "ordinal": 9,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.35962411290478014,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 462.8300219774246,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample9_trace.txt"
+        },
+        {
+          "ordinal": 10,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.4482741666535359,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 435.9674919396639,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample10_trace.txt"
+        },
+        {
+          "ordinal": 11,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.4728242087064762,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 456.6173264756799,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample11_trace.txt"
+        },
+        {
+          "ordinal": 12,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.5015852949720233,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 448.7160611897707,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample12_trace.txt"
+        },
+        {
+          "ordinal": 13,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.48919994141429385,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 442.85278394818306,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample13_trace.txt"
+        },
+        {
+          "ordinal": 14,
+          "measured": true,
+          "forward_count": 8,
+          "backward_count": 8,
+          "finalization_count": 1,
+          "optimizer_count": 1,
+          "optimizer": {
+            "update_successful": true,
+            "grad_norm": 0.5641383048816659,
+            "grad_norm_finite": true
+          },
+          "wall_ms": 436.2497366964817,
+          "sequence_parallel_metadata": [
+            {
+              "parent_operation": "backward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 96
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "backward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_gather_along_first_dim",
+              "input_shape": [
+                128,
+                32
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "allgather",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                1024,
+                526
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            },
+            {
+              "parent_operation": "forward_step",
+              "operation": "_reduce_scatter_along_first_dim",
+              "input_shape": [
+                256,
+                1024
+              ],
+              "dtype": "torch.bfloat16",
+              "group": "tp",
+              "comm_func": "reduce_scatter",
+              "duration_ms": 0.0,
+              "count": 48
+            }
+          ],
+          "trace_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_tp2_te_fixed_trace_fit_1113b/tensor_parallel_rank7/samples_sample14_trace.txt"
+        }
+      ],
+      "gradient_norm_range": [
+        0.04592393613241345,
+        0.5641383048816659
+      ]
+    }
+  ]
+}

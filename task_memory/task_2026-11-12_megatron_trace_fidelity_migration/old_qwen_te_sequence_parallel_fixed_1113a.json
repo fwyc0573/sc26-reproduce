@@ -1,0 +1,321 @@
+{
+  "scope": "Isolated TE forward boundary diagnostic; not full Qwen work or timing acceptance.",
+  "dimensions": {
+    "tp": 2,
+    "sequence": 256,
+    "micro_batch_size": 1,
+    "hidden_size": 1024,
+    "kv_channels": 128,
+    "heads": 16,
+    "query_groups": 4,
+    "layers": 12,
+    "ffn_hidden_size": 3072
+  },
+  "commands": [
+    {
+      "mode": "native",
+      "world_size": 2,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "2",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/tests/integration/megatron_fidelity/probe_qwen_te_sequence_parallel.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--case",
+        "tensor_parallel",
+        "--seed",
+        "1234",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_te_sequence_parallel_fixed_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_te_sequence_parallel_fixed_1113a.json",
+        "--worker-mode",
+        "native"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "mode": "native",
+          "rank": 0,
+          "dimensions": {
+            "tp": 2,
+            "sequence": 256,
+            "micro_batch_size": 1,
+            "hidden_size": 1024,
+            "kv_channels": 128,
+            "heads": 16,
+            "query_groups": 4,
+            "layers": 12,
+            "ffn_hidden_size": 3072
+          },
+          "physical_world_size": 2,
+          "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+          "torch": "2.1.2",
+          "te_version": "1.3.0+5b90b7f",
+          "te_sources": {
+            "transformer_engine.pytorch.module.base": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/base.py",
+              "sha256": "750600825f426f83b5af78ed61dac615cd5bacd46aaf87fc6dafeee87946cbb4"
+            },
+            "transformer_engine.pytorch.module.linear": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/linear.py",
+              "sha256": "08cae4760ed70ba3e11ab5f8f1a4680a111675fd48be7f7305a5772afbdd3675"
+            },
+            "transformer_engine.pytorch.module.layernorm_linear": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/layernorm_linear.py",
+              "sha256": "f7591e554ef3b65f1a25421d54e706f8741362dd61b0b9a1c918bc1abdbec1e0"
+            }
+          },
+          "qkv_input": {
+            "shape": [
+              128,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "qkv_weight": {
+            "shape": [
+              1536,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "qkv_output": {
+            "shape": [
+              256,
+              1,
+              1536
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_weight": {
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_input": {
+            "shape": [
+              256,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_output": {
+            "shape": [
+              128,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "outputs_finite": true,
+          "device": "NVIDIA H800"
+        },
+        {
+          "mode": "native",
+          "rank": 1,
+          "dimensions": {
+            "tp": 2,
+            "sequence": 256,
+            "micro_batch_size": 1,
+            "hidden_size": 1024,
+            "kv_channels": 128,
+            "heads": 16,
+            "query_groups": 4,
+            "layers": 12,
+            "ffn_hidden_size": 3072
+          },
+          "physical_world_size": 2,
+          "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+          "torch": "2.1.2",
+          "te_version": "1.3.0+5b90b7f",
+          "te_sources": {
+            "transformer_engine.pytorch.module.base": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/base.py",
+              "sha256": "750600825f426f83b5af78ed61dac615cd5bacd46aaf87fc6dafeee87946cbb4"
+            },
+            "transformer_engine.pytorch.module.linear": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/linear.py",
+              "sha256": "08cae4760ed70ba3e11ab5f8f1a4680a111675fd48be7f7305a5772afbdd3675"
+            },
+            "transformer_engine.pytorch.module.layernorm_linear": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/layernorm_linear.py",
+              "sha256": "f7591e554ef3b65f1a25421d54e706f8741362dd61b0b9a1c918bc1abdbec1e0"
+            }
+          },
+          "qkv_input": {
+            "shape": [
+              128,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "qkv_weight": {
+            "shape": [
+              1536,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "qkv_output": {
+            "shape": [
+              256,
+              1,
+              1536
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_weight": {
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_input": {
+            "shape": [
+              256,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_output": {
+            "shape": [
+              128,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "outputs_finite": true,
+          "device": "NVIDIA H800"
+        }
+      ]
+    },
+    {
+      "mode": "fake",
+      "world_size": 1,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "1",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/tests/integration/megatron_fidelity/probe_qwen_te_sequence_parallel.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--case",
+        "tensor_parallel",
+        "--seed",
+        "1234",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_te_sequence_parallel_fixed_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-te-sequence-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_te_sequence_parallel_fixed_1113a.json",
+        "--worker-mode",
+        "fake"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "mode": "fake",
+          "rank": 0,
+          "dimensions": {
+            "tp": 2,
+            "sequence": 256,
+            "micro_batch_size": 1,
+            "hidden_size": 1024,
+            "kv_channels": 128,
+            "heads": 16,
+            "query_groups": 4,
+            "layers": 12,
+            "ffn_hidden_size": 3072
+          },
+          "physical_world_size": 1,
+          "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+          "torch": "2.1.2",
+          "te_version": "1.3.0+5b90b7f",
+          "te_sources": {
+            "transformer_engine.pytorch.module.base": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/base.py",
+              "sha256": "750600825f426f83b5af78ed61dac615cd5bacd46aaf87fc6dafeee87946cbb4"
+            },
+            "transformer_engine.pytorch.module.linear": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/linear.py",
+              "sha256": "08cae4760ed70ba3e11ab5f8f1a4680a111675fd48be7f7305a5772afbdd3675"
+            },
+            "transformer_engine.pytorch.module.layernorm_linear": {
+              "path": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/module/layernorm_linear.py",
+              "sha256": "f7591e554ef3b65f1a25421d54e706f8741362dd61b0b9a1c918bc1abdbec1e0"
+            }
+          },
+          "qkv_input": {
+            "shape": [
+              128,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "qkv_weight": {
+            "shape": [
+              1536,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "qkv_output": {
+            "shape": [
+              256,
+              1,
+              1536
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_weight": {
+            "shape": [
+              1024,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_input": {
+            "shape": [
+              256,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "projection_output": {
+            "shape": [
+              128,
+              1,
+              1024
+            ],
+            "dtype": "torch.bfloat16"
+          },
+          "outputs_finite": true,
+          "device": "NVIDIA H800"
+        }
+      ]
+    }
+  ],
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-460264c4-121e-08ec-6790-871d9f0430f9)\nGPU 1: NVIDIA H800 (UUID: GPU-541d026a-2d47-f95a-f54c-8f99f43369a5)\n",
+  "execution_completed": true,
+  "qkv_output_layout_matches": true,
+  "qkv_weight_layout_matches": true,
+  "projection_input_layout_matches": true,
+  "projection_output_layout_matches": true
+}

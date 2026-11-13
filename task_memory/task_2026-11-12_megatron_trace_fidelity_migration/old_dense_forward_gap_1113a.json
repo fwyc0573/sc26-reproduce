@@ -1,0 +1,1039 @@
+{
+  "observed_at": "2026-11-13T05:45:08.403160+00:00",
+  "scope": "Existing profiled rank0/repetition0 forward launches; excludes whole-step accuracy claims.",
+  "modes": {
+    "native_nvtx": {
+      "source_sqlite": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113b/repetition0_nvtx.sqlite",
+      "samples": [
+        {
+          "ordinal": 5,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.624423,
+          "sum_gpu_spans_ms": 91.004998,
+          "span_minus_active_ms": 70.380575,
+          "sum_host_windows_ms": 94.181992,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.586578,
+            "cudaStreamIsCapturing_v10000": 0.319863,
+            "cudaMemsetAsync_v3020": 1.313662,
+            "cudaLaunchKernelExC_v11060": 1.500582,
+            "cuLaunchKernel": 1.002602
+          }
+        },
+        {
+          "ordinal": 6,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.614086,
+          "sum_gpu_spans_ms": 90.606669,
+          "span_minus_active_ms": 69.992583,
+          "sum_host_windows_ms": 93.717005,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.534957,
+            "cudaStreamIsCapturing_v10000": 0.311794,
+            "cudaMemsetAsync_v3020": 1.212872,
+            "cudaLaunchKernelExC_v11060": 1.500444,
+            "cuLaunchKernel": 1.011667
+          }
+        },
+        {
+          "ordinal": 7,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.63445,
+          "sum_gpu_spans_ms": 90.358702,
+          "span_minus_active_ms": 69.72425199999999,
+          "sum_host_windows_ms": 93.4602,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.476816,
+            "cudaStreamIsCapturing_v10000": 0.314222,
+            "cudaMemsetAsync_v3020": 1.220649,
+            "cudaLaunchKernelExC_v11060": 1.494943,
+            "cuLaunchKernel": 0.995038
+          }
+        },
+        {
+          "ordinal": 8,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.594327,
+          "sum_gpu_spans_ms": 92.094921,
+          "span_minus_active_ms": 71.500594,
+          "sum_host_windows_ms": 95.211974,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.620388,
+            "cudaStreamIsCapturing_v10000": 0.317382,
+            "cudaMemsetAsync_v3020": 1.191681,
+            "cudaLaunchKernelExC_v11060": 1.527624,
+            "cuLaunchKernel": 1.043755
+          }
+        },
+        {
+          "ordinal": 9,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.605735,
+          "sum_gpu_spans_ms": 89.186846,
+          "span_minus_active_ms": 68.581111,
+          "sum_host_windows_ms": 92.196678,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.51586,
+            "cudaStreamIsCapturing_v10000": 0.315229,
+            "cudaMemsetAsync_v3020": 1.197392,
+            "cudaLaunchKernelExC_v11060": 1.479728,
+            "cuLaunchKernel": 0.979679
+          }
+        },
+        {
+          "ordinal": 10,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.633998,
+          "sum_gpu_spans_ms": 88.194882,
+          "span_minus_active_ms": 67.56088400000002,
+          "sum_host_windows_ms": 91.347547,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.424319,
+            "cudaStreamIsCapturing_v10000": 0.314064,
+            "cudaMemsetAsync_v3020": 1.188207,
+            "cudaLaunchKernelExC_v11060": 1.47875,
+            "cuLaunchKernel": 0.971285
+          }
+        },
+        {
+          "ordinal": 11,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.609658,
+          "sum_gpu_spans_ms": 91.538199,
+          "span_minus_active_ms": 70.92854100000001,
+          "sum_host_windows_ms": 94.692606,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.662719,
+            "cudaStreamIsCapturing_v10000": 0.315492,
+            "cudaMemsetAsync_v3020": 1.201599,
+            "cudaLaunchKernelExC_v11060": 1.519564,
+            "cuLaunchKernel": 1.015462
+          }
+        },
+        {
+          "ordinal": 12,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.602362,
+          "sum_gpu_spans_ms": 88.302466,
+          "span_minus_active_ms": 67.700104,
+          "sum_host_windows_ms": 91.388832,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.492413,
+            "cudaStreamIsCapturing_v10000": 0.318194,
+            "cudaMemsetAsync_v3020": 1.179705,
+            "cudaLaunchKernelExC_v11060": 1.507642,
+            "cuLaunchKernel": 0.993879
+          }
+        },
+        {
+          "ordinal": 13,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.608259,
+          "sum_gpu_spans_ms": 90.264356,
+          "span_minus_active_ms": 69.656097,
+          "sum_host_windows_ms": 93.380979,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.560192,
+            "cudaStreamIsCapturing_v10000": 0.324771,
+            "cudaMemsetAsync_v3020": 1.194293,
+            "cudaLaunchKernelExC_v11060": 1.512679,
+            "cuLaunchKernel": 1.031009
+          }
+        },
+        {
+          "ordinal": 14,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.59418,
+          "sum_gpu_spans_ms": 87.278095,
+          "span_minus_active_ms": 66.68391499999998,
+          "sum_host_windows_ms": 90.507364,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.671132,
+            "cudaStreamIsCapturing_v10000": 0.311323,
+            "cudaMemsetAsync_v3020": 1.163659,
+            "cudaLaunchKernelExC_v11060": 1.464435,
+            "cuLaunchKernel": 0.971809
+          }
+        }
+      ],
+      "medians": {
+        "active_ms": 20.6089585,
+        "sum_gpu_spans_ms": 90.31152900000001,
+        "span_minus_active_ms": 69.6901745,
+        "sum_host_windows_ms": 93.4205895,
+        "activity_count": 1360.0
+      },
+      "api_count_medians": {
+        "cuLaunchKernel": 192.0,
+        "cudaLaunchKernelExC_v11060": 256.0,
+        "cudaLaunchKernel_v7000": 656.0,
+        "cudaMemsetAsync_v3020": 256.0,
+        "cudaStreamIsCapturing_v10000": 708.0
+      },
+      "api_ms_medians": {
+        "cuLaunchKernel": 0.99882,
+        "cudaLaunchKernelExC_v11060": 1.5005130000000002,
+        "cudaLaunchKernel_v7000": 3.5475744999999996,
+        "cudaMemsetAsync_v3020": 1.1958425,
+        "cudaStreamIsCapturing_v10000": 0.3153605
+      }
+    },
+    "nvtx_only": {
+      "source_sqlite": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a/repetition0_rank0_nvtx.sqlite",
+      "samples": [
+        {
+          "ordinal": 5,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.663276,
+          "sum_gpu_spans_ms": 91.526616,
+          "span_minus_active_ms": 70.86334000000001,
+          "sum_host_windows_ms": 92.096769,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.723638,
+            "cudaStreamIsCapturing_v10000": 0.310255,
+            "cudaMemsetAsync_v3020": 1.173127,
+            "cudaLaunchKernelExC_v11060": 1.507537,
+            "cuLaunchKernel": 1.018035
+          }
+        },
+        {
+          "ordinal": 6,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.664108,
+          "sum_gpu_spans_ms": 116.22933,
+          "span_minus_active_ms": 95.565222,
+          "sum_host_windows_ms": 116.829488,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 5.452667,
+            "cudaStreamIsCapturing_v10000": 0.316562,
+            "cudaMemsetAsync_v3020": 1.332832,
+            "cudaLaunchKernelExC_v11060": 1.550772,
+            "cuLaunchKernel": 1.080797
+          }
+        },
+        {
+          "ordinal": 7,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.615154,
+          "sum_gpu_spans_ms": 91.861153,
+          "span_minus_active_ms": 71.245999,
+          "sum_host_windows_ms": 92.458396,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.579565,
+            "cudaStreamIsCapturing_v10000": 0.302781,
+            "cudaMemsetAsync_v3020": 1.174553,
+            "cudaLaunchKernelExC_v11060": 1.507286,
+            "cuLaunchKernel": 1.02792
+          }
+        },
+        {
+          "ordinal": 8,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.647222,
+          "sum_gpu_spans_ms": 94.022479,
+          "span_minus_active_ms": 73.375257,
+          "sum_host_windows_ms": 94.658633,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.633753,
+            "cudaStreamIsCapturing_v10000": 0.307154,
+            "cudaMemsetAsync_v3020": 1.214081,
+            "cudaLaunchKernelExC_v11060": 1.542178,
+            "cuLaunchKernel": 1.048255
+          }
+        },
+        {
+          "ordinal": 9,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.639828,
+          "sum_gpu_spans_ms": 92.126362,
+          "span_minus_active_ms": 71.486534,
+          "sum_host_windows_ms": 92.771059,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.618186,
+            "cudaStreamIsCapturing_v10000": 0.313988,
+            "cudaMemsetAsync_v3020": 1.212076,
+            "cudaLaunchKernelExC_v11060": 1.548802,
+            "cuLaunchKernel": 1.024431
+          }
+        },
+        {
+          "ordinal": 10,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.713457,
+          "sum_gpu_spans_ms": 91.741981,
+          "span_minus_active_ms": 71.028524,
+          "sum_host_windows_ms": 92.34076,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.568139,
+            "cudaStreamIsCapturing_v10000": 0.315613,
+            "cudaMemsetAsync_v3020": 1.214196,
+            "cudaLaunchKernelExC_v11060": 1.510068,
+            "cuLaunchKernel": 1.019258
+          }
+        },
+        {
+          "ordinal": 11,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.610669,
+          "sum_gpu_spans_ms": 92.829114,
+          "span_minus_active_ms": 72.218445,
+          "sum_host_windows_ms": 93.470997,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.626602,
+            "cudaStreamIsCapturing_v10000": 0.316503,
+            "cudaMemsetAsync_v3020": 1.206045,
+            "cudaLaunchKernelExC_v11060": 1.570319,
+            "cuLaunchKernel": 1.012462
+          }
+        },
+        {
+          "ordinal": 12,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.626751,
+          "sum_gpu_spans_ms": 92.583673,
+          "span_minus_active_ms": 71.956922,
+          "sum_host_windows_ms": 93.252321,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.629089,
+            "cudaStreamIsCapturing_v10000": 0.31659,
+            "cudaMemsetAsync_v3020": 1.178344,
+            "cudaLaunchKernelExC_v11060": 1.538342,
+            "cuLaunchKernel": 1.049203
+          }
+        },
+        {
+          "ordinal": 13,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.668555,
+          "sum_gpu_spans_ms": 93.10284,
+          "span_minus_active_ms": 72.434285,
+          "sum_host_windows_ms": 93.792741,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.611514,
+            "cudaStreamIsCapturing_v10000": 0.316681,
+            "cudaMemsetAsync_v3020": 1.19404,
+            "cudaLaunchKernelExC_v11060": 1.535688,
+            "cuLaunchKernel": 1.064732
+          }
+        },
+        {
+          "ordinal": 14,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.605675,
+          "sum_gpu_spans_ms": 90.212104,
+          "span_minus_active_ms": 69.60642899999999,
+          "sum_host_windows_ms": 90.910992,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.579303,
+            "cudaStreamIsCapturing_v10000": 0.315143,
+            "cudaMemsetAsync_v3020": 1.190826,
+            "cudaLaunchKernelExC_v11060": 1.494999,
+            "cuLaunchKernel": 1.064843
+          }
+        }
+      ],
+      "medians": {
+        "active_ms": 20.643525,
+        "sum_gpu_spans_ms": 92.3550175,
+        "span_minus_active_ms": 71.72172800000001,
+        "sum_host_windows_ms": 93.01168999999999,
+        "activity_count": 1360.0
+      },
+      "api_count_medians": {
+        "cuLaunchKernel": 192.0,
+        "cudaLaunchKernelExC_v11060": 256.0,
+        "cudaLaunchKernel_v7000": 656.0,
+        "cudaMemsetAsync_v3020": 256.0,
+        "cudaStreamIsCapturing_v10000": 708.0
+      },
+      "api_ms_medians": {
+        "cuLaunchKernel": 1.0380875,
+        "cudaLaunchKernelExC_v11060": 1.537015,
+        "cudaLaunchKernel_v7000": 3.622394,
+        "cudaMemsetAsync_v3020": 1.2000425,
+        "cudaStreamIsCapturing_v10000": 0.315378
+      }
+    },
+    "original_cmd_on": {
+      "source_sqlite": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a/repetition0_rank0_on_nvtx.sqlite",
+      "samples": [
+        {
+          "ordinal": 5,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.628062,
+          "sum_gpu_spans_ms": 103.037567,
+          "span_minus_active_ms": 82.409505,
+          "sum_host_windows_ms": 103.850731,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.982445,
+            "cudaStreamIsCapturing_v10000": 0.337262,
+            "cudaMemsetAsync_v3020": 1.51023,
+            "cudaLaunchKernelExC_v11060": 1.729495,
+            "cuLaunchKernel": 1.123138
+          }
+        },
+        {
+          "ordinal": 6,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.623018,
+          "sum_gpu_spans_ms": 99.146581,
+          "span_minus_active_ms": 78.523563,
+          "sum_host_windows_ms": 99.827276,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.885843,
+            "cudaStreamIsCapturing_v10000": 0.333836,
+            "cudaMemsetAsync_v3020": 1.398426,
+            "cudaLaunchKernelExC_v11060": 1.700848,
+            "cuLaunchKernel": 1.10455
+          }
+        },
+        {
+          "ordinal": 7,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.607399,
+          "sum_gpu_spans_ms": 101.279084,
+          "span_minus_active_ms": 80.671685,
+          "sum_host_windows_ms": 102.048765,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 4.015668,
+            "cudaStreamIsCapturing_v10000": 0.336524,
+            "cudaMemsetAsync_v3020": 1.371353,
+            "cudaLaunchKernelExC_v11060": 1.716253,
+            "cuLaunchKernel": 1.086015
+          }
+        },
+        {
+          "ordinal": 8,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.611576,
+          "sum_gpu_spans_ms": 103.042024,
+          "span_minus_active_ms": 82.430448,
+          "sum_host_windows_ms": 103.763756,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 4.050207,
+            "cudaStreamIsCapturing_v10000": 0.340971,
+            "cudaMemsetAsync_v3020": 1.405269,
+            "cudaLaunchKernelExC_v11060": 1.739109,
+            "cuLaunchKernel": 1.08985
+          }
+        },
+        {
+          "ordinal": 9,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.661506,
+          "sum_gpu_spans_ms": 98.111909,
+          "span_minus_active_ms": 77.450403,
+          "sum_host_windows_ms": 98.772035,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.840693,
+            "cudaStreamIsCapturing_v10000": 0.331732,
+            "cudaMemsetAsync_v3020": 1.354444,
+            "cudaLaunchKernelExC_v11060": 1.706318,
+            "cuLaunchKernel": 1.082496
+          }
+        },
+        {
+          "ordinal": 10,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.656659,
+          "sum_gpu_spans_ms": 96.517673,
+          "span_minus_active_ms": 75.861014,
+          "sum_host_windows_ms": 97.172114,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.865191,
+            "cudaStreamIsCapturing_v10000": 0.33622,
+            "cudaMemsetAsync_v3020": 1.404794,
+            "cudaLaunchKernelExC_v11060": 1.678676,
+            "cuLaunchKernel": 1.0863
+          }
+        },
+        {
+          "ordinal": 11,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.659492,
+          "sum_gpu_spans_ms": 97.119334,
+          "span_minus_active_ms": 76.459842,
+          "sum_host_windows_ms": 97.734834,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 4.030175,
+            "cudaStreamIsCapturing_v10000": 0.332898,
+            "cudaMemsetAsync_v3020": 1.380933,
+            "cudaLaunchKernelExC_v11060": 1.694013,
+            "cuLaunchKernel": 1.079072
+          }
+        },
+        {
+          "ordinal": 12,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.668469,
+          "sum_gpu_spans_ms": 96.785414,
+          "span_minus_active_ms": 76.116945,
+          "sum_host_windows_ms": 97.473788,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.876317,
+            "cudaStreamIsCapturing_v10000": 0.334711,
+            "cudaMemsetAsync_v3020": 1.405134,
+            "cudaLaunchKernelExC_v11060": 1.693099,
+            "cuLaunchKernel": 1.111218
+          }
+        },
+        {
+          "ordinal": 13,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.625473,
+          "sum_gpu_spans_ms": 97.546179,
+          "span_minus_active_ms": 76.920706,
+          "sum_host_windows_ms": 98.285019,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.918352,
+            "cudaStreamIsCapturing_v10000": 0.330673,
+            "cudaMemsetAsync_v3020": 1.331577,
+            "cudaLaunchKernelExC_v11060": 1.686174,
+            "cuLaunchKernel": 1.099897
+          }
+        },
+        {
+          "ordinal": 14,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.629079,
+          "sum_gpu_spans_ms": 91.648985,
+          "span_minus_active_ms": 71.01990599999999,
+          "sum_host_windows_ms": 92.285729,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.820761,
+            "cudaStreamIsCapturing_v10000": 0.329778,
+            "cudaMemsetAsync_v3020": 1.336048,
+            "cudaLaunchKernelExC_v11060": 1.644907,
+            "cuLaunchKernel": 1.086803
+          }
+        }
+      ],
+      "medians": {
+        "active_ms": 20.628570500000002,
+        "sum_gpu_spans_ms": 97.829044,
+        "span_minus_active_ms": 77.1855545,
+        "sum_host_windows_ms": 98.528527,
+        "activity_count": 1360.0
+      },
+      "api_count_medians": {
+        "cuLaunchKernel": 192.0,
+        "cudaLaunchKernelExC_v11060": 256.0,
+        "cudaLaunchKernel_v7000": 656.0,
+        "cudaMemsetAsync_v3020": 256.0,
+        "cudaStreamIsCapturing_v10000": 708.0
+      },
+      "api_ms_medians": {
+        "cuLaunchKernel": 1.0883265,
+        "cudaLaunchKernelExC_v11060": 1.6974304999999998,
+        "cudaLaunchKernel_v7000": 3.9020975,
+        "cudaMemsetAsync_v3020": 1.3896795,
+        "cudaStreamIsCapturing_v10000": 0.3342735
+      }
+    },
+    "corrected_cmd_on": {
+      "source_sqlite": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_corrected_rank0_1113a/rank0_on_nvtx.sqlite",
+      "samples": [
+        {
+          "ordinal": 5,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.671262,
+          "sum_gpu_spans_ms": 95.756137,
+          "span_minus_active_ms": 75.084875,
+          "sum_host_windows_ms": 96.416226,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.685686,
+            "cudaStreamIsCapturing_v10000": 0.308844,
+            "cudaMemsetAsync_v3020": 1.449875,
+            "cudaLaunchKernelExC_v11060": 1.612306,
+            "cuLaunchKernel": 1.065953
+          }
+        },
+        {
+          "ordinal": 6,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.690219,
+          "sum_gpu_spans_ms": 94.676565,
+          "span_minus_active_ms": 73.986346,
+          "sum_host_windows_ms": 95.337847,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.650272,
+            "cudaStreamIsCapturing_v10000": 0.30777,
+            "cudaMemsetAsync_v3020": 1.345183,
+            "cudaLaunchKernelExC_v11060": 1.628276,
+            "cuLaunchKernel": 1.052656
+          }
+        },
+        {
+          "ordinal": 7,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.60449,
+          "sum_gpu_spans_ms": 93.16864,
+          "span_minus_active_ms": 72.56415,
+          "sum_host_windows_ms": 93.866193,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.628761,
+            "cudaStreamIsCapturing_v10000": 0.306204,
+            "cudaMemsetAsync_v3020": 1.282224,
+            "cudaLaunchKernelExC_v11060": 1.570346,
+            "cuLaunchKernel": 1.0351
+          }
+        },
+        {
+          "ordinal": 8,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.663957,
+          "sum_gpu_spans_ms": 92.782723,
+          "span_minus_active_ms": 72.11876600000001,
+          "sum_host_windows_ms": 93.373913,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.886905,
+            "cudaStreamIsCapturing_v10000": 0.305789,
+            "cudaMemsetAsync_v3020": 1.263755,
+            "cudaLaunchKernelExC_v11060": 1.565197,
+            "cuLaunchKernel": 1.047911
+          }
+        },
+        {
+          "ordinal": 9,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.673496,
+          "sum_gpu_spans_ms": 91.246929,
+          "span_minus_active_ms": 70.573433,
+          "sum_host_windows_ms": 91.840514,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.546432,
+            "cudaStreamIsCapturing_v10000": 0.304039,
+            "cudaMemsetAsync_v3020": 1.266118,
+            "cudaLaunchKernelExC_v11060": 1.546939,
+            "cuLaunchKernel": 1.027272
+          }
+        },
+        {
+          "ordinal": 10,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.639939,
+          "sum_gpu_spans_ms": 96.9177,
+          "span_minus_active_ms": 76.277761,
+          "sum_host_windows_ms": 97.626704,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.851623,
+            "cudaStreamIsCapturing_v10000": 0.42058,
+            "cudaMemsetAsync_v3020": 1.322619,
+            "cudaLaunchKernelExC_v11060": 1.668529,
+            "cuLaunchKernel": 1.04602
+          }
+        },
+        {
+          "ordinal": 11,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.615485,
+          "sum_gpu_spans_ms": 94.703287,
+          "span_minus_active_ms": 74.08780200000001,
+          "sum_host_windows_ms": 95.401378,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.68199,
+            "cudaStreamIsCapturing_v10000": 0.306776,
+            "cudaMemsetAsync_v3020": 1.309335,
+            "cudaLaunchKernelExC_v11060": 1.605818,
+            "cuLaunchKernel": 1.15355
+          }
+        },
+        {
+          "ordinal": 12,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.673526,
+          "sum_gpu_spans_ms": 92.740358,
+          "span_minus_active_ms": 72.066832,
+          "sum_host_windows_ms": 93.364505,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.651879,
+            "cudaStreamIsCapturing_v10000": 0.299591,
+            "cudaMemsetAsync_v3020": 1.294339,
+            "cudaLaunchKernelExC_v11060": 1.555374,
+            "cuLaunchKernel": 1.033203
+          }
+        },
+        {
+          "ordinal": 13,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.675746,
+          "sum_gpu_spans_ms": 93.341695,
+          "span_minus_active_ms": 72.665949,
+          "sum_host_windows_ms": 94.027525,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.646873,
+            "cudaStreamIsCapturing_v10000": 0.299648,
+            "cudaMemsetAsync_v3020": 1.265873,
+            "cudaLaunchKernelExC_v11060": 1.574634,
+            "cuLaunchKernel": 1.02693
+          }
+        },
+        {
+          "ordinal": 14,
+          "forward_count": 4,
+          "activity_count": 1360,
+          "active_ms": 20.691711,
+          "sum_gpu_spans_ms": 89.485208,
+          "span_minus_active_ms": 68.793497,
+          "sum_host_windows_ms": 90.082732,
+          "api_counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "api_ms": {
+            "cudaLaunchKernel_v7000": 3.556217,
+            "cudaStreamIsCapturing_v10000": 0.301205,
+            "cudaMemsetAsync_v3020": 1.287902,
+            "cudaLaunchKernelExC_v11060": 1.538213,
+            "cuLaunchKernel": 1.026353
+          }
+        }
+      ],
+      "medians": {
+        "active_ms": 20.672379,
+        "sum_gpu_spans_ms": 93.2551675,
+        "span_minus_active_ms": 72.6150495,
+        "sum_host_windows_ms": 93.94685899999999,
+        "activity_count": 1360.0
+      },
+      "api_count_medians": {
+        "cuLaunchKernel": 192.0,
+        "cudaLaunchKernelExC_v11060": 256.0,
+        "cudaLaunchKernel_v7000": 656.0,
+        "cudaMemsetAsync_v3020": 256.0,
+        "cudaStreamIsCapturing_v10000": 708.0
+      },
+      "api_ms_medians": {
+        "cuLaunchKernel": 1.04056,
+        "cudaLaunchKernelExC_v11060": 1.5724900000000002,
+        "cudaLaunchKernel_v7000": 3.6510755,
+        "cudaMemsetAsync_v3020": 1.2911205,
+        "cudaStreamIsCapturing_v10000": 0.3059965
+      }
+    }
+  },
+  "method": {
+    "query_script": "/data/ycfeng/tmp/megatron-dense-forward-gap-query-1113.py",
+    "invocation": "ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng 'timeout 60s python3 -' < /data/ycfeng/tmp/megatron-dense-forward-gap-query-1113.py",
+    "selection": "rank0, repetition0, iterations5..14, four forward_step CMD ranges per iteration, same-thread runtime launches within each range",
+    "correlation_key": "(globalPid, correlationId), with globalPid=globalTid & ~((1<<24)-1), matching existing analyze_nsys_launches.py",
+    "activities": "kernel, memcpy, memset; GPU start/end from process-bound launch correlation, without host-window clipping",
+    "exclusions": "get_batch, loss_func, backward, optimizer, outside-window CMD boundary APIs; no acceptance claim for this diagnostic scope",
+    "retained_query_source": "tests/integration/megatron_fidelity/inspect_dense_forward_gaps.py"
+  }
+}

@@ -91,10 +91,13 @@ def main():
     from megatron.core.transformer.custom_layers.transformer_engine import (
         TELayerNormColumnParallelLinear, TERowParallelLinear)
     from audit_old_dense_work import tensor_layout
+    from megatron.training.global_vars import set_args
+    from types import SimpleNamespace
 
     rank = int(os.environ["RANK"])
     local_rank = int(os.environ["LOCAL_RANK"])
     fake = options.worker_mode == "fake"
+    set_args(SimpleNamespace(is_scaling_mode=fake, fake_tp=tp, tp_rank=rank, do_trace=False))
     torch.cuda.set_device(local_rank)
     torch.distributed.init_process_group("nccl")
     assert torch.distributed.get_world_size() == (1 if fake else tp)

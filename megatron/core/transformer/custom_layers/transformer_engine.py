@@ -1,6 +1,8 @@
 # Copyright (c) 2024, NVIDIA CORPORATION. All rights reserved.
 
 import dataclasses
+from functools import wraps
+import importlib
 import os
 from importlib.metadata import version
 from typing import Callable
@@ -36,6 +38,43 @@ def _get_extra_te_kwargs(config: TransformerConfig):
         else:
             extra_transformer_engine_kwargs["device"] = torch.cuda.current_device()
     return extra_transformer_engine_kwargs
+
+
+def _install_scaling_te_sequence_parallel():
+    """Route TE's internal collectives through the existing logical TP mappings."""
+    from megatron.core.tensor_parallel import mappings
+    from megatron.training import get_args
+
+    def intercept(original, operation):
+        @wraps(original)
+        def collective(input_, tp_group, async_op=False):
+            try:
+                args = get_args()
+            except AssertionError:
+                return original(input_, tp_group, async_op=async_op)
+            if not args.is_scaling_mode or args.fake_tp == 1:
+                return original(input_, tp_group, async_op=async_op)
+            return operation(input_), None
+
+        collective._scaling_sequence_parallel = True
+        return collective
+
+    operations = {
+        "gather_along_first_dim": mappings._gather_along_first_dim,
+        "reduce_scatter_along_first_dim": mappings._reduce_scatter_along_first_dim,
+    }
+    modules = {
+        "base": ("gather_along_first_dim",),
+        "linear": tuple(operations),
+        "layernorm_linear": tuple(operations),
+    }
+    for module_name, operation_names in modules.items():
+        module = importlib.import_module("transformer_engine.pytorch.module." + module_name)
+        for operation_name in operation_names:
+            original = getattr(module, operation_name)
+            if not getattr(original, "_scaling_sequence_parallel", False):
+                setattr(module, operation_name, intercept(original, operations[operation_name]))
+
 
 def _get_extra_fk_kwargs(config: TransformerConfig):
     extra_fake_kwargs = {
@@ -143,6 +182,7 @@ class TELinear(te.pytorch.Linear):
         # or determined by their own logic that should be aware of scaling_mode implicitly
         # via parallel_state.
         if self.config.is_scaling_mode:
+            _install_scaling_te_sequence_parallel()
             actual_tp_group = None
             # Keep TE kernel partitioning tied to real world-size in scaling mode.
             # Fake TP is used for trace semantics rather than true TE tensor partitioning.
@@ -263,6 +303,7 @@ class TELayerNormColumnParallelLinear(te.pytorch.LayerNormLinear):
 
 
         if self.config.is_scaling_mode:
+            _install_scaling_te_sequence_parallel()
             actual_tp_group = None
             # Keep TE kernel partitioning tied to real world-size in scaling mode.
             actual_tp_size = self.config.tensor_model_parallel_size

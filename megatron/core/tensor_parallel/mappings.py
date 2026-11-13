@@ -190,6 +190,7 @@ def _reduce_scatter_along_last_dim(input_, func=None):
     return output
 
 
+@CMD.get_trace_decorator(attrs={"input_": ["shape", "dtype"]}, group_type="tp", comm_func="allgather")
 def _gather_along_first_dim(input_):
     """Gather tensors and concatinate along the first dimension."""
 

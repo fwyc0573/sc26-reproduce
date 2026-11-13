@@ -33,9 +33,10 @@
 ## Current State
 
 - **completed — P1/P2/P5a:** baseline, accepted scope/resources/criteria and pinned-target compatibility map are recorded.
-- **in-progress — P3/P4:** this worktree isolates corrections from the primary branch's running48-capture Dense baseline. Replay exclusion passed the complete Dense rank0 regression; GPU-active total/F/B/optimizer errors are below0.3% in that window, while ordinary CMD elapsed gaps remain. Qwen fixed-routing gather is corrected. Actual-gradient observation proved the nonzero-TP uninitialized mask yields sum0 -> lossNaN ->44/56nonfinite main_grads ->native rejection. The shared dataset-batch correction passed23CPUchecks and TP2rank1/rank7 each15complete GPUsteps with the native guard; matched-native work/routing/state and timing remain unqualified.
-- **Primary baseline:** exp-1113-093713-924416 remainsRunning on node0301;10/48captures and4/24exports complete. Launcher63909 and conditional simulator launcher22631 remain live. Source is frozen. Completed native Dense measurements and inputs are retained; do not rerun them.
-- **pending — P5b/P6B/P6A/P7:** migration, Qwen complete accuracy, overlap qualification and Bfullfake remain; Aresources/accuracy and final skill/archive follow B. Isolated code and task records must merge after the primary measurement stops reading source.
+- **completed isolated P4 TE capability:** logical TP2 QKV/projection layouts match native; the physical-singleton RoPE special case is removed. CPU64checks pass; exp-1113-134352-078567 passes rank0/rank7 each15complete8F/8B/1finalization/1successfulfiniteoptimizer steps and all20measuredrank-step communication metadata checks. Platform/replicaSucceeded,node0018,exit0/restart0,sourcehashesmatch,launcher99399exit0. The verified correction5f85df2 is integrated with auditda56655; merged CPU64checks passed3.27s. Native-equivalent values and timing remain unqualified.
+- **completed P3 observation:** Qwen original16-rank audit exp-1113-132342-831565 Succeeded; all16functional fits pass. Selected work evidence committed asda56655 in replay. Raw24MBreport remains cloud. Replay now consolidates the verified TE correction and original audit; no live job reads this source.
+- **in-progress P3 Dense:** exp-1113-093713-924416 remains Running on0301; launchers63909/22631 preserved. Independent rank0 forward query observes approximately70ms gaps in both native and fake CMD-off profiles, with1360activities per step and no interior synchronization APIs. This rejects internal sub-op synchronization as the scoped explanation; CPU/observer causes and full-matrix accuracy remain pending. Only Dense uses1H800 now, within8.
+- **pending — P5b/P6B/P6A/P7:** corrected whole-case identity/timing, migration,overlap,Bfullfake,Aresources/accuracy and finalskill/archive. TE correction/records and original audit are consolidated in replay; final consolidation waits until Dense capture releases its source.
 
 ## Actions and Evidence
 
@@ -1352,3 +1353,234 @@ P3 TE hypothesis test,2026-11-13: all-rank audit exp-1113-132342-831565 remainsS
 P3/P4 TE cause observed,2026-11-13: isolated2GPU exp-1113-132624-304478Succeeded on0401. NativeQKV256rows versus fake128 despite identical1536x1024weights; projectioninputs256vs128; finaloutputboth128. All outputsfinite and native/fakeprocessesreturn0. InstalledTEbase/linear/layernorm_linear source bytes match fixed5b90b7f. This confirms an intermediate-work mismatch, not a measured full-model error. Existing audit exp-1113-132342-831565 remainsRunning on0162 with first3expert-replica ranks observed; its source must now stay frozen. Dense11/48captures,5/24exports,source/launchersunchanged. Next code correction must use another isolated checkout or wait for this audit to finish; no live measurement source mutation.
 
 P3 Qwen original all-rank observation completed,2026-11-13: exp-1113-132342-831565Succeeded,node0162,exit0/restart0;launcher84344exit0. All16case/ranksreturn0/functional_fit_pass,each2complete8F/8B/1finalization/1finite successfuloptimizer steps;552leafcalls/48MoErecords/3BF16groups perstep. Sourcehashesmatch406a82c. Selectedsummarycommittedseparately;full24MBcloudreportretainedwithSHA256reference,notstaged. Nativeidentity/timingremainunqualified. Auditnolongersreadscode;mergeTEafteritsfullregressionisverified. Densefrozencodeandlauncherspreserved.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与worktree已记录。 |
+| P2 | PASS | 固定target、8GPU、协议、阈值和顺序保持。 |
+| P3 | TODO | Dense11/48；Qwen前7rank实际audit，完整身份尚未通过。 |
+| P4 | TODO | Mask已通过15-step；TE中间工作量偏差已实测，修正待GPU验证。 |
+| P5a | PASS | Fixed-target mapping完成。 |
+| P5b | TODO | P3/P4完成后迁移。 |
+| P6B | TODO | 完整精度、overlap及fullfake待验收。 |
+| P6A | TODO | B后确定资源并验证全尺寸。 |
+| P7 | TODO | Skill与English archive待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 152744c至406a82c的TE诊断及当前修正准备｜**当前前沿：** P3/P4 Dense/Qwen工作身份与TE修正。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 模块audit和两卡probe直接回答无法从配置推断的必需shape问题，已产出原因结论。 |
+| D2 细节反复重试 | CLEAR | Mask一次修正通过；TE按预先预测实际测得256vs128，尚无反复交换修补。 |
+| D3 支线问题修补 | CLEAR | TE中间shape不匹配阻塞P3/Qwen验收，归属P4。 |
+| D4 可并行任务停滞 | CLEAR | Dense和Qwen audit并行；TE修正另开worktree避开冻结源码，资源不超过8。 |
+| D5 超范围镀金 | CLEAR | 无新core接口、trace格式、缩放或其他模型功能。 |
+| D6 分析空转 | CLEAR | 新实测形成明确shape失败和code修正，不继续空泛检查TE版本字符串。 |
+| D7 路线违背 | CLEAR | B先A后、固定target、粗粒度compute及两个冻结源保持。 |
+
+**文档检查：** S5：继承记录尚未说明第三worktree角色及合并条件；plan/currentstate已更新。S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新职责与合并条件后继续。
+
+**文档更新（先执行）：**
+1. plan.md Dependencies与progress.md Current State：明确第三worktree只修已测TE原因、保留两个源并逐层合并（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. TE修正CPU和两卡对照 → 完成标志：native/fake QKV与projection中间/最终shape一致，native调用保持、接口兼容。
+2. 修正后完整Qwen F/B与通信metadata → 完成标志：5warmup/10measured完整步、原生guard通过、新增allgather/reduce-scatter记录实际存在；不能冒充native身份或精度。
+3. 并行保留原Dense矩阵 ‖ Qwen16-rank audit；两者完成后合并各自源码和task记录，继续严格native work/timing与迁移。
+
+## 4. 最值得关注的 3 点
+
+1. Native256vsfake128明确说明中间工作量不同，不能由最终shape或参数shape推断identity。
+2. TE修正复用现有fake mapping；remote实际值、optimizer和5%/10%仍必须另行验证。
+3. 两个原作业源保持，迁移和最终交付未完成。
+
+P4 TE boundary correction verified,2026-11-13: exp-1113-133421-277371 nativeTP2ranks0/1 andfakeTP2rank0 allreturn0/alloutputsfinite;QKV256x1x1536andprojectioninput256x1x1024match. Allfourlayoutcomparisonstrue. Platform/replicaSucceeded,node0401,exit0/restart0,creator/localNFS/imagecorrect;launcher16741exit0andrecordedsourcehashesmatch. FinalCPU56checksPASS2.75s. Next complete-steptraceonregression selectsrank0/rank7,5warmup/10measured/8microbatchesusingexistingfitrunnerandtaskownedDO_TRACETrueinput;dryrunPASS. Dense andoriginalQwenauditkeepfrozencode;noidentity/timingpassclaimed.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 和隔离 worktrees 已记录。 |
+| P2 | PASS | 固定 target、8 GPU、协议、阈值与 B 后 A 保持。 |
+| P3 | TODO | Dense 正式矩阵持续；Qwen 原始 audit 15/16，严格 native 身份待验证。 |
+| P4 | TODO | TE 边界修正通过；完整 F/B 与通信 metadata 正在回归，CMD gap 未完成。 |
+| P5a | PASS | Fixed-target mapping 已完成。 |
+| P5b | TODO | 原版本 RCA 后迁移。 |
+| P6B | TODO | 全矩阵精度、overlap 与 full fake 待验收。 |
+| P6A | TODO | B 后确定资源并验证全尺寸。 |
+| P7 | TODO | Experience-based skill 与 English archive 待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** TE 修正准备至 exp-1113-133421-277371 边界通过｜**当前前沿：** P3/P4 Dense 原矩阵、Qwen 工作身份与 TE 完整回归。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 复用已有 fit runner 和 DO_TRACE 输入，新增 probe 只回答中间工作量问题。 |
+| D2 细节反复重试 | CLEAR | TE 假设预测 256vs128，单次因果修正后 256vs256；完整回归尚无失败。 |
+| D3 支线问题修补 | CLEAR | TE 工作量偏差直接阻塞 Qwen compute 验收，归属 P4。 |
+| D4 可并行任务停滞 | CLEAR | Dense、原始 audit 和修正回归并行；8-GPU native 与当前分配冲突。 |
+| D5 超范围镀金 | CLEAR | 无 core schema、任意缩放、新 remote-value fallback 或额外模型功能。 |
+| D6 分析空转 | CLEAR | 已实测原因转为 GPU 边界通过，继续实际完整 F/B。 |
+| D7 路线违背 | CLEAR | 固定版本、粗粒度 compute、8 GPU、B 后 A 与冻结源码均保持。 |
+
+**文档检查：** S5：Current State 仍写边界待验证，已更新为通过及新回归状态。S1–S4/S6 无明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新陈旧进度后继续。
+
+**文档更新（先执行）：**
+1. progress.md Current State 与 TE 报告：补充边界/终态证据、15-step 回归与身份限制（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 完整 Qwen TE 回归 → 完成标志：两个 ranks 各15完整步、8F/8B/1finalization/1成功且有限的 optimizer、新增 gather/reduce-scatter metadata 实际存在；提交验证的修正。
+2. 并行：保留 Dense 矩阵 ‖ 收尾原始16-rank audit；原 audit 释放源码后合并 TE 与 replay 的代码和 task records。
+3. 继续普通 CMD gap RCA 和严格 native 工作身份；当前 GPU 作业释放后执行8-GPU Qwen reference。
+
+## 4. 最值得关注的 3 点
+
+1. TE 中间 token 工作量已由缺失一半修正到 native 相同布局，完整 backward 尚未通过。
+2. 现有 fake remote values、optimizer identity 与5%/10%仍未验收。
+3. 迁移、overlap、A 和最终 skill 都保持未完成，不能由此次边界通过代替。
+
+P4 TE full-forward failure,2026-11-13: exp-1113-133727-836985 rank0 fails before backward at fusedRoPE because QKV256rows andfreqs128rows. ActualRoPEmethod usesphysicalTP1 instead ofconfigTP2 despite128-rowlocalpartition. Regression4fakeTP2/8casesfailsbeforefix;nativeTP2/TP1pass. Removedthephysical-singletonspecialcase;64affectedCPUchecksPASS2.98s. Same15-steptraceonregressionpreparing1113bpaths,guardpreserved. This is the next observed mismatch in the existing sequence-parallel correction; noidentity/timingpass. OriginalQwenaudit16/16completed andplatformSucceeded;raw24MBJSONremainscloud,selectedsummarywillbecommitted.
+
+P4 launcher preflight correction,2026-11-13: copied1113bretry retained1113asubmissionreportfilename. ExclusivecreationrefusedtheoverwritebeforeanyRJobwascreated;originalfailureevidencepreserved. Updatedonlythenewsubmissionfilename,andverifiednewreport/cache/outputpathsare1113b. NoGPUretryortrainingoccurredinthisfailedlauncherattempt. ActiveallocationDense1;newfitrequests1,total2.
+
+P3/P4 Dense forward-gap hypothesis test,2026-11-13: existing completed rank0/repetition0 profiles queried with process-bound launch correlations. Native forward_step active20.6089585ms/span90.3115290ms; fakeCMDoff active20.6435250/span92.3550175ms; originalCMDon active20.6285705/span97.8290440ms; correctedCMDon active20.6723790/span93.2551675ms. All40ranges/mode and1360activities/step; no interiorEvent/synchronization API calls. Roughly70ms gaps persist in native/fakeCMDoff, ruling out internal sub-op synchronization as the sole scoped cause. CPU/observer attribution remains inference because CPU sampling is disabled. Fullmatrix/5%/10%stillpending. Reporttest_report_2026-11-13_dense_forward_gap.md,selectedJSONandread-onlyqueryretained;discardedunqualifiedbare-correlationnativequerybeforearchival.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 与 worktrees 已记录。 |
+| P2 | PASS | 固定 target、协议、阈值、8 GPU 与 B 后 A 保持。 |
+| P3 | TODO | Qwen audit16/16 完成；Dense 矩阵、严格 native 身份与精度待完成。 |
+| P4 | TODO | TE 边界通过，RoPE 已定位并通过 CPU 回归；完整 GPU 回归初始化中。 |
+| P5a | PASS | Pinned-target mapping 已完成。 |
+| P5b | TODO | P3/P4 完成后迁移。 |
+| P6B | TODO | 精度、overlap 和 full fake 待验收。 |
+| P6A | TODO | B 后确定资源和全尺寸精度。 |
+| P7 | TODO | Migration skill 与 English archive 待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** TE 边界通过至 Qwen 原始 audit 归档、RoPE 回归和 Dense gap 对照｜**当前前沿：** P3/P4 完整工作与时间语义。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 复用 fit；只读 gap query 检查已有 profile，已回答必要同步假设。 |
+| D2 细节反复重试 | CLEAR | 完整 forward 的 RoPE 异常对应实际方法4个失败检查，单次移除错误特例后通过64项。 |
+| D3 支线问题修补 | CLEAR | RoPE 阻止必需 Qwen forward；gap 直接对应用户 compute 偏差问题。 |
+| D4 可并行任务停滞 | CLEAR | Dense 与 TE 回归并行，原 audit 已归档；8-GPU native 与当前2卡总额冲突。 |
+| D5 超范围镀金 | CLEAR | 未增加 data format、core interface、任意缩放或新 remote 值替代。 |
+| D6 分析空转 | CLEAR | 两个观察形成可排除的同步解释与 RoPE 代码修正。 |
+| D7 路线违背 | CLEAR | 原始 Dense 源、阈值、固定版本和 B 后 A 都保持。 |
+
+**文档检查：** S5：Current State 仍保留已结束 audit 和第一轮 TE 状态，已修正。S1–S4/S6 无明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新实际状态后继续。
+
+**文档更新（先执行）：**
+1. progress.md 与 TE/gap 报告：补充 audit 归档、RoPE 原始失败/回归和 gap 限制（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 核对 TE 回归 → 完成标志：两个 ranks 各15步、8F/8B/1finalization/1成功且有限 optimizer，实测 gather/reduce-scatter metadata；提交代码和证据。
+2. 原 audit 源已释放后合并 TE/replay 的代码与 task records；Dense capture 源释放前不合入原矩阵 branch。
+3. 并行保留 Dense 原矩阵及自动模拟；利用已完成 profiles 继续 CPU/observer gap RCA，不把 span-active 差异直接标为 timing bug。
+
+## 4. 最值得关注的 3 点
+
+1. RoPE 特例与 logical sequence partition 冲突已用实际方法复现，完整 GPU 回归还在初始化。
+2. Dense native 和 CMD-off fake 都存在约70ms forward 活动间隔；逐 op 同步解释已不成立。
+3. Qwen audit 已归档且只证明功能观察；严格身份、全矩阵5%/10%、迁移、overlap 和 A 均待验收。
+
+P4 TE/RoPE correction verified,2026-11-13: exp-1113-134352-078567Succeeded,node0018,exit0/restart0,launcher99399exit0;personalcreator/currentNFS/imageandallsourcehashesmatch. Bothrank0/rank7run15complete8F/8B/1finalization/1successfulfiniteoptimizersteps. Every20measuredrank-stepcontainsBF16TPgathersandreduce-scatterswithcorrectshape/group/comm_func/duration0;expectedTEcounts48F-gather/96B-gather/48F-RS/48B-RS. Totalgathersrank0=200including8embeddingbackward,rank7=192;RSboth240. Guardretained. Full11MBreportcloud;selectedsummaryandsubmissionretained. Thiscompletestheisolatedcapabilityregression;strictnativeidentityandtimingpending. Code/sourceandtaskrecordswillbecommittedthenmergedintoreplay,whoseoriginalauditfinished.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 和 worktrees 已记录。 |
+| P2 | PASS | 固定 target、资源、协议和阈值保持。 |
+| P3 | TODO | Qwen 原 audit16/16 与 Dense gap 观察完成；正式矩阵和严格身份待完成。 |
+| P4 | TODO | TE/RoPE 能力回归通过，其他计时/身份原因仍待完成。 |
+| P5a | PASS | Target mapping 已完成。 |
+| P5b | TODO | P3/P4 后迁移。 |
+| P6B | TODO | 全矩阵精度、overlap 和 full fake 待验收。 |
+| P6A | TODO | B 后全尺寸精度。 |
+| P7 | TODO | Skill 和 English archive 待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** RoPE 修正至完整15-step GPU 回归通过｜**当前前沿：** P4 提交/合并，P3/P4 完整身份与计时。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 已有 runner 验证实际 F/B 和 metadata，完成后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 唯一全 forward 失败由实际 RoPE 方法复现，修正后原场景通过。 |
+| D3 支线问题修补 | CLEAR | TE/RoPE 直接阻塞所需 Qwen 工作量。 |
+| D4 可并行任务停滞 | CLEAR | Dense 持续，Qwen audit 与 TE 已完成，下一步合并已释放源码。 |
+| D5 超范围镀金 | CLEAR | 复用 mappings 和 metadata schema，保留 guard，无缩放/新 remote fallback。 |
+| D6 分析空转 | CLEAR | 当前窗口产出实际64CPU及两个rank各15步通过。 |
+| D7 路线违背 | CLEAR | 原矩阵源码、8GPU、固定版本、B 后 A 和粗粒度 compute 保持。 |
+
+**文档检查：** S5：Current State 的 GPU 初始化状态已更新为通过。S1–S4/S6 无明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：更新实际完成状态后继续。
+
+**文档更新（先执行）：**
+1. progress.md 与 TE 报告：补齐最终 F/B、metadata、source/terminal 证据和严格身份限制（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 提交 TE/RoPE 修正及证据，合并到 replay branch → 完成标志：两个 worktrees 的代码和 task records 保留，受影响64项复核通过。
+2. 保留 Dense 原始矩阵与自动模拟；最终合并等待捕获释放原源码。
+3. 按现有严格身份协议推进 Qwen 与计时 RCA；8-GPU reference 等 task 其他 GPU 释放，迁移保留后续依赖。
+
+## 4. 最值得关注的 3 点
+
+1. 中间工作量、RoPE、完整 backward 和新增 metadata 已验证；native remote/state identity 未通过。
+2. Dense 普通 CMD gap 与全矩阵5%/10%仍未验收。
+3. 固定 target 迁移、overlap、B full fake、A 和最终 skill 仍在范围内且未完成。
+
+
+P4 integration,2026-11-13: merged verified TE branch5f85df2 into replay after originalauditda56655completed. Onlyprogress.mdappendicesconflicted;preservedbothoriginalauditandTE/RoPE/gaprecordswithoutbehaviorchanges. Denseprimary5664818sourceand63909/22631launchersremainunchanged. MergeCPU/grammarverificationinprogress;fullnativeidentity/timingandfinalbranchconsolidationremainpending.
+
+P4 merge verification,2026-11-13:64affectedCPUchecksPASS3.27s,Python3.9ASTanddiffchecksPASS. BothauditandTErecordsretained,onlydocumentationappendconflictresolved. ReadytofinishlocalmergewithoutchangingDenseprimarysource.
