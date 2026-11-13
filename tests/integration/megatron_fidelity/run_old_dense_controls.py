@@ -47,6 +47,8 @@ def main():
     parser.add_argument("--measured-steps", type=int, default=1)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--strict-reductions", action="store_true")
+    parser.add_argument("--ranks", nargs="+", type=int, choices=range(4), default=tuple(range(4)),
+                        help="Logical Dense ranks to capture; defaults to all four ranks.")
     parser.add_argument("--modes", nargs="+", choices=("off", "on", "nvtx", "on_nvtx"),
                         default=("off", "on", "nvtx"))
     options = parser.parse_args()
@@ -54,6 +56,8 @@ def main():
         parser.error("warmup, measured and repetition counts must be positive")
     if options.strict_reductions and options.native_replay_source is None:
         parser.error("--strict-reductions requires --native-replay-source")
+    if len(set(options.ranks)) != len(options.ranks):
+        parser.error("--ranks must not contain duplicate ranks")
     cloud = options.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     if options.native_replay_source is not None:
@@ -81,7 +85,7 @@ def main():
                        "--scaling-strict-grad-replay"])
     commands = []
     for repetition in range(options.repetitions):
-        for rank in range(4):
+        for rank in options.ranks:
             for mode in options.modes:
                 tag = (f"repetition{repetition}_" if options.repetitions > 1 else "") + "rank" + str(rank) + "_" + mode
                 command = list(common)

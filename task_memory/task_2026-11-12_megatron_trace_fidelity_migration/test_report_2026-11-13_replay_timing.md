@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Prepared a complete rank0 GPT regression using the existing capture runner and formal5/10 window. |
 | 2026-11-13 | Recorded the failing regression, isolated timer correction, 43 CPU checks and real H800 CUDA-event validation. |
 
 ## Reason and scope
@@ -59,3 +60,10 @@ The probe executes GPU work before, during and after a marked replay scope, with
 - Marked replay is excluded from recorded CMD duration; replay execution still happens and may influence GPU state or wall time. Its I/O has not been accelerated by this change.
 - Existing first-rank fake/native activity agreement does not replace the remaining ranks, repetitions, on+NVTX control or overlap tests.
 - Keep the running baseline source fixed. After all original captures finish, consolidate the isolated fix and rerun the affected complete-step comparison before claiming corrected model accuracy. Migration, full fake regressions and A remain unfinished.
+
+
+## Complete GPT step regression preparation
+
+The existing `run_old_dense_controls.py` now accepts `--ranks` to select affected logical ranks. The default remains all four. `/usr/bin/python3`3.10.6 executed its actual dry-run interface: default three-repetition/four-mode matrix remains72commands; `--ranks 0 --repetitions 1 --modes on on_nvtx` produces exactly `rank0_on`, `rank0_on_nvtx`, and `rank0_on_nvtx_export`. Both captures retain15train iterations with5warmup/10measured, strict native reductions, original TP1/PP2/DP2 dimensions and initial loss scale128. Duplicate rank0 arguments exit2 with the explicit parser error. Python3.9AST parsing and `git diff --check` pass.
+
+Exact selected dry-run JSON: `/data/ycfeng/tmp/megatron-corrected-dry-run.json`. These checks verify command construction only. GPU strict-work and timing comparisons remain pending.

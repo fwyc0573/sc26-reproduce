@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Prepared isolated full-step corrected rank0 controls with unchanged formal windows; kept the primary measurement source frozen. |
 | 2026-11-13 | Verified isolated replay timing correction with 43 CPU cases and a real H800 event comparison; merging remains pending the live baseline. |
 | 2026-11-13 | Qualified the second formal capture and recorded raw event totals with experimental replay contamination; kept both existing launchers. |
 | 2026-11-13 | Verified the per-sample simulator comparator, prepared Qwen commands and resumed existing fake-job monitoring. |
@@ -1154,3 +1155,10 @@ Next actions at this pause:
 1. Replay排除方法的真实CUDA误差0.035552ms；没有缩放模型耗时。
 2. 基线源码未改动；隔离branch尚须合并并复测完整模型。
 3. 正常launch gap、完整矩阵、迁移和A仍待完成。
+
+
+Isolated continuation, 2026-11-13:
+- Primary branch now records first-rank on+NVTX results at451c4e2: all measured GPU activities qualify and phase errors are below0.12%; full matrix remains4/48captures and2/24exports.
+- Hypothesis for the corrected full GPT run: removing explicit replay ranges eliminates the approximately59-second dp_allreduce event while preserving exact native collective operands/norms. Forward/backward event-minus-active gaps may remain; this correction is not expected to remove ordinary launch gaps.
+- Added --ranks to the existing run_old_dense_controls.py, retaining all four ranks by default. This lets the demonstrated rank0 cause be tested without repeating unrelated controls. CPU dry-run PASS: default72commands unchanged; rank0/on+on_nvtx yields2captures/1export; all model arguments and5warmup/10measured remain fixed; duplicate ranks rejected; Python3.9AST passes. Evidence command output is retained in test_report_2026-11-13_replay_timing.md.
+- Prepare1H800/32CPU/256GB corrected rank0 run from this isolated worktree. Total task allocation becomes2H800, within8. Verify it is on a different node from the running baseline before model measurement. Baseline remains frozen; no existing launcher is stopped or duplicated. This is an affected-case regression, not the three-repetition full-matrix acceptance.
