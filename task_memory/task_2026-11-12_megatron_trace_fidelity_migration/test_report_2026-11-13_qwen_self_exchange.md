@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded worker89-check PASS and live all-rank/CPU-stage status; CUDA diagnosis remains pending. |
 | 2026-11-13 | Recorded actual autograd red/green checks and prepared all-rank CUDA work verification. |
 
 ## Cause and Scope
@@ -28,7 +29,7 @@ Before: **FAIL**,11failed/3passed in2.85s. After: **PASS**,14passed in2.62s. Exa
 
 Affected command adds `test_scaling_rng.py`, `test_scaling_column_parallel_linear.py`, `test_scaling_tp_batch.py`, `test_scaling_vocab_padding.py`, `test_te_sequence_parallel_interception.py`, and `test_fixed_routing_sequence_parallel.py` under their previously recorded test directories: **PASS**,80passed in6.38s. Exact combined log: `/data/ycfeng/tmp/megatron-qwen-all-to-all-affected-1113b.log`.
 
-Updated the three existing `test_mappings_moe_api.py` all-to-all cases to use valid self counts and actual sender/receiver placement. The earlier first case had inconsistent self send1/receive2, which no real collective can execute. Its old whole-input-copy expectations also did not match the current zero/identity code. Native CPU-input fixture now allocates its output on CPU. These existing API checks still require the old worker's complete imported runtime; they are scheduled before the CUDA audit rather than marked CPU-host passes.
+Updated the three existing `test_mappings_moe_api.py` all-to-all cases to use valid self counts and actual sender/receiver placement. The earlier first case had inconsistent self send1/receive2, which no real collective can execute. Its old whole-input-copy expectations also did not match the current zero/identity code. Native CPU-input fixture now allocates its output on CPU. These existing API checks were subsequently executed in the old worker's complete imported runtime together with the affected checks: **PASS**,89passed/1warning in9.78s. This is worker regression validation; actual case/rank audits remain a separate check.
 
 Python3.9 AST and `git diff --check`: **PASS**.
 
@@ -41,3 +42,9 @@ CPU dry-run executes all eight child command builders and validates all16actual 
 Planned resources: eight H800 total, one local-source codesign RJob,64CPU/512GB, company image digest b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4. The previous audit and native reference have terminated. Reuse the qualified CPython3.9 dataset helper and image interpreter; no worker dependency installation or CPU preparation queue.
 
 CUDA acceptance for this correction: exact expected case/rank identities, every15complete8F/8Bstep, finite successful optimizers, native-equivalent layouts/initial parameters where matched, and observed self contributions/nonzero expert work. Remaining remote operands, rank7 batch mismatch and complete numerical equality must be recorded rather than treated as a pass. Predicted/actual compute, absolute-ms and relative errors are not available from this work audit. Full5%compute/10%step,three repetitions,migration,overlap andA remain pending.
+
+## Worker Execution Status
+
+At2026-11-13T10:00:51Z(18:00:51HKT), personal Python API confirms `exp-1113-174002-141817` Running on `gpu-h800-0320.host.platform.shaipower.com`, container started09:54:05Z/restart0, creator `i-fengyicheng`, current-local NFS `100.96.128.195` and approved image digest. Selected logs report89passed/1warning in9.78s. Exact command: `timeout 60s bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-self-and-pipeline-status-1113b.py`. Selected live snapshot: `qwen_self_and_pipeline_platform_1113c.json`. No terminal success or complete16case/rank claim follows from this snapshot.
+
+CPU-only staging `exp-1113-175244-157518` has the same creator/NFS/image configuration; actual node0174 is assigned but container remains ContainerCreating. No READY or content-validation pass yet. Keep both existing launchers alive; no duplicate submission.
