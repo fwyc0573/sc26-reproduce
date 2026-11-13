@@ -3583,3 +3583,62 @@ P4 native reduction capture milestone,2026-11-13: exp-1113-220245-701836/owner54
 1. Native64reductionrecords已经完成；CPUpeer验证仍未完成，不重复native提交。
 2. DP4的FP32求和顺序尚未验证；output只有identity，不能假设CPU相加可重现NCCL。
 3. 正式timing、migration、B/A和experience skill都仍未完成。
+
+
+P4 CPU reduction qualification in-progress,2026-11-13: inspect_qwen_reduction_inputs.py direct CPU arithmetic checkPASS for all15distinct4-member binary trees; --dry-run personal launcherPASS. Submitted only exp-1113-221254-336882/owner78907,0GPU/8CPU/32GB/codesign/fixedcompanyimage/currentlocalNFS,5files frozen. Expected64payloads and28peer groups; validate metadata/input identities/finiteness and existingstrictDP2replay, then test15globalDP4FP32trees againstactualnativeoutputidentities. RJobStarting/node0285/eventsPulling as of14:16:47Z; no businesserror orduplicate submission. A targeted inspection first failed with AttributeError(Response.splitlines); use returnedHTTPResponse.raise_for_status()/text, correctedreadonlyqueryPASS. This inspection failure did not fail or stop the worker.
+
+P4 readonly native metadata/protocol observation: rank0step0ordinals0/1/2/3 are denseDP[0,1,2,3]/expert-replicaDP[0,2]/MP[0,4]/MP[0,4], allSUM; buffer counts82,130,432 and150,994,944 FP32. Exact personal-cloud manifest read and existingnativeNsightSQLite query show RING_LL float all-reduce kernels. A candidate NVIDIA v2.18.1-1 runRing source was downloaded to /data/ycfeng/tmp/nccl-v2.18.1-1-all_reduce.h for interpretation; actualinstalledNCCLversion/parameters remainunqualified. The source distributes differentringchunk indices, so no single global additiontree is assumed. ActualCPUresults still decide the next route.
+
+
+P4 CPU reduction qualification completed,2026-11-13: exp-1113-221254-336882/launcher78907 exit0, Succeeded/container0/restart0, fixed image/current local NFS/creator verified. All5 hashes verified and released. All64 payloads and28peer groups pass metadata, identities, shape/dtype and finiteness;14,920,153,856 bytes. All24 two-member groups reconstruct exactly for both members. All4 denseDP4 reductions fail each of15 distinct whole-buffer addition trees. All64 native/fake logical memberships independently match the existing generator. See test_report_2026-11-13_qwen_reduction_inputs.md and READY/group evidence. Actual reduced tensors are missing; capture them as an oracle for chunk arithmetic next. No fake-state, F/B timer-bias or formal timing pass is claimed.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline及worktrees已记录。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU和5%/10%保持。 |
+| P3 | TODO | 正式timing和profilerperturbation待完成。 |
+| P4 | TODO | Native64payloads和DP2重构已通过；DP4和完整fake state待验。 |
+| P5a | PASS | Compatibilitymapping已有记录。 |
+| P5b | TODO | 迁移尚未开始。 |
+| P6B | TODO | Accuracy、overlap及fullfake待验。 |
+| P6A | TODO | B后资源和fullmodelaccuracy待确定。 |
+| P7 | TODO | Skills、archive和consolidation未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** cbdb9e8至CPUqualification1113y终态消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Inspector只验证当前64实际operands；完成后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 预记录的global addition-tree假设被实际数据排除，DP2原因已收窄。 |
+| D3 支线问题修补 | CLEAR | HTTPResponse读取修正只恢复同一job的只读观察。 |
+| D4 可并行任务停滞 | CLEAR | 全部fake依赖实际READY；Denseformalcommands已准备，后续DP4取证占用同一8GPU预算。 |
+| D5 超范围镀金 | CLEAR | 没有core接口、验收或模型scope扩展。 |
+| D6 分析空转 | CLEAR | Native64payloads和24实际DP2重构形成交付，DP4四组结果已决定下一步。 |
+| D7 路线违背 | CLEAR | 保留strict、CPUbeforeGPU、coarseops和B-before-A。 |
+
+**文档检查：** S1–S6未发现明显缺陷；P4已有DP/state证据及后续诊断归属。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：补抓真实reduced tensors及runtime信息 → 完成标志：原inputs保持exact，actualoutput可用作块级算术oracle。
+2. P4：根据证据重构DP4，并验证所有ranks和非零LR后续state → 完成标志：actuallocal/peer计算结果exact，不复制reducedresult。
+3. P3/P4：formal5/10/3及profilerperturbation，然后migration、B、A和skills。
+
+## 4. 最值得关注的 3 点
+
+1. Native64inputs和全部逻辑groups已通过；24个DP2 reductions全部exact。
+2. 4个DP4 outputs均不匹配15种global addition trees；必须补充块级证据，不能猜求和顺序。
+3. 这是state prerequisite；正式timing、migration/B/A和skills仍未完成。

@@ -1,0 +1,1752 @@
+{
+  "scope": "Read-only native collective membership and identity selection; tensor payloads not validated here.",
+  "ranks": [
+    {
+      "rank": 0,
+      "step": 0,
+      "manifest_sha256": "0c769d456b71c9f40537dad9f387184fc1c14cf4b38a624012c2bdfdb7f9545f",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "79ed141624617b2d6501a3f0904bc540adae5b8631ee51ef4d622cb4a731f954",
+            "raw_sha256": "79ed141624617b2d6501a3f0904bc540adae5b8631ee51ef4d622cb4a731f954"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646",
+            "raw_sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "218044886606541d168d5ce88d34a5453809fafb186b16cedb87f102b40e895e",
+            "raw_sha256": "218044886606541d168d5ce88d34a5453809fafb186b16cedb87f102b40e895e"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b",
+            "raw_sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+            "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043",
+            "raw_sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+            "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "step": 1,
+      "manifest_sha256": "327b5034670f4bf921f54bc0096b25467d0412b1cca534f5a146cee7cd13a0c5",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "25957b65d1e010b078b23bd7861cfe10f7a7af810945f6386c60ff915f371194",
+            "raw_sha256": "25957b65d1e010b078b23bd7861cfe10f7a7af810945f6386c60ff915f371194"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799",
+            "raw_sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "2299d3314c79e9d06bb9e557896368acc2ad07eea5e7f795e508f53cb4fed034",
+            "raw_sha256": "2299d3314c79e9d06bb9e557896368acc2ad07eea5e7f795e508f53cb4fed034"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f",
+            "raw_sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+            "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0",
+            "raw_sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+            "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "manifest_sha256": "98f91948a66faa327877f3e5221b11e0000fd458561efee70d17d9fe4d79dd29",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "10827720a48608fbb1ebe0c629cda92f4e34e1311b7207feef8eb3f3edb9013a",
+            "raw_sha256": "10827720a48608fbb1ebe0c629cda92f4e34e1311b7207feef8eb3f3edb9013a"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646",
+            "raw_sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "661219e84d0495bc19b62b26d8d5b42eb173a7db6efdcdb38f8d1c313d1a90d4",
+            "raw_sha256": "661219e84d0495bc19b62b26d8d5b42eb173a7db6efdcdb38f8d1c313d1a90d4"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9",
+            "raw_sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+            "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2",
+            "raw_sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+            "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "step": 1,
+      "manifest_sha256": "07c6c914081da92ab10b75e9d36ac6845805a38706b22bf1d5f97c033462fd10",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "688c58863f720d152a829ca949f77aed5f595c9c8fc3ac6d056637f3f1ebe905",
+            "raw_sha256": "688c58863f720d152a829ca949f77aed5f595c9c8fc3ac6d056637f3f1ebe905"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799",
+            "raw_sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "59056993291640d23163220860b4a38e3329106d7a76dbc38c2af014c76ec9f7",
+            "raw_sha256": "59056993291640d23163220860b4a38e3329106d7a76dbc38c2af014c76ec9f7"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f",
+            "raw_sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+            "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda",
+            "raw_sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+            "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "manifest_sha256": "27ef87ce9d1b85f55b06219a9ea20bdb9ec99a0a44dae1b948f31b36a516c7f6",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6ea5226d04c6e88ea605f79c26ac7f797cd905e9c1646fdec54012d93508f17b",
+            "raw_sha256": "6ea5226d04c6e88ea605f79c26ac7f797cd905e9c1646fdec54012d93508f17b"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646",
+            "raw_sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bb77c3fa53941208c8cd015bd1061cf7306abc951170c033002ecd3734080460",
+            "raw_sha256": "bb77c3fa53941208c8cd015bd1061cf7306abc951170c033002ecd3734080460"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b",
+            "raw_sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+            "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043",
+            "raw_sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+            "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "step": 1,
+      "manifest_sha256": "c9a10fcb67642c1dbc943d773a0616c802e5c0077ffc639524670c479db907c7",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "fd623040b6d8e698b49958a16cc8c409ef4b4a93ae684115dc57b13e21daccdf",
+            "raw_sha256": "fd623040b6d8e698b49958a16cc8c409ef4b4a93ae684115dc57b13e21daccdf"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799",
+            "raw_sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6e03f2aca3015e8ff9ee3cf35fbdfe2389dabbf2732c29a8bce7dbc8e81143f8",
+            "raw_sha256": "6e03f2aca3015e8ff9ee3cf35fbdfe2389dabbf2732c29a8bce7dbc8e81143f8"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f",
+            "raw_sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+            "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0",
+            "raw_sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+            "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "manifest_sha256": "bfa87b01f046314b82d56fbcf3afaae7f96b0977cef7f69ed75358868a062778",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1d1a6c57638150b914bab25cf59dcd01c7a867c147969c839dfeb492772189ac",
+            "raw_sha256": "1d1a6c57638150b914bab25cf59dcd01c7a867c147969c839dfeb492772189ac"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646",
+            "raw_sha256": "426e55240ad5117b53ea715e0a5c69c94c5d0e2c0af0e246d56aad2f9c964646"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d90517115356a5a46f6047c57ffcd8afce1fe539b29380bac80675522aa0188e",
+            "raw_sha256": "d90517115356a5a46f6047c57ffcd8afce1fe539b29380bac80675522aa0188e"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9",
+            "raw_sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+            "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2",
+            "raw_sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+            "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "step": 1,
+      "manifest_sha256": "52605eb6ffec1e7a9cd55015e15a6fef1e00dbac6f1065b3b7a6e751f3c1af55",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "01b88aed8f72d60000eb45c199714514e7a677c69792a33ece4e760e74d630ee",
+            "raw_sha256": "01b88aed8f72d60000eb45c199714514e7a677c69792a33ece4e760e74d630ee"
+          },
+          "output_identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799",
+            "raw_sha256": "f2f1df7ebba43d903be4108512ca33631e37c8f6716efb1ff123c66e9db82799"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "15c9445498d8613abc5456803f8553fdece36c12a61784921de9925ae05662f1",
+            "raw_sha256": "15c9445498d8613abc5456803f8553fdece36c12a61784921de9925ae05662f1"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f",
+            "raw_sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+            "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda",
+            "raw_sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+            "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "step": 0,
+      "manifest_sha256": "e86e40a0ccf6b4699a3497bbd8699e787f95abbd147e0cd786133695ab2dda57",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e7412f78de6ac3ea53064745225f9aa4bcfd66d0d69617c6428969710efdb989",
+            "raw_sha256": "e7412f78de6ac3ea53064745225f9aa4bcfd66d0d69617c6428969710efdb989"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198",
+            "raw_sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7c3c9668f1b630f53821d9085a6bf6561f1c62ae3fe7f00d6a970a895f0d437f",
+            "raw_sha256": "7c3c9668f1b630f53821d9085a6bf6561f1c62ae3fe7f00d6a970a895f0d437f"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e",
+            "raw_sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+            "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214",
+            "raw_sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+            "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "step": 1,
+      "manifest_sha256": "abd79b96ba3e54ae8d53f028850734f748a4543f54c4982e05c331abd0848778",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e793c520e49c42132101771cab2105d61d1eece4cca726ea59ba74c7ec729695",
+            "raw_sha256": "e793c520e49c42132101771cab2105d61d1eece4cca726ea59ba74c7ec729695"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad",
+            "raw_sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6c7e6b5cdb9dd695d3dc6755a5201cf9430cf82be8ad18183ff55e35afd83f92",
+            "raw_sha256": "6c7e6b5cdb9dd695d3dc6755a5201cf9430cf82be8ad18183ff55e35afd83f92"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec",
+            "raw_sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+            "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4",
+            "raw_sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+            "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "step": 0,
+      "manifest_sha256": "be721c87b8d50bd1debc0566b4af802936750b6568824800e4ced9feee08dcf8",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5152a247e3de21e367a2e2fc93b85ada117cf2dc3bef7081c89d67bc15c04549",
+            "raw_sha256": "5152a247e3de21e367a2e2fc93b85ada117cf2dc3bef7081c89d67bc15c04549"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198",
+            "raw_sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "346c6e18c2f03463d7169a958de178ff6fb49c27a56c92e9982b12b3ffbf8dd1",
+            "raw_sha256": "346c6e18c2f03463d7169a958de178ff6fb49c27a56c92e9982b12b3ffbf8dd1"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc",
+            "raw_sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+            "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24",
+            "raw_sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+            "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "step": 1,
+      "manifest_sha256": "dcf40477cdd9e5edd6549551750be0a52f6186afc70cbd19f6fcfb7a3bdd494c",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b23d7f1cd7a20329a5c0e79161a3a95266fa90c89c3fa25d32b0d3cc2607966e",
+            "raw_sha256": "b23d7f1cd7a20329a5c0e79161a3a95266fa90c89c3fa25d32b0d3cc2607966e"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad",
+            "raw_sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c64bb7ab4c9049383e58a92c670370785fad653265b9149c0e7ff0382b5fb311",
+            "raw_sha256": "c64bb7ab4c9049383e58a92c670370785fad653265b9149c0e7ff0382b5fb311"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975",
+            "raw_sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+            "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68",
+            "raw_sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+            "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "step": 0,
+      "manifest_sha256": "ef7dc7cc5104c6db0dcbd6590947a86c5528c4583f2d7db6dddd849ec565bab6",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c0fd6d03f51386117d0f40e1c81b171feed9d7a8eb9f59ade327c2976a775b63",
+            "raw_sha256": "c0fd6d03f51386117d0f40e1c81b171feed9d7a8eb9f59ade327c2976a775b63"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198",
+            "raw_sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6528e61dafa8fcbc3ee8353f5ce7e65f9487975780076930b8dc8d264dc1817b",
+            "raw_sha256": "6528e61dafa8fcbc3ee8353f5ce7e65f9487975780076930b8dc8d264dc1817b"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e",
+            "raw_sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+            "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214",
+            "raw_sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+            "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "step": 1,
+      "manifest_sha256": "c79b7f708bbf6590211eaaa265f53a925b308029335772a82eed9b196c10fbd1",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e7c3b4cd975acbfd743981db4c179dd4ab607defc5292a48b7c411f9e6083598",
+            "raw_sha256": "e7c3b4cd975acbfd743981db4c179dd4ab607defc5292a48b7c411f9e6083598"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad",
+            "raw_sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eeca9f2a72f141507456bae3661ca0d1e02e9b5e802cb536eb0de2ae032b6437",
+            "raw_sha256": "eeca9f2a72f141507456bae3661ca0d1e02e9b5e802cb536eb0de2ae032b6437"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec",
+            "raw_sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+            "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4",
+            "raw_sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+            "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "step": 0,
+      "manifest_sha256": "7ca1a2b98ed0d64dab6cbb0ea22973c3bbd259b414cc87eea44b72564eaa9d81",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4d13126812c38323fe4022f2c9af838feb24f07855ecf2aa410f253e20a2efda",
+            "raw_sha256": "4d13126812c38323fe4022f2c9af838feb24f07855ecf2aa410f253e20a2efda"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198",
+            "raw_sha256": "b0c67928ce8c352ad3dcbd473364c9c0a9a228185c5ce71b5556dfbf07322198"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "087e9c89e005ecef18bf90b3eb1301bdc06a72a3c46179c521970f896824a8e9",
+            "raw_sha256": "087e9c89e005ecef18bf90b3eb1301bdc06a72a3c46179c521970f896824a8e9"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc",
+            "raw_sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+            "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+            "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24",
+            "raw_sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+            "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "step": 1,
+      "manifest_sha256": "2fcada4e7e5458a34573d652b1245cbf3b473fa16d9a39b52c7d4a932735c335",
+      "records": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "624ec07df3fd4b7e842c3ceef78be5a805288ce3543f551439519fb74f8eedf8",
+            "raw_sha256": "624ec07df3fd4b7e842c3ceef78be5a805288ce3543f551439519fb74f8eedf8"
+          },
+          "output_identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad",
+            "raw_sha256": "5491039fd77c62a3cf656d203ec50fa45fb11bb456fb418904cbff16aa8d2dad"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bcffbe75b1eeed7a4ab014b21efc59cc880503e9b5bc3622268cb7a78b40135e",
+            "raw_sha256": "bcffbe75b1eeed7a4ab014b21efc59cc880503e9b5bc3622268cb7a78b40135e"
+          },
+          "output_identity": {
+            "shape": [
+              150994944
+            ],
+            "dtype": "torch.float32",
+            "sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975",
+            "raw_sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+            "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+            "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+          },
+          "fake_group_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "input_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68",
+            "raw_sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68"
+          },
+          "output_identity": {
+            "shape": [
+              1
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+            "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+          },
+          "fake_group_exact": true
+        }
+      ]
+    }
+  ],
+  "fake_rank_generator_sha256": "9117aff1df3ba4baf7d732aaabe6bbacdc28e7b5b5d888e100a18352a405438b",
+  "all_64_groups_exact": true,
+  "native_source": "qwen_native_reduction_work_1113w.json"
+}
