@@ -3767,3 +3767,58 @@ P3 existing Dense input milestone,2026-11-13: investigation found old_dense_matc
 P4 actualnative output milestone,2026-11-13: exp-1113-222840-328883 succeeded/owner97968exit0/container0/restart0/node0221/currentlocalNFS/exactimage/creator. Eight actualH800,16complete ranksteps,64reductions withactualoutputs;all21hashesverified/released by existingconsumer afterownerterminal. RuntimeTorch2.1.2/CUDA12.1/NCCL2.18.6 andselectedNCCLenvNone; nooverrides. IndependentCPU exp-1113-224552-424241/owner20784exit0/node0496 succeeded/container0/restart0/cuda_availableFalse confirmsversion2.18.6. Sourceinspection common.h IMPL_COLL4/dispatch proves LL entrynames alone do NOTestablish actualprotocol; earlier2.18.1 candidate isnotactualversion. Sourceproof qwen_nccl_ring_source_1113ae.json. Temporarysourceguard initiallyexpected literalmacro4 andfailed; inspectedactualNCCL_STEPS/2definition, correctedguardPASSwithoutchangingderivedvalue4 orbehavior.
 
 P4 actualoutput CPU validation,2026-11-13: watchowner45147 waitedforZSucceeded ANDownerterminal, consumedZonce thencreatedonly exp-1113-225230-290490 (AA),0GPU/8CPU/32GB/codesign/sourcebae5a42. Running/node0206/start14:57:30Z aftercoldimagepull. Fivefilesfreeze includesZreceipt: do notedit/rerunZconsumer now. Newchunkinspector is outsideAAfreeze;24ringtree/Python3.9AST/CLIpass. Pre-recorded sourcehypotheses LL8192/min1024/interleaved andSIMPLE524288/min1024/channel-major,16channels; requirefullbuffer/uniquecycles andstep1heldoutmatch. Personalread-onlySSHNumPy3.12.3/2.4.6 preflightpass; noanotherGPU/imageanalysisjob needed. Actual64pairmasks andchunkfit stillpending.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和worktree保持。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU及5%/10%保持。 |
+| P3 | TODO | Denseinputs已ready；formal源/perturbation/step仍待验。 |
+| P4 | TODO | Nativeoutputs已捕获，AAactualpayloads和DP4算术待验。 |
+| P5a | PASS | Targetmapping和基本runtime已记录。 |
+| P5b | TODO | 迁移等待P3/P4完成。 |
+| P6B | TODO | Formalaccuracy、overlap/fullfake待验。 |
+| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
+| P7 | TODO | Skills/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** bae5a42至109dcec/native1113z成功与CPUAA启动｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Version/source和chunk检查仅补齐DP4已有诊断缺口。 |
+| D2 细节反复重试 | CLEAR | Z一次提交成功；actual2.18.6和dispatch规则收窄假设，LL/SIMPLE预测先于mask检查。 |
+| D3 支线问题修补 | CLEAR | Literal宏guard修正仅核实同一源码公式，无核心行为修补。 |
+| D4 可并行任务停滞 | CLEAR | 已完成独立Denseinputs复核和0GPUversion；Dense仍有source/timer资格未完成，AA五文件共享冻结真实存在。 |
+| D5 超范围镀金 | CLEAR | 新inspector只验证现有DP4ring能力；未扩coreformat/threshold。 |
+| D6 分析空转 | CLEAR | 64实际outputs和actualruntime形成交付，AA已执行。 |
+| D7 路线违背 | CLEAR | 不将kernelname当actualprotocol，不复制outputs或放宽strict；总GPU<=8。 |
+
+**文档检查：** S5 `plan.md`仍称nativeoutputs下一步capture，实际1113z完成；已改为AA及chunk验证。S1–S4/S6未发现明显缺陷。
+**归因：** 无；文档问题已纠正。
+
+## 3. 纠正建议
+
+**分支：** B：发现S5，先更新后继续。
+
+**文档更新（先执行）：**
+1. `plan.md`当前P3/P4证据：nativeoutputs/NCCL2.18.6已完成，AA五文件freeze与LL/SIMPLE实际mask验证pending（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费AA64input/outputpairs及全部masks → 完成标志：payloadidentity/size/group全通过，owner/terminal/五hashes核验。
+2. P4：只读实际masks检验LL/SIMPLE与heldoutstep1 → 完成标志：全buffer、16uniquechannelcycles和跨step一致性；之后从local/peer重构hash。
+3. P3/P4：完整rank/state和Dense/F-Btiming源资格，再formal5/10/3、migration、B/A和skills。
+
+## 4. 最值得关注的 3 点
+
+1. ActualinstalledNCCL2.18.6和genericLLentrydispatch已核实；旧kernelname推断不能作为protocol事实。
+2. AA仍在运行，五文件freeze必须保持；Z已成功不能代替64actualpayloads验证。
+3. CoarseF/B/optimizer、strict和正式阈值不变；全state/timing/migration/B/A/skills仍未完成。
