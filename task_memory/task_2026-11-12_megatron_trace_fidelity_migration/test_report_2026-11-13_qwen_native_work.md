@@ -98,3 +98,8 @@ bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-na
 ```
 
 Dry-run session38135 and Python3.9 AST pass:0GPU/8CPU/32GB, the same company image, local replay worktree and personal cloud output. Session37080 waits for the exact native job's Succeeded receipt and complete business outputs before submitting the comparison; it allocates no waiting GPU. Native collection, comparisons and timing impact remain pending.
+
+
+Latest platform checkpoint at2026-11-13 15:57:28HKT: nativeRJob remainsStarting; replicaPodScheduled=False/Unschedulable, assigned0. The scheduler returns `coscheduling prefilter resource gap: map[] member gap 1`. No node or worker GPU has yet been observed. Preserve this exact queued job and its live launcher; do not duplicate submission or treat queued work as a native validation result. The later CPU comparison has a real dependency on complete native artifacts.
+
+Local source check confirms all seven native workload SHA256 identities unchanged. Native launcherPID1272673/session26293 and comparison waiterPID1321954/session37080 remain alive. HEAD38c89d7 contains the verified stop route; native source identity remains its captured853c036 code/hashes. Completed GPU values, final audit files, comparison outputs and numerical timing acceptance remain unavailable at this checkpoint.
