@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-11-13T10:09:17.530957+00:00",
+  "ready_sha256": "7a20ec515a4b899fdac94393e78a5b13d9c74c9435ef8cba0d9f4a8f40182679",
+  "checked_case_ranks": 16,
+  "checked_tensors": 1920,
+  "checks_passed": true,
+  "path_mapping": "Read-only equivalent personal cloud mount /mnt/ws-jfs/ycfeng"
+}

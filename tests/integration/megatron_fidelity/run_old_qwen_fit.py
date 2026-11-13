@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 
+from qwen_pipeline_replay import replay_directory
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -19,6 +21,8 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--measured-steps", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--native-pipeline-ready", type=Path,
+                        help="Replay CPU-validated native pipeline operands in a work audit")
     parser.add_argument("--audit-work", action="store_true",
                         help="Observe actual module, MoE and optimizer work; excludes timing acceptance")
     options = parser.parse_args()
@@ -36,6 +40,10 @@ def main():
         parser.error("cases must exist in the native command report")
     if options.cases is not None and len(selected) != len(options.cases):
         parser.error("cases must be unique")
+    if options.native_pipeline_ready is not None and not options.audit_work:
+        parser.error("native pipeline replay requires a work audit")
+    ready = (json.loads(options.native_pipeline_ready.read_text())
+             if options.native_pipeline_ready is not None else None)
     commands = []
     for case in native["cases"]:
         if case["case"] not in selected:
@@ -75,13 +83,19 @@ def main():
                 output = command.index("--output")
                 command[output:output + 2] = ["--output-directory", str(cloud / tag),
                                              "--optimizer-state-fingerprints"]
+                if ready is not None:
+                    directory = replay_directory(ready, case["case"], rank,
+                        options.warmup_steps + options.measured_steps, case["microbatches"],
+                        check_files=not options.dry_run)
+                    command.extend(["--native-replay-directory", str(directory)])
             commands.append({"tag": tag, "rank": rank, "case": case["case"],
                 "expected_microbatches": case["microbatches"], "command": command})
     report = {"scope": "Fake runtime and complete-step fit only; native work, routing identity and accuracy are unqualified.",
         "python": sys.version, "source": str(root), "commands": commands,
         "native_command_report": str(options.native_command_report),
         "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
-        "audit_work": options.audit_work}
+        "audit_work": options.audit_work,
+        "native_pipeline_ready": str(options.native_pipeline_ready) if ready is not None else None}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0

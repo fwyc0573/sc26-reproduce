@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--ranks", nargs="+", type=int, required=True)
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--measured-steps", type=int, required=True)
+    parser.add_argument("--native-pipeline-ready", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     if min(options.warmup_steps, options.measured_steps) <= 0:
@@ -50,6 +51,8 @@ def main():
                    "--cases", *options.cases, "--ranks", str(rank),
                    "--warmup-steps", str(options.warmup_steps),
                    "--measured-steps", str(options.measured_steps), "--audit-work"]
+        if options.native_pipeline_ready is not None:
+            command.extend(["--native-pipeline-ready", str(options.native_pipeline_ready)])
         report["workers"].append({"rank": rank, "device_ordinal": device,
                                   "report": str(directory / "fit.json"), "command": command})
     if options.dry_run:
