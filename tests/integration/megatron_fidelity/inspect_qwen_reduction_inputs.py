@@ -25,7 +25,7 @@ def four_member_sums(inputs):
         yield name, (inputs[0] + inputs[second]) + (inputs[remaining[0]] + inputs[remaining[1]])
 
 
-def inspect(native, threads):
+def inspect(native, threads, chunk_mask_directory=None):
     import torch
 
     torch.set_num_threads(threads)
@@ -66,6 +66,7 @@ def inspect(native, threads):
                 raise ValueError("Native group has missing peer operands")
             tensors = []
             records = []
+            reduced_output = None
             for rank in members:
                 record, manifest_sha256 = peer_records[rank]
                 path = Path(record["path"]).resolve()
@@ -83,6 +84,21 @@ def inspect(native, threads):
                         "members": list(members), "op": op, "path": str(path), "bytes": record["bytes"],
                         "manifest_sha256": manifest_sha256, "input_identity": identity,
                         "output_identity": record["output_identity"], "payload_exact": True}
+                if "output_path" in record:
+                    output_path = Path(record["output_path"]).resolve()
+                    output_path.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+                    if output_path.stat().st_size != record["output_bytes"]:
+                        raise ValueError("Native reduced tensor size differs from manifest")
+                    output_payload = torch.load(output_path, map_location="cpu", weights_only=True)
+                    for key in ("rank", "step", "ordinal", "op", "members", "input_identity", "output_identity"):
+                        if output_payload[key] != record[key]:
+                            raise ValueError("Native reduced tensor metadata differs from manifest")
+                    if tensor_identity(output_payload["output"]) != record["output_identity"]:
+                        raise ValueError("Native reduced tensor fingerprint differs from manifest")
+                    if reduced_output is None:
+                        reduced_output = output_payload["output"]
+                    item.update(output_path=str(output_path), output_payload_exact=True)
+                    del output_payload
                 report["payloads"].append(item)
                 tensors.append(payload["input"])
                 records.append(record)
@@ -102,17 +118,42 @@ def inspect(native, threads):
                     result.setdefault("two_member_replay", []).append(dict(rank=rank, **replay.results[0]))
                 result["exact_reconstruction"] = True
             elif len(members) == 4 and op == "SUM" and tensors[0].dtype == torch.float32:
-                for name, value in four_member_sums(tensors):
+                candidate_masks = (torch.zeros_like(reduced_output, dtype=torch.int32)
+                                   if reduced_output is not None else None)
+                if reduced_output is not None and chunk_mask_directory is None:
+                    raise ValueError("Reduced-tensor diagnosis requires a chunk mask directory")
+                for candidate_index, (name, value) in enumerate(four_member_sums(tensors)):
                     identity = tensor_identity(value)
                     exact = all(identity[key] == expected[key] for key in ("shape", "dtype", "sha256"))
-                    result["candidates"].append({"tree": name, "identity": identity, "output_exact": exact})
+                    candidate = {"tree": name, "identity": identity, "output_exact": exact}
+                    if reduced_output is not None:
+                        # Preserve tensor_identity equality, which normalizes signed zeros.
+                        matches = value == reduced_output
+                        candidate_masks.bitwise_or_(matches.to(torch.int32) * (1 << candidate_index))
+                        delta = (value.double() - reduced_output.double()).abs()
+                        candidate["different_elements"] = int(torch.count_nonzero(~matches))
+                        candidate["max_absolute_difference"] = float(delta.max())
+                        del delta, matches
+                    result["candidates"].append(candidate)
                 result["exact_reconstruction"] = any(item["output_exact"] for item in result["candidates"])
+                if candidate_masks is not None:
+                    import numpy as np
+
+                    mask_path = chunk_mask_directory / f"{case['case']}_step{step}_ordinal{ordinal}_rank{members[0]}.npy"
+                    with mask_path.open("xb") as output:
+                        np.save(output, candidate_masks.numpy().astype("uint16"))
+                    result["zero_candidate_elements"] = int(torch.count_nonzero(candidate_masks == 0))
+                    result["candidate_masks"] = {"path": str(mask_path), "bytes": mask_path.stat().st_size,
+                        "elements": candidate_masks.numel(), "dtype": "uint16",
+                        "trees": [candidate["tree"] for candidate in result["candidates"]]}
+                    del candidate_masks
             else:
                 raise ValueError("Native Qwen capture contains an unsupported reduction hypothesis")
             report["groups"].append(result)
             print("QWEN_NATIVE_REDUCTION_GROUP", case["case"], step, ordinal, members,
                   "exact", result["exact_reconstruction"], flush=True)
             del tensors
+    report["output_payload_count"] = sum(item.get("output_payload_exact", False) for item in report["payloads"])
     report["payload_count"] = len(report["payloads"])
     report["bytes"] = sum(item["bytes"] for item in report["payloads"])
     report["group_count"] = len(report["groups"])
@@ -128,8 +169,15 @@ def main():
     parser.add_argument("--native-work-report", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--threads", type=int, required=True)
+    parser.add_argument("--chunk-mask-directory", type=Path)
     options = parser.parse_args()
-    report = inspect(json.loads(options.native_work_report.read_text()), options.threads)
+    native = json.loads(options.native_work_report.read_text())
+    if native.get("reduction_output_directory") is not None and options.chunk_mask_directory is None:
+        parser.error("reduced-tensor diagnosis requires --chunk-mask-directory")
+    if options.chunk_mask_directory is not None:
+        options.chunk_mask_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+        options.chunk_mask_directory.mkdir(parents=True, exist_ok=False)
+    report = inspect(native, options.threads, options.chunk_mask_directory)
     report["native_work_sha256"] = hashlib.sha256(options.native_work_report.read_bytes()).hexdigest()
     report["source_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     with options.output.open("x") as output:

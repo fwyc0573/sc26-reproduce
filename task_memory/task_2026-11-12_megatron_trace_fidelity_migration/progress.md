@@ -3645,3 +3645,62 @@ P4 CPU reduction qualification completed,2026-11-13: exp-1113-221254-336882/laun
 
 
 P4 reduced-output capture CPU step completed,2026-11-13: optional output_directory in existing DenseReductionCapture retains actual reduced tensors separately from immutable inputs, preserving original returns; native hook/runner forward the same directory. Runner records actual Torch/CUDA/NCCL version and selected existing NCCL environment fields without changing them. Both new regressions initially FAIL with missing constructor argument; all16 affected tests then PASS1.76s. Six real four/two-member Gloo captures PASS with original inputs, actual outputs, metadata/identities and returns. Native two-step command dry-run and three-script Python3.9 grammar PASS. First local invocation omitted --dry-run and failed on the absent cloud mount before workload/submission; corrected command PASS. No strict replay arithmetic or simulator/core format changed. Actual8H800 NCCL diagnostic capture follows.
+
+
+P4 native reduced-output capture in-progress,2026-11-13: code step d0122b0 is CPU-verified (16 regressions and6 real Gloo collectives); submitted exp-1113-222840-328883/owner97968 with8H800/64CPU/256GB/codesign, fixed image/current local NFS. Personal inspection confirms creator and21 unchanged source/input hashes; RJobStarting with no scheduled node in the current receipt. Keep owner alive and all21 files frozen; no duplicate submission. Output cloud root qwen_native_reduction_outputs_1113z.
+
+P4 CPU next analysis preparation: inspector now optionally validates actual reduced payloads and records per-element exact matches for the15 binary addition trees, with selected count/max absolute differences and uint16 masks in a separate personal cloud directory. Direct CPU mask encoding/roundtrip PASS; no actual output result yet. Future CPU launcher /data/ycfeng/tmp/megatron-qwen-reduced-output-validation-launch-1113aa.py requires the current native business and successful terminal/freeze-release before submission; do not submit early. This preparation does not change replay arithmetic.
+
+
+P4 resume checkpoint,2026-11-13: resumed worktree trace-fidelity-qwen-output-shapes at d0122b0; consumed pendingquery51351 and owner97968 (stillalive). NativeZ remainsStarting/noassignednode;21hashesexact. Personalquery14:40:09Z reportscodesign-default/PodScheduledFalse/Unschedulable/coschedulingmembergap1; no worker failure orduplicate submission. Inspectoractual-output metadata/identity and15candidate masks are CPUverified; actual64payloadpairs awaitZ. Maskequality was checked against existing tensor_identity signed-zero normalization, with rawfingerprints retained. LocalPython3.10.6/Torch2.1.0+cu121/NumPy1.24.3:15directcandidate/uint16roundtripsPASS,CLIhelp/Python3.9ASTPASS. See test_report_2026-11-13_qwen_reduction_outputs.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline、source和worktree已保留。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU和5%/10%已确认。 |
+| P3 | TODO | Formaltiming和profilerperturbation尚未完成。 |
+| P4 | TODO | DP2exact；DP4actualoutputs等待现有nativejob。 |
+| P5a | PASS | Targetcompatibilitymapping已记录。 |
+| P5b | TODO | 依赖P3/P4完成后迁移。 |
+| P6B | TODO | Accuracy、overlap及fullfake待验证。 |
+| P6A | TODO | B后资源及fullmodelaccuracy待验证。 |
+| P7 | TODO | Skills、archive和consolidation尚未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** d0122b0至resumeCPU验证及14:40:09Zqueue检查｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 输出和mask补充仅服务当前DP4求和顺序缺口。 |
+| D2 细节反复重试 | CLEAR | 不重复native提交；现有DP2/globaltree结果明确限定下一假设。 |
+| D3 支线问题修补 | CLEAR | 没有修复非主线问题。 |
+| D4 可并行任务停滞 | CLEAR | 8GPU资源已由Z请求；CPU分析已准备，DenseCPU准备可继续。 |
+| D5 超范围镀金 | CLEAR | 未改coreformat、equality、threshold或scope。 |
+| D6 分析空转 | CLEAR | 输出验证能力和可执行CPUlauncher已形成；等待真实outputs。 |
+| D7 路线违背 | CLEAR | 保持coarseops、strict和CPUbeforeGPU；source冻结未变。 |
+
+**文档检查：** S1–S6均未发现明显缺陷；P4明确拥有DP/state资格。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费现有Z的nativeoutputs、actualruntime和21hashes → 完成标志：business/platform/owner成功且冻结释放。
+2. P4：执行0GPU AA的64input/outputqualification及15候选masks → 完成标志：actualpayloads资格明确，DP4块级假设有真实证据。
+3. P3：等待调度时完善DenseformalCPU输入准备；之后P4全部rank/state、formal5/10/3、migration、B/A、skills。
+
+## 4. 最值得关注的 3 点
+
+1. Z等待调度已有具体PodScheduledFalse证据；launcher保留，不重提。
+2. DP4不能从nativeoutputs复制或逐元素挑选匹配树作为fake结果，必须验证固定chunk求和规则。
+3. 正式timing、完整state、migration/B/A和skills均未完成。
