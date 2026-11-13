@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from compare_qwen_work_audits import compare_rank
+from compare_dense_state import compare_state
 
 
 def main():
@@ -23,7 +24,11 @@ def main():
     parser.add_argument("--cloud-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--native-reduction-input-directory", type=Path)
+    parser.add_argument("--native-reduction-ring-schedule", type=Path)
     options = parser.parse_args()
+    if (options.native_reduction_input_directory is None) != (options.native_reduction_ring_schedule is None):
+        parser.error("Qwen reduction replay requires both native operands and a qualified ring schedule")
     cloud = options.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     scripts = Path(__file__).resolve().parent
@@ -62,6 +67,9 @@ def main():
             command[command.index(flag) + 1] = value
         command.extend(["--native-expert-audit-directory", str(options.native_expert_audit_directory),
                         "--native-expert-ready", str(options.native_expert_ready)])
+        if options.native_reduction_input_directory is not None:
+            command.extend(["--native-reduction-input-directory", str(options.native_reduction_input_directory),
+                            "--native-reduction-ring-schedule", str(options.native_reduction_ring_schedule)])
         if deterministic:
             command.append("--deterministic-backward")
         for flag in ("--train-iters", "--lr-decay-iters"):
@@ -120,7 +128,11 @@ def main():
                             for step in fake["steps"]))
                 result["audit"] = str(audit_path)
                 if fake.get("execution_completed"):
-                    result["comparison"] = compare_rank(dict(native, steps=native["steps"][:1]), fake, warmup_steps=0)
+                    reference = dict(native, steps=native["steps"][:1])
+                    result["comparison"] = compare_rank(reference, fake, warmup_steps=0)
+                    if options.native_reduction_input_directory is not None:
+                        reductions = json.loads((directory / "reduction_replay.json").read_text())
+                        result["state_comparison"] = compare_state(reference, fake, reductions)
                 else:
                     result["partial_work"] = [{"forward_count": step["forward_count"],
                                                "backward_count": step["backward_count"],
@@ -130,9 +142,13 @@ def main():
             save()
     report["execution_completed"] = all(row["returncode"] == 0 and row.get("completed") and row.get("successful_step")
                                         for row in report["ranks"])
+    if options.native_reduction_input_directory is not None:
+        report["exact_state"] = bool(report["ranks"]) and all(
+            row.get("state_comparison", {}).get("exact") for row in report["ranks"])
     save()
     print("QWEN_EXPERT_RECEIVE_PROBE", report["execution_completed"], len(report["ranks"]), flush=True)
-    return 0 if report["execution_completed"] else 1
+    return 0 if report["execution_completed"] and (
+        options.native_reduction_input_directory is None or report["exact_state"]) else 1
 
 
 if __name__ == "__main__":

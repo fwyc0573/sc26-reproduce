@@ -72,3 +72,20 @@ Commands and evidence:
 - Source hashes were checked after each remote call. Python3.9 grammar checks and `git diff --check` PASS. CPU reconstruction uses a different Torch version from the native GPU run; actual GPU fake-state qualification remains required.
 
 Observed: one fixed group-level ring and source-derived chunk layout reproduces the entire retained output at both steps. This supports a usable exact arithmetic replay for this matched run. It does not identify the executed physical protocol or resolve channel15 topology. Full fake F/B, optimizer moments, nonzero-LR later steps, all-rank coverage and formal timing remain unfinished.
+
+
+Original-image qualification and first-step integration, 2026-11-13
+
+CPU job `exp-1113-231544-681639` succeeded with owner48567 exit0, container0/restart0, creator/image/current local NFS verified. Command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-reduction-operands-launch-1113ah.py`; worker `/data/ycfeng/tmp/megatron-qwen-reduction-operands-worker-1113ah.py`. Zero GPUs, eight CPUs,32GB/codesign. Actual Python3.9.18/Torch2.1.2 in the fixed original company image.
+
+Expected/actual:128 pipeline tensors across two steps,384 expert boundaries at each step (768 total), and16 fixed-ring full-buffer comparisons. All PASS. `qwen_reduction_ring_reconstruction_1113ah.json` confirms the original runtime also reproduces all16 native output fingerprints exactly. All12 source/input hashes remained unchanged and were released after owner terminal and consumer verification. Consumer command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-consume-reduction-operands-1113ah.py`.
+
+The existing strict expert replay can now also replay gradient buckets with the measured logical dense/expert-replica groups and optimizer scalars with the logical MP group. It compares exact local work before every reduction and reports the complete first-step gradients, optimizer moments/main parameters, model weights, scheduler and scalar decisions through the existing state comparator. A failed state check returns failure. No training-core behavior, operation format or timing criterion was changed. Actual GPU state remains unverified.
+
+CPU checks:
+
+- `TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python -m pytest tests/unit_tests/profiler/test_dense_state_comparison.py tests/unit_tests/profiler/test_dense_reduction_replay.py tests/unit_tests/performance/test_qwen_backward_observation.py -q`: **28 PASS in1.87s**.
+- Python3.9 grammar for both integration scripts: PASS.
+- `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-strict-state-launch-1113ai.py --dry-run`, then the generated runner command using the CPU test interpreter and `--dry-run`: PASS. Exactly one fake rank, actual native inputs/readiness from1113z/1113ah, both reduction arguments, optimizer-state fingerprints, deterministic backward and preserved native two-step scheduler (`train-iters=2`, `lr-decay-iters=2`) were verified. Only native step0 is measured by this diagnostic; no nonzero-LR later-step pass is claimed.
+
+The next GPU run tests the concrete prediction that previously exact pre-DP work plus qualified DP4/DP2/MP arithmetic yields exact first-step post-DP gradients and optimizer state. Formal5/10/3 timing, all-rank and later-step state, migration, overlap, B/A and skills remain pending.
