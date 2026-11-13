@@ -1,0 +1,104 @@
+"""Capture native Qwen work and pipeline operands before accepting fake timing."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native-command-report", type=Path, required=True)
+    parser.add_argument("--cloud-directory", type=Path, required=True)
+    parser.add_argument("--local-report", type=Path, required=True)
+    parser.add_argument("--cases", nargs="+", required=True)
+    parser.add_argument("--warmup-steps", type=int, required=True)
+    parser.add_argument("--measured-steps", type=int, required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    options = parser.parse_args()
+    if min(options.warmup_steps, options.measured_steps) <= 0:
+        parser.error("warmup and measured step counts must be positive")
+    cases = json.loads(options.native_command_report.read_text())["cases"]
+    names = {case["case"] for case in cases}
+    if not set(options.cases) <= names or len(options.cases) != len(set(options.cases)):
+        parser.error("cases must be unique names in the native command report")
+    cloud = options.cloud_directory.resolve()
+    cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    scripts = Path(__file__).resolve().parent
+    commands = []
+    steps = options.warmup_steps + options.measured_steps
+    for case in cases:
+        if case["case"] not in options.cases:
+            continue
+        saved = case["resolved_argv"]
+        entry = next(index for index, value in enumerate(saved) if Path(value).name == "pretrain_llama.py")
+        arguments = list(saved[entry + 1:])
+        for flag, value in (("--train-iters", steps), ("--lr-decay-iters", steps),
+                            ("--trace-start", options.warmup_steps + 1)):
+            arguments[arguments.index(flag) + 1] = str(value)
+        if arguments[arguments.index("--do-trace") + 1] != "False" or "--overlap-grad-reduce" in arguments:
+            parser.error("native work capture requires the retained trace-off, overlap-off case")
+        command = [sys.executable, "-m", "torch.distributed.run", "--standalone",
+                   "--nproc-per-node", str(case["world_size"]), str(scripts / "audit_old_dense_work.py"),
+                   *arguments, "--output-directory", str(cloud / case["case"] / "audit"),
+                   "--native-replay-directory", str(cloud / case["case"] / "pipeline_replay"),
+                   "--optimizer-state-fingerprints"]
+        commands.append({"case": case["case"], "world_size": case["world_size"],
+                         "microbatches": case["microbatches"], "command": command})
+    report = {"scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
+              "python": sys.version, "source": str(scripts.parents[2]), "commands": commands,
+              "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps}
+    if options.dry_run:
+        print(json.dumps(report, indent=2))
+        return 0
+    cloud.mkdir(parents=True, exist_ok=False)
+    report["nvidia_smi"] = subprocess.check_output(["nvidia-smi", "-L"], text=True)
+    env = dict(os.environ, CUDA_DEVICE_MAX_CONNECTIONS="1")
+    env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
+
+    def save():
+        text = json.dumps(report, indent=2) + "\n"
+        (cloud / "native_work.json").write_text(text)
+        options.local_report.write_text(text)
+
+    for item in commands:
+        with (cloud / (item["case"] + ".log")).open("w") as output:
+            result = subprocess.run(item["command"], cwd=cloud, env=env,
+                                    stdout=output, stderr=subprocess.STDOUT)
+        item["returncode"] = result.returncode
+        save()
+        if result.returncode:
+            return result.returncode
+        ranks = []
+        for rank in range(item["world_size"]):
+            path = cloud / item["case"] / "audit" / ("rank" + str(rank) + ".json")
+            audit = json.loads(path.read_text())
+            complete = audit.get("execution_completed") and audit["logical_rank"] == rank
+            complete = complete and len(audit["steps"]) == steps
+            complete = complete and all(
+                row["forward_count"] == row["backward_count"] == item["microbatches"]
+                and row["finalization_count"] == row["optimizer_count"] == 1
+                and row["optimizer"]["update_successful"] and row["optimizer"]["grad_norm_finite"]
+                and row.get("optimizer_state") for row in audit["steps"])
+            if not complete:
+                raise ValueError("Native Qwen work is incomplete or unsuccessful: " + item["case"] + "/rank" + str(rank))
+            ranks.append({"rank": rank, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
+                          "complete_steps": len(audit["steps"]), "steps": [{
+                              "ordinal": ordinal, "measured": ordinal >= options.warmup_steps,
+                              "forward_count": row["forward_count"], "backward_count": row["backward_count"],
+                              "finalization_count": row["finalization_count"], "optimizer_count": row["optimizer_count"],
+                              "optimizer": row["optimizer"], "module_calls": len(row.get("module_calls", [])),
+                              "moe_records": len(row.get("moe", [])),
+                          } for ordinal, row in enumerate(audit["steps"])]})
+        item["ranks"] = ranks
+        save()
+    report["execution_completed"] = True
+    save()
+    print("QWEN_NATIVE_WORK_PASS", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

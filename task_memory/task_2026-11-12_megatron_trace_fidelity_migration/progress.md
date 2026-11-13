@@ -1706,3 +1706,5 @@ P4 corrected GPU verification submitted,2026-11-13: fixedtable nativeTP2/fakeTP0
 1. 原因对应两个expert ranks的52.8%/50%工作量偏差；corrected GPU仍待通过。
 2. 两个旧launcher和两项回归均保留；总额4≤8。
 3. 全矩阵精度、迁移、overlap、A和最终skill仍未完成。
+
+P3 native Qwen work preparation,2026-11-13: reusedactualworkauditorandexistingpipelineoperandcaptureinrun_old_qwen_native_work.py. Dry-runbothacceptedcases8ranks/8microbatches/5warmup+10measured/traceoff/overlapoff,trainiters=LRdecayiters15andoptimizerfingerprintsPASS;Python3.9grammarPASS. Thispreparesstrictnativeevidencewithoutnewcollective/stateformat;noGPUsubmitbecausenative8stillconflictswithtaskcurrentrequests4. Testreporttest_report_2026-11-13_qwen_native_work.md. Correctedrouting/fitauditlaunchers49278/66506andDense63909/22631remainalive.
