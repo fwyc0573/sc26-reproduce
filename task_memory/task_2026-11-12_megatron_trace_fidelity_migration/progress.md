@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Revalidated live Dense/CPU sources and verified the deferred native submission hash gate. |
 | 2026-11-14 | Consumed company capture prerequisite, prepared resource-gated native submission and retained verified skill experience. |
 | 2026-11-14 | Verified TP2/EP2 capture and reconstruction on CPU; preserved the original alias failure and real Gloo evidence. |
 | 2026-11-14 | Closed the fixed embedding GPU gate and source release; checkpoint retains P3/P4 and the resource dependency. |
@@ -4384,3 +4385,5 @@ P4 company-runtime milestone, 2026-11-14: exp-1114-003341-094857/owner5913 is Su
 1. Native capture 的真实公司 runtime 前置已通过，下一步无需 GPU 内安装或重做准备。
 2. Dense65086保持存活和276freeze；native8 waits for the real resource release。
 3. Full TP2、formal accuracy、target migration、B/A 和 final delivery仍未完成。
+
+P4 deferred native submission check, 2026-11-14: actual source hashes are rechecked after Dense resource release. The isolated main-flow probe rejects a source mutation during the wait before any spawn_tasks call and submits exactly once when unchanged; both PASS, Python3.9 grammar PASS. Personal SDK dry-run remains8GPU/64CPU/256000Mi. Dense65086 remains alive; actual platform Running/node0346 and276/276 hashes unchanged, business6/72 commands successful. CPU prerequisite remains Succeeded/node0298 and5/5 hashes unchanged. No new native job has been submitted yet; the next action is to start the unique retained waiter after this verified code commit. Exact commands/evidence are in test_report_2026-11-14_qwen_parallel_capture.md.

@@ -119,6 +119,11 @@ def main():
             if terminal and ended:
                 break
             time.sleep(30)
+        for name, expected in preflight["source_sha256"].items():
+            if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
+                raise ValueError("CPU-qualified capture source changed during the resource wait: " + name)
+        report["preflight_source_rechecked_at"] = datetime.now(timezone.utc).isoformat()
+        report["preflight_source_hash_count"] = len(preflight["source_sha256"])
         if hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != report["owner_script_sha256"]:
             raise ValueError("Deferred launcher source changed while its owner was waiting")
         report["phase"] = "native_capture_prepared_for_submission"

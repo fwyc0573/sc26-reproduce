@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Verified source revalidation after resource waiting with changed/unchanged source fault injection and SDK dry-run. |
 | 2026-11-14 | Consumed company-runtime11PASS and released5hashes; prepared retained resource-gated native launcher and an evidence-based skill draft. |
 | 2026-11-14 | Added complete-step native TP/EP operand capture and independent CPU reconstruction; local checks pass, company-runtime and GPU verification remain pending. |
 
@@ -35,3 +36,14 @@ Prepared native submission is now a retained script, tests/integration/megatron_
 
 Repository skill draft skills/megatron-capture-migration/SKILL.md and references/verified-findings.md records the verified P4 call-path, value, arithmetic and measurement lessons with exact evidence links. Skill frontmatter validation and all reference targets PASS. This is supporting experience documentation; P7 final skill validation/delivery, target-version execution, formal B/A and final archive remain pending. The draft is not installed globally.
 
+Deferred submission source verification, 2026-11-14: **PASS**. CPU-qualified source hashes are now checked again after Dense container release, before the native source snapshot and submission. This closes the period during which the owner can wait while the qualified capture files change. No GPU was allocated by these checks.
+
+Exact fault-injection command:
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-tp2-submit-hash-check-1114d.py
+```
+
+The probe executes the actual launcher main with only API, wait and submission replaced. A fake Dense status changes from Running to Succeeded. Changing a qualified source during the wait raises ValueError and leaves zero calls to spawn_tasks and no job name. With the original source unchanged, exactly one submission reaches the existing eight-GPU configuration; the receipt records a fresh verification timestamp and hash count. Both cases PASS, and Python3.9 grammar PASS. The temporary fixture is isolated from the actual CPU-qualified files. This verifies refusal and control flow; it does not establish placement or native GPU work.
+
+The actual personal-backend SDK dry-run uses the same arguments as the prepared native command and adds --dry-run; output is /data/ycfeng/tmp/megatron-qwen-tp2-native-launch-dry-run-1114d.json. Serialized limits remain eight GPUs,64CPUs,256000Mi with the qualified company image and existing local mount configuration. git diff --check PASS after removing extra EOF blank lines. Live Dense reinspection remains Running on node0346 with276/276 hashes unchanged; the CPU prerequisite is Succeeded on0298 with5/5 unchanged hashes. The business report now contains6/72 successful commands (four rank0 captures and two exports); full formal coverage is still pending.
