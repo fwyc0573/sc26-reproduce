@@ -1,6 +1,7 @@
-"""Replay only remote TP1 EP2 receives while checking every local collective operand."""
+"""Replay qualified Qwen peer sends and verify complete local work and optimizer state."""
 
 import argparse
+from contextlib import nullcontext
 from functools import wraps
 import hashlib
 import json
@@ -10,26 +11,50 @@ import sys
 from dense_reduction_replay import DenseReductionReplay
 from inspect_qwen_expert_peer_values import expert_groups
 from qwen_expert_replay import EXCHANGES, load_native_pair, native_exchanges
+from qwen_parallel_replay import ParallelCollectiveReplay, replay_parallel_mappings
+from qualify_qwen_optimizer_inputs import load_qualified_inputs
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-expert-audit-directory", type=Path, required=True)
-    parser.add_argument("--native-expert-ready", type=Path, nargs="+", required=True)
+    parser.add_argument("--native-expert-ready", type=Path, nargs="+")
+    parser.add_argument("--native-parallel-ready", type=Path)
+    parser.add_argument("--native-optimizer-ready", type=Path)
     parser.add_argument("--native-reduction-input-directory", type=Path)
     parser.add_argument("--native-reduction-ring-schedule", type=Path)
     options, remaining = parser.parse_known_args()
-    if (options.native_reduction_input_directory is None) != (options.native_reduction_ring_schedule is None):
-        parser.error("Qwen reduction replay requires both native operands and a qualified ring schedule")
+    parallel_ready = (json.loads(options.native_parallel_ready.read_text())
+                      if options.native_parallel_ready is not None else None)
+    optimizer_ready = (load_qualified_inputs(options.native_optimizer_ready)
+                       if options.native_optimizer_ready is not None else None)
+    if parallel_ready is not None:
+        if (options.native_expert_ready is not None or options.native_reduction_ring_schedule is not None
+                or optimizer_ready is None):
+            parser.error("TP2 replay requires parallel and optimizer qualification instead of TP1 expert/ring inputs")
+        if (not parallel_ready["passed"] or not parallel_ready["execution_completed"]
+                or parallel_ready["native_work_sha256"] != optimizer_ready["native_work_sha256"]
+                or parallel_ready["steps"] != optimizer_ready["steps"]):
+            raise ValueError("Parallel and optimizer qualification must cover the same complete native work")
+        if options.native_reduction_input_directory is None:
+            parser.error("TP2 replay requires the qualified native reduction input directory")
+        if options.native_reduction_input_directory.resolve() != Path(optimizer_ready["native_input_directory"]).resolve():
+            raise ValueError("Optimizer qualification belongs to a different native reduction directory")
+    else:
+        if not options.native_expert_ready or optimizer_ready is not None:
+            parser.error("TP1 replay requires qualified expert boundaries")
+        if (options.native_reduction_input_directory is None) != (options.native_reduction_ring_schedule is None):
+            parser.error("Qwen reduction replay requires both native operands and a qualified ring schedule")
     ring_schedule = (json.loads(options.native_reduction_ring_schedule.read_text())
                      if options.native_reduction_ring_schedule is not None else None)
     if options.native_reduction_input_directory is not None:
         options.native_reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     directory = options.native_expert_audit_directory.resolve()
     directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    readiness = {row["step"]: row for row in
-                 (json.loads(path.read_text()) for path in options.native_expert_ready)}
-    if len(readiness) != len(options.native_expert_ready) or not all(row["passed"] for row in readiness.values()):
+    readiness = ({step: None for step in range(parallel_ready["steps"])} if parallel_ready is not None else
+                 {row["step"]: row for row in (json.loads(path.read_text()) for path in options.native_expert_ready)})
+    if parallel_ready is None and (len(readiness) != len(options.native_expert_ready)
+            or not all(row["passed"] for row in readiness.values())):
         raise ValueError("Expert readiness must contain unique, qualified native steps")
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(root))
@@ -51,6 +76,8 @@ def main():
               for rank in range(int(first["arguments"]["world_size"]))}
     groups, group_hash = expert_groups(Path(audits[0]["source"]), audits[0]["arguments"])
     for step, ready in readiness.items():
+        if parallel_ready is not None:
+            continue
         expected = {(rank, row["layer"], row["microbatch"]) for rank, audit in audits.items()
                     for row in audit["steps"][step]["moe"]}
         checked = [(row["rank"], row["layer"], row["microbatch"]) for row in ready["boundaries"]]
@@ -61,6 +88,7 @@ def main():
     rank, members, snapshots, experts = None, None, None, None
     current = None
     reduction = None
+    parallel = None
     logical_rank = None
     model_parallel_group = None
     bucket_members = {}
@@ -72,23 +100,27 @@ def main():
     original_setup = training.setup_model_and_optimizer
     original_exchange = mappings._profiled_all_to_all_single
     report = {"scope": "Strict remote expert receives and optional reductions for qualified native steps; not timing acceptance.",
-              "completed": False, "exchanges": [], "rejected": None,
+              "completed": False, "exchanges": [], "parallel_steps": [], "rejected": None,
               "native_audit_directory": str(directory), "native_steps": sorted(readiness),
               "cpu_ready_sha256": {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
-                                   for path in options.native_expert_ready}}
+                                   for path in (options.native_expert_ready or [options.native_parallel_ready, options.native_optimizer_ready])}}
 
     @wraps(original_forward)
     def forward(*args, **kwargs):
-        nonlocal snapshots, experts, reduction, snapshot_step
+        nonlocal snapshots, experts, reduction, parallel, snapshot_step
         resolved = get_args()
         if resolved.current_iter not in readiness:
             raise ValueError("Native expert operands have not been qualified for step " + str(resolved.current_iter))
         if snapshot_step != resolved.current_iter:
             with CMD.replay_io_range(resolved):
-                snapshots, experts = load_native_pair(audits, members, resolved.current_iter)
-                if ring_schedule is not None:
+                if parallel_ready is None:
+                    snapshots, experts = load_native_pair(audits, members, resolved.current_iter)
+                else:
+                    parallel = ParallelCollectiveReplay(parallel_ready["native_directory"], rank,
+                                                       resolved.current_iter, options.native_parallel_ready)
+                if options.native_reduction_input_directory is not None:
                     reduction = DenseReductionReplay(options.native_reduction_input_directory, rank,
-                                                     resolved.current_iter, ring_schedule=ring_schedule)
+                        resolved.current_iter, ring_schedule=ring_schedule, scalar_schedule=optimizer_ready)
             snapshot_step = resolved.current_iter
         return original_forward(*args, **kwargs)
 
@@ -151,14 +183,14 @@ def main():
         nonlocal rank, members, logical_rank, model_parallel_group
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         resolved = get_args()
-        if (not resolved.is_scaling_mode or resolved.fake_tp != 1 or resolved.fake_exp != 2
-                or resolved.overlap_grad_reduce):
-            raise ValueError("This expert receive diagnostic requires the measured fake TP1/EP2, overlap-off case")
+        if (not resolved.is_scaling_mode or resolved.fake_tp != (2 if parallel_ready is not None else 1)
+                or resolved.fake_exp != 2 or resolved.overlap_grad_reduce):
+            raise ValueError("Qwen replay requires the qualified fake TP1/TP2, EP2, overlap-off topology")
         rank = resolved.fake_current_rank_id
         members = next(group for group in groups if rank in group)
         report["rank"] = rank
         report["members"] = members
-        if ring_schedule is not None:
+        if options.native_reduction_input_directory is not None:
             logical_groups = ParallelGroupManager(local_size=resolved.fake_local_rank,
                 world_size=resolved.fake_world_size, pp_size=resolved.fake_pp,
                 tp_size=resolved.fake_tp, exp_size=resolved.fake_exp).get_all_groups()
@@ -177,11 +209,13 @@ def main():
             def optimizer_step(*step_args, **step_kwargs):
                 result = original_step(*step_args, **step_kwargs)
                 reduction_steps.append({"step": snapshot_step, "collectives": reduction.finish()})
+                if parallel is not None:
+                    report["parallel_steps"].append({"step": snapshot_step, "collectives": parallel.finish()})
                 return result
             optimizer.step = optimizer_step
         for chunk_index, chunk in enumerate(unwrap_model(model)):
             for name, layer in chunk.named_modules():
-                if isinstance(layer, MoELayer):
+                if parallel_ready is None and isinstance(layer, MoELayer):
                     install(layer, str(chunk_index) + "." + name)
         return model, optimizer, scheduler
 
@@ -226,26 +260,35 @@ def main():
 
     fake_work.sim_forward_step = forward
     training.setup_model_and_optimizer = setup
-    mappings._profiled_all_to_all_single = exchange
-    if ring_schedule is not None:
+    if parallel_ready is None:
+        mappings._profiled_all_to_all_single = exchange
+    if options.native_reduction_input_directory is not None:
         Bucket.start_grad_sync = start_grad_sync
         torch.distributed.all_reduce = all_reduce
     sys.argv = [str(Path(capture.__file__)), *remaining]
     try:
-        capture.main()
-        expected = sum(len(audits[rank]["steps"][step]["moe"]) for step in readiness) * len(EXCHANGES)
-        if len(report["exchanges"]) != expected:
-            raise ValueError("Fake did not consume every qualified native expert exchange")
+        context = (replay_parallel_mappings(lambda: parallel,
+            lambda: {"tp": logical_rank.tp_groups, "exp": logical_rank.exp_groups},
+            lambda: CMD.replay_io_range(get_args())) if parallel_ready is not None else nullcontext())
+        with context:
+            capture.main()
+        if parallel_ready is None:
+            expected = sum(len(audits[rank]["steps"][step]["moe"]) for step in readiness) * len(EXCHANGES)
+            if len(report["exchanges"]) != expected:
+                raise ValueError("Fake did not consume every qualified native expert exchange")
+        elif [row["step"] for row in report["parallel_steps"]] != sorted(readiness):
+            raise ValueError("Fake did not consume every qualified native parallel step")
         report["completed"] = True
     finally:
         destination = Path(remaining[remaining.index("--output-directory") + 1])
         destination.mkdir(parents=True, exist_ok=True)
         (destination / "expert_receive_replay.json").write_text(json.dumps(report, indent=2) + "\n")
-        if ring_schedule is not None:
+        if options.native_reduction_input_directory is not None:
             reduction_report = {"scope": "Exact reduction replay for matched Qwen steps; not timing acceptance.",
                 "completed": report["completed"], "steps": reduction_steps,
                 "native_operands": str(options.native_reduction_input_directory),
-                "ring_schedule_sha256": hashlib.sha256(options.native_reduction_ring_schedule.read_bytes()).hexdigest()}
+                "qualification_sha256": hashlib.sha256((options.native_reduction_ring_schedule
+                    or options.native_optimizer_ready).read_bytes()).hexdigest()}
             (destination / "reduction_replay.json").write_text(json.dumps(reduction_report, indent=2) + "\n")
 
 

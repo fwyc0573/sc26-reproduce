@@ -4736,3 +4736,7 @@ P4 optimizer replay CPU step completed,2026-11-14:33PASS1.77s covers singleton i
 1. 当前TP2 topology需要singleton gradient和MP4scalar，已由实际代码确认。
 2. 固定tree重建目前只有CPU证据；不得套用TP1buffer ring或宣称NCCL/state通过。
 3. 三个原owners继续保留，native未提交，Dense仅占1H800。
+
+P4 complete-entry CPU validation,2026-11-14:initial8command/readinesschecksPASS; both new lifecycle cases fail before entry with KeyError inspection. The command-only synthetic readiness fixture omitted the payload metadata used by the actual pre-start check. Add the fixture field; keep production qualification strict. Expected result: healthy two-step lifecycle completes, injected incomplete parallel consumption leaves completed=false and exits its mapping context. NoGPUfailureorresubmission.
+
+P4 complete-entry local prerequisite completed,2026-11-14:51PASS2.13s, including16generated TP1/TP2 rank commands and two actual entry lifecycle/refusal scenarios with injected boundaries. The existing entry now connects parallel mappings before construction and uses strict per-step optimizer/parallel completion. No core source changed. Company0GPU23newchecks plus48synthetic native-format reductions are prepared; SDKdry-runPASS with Dense0346excluded. Actual native TP2 arithmetic/state and formal timing remain pending. Report:test_report_2026-11-14_qwen_complete_replay.md.

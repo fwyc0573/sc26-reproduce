@@ -1,4 +1,4 @@
-"""Exercise complete matched fake Qwen steps with strict native EP receive replay."""
+"""Exercise matched fake Qwen steps with qualified TP/EP inputs and exact state checks."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +11,7 @@ import sys
 
 from compare_qwen_work_audits import compare_rank
 from compare_dense_state import compare_state
+from qualify_qwen_optimizer_inputs import load_qualified_inputs
 
 
 def main():
@@ -19,7 +20,9 @@ def main():
     parser.add_argument("--native-work-report", type=Path, required=True)
     parser.add_argument("--ranks", type=int, nargs="+")
     parser.add_argument("--native-pipeline-ready", type=Path, required=True)
-    parser.add_argument("--native-expert-ready", type=Path, nargs="+", required=True)
+    parser.add_argument("--native-expert-ready", type=Path, nargs="+")
+    parser.add_argument("--native-parallel-ready", type=Path)
+    parser.add_argument("--native-optimizer-ready", type=Path)
     parser.add_argument("--native-expert-audit-directory", type=Path, required=True)
     parser.add_argument("--cloud-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
@@ -27,13 +30,30 @@ def main():
     parser.add_argument("--native-reduction-input-directory", type=Path)
     parser.add_argument("--native-reduction-ring-schedule", type=Path)
     options = parser.parse_args()
-    if (options.native_reduction_input_directory is None) != (options.native_reduction_ring_schedule is None):
-        parser.error("Qwen reduction replay requires both native operands and a qualified ring schedule")
+    parallel_ready = (json.loads(options.native_parallel_ready.read_text())
+                      if options.native_parallel_ready is not None else None)
+    optimizer_ready = (load_qualified_inputs(options.native_optimizer_ready, check_files=not options.dry_run)
+                       if options.native_optimizer_ready is not None else None)
+    if parallel_ready is not None:
+        if (options.native_expert_ready is not None or options.native_reduction_ring_schedule is not None
+                or optimizer_ready is None or options.native_reduction_input_directory is None):
+            parser.error("TP2 replay requires parallel/optimizer qualification and reduction operands")
+        if (not parallel_ready["passed"] or not parallel_ready["execution_completed"]
+                or parallel_ready["native_work_sha256"] != optimizer_ready["native_work_sha256"]):
+            raise ValueError("Parallel and optimizer qualification must cover the same complete native work")
+        if options.native_reduction_input_directory.resolve() != Path(optimizer_ready["native_input_directory"]).resolve():
+            raise ValueError("Optimizer qualification belongs to a different native reduction directory")
+    else:
+        if not options.native_expert_ready or optimizer_ready is not None:
+            parser.error("TP1 replay requires qualified expert boundaries")
+        if (options.native_reduction_input_directory is None) != (options.native_reduction_ring_schedule is None):
+            parser.error("Qwen reduction replay requires both native operands and a qualified ring schedule")
     cloud = options.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     scripts = Path(__file__).resolve().parent
     native = json.loads(options.native_command_report.read_text())
-    case = next(row for row in native["cases"] if row["case"] == "expert_replicas")
+    case_name = "tensor_parallel" if parallel_ready is not None else "expert_replicas"
+    case = next(row for row in native["cases"] if row["case"] == case_name)
     native_work = json.loads(options.native_work_report.read_text())
     native_case = next(row for row in native_work["commands"] if row["case"] == case["case"])
     if not native_work["execution_completed"] or native_case["world_size"] != case["world_size"]:
@@ -42,12 +62,18 @@ def main():
     if len(set(ranks)) != len(ranks) or any(rank < 0 or rank >= case["world_size"] for rank in ranks):
         parser.error("ranks must be unique members of the native topology")
     steps = native_work["warmup_steps"] + native_work["measured_steps"]
-    readiness = [json.loads(path.read_text()) for path in options.native_expert_ready]
-    if sorted(row["step"] for row in readiness) != list(range(steps)):
-        raise ValueError("Expert readiness must qualify every complete native step exactly once")
-    if any(not row["passed"] or not set(ranks) <= {item["rank"] for item in row["boundaries"]}
-           for row in readiness):
-        raise ValueError("Native expert receive inputs must pass CPU assembly checks for all selected ranks and steps")
+    if parallel_ready is not None:
+        if (parallel_ready["steps"] != steps or optimizer_ready["steps"] != steps
+                or sorted(parallel_ready["ranks"]) != list(range(case["world_size"]))
+                or parallel_ready["native_work_sha256"] != hashlib.sha256(options.native_work_report.read_bytes()).hexdigest()):
+            raise ValueError("TP2 qualification does not cover the selected native ranks and steps")
+    else:
+        readiness = [json.loads(path.read_text()) for path in options.native_expert_ready]
+        if sorted(row["step"] for row in readiness) != list(range(steps)):
+            raise ValueError("Expert readiness must qualify every complete native step exactly once")
+        if any(not row["passed"] or not set(ranks) <= {item["rank"] for item in row["boundaries"]}
+               for row in readiness):
+            raise ValueError("Native expert receive inputs must pass CPU assembly checks for all selected ranks and steps")
     deterministic = native_work["deterministic_backward"]
     expected_audits = {rank: options.native_expert_audit_directory / ("rank" + str(rank) + ".json")
                        for rank in range(case["world_size"])}
@@ -62,7 +88,7 @@ def main():
         "--native-command-report", str(options.native_command_report),
         "--native-pipeline-ready", str(options.native_pipeline_ready),
         "--cloud-directory", str(cloud), "--local-report", str(options.local_report),
-        "--cases", "expert_replicas", "--ranks", *[str(rank) for rank in ranks],
+        "--cases", case_name, "--ranks", *[str(rank) for rank in ranks],
         "--warmup-steps", str(native_work["warmup_steps"]),
         "--measured-steps", str(native_work["measured_steps"]), "--audit-work", "--dry-run"], text=True))
     for row in fit["commands"]:
@@ -72,17 +98,22 @@ def main():
         for flag, value in (("--trace-start", "1"), ("--scaling-min-warmup-iters", "0"),
                             ("--scaling-profile-iters", str(steps))):
             command[command.index(flag) + 1] = value
-        command.extend(["--native-expert-audit-directory", str(options.native_expert_audit_directory),
-                        "--native-expert-ready", *[str(path) for path in options.native_expert_ready]])
+        command.extend(["--native-expert-audit-directory", str(options.native_expert_audit_directory)])
+        if parallel_ready is not None:
+            command.extend(["--native-parallel-ready", str(options.native_parallel_ready),
+                            "--native-optimizer-ready", str(options.native_optimizer_ready)])
+        else:
+            command.extend(["--native-expert-ready", *[str(path) for path in options.native_expert_ready]])
         if options.native_reduction_input_directory is not None:
-            command.extend(["--native-reduction-input-directory", str(options.native_reduction_input_directory),
-                            "--native-reduction-ring-schedule", str(options.native_reduction_ring_schedule)])
+            command.extend(["--native-reduction-input-directory", str(options.native_reduction_input_directory)])
+        if options.native_reduction_ring_schedule is not None:
+            command.extend(["--native-reduction-ring-schedule", str(options.native_reduction_ring_schedule)])
         if deterministic:
             command.append("--deterministic-backward")
         for flag in ("--train-iters", "--lr-decay-iters"):
             if command[command.index(flag) + 1] != native_case["command"][native_case["command"].index(flag) + 1]:
                 raise ValueError("Fake and native scheduler configuration differs: " + flag)
-    report = {"scope": "Complete native-step EP receive and optional optimizer-state diagnostic; formal timing and TP2 remain unqualified.",
+    report = {"scope": "Complete native-step TP/EP receive and optimizer-state diagnostic; formal timing remains unqualified.",
               "python": sys.version, "commands": fit["commands"], "ranks": [], "steps": steps,
               "native_work_report": str(options.native_work_report), "deterministic_backward": deterministic}
     if options.dry_run:
@@ -119,7 +150,8 @@ def main():
             result = {"rank": row["rank"], "returncode": row["returncode"], "receipt": str(receipt)}
             if receipt.exists():
                 replay = json.loads(receipt.read_text())
-                result.update(completed=replay["completed"], exchanges=replay["exchanges"], rejected=replay["rejected"])
+                result.update(completed=replay["completed"], exchanges=replay["exchanges"], rejected=replay["rejected"],
+                              parallel_steps=replay.get("parallel_steps", []))
             if audit_path.exists():
                 fake = json.loads(audit_path.read_text())
                 native = json.loads((options.native_expert_audit_directory / ("rank" + str(row["rank"]) + ".json")).read_text())

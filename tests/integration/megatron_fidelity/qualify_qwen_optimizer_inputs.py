@@ -44,6 +44,33 @@ def scalar_schedule(inspection, directory, steps):
             "groups": list(groups.values()), "passed": bool(complete), "execution_completed": True}
 
 
+def load_qualified_inputs(path, check_files=True):
+    """Check published CPU qualification without rereading large operand tensors."""
+    report = json.loads(Path(path).read_text())
+    if not report["passed"] or not report["execution_completed"]:
+        raise ValueError("Native optimizer operands have not passed CPU qualification")
+    work = Path(report["native_work_report"])
+    if hashlib.sha256(work.read_bytes()).hexdigest() != report["native_work_sha256"]:
+        raise ValueError("Native optimizer work report changed after qualification")
+    for name in ("qualify_qwen_optimizer_inputs.py", "inspect_qwen_reduction_inputs.py",
+                 "dense_reduction_replay.py"):
+        if hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() != report["source_sha256"][name]:
+            raise ValueError("Native optimizer reconstruction source changed after qualification: " + name)
+    if check_files:
+        manifests = {}
+        for row in report["inspection"]["payloads"]:
+            operand = Path(row["path"])
+            stat = operand.stat()
+            if (stat.st_size, stat.st_mtime_ns) != (row["bytes"], row["mtime_ns"]):
+                raise ValueError("Native optimizer operand changed after CPU qualification")
+            manifest = operand.parent / "collectives.json"
+            if manifest not in manifests:
+                manifests[manifest] = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            if manifests[manifest] != row["manifest_sha256"]:
+                raise ValueError("Native optimizer manifest changed after CPU qualification")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-work-report", type=Path, required=True)
