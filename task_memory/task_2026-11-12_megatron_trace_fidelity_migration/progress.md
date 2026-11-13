@@ -57,7 +57,10 @@
 - **completed CPU native-pipeline staging:** `exp-1113-175244-157518` Succeeded/exit0/restart0/node0174/Python3.9.18/Torch2.1.2;creator/NFS/image/sourcehashesverified andownerended. All1920native tensorsvalidated againstactualaudit,757589760serializedbytes/16case-ranks. READYretained;18:09:17HKT cheapchange-since-validationchecksPASS forall1920files.
 - **completed P3/P4 native pipeline replay; residual values pending:** outerfit/parallelrunners now reuseexisting `--native-replay-directory` viaCPU READY,with16actualcase/rankcommands andmetadata/window/AST/statpreflightPASS. ActualeightH800replayaudit `exp-1113-181146-417877` is submitted afteroldcontainersended;launcher20391/PID4006584alive,source07b0f3e/16frozenfiles. Actual Succeeded/node0080/exit0/restart0; all16case/ranks complete, owner verifies16 hashes and ends. All1920 actual received pipeline tensors match; outgoing/remote work and state remain mismatched. RemoteTP/EPandstate differenceswill remainvisible. Analyzerverificationcomplete; noextensionsneeded. Corrected5/10/3 per-case/rank5%compute/10%step acceptance stillunfinished.
 
-- **completed P3 native-exit debugger prerequisite:** basic image check `exp-1113-181416-868927` and two-rank check `exp-1113-182739-179859` both Succeeded/exit0/restart0 on nodes0256/0104. Image Python3.9.18 passes 0/7/SIGABRT255 and torchrun normal0/abort1 with actual stack. Both owners ended after creator/image/local parent NFS and four/six source hashes verified. Native GPU exit diagnosis remains pending; corrupting component UNKNOWN.
+- **completed P3 native-exit debugger prerequisite:** basic image check `exp-1113-181416-868927` and two-rank check `exp-1113-182739-179859` both Succeeded/exit0/restart0 on nodes0256/0104. Image Python3.9.18 passes 0/7/SIGABRT255 and torchrun normal0/abort1 with actual stack. Both owners ended after creator/image/local parent NFS and four/six source hashes verified. Native GPU diagnostic completed with24 normal exits but did not reproduce the abort; corrupting component UNKNOWN. Fresh unperturbed references are now running.
+
+- **completed P3/P4 first-dispatch peer RCA:** `exp-1113-185141-645929` Succeeded/exit0/restart0; owner62571 ended after creator/image/local parent NFS and all four hashes verified. All8 actual full native dispatch assemblies and fake self-only assemblies pass. Missing peer rows4064/8192 at the first MoE boundary; local offsets and order are correct. Remote receive correction, TP and training state remain pending.
+- **in-progress P3 native off reference:** `exp-1113-185812-155245`,8H800/64CPU/256GB/codesign, launcher11592 alive,15 native source/input files frozen. Unchanged six commands cover2cases x3repetitions/5warmup/10measured. GDB diagnostic `exp-1113-185210-797611` ended Succeeded with21 hashes unchanged; its normal24 exits do not repair the original abort. Fresh no-GDB references preserve failures and must be fully qualified before acceptance.
 
 - **pending — P5b/P6B/P6A/P7:** migrate the fixed target, validate overlap and B full fake workflows, establish A resources and full-model accuracy, then deliver the experience skill and English archive. Final branch consolidation remains required; no source needed by the native job or comparison waiter may change during their execution.
 
@@ -2537,3 +2540,66 @@ P3/P4 next submissions, 2026-11-13: CPU peer reconstruction `exp-1113-185141-645
 1. 1920实际pipeline tensors现在全部一致；没有把computed outgoing差异误判为replay失败。
 2. 新CPU/GPU任务分别检验首处EP差异和native退出问题；保持owner和冻结文件。
 3. Remote/state、三轮timing、migration/overlap/Bfullfake/A/skills仍未完成。
+
+
+P3 native diagnostic result,2026-11-13: GDB execution completed all3expert-replicas repetitions,24normal native rank exits and360complete rank-steps with8F/8B/finite successful optimizer. Full24logs show normal exits/noSIGABRT/noSIGSEGV; original abort was NOT reproduced and corrupting component remainsUNKNOWN. Exact currentplatform/owner receipt isSucceeded with21unchanged hashes. This is a negative reproduction result and never a fix or formal timing pass. Qualification `native_exit_diagnostic_qualification_1113d.json`, raw logs/sample paths in the personal cloud. No teardown behavior was changed.
+
+P3 next unperturbed references,2026-11-13: prepared `/data/ycfeng/tmp/megatron-qwen-native-off-launch-1113e.py`, eightH800/64CPU/256GB,15frozen hashes, unchanged native source/command. CPUSDK/AST and sixactualvectors for2cases x3repetitions/5warmup/10measured/8microbatches PASS. Hypothesis/limit: the one observed abort is intermittent or affected by GDB/node scheduling; GDB did not establish repair. These unchanged no-GDB controls fill the missing required successful references and retain any actual failure. Submit only after currentdiagnosticSucceeded containers andownerterminalreceipt areverified; noautomaticlibrary/teardownfix or acceptancechange. If this execution aborts, preserveitsactualstack/error and do not mark partialreferencescomplete.
+
+
+P3/P4 actual peer RCA milestone,2026-11-13: CPUquery passed all8ranks on Python3.9.18/Torch2.1.2. Full actual sender/expert assembly equals native firstdispatch; self-only assembly equals actual fake firstdispatch, with matching inputs/routes and verified native tensor identities. Missingpeer rows4064/8192 across8ranks; knownself order/offsets are correct. Exactselectedcounts, file/audit hashes and report are in `qwen_expert_peer_diagnosis_1113d.json` and `test_report_2026-11-13_qwen_self_exchange.md`. This establishes first-boundary value cause, not timing bias. Next correction needs remote receives, not another self-offset change. CPUsourcefreeze remains untilownerterminal verification; nativeGDBreaderendedSucceeded with21hashes unchanged.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始基线/worktrees保留。 |
+| P2 | PASS | 固定target/B先A/八GPU/5%和10%保持。 |
+| P3 | TODO | Work和RCA推进；nativeoff完整成功reference/compute未完成。 |
+| P4 | TODO | Pipeline1920exact、EPpeer首处因果通过；remote/state/timing待完成。 |
+| P5a | PASS | 固定target runtime/API映射已记录。 |
+| P5b | TODO | 依赖P3/P4。 |
+| P6B | TODO | Accuracy、overlap、fullfake待完成。 |
+| P6A | TODO | B之后full-model资源和accuracy待完成。 |
+| P7 | TODO | Skills、archive、最终整合待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 8607172至实际peer/GDB结果｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Peer query得到8/8实证即停止扩展；GDB只运行既定三轮。 |
+| D2 细节反复重试 | CLEAR | Peer假设已在运行前记录且通过；GDB无复现如实记录，freshoff填写既定成功reference覆盖，不宣称修复。 |
+| D3 支线问题修补 | CLEAR | Peer值和native退出均属既定P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | CPUquery与GPUdiagnostic并行；结束后才换8GPUoffreference。 |
+| D5 超范围镀金 | CLEAR | 无core接口、格式、阈值变化。 |
+| D6 分析空转 | CLEAR | 实际8rank首次dispatch因果明确，正常24native退出记录完成。 |
+| D7 路线违背 | CLEAR | 原Failed未转PASS、GDB不作timingreference、资源和target保持。 |
+
+**文档检查：** S5 当前reader状态已更新。S1–S4/S6未发现缺陷。
+**归因：** 无执行偏离；S5是过期运行状态。
+
+## 3. 纠正建议
+
+**分支：** B：按实际完成状态更新。
+
+**文档更新（先执行）：**
+1. progress.md Current State、self-exchange及debugger报告：记录CPUquery/GDB实际结果和新nativeoff运行（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：先消费`exp-1113-185812-155245` → 完成标志：2cases x3repetitions全部8rank/5+10steps，成功nativeoffreferences或明确保留失败。
+2. 并行P4：根据实际peer证据准备最小remote-receive correction；保留local work和communication metadata，复用现有replay机制。
+3. P3/P4：完整匹配work/state之后三轮5%compute/10%step，再固定target迁移、overlap/Bfullfake/A/skills。
+
+## 4. 最值得关注的 3 点
+
+1. EP首次差异来自缺失peer values，已用真实native输入和fake结果证明；不再修改self offsets。
+2. GDB三轮没有复现abort，原因UNKNOWN；freshoff保持完整失败处理。
+3. P3/P4尚未完成，迁移/A/skills不可据此称为通过。

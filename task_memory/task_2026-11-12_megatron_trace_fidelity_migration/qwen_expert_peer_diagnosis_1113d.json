@@ -1,0 +1,188 @@
+{
+  "scope": "First native MoE dispatch peer reconstruction only; no CUDA or timing.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "expert_groups": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "rank_generator_sha256": "b78b9ce871c3df29c6b84beb9fda119061d721bd781bc65f30cd02ca2d8449c9",
+  "ranks": [
+    {
+      "rank": 0,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "bd9186060ceeae9ac0d62d33b60b3aa5a287561848a04797ddfabc8553d60775",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank0/step0.pt",
+      "snapshot_bytes": 493853874,
+      "fake_audit_sha256": "8f46503761bfef393b4a551ff7d11cc3d6ca2665b7468fc018c591e34645236b",
+      "native_dispatch_shape": [
+        998,
+        1024
+      ],
+      "peer_token_rows": 495,
+      "total_token_rows": 998,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 506694
+    },
+    {
+      "rank": 1,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "c74f4ecd7f929f47485008ad57528f69861b6775fcc53f20e48da9decf17f3d0",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank1/step0.pt",
+      "snapshot_bytes": 514301106,
+      "fake_audit_sha256": "3d34b87fa8a06b285e6366fb5dc144c4630b6e17eb3db81a5e844fb7c57b5c81",
+      "native_dispatch_shape": [
+        1050,
+        1024
+      ],
+      "peer_token_rows": 521,
+      "total_token_rows": 1050,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 533367
+    },
+    {
+      "rank": 2,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "ec77ee37069feecfa6aced1fca5719159444238d83caeba6433f652b2168a2ab",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank2/step0.pt",
+      "snapshot_bytes": 493853874,
+      "fake_audit_sha256": "a9ff14f6d60ca9720e7ff504a0bffb6e0f61005fbe6478ded708086de189186a",
+      "native_dispatch_shape": [
+        998,
+        1024
+      ],
+      "peer_token_rows": 495,
+      "total_token_rows": 998,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 506733
+    },
+    {
+      "rank": 3,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "9d0656d6c081a358952be44e8fbe4e1cef9320e6cdba41b92d13ad878cd7ff3a",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank3/step0.pt",
+      "snapshot_bytes": 514301106,
+      "fake_audit_sha256": "19880621c4f8f4d7d54b997c13d310d26f2a7ff294fa0e778072288b7e2ac97a",
+      "native_dispatch_shape": [
+        1050,
+        1024
+      ],
+      "peer_token_rows": 521,
+      "total_token_rows": 1050,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 533345
+    },
+    {
+      "rank": 4,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "6d62d1497b4b64cdd4b07429f6660f95d089e569211b1d216aa7c9b28ce90d05",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank4/step0.pt",
+      "snapshot_bytes": 493853874,
+      "fake_audit_sha256": "880ef390ac07ffb2a10146179b1c23e6fe60621f2aa99a840eccd11c97c5f011",
+      "native_dispatch_shape": [
+        998,
+        1024
+      ],
+      "peer_token_rows": 495,
+      "total_token_rows": 998,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 506562
+    },
+    {
+      "rank": 5,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "c2711fa22d64c46b6421af018e93de85a2a830c63c49f7c5829efb8471c8663a",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank5/step0.pt",
+      "snapshot_bytes": 514301106,
+      "fake_audit_sha256": "6eb800e8b8687d958637884b4266e48327cfb0e2ae7d975d048b02152bba240b",
+      "native_dispatch_shape": [
+        1050,
+        1024
+      ],
+      "peer_token_rows": 521,
+      "total_token_rows": 1050,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 533132
+    },
+    {
+      "rank": 6,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "73f22fbc636148dfb0bd7ff0dea822bf17be3d5d0e5c3d607d5634acc4a9ce8b",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank6/step0.pt",
+      "snapshot_bytes": 493853874,
+      "fake_audit_sha256": "6aa9730b059be29d4ce190a3c20225690194460a5a99b35c78f20ab1bc918c50",
+      "native_dispatch_shape": [
+        998,
+        1024
+      ],
+      "peer_token_rows": 495,
+      "total_token_rows": 998,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 506616
+    },
+    {
+      "rank": 7,
+      "layer": "0.decoder.layers.0.mlp",
+      "microbatch": 0,
+      "native_audit_sha256": "0ee05796427632fb9bff137202c89057b673ba86be435298ca1e2df6fc2b07a8",
+      "native_snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/pipeline_replay/moe/rank7/step0.pt",
+      "snapshot_bytes": 514301106,
+      "fake_audit_sha256": "3863b250122fb2c20438cc6b0f61c569dbb7e52e943084767342106eea77a32e",
+      "native_dispatch_shape": [
+        1050,
+        1024
+      ],
+      "peer_token_rows": 521,
+      "total_token_rows": 1050,
+      "native_peer_assembly_exact": true,
+      "fake_self_assembly_exact": true,
+      "fake_input_exact": true,
+      "fake_routing_exact": true,
+      "missing_peer_elements": 533169
+    }
+  ],
+  "passed": true,
+  "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_peer_diagnosis_1113d.json"
+}

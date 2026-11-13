@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Reconstructed all eight actual first-dispatch native peer payloads and matched fake self-only results. |
 | 2026-11-13 | Recorded worker89-check PASS and live all-rank/CPU-stage status; CUDA diagnosis remains pending. |
 | 2026-11-13 | Recorded actual autograd red/green checks and prepared all-rank CUDA work verification. |
 
@@ -80,3 +81,27 @@ The full retained comparison observes720zeroMoEinputs perrank onTP2ranks1/3. All
 CPUactual-production-method command: `timeout 60s /data/ycfeng/envs/miles-agent-opd-cpu/bin/python /data/ycfeng/tmp/megatron-qwen-vocab-self-rca-1113c.py`, Python3.12.13/Torch2.11.0+cu130. It executes theactualAST-extracted`VocabParallelEmbedding.forward` on everyreachabletokenID0–255 withnativevocab-shards24704rows anddiagnostic hidden2/onesweights. Expected/actual: ownerTP0nonzero512elements;fakeTP1nonzero0elements;truepeer-sum nonzero512elements. **PASS**. Selected sourcehash/results: `qwen_tp_embedding_self_rca_1113c.json`. This reducedCPUfixture proves mask/reductionsemantics,notfullmodeltiming. No nativeembeddingsnapshot was replaced, nozero/randomsubstitute was added, andallcurrentruntimefiles remainfrozen.
 
 Next: consume actualpipelineworkresults,then use actualremote TP/EP operands toqualifyremainingwork. A compute-durationbias cannotbe quantifiedfromthiszero-valueobservationalone.
+
+
+## Actual First-Dispatch Peer Reconstruction
+
+The recorded hypothesis was tested by CPU-only `inspect_qwen_expert_peer_values.py`: assemble each local expert's token rows in the actual native sender order from the native input tensors and routing indices. The complete assembly must match native dispatch; preserving only the target rank's rows must match actual fake dispatch. This directly distinguishes missing peer values from a wrong local offset or permutation.
+
+Exact launcher `/data/ycfeng/tmp/megatron-qwen-expert-peer-launch-1113d.py`, job `exp-1113-185141-645929`,0GPU/8CPU/16GB/codesign/company image/local parent NFS. Platform/replica Succeeded, worker exit0/restart0; creator, local parent NFS, image and four source hashes verified before owner ended. Worker Python3.9.18/Torch2.1.2. Native groups are derived through the actual RankGenerator: `[0,1]`, `[2,3]`, `[4,5]`, `[6,7]`. Eight existing native step0 snapshots and eight completed pipeline-replay fake audits passed exact size/completion preflight before submission. No new GPU capture, native execution or training behavior change.
+
+Actual query command vectors and four source hashes are in `qwen_expert_peer_submission_1113d.json`. Selected results and exact native/fake audit/snapshot paths are in `qwen_expert_peer_diagnosis_1113d.json`; raw result is in the personal cloud. Every selected native input/routing/dispatch tensor was checked against its own audit identity before assembly. **PASS8/8** for full native assembly and actual fake self-only assembly. Input/routes also match at this first boundary.
+
+| Rank | Native dispatch rows | Peer rows missing from fake | Nonzero elements missing from fake | Native full assembly | Fake self assembly |
+| --- | ---: | ---: | ---: | --- | --- |
+| 0 | 998 | 495 | 506694 | PASS | PASS |
+| 1 | 1050 | 521 | 533367 | PASS | PASS |
+| 2 | 998 | 495 | 506733 | PASS | PASS |
+| 3 | 1050 | 521 | 533345 | PASS | PASS |
+| 4 | 998 | 495 | 506562 | PASS | PASS |
+| 5 | 1050 | 521 | 533132 | PASS | PASS |
+| 6 | 998 | 495 | 506616 | PASS | PASS |
+| 7 | 1050 | 521 | 533169 | PASS | PASS |
+
+Across eight ranks,4064 of8192 first-dispatch rows come from peers and are replaced by zeros in fake execution. The known local contribution is in the correct rows and order. This identifies missing remote EP payload as the cause of this first dispatch value difference; correcting local offsets again would not supply it. The measured native/fake equality is limited to the first step's first MoE layer/microbatch. Later values, gradients/state and timing remain unqualified. These counts do not quantify a compute-duration error.
+
+Next implementation must supply actual peer receive values while retaining the original local computation and communication metadata. The existing pipeline replay handles pipeline tensors only. Native TP collectives and gradient synchronization also remain separate qualification work. No tolerance, comparator rule or scaling constant was changed.

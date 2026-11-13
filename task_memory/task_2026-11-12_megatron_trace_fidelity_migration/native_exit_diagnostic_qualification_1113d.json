@@ -1,0 +1,297 @@
+{
+  "scope": "GDB-perturbed native diagnosis: abort not reproduced, no timing acceptance or repair claim.",
+  "commands": [
+    {
+      "repetition": 0,
+      "case": "expert_replicas",
+      "qualified_work": true,
+      "ranks": [
+        {
+          "repetition": 0,
+          "rank": 0,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank0.json",
+          "sha256": "be8809c7420ad04d82fd06a9eeeb50e9493726c0ead9d1ca179c346ea459eec7",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank0.gdb.log",
+          "gdb_sha256": "897b6502d3d2d7fc6003d2f85683f5f2734b56f56224afec7c9880c4f1416dcd",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 1,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank1.json",
+          "sha256": "4ac6ed57f6f3f0fd17036e94e25c24eba8bb69e3d9037ff7163a641c40afa73c",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank1.gdb.log",
+          "gdb_sha256": "3dbe52de4a0a3690c804acbed17423467ae7d1cb207e63c87aa57978b3a0926d",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 2,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank2.json",
+          "sha256": "a8818457246c504824ef1c4ec6f18964b4f04bd0219827d4e35c3107aac9b22a",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank2.gdb.log",
+          "gdb_sha256": "cf3fbe39e4ca04720b9cfdb846cf5e590c24d002165bb8b74e0d5c5beac86f7f",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 3,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank3.json",
+          "sha256": "33bb4f4108d3cde1a1ca3eef646cc1caa9ad233ca8ca31cba2483fe3448ffc97",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank3.gdb.log",
+          "gdb_sha256": "e0ab53b23e77f22440f3a264e27321cdb0636463316fb18839828837d0a91692",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 4,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank4.json",
+          "sha256": "88c3a043a6c43d120864e28147c829e3493084f31496259ea49e5dc916b60bf4",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank4.gdb.log",
+          "gdb_sha256": "d3d9aa7174018e1aa83858c29d4527c4b5a44553212597c20c39ea24b3893e92",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 5,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank5.json",
+          "sha256": "37a636d77676dd10fc980f3ab249297cc4acf0e8c2edc6d29a98e2002eda8963",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank5.gdb.log",
+          "gdb_sha256": "3881a783d12bb11f13b3635342c2fa4ddc911994a591a043b3e9293b675a04c2",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 6,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank6.json",
+          "sha256": "6dc683118c27d4e1138ccf699f83ee80c004b7f7d5b5bccbf314307185056557",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank6.gdb.log",
+          "gdb_sha256": "8709205a98e4fc202e8c93d984f92427d040e45ec6cd4ea049325b4db104b21f",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 0,
+          "rank": 7,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_samples/rank7.json",
+          "sha256": "63e8e77389c4d7735b8ebdc18955de9b46620591ffeb7aedaab5ff0ea848d3a0",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition0_off_gdb/rank7.gdb.log",
+          "gdb_sha256": "0e0eb6886a0fb548c5f899395387dbf9445d6a1312992b8dd18636b4372c39b0",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        }
+      ],
+      "diagnostic_step_median_ms": 353.8745138794184
+    },
+    {
+      "repetition": 1,
+      "case": "expert_replicas",
+      "qualified_work": true,
+      "ranks": [
+        {
+          "repetition": 1,
+          "rank": 0,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank0.json",
+          "sha256": "d7bc0c478e5a7ead0b435eb1ddfe07f6671be8c188911df3877d4de9dfb36a75",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank0.gdb.log",
+          "gdb_sha256": "70aa802a8c9a495ae2c43606736d77d7057b680f4fa48f80087e9354bcc1632c",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 1,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank1.json",
+          "sha256": "abb7538d82ec7ec51269aadc52f4964cc5e65dfa58ef0ba3d765b5a81f3fcb57",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank1.gdb.log",
+          "gdb_sha256": "e5bdfa2af0ff1f275093e9903b42291e8b37893d494304ccd56b7c90019154cb",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 2,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank2.json",
+          "sha256": "4927f9b45b4566afcec64e9dfc81eb1277197f0c661ac4f1fdf7f8f8b5dfea57",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank2.gdb.log",
+          "gdb_sha256": "52c67b85e0cd51233b8fe4a9b5a7252139afadcfb3ef2fc8f4df1ee2ada61883",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 3,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank3.json",
+          "sha256": "275b5ccd3e3c152be31add9b3ec23cc9a89bf277aa32909eb6c6e5d99597bf37",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank3.gdb.log",
+          "gdb_sha256": "7b97f3b6addb1e54746375279a2e4acb767bb40624def345cd544513af1564dc",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 4,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank4.json",
+          "sha256": "e1a72eb12aa535890814a4687cb9d26d6db0268af71e786292ab855b04150732",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank4.gdb.log",
+          "gdb_sha256": "053e4329aa42af3acbb44bb6738ffe964addc78534959d0e2270cf60cfb861bc",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 5,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank5.json",
+          "sha256": "eed7eab437d570b4ed634230bdd2882fc5b570734c9a5a589b1f03a7cd559303",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank5.gdb.log",
+          "gdb_sha256": "e5cbc31b7c359b9e3c3de9b9c9f45f8261005b0a5ce0ff3ead8c2af71c9d98ee",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 6,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank6.json",
+          "sha256": "be66c0f7850f0f8d8604fac907d0e1c08137d0ab98c66560c08cac8ed7fac171",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank6.gdb.log",
+          "gdb_sha256": "a80af8cbbc4e75f69a60540a2e3c6618fafcc039481f4f04bea82627df79f2db",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 1,
+          "rank": 7,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_samples/rank7.json",
+          "sha256": "fcf02999f88659ca935d0bcf9dbc31fdfb0b744baff68222c52aa73735d65139",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition1_off_gdb/rank7.gdb.log",
+          "gdb_sha256": "5ccfbf11c6a1d3e823e9c853da8200319bae090cecf12a14c6728601ad532f54",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        }
+      ],
+      "diagnostic_step_median_ms": 336.31002251058817
+    },
+    {
+      "repetition": 2,
+      "case": "expert_replicas",
+      "qualified_work": true,
+      "ranks": [
+        {
+          "repetition": 2,
+          "rank": 0,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank0.json",
+          "sha256": "c1ec328ac8e1d31498f3680b890e454774529cb8c8c12f4f0a66f6fcfd62de9b",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank0.gdb.log",
+          "gdb_sha256": "8168bb8ed9936de8a94fafc89d2adbab6e16572945554832babac7808d31e5bd",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 1,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank1.json",
+          "sha256": "a1d1f2a0e84308eae670bf1b48484b2c8699bf992a3e82dd710b90149353d2bf",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank1.gdb.log",
+          "gdb_sha256": "488d20807c1f5118b9eca759cdea9291c1c312f4b0374af2f72c2c5ed3a027d6",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 2,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank2.json",
+          "sha256": "48d46e92296b61fecec26a4bbd1f96ae1b38ed17202f11b3da722df4df44219a",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank2.gdb.log",
+          "gdb_sha256": "d848d72377fdf19e41134132ed62bde5b4dd545be2cef0725ade39a973e7f20f",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 3,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank3.json",
+          "sha256": "3987387a1e087ea928a56885487c3ec8f02adfe7e560b0a0b4449e2cc08b3d83",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank3.gdb.log",
+          "gdb_sha256": "e515eda8c77c4304b722fe3c3e95e95228fb75276f40c2a6e88d0e5e5a97f3a4",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 4,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank4.json",
+          "sha256": "bdb8179124e0f848345310fd3605deb42d7d3dadb75e4ecc1ae21544d3c6caa4",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank4.gdb.log",
+          "gdb_sha256": "3d92ecd78aa311c8392add3279ffb5e6cbe7886160727e01764b93d624f8fcfc",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 5,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank5.json",
+          "sha256": "38d50dbc55709f34159c2d8c81d1abf5d0c4a2b9e3097d97d72a350db79365a7",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank5.gdb.log",
+          "gdb_sha256": "111fc74b764f465d4b2be4f8e5ef7316dbade6dd4505373d5bc4b4adddf50ddb",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 6,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank6.json",
+          "sha256": "dfd4e0c103a225835b0f7f4f7f25ab30441c6796b46f667291576516d6d6b6f5",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank6.gdb.log",
+          "gdb_sha256": "6e7098a5a8215207e7edd11aafd3bee87acc231df57911a84bcba39efc7ab09a",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        },
+        {
+          "repetition": 2,
+          "rank": 7,
+          "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_samples/rank7.json",
+          "sha256": "ac624ab69af20a6b5f6aff01c442cde123e7e421ff83d8f464e1dd64d1f25fd0",
+          "gdb_log": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_exit_diagnostic_1113d/expert_replicas_repetition2_off_gdb/rank7.gdb.log",
+          "gdb_sha256": "47f1ceae7618e4df35c25b9960a3ec3105737eff5e2e37f2657d520ab1c6d25a",
+          "normal_exit_seen": true,
+          "abort_seen": false,
+          "segfault_seen": false
+        }
+      ],
+      "diagnostic_step_median_ms": 341.1676147952676
+    }
+  ],
+  "normal_rank_exits": 24,
+  "complete_rank_steps": 360,
+  "abort_reproduced": false,
+  "corrupting_component": "UNKNOWN"
+}
