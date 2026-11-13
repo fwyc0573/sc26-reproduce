@@ -1,0 +1,118 @@
+{
+  "created_at": "2026-11-13T12:19:52.615853+00:00",
+  "scope": "Zero-GPU isolated real-module loss/auxiliary-gradient regression; EP GPU effect remains pending.",
+  "gpu": 0,
+  "cpu": 4,
+  "mem_gb": 16,
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": "bash -lc 'mkdir -p /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j && cd /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes && /opt/conda/envs/megatron_env/bin/python -m pytest -q /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py --junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j/loss_regression.xml'",
+  "argv": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py",
+    "--junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j/loss_regression.xml"
+  ],
+  "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j",
+  "source_commit": "a19952680e88e4c954768598cf21da7a85ca3f7f",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py": "55c8cc5e93b45cc6c528baf227f4454abfa288c95a3c4929767dacb93e66331a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/utils.py": "ff196cbfe88037ab1ddc578721a9d93d582d590211d8a0bcd0f372f27ba39ea9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/__init__.py": "2d3793826007e87356a71ee65507ae9eb34f8bd7185235b94061e270a30e38d1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/layers.py": "bc94ce30f2dac09acb39d17412d4cf33604aa1dc3552b05241bdc0a851ce5fda",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/transformer/moe/moe_utils.py": "21b63dfc20080c1aa35845c76acb6eb339e4326763c7525e21955863d69cdb7f"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "shell_command": "mkdir -p /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j && cd /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes && /opt/conda/envs/megatron_env/bin/python -m pytest -q /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py --junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j/loss_regression.xml",
+  "entrypoint_argv": [
+    "bash",
+    "-lc",
+    "mkdir -p /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j && cd /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes && /opt/conda/envs/megatron_env/bin/python -m pytest -q /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py --junitxml=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_auxiliary_regression_1113j/loss_regression.xml"
+  ],
+  "prediction": "The explicit bash entrypoint must execute pytest and emit12 test cases. Importing the actual AutoScaler through core first must remove the standalone profiler-first circular collection failure; all12 gradient cases must pass.",
+  "preflight_failure": {
+    "name": "exp-1113-200625-722955",
+    "phase": "Failed"
+  },
+  "name": "exp-1113-201953-046475",
+  "phase": "auxiliary_gradient_regression_ended",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1113-201953-046475-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:19:54Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:20:53Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:20:53Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-13T12:19:54Z"
+            }
+          ],
+          "hostIP": "10.191.4.22",
+          "podIP": "10.191.4.22",
+          "podIPs": [
+            {
+              "ip": "10.191.4.22"
+            }
+          ],
+          "startTime": "2026-11-13T12:19:54Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-13T12:20:47Z",
+                  "finishedAt": "2026-11-13T12:20:52Z",
+                  "containerID": "containerd://7cd4e48febde7adb82a061dae14eb30d9d7905dd8b76c18ea49b58d5ba7c25cb"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://7cd4e48febde7adb82a061dae14eb30d9d7905dd8b76c18ea49b58d5ba7c25cb",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0406.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-13T12:20:54Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true
+}

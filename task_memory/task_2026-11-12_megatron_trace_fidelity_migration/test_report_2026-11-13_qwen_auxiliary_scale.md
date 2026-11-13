@@ -54,3 +54,8 @@ The test now imports the actual AutoScaler through core before profiler.utils. T
 ## Zero-GPU Command Execution — Platform Succeeded, Business Unqualified
 
 exp-1113-201210-690812/owner99120 ended normally with5 unchanged hashes, but the0second container executed only directory creation and produced no JUnit. No12/12 test pass is claimed. RJob.submit wraps the entrypoint as `bash -lc "cd <mount> && exec <entrypoint>"`; a raw `mkdir && cd && pytest` entrypoint is replaced by mkdir and never reaches pytest. Source and actual container/JUnit observations are in qwen_auxiliary_regression_command_qualification_1113i.json. Re-run uses an explicit nested `bash -lc` entrypoint, then requires actual JUnit12/12 plus terminal success before GPU submission.
+
+
+## Actual Company-Image Zero-GPU Regression — PASS
+
+exp-1113-201953-046475 Succeeded; owner86329 exit0. Actual12/12 JUnit tests passed,0 errors/failures/skips; all5 source hashes unchanged before release. The standalone core-first collection path and all main/auxiliary gradient cases are verified by real framework imports in the same image. Exact JUnit, commands, terminal/mount/image and frozen sources: qwen_auxiliary_regression_result_1113j.json and qwen_auxiliary_regression_submission_1113j.json. EP receive GPU effect remains pending.

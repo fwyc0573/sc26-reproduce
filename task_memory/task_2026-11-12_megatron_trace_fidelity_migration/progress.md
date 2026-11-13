@@ -2877,3 +2877,60 @@ P3 forward attribution evidence,2026-11-13: candidate remains outside the four f
 
 
 P4 zeroGPU command qualification failure,2026-11-13: exp-1113-201210-690812 is actually Succeeded/exit0/restart0/node0406 with0second container runtime; owner99120 ended0 and5 hashes unchanged. JUnit is absent, so no test PASS is claimed. Source RCA: RJob.submit wraps the entrypoint with cd+exec; exec mkdir replaces its shell before the raw &&cd&&pytest sequence. Correct using a single explicit bash -lc entrypoint on a new zeroGPU job. This launcher defect is separate from the already-fixed test circular import. Preserve platform Succeeded and business-unqualified evidence. GPU remains0 for this task while CPU preflight is repaired; native analyzer continues4-file freeze.
+
+
+P3/P4 checkpoint after preflight corrections,2026-11-13: actual shell-sequence CPU reproduction confirms exec true skips its next command while exec bash -lc executes the full sequence. Pending actual image regression uses only0GPU; do not interpret previous Succeeded-only marker as tests or model qualification. Original native analyzer stays untouched during its4-file freeze. The native forward candidate passes all12 persistent oracle tests (original1failed/11passed) and all1920 measured unknown ownership checks. Candidate source remains temporary until freeze release.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原 baseline/worktrees/source identities 已保留。 |
+| P2 | PASS | 固定 target、B-before-A、8GPU 与5%/10%不变。 |
+| P3 | TODO | Native off/Nsight完整；scalar所有 measured owners 已核验，完整 analyzer 仍运行。 |
+| P4 | TODO | 原160项 exact exchanges 与首次拒绝保留；scale CPU回归通过，实际模块 preflight 重跑中。 |
+| P5a | PASS | 固定 target 的 API/runtime mapping 已记录。 |
+| P5b | TODO | Correction 的完整 work/state 和 timing 待验证。 |
+| P6B | TODO | 三轮 accuracy、overlap、full fake 待完成。 |
+| P6A | TODO | Full-model accuracy/resources 在 B 后执行。 |
+| P7 | TODO | Skill/archive/分支 consolidation 待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** c1c41e6 至明确 preflight circular-import/exec 原因与 native coverage验证｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 修复实际 preflight 阻断；没有扩展通用平台工具。 |
+| D2 细节反复重试 | CLEAR | 不同结果分别识别 import order、exec entrypoint；CPU命令验证和实际 trace提供新因果证据。 |
+| D3 支线问题修补 | CLEAR | 两个 launcher/test 缺陷直接阻断 P4 GPU验证；native coverage直接服务P3。 |
+| D4 可并行任务停滞 | CLEAR | 原 native analyzer 与 zeroGPU preflight/coverage 同时推进，资源与冻结明确。 |
+| D5 超范围镀金 | CLEAR | 无 core接口、format、scope或tolerance扩展。 |
+| D6 分析空转 | CLEAR | 交付已验证 scale correction、1920项唯一UID evidence 和具体 launcher correction。 |
+| D7 路线违背 | CLEAR | Failed和Succeeded但无business结果均诚实保留；正式criteria未降低。 |
+
+**文档检查：** S1–S6均未发现明显缺陷；当前计划已有P3/P4 diagnosis/correction loop及 source-freeze约束。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费当前zeroGPU actual-module regression → 完成标志：12 JUnit cases全部PASS且平台/owner/hashes通过；随后一次8-rank corrected EP probe。
+2. 并行P3：消费原six-profile analyzer；释放4文件 freeze后应用已验证 scalar attribution，再用现有 analyze/summarize API重算已有SQLite → 完成标志：全部 measured case/ranks的完整compute归属。
+3. P3/P4：处理实际DP/TP/state残差后正式5%/10%，再migration/B/A/skill。
+
+## 4. 最值得关注的 3 点
+
+1. Succeeded不能代替business结果；下次GPU必须等 actual JUnit，而不是 marker。
+2. Native scalar补齐最多0.054% active time，不能解释较大的 timer差异。
+3. EP correction的GPU因果效果、DP/TP/state和正式三轮仍未完成。
+
+
+P4 actual isolated module regression milestone,2026-11-13: zeroGPU explicit-bash job exp-1113-201953-046475 Succeeded, owner86329 exit0, actual JUnit12/12 PASS without failures/errors/skips. All5 frozen source hashes unchanged and released. Both core-first isolated imports and main/aux gradients now execute and pass in the exact company image. qwen_auxiliary_regression_result_1113j.json retains actual cases/time; previous i-job remains platformSucceeded/business-unqualified. The8-rank corrected EP probe is now eligible; do not repeat pytest inside its GPU allocation.
