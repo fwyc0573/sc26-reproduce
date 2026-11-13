@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-13T15:37:54",
+  "job": "exp-1113-093713-924416",
+  "action": "stopped",
+  "reason": "User-approved: retain original Dense evidence and release its H800 for the prepared native Qwen audit.",
+  "phase": "Running",
+  "creator": "i-fengyicheng",
+  "quota_group": "codesign",
+  "created": "2026-11-13T01:37:13Z"
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded approved Dense-stop/native-continuation authority and resumed exact platform control. |
 | 2026-11-13 | Verified all-rank original first-repetition compute and prepared, but did not activate, a baseline-stop/native route. |
 | 2026-11-13 | Verified all-zero fake expert values/gradients and prepared matching native backward tensors;11CPUchecksPASS. |
 | 2026-11-13 | Archived Dense CPU/GPU idle intersections; all original metrics remain unchanged, with no new timing claim. |
@@ -1940,3 +1941,8 @@ P3 resource-route proposal,2026-11-13: first-repetition measuredwall3.387453672h
 
 
 Final inspection,2026-11-13 15:17HKT: personalAPI confirms Denseexp-1113-093713-924416Running/node0301 and both correctedQwen jobsSucceeded. OverallDense17/48captures and8/24exports; first-repetition diagnostic remains16captures/8exports. CPUdiagnosticexp-1113-150117-988112stillSucceeded afterlauncherexit. OriginalDenseHEAD5664818,threeoldlauncherPIDsstillalive,nativenameabsent/phasewaiting_for_current_task_gpu_jobs. Query/evidence/checkpointcommit4995af1. Stopapprovalfileandproposednativereceiptabsent; no route activation. Git preserves the one required untracked22MBfitdependency.
+
+
+P3/P4 route activation, 2026-11-13: the user replied `continue` to the concrete original Dense stop/native continuation proposal. Recorded the exact job and retained first repetition in `old_dense_baseline_stop_approval_1113a.json`; updated requirements and plan to remove obsolete pending-approval state. No stop or native submission has occurred at this entry. Next: stop only the approved Dense job, verify its actual containers ended, allow old owners to record real dependency failures, and launch the unchanged prepared eight-H800 native audit. Keep the required 22 MB fake-fit input.
+
+P3/P4 stop request, 2026-11-13 15:37:54 HKT: prescribed personal-auth `rjob_stop.sh --creator i-fengyicheng --reason 'User-approved: retain original Dense evidence and release its H800 for the prepared native Qwen audit.' exp-1113-093713-924416` returned success for the exact Running job/creator/codesign. At 15:39:43 HKT the platform records `stopped-by=i-fengyicheng`, while job and container are still Running; actual termination remains pending. Do not submit native until containers end. The initial local shell had no `python` executable; scoped CPU reads used `/usr/bin/python3` instead. A too-wide temporary-file listing was stopped and replaced with a top-level task-specific glob.

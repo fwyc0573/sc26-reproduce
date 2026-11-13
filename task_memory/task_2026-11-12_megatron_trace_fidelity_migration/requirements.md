@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded explicit continuation approval for the concrete original Dense stop and prepared native Qwen audit route. |
 | 2026-11-13 | Recorded confirmation to continue after cleanup and recovery; prior scope and resources remain unchanged. |
 | 2026-11-12 | Recorded the original request, worktree instruction, and unresolved interview decisions. |
 | 2026-11-12 | Recorded the user's acceptance of Q1: real distributed compute as the reference and separate step-time comparison. |
@@ -214,3 +215,11 @@ The user authorizes cleanup of large artifacts and smoke files introduced by thi
 ```
 
 Continue the existing B-stage work and retain the running Dense fake experiment. The fixed source target, complete-step measurement semantics, eight-GPU total ceiling, numerical criteria, B-before-A sequence and cleanup authorization remain unchanged.
+
+## [Original Request] Approved Original Dense Stop and Native Continuation
+
+```text
+continue
+```
+
+The user approves the concrete proposal presented immediately before this response: retain the complete original Dense first repetition and later partial evidence; stop only `exp-1113-093713-924416`; confirm all of its GPU containers ended; then continue with the already prepared eight-H800 native Qwen work audit. Preserve the stopped baseline's actual terminal state and incomplete formal coverage. Corrected and migrated acceptance remains five warmup steps, ten measured steps, three repetitions, at most 5% compute error and 10% step error per required case/rank. This approval does not remove stage A or increase the B-stage eight-GPU ceiling. Machine-readable authority is in `old_dense_baseline_stop_approval_1113a.json`.
