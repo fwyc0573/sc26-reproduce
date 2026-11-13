@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Added CPU-range intersection with actual GPU idle intervals; retained every original GPU metric and API count. |
 | 2026-11-13 | Compared completed native, fake NVTX-only and fake CMD-on forward launch intervals. |
 
 ## Question and scope
@@ -32,3 +33,23 @@ PASS for query coverage: all40ranges per mode and1360GPUactivities per measured 
 Observed: approximately70ms of GPU idle time between forward activities remains in native and in fake CMD-off profiles. Thus forced sub-operation synchronization inside forward does not explain this scoped gap. Similar active compute, activity count and profiled host windows support preserving the original distinction between event elapsed, GPU-active computation and whole-step elapsed. The difference is not evidence of additional fake GPU work or an overlap-slowdown effect in this overlap-off case.
 
 Inference: CPU launch scheduling, Python/PyTorch work and observer overhead contribute to the gaps. The CUDA API measurements cover only about7.6–8.4ms inside roughly93–99ms host windows. Nsight used `--sample=none --cpuctxsw=none`; this evidence cannot divide remaining CPU time among those causes. Across-profile differences also include separate allocations and observer/runtime variance. No scaling factor, post-hoc subtraction of ordinary idle gaps, core format change, or5%/10%acceptance is introduced. Existing full-matrix computation and simulator comparison remain the next acceptance evidence; native profiling perturbation still prevents treating these GPU execution spans as unperturbed phase elapsed.
+
+
+## CPU-range intersection with GPU idle intervals
+
+The same query now merges the nested PyTorch `op_id` NVTX intervals before intersecting them with the gaps between launch-attributed GPU activities. It retains the outer CMD thread/process identity and does not clip GPU activities to host windows. Runtime API ranges are merged with PyTorch ranges when reporting idle time outside both; this avoids counting nested CPU intervals twice. These are wall-clock intersections, not measurements of CPU utilization or causal attribution.
+
+Exact collection command: `ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng 'timeout 60s python3 -' < tests/integration/megatron_fidelity/inspect_dense_forward_gaps.py`. Remote interpreter remains Python3.12.3. Selected output is `old_dense_forward_gap_1113b.json`; raw local output is `/data/ycfeng/tmp/megatron-dense-forward-gap-cpu-intersection-1113b.json`. The independent CPU-scope query/output are `/data/ycfeng/tmp/megatron-dense-forward-cpu-scopes-1113.py` and `/data/ycfeng/tmp/megatron-dense-forward-cpu-scopes-1113.json`. Their cloud path spelling differs because one uses the authorized remote personal mount; both refer to the same four SQLite files.
+
+Medians of ten complete four-forward steps, in milliseconds. Each column is aggregated independently and therefore should not be added directly to another median column.
+
+| Profiled mode | GPU idle | Idle intersecting PyTorch CPU ranges | Idle outside PyTorch and runtime ranges | PyTorch CPU range union | Host outside PyTorch and runtime ranges |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native NVTX | 69.690175 | 43.393391 | 26.093967 | 59.181560 | 33.912841 |
+| Fake NVTX-only, CMD off | 71.721728 | 44.356732 | 27.035855 | 59.002382 | 33.602570 |
+| Fake original CMD on | 77.185555 | 48.165951 | 28.843180 | 63.165140 | 35.238081 |
+| Fake replay-corrected CMD on | 72.615050 | 45.391070 | 27.045943 | 60.206731 | 33.562092 |
+
+PASS: every measured step has1360GPUactivities and9500PyTorch ranges; all40sample records preserve every existing GPU metric, runtime API count and runtime API duration exactly. Per sample, GPU idle equals span minus active within1e-10ms, idle intersections lie within the idle interval union, and no idle interval lies outside its outer host CMD range. The separate CPU-scope query agrees on PyTorch and uncovered host unions. Local `python3 -` checks extracted `merged`/`intersection` functions via AST and verified nested, adjacent, disjoint and empty interval cases; the same invocation compared all original and extended JSON samples. `git diff --check` passes. No persistent test suite or GPU experiment was added for this read-only analysis.
+
+Observed: native and CMD-off fake both spend substantial time between GPU activities while PyTorch CPU ranges are active. This narrows the investigation away from extra fake GPU work and interior synchronization. Inference remains limited: neither an enclosing PyTorch range nor an uncovered host interval divides normal Python/PyTorch launch cost, `emit_nvtx` cost and Nsight observer cost. The unperturbed phase elapsed comparison and formal compute/step criteria remain pending; no timing correction, scaling factor or acceptance claim follows from these intersections.
