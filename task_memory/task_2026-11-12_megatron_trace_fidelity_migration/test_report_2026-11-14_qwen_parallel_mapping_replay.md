@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Company runtime11tests and8actual imported-module outputs pass; owner/container/source evidence consumed. |
 | 2026-11-14 | Consumed the company CPU entry failure; retained11passing tests and corrected its import order. |
 | 2026-11-14 | Verified the fake TP/EP call-site adapter on CPU and prepared the company-runtime prerequisite. |
 
@@ -30,23 +31,39 @@ The first run produced5PASS/6FAIL. Four failures demonstrated that the new adapt
 
 Python3.9 grammar checks pass for the adapter, new tests and both prepared launch scripts. `git diff --check` passes. No simulator prediction is made in this step, so simulated/actual timing errors are not applicable.
 
-## Company-runtime prerequisite
+## Company-runtime result
 
-Prepared worker: `/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114e.py`.
-Launcher: `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114e.py`.
-Dry-run: `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-dry-run-1114e.json`.
+Final result: **PASS** for this CPU integration step. Corrected job`exp-1114-015945-087016`, owner69582, ran onnode0381 from02:00:57 to02:01:10HKT on2026-11-14, with0GPU/8CPU/64GB/codesign. Company interpreter`/opt/conda/envs/megatron_env/bin/python`: Python3.9.18/Torch2.1.2/pytest8.4.1. The worker ran11tests, then imported the actual Megatron mapping/profiler/layers modules and checked both logical ranks.
+
+| Check | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| New mapping/autograd regressions | All11pass | 11passed in1.89s; pytest subprocess2.592006501s | PASS |
+| Imported runtime primitives | 4primitives x2ranks reconstruct exactly | 8/8exact local sends and outputs; scatter input retained | PASS |
+| Job/container/owner | Successful termination, no restart | Succeeded, container0/restart0, owner0 | PASS |
+| Creator/image/mount | Personal identity, pinned company image, current local NFS | i-fengyicheng, original digest,100.96.128.195:/data/ycfeng:/data/ycfeng | PASS |
+| Measurement isolation | CPU node differs fromDense0346 | node0381, required exclusion admitted | PASS |
+| Source identity | All18files unchanged | 18/18unchanged; reader released | PASS |
+| Local/cloud business identity | Same report bytes | SHA256`6b7b43bc3d5d23c9fc6b750c3b69823b3ad339094ef7ea649a4e0875159dd9d3` | PASS |
+
+The imported-module test substitutes physical process-group accessors because no GPUs are allocated; it uses the actual mapping/profiler functions and existing CMD replay I/O context. This is CPU tensor execution, not a TE-kernel or NCCL result.
 
 ```bash
-bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114e.py --dry-run
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114f.py --dry-run
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114f.py
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-query-parallel-mapping-dense-1114f.py
 ```
 
-SDK dry-run: **PASS**,0GPU/8CPU/64GB/codesign, pinned company image and local parent NFS; Dense node0346 is excluded. The worker runs the11new checks, then imports the actual Megatron modules and reconstructs all four primitives for each of the two logical ranks on CPU. Physical group accessors are replaced because this prerequisite allocates no GPUs; the actual mapping/profiler functions remain in use. Submitted through the local personal Python backend as `exp-1114-015218-166448`, owner47070, source1176a9d,15frozenfiles. At the latest personal API query it isStarting onnode0381, different fromDense0346. Creator, pinned image, local NFS and all15hashes match. Business, owner/container terminal state and source release are pending. Receipt: `qwen_parallel_mapping_preflight_submission_1114e.json`; selected live evidence: `qwen_parallel_mapping_preflight_live_1114e.json`; launcher log: `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114e.log`.
+Worker:`/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114f.py`.
+Launcher log:`/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114f.log`.
+Local evidence:`qwen_parallel_mapping_preflight_submission_1114f.json`, `qwen_parallel_mapping_preflight_live_1114f.json`, `qwen_parallel_mapping_image_preflight_1114f.json`.
+Cloud evidence:`/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_parallel_mapping_image_preflight_1114f/{preflight.json,pytest.log}`.
+Cloud pytest SHA256:`0df6a460ddb0382f72db66df9198d39aa7178a7480b4478bdda386bccf7d9567`.
 
 ## Preserved work and limits
 
-Dense `exp-1113-233310-179776` remains Running with11/72commands completed, all completed return codes0. Owners65086,76600,87199remain active. Dense276source hashes and the five original native-capture CPU-qualified files remain unchanged; no new GPU job is submitted. The native resource waiter has no job name and the Dense analysis waiter has jobs=[] at this checkpoint.
+Dense `exp-1113-233310-179776` remains Running with12/72commands completed, all completed return codes0. Owners65086,76600,87199remain active. Dense276source hashes and the five original native-capture CPU-qualified files remain unchanged; no new GPU job is submitted. The native resource waiter has no job name and the Dense analysis waiter has jobs=[] at this checkpoint.
 
-Next: consume this company CPU prerequisite; then consume the existing native TP2 capture after Dense resource release, qualify actual operands including four-rank model-parallel scalars, and connect the adapter to complete fake step/state execution. No full TP2,5%/10% acceptance, migration, B/A or final skill completion is claimed.
+Next: consume the existing native TP2 capture after Dense resource release, qualify actual operands including four-rank model-parallel scalars, and connect the adapter to complete fake step/state execution. No full TP2,5%/10% acceptance, migration, B/A or final skill completion is claimed.
 
 ## Experience draft check
 
@@ -58,4 +75,4 @@ Job`exp-1114-015218-166448` is **FAIL** overall, with owner/containerexit1 and r
 
 All15source hashes are unchanged and that reader is released after consuming owner1, platformFailed and containerexit1. Selected evidence: `qwen_parallel_mapping_failure_1114e.json`. Failure collector: `/data/ycfeng/tmp/rca-qwen-parallel-mapping-1114e`, all eight queriesPASS; the incident query returned no logs. The personal exact-replica read also returned no business log. The allowed exact-replica remote read supplied the original traceback in `/data/ycfeng/tmp/megatron-parallel-mapping-worker-remote-1114e.log`. Initiating manual stop actor/reason/time remainUNKNOWN; observed launcher cleanup01:56:57HKT followed the failure.
 
-Corrected worker/launcher: `/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114f.py` and `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114f.py`. Python3.9grammar and personal SDKdry-runPASS. Local affected11tests pass after the import-order edit; company actual-module verification remains pending.
+Corrected worker/launcher: `/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114f.py` and `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114f.py`. Python3.9grammar and personal SDKdry-runPASS. Local affected11tests pass in2.05s after the import-order edit; the corrected company result is reported above. Log:`/data/ycfeng/tmp/qwen-parallel-mapping-import-order-1114f.log`.

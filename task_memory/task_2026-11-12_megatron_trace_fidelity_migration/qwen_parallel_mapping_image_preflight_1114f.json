@@ -1,0 +1,128 @@
+{
+  "scope": "Company-runtime CPU strict replay prerequisites; no GPU, full-model or timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "pytest": "8.4.1",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "pytest",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_parallel_mapping_replay.py",
+    "-q"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 2.5920065008103848,
+  "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_parallel_mapping_image_preflight_1114f/pytest.log",
+  "execution_completed": true,
+  "imported_runtime_checks": [
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 0,
+      "group_ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "all_reduce",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 1,
+      "group_ordinal": 1,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "all_gather",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 2,
+      "group_ordinal": 2,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "reduce_scatter",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 3,
+      "group_ordinal": 3,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "all_to_all",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 0,
+      "group_ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "all_reduce",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 1,
+      "group_ordinal": 1,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "all_gather",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 2,
+      "group_ordinal": 2,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "reduce_scatter",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 3,
+      "group_ordinal": 3,
+      "members": [
+        0,
+        1
+      ],
+      "kind": "all_to_all",
+      "local_input_exact": true,
+      "input_only_output_exact": true
+    }
+  ],
+  "imported_runtime_modules": {
+    "megatron.profiler": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py",
+    "megatron.core.tensor_parallel.mappings": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/mappings.py",
+    "megatron.core.tensor_parallel.layers": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/layers.py"
+  }
+}

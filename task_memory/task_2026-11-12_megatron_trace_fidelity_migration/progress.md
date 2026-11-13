@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Completed company TP2 adapter validation and released18hashes; preserve three original owners. |
 | 2026-11-14 | Verified TP2 mapping/autograd replay locally; company CPU runtime and complete GPU state remain pending. |
 | 2026-11-14 | Consumed strict replay company-runtime PASS and released8hashes; retained Dense/native/analysis owners. |
 | 2026-11-14 | Revalidated live Dense/CPU sources and verified the deferred native submission hash gate. |
@@ -66,7 +67,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with11/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with12/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. TP2 embedding, native capture CPU/runtime, strict parallel replay CPU/runtime and mapping adapter CPU/runtime gates PASS; complete fake-step integration, MP4 scalar qualification and full TP2 GPU state/default/timing remain pending.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4621,3 +4622,59 @@ P4 call-site adapter CPU step completed,2026-11-14:57checksPASS5.23s,including11
 P4 company CPU adapter prerequisite started,2026-11-14: exp-1114-015218-166448/owner47070,0GPU/8CPU/64GB,node0381; creator/image/localNFS and15sourcehashesverified,Starting. Keepthese15filesunchangeduntilreaderends. Densecontinueswith11/72successfulcommands; its276hashesandnativewaiter'sfiveCPU-qualifiedfilesremainunchanged. Newcodeiscommitted1176a9d. Repositoryskillreference adds onlyCPU-verified alias/view experience,frontmatter/referencesPASS; nofinalskillclaim. No newGPUallocation.
 
 P4 company prerequisite failure consumed,2026-11-14: exp-1114-015218-166448/owner47070 failed after11pytestchecksPASS2.10s. Exact remote replica traceback identifies the new worker importing megatron.profiler before core; profiler->communication_hooks->core->layers->profiler forms a circular import before trace_decorator is defined. Worker01:56:25–01:56:36HKT,exit1/restart0,node0381;ownerexit1,15hashesunchanged,freeze released. All eight collector queries PASS, personal incident logsempty; exact-replica remote read supplied error. Manualstopactor/reason/requestUNKNOWN; launcher cleanup01:56:57HKT followed failure. Hypothesis: use the same core-first import order as the existing successful model entry in the adapter and company worker; actual imported8outputs must then pass. No environment/dependency change or GPU resubmission.
+
+P4 mapping adapter company validation consumed,2026-11-14: exp-1114-015945-087016/owner69582isSucceeded,containerexit0/restart0,ownerexit0. Actual worker02:00:57–02:01:10HKT,node0381,Python3.9.18/Torch2.1.2/pytest8.4.1;11testsPASS1.89s and8/8actualimported-module outputs/local sends exact. PersonalAPIcreator/image/localNFS/Dense0346exclusionPASS;18/18hashesunchanged,local/cloudbusinesshashidentical,sourcefreeze released. The firstCPUentry'scircularImportErrorisresolvedbyexistingcore-firststartup;itsfailedterminaland11passingtestsremainrecorded. ReusablelessonremainsCPU-scopedinrepositoryskilldraft. Evidence:test_report_2026-11-14_qwen_parallel_mapping_replay.md. End this passedCPUharness; next use actualnativeoperandsforcompletefakeTP2andMP4state.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与隔离分支保留。 |
+| P2 | PASS | Scope、B资源及正式标准固定。 |
+| P3 | TODO | Dense12/72，analysis87199等待全量。 |
+| P4 | TODO | Adapter公司11tests/8imported outputs通过；完整GPU/state未完成。 |
+| P5a | PASS | Fixed target兼容性图已记录。 |
+| P5b | TODO | 迁移依赖必要P3/P4验证。 |
+| P6B | TODO | 正式compute/simulator/default/overlap/full fake待验。 |
+| P6A | TODO | B后full-model accuracy待验。 |
+| P7 | TODO | Final skill/archive/consolidation待交付。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 1176a9d至公司adapter验证完成｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 公司实际模块调用完成adapter必要前置，验证后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 精确traceback确定循环import；记录core-first假设后一次修正通过。 |
+| D3 支线问题修补 | CLEAR | 未改现有core初始化或环境，局限于本次入口。 |
+| D4 可并行任务停滞 | CLEAR | Dense与CPU验证并行；native8等待Dense1真实释放。 |
+| D5 超范围镀金 | CLEAR | 无额外model/topology/schema或正式标准改动。 |
+| D6 分析空转 | CLEAR | 已消费实际11/8PASS、owner/container和18hashrelease。 |
+| D7 路线违背 | CLEAR | Originalfreeze、strict equality、coarse ops、B-before-A保持。 |
+
+**文档检查：** S5 report/plan的company pending已同步PASS；S1–S4/S6未见新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：同步结果后继续。
+
+**文档更新（先执行）：**
+1. report/plan/progress：记录最终公司结果、失败原因、18hashrelease和Dense12/72（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：保留Dense65086与analysis87199 → 完成标志：72commands/48captures/24exports和compute/simulator结果消费。
+2. P4：保留native76600 → 实际Dense释放后唯一native8capture，CPU验证TP/EP/MP4operands，接入完整fake步骤并验证backward/state。
+3. Formal default/overlap/5%/10% → fixed-target迁移与B → A → final skill/archive/分支合并。
+
+## 4. 最值得关注的 3 点
+
+1. 新adapter有公司真实模块调用证据，但还没有完整TP2GPU训练结果。
+2. 原三个owners仍存活，仅Dense占用1H800，native尚无jobname。
+3. 四rankscalar算术、完整state与正式计时仍是必需验收，不由CPU通过替代。
