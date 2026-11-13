@@ -3123,3 +3123,62 @@ P4 observation preflight correction,2026-11-13: actual finally path records unqu
 P4 actual first backward boundary,2026-11-13: exp-1113-205030-751199 Failed/exit1/restart0/owner24679exit1 after the unchanged strict layer4 refusal. Complete rank0/layer5/microbatch0 observation qualifies:7 forward tensors and4 preceding gradients exact; only input_gradient differs845elements/max1.49e-08/relativeL2 0.0002202. Next layer4 send differs34993/max3.81e-06;26 exchanges accepted. Prediction narrowed first cause to local MoE backward; later amplification remains unverified. All7hashes unchanged/released. SixRCAqueries succeed; two45second audit timeouts retain unavailable coverage. No equality or core backward change. Test report and selected tensors retained; no fresh nvidia-smi artifact for this job.
 
 P3 original six-profile analyzer complete,2026-11-13: owner68990exit0,platformSucceeded/container0/restart0/current local NFS/company image/personalcreator and4hashes verified; freeze released before analyzer edits. All6profiles/720rank-steps/480measured complete,orphans0, allunqualified. Per repetition EPunknown1920, TPunknown4520. Original outputs preserved. Applied nativeforward scalar and realfinalization call attribution with explicitCMDpriority and no fabricatedUID. ExactTPfixture3activities:compute0.004896ms,comm1.023678ms. Original12PASS/4FAIL; candidate16PASS; appliedproduction/comparison38PASS0.23s. FullsixSQLite reanalysis pending.
+
+
+P4 TP finalization CPU milestone,2026-11-13: fake training omitted the sharedlayernormfinalizationcall entirely in addition to its physicalguard. Minimum correction connects bothcallers, resolveslogicalTP viaexistingmapping and emitscoarse tp_allreduce withcompute flatten/copy andnestedcomm metadata viaexisting_reduce. Logicalfake rank/stage explicitlyretained. HostAST6PASS1.59s; actualcompanymodule exp-1113-205840-262433Succeeded/container0/restart0/owner56833exit0/Python3.9.18Torch2.1.2/7hashesreleased,6actualbytecodechecksPASS. SimulatorTPcomposite sequencing addedthroughoneparallelismtableandexistingdecomposition;duplicateparentcommremoved. Newactualsynthetic timeline2+3.25+3=8.25ms,onecollective,copyaftercomm. Related104PASS4.07s. GPUprimitive/fullmodelverificationpending.
+
+P3 existingSQLite reanalysis submitted,2026-11-13: exp-1113-210237-533668/owner2867,0GPU/8CPU/32GB/codesign/companyimage/currentlocalNFS/source d1ac6cf,5filesfrozen. Apreflight assertionmistakenly rejected the importedanalyze_nsysname;correctedAST check verifies no subprocess invocation andread-onlyanalyze(conn). Businesslauncher hadalreadypassedactualready/terminalchecks andsubmitted; do not duplicateit. Original6outputsremainunqualifiedandunchanged;currentreanalysisqualificationpending.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原sources/worktrees与baseline证据保留。 |
+| P2 | PASS | Fixed target、8GPU、B-before-A、5%/10%不变。 |
+| P3 | TODO | 原六份完整分析已消费；修正后重算正在运行。 |
+| P4 | TODO | 首个gradient差异已定位；TP correction的CPU/module/simulator验证通过，GPU/full-state待验证。 |
+| P5a | PASS | Fixed-target mapping已记录。 |
+| P5b | TODO | 依赖完整old-source correction。 |
+| P6B | TODO | 正式accuracy、overlap和full fake待完成。 |
+| P6A | TODO | B后资源与full-model accuracy待完成。 |
+| P7 | TODO | Skill/archive/consolidation待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 86c9a33至TP CPU milestone｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Observer修复后完成1GPU实测；新增TP检查直接验证已测capture缺口。 |
+| D2 细节反复重试 | CLEAR | Actuallayer5结果区分梯度来源；simulator首次发现duplicatecomm后修正，没有重复完整模型重跑。 |
+| D3 支线问题修补 | CLEAR | TPcall/metadata/compute-sequencing是已观测缺口的完整路径。 |
+| D4 可并行任务停滞 | CLEAR | CPUreanalysis与0GPUmodule及1GPU准备并进；明确sourcefreeze。 |
+| D5 超范围镀金 | CLEAR | 保留coarseops、现有_reduce/CMD/decomposition/traceformat；无新coreAPI/schema。 |
+| D6 分析空转 | CLEAR | d1ac6cf交付实际梯度/六份原输出；TPcapture与simulatorchecks形成可验证修正。 |
+| D7 路线违背 | CLEAR | OriginalFailed/unqualified不改，未放宽equality或formalcriteria；B总GPU≤1。 |
+
+**文档检查：** S5：plan/progress旧reader状态已按终态更新；S1–S4/S6无明显缺陷。
+**归因：** 无执行偏离。
+
+## 3. 纠正建议
+
+**分支：** B：更新已结束reader与当前重算状态后继续。
+
+**文档更新（先执行）：**
+1. plan.md/progress.md：记录原analyzer与module已结束、newreanalysis5-filefreeze、first-gradient证据与TPGPU未验状态（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：消费六份read-onlySQLite重算 → 完成标志：480measured rank-steps的完整归属与所有hash/owner终态核验。
+2. 并行P4：actual1H800 TPprimitive → 完成标志：local gradient/work、logicalrank/stage和onlymetadatacomm实测通过。
+3. P4：依据localbackward波动选matched deterministic或边界decomposition验证，完善DP/TP/state；随后正式三轮5%/10%、migration、B、A、skill。
+
+## 4. 最值得关注的 3 点
+
+1. Layer5首个差异仅input_gradient1.49e-08；后续3.81e-06放大仍需验证，strict sends不变。
+2. Native原六份都有unknown；当前重算无export或GPU，但资格仍待结果。
+3. TP correction的CPU/module/simulator通过不能替代actualGPU/fullmodel和formalaccuracy。

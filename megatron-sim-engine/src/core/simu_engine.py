@@ -56,7 +56,13 @@ GLOBAL_MG_NOT_SUPPORTED_LIST = ['get_batch', 'tp_allreduce', 'tp_load_batch_broa
 # GET_BATCH暂时不break
 # GET_BATCH写入到json的为什么不包含comm time？
 GLOBAL_CMD_HAVE_SUBOP_LIST = ['get_batch', 'forward_step', 'backward_step', 'loss_func']
-GLOBAL_CMD_NEED_BREAK_LIST = ['forward_step', 'backward_step', 'loss_func']
+CMD_SUBOP_PARALLELISM = {
+    "forward_step": ("tp", "exp"),
+    "backward_step": ("tp", "exp"),
+    "loss_func": ("dp",),
+    "tp_allreduce": ("tp",),
+}
+GLOBAL_CMD_NEED_BREAK_LIST = list(CMD_SUBOP_PARALLELISM)
 # schedule plan中的op可以从SINGLE_GPU_PROFILE log中得到profiled数据的op或者subop；没有在profile里头的主要是model间的通信op；所有通信OP or SUBOP都需要通过network estimator计算
 # 以及暂时被模拟已知的通信操作
 # TODO：添加dp_allreduce时,要修改GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST、GLOBAL_MG_DIRECT_MAPPING_LIST
@@ -3592,6 +3598,11 @@ def process_ds_profile_files(directory):
 
     return torch_graph_op_excution_record_dict
 
+def _cmd_has_parallel_suboperations(cmd_name, mpu):
+    """Whether the command records communication for the configured topology."""
+    return any(getattr(mpu, group + "_size") > 1 for group in CMD_SUBOP_PARALLELISM[cmd_name])
+
+
 def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
     """ 
         依次读取所有ranks的profile数据,存入字典中
@@ -3631,9 +3642,7 @@ def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
                     sub_ops_list = None
 
                     if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                        if (mpu.tp_size > 1 and cmd_name in ['forward_step', 'backward_step']) or \
-                                    (mpu.dp_size > 1 and cmd_name in ['loss_func']) or \
-                                    (mpu.exp_size > 1 and cmd_name in ['forward_step', 'backward_step']):
+                        if _cmd_has_parallel_suboperations(cmd_name, mpu):
                             sub_operations_str = kwargs.get('sub_operations', '[]')
                             sub_ops_list = extract_sub_operations(
                                 sub_operations_str_list=sub_operations_str,
@@ -3984,9 +3993,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                             end_timestamp = timestamp
 
                             if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                                if (mpu.tp_size > 1 and cmd_name in ['forward_step', 'backward_step']) or \
-                                            (mpu.dp_size > 1 and cmd_name in ['loss_func']) or \
-                                                (mpu.exp_size > 1 and cmd_name in ['forward_step', 'backward_step']):
+                                if _cmd_has_parallel_suboperations(cmd_name, mpu):
                                     start_time = timestamp - float(duration)
                                     sub_operations_str = kwargs.get('sub_operations', '[]')
                                     sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
@@ -4008,9 +4015,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                 end_timestamp = timestamp
 
                                 if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                                    if (mpu.tp_size > 1 and cmd_name in ['forward_step', 'backward_step']) or \
-                                                (mpu.dp_size > 1 and cmd_name in ['loss_func']) or \
-                                                    (mpu.exp_size > 1 and cmd_name in ['forward_step', 'backward_step']):
+                                    if _cmd_has_parallel_suboperations(cmd_name, mpu):
                                         start_time = timestamp - float(duration)
                                         sub_operations_str = kwargs.get('sub_operations', '[]')
                                         # print(f"sub_operations_str:{sub_operations_str}")
@@ -4225,13 +4230,14 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
 
                         # 需要拆分的2种情况，tp/dp. MODE_SIMULATE模式下只有trace需要拆分
                         if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                            if (mpu.tp_size > 1 and cmd_name in ['forward_step', 'backward_step']) or \
-                            (mpu.dp_size > 1 and cmd_name in ['loss_func']) or \
-                                (mpu.exp_size > 1 and cmd_name in ['forward_step', 'backward_step']):
+                            if _cmd_has_parallel_suboperations(cmd_name, mpu):
                                 if (running_mode == MODE_PROFILE or (running_mode == MODE_SIMULATE and is_trace)) and sub_ops_list is not None:
                                     sub_operation_list = add_sub_op_prop(operation, sub_ops_list)
-                                    # 当OP需要被分解时重置duration为0.01
-                                    operation.duration = 0.01
+                                    if operation.op_kind == "comm":
+                                        operation.op_kind = "comp"
+                                        operation.duration = 0.0
+                                    else:
+                                        operation.duration = 0.01
 
                         # if mpu.tp_size > 1 and cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
                         #     if running_mode == MODE_PROFILE or (running_mode == MODE_SIMULATE and is_trace):
@@ -5139,7 +5145,8 @@ def add_sub_ops_according_to_profile_dict(torch_graph_stage_op_dict, operation, 
         rank_id,
     )
 
-    part_operations_list.append(operation)
+    if operation.op_kind != "comm" or not sub_ops_list_copy:
+        part_operations_list.append(operation)
     part_operations_list.extend(sub_ops_list_copy)
 
     return part_operations_list, not_simulating_cmd_dict

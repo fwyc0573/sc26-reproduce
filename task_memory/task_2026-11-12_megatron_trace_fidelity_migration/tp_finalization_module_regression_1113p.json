@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "sequence_parallel": true,
+      "qk_layernorm": false,
+      "scaling": false
+    },
+    {
+      "sequence_parallel": true,
+      "qk_layernorm": false,
+      "scaling": true
+    },
+    {
+      "sequence_parallel": false,
+      "qk_layernorm": true,
+      "scaling": false
+    },
+    {
+      "sequence_parallel": false,
+      "qk_layernorm": true,
+      "scaling": true
+    },
+    {
+      "case": "TP singleton"
+    },
+    {
+      "case": "fake training caller"
+    }
+  ],
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "actual_module": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/distributed/finalize_model_grads.py",
+  "scope": "Actual imported finalizer bytecode with mocked TP reduction and CMD; CUDA timings and complete-model state remain pending."
+}

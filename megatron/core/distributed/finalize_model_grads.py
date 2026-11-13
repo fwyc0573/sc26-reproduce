@@ -1,11 +1,13 @@
 # Copyright (c) 2024, NVIDIA CORPORATION. All rights reserved.
 
+from contextlib import nullcontext
 from typing import List
 
 import torch
 from torch._utils import _flatten_dense_tensors, _unflatten_dense_tensors
 
 from .. import parallel_state
+from ..tensor_parallel.mappings import _get_tensor_parallel_world_size_and_rank, _reduce
 from ..transformer.transformer_config import TransformerConfig
 from ..transformer.moe.moe_utils import get_updated_expert_bias
 from ..utils import get_attr_wrapped_model, get_model_config
@@ -78,14 +80,14 @@ def _allreduce_embedding_grads(model: List[torch.nn.Module], config: Transformer
     _allreduce_position_embedding_grads(model, config) # for T5
 
 
-def _allreduce_layernorm_grads(model: List[torch.nn.Module], config: TransformerConfig):
+def _allreduce_layernorm_grads(model: List[torch.nn.Module], config: TransformerConfig, args=None):
     """
     All-reduce layernorm grads (for sequence parallelism).
     """
 
     # All-reduce layernorm parameters across model parallel nodes
     # when sequence parallelism is used
-    if parallel_state.get_tensor_model_parallel_world_size() > 1 and (
+    if _get_tensor_parallel_world_size_and_rank()[0] > 1 and (
         config.sequence_parallel or config.qk_layernorm
     ):
         grads = []
@@ -99,12 +101,30 @@ def _allreduce_layernorm_grads(model: List[torch.nn.Module], config: Transformer
                     grad = param.main_grad
                     grads.append(grad.data)
         if grads:
-            coalesced = _flatten_dense_tensors(grads)
-            torch.distributed.all_reduce(
-                coalesced, group=parallel_state.get_tensor_model_parallel_group()
-            )
-            for buf, synced in zip(grads, _unflatten_dense_tensors(coalesced, grads)):
-                buf.copy_(synced)
+            cmd = None
+            if (args is not None and getattr(args, "simu_rank", None) is not None
+                    and getattr(args, "stage_operations_trace", None) is not None
+                    and getattr(args, "simu_micro_batch_ids", None) is not None):
+                cmd = CMD(
+                    rank_id=(args.fake_current_rank_id if args.is_scaling_mode else args.simu_rank),
+                    mg_state="finalize", name_cmd="tp_allreduce",
+                    use_cuda=True, stage_operations_trace_dict=args.stage_operations_trace,
+                    micro_batch_ids_dict=args.simu_micro_batch_ids,
+                    stage_id=(args.pp_rank if args.is_scaling_mode else args.simu_stage_id),
+                    simu_start=args.simu_start, trace_start=args.trace_start,
+                    current_iter=args.current_iter, args=args,
+                    description="Synchronize sequence-parallel and QK layernorm gradients",
+                )
+                CMD.set_current_cmd(cmd)
+            with (cmd if cmd is not None else nullcontext()), (
+                cmd.phase_range("compute") if cmd is not None else nullcontext()
+            ):
+                coalesced = _flatten_dense_tensors(grads)
+                if cmd is not None:
+                    cmd.set_tensor_shape_and_dtype(coalesced.shape, coalesced.dtype)
+                _reduce(coalesced, func="_allreduce_layernorm_grads")
+                for buf, synced in zip(grads, _unflatten_dense_tensors(coalesced, grads)):
+                    buf.copy_(synced)
 
 
 def _update_router_expert_bias(model: List[torch.nn.Module], config: TransformerConfig):
@@ -195,7 +215,7 @@ def finalize_model_grads(model: List[torch.nn.Module], args):
             barrier=config.barrier_with_L1_time
         )
     # sequence_parallel
-    _allreduce_layernorm_grads(model, config) 
+    _allreduce_layernorm_grads(model, config, args)
     if config.timers is not None:
         config.timers('layernorm-grads-all-reduce').stop()
 

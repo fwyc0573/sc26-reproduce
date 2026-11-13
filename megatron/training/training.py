@@ -30,6 +30,7 @@ from megatron.legacy.model import Float16Module
 from megatron.core.distributed import DistributedDataParallelConfig
 from megatron.core.distributed import DistributedDataParallel as DDP
 from megatron.core.distributed import finalize_model_grads
+from megatron.core.distributed.finalize_model_grads import _allreduce_layernorm_grads
 from megatron.core.enums import ModelType
 from megatron.core.optimizer import get_megatron_optimizer, OptimizerConfig
 from megatron.training.initialize import initialize_megatron
@@ -698,6 +699,8 @@ def pretrain(train_valid_test_dataset_provider,
             with dp_allreduce_cmd:
                 for model_chunk in model:
                     model_chunk.finish_grad_sync()
+
+            _allreduce_layernorm_grads(model, config, args)
 
             # ep_allreduce
             if (args.is_rank_in_embedding_group and args.fake_pp > 1):
