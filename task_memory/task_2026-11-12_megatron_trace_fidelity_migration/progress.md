@@ -3358,3 +3358,6 @@ P4 global-mode admission correction,2026-11-13: exp-1113-212126-972725 intention
 1. Native480measured samples已有完整compute/phase覆盖；fakeprediction仍pending。
 2. Globaldetmode会碰到可达forwardhistc；backward-only控制已通过5CPU检查。
 3. IntentionalStopped保留stalerunning/Pod403和无business/device结果限制；不推断未返回的exit或GPU工作。
+
+
+P4 successor submitted,2026-11-13: exp-1113-213051-270158/owner28344/source77002d4,8H800/64CPU/256GB/codesign/exactcompanyimage/currentlocalNFS;12filesfrozen. Latest personalinspectionStarting; business/device/terminalresults pending. Existingaffectedregressions16PASS3.19s/Python3.10.6Torch2.1.0+cu121,oneTypedStoragewarning. CPUreplay/expertpreparation scripts1113u prepared but notsubmitted; they require completednativebusiness/Succeeded/freezeReleased and validate128pipeline tensors/384step0expertboundaries before futurefakeallocation. Current task remainsP3/P4 in-progress, migration/formalB/A/skills pending.

@@ -62,3 +62,12 @@ bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-na
 ```
 
 Prepared successor is one8H800/codesign replica,64CPU/256GB, exact company image/local NFS,1warmup+1observed complete steps in expert_replicas only. Both native and future fake use CUDA_DEVICE_MAX_CONNECTIONS=1 and CUBLAS_WORKSPACE_CONFIG=:4096:8. Native GPU/work/state results remain pending; formal5/10/3 and strict equality are unchanged.
+
+
+Affected existing work-audit/observer regressions:16/16PASS in3.19s, with one existing Torch TypedStorage deprecation warning. Tests preserve actual MoE forward/backward snapshot hooks, tensor identities, optimizer observations and original replay-exception behavior.
+
+```bash
+TMPDIR=/data/ycfeng/tmp timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_moe_snapshot.py tests/unit_tests/profiler/test_work_audit_tensor_identity.py tests/unit_tests/profiler/test_work_audit_optimizer.py tests/unit_tests/performance/test_qwen_backward_observation.py
+```
+
+Successor submitted as exp-1113-213051-270158, source77002d4, launcher28344;12source/input files are frozen until terminal verification. Business and device results are not yet available. The local CPU preparation scripts /data/ycfeng/tmp/megatron-qwen-deterministic-prepare-1113u.py and its corresponding launch script reuse the existing pipeline/expert inspectors, requiring the native Succeeded receipt and completed result before any submission. Expected128pipeline tensors/384step0expert boundaries are pending verification.
