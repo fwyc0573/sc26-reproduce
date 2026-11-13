@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified exact corrected H800 routing tables and complete fake work/communication metadata. |
 | 2026-11-13 | Added the native/fake routing-generation diagnostic; preserved earlier layout and failure evidence. |
 | 2026-11-13 | GPU rank0 passed both complete steps; rank7 failed native NaN validation and enters autograd diagnosis. |
 | 2026-11-13 | Reproduced the TP2 router failure at actual methods, restored the missing gather and verified CPU layout/gradient checks. |
@@ -115,3 +116,22 @@ Afteralloriginalsubprocessesfinishedandlauncher31947exited0,platform/replicaSucc
 Exactcommand: `PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py tests/unit_tests/profiler/test_sim_routing_skew.py tests/unit_tests/transformer/test_te_sequence_parallel_interception.py tests/unit_tests/profiler/test_cmd_trace_controls.py tests/unit_tests/profiler/test_cmd_kernel_ground_truth_nvtx.py --tb=short`.
 
 Actual **71PASSED in3.59s**,Python3.12.13/Torch2.11.0+cu130. Thenew4generatorcasesrequireexacthidden/indices/scoresidentitywithnativeTPinputsandunchangedoriginalfake_tp;existingTE/RoPE/CMD/NVTXandroutingchecksalsopass. Python3.9ASTgrammaranddiffchecksPASS. PreparingfreshcorrectedGPUtablecomparisonand15complete-stepregression;GPUcorrectionvalidationandfullnative8rankidentity/timingremainpending.
+
+## Corrected H800 generation and complete-step results
+
+Table comparison: `exp-1113-141302-877189`, two H800/codesign, node0401, platform/replica Succeeded, container exit0/restart0, launcher49278 exited0. Invocation: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-fixed-routing-launch-1113c.py`. Exact worker commands and full comparison: `old_qwen_fixed_routing_1113c.json`; resource/source/terminal receipt: `old_qwen_fixed_routing_submission_1113c.json`. Company interpreter Python3.9.18/Torch2.1.2, pinned old image, creator i-fengyicheng and current local NFS verified; every recorded source SHA256 matches.
+
+Expected exact native/fake router weights, generated hidden inputs, local logits, selected scores/indices and per-expert counts for both logical TP ranks and both EP inputs. Actual all equal, different_indices=0 in all four comparisons: **PASS for fixed-generator identity**. Native TP logits are equal. Per expert-rank row totals:
+
+| Expert rank | Native rows | Original fake rows | Corrected fake rows | Corrected absolute error | Corrected relative error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 996 | 1522 | 996 | 0 | 0% |
+| 1 | 1052 | 526 | 1052 | 0 | 0% |
+
+Complete-step audit: `exp-1113-141302-026097`, one H800/codesign, node0240, platform/replica Succeeded, exit0/restart0, launcher66506 exited0. Invocation: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-fixed-routing-fit-launch-1113c.py`. Exact worker argv and small per-step evidence: `old_qwen_fixed_routing_fit_summary_1113c.json`; resource/source/terminal receipt: `old_qwen_fixed_routing_fit_submission_1113c.json`. Both logical ranks0/7 return0; each15steps (5warmup/10measured), each8F/8B/1finalization/1successful finite optimizer,48MoE boundary observations,3Adam parameter groups. All720MoE records perrank have996/1052 dispatched rows and matching token-count sums. Gradient norm ranges223.23458443417766–276.2301887692582 (rank0) and0.04749754918200562–0.5617601774640864 (rank7). These gradients use generated fake pipeline/remote values; matching native gradients are not inferred.
+
+The trace parser selects10complete steps perrank with no leftover records. Eachstep has8forward/8backward/1dp_allreduce/1optimizer and retains48forward/96backward TE gathers at[128,1024],48forward/48backward TE reduce-scatters at[256,1024]. All comm durations are0, group/dtype/functions match. MoE TP gather and EP all-to-all payloads now carry the corrected996/1052 row shapes. Parser and analysis commands: `ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng 'timeout 60s python3 -' < /data/ycfeng/tmp/megatron-qwen-routing-fit-trace-query-1113c.py > /data/ycfeng/tmp/megatron-qwen-routing-fit-trace-summary-1113c.json`, then `python3 /data/ycfeng/tmp/megatron-qwen-routing-fit-archive-1113c.py`. Existing repository trace parser is embedded unchanged for the read-only cloud query. Explicit assertions verify the expected counts, finite optimizer, source hashes and rows before the summary is written: **PASS**.
+
+Raw audit: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_fit_1113c/fit.json`,22,481,750bytes,SHA256 `a013da26da7b6d5f46b782d70c4edb902e0c966196d82e9c6a2c4754caea1d25`; local duplicate agrees. Raw traces and audits remain in the same personal cloud directory. Keep the local raw report while the conditional native launcher reads its completion flags; do not add it to Git.
+
+Limit: this closes the demonstrated fixed-generator workload correction and affected fake capability/metadata regression. Full8-rank native model values, state, ordinary routing, per-phase compute5% and simulated step10% remain unqualified. No compute timing errors are calculated from row counts.

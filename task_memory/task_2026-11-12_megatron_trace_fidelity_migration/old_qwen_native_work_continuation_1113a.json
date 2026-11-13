@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-11-13T06:23:46.591917+00:00",
+  "scope": "Wait for all current task GPU jobs, then run only the eight-rank native work audit.",
+  "phase": "waiting_for_current_task_gpu_jobs",
+  "gpu": 8,
+  "cpu": 64,
+  "mem_gb": 256,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/run_old_qwen_native_work.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_work_1113a.json",
+    "--cases",
+    "expert_replicas",
+    "tensor_parallel",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10"
+  ],
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing",
+  "dependencies": [
+    {
+      "name": "exp-1113-093713-924416",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_fidelity_continuation_1113c.json",
+      "kind": "dense"
+    },
+    {
+      "name": "exp-1113-141302-877189",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_submission_1113c.json",
+      "kind": "routing"
+    },
+    {
+      "name": "exp-1113-141302-026097",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_fit_submission_1113c.json",
+      "kind": "fit"
+    }
+  ]
+}
