@@ -16,6 +16,7 @@
 | 2026-11-12 | Recorded successful pinned-runtime qualification and the separate fit build-interpreter failure. |
 | 2026-11-13 | Recorded the user's measurement-semantics clarification; retained the agreed coarse operation totals and acceptance criteria. |
 | 2026-11-13 | Recorded confirmation to continue after the measurement-semantics clarification. |
+| 2026-11-13 | Recorded authorization to remove task-created large and smoke artifacts while retaining required inputs and evidence. |
 
 ## [Original Request]
 
@@ -196,3 +197,11 @@ This is a request to clarify the existing investigation, not an approval to repl
 ```
 
 Continue the accepted investigation and migration. Keep coarse F/B/optimizer totals, distinguish event elapsed, GPU activity and step elapsed, and diagnose their differences before claiming capture bias. Existing B resource limits, fixed target, numerical criteria and B-before-A order remain in force.
+
+## [Original Request] Task Artifact Cleanup Authorization
+
+```text
+允许，直接清理当前task引入的大产物和smok文件
+```
+
+The user authorizes cleanup of large artifacts and smoke files introduced by this task. Remove regenerable caches, downloads and redundant temporary outputs after checking task ownership and current use. Preserve formal measurement inputs, the working target runtime, recovery scripts and necessary original evidence. This authorization resolves the approval pending at progress action152; no further confirmation is needed for these removals.

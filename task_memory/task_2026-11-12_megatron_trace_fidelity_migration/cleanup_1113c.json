@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-11-13T01:35:52.822929+00:00",
+  "authorization": "\u5141\u8bb8\uff0c\u76f4\u63a5\u6e05\u7406\u5f53\u524dtask\u5f15\u5165\u7684\u5927\u4ea7\u7269\u548csmok\u6587\u4ef6",
+  "before_free_bytes": 122308567040,
+  "items": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-pip-cache",
+      "reason": "Regenerable task package download cache; no running consumer.",
+      "files": 279,
+      "unique_allocated_bytes": 3430002688,
+      "reclaimable_file_bytes": 3430002688
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-uv-cache",
+      "reason": "Regenerable task package cache; runtime has no cache symlinks or .pth references; deleting cache names preserves installed hardlinks.",
+      "files": 20706,
+      "unique_allocated_bytes": 7576371200,
+      "reclaimable_file_bytes": 1021440000
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-685fb8b.tar.gz",
+      "reason": "Pinned source is retained in megatron-target-685fb8b and its identity in target_source.json.",
+      "files": 1,
+      "unique_allocated_bytes": 17227776,
+      "reclaimable_file_bytes": 17227776
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-cuda_nvcc-12.3.2.tar.xz",
+      "reason": "Superseded compiler download; qualified runtime uses CUDA13.0.88; original build logs retained.",
+      "files": 1,
+      "unique_allocated_bytes": 47767552,
+      "reclaimable_file_bytes": 47767552
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-active-compute-raw.json",
+      "reason": "Transient analyzer JSON; original Nsight files retained in old_dense_timer_nvtx_1112d and retrieval script retained.",
+      "files": 1,
+      "unique_allocated_bytes": 34299904,
+      "reclaimable_file_bytes": 34299904
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-active-compute-raw-with-uids.json",
+      "reason": "Transient analyzer JSON; original Nsight files retained in old_dense_timer_nvtx_1112d and retrieval script retained.",
+      "files": 1,
+      "unique_allocated_bytes": 47423488,
+      "reclaimable_file_bytes": 47423488
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-pycache",
+      "reason": "Regenerable task bytecode cache.",
+      "files": 49,
+      "unique_allocated_bytes": 847872,
+      "reclaimable_file_bytes": 847872
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-phase-bytecode",
+      "reason": "Regenerable task bytecode cache.",
+      "files": 42,
+      "unique_allocated_bytes": 1167360,
+      "reclaimable_file_bytes": 1167360
+    }
+  ],
+  "after_free_bytes": 126911336448,
+  "observed_free_delta_bytes": 4602769408,
+  "reclaimable_file_bytes": 4600176640
+}

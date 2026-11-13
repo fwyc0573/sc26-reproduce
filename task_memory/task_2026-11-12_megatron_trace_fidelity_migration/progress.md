@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded authorized cleanup, recovered native attribution, completed ENOSPC failure collection and resumed remaining fake controls. |
 | 2026-11-13 | Recorded native startup failure, verified initialization-order correction, and recovery preparation. |
 | 2026-11-12 | Recorded completed baseline discovery, new worktree, and pending interview. |
 | 2026-11-12 | Recorded Q1 acceptance, prepared Q2 from verified upstream evidence, and refreshed the phase checkpoint. |
@@ -26,7 +27,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Dense native/fake two-step full-state equality passed8/8 rank-steps,104 checks and32 collectives; simulator preserves all four actual saved active-compute traces. Native5/10/3 controls completed360 rank-steps,240 measured, with off step reference297.657618ms versus Nsight420.431020ms (+41.246517%). Native analysis exp-1113-002534-662473 is Succeeded, container exit0/restart0, but qualified_compute=False: each measured rank0/1 step has1492 unknown activities, ranks2/3 have1564. Zero orphan correlations; missing source scopes and communication attribution require RCA before compute acceptance. Native15-step inputs exp-1113-003119-326045 remains Running on4H800/codesign, node0566; launcher50929 alive, creator/localNFS verified. All ranks completed the first5steps as of00:50:57HKT; final input qualification remains pending. Do not resubmit or change its execution path. Formal fake48 captures/24exports are prepared;19 affected CPU checks and Python3.9 AST/dry-run pass. Input qualification, formal total/F/B/optimizer≤5%, simulated step≤10%, Qwen/overlap, migration and A remain unfinished. Current task GPU commitment4≤8; A resources remain unapproved.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Native inputs qualified60rank-steps/240collectives. Scoped native controls completed360rank-steps/240measured; unperturbed step302.472950891ms and Nsight488.423701376ms (+61.476819642%). Recovered native_compute from cloud: all3repetitions qualified, unknown/unclassified/orphan0. Native analysis RJob failed only when writing the local report on a full filesystem; no native rerun required. Authorized cleanup reclaimed4600176640file bytes. Remaining-only launcher63909 submitted exp-1113-093713-924416 for formal48fake captures/24exports,1H800/codesign; it is Running on gpu-h800-0301 at09:39HKT. Formal compute5%/step10%, Qwen/overlap, migration, Bfullfake, Aresources/accuracy and finalskill remain unfinished.
 
 ## Actions and Evidence
 
@@ -893,3 +894,67 @@
 1. Native原生step302.472951ms可用；Nsight壁钟被观测放大61.48%，不能作为精度分母。
 2. 全rank模拟入口已通过旧trace集成检查；257.52ms不是正式配对结果。
 3. Native分析0GPU运行，原launcher30959保留；正式fake、迁移与A仍未完成。
+
+151. Native analysis exp-1113-014609-660166 completed all three cloud exports/analyses, then Failed at2026-11-13 01:52:30HKT solely on local-report creation: OSError28 ENOSPC at analyze_old_dense_native_controls.py:105. Container exit1/restart0; launcher30959 exit1 and no fake job submitted. Cloud old_dense_native_scoped_1113b/native_compute.json is complete and qualified: unknown/unclassified/orphans all0 in all3repetitions; rank0/1/2/3 active medians167.5234135/167.627303/167.754436/168.0475765ms. Local /data is1TB/100% with20KiB free; inodes nearly full. New RCA collector persistence is blocked by storage; exact personal objects and traceback read directly, audit/Events/DeepScan for this failure remain uncollected. No task GPU jobs remain. Existing commits6028a9b/c533908 preserve verified code/native controls.
+152. Requested user approval to delete only /data/ycfeng/tmp/megatron-target-pip-cache, 279files/3430002688allocated bytes (all single-link); no active pip/uv command references it. This follows the supplied AGENTS.md deletion-approval rule. Approval pending; nothing deleted. Next: (1) reclaim approved cache and verify space; (2) copy the already complete cloud native_compute report locally and retain failure RCA, without repeating native GPU/profile analysis; (3) resume formal fake48captures/24exports and matched compute/simulator comparisons. Qwen/overlap, migration, B full fake, A resources/accuracy and finalskills remain unfinished.
+
+153. Resumed at c533908 and recorded the user's explicit task-artifact cleanup authorization. Before this turn's deletion, /data already had120704086016available bytes (~112.41GiB); the earlier recovery is not attributed to this agent. Scoped inventory found pip cache3430002688allocated bytes, uv cache7576371200allocated bytes (1021440000single-link), and redundant transient downloads/active-compute JSON. No live process command refers to the cache candidates. Native cloud result recovery and formal fake remain the P3/P4 frontier; no native rerun is needed.
+
+154. Deleted only the eight explicit task-owned candidates in cleanup_1113c.json. Reclaimable file blocks4600176640bytes (~4.284GiB), observed filesystem free increase4602769408bytes; UV's externally linked installed content remains. No runtime cache symlinks or .pth references existed. Original active-compute Nsight traces, qualified15-step native inputs, target source/runtime, launch/recovery scripts and raw failure logs remain. Restored191617-byte native_compute report from cloud with execution_completed/qualified_compute=True.
+155. Remaining-only launcher syntax/dry-run passed; jobs request1GPU fake then0GPU comparison and reuse qualified native reports. Started local launcher63909, actual exp-1113-093713-924416, sourcec533908, exact localNFS/creator verified in status. Failure collector completed6successful query groups and2audit12s timeouts, retained in old_dense_native_scoped_compute_1113b_failure_rca.json. Container exit1 at17:52:28Z on ENOSPC preceded platform cleanup17:52:30Z; no manual-stop initiator is inferred.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和独立worktree已记录。 |
+| P2 | PASS | 已接受的版本、范围、资源及阈值未改变。 |
+| P3 | TODO | Native归属已完整；正式fake已提交。 |
+| P4 | TODO | 已修复项有证据；正式误差仍待比较。 |
+| P5a | PASS | 固定目标mapping/runtime已有验证。 |
+| P5b | TODO | 等old版本测量/RCA完成。 |
+| P6B | TODO | Qwen、overlap和fullfake未验收。 |
+| P6A | TODO | B后确定资源并验证全尺寸。 |
+| P7 | TODO | 迁移经验skill与最终archive未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action151至155｜**当前前沿：** P3/P4 formal compute/step comparison
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 用户授权清理解除存储故障；恢复已有结果后直接提交fake。 |
+| D2 细节反复重试 | CLEAR | 原因有精确traceback；复用云端结果，未重复native。 |
+| D3 支线问题修补 | CLEAR | 清理由用户明确请求，并解除主线阻塞。 |
+| D4 可并行任务停滞 | CLEAR | Fake运行与CPU证据恢复并行；Qwen8GPU与fake1GPU不能同跑。 |
+| D5 超范围镀金 | CLEAR | 未改变核心接口、格式或误差阈值。 |
+| D6 分析空转 | CLEAR | 已实际清理、恢复报告并提交剩余测量。 |
+| D7 路线违背 | CLEAR | 保留B先A后、8GPU上限及原始证据。 |
+
+**文档检查：** S5 progress当前状态仍引用早期native Running；已更新至action155。其余S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：spec/plan合理，progress当前状态陈旧，先更新再继续。
+
+**文档更新（先执行）：**
+1. progress.md当前状态：记录native恢复及新fake实际job（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 完成48captures/24exports及strict work qualification；保持launcher存活。
+2. 逐rank compute对照并运行真实simulator，解释event/active/step差异。
+3. Qwen/overlap→固定目标迁移→Bfullfake；B完成后确定A资源。
+
+## 4. 最值得关注的 3 点
+
+1. Native已可作为compute和独立step参考，无需重复采集。
+2. 本次释放约4.28GiB；runtime硬链接内容保留。
+3. 正式fake正在启动；5%/10%准确性、迁移及A仍未完成。
+
+156. Post-cleanup scoped target imports PASS: torch, TE and five pinned Megatron modules imported in22.27s; process exit0. The first full CPU probe exceeded50s; retained as a timeout without assigning a cause or changing runtime behavior. Cleanup/recovery report is test_report_2026-11-13_cleanup_native_recovery.md. GPU fake is Running, creator/codesign/localNFS verified, launcher63909 alive.

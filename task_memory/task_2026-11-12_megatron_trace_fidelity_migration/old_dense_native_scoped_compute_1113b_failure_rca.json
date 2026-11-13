@@ -1,0 +1,562 @@
+{
+  "index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-12T17:51:00+00:00",
+      "end": "2026-11-12T17:54:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": false
+      },
+      {
+        "query": "replica-audit",
+        "ok": false
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-014609-660166",
+        "uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+        "creationTimestamp": "2026-11-12T17:46:09Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-12T17:52:30Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-12T17:52:30Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-014609-660166-cfcd2084",
+        "uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+        "creationTimestamp": "2026-11-12T17:46:17Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1113-014609-660166",
+            "uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T17:46:17Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T17:52:29Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T17:52:29Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-12T17:46:17Z"
+          }
+        ],
+        "hostIP": "10.191.5.68",
+        "podIP": "10.191.5.68",
+        "podIPs": [
+          {
+            "ip": "10.191.5.68"
+          }
+        ],
+        "startTime": "2026-11-12T17:46:17Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-12T17:46:44Z",
+                "finishedAt": "2026-11-12T17:52:28Z",
+                "containerID": "containerd://27c7c90d52247024445349f400152beddc7283de6e4acd1541d05a02cfd8a8ba"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://27c7c90d52247024445349f400152beddc7283de6e4acd1541d05a02cfd8a8ba",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0116.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-12T17:52:30Z"
+      }
+    }
+  },
+  "incident-logs": {
+    "query": "incident-logs",
+    "job": "exp-1113-014609-660166",
+    "replica": "exp-1113-014609-660166-cfcd2084",
+    "rjob_uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+    "replica_uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+    "started_at": "2026-11-13T01:36:42.213587+00:00",
+    "ok": true,
+    "response": {
+      "method": "GET",
+      "path": "/kapis/rjob.brainpp.cn/v1alpha1/tenants/shai/projects/shai-core/rjobs/exp-1113-014609-660166/logs/query_range",
+      "parameters": {
+        "replicas": "exp-1113-014609-660166-cfcd2084",
+        "start": "1794505860000000000",
+        "end": "1794506040000000000",
+        "direction": "forward",
+        "limit": 3000
+      },
+      "timeout_seconds": 12.0,
+      "scope": "/shai/shai-core",
+      "http_status": 200,
+      "body": {
+        "status": "Success",
+        "code": 200,
+        "data": [
+          {
+            "timestamp": "1794505948073708000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >> Traceback (most recent call last):",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "Traceback (most recent call last):"
+          },
+          {
+            "timestamp": "1794505948073741000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py\", line 112, in <module>",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py\", line 112, in <module>"
+          },
+          {
+            "timestamp": "1794505948074464000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>     raise SystemExit(main())",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "    raise SystemExit(main())"
+          },
+          {
+            "timestamp": "1794505948074491000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py\", line 105, in main",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py\", line 105, in main"
+          },
+          {
+            "timestamp": "1794505948074501000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>     with path.open(\"x\") as output:",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "    with path.open(\"x\") as output:"
+          },
+          {
+            "timestamp": "1794505948074506000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>   File \"/opt/conda/envs/megatron_env/lib/python3.9/pathlib.py\", line 1252, in open",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "  File \"/opt/conda/envs/megatron_env/lib/python3.9/pathlib.py\", line 1252, in open"
+          },
+          {
+            "timestamp": "1794505948074654000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>     return io.open(self, mode, buffering, encoding, errors, newline,",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "    return io.open(self, mode, buffering, encoding, errors, newline,"
+          },
+          {
+            "timestamp": "1794505948074663000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>   File \"/opt/conda/envs/megatron_env/lib/python3.9/pathlib.py\", line 1120, in _opener",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "  File \"/opt/conda/envs/megatron_env/lib/python3.9/pathlib.py\", line 1120, in _opener"
+          },
+          {
+            "timestamp": "1794505948074774000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >>     return self._accessor.open(self, flags, mode)",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "    return self._accessor.open(self, flags, mode)"
+          },
+          {
+            "timestamp": "1794505948074778000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >> OSError: [Errno 28] No space left on device: '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json'",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "OSError: [Errno 28] No space left on device: '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json'"
+          },
+          {
+            "timestamp": "1794505948773815000",
+            "line": "[2026-11-13T01:52:28+08:00] exp-1113-014609-660166-cfcd2084 >> ExitCode= 1",
+            "pod": "exp-1113-014609-660166-cfcd2084",
+            "node": "gpu-h800-0116.host.platform.shaipower.com",
+            "message": "ExitCode= 1"
+          }
+        ],
+        "has_more": false,
+        "next_cursor": "",
+        "cursor_paging": true
+      }
+    },
+    "finished_at": "2026-11-13T01:36:43.864750+00:00"
+  },
+  "existing-deepscan": {
+    "query": "existing-deepscan",
+    "job": "exp-1113-014609-660166",
+    "replica": "exp-1113-014609-660166-cfcd2084",
+    "rjob_uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+    "replica_uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+    "started_at": "2026-11-13T01:36:42.217704+00:00",
+    "ok": true,
+    "response": {
+      "pages": [
+        {
+          "parameters": {
+            "RjobID": "exp-1113-014609-660166",
+            "page": {
+              "orderBy": [
+                {
+                  "field": "_id",
+                  "order": -1
+                }
+              ],
+              "page": 1,
+              "perPage": 100
+            }
+          },
+          "response": {
+            "method": "POST",
+            "path": "/kapi/atlasflow.kubebrain.io/v0/flow/deepscan/flow/list",
+            "parameters": {
+              "RjobID": "exp-1113-014609-660166",
+              "page": {
+                "orderBy": [
+                  {
+                    "field": "_id",
+                    "order": -1
+                  }
+                ],
+                "page": 1,
+                "perPage": 100
+              }
+            },
+            "timeout_seconds": 12.0,
+            "scope": "/shai/shai-core",
+            "http_status": 200,
+            "body": {
+              "code": 0,
+              "data": {
+                "total": 0,
+                "result": null
+              }
+            }
+          }
+        }
+      ],
+      "count": 0,
+      "pagination_complete": true
+    },
+    "finished_at": "2026-11-13T01:36:44.229988+00:00"
+  },
+  "rjob-audit": {
+    "query": "rjob-audit",
+    "job": "exp-1113-014609-660166",
+    "replica": "exp-1113-014609-660166-cfcd2084",
+    "rjob_uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+    "replica_uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+    "started_at": "2026-11-13T01:36:42.214770+00:00",
+    "ok": false,
+    "error": {
+      "type": "ReadTimeout",
+      "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=12.0)"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+      "parameters": {
+        "resourceType": "rjobs",
+        "resourceName": "exp-1113-014609-660166",
+        "projectName": "shai-core",
+        "pageType": "shai-core",
+        "page": 1,
+        "pageSize": 100
+      },
+      "timeout_seconds": 12.0,
+      "scope": "/shai/shai-core"
+    },
+    "finished_at": "2026-11-13T01:36:55.446287+00:00"
+  },
+  "replica-audit": {
+    "query": "replica-audit",
+    "job": "exp-1113-014609-660166",
+    "replica": "exp-1113-014609-660166-cfcd2084",
+    "rjob_uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+    "replica_uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+    "started_at": "2026-11-13T01:36:42.215836+00:00",
+    "ok": false,
+    "error": {
+      "type": "ReadTimeout",
+      "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=12.0)"
+    },
+    "request": {
+      "method": "GET",
+      "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+      "parameters": {
+        "resourceType": "replicas",
+        "resourceName": "exp-1113-014609-660166-cfcd2084",
+        "projectName": "shai-core",
+        "pageType": "shai-core",
+        "page": 1,
+        "pageSize": 100
+      },
+      "timeout_seconds": 12.0,
+      "scope": "/shai/shai-core"
+    },
+    "finished_at": "2026-11-13T01:36:55.638260+00:00"
+  },
+  "rjob-historical-events": {
+    "query": "rjob-historical-events",
+    "job": "exp-1113-014609-660166",
+    "replica": "exp-1113-014609-660166-cfcd2084",
+    "rjob_uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+    "replica_uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+    "started_at": "2026-11-13T01:36:42.209090+00:00",
+    "ok": true,
+    "response": {
+      "pages": [
+        {
+          "parameters": {
+            "name": "exp-1113-014609-660166",
+            "kind": "RJob",
+            "uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+            "sortBy": "lastTimestamp:desc",
+            "page": 1,
+            "pageSize": 100
+          },
+          "response": {
+            "method": "GET",
+            "path": "/kapis/v1/tenants/shai/projects/shai-core/events",
+            "parameters": {
+              "name": "exp-1113-014609-660166",
+              "kind": "RJob",
+              "uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+              "sortBy": "lastTimestamp:desc",
+              "page": 1,
+              "pageSize": 100
+            },
+            "timeout_seconds": 12.0,
+            "scope": "/shai/shai-core",
+            "http_status": 200,
+            "body": {
+              "status": "Success",
+              "code": 200,
+              "data": {
+                "total": 2,
+                "data": [
+                  {
+                    "metadata": {
+                      "creationTimestamp": null
+                    },
+                    "involvedObject": {},
+                    "reason": "Failed",
+                    "message": "Error: configmaps \"exp-1113-014609-660166-default\" not found",
+                    "source": {
+                      "host": "gpu-h800-0116.host.platform.shaipower.com"
+                    },
+                    "firstTimestamp": null,
+                    "lastTimestamp": "2026-11-12T17:46:31Z",
+                    "eventTime": null,
+                    "reportingComponent": "",
+                    "reportingInstance": ""
+                  },
+                  {
+                    "metadata": {
+                      "creationTimestamp": null
+                    },
+                    "involvedObject": {},
+                    "reason": "Start replica",
+                    "message": "Start replica/exp-1113-014609-660166-cfcd2084",
+                    "source": {},
+                    "firstTimestamp": null,
+                    "lastTimestamp": "2026-11-12T17:46:17Z",
+                    "eventTime": null,
+                    "reportingComponent": "",
+                    "reportingInstance": ""
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "count": 2,
+      "pagination_complete": true
+    },
+    "finished_at": "2026-11-13T01:36:45.335459+00:00"
+  },
+  "replica-historical-events": {
+    "query": "replica-historical-events",
+    "job": "exp-1113-014609-660166",
+    "replica": "exp-1113-014609-660166-cfcd2084",
+    "rjob_uid": "8e3ed60c-3c7d-47b8-b8b1-ed41cee5f255",
+    "replica_uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+    "started_at": "2026-11-13T01:36:42.210535+00:00",
+    "ok": true,
+    "response": {
+      "pages": [
+        {
+          "parameters": {
+            "name": "exp-1113-014609-660166-cfcd2084",
+            "kind": "Replica",
+            "uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+            "sortBy": "lastTimestamp:desc",
+            "page": 1,
+            "pageSize": 100
+          },
+          "response": {
+            "method": "GET",
+            "path": "/kapis/v1/tenants/shai/projects/shai-core/events",
+            "parameters": {
+              "name": "exp-1113-014609-660166-cfcd2084",
+              "kind": "Replica",
+              "uid": "2dc4ed60-5137-4f1b-b489-4de46058a03a",
+              "sortBy": "lastTimestamp:desc",
+              "page": 1,
+              "pageSize": 100
+            },
+            "timeout_seconds": 12.0,
+            "scope": "/shai/shai-core",
+            "http_status": 200,
+            "body": {
+              "status": "Success",
+              "code": 200,
+              "data": {
+                "total": 1,
+                "data": [
+                  {
+                    "metadata": {
+                      "creationTimestamp": null
+                    },
+                    "involvedObject": {},
+                    "reason": "Failed",
+                    "message": "Error: configmaps \"exp-1113-014609-660166-default\" not found",
+                    "source": {
+                      "host": "gpu-h800-0116.host.platform.shaipower.com"
+                    },
+                    "firstTimestamp": null,
+                    "lastTimestamp": "2026-11-12T17:46:31Z",
+                    "eventTime": null,
+                    "reportingComponent": "",
+                    "reportingInstance": ""
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "count": 1,
+      "pagination_complete": true
+    },
+    "finished_at": "2026-11-13T01:36:45.298379+00:00"
+  },
+  "finding": {
+    "cause": "OSError28 ENOSPC while creating local native-compute report after cloud analysis completed",
+    "initiating_manual_stop_actor": "UNKNOWN",
+    "initiating_manual_stop_reason": "UNKNOWN",
+    "initiating_manual_stop_time": "UNKNOWN",
+    "container_exit_utc": "2026-11-12T17:52:28Z",
+    "platform_cleanup_utc": "2026-11-12T17:52:30Z",
+    "audit_queries": "Both failed at12s timeout; no absence claim",
+    "native_rerun_required": false
+  }
+}

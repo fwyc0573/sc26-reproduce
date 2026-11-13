@@ -5,7 +5,7 @@
   "source_commit": "6028a9b77ac0a82223c251a93a665c0b007e97e1",
   "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade",
   "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
-  "phase": "running_old_dense_native_scoped_compute_1113b",
+  "phase": "continuation_failed",
   "planned_jobs": [
     {
       "tag": "old_dense_native_scoped_1113b",
@@ -279,5 +279,9 @@
     "mounts": {
       "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade"
     }
+  },
+  "error": {
+    "type": "RuntimeError",
+    "message": "Waited job [by-stepmind/b7d7f(exp-1113-014609-660166)] ended with status: failed"
   }
 }
