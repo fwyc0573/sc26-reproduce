@@ -1,0 +1,43 @@
+# Fake All-to-All Self Contribution Regression
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-13 | Recorded actual autograd red/green checks and prepared all-rank CUDA work verification. |
+
+## Cause and Scope
+
+The completed corrected native/fake comparison observes exact initial parameters and every module layout for Qwen TP2 ranks0/7, but all1440fake dispatched inputs, expert outputs and MoE outputs arezero. The variable-split fake all-to-all allocates a zero buffer without retaining its available self-sent payload. Equal-split fake all-to-all instead returns the entire sender buffer, which places chunks intended for peers in this receiver's output. Both differ from actual sender/receiver split order. Remote operands are independently unavailable; a self contribution correction cannot establish complete native numerical equality.
+
+Fix gain: preserve the known self contribution in its true receiver position for TP/expert forward and backward. Reuse `_AllToAll` and logical rank fields; retain zero placeholders only for unavailable peer contributions. Local materialization stays inside the recorded communication operation. Native contiguous collective calls remain unchanged. No simulator format/interface, calibration factor or timing criterion changes.
+
+## CPU Regression
+
+Environment: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python`, Python3.12.13, Torch2.11.0+cu130, pytest9.1.1.
+
+Command:
+
+```bash
+/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_scaling_all_to_all.py
+```
+
+Expected: actual production autograd forward/backward equals an independent three-sender all-to-all assembly with unavailable peer payloads zeroed. Cover equal TP/expert splits, unequal expert splits with different sender/receiver offsets, a zero-token self block, singleton identity, logical rank distinct from physical0, SP/HP round trip and native contiguous collective invocation.
+
+Before: **FAIL**,11failed/3passed in2.85s. After: **PASS**,14passed in2.62s. Exact logs: `/data/ycfeng/tmp/megatron-qwen-all-to-all-{red,green}-1113b.log`. The initial shell attempted to store pytest exit status in zsh's read-only `status` variable; pytest had run and its exact failures remained in the log. Subsequent reads/commands avoided that shell variable; no test failure was suppressed.
+
+Affected command adds `test_scaling_rng.py`, `test_scaling_column_parallel_linear.py`, `test_scaling_tp_batch.py`, `test_scaling_vocab_padding.py`, `test_te_sequence_parallel_interception.py`, and `test_fixed_routing_sequence_parallel.py` under their previously recorded test directories: **PASS**,80passed in6.38s. Exact combined log: `/data/ycfeng/tmp/megatron-qwen-all-to-all-affected-1113b.log`.
+
+Updated the three existing `test_mappings_moe_api.py` all-to-all cases to use valid self counts and actual sender/receiver placement. The earlier first case had inconsistent self send1/receive2, which no real collective can execute. Its old whole-input-copy expectations also did not match the current zero/identity code. Native CPU-input fixture now allocates its output on CPU. These existing API checks still require the old worker's complete imported runtime; they are scheduled before the CUDA audit rather than marked CPU-host passes.
+
+Python3.9 AST and `git diff --check`: **PASS**.
+
+## All-Rank CUDA Preparation
+
+`tests/integration/megatron_fidelity/run_old_qwen_fake_work.py` reuses `run_old_qwen_fit.py` on one independent physical GPU per logical rank. Both approved Qwen cases cover ranks0–7,16case/ranks,5warmup+10measuredsteps and8microbatches perstep. Each child retains raw results in personal cloud; the local report contains only paths, source hashes, counts and outcomes. Parallelism verifies work and values, not timing isolation. Existing fake/native comparator and independently collected native audits remain the value reference.
+
+CPU dry-run executes all eight child command builders and validates all16actual case/rank command vectors, physical world1, rank identities and5/10windows. Exact commands and selected results: `qwen_self_exchange_cpu_preflight_1113b.json`. **PASS**,16case/ranks; no GPU execution yet.
+
+Planned resources: eight H800 total, one local-source codesign RJob,64CPU/512GB, company image digest b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4. The previous audit and native reference have terminated. Reuse the qualified CPython3.9 dataset helper and image interpreter; no worker dependency installation or CPU preparation queue.
+
+CUDA acceptance for this correction: exact expected case/rank identities, every15complete8F/8Bstep, finite successful optimizers, native-equivalent layouts/initial parameters where matched, and observed self contributions/nonzero expert work. Remaining remote operands, rank7 batch mismatch and complete numerical equality must be recorded rather than treated as a pass. Predicted/actual compute, absolute-ms and relative errors are not available from this work audit. Full5%compute/10%step,three repetitions,migration,overlap andA remain pending.

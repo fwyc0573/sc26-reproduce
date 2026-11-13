@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Corrected fake TP/expert all-to-all self placement;80CPUchecks pass and all16case/rank audit commands are prepared. |
 | 2026-11-13 | Verified corrected H800 audit terminal state, exact initial weights and all module layouts; retained remaining value mismatches. |
 | 2026-11-13 | Isolated output-shape corrections, completed full existing-audit comparison, and verified logical vocab padding on CPU. |
 | 2026-11-13 | Corrected stale Current State after approved Dense stop/native submission and identified the eight-rank analysis prerequisite. |
@@ -2269,3 +2270,10 @@ P4 CUDA milestone, 2026-11-13 17:36 HKT: consumed existing audit instead of subm
 1. 两rank共111个初始参数和每步552 module layouts完全一致，三项修正已获CUDA实证。
 2. 1440条MoE records仍值不匹配；shape pass不等于numerical或timing pass。
 3. Native teardown组件UNKNOWN；完整三轮、迁移、overlap、A和skill仍待完成。
+
+
+P4 all-to-all self correction, 2026-11-13: actual autograd loop11failed/3passed ->14passed in2.62s, affected80checksPASS in6.38s. Equal-split fake path previously returned peer-destined chunks as local receive data; unequal-split path discarded even self-sent values. Production `_profiled_all_to_all_single` now uses existing logical TP/expert size/rank and native split offsets, retaining the known self block in forward/backward; unobserved peer contributions remain explicit zero placeholders. Native collective behavior remains unchanged. Gain: faithful local contribution for existing MoE permutation/GEMMs and gradients, without pretending to reconstruct remote computation. No arbitrary scale/interface/format change. The14red-capable checks include real custom autograd and independent sender assembly; the three legacy API fixtures were aligned with valid split semantics and await worker-runtime verification. Exact report: `test_report_2026-11-13_qwen_self_exchange.md`.
+
+P3/P4 all-rank audit preflight: existing fit runner is orchestrated on eight independent physical GPUs, two cases xlogicalranks0–7. CPU dry-run validates16actual commands/5warmup/10measured/8microbatches/physicalworld1 and Python3.9AST. Local output is a compact manifest; raw audits stay in personal cloud. This fills the14previously missing fakecase/ranks and tests observedself/nonzero work; it is not timing acceptance. GPU resources remain at the approved8totalH800 ceiling. No current task GPU job is running.
+
+Check-progress applied at the self-correction milestone: P1/P2/P5aPASS;P3/P4/P5b/P6B/P6A/P7TODO. D1–D7CLEAR: actual red/green resolves an identified mainline cause and stops at affected verification; all-rank work audits directly fill required coverage using the existing fit runner; no migration/A begins. S1–S6CLEAR after current run state updates. Next route: all16case/rank CUDA verification and native retained-value comparison, then required remote-operand qualification/native teardown diagnosis, then corrected3repetition5%/10%, fixedtargetmigration/overlap/Bfullfake/A/skills. Keep native failure truthful and avoid analyzer/observer expansion.

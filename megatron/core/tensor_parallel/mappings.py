@@ -566,25 +566,40 @@ class _ReduceScatterToTensorParallelRegion(torch.autograd.Function):
     dynamic_attrs={'group': 'group_type'}
 )
 def _profiled_all_to_all_single(input_, output_split_sizes, input_split_sizes, group, group_type, is_scaling_mode=False):
-    """
-    This is a profiled wrapper around the raw PyTorch all_to_all_single call.
-    The decorator handles timing and attribute extraction.
-    In scaling mode, it creates an empty tensor to simulate the communication buffer.
-    """
-    # In scaling mode we must not execute real communication work. Keep this path
-    # metadata-only and avoid comm-adjacent data movement that pollutes compute timing.
+    """Record an all-to-all and preserve available fake self contributions."""
     if is_scaling_mode:
-        if output_split_sizes is None:
-            # Identity semantics for equal-split all_to_all in scaling mode with no
-            # additional materialization/copy kernels.
+        if group_type == "tp":
+            world_size, rank = _get_tensor_parallel_world_size_and_rank()
+        elif group_type == "exp":
+            from megatron.training import get_args
+
+            args = get_args()
+            world_size, rank = args.fake_exp, args.exp_rank
+        else:
+            raise ValueError(f"Fake all-to-all requires a TP or expert group, got {group_type}")
+        if world_size == 1:
             return input_
-        output_rows = int(sum(output_split_sizes))
-        # Keep scaling comm outputs finite/deterministic for downstream compute while
-        # avoiding copy_ work in metadata-only communication path.
-        return input_.new_zeros(
-            size=[output_rows] + list(input_.size()[1:]),
-            dtype=input_.dtype,
+
+        if output_split_sizes is None:
+            input_rows = output_rows = input_.size(0) // world_size
+            input_offset = output_offset = rank * input_rows
+            total_output_rows = input_.size(0)
+        else:
+            input_rows = int(input_split_sizes[rank])
+            output_rows = int(output_split_sizes[rank])
+            input_offset = int(sum(input_split_sizes[:rank]))
+            output_offset = int(sum(output_split_sizes[:rank]))
+            total_output_rows = int(sum(output_split_sizes))
+        if input_rows != output_rows:
+            raise ValueError("All-to-all self send and receive counts must match")
+
+        # The self exchange is known even when peer operands are unavailable.
+        # Keep its native sender/receiver position inside the communication range.
+        output = input_.new_zeros([total_output_rows] + list(input_.size()[1:]))
+        output.narrow(0, output_offset, output_rows).copy_(
+            input_.narrow(0, input_offset, input_rows)
         )
+        return output
 
     # Keep pre-comm tensor materialization inside the profiled comm wrapper so
     # these kernels are attributed to comm phase in kernel-ground-truth mode.

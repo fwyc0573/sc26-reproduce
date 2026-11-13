@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import torch
 import pytest
 
@@ -22,11 +24,14 @@ def test_gather_from_sequence_parallel_region_to_moe_accepts_use_global_buffer(
     assert output is payload
 
 
-def test_profiled_all_to_all_single_scaling_mode_returns_finite_payload():
+def test_profiled_all_to_all_single_scaling_mode_preserves_self_payload(monkeypatch):
+    from megatron import training
+
+    monkeypatch.setattr(training, "get_args", lambda: SimpleNamespace(fake_exp=2, exp_rank=1))
     input_tensor = torch.arange(12, dtype=torch.float32).reshape(3, 4)
     output = mappings._profiled_all_to_all_single(
         input_tensor,
-        output_split_sizes=[2, 4],
+        output_split_sizes=[4, 2],
         input_split_sizes=[1, 2],
         group=None,
         group_type="exp",
@@ -34,11 +39,14 @@ def test_profiled_all_to_all_single_scaling_mode_returns_finite_payload():
     )
     assert output.shape == (6, 4)
     assert torch.isfinite(output).all()
-    assert torch.equal(output[:3], input_tensor)
-    assert torch.equal(output[3:], torch.zeros(3, 4, dtype=torch.float32))
+    assert torch.equal(output[:4], torch.zeros(4, 4, dtype=torch.float32))
+    assert torch.equal(output[4:], input_tensor[1:])
 
 
-def test_profiled_all_to_all_single_scaling_mode_equal_rows_materializes_copy():
+def test_profiled_all_to_all_single_scaling_mode_equal_rows_preserves_self_position(monkeypatch):
+    from megatron import training
+
+    monkeypatch.setattr(training, "get_args", lambda: SimpleNamespace(fake_exp=2, exp_rank=0))
     input_tensor = torch.arange(12, dtype=torch.float32).reshape(3, 4)
     output = mappings._profiled_all_to_all_single(
         input_tensor,
@@ -49,12 +57,16 @@ def test_profiled_all_to_all_single_scaling_mode_equal_rows_materializes_copy():
         is_scaling_mode=True,
     )
     assert output.shape == input_tensor.shape
-    assert torch.equal(output, input_tensor)
+    assert torch.equal(output[:1], input_tensor[:1])
+    assert torch.equal(output[1:], torch.zeros(2, 4, dtype=torch.float32))
     assert output.data_ptr() != input_tensor.data_ptr()
 
 
-def test_profiled_all_to_all_single_scaling_mode_none_split_materializes_copy():
-    input_tensor = torch.arange(12, dtype=torch.float32).reshape(3, 4)
+def test_profiled_all_to_all_single_scaling_mode_equal_splits_preserves_self_position(monkeypatch):
+    from megatron import training
+
+    monkeypatch.setattr(training, "get_args", lambda: SimpleNamespace(fake_exp=2, exp_rank=1))
+    input_tensor = torch.arange(16, dtype=torch.float32).reshape(4, 4)
     output = mappings._profiled_all_to_all_single(
         input_tensor,
         output_split_sizes=None,
@@ -64,11 +76,13 @@ def test_profiled_all_to_all_single_scaling_mode_none_split_materializes_copy():
         is_scaling_mode=True,
     )
     assert output.shape == input_tensor.shape
-    assert torch.equal(output, input_tensor)
+    assert torch.equal(output[:2], torch.zeros(2, 4, dtype=torch.float32))
+    assert torch.equal(output[2:], input_tensor[2:])
     assert output.data_ptr() != input_tensor.data_ptr()
 
 
 def test_profiled_all_to_all_single_non_scaling_uses_contiguous_input(monkeypatch):
+    monkeypatch.setattr(torch.cuda, "current_device", lambda: "cpu")
     input_tensor = torch.arange(12, dtype=torch.float32).reshape(3, 4).transpose(0, 1)
     assert not input_tensor.is_contiguous()
     called = {}
