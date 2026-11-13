@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified logical vocab/sequence/RNG corrections against actual native weights and module layouts. |
 | 2026-11-13 | Extended the elapsed/active lesson with the completed four-rank original repetition and its limits. |
 | 2026-11-13 | Added observed all-zero fake expert values/gradients and limits of functional optimizer success. |
 | 2026-11-13 | Recorded measured TE, RoPE, timing and fixed-routing lessons for the later migration skill. |
@@ -34,3 +35,10 @@ Evidence: `test_report_2026-11-13_qwen_fixed_routing.md`, original GPU compariso
 The corrected15-step fake audit preserves native-equivalent fixed-route row counts996/1052 but every observed dispatched expert input, expert output and final MoE output matches zero storage despite nonzero MoE inputs. All360expert gradient identities are zero. The existing variable-split fake all-to-all returns a zero tensor, so route counts and final layouts can succeed while the model values and gradients change. Compare actual values at dispatch and returning-expert boundaries as well as operation shapes and optimizer status. Retain corresponding backward tensors with their own microbatch identities when collecting native evidence; pipelined backwards need not immediately follow their forward.
 
 Evidence: `test_report_2026-11-13_qwen_work_audit.md`, `old_qwen_fake_values_1113a.json` and source reportSHA256a013da26. Scope: corrected old Qwen TP2/rank0/rank7 fake work. Native values and timing impact remain pending; zero inputs still execute GEMMs of the observed shapes, so this finding alone does not quantify compute bias.
+
+
+## Resolve logical topology before accepting weight and output work
+
+The old fake path used physical TP1 to pad vocabulary, gather an ordinary output projection and select model/expert RNG trackers. For matching logical TP2, native vocabulary49153pads to49408/shard24704, while original fake padded to49280/shard24640 and projected128rather than256rows. Rank7 had25/56different initial parameters. Reusing logical padding/mappings and reseeding custom trackers after rank selection (while preserving default warmup RNG state) restores all111initial parameter identities and every552-call module layout per step for ranks0/7 on H800.
+
+Evidence: commits2054126/4f33185/a297274, jobexp-1113-164832-263216, `old_qwen_output_shape_comparison_1113b.json` and `test_report_2026-11-13_qwen_output_shapes.md`. Scope: old Python3.9/Torch2.1.2/TE1.3 Qwen TP2; native/fake values and timing still differ. The output GEMM row correction does not establish a twofold change in totalF/Btime. Match exact initialized shards and intermediate module inputs/outputs before analyzing compute error; retain value and remote-operand checks afterward.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified corrected H800 audit terminal state, exact initial weights and all module layouts; retained remaining value mismatches. |
 | 2026-11-13 | Isolated output-shape corrections, completed full existing-audit comparison, and verified logical vocab padding on CPU. |
 | 2026-11-13 | Corrected stale Current State after approved Dense stop/native submission and identified the eight-rank analysis prerequisite. |
 | 2026-11-13 | Recorded approved Dense-stop/native-continuation authority and resumed exact platform control. |
@@ -45,11 +46,11 @@
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
 - **retained — P3 original Dense diagnosis:** `exp-1113-093713-924416` is Stopped under explicit user approval. Its worker exited at 15:42:57 HKT, replica finished at 15:47:53 HKT and RJob finished at 15:47:56 HKT on 2026-11-13. Retained coverage is 18 captures / 8 exports; only repetition0 is complete (16 captures / 8 exports). All 80 measured GPU samples qualify and all 32 per-rank total/F/B/optimizer active comparisons differ by at most 0.287120750%. Original CMD totals retain 59–74 seconds of experiment replay; the first repetition's measured wall samples total 3.387453672 hours. Original source `5664818` is preserved. Original Dense/simulator/native owners ended with truthful dependency failures. This is partial original diagnosis, not formal corrected acceptance.
 - **completed native work audit — P3:** `exp-1113-155151-483041` Succeeded, exit0/restart0, node0320, actual eightH800/Python3.9.18/Torch2.1.2, image/localNFS/source hashes match. Both cases cover16case/ranks x15steps, every8F/8B/1finalization/1successful finiteoptimizer and48forward/backward MoE records. Raw artifacts remain in personal cloud, small native report/terminal receipt retained locally. This is work observation, not timing acceptance.
-- **in-progress — P3 work comparison and native step reference:** zeroGPUcomparison `exp-1113-162428-011074` Succeeded, worker16:30:48–16:30:49HKT/exit0/restart0 onnode0457; complete comparison covers only retained fake tensor_parallel ranks0/7, with14missing native case/ranks explicitly retained. Independent off-only eightH800reference `exp-1113-162740-083100` Failed after third expert-replicas repetition: worker16:38:48–16:40:20HKT onnode0571, exit1/restart0; owner51257 ended16:41:54HKT. Two repetitions completed and qualified; rank2/PID6368 aborted after third-repetition output publication. Tensor-parallel controls remain unexecuted. Its6commands cover2cases x3repetitions with5/10windows and noCMD/NVTX/Nsight. Keep recorded runtime sources frozen; change fake code only in a separate worktree. A first-step read-only comparison already proves vocab/sequence layouts and values mismatch in tensor_parallel ranks0/7; complete comparison and timing results remain pending.
+- **in-progress — P3 work comparison and native step reference:** zeroGPUcomparison `exp-1113-162428-011074` Succeeded, worker16:30:48–16:30:49HKT/exit0/restart0 onnode0457; complete comparison covers only retained fake tensor_parallel ranks0/7, with14missing native case/ranks explicitly retained. Independent off-only eightH800reference `exp-1113-162740-083100` Failed after third expert-replicas repetition: worker16:38:48–16:40:20HKT onnode0571, exit1/restart0; owner51257 ended16:41:54HKT. Two repetitions completed and qualified; rank2/PID6368 aborted after third-repetition output publication. Tensor-parallel controls remain unexecuted. Its6commands cover2cases x3repetitions with5/10windows and noCMD/NVTX/Nsight. Keep recorded runtime sources frozen; change fake code only in a separate worktree. The original comparison retains vocab/sequence/value differences; the corrected comparison below removes shapes/initial-weight differences. Full timing remains pending.
 
-- **in-progress — P4 corrected output/RNG GPU audit:** `exp-1113-164832-263216`, oneH800/16CPU/128GB/codesign, source0386c81 in `trace-fidelity-qwen-output-shapes`. CPU66checks, actual argv and qualified dataset-helper reuse passed. Launcher session63186/PID2251389 stays alive; latest16:52:18HKT Starting/noassignednode. Freeze the17 recorded source/test files. No corrected CUDA shape, parameter-hash or timing pass yet.
+- **completed P4 vocab/sequence/RNG CUDA verification:** `exp-1113-164832-263216` Succeeded on node0002, one H800, Python3.9.18/Torch2.1.2, 16:54:54–17:00:44 HKT on 2026-11-13. Exit0/restart0; creator, current local NFS, image digest and all17 frozen code/test hashes match. Launcher has ended. Both logical ranks0/7 completed15steps with8F/8B/1finalization/1finite successful optimizer. Native/fake initial parameters are exact55/55 and56/56 respectively; each rank's552 module calls have exact input/output layouts on all15steps. Vocab shard24704 and rank7 output256x1x24704 pass. Selected evidence: `old_qwen_output_shape_comparison_1113b.json` and `old_qwen_output_shape_fit_terminal_1113b.json`; raw22MB result remains in personal cloud and as an active local comparison input.
+- **in-progress P3/P4 values and timing:** All1440 corresponding MoE records have equal fixed routes, expert identities and counts, but no matched input/scores/dispatch/expert/output values. Each fake rank has720 zero dispatch, expert and output records; native has none. Rank0 batches match15/15steps; rank7 batches and both ranks' pipeline values do not match. All module shapes and initial weights now match, which is a completed correction milestone, not numerical/timing acceptance. Next: test the actual unequal-split all-to-all self contribution, then restore/qualify required remote operands and native-reference coverage. Analyzer verification remains complete; stop extending it. Corrected5/10/3 per-case/rank5% compute/10%step acceptance is unfinished.
 
-- **pending — P3/P4 completion:** use the queued job's actual native forward/backward/state evidence to locate the first fake value difference and measure its timing effect. Complete corrected 5-warmup/10-measured/3-repetition, per-case/rank 5% compute and 10% step acceptance. The native Nsight analyzer now consumes actual four/eight-rank manifests and passed43CPUchecks; no further analyzer extension is needed. In the isolated output-shapes worktree, restore vocab/sequence shapes, then diagnose parameter and remote-input values before corrected timing.
 - **pending — P5b/P6B/P6A/P7:** migrate the fixed target, validate overlap and B full fake workflows, establish A resources and full-model accuracy, then deliver the experience skill and English archive. Final branch consolidation remains required; no source needed by the native job or comparison waiter may change during their execution.
 
 ## Actions and Evidence
@@ -2211,3 +2212,60 @@ P4 affected GPU preflight: reused run_old_qwen_fit.py actual two rank0/7 command
 P3 retained third-repetition evidence, 2026-11-13: read only the eight final `expert_replicas_repetition2_off_samples/rankN.json` files after SIGABRT; existing summarize_ranks validates15steps/5+10/8F/8B/finite successful optimizer perrank. Distributed step median380.32095693051815ms, range342.4401730298996–397.78308011591434ms. The actual subprocess remains exit1/Failed; these measurements are diagnostic evidence, not a successful formal repetition. Exact file hashes and result paths retained in old_qwen_native_off_third_step_1113a.json. No `core*` file exists in this exact retained cloud-directory scan; no wider scan or faulting-library claim. Corrected one-H800 audit exp-1113-164832-263216 stillStarting/noassignednode at16:52:18HKT; keep launcher2251389/session63186 and its17 source hashes.
 
 Resume actions: (1) query only this exact corrected audit, verify node/H800/source/business/terminal outputs and compare actual initial parameters and output shapes with completed native ranks0/7; (2) use remaining value differences to decide the exact remote-operand replay correction and native-teardown recovery, without zeroing exits or changing acceptance; (3) complete all corrected ranks and three5%/10% repetitions, then pinnedtarget migration/overlap/Bfullfake/A/experience skill. Final consolidation of code/task records remains pending. Main replay worktree retains required untracked22MB fake-fit input; do not clean active helper/runtime/input/evidence.
+
+
+P4 CUDA milestone, 2026-11-13 17:36 HKT: consumed existing audit instead of submitting another job. Personal query command `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-output-shape-platform-1113a.py` independently confirms Succeeded/exit0/restart0, actual node0002/H800/company image/current-local NFS/creator. Existing launcher ended. Read only completed native tensor_parallel rank0/rank7 JSON files through bounded personal SSH; compare with actual corrected fake audits using existing `compare_rank`. Exact invocation and file hashes are in the report and selected comparison. Initial mismatches changed from1/55 and25/56 to0/55 and0/56. All15steps/rank have identical552 module layouts,256-row projection and24704 vocab shard. All1440 MoE records retain exact route/count identities but different values; fake dispatch/expert/output allzero. Reason for next work: `_profiled_all_to_all_single` discards even the available self-sent input for unequal splits; test self contribution before deciding any remote replay extension. No timing error is inferred from zeros or from row-count correction.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始证据及隔离 worktrees 已保存。 |
+| P2 | PASS | 固定 target、B先A、8GPU和5%/10%保持。 |
+| P3 | TODO | 原始比较完成；native off reference失败，完整 timing未完成。 |
+| P4 | TODO | 三项CUDA shapes/initial weights已验证；remote values及timing未完成。 |
+| P5a | PASS | 固定target runtime/API映射已记录。 |
+| P5b | TODO | 依赖P3/P4实证。 |
+| P6B | TODO | Accuracy、overlap和full fake未完成。 |
+| P6A | TODO | B后full-model accuracy和资源未完成。 |
+| P7 | TODO | Skills、archive和最终整合未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 4f1afb1至已完成CUDA audit比较｜**当前前沿：** P3/P4值和timing。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 复用现有comparator读取实际产物，没有扩展observer/analyzer。 |
+| D2 细节反复重试 | CLEAR | 先消费已完成audit，无重复提交；三项修正消除了已记录差异。 |
+| D3 支线问题修补 | CLEAR | Self/remote operand直接属于已要求的workload identity和RCA。 |
+| D4 可并行任务停滞 | CLEAR | 主机验证推进时唯一GPU audit运行；无新增A或迁移越序。 |
+| D5 超范围镀金 | CLEAR | 未增加core接口、格式、阈值或测试类别。 |
+| D6 分析空转 | CLEAR | 完成CUDA shapes/initial-weight比较，明确剩余最早值差异。 |
+| D7 路线违背 | CLEAR | 固定target、B先A和资源保持；Failed reference未改成通过。 |
+
+**文档检查：** S5 progress/plan仍称audit排队和源冻结；已按Succeeded/已结束更新。S1–S4/S6未发现缺陷。
+**归因：** 无执行偏离；过期状态是S5。
+
+## 3. 纠正建议
+
+**分支：** B：先更新过期运行状态。
+
+**文档更新（先执行）：**
+1. progress.md Current State及plan.md worktree roles：记录audit完成、无活跃reader、exact weights/layout和remaining values（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3/P4 self/remote operands：实际all-to-all regression和已有native tensors证明因果；按所需作用验证修正。
+2. P3 native reference：诊断退出失败并补足完整成功的native controls，不吞异常或替换终态。
+3. Corrected全rank三轮5%/10%之后进入固定target迁移、overlap、B full fake、A及skills。
+
+## 4. 最值得关注的 3 点
+
+1. 两rank共111个初始参数和每步552 module layouts完全一致，三项修正已获CUDA实证。
+2. 1440条MoE records仍值不匹配；shape pass不等于numerical或timing pass。
+3. Native teardown组件UNKNOWN；完整三轮、迁移、overlap、A和skill仍待完成。

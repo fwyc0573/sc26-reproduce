@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded completed output-shape audit and removed its expired runtime freeze; values/timing remain P3/P4. |
 | 2026-11-13 | Corrected completed worktree-merge roles and recorded the two-case eight-rank native analysis prerequisite. |
 | 2026-11-13 | Activated the user-approved original Dense stop and native Qwen continuation route while preserving partial baseline status and full corrected acceptance. |
 | 2026-11-13 | Prepared native MoE tensor evidence within the existing work-identity audit and resource sequence. |
@@ -47,7 +48,7 @@ P4 TE sequence-parallel worktree role: `trace-fidelity-te-sequence-parallel` pre
 
 P4 replay-timing worktree role: `trace-fidelity-replay-timing` contains the verified exclusion of explicitly marked experiment replay and the combined Qwen corrections. The stopped original matrix remains in `trace-fidelity-megatron-upgrade` as partial evidence. The current branch also owns the CPU analysis prerequisite for both eight-rank Qwen timing cases: reuse native launch attribution and coarse F/B/optimizer summaries with recorded case/rank/repetition identities. This analyzer does not alter the running native auditor. Final branch consolidation remains required after the current readers finish. Full-matrix corrected validation, ordinary launch-gap diagnosis and P5b remain pending under the dependencies below.
 
-P4 output-shapes worktree role: `trace-fidelity-qwen-output-shapes`, base `a8aa770`, contains verified CPU vocab/sequence/RNG corrections and is frozen for one-H800 corrected fake audit `exp-1113-164832-263216` (launcher session63186/PID2251389). The replay-branch native off reference has ended with a retained SIGABRT failure. The completed zero-GPU comparison and actual native audit are retained as immutable evidence; the replay source is retained as the measured native version. Consolidate code and task records after runtime readers finish.
+P4 output-shapes worktree role: `trace-fidelity-qwen-output-shapes`, base `a8aa770`, contains CPU/CUDA-verified vocab/sequence/RNG corrections. One-H800 audit `exp-1113-164832-263216` has completed with Succeeded/exit0/restart0; no runtime reader remains. Native-equivalent initial weights and all module layouts pass for tensor_parallel ranks0/7; numerical values and timing remain pending. The replay-branch native off reference has ended with a retained SIGABRT failure. The completed zero-GPU comparison and actual native audit are retained as immutable evidence; the replay source is retained as the measured native version. Consolidate code and task records after runtime readers finish.
 
 ```text
 P1 -> P2 -> {P3, P5a}

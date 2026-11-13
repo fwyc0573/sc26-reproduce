@@ -4,13 +4,14 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded actual H800 terminal proof and complete two-rank native/fake comparisons. |
 | 2026-11-13 | Recorded real native/fake evidence and the tokenizer padding regression. |
 
 ## Scope and Environment
 
 Worktree: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes`; base: `a8aa770`.
 CPU interpreter: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python`; Python 3.12.13, Torch 2.11.0+cu130, pytest 9.1.1.
-GPU baseline: old image Python3.9.18, Torch2.1.2, H800; no corrected GPU run yet.
+GPU verification: old image Python3.9.18, Torch2.1.2, H800; corrected two-rank audit completed as recorded below.
 
 ## Tokenizer Padding
 
@@ -65,3 +66,24 @@ Corrected audit command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/y
 Submitted job `exp-1113-164832-263216`: one H800,16CPU,128GB,codesign, source commit0386c81 and current local output-shapes NFS. Scope: rerun66CPUchecks on the old worker, then actual CUDA fake rank0/7 audits with5warmup+10measured identities. Expected: complete steps, finite optimizer, native24704 vocab shard and256-row output, and native initial TP/EP weight hashes where their source state is matched. Native/fake remote communication values and numerical timing remain independently unqualified. Latest16:49:26HKT: Starting/Pending, no assigned node; **GPU verification pending**.
 
 Third-repetition output recovery reuses `summarize_ranks` on all eight emitted final files: complete15-step data and finite successful optimizers; distributed step median380.32095693051815ms, range342.4401730298996–397.78308011591434ms. Expected successful subprocess exit remains unmet. The exact subprocess/job stay Failed; this is retained diagnostic data only. Exact source/file identities are in `old_qwen_native_off_third_step_1113a.json`. Read-only scan of `core*` in that exact cloud directory returns no file; faulting native library remains UNKNOWN.
+
+
+## Completed Corrected CUDA Audit and Native Comparison
+
+Exact job: `exp-1113-164832-263216`, one H800/16CPU/128GB/codesign, creator i-fengyicheng, node0002. Worker ran 2026-11-13 16:54:54–17:00:44 HKT; platform/replica Succeeded, exit0/restart0, launcher ended. Image digest b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4. NFS source `100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes` is this local worktree. Seventeen recorded source/test hashes remain exact. Worker uses Python3.9.18/Torch2.1.2 and runs the six previously specified test files before the two CUDA commands; the combined subprocess completed successfully. Detailed stdout count is not independently retained here.
+
+Expected: complete5warmup+10measuredsteps,8F/8B/1finalization/1finite successful optimizer, exact vocab/projection shapes and initial parameters. **PASS**: bothrank0/rank7 have15complete steps and all expected counts/outcomes. Corrected rank0 embedding24704x1024; rank7 output256x1x24704. Native/fake all552module-call input/output layouts are identical on every step. Initial parameters: rank0 exact55/55 (original1mismatch), rank7 exact56/56 (original25mismatches). No missing/extra parameters.
+
+Comparison commands:
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-output-shape-platform-1113a.py
+ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng 'test "$(id -un)" = i-fengyicheng && timeout 60s python3 -' < /data/ycfeng/tmp/megatron-read-qwen-native-two-audits-1113b.py > /data/ycfeng/tmp/megatron-qwen-native-two-audits-1113b.json
+python3 /data/ycfeng/tmp/megatron-compare-qwen-output-shapes-1113b.py
+```
+
+The last command reuses `compare_qwen_work_audits.compare_rank` on all15steps, checks all frozen hashes and writes selected evidence `old_qwen_output_shape_comparison_1113b.json` (including exact native/fake input hashes, parameter comparisons, counts, first MoE values, gradient differences and per-step optimizer norms). Independent platform evidence: `old_qwen_output_shape_fit_terminal_1113b.json`. Raw fake result is already durable at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_output_shape_fit_1113a/fit.json`; local22MB copy is an active comparison input, not a Git deliverable.
+
+Remaining work identity: **FAIL**. Each rank has720MoE records; all1440routing indices, localexpert IDs and token-count vectors match. Input, scores, dispatched values, expert outputs and final outputs match0/1440records. All1440fake dispatched/expert/output values arezero, all1440native corresponding values nonzero. Rank0 batches match15/15steps; rank7 batches match0/15. Both pipeline-value comparisons match0/15. Initial-weight and shape fixes eliminate their demonstrated causes; native values differ earlier than EP exchange as well, so remaining differences cannot all be attributed to the all-to-all zero buffer.
+
+Predicted compute/step values, absolute-ms errors and relative errors: **not measured in this audit**. Three-repetition5%/10%timing acceptance,14missingfakecase/ranks, true remote operands and native reference teardown recovery remain unqualified. Exact shapes alone do not imply a twofold error in totalF/Bcompute.
