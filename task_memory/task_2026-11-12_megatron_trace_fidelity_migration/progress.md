@@ -28,7 +28,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Native inputs qualified60rank-steps/240collectives. Scoped native controls completed360rank-steps/240measured; unperturbed step302.472950891ms and Nsight488.423701376ms (+61.476819642%). Recovered native_compute from cloud: all3repetitions qualified, unknown/unclassified/orphan0. Native analysis RJob failed only when writing the local report on a full filesystem; no native rerun required. Authorized cleanup reclaimed4600176640file bytes. Remaining-only launcher63909 submitted exp-1113-093713-924416 for formal48fake captures/24exports,1H800/codesign; it is Running on gpu-h800-0301, status verified09:57HKT; buffered log at10:01HKT confirms at least5warmup+3measured steps of the first capture. The per-sample simulator comparison entry is verified; formal input projection and 90comparisons remain pending. Formal compute5%/step10%, Qwen/overlap, migration, Bfullfake, Aresources/accuracy and finalskill remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Native inputs qualified60rank-steps/240collectives. Scoped native controls completed360rank-steps/240measured; unperturbed step302.472950891ms and Nsight488.423701376ms (+61.476819642%). Recovered native_compute from cloud: all3repetitions qualified, unknown/unclassified/orphan0. Native analysis RJob failed only when writing the local report on a full filesystem; no native rerun required. Authorized cleanup reclaimed4600176640file bytes. Remaining-only launcher63909 submitted exp-1113-093713-924416 for formal48fake captures/24exports,1H800/codesign; it is Running on gpu-h800-0301, status verified09:57HKT; buffered log at10:13HKT confirms at least5warmup+9measured steps of the first capture. The per-sample simulator comparison entry is verified; conditional launcher22631 waits for the existing fake/compute continuation and has jobs=[]. Formal input projection and90comparisons remain pending. The archived slowdown pair matches its manifest and loads exactly under an isolated pinned CPU environment; held-out and H800 overlap qualification remain pending. Formal compute5%/step10%, Qwen/overlap, migration, Bfullfake, Aresources/accuracy and finalskill remain unfinished.
 
 ## Actions and Evidence
 
@@ -973,6 +973,10 @@ Next actions at the current pause:
 160. Added compare_old_dense_simulation.py to consume the pending prepared trace manifest and run90complete all-rank simulator steps through the existing entry. It matches repetition/sample identity, uses only native off maxima, preserves each mode/sample/run spread, and rejects incomplete work before simulation. Gain: the required10%step comparison becomes executable without manual averaging or selecting profiled native wall time. No core simulator change.
 161. Verification PASS:22comparison regression cases, Python3.9AST/CLI, actual fresh simulator subprocess preserving the previous257.52ms result on all4ranks. The latter is integration-only against a prior simulator result, not a native accuracy comparison. Evidence: test_report_2026-11-13_dense_step_comparison.md and dense_step_comparison_integration_1113.json. Formal capture/projection/compute/step results remain pending.
 
+162. Committed the verified per-sample comparison and Qwen command evidence as7f5f545. Started conditional simulator launcher22631 at10:05HKT from /data/ycfeng/tmp/megatron-dense-simulation-continuation.py. Dry-run/AST and CPU archive-extraction API pass. Receipt old_dense_simulation_continuation_1113a.json waits on existing continuation1113c with jobs=[]. It owns0GPU projection→localCPU90simulations→0GPU archival; no new GPU capture, stop or modification of the active measurement source.
+163. P3/P6B asset prerequisite: archived model and scaler both match the original shared_task2 manifest exactly. Original dataset is absent at the checkout and two exact historical paths; archive marks GPU runtime measurement as externally unqualified. First CPU prediction import failed with missingxgboost in the existing simulator environment. No model/scaler splicing or active configuration change.
+164. Created isolated /data/ycfeng/envs/megatron-slowdown-cpu, Python3.10.6. System ensurepip is absent; existingpip23.1.2 --python installs into the already-created interpreter, verified from its CLI help. Installed the repository-declared xgboost2.1.0/pandas2.2.0/scipy1.11.4/sklearn1.3.0 with numpy1.26.4. Two independent real predictor loads reproduce archived slowdown0.5952086448669434 and sample execution1.2976043224334717 exactly. Original failure and resolved package set retained in slowdown_archived_pair_1113.json; test_report_2026-11-13_slowdown_pair.md records commands/limits. H800 overlap and held-out quality remain pending.
+
 ## 1. 规划完成情况
 
 **汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
@@ -981,7 +985,7 @@ Next actions at the current pause:
 | --- | --- | --- |
 | P1 | PASS | baseline与独立worktree已有记录。 |
 | P2 | PASS | 已接受的版本、资源、顺序和阈值保持。 |
-| P3 | TODO | native已合格，fake正式capture运行中；Qwen命令已检查。 |
+| P3 | TODO | native已合格，fake正式capture运行中；Qwen命令与paired artifact加载已检查。 |
 | P4 | TODO | 已修复项保留证据；正式误差尚未形成。 |
 | P5a | PASS | 固定target兼容性mapping已完成。 |
 | P5b | TODO | 等旧版本测量与RCA完成。 |
@@ -992,19 +996,19 @@ Next actions at the current pause:
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** action155至161｜**当前前沿：** P3/P4正式compute/step比较与Qwen前置检查。
+**检测窗口：** action155至164｜**当前前沿：** P3/P4正式compute/step比较与Qwen前置检查。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | action157/160补齐已要求的sample投影与真实simulator比较；入口验证后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 复用已有native与当前fake作业，没有重复采集。 |
-| D3 支线问题修补 | CLEAR | Qwen命令属于P3已要求的case，无额外核心改动。 |
-| D4 可并行任务停滞 | CLEAR | Qwen八卡与fake一张受总八卡限制；CPU命令检查同时完成。 |
+| D1 工具打磨 | CLEAR | action157/160/162补齐要求的sample比较与接续；入口验证后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 复用已有native与当前fake；CPU缺包/ensurepip缺失均有具体错误和对应修复。 |
+| D3 支线问题修补 | CLEAR | Qwen命令及slowdown配对/加载均属于P3/P6B已记录的前置条件。 |
+| D4 可并行任务停滞 | CLEAR | Qwen八卡与fake一张受总八卡限制；CPU命令与配对加载检查同时完成。 |
 | D5 超范围镀金 | CLEAR | 比较器只执行已接受的三种trace输入，不新增核心接口。 |
-| D6 分析空转 | CLEAR | action160/161交付并验证可执行比较入口。 |
+| D6 分析空转 | CLEAR | 比较入口与配对加载均有实际执行结果；没有将其称为accuracy通过。 |
 | D7 路线违背 | CLEAR | 保留原作业、B先A后、固定target和明确测量语义。 |
 
-**文档检查：** S1–S6均未发现明显缺陷；当前状态已刷新到action161。
+**文档检查：** S1–S6均未发现明显缺陷；当前状态已刷新到action164。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -1014,12 +1018,12 @@ Next actions at the current pause:
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 保持现有launcher，完成48captures/24exports与strict work qualification。
+1. 保持launcher63909和22631，先取得首个完整capture，再完成48captures/24exports与strict work qualification。
 2. 复用分析与新比较入口，逐rank报告compute误差、逐sample运行90次simulator，区分event/active/native wall；达到可判定5%/10%并完成RCA。
 3. Qwen/overlap→固定target迁移→Bfullfake；B后确定A资源。
 
 ## 4. 最值得关注的 3 点
 
-1. 日志被缓冲，当前可见步数不能解释为进程停滞。
-2. 新比较入口通过22tests及真实simulator集成，但尚无正式accuracy结果。
-3. fake继续占用1H800；Qwen八卡与迁移/A仍未完成。
+1. 10:13HKT日志可见至少5warmup+9measured步，完整capture报告仍待产生。
+2. 比较器通过22tests和真实集成，接续launcher仅等待；正式accuracy仍待数据。
+3. Archived pair已验证CPU加载；H800 overlap、Qwen、迁移和A仍未完成。

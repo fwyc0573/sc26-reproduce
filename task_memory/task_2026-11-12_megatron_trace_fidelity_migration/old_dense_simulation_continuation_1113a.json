@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-11-13T02:05:09.303329+00:00",
+  "scope": "Wait for the existing Dense continuation, then prepare and simulate; no new GPU capture.",
+  "wait_for": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_fidelity_continuation_1113c.json",
+  "source_commit": "7f5f545515a304177d252b0da2480a37c785eb3d",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "prepare_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py",
+    "--fake-controls",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_formal_fake_1113a.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_simulation_1113a/inputs",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_simulation_inputs_1113a.json"
+  ],
+  "phase": "waiting_for_existing_dense_comparison",
+  "jobs": []
+}

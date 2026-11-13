@@ -1,0 +1,88 @@
+{
+  "scope": "P3/P6B prerequisite inventory; no predictor or overlap accuracy qualification.",
+  "archived_pair_matches_manifest": true,
+  "artifacts": [
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/SC26-AE/evidence/shared_task2/predictor/xgb_model.json",
+      "bytes": 412174,
+      "sha256": "6f9474775b1c60a0489abf1f314af1f9366a87d515bb629f9430a12dc605e06e"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/SC26-AE/evidence/shared_task2/predictor/standard_scaler.json",
+      "bytes": 616,
+      "sha256": "71fdebff4a797f860f2f9f4088c9f0bdf6ca83ae01df303ca6ddb573df9fa16b"
+    }
+  ],
+  "prediction_attempt": {
+    "python": "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+    "status": "FAIL",
+    "error": "ModuleNotFoundError: No module named xgboost",
+    "location": "Echo-slowdown/training_testing/prediction_api.py:5"
+  },
+  "qualification": "Paired artifact identity and CPU loading PASS; H800 overlap accuracy remains pending.",
+  "limitations": [
+    "The archive marks runtime measurement as requiring external two-GPU qualification.",
+    "The archived training dataset is absent from this checkout; its held-out evaluation cannot be reproduced from present files.",
+    "The different local model was not paired with this scaler. Only a new isolated CPU environment was added."
+  ],
+  "recovery": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "executable": "/data/ycfeng/envs/megatron-slowdown-cpu/bin/python",
+    "packages": {
+      "xgboost": "2.1.0",
+      "pandas": "2.2.0",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "scikit-learn": "1.3.0"
+    },
+    "input": {
+      "ground_truth": 1.0,
+      "Compute throughput": 50.0,
+      "Memory throughput": 60.0,
+      "DRAM throughput": 70.0,
+      "Achieved occupancy": 80.0,
+      "Maximum occupancy": 90.0,
+      "L1 hit rate": 95.0,
+      "L2 hit rate": 85.0
+    },
+    "overlap_ratio": 0.5,
+    "actual": {
+      "original_execution_time": 1.0,
+      "predicted_execution_time": 1.2976043224334717,
+      "predicted_execution_time_clipped": 1.2976043224334717,
+      "predicted_slowdown_factor": 0.5952086448669434,
+      "predicted_slowdown_factor_clipped": 0.5952086448669434
+    },
+    "archived_prediction": {
+      "original_execution_time": 1.0,
+      "predicted_execution_time": 1.2976043224334717,
+      "predicted_execution_time_clipped": 1.2976043224334717,
+      "predicted_slowdown_factor": 0.5952086448669434,
+      "predicted_slowdown_factor_clipped": 0.5952086448669434
+    },
+    "absolute_differences": {
+      "original_execution_time": 0.0,
+      "predicted_execution_time": 0.0,
+      "predicted_execution_time_clipped": 0.0,
+      "predicted_slowdown_factor": 0.0,
+      "predicted_slowdown_factor_clipped": 0.0
+    },
+    "reload_max_absolute_difference": 0.0,
+    "status": "PASS",
+    "resolved_packages": {
+      "cloudpickle": "3.1.2",
+      "joblib": "1.6.0",
+      "numpy": "1.26.4",
+      "nvidia-nccl-cu12": "2.32.6",
+      "pandas": "2.2.0",
+      "python-dateutil": "3.0.0",
+      "pytz": "2026.6",
+      "scikit-learn": "1.3.0",
+      "scipy": "1.11.4",
+      "six": "1.17.0",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6",
+      "xgboost": "2.1.0"
+    }
+  }
+}

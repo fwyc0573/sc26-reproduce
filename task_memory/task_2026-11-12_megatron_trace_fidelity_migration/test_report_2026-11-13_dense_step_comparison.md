@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-13 | Verified comparison selection, fault rejection and real simulator subprocess execution; recorded pending formal inputs and Qwen command checks. |
+| 2026-11-13 | Started the conditional projection/comparison continuation; it waits without allocating GPUs. |
 
 ## Change and acceptance
 
@@ -53,3 +54,18 @@ Reused `tests/unit/test_qwen3_a3b_moe_overlap_script.py` through `runpy.run_path
 Personal Python status at 09:57:37 HKT: `exp-1113-093713-924416` Running, creator i-fengyicheng, codesign, expected local NFS, zero restarts. Launcher63909 remains alive. At 10:01 HKT the cloud log showed at least five warmup and three measured steps for repetition0/rank0/off. Child Python does not use `-u`; buffered log lines are a completion lower bound and cannot establish a stall. No complete capture report exists yet. Strict replay reads and hashes native operands; that experimental work cannot be attributed to an original CMD defect.
 
 Formal 48 captures/24 exports, native-matched compute differences and all 90 step comparisons remain pending. The already qualified unperturbed native median remains 302.472950891 ms. Its Nsight wall-time perturbation remains separate.
+
+## Conditional execution
+
+Prepared `/data/ycfeng/tmp/megatron-dense-simulation-continuation.py` and started launcher session22631 with:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/data/ycfeng/steptron /data/ycfeng/tmp/stepmind-env/bin/python /data/ycfeng/tmp/megatron-dense-simulation-continuation.py --dry-run
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-dense-simulation-continuation.py > /data/ycfeng/tmp/megatron-dense-simulation-continuation-1113a.log 2>&1
+```
+
+Dry-run and Python3.9 AST parse passed. The selected Python3.12 CPU interpreter exposes `TarFile.extractall(filter=...)`; the launcher uses it for extraction instead of relying on the Python3.10 platform interpreter.
+
+Receipt `old_dense_simulation_continuation_1113a.json` records source7f5f545, phase `waiting_for_existing_dense_comparison`, jobs=[] at10:05HKT. This launcher waits for the existing capture/compute continuation, then submits a zero-GPU input projection, reads only its small generated trace directory through the permitted SSH cloud read, executes all90simulations on the CPU host, and submits a zero-GPU copy of complete simulation outputs back to the personal cloud directory. Both workers request8CPU and mem_gb=32, codesign, the approved image and local NFS `/data/ycfeng`; this parent mount also exposes the temporary simulator results for archiving. Expected NFS annotation is in the receipt and is verified from the actual job before recording success.
+
+Cloud output: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_simulation_1113a/`. The existing launcher63909 remains responsible for fake capture and compute analysis. The new launcher submits no GPU capture and stops its dependent work if that continuation fails. Actual projection, comparison and archival remain pending; a prepared launcher is not execution evidence.
