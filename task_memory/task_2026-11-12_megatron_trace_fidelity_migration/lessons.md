@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Added actual autograd guard and Torch alias findings; updated completed TP1 two-step state evidence. |
 | 2026-11-13 | Recorded actual TP primitive requirements and the isolated backward repeatability evidence. |
 | 2026-11-13 | Added exact received-pipeline and native expert-send evidence, distinguishing peer reconstruction from local output substitution. |
 | 2026-11-13 | Verified logical vocab/sequence/RNG corrections against actual native weights and module layouts. |
@@ -58,10 +59,17 @@ Actual first native TP1/EP2 dispatch is exactly the sender/expert assembly from 
 
 Using the existing snapshots, sender-derived forward dispatch/combine and backward combine payloads reproduce all384 native step0 boundaries, including expert-output gradients:1152 exact checks. A separate differentiable CPU graph checks the corresponding full dispatch input gradient. Remote receive replay can retain the existing local self block and fill only the selected peer send block. It must first check the local send shape/dtype/value and input/output splits; a changed local operand is a new discrepancy rather than an invitation to substitute a native result.
 
-Evidence: `qwen_expert_peer_diagnosis_1113d.json`, `qwen_expert_exchanges_1113f.json`, `test_report_2026-11-13_qwen_expert_exchange_assembly.md`, commit2e9e83d. Scope: measured old TP1/EP2 Qwen pair groups and step0 only. Whole-model GPU gradients, DP reductions, optimizer state and compute-duration bias remain unqualified; TP2 needs its own actual operand evidence.
+Evidence: `qwen_expert_peer_diagnosis_1113d.json`, `qwen_expert_exchanges_1113f.json`, `test_report_2026-11-13_qwen_expert_exchange_assembly.md`, commit2e9e83d. Initial assembly scope: measured old TP1/EP2 Qwen pair groups at step0. The later matched deterministic-backward GPU run verified all16 rank-steps,3072 EP exchanges and208 complete state checks, including an actual nonzero-LR update; see test_report_2026-11-13_qwen_reduction_outputs.md. TP2/default algorithms and formal compute-duration accuracy remain unqualified.
 
 
 A flatten/copy GPU probe must use at least two separately allocated gradient buffers. A single buffer can make flatten return the original buffer and make the final copy a no-op, so an exact gradient result would not demonstrate the intended local work. Verified by actual H800 primitive `exp-1113-210655-002424` and `test_report_2026-11-13_tp_finalization_capture.md`; this evidence is local finalization and metadata only, not full-model timing.
 
 
 Exact intermediate gradients can still lead to different input gradients when token-gradient accumulation is nondeterministic. On rank0/layer5/microbatch0, production permutation/router branch decomposition showed default expert and combined gradients vary over20repeats; router gradients are exact across repeats and modes; deterministic branches and their combined gradients repeat exactly. A deterministic local result still differs from the old default native result, so matched native/fake deterministic controls must precede claiming exact state identity. Evidence: `test_report_2026-11-13_qwen_backward_branches.md`, exp-1113-211533-581415. Limit: one local backward boundary; neither full downstream causality nor timer error is established.
+
+
+## Exercise the complete autograd dispatcher and actual Torch bindings
+
+An embedding-body substitution passed while the real embedding/autograd path skipped every logical TP2 reduction at an outer physical TP1 guard. The actual call-chain regression reproduced3FAIL/7PASS; removing only the redundant guard yielded10PASS and four exact native embedding outputs from both singleton fake ranks on H800. Reuse the existing logical _reduce decision instead of adding a second fake topology rule. Evidence: test_report_2026-11-14_qwen_tp_embedding.md, commits a01d42b/4d47b30. This is an embedding forward/value gate, not full TP2 backward/state or timing.
+
+Installed Torch private gather/scatter aliases resolve the distributed_c10d implementation module's globals. Replacing only torch.distributed exports can miss these actual calls. A real alias regression failed before the two-binding correction; company Python3.9/Torch2.1.2 then passed11 checks, including six actual Gloo send-based outputs. Preserve original native handles and record diagnostic waits separately from timing. Evidence: test_report_2026-11-14_qwen_parallel_capture.md. Full native TP2/NCCL and fake state remain pending.

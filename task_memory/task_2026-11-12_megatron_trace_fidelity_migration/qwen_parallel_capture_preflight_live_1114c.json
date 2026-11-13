@@ -1,0 +1,113 @@
+{
+  "observed_at": "2026-11-13T16:41:44.850912+00:00",
+  "name": "exp-1114-003341-094857",
+  "phase": "Succeeded",
+  "creator": "i-fengyicheng",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "replicas": [
+    {
+      "name": "exp-1114-003341-094857-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:33:46Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:39:08Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:39:08Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T16:33:46Z"
+          }
+        ],
+        "hostIP": "10.191.7.48",
+        "podIP": "10.191.7.48",
+        "podIPs": [
+          {
+            "ip": "10.191.7.48"
+          }
+        ],
+        "startTime": "2026-11-13T16:33:46Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-13T16:37:20Z",
+                "finishedAt": "2026-11-13T16:39:08Z",
+                "containerID": "containerd://88c0742711e807cf76d588cf1b3d3b7fc12c31344d8a8939c0db078ed4e1325b"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://88c0742711e807cf76d588cf1b3d3b7fc12c31344d8a8939c0db078ed4e1325b",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Succeeded",
+        "nodeName": "gpu-h800-0298.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T16:39:09Z"
+      }
+    }
+  ],
+  "source_hash_count": 5,
+  "source_hashes_unchanged": true,
+  "node_affinity": {
+    "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+        {
+          "matchFields": [
+            {
+              "key": "metadata.name",
+              "operator": "NotIn",
+              "values": [
+                "gpu-h800-0346.host.platform.shaipower.com"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "preferredDuringSchedulingIgnoredDuringExecution": [
+      {
+        "weight": 100,
+        "preference": {
+          "matchExpressions": [
+            {
+              "key": "MachineType",
+              "operator": "NotIn",
+              "values": [
+                "GPU"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

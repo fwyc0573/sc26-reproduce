@@ -1,0 +1,17 @@
+{
+  "scope": "Company-runtime CPU native capture prerequisites; no GPU, full-model or timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "pytest": "8.4.1",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "pytest",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_parallel_collective_capture.py",
+    "-q"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 4.938901241868734,
+  "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_parallel_capture_image_preflight_1114c/pytest.log",
+  "execution_completed": true
+}

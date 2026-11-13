@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Consumed company capture prerequisite, prepared resource-gated native submission and retained verified skill experience. |
 | 2026-11-14 | Verified TP2/EP2 capture and reconstruction on CPU; preserved the original alias failure and real Gloo evidence. |
 | 2026-11-14 | Closed the fixed embedding GPU gate and source release; checkpoint retains P3/P4 and the resource dependency. |
 | 2026-11-14 | Verified the isolated logical-TP embedding dispatch correction and reused actual native operands on CPU. |
@@ -4317,8 +4318,8 @@ P4 CPU capture milestone, 2026-11-14: native TP2 needs TP sequence collectives a
 **需停止的偏离行为：无**
 
 **接下去的路线：**
-1. P4：消费 company-runtime0GPU prerequisite → 完成标志：实际 checks、business、owner/container/hash 终态。 |
-2. 并行：P3 唯一 Dense 正式矩阵 ‖ P4 native8GPU deferred launcher 准备；GPU 实际占用合计最多8。 |
+1. P4：消费 company-runtime0GPU prerequisite → 完成标志：实际 checks、business、owner/container/hash 终态。
+2. 并行：P3 唯一 Dense 正式矩阵 ‖ P4 native8GPU deferred launcher 准备；GPU 实际占用合计最多8。
 3. P4 native TP2 outputs/input qualification/strict fake state 与 P3 full compute/simulator → migration/B → A → skills。
 
 ## 4. 最值得关注的 3 点
@@ -4327,3 +4328,59 @@ P4 CPU capture milestone, 2026-11-14: native TP2 needs TP sequence collectives a
 2. 36CPU checks 和真实 Gloo 已通过，公司 runtime 尚待消费，NCCL/full-state 未通过。
 3. Dense 继续 Running；native8GPU 等其1GPU释放，不能重复提交或超过总量。
 
+
+P4 company-runtime milestone, 2026-11-14: exp-1114-003341-094857/owner5913 is Succeeded, owner/containerexit0, restart0. Actual Python3.9.18/Torch2.1.2/pytest8.4.1 gives11PASS3.22s; six real Gloo collective outputs reconstruct exactly. Creator/image/local NFS/node exclusion and5/5 hashes pass; local/cloud business identity matches, reader released. Native8GPU SDK resources and script grammar pass; retained submit_qwen_parallel_capture.py waits for CPU consumption and actual Dense container release. The draft repository skill is schema/link validated and tied to observed reports; no final migration/skill acceptance claim. Dense remains the unique1H800 allocation with276 frozen source files. Final consolidation remains pending while that reader runs.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline、source identities 和 worktrees 保留。 |
+| P2 | PASS | Accepted target、scope、resources 和 thresholds 保持。 |
+| P3 | TODO | 唯一 Dense 正式 job Running；完整 compute/simulator 未消费。 |
+| P4 | TODO | Embedding GPU 和完整 capture CPU/runtime prerequisite 已通过；native TP2/state/default/timing 待验。 |
+| P5a | PASS | Fixed target source/API/runtime map 已记录。 |
+| P5b | TODO | P3/P4 完整验证后 port。 |
+| P6B | TODO | Formal accuracy、overlap/full fake 未完成。 |
+| P6A | TODO | B 后 full-model accuracy 和资源未完成。 |
+| P7 | TODO | 已有经验草稿；target/A 经验、最终验证和 archive/consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** b01a101 至 company-runtime completion 和 retained launcher/experience draft｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Company CPU prerequisite 已消费后结束，不扩展通过的 capture harness。 |
+| D2 细节反复重试 | CLEAR | 原 alias failure 有具体调用证据；本轮公司 runtime 唯一 job 通过。 |
+| D3 支线问题修补 | CLEAR | Skill 经验来自用户明确 deliverable；仅写 verified scope，无外部发布或平台修复。 |
+| D4 可并行任务停滞 | CLEAR | Dense 矩阵与 CPU/文档准备并行；native8有实际资源冲突。 |
+| D5 超范围镀金 | CLEAR | Retained launcher只服务当前 topology/resource gate；skill 无额外模型或接受标准。 |
+| D6 分析空转 | CLEAR | Runtime gate实际PASS并释放5hashes，native executable prepared。 |
+| D7 路线违背 | CLEAR | 经验草稿不是P7完成；B-before-A、8GPU、strict work 与正式阈值保持。 |
+
+**文档检查：** S5 plan/report 仍记录公司前置 in-flight，现已同步终态；lessons 中旧 TP1 state 未验表述已更新实际16rank-steps。S1/S2/S3/S4/S6 无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：已同步滞后结果和当前证据范围。
+
+**文档更新（先执行）：**
+1. plan/report/lessons：记录公司11PASS、5hash release、native resource wait 和 TP1 state 已验证范围（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：启动 retained native waiter → 完成标志：等待期间无新 GPU allocation，Dense 真实结束后仅提交一个8GPU native capture。
+2. 并行：P3 唯一 Dense full matrix ‖ P4 native wait；保持总量最多8和实际 reader freezes。
+3. 消费 native outputs/CPU qualification/strict TP2 state，完成 formal compute/simulator/default/overlap → migration/B → A → final skill/archive。
+
+## 4. 最值得关注的 3 点
+
+1. Native capture 的真实公司 runtime 前置已通过，下一步无需 GPU 内安装或重做准备。
+2. Dense65086保持存活和276freeze；native8 waits for the real resource release。
+3. Full TP2、formal accuracy、target migration、B/A 和 final delivery仍未完成。

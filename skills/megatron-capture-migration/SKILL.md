@@ -1,0 +1,48 @@
+---
+name: megatron-capture-migration
+description: Upgrade a Megatron fork with fake distributed capture, or investigate capture fidelity when logical ranks execute on fewer physical GPUs. Match native computation and communication semantics before evaluating simulated step time.
+---
+
+# Megatron Capture Migration
+
+This skill is a repository draft derived from measured capture corrections and inspected target APIs. The originating task has not completed its target migration or formal timing acceptance. Use the verified findings within their stated scope; add target-version experience after actual validation.
+
+## Establish the reference
+
+Read the task's requirements, plan and current results. Record the selected source commits, resolved runtime and required workloads. Resolve a requested latest release from official release metadata, then retain the user's chosen revision throughout the task. A fork's package version does not establish upstream ancestry.
+
+For each workload, bind native and fake logical rank, topology, initialized shards, precision, kernel path, inputs, routing, scheduler and measurement window. Keep coarse forward, backward and optimizer operations. Compare recorded compute with corresponding native compute and simulated step time with native step elapsed. Retain the reference quantities and the user's numerical criteria in every report.
+
+Completion: source/runtime identities and an executable matched case are recorded; any unknown ancestry or unmatched work is explicit.
+
+## Qualify actual execution
+
+Start from the prescribed interpreter and offline inputs. A successful import or command exit establishes only that checked capability. Inspect complete F/B counts, gradient finalization, optimizer success and the resulting artifacts.
+
+When TP or EP is represented by physical singleton groups, read [verified findings](references/verified-findings.md). Check actual weight initialization, intermediate tensor dimensions, routes, local send values and receive values. Exercise the real autograd and third-party collective call paths. An embedding-body stub can miss an outer physical-world-size guard; a top-level Torch replacement can miss implementation-module bindings.
+
+Completion: the first differing boundary is identified with a reproducible check that fails on the original behavior.
+
+## Correct the demonstrated cause
+
+Use the existing logical topology and communication classifications. Preserve local slicing, scaling, permutation and gradient work when suppressing physical communication. Validate the actual native send operands before reconstructing peer contributions. Use actual results only to check the reconstruction; a native output substituted for changed local work cannot establish fidelity.
+
+For required exact state, test native arithmetic repeatability. Keep a matched deterministic diagnostic separate from acceptance of default algorithms. Bind any qualified multi-rank reduction schedule to its measured native inputs; numerical agreement does not identify the physical protocol.
+
+Completion: the original check passes, affected native/singleton behavior remains verified, and the correction has actual GPU evidence at the affected boundary.
+
+## Port native semantics
+
+Inspect the target startup, configuration, process-group objects, schedule, loss scaling, DDP launch/wait ownership, MoE token/probability exchange and optimizer update sequence. Reuse the target's native sequence at the observed seams. Verify resolved logical membership and local shard behavior separately: equal rank lists alone cannot establish group object behavior.
+
+Keep changes tied to a reachable required case. Preserve simulator operation labels unless an observed capability requires a reviewed format change. Compare old and new versions against their own matched native executions when kernel implementations change.
+
+Completion: the required target capture, communication metadata and simulation paths run with recorded source/runtime provenance.
+
+## Verify and retain evidence
+
+Use paired instrumentation controls to separate recorder perturbation from changed computation. CUDA event elapsed, active GPU intervals and whole-step elapsed remain distinct measurements. Investigate their differences before changing capture behavior; exclude explicitly marked experimental replay I/O only under the defined measurement protocol.
+
+Apply the declared compute and simulated-step bounds per required case/rank and phase. An aggregate pass cannot compensate for a failed required component. Retain raw metrics, absolute/relative errors, work qualification, simulator inputs and limits. Reuse CPU-qualified immutable operands with identity and change checks rather than repeating GPU preparation.
+
+Freeze files read by running jobs. Use another checkout for corrections, respect the current task's total resource ceiling, and consolidate code and records after readers end. Completion requires verified business outputs, owner/container terminal evidence, source release, commits and the task's final acceptance record.
