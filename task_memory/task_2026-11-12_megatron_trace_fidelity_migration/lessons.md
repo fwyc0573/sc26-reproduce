@@ -1,0 +1,27 @@
+# Verified Trace-Fidelity Lessons
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-13 | Recorded measured TE, RoPE, timing and fixed-routing lessons for the later migration skill. |
+
+## Compare intermediate work, not only final shapes
+
+The native/fake TP2 TE boundary diagnostic produced QKV outputs with256/128rows despite equal weight shards and equal final projection-output layouts. TE1.3 used physical singleton collectives because its TP group wasNone. Reusing the existing logical mappings restored QKV and projection-input layouts. The next complete forward then exposed a separate RoPE length error:256QKVrows versus128positions. Check actual inputs and outputs at each sequence-parallel boundary and the dependent positional tensors before accepting complete F/B work.
+
+Evidence: `test_report_2026-11-13_qwen_te_sequence_parallel.md`, jobs exp-1113-132624-304478, exp-1113-133421-277371 and exp-1113-134352-078567. Scope: the pinned old TE1.3 and supported TP2Qwen workload; these results do not qualify TE2.20 or native state identity.
+
+## Preserve coarse-operation timing semantics and independent quantities
+
+The rank0/repetition0 native and fake CMD-off forward profiles both contained approximately70msbetween GPU activities, with equal1360activities per complete four-forward step and no interior synchronization API calls. Event elapsed, active-compute interval union and whole-step elapsed answer different questions. A span-active difference alone does not establish a fake timer defect or communication overlap slowdown. Check paired native/fake controls and profiling perturbation before attributing ordinary host/launch gaps to the recorder.
+
+Evidence: `test_report_2026-11-13_dense_forward_gap.md`. Scope: profiled forward intervals only; CPU sampling was disabled and the detailed CPU/observer causes remain unresolved.
+
+## Zero remote router logits can change expert work while conserving total work
+
+The actual fixed-routing generator had equal native/fake weights, hidden inputs and local logits, and identical native logits across TP ranks. Native gathered those replicated logits; fake inserted zero remote chunks. Remote top-k assignments differed by509/511indices per EPinput. Expert-rank rows shifted from996/1052to1522/526, while totalassignments remained2048. Track per-expert and per-rank loads; a global assignment sum and final tensor shapes can hide a large workload difference.
+
+For this generator alone, seed+EP inputs are deliberately replicated across TP ranks, so local generated routes can be repeated using a copied routerconfig that prevents the fake zero gather. CPU regression verifies exact routes/scores and unchanged modelconfig; corrected GPUverification remains pending. Do not apply this reconstruction to arbitrary model activations or remote logits that have not been shown equal.
+
+Evidence: `test_report_2026-11-13_qwen_fixed_routing.md`, original GPU comparison exp-1113-140529-307680, regression `tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py`, correction a01eade.

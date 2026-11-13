@@ -36,7 +36,7 @@
 - **completed — P1/P2/P5a:** baseline, accepted scope/resources/criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 TE capability:** logical TP2 QKV/projection layouts match native; the physical-singleton RoPE special case is removed. CPU64checks pass; exp-1113-134352-078567 passes rank0/rank7 each15complete8F/8B/1finalization/1successfulfiniteoptimizer steps and all20measuredrank-step communication metadata checks. Platform/replicaSucceeded,node0018,exit0/restart0,sourcehashesmatch,launcher99399exit0. The verified correction5f85df2 is integrated with auditda56655; merged CPU64checks passed3.27s. Native-equivalent values and timing remain unqualified.
 - **completed P3 observation:** Qwen original16-rank audit exp-1113-132342-831565 Succeeded; all16functional fits pass. Selected work evidence committed asda56655 in replay. Raw24MBreport remains cloud. Replay now consolidates the verified TE correction and original audit; no live job reads this source.
-- **in-progress P3 Dense:** exp-1113-093713-924416 remains Running on0301 (12/48 captures and6/24 exports at2026-11-13T05:57:31Z); launchers63909/22631 preserved. Independent rank0 forward query observes approximately70ms gaps in both native and fake CMD-off profiles, with1360activities per step and no interior synchronization APIs. This rejects internal sub-op synchronization as the scoped explanation; CPU/observer causes and full-matrix accuracy remain pending. Dense uses1H800; isolatedroutingexp-1113-140529-307680uses2H800,total3within8.
+- **in-progress P3 Dense:** exp-1113-093713-924416 remains Running on0301 (12/48 captures and6/24 exports at2026-11-13T05:57:31Z); launchers63909/22631 preserved. Independent rank0 forward query observes approximately70ms gaps in both native and fake CMD-off profiles, with1360activities per step and no interior synchronization APIs. This rejects internal sub-op synchronization as the scoped explanation; CPU/observer causes and full-matrix accuracy remain pending. Dense uses1H800; correctedroutingexp-1113-141302-877189uses2H800 andcompletefitauditexp-1113-141302-026097uses1H800,total4within8. BothreplayGPUjobsreadfrozen31141f0;49278/66506launcherspreserved.
 - **pending — P5b/P6B/P6A/P7:** corrected whole-case identity/timing, migration,overlap,Bfullfake,Aresources/accuracy and finalskill/archive. TE correction/records and original audit are consolidated in replay; final consolidation waits until Dense capture releases its source.
 
 ## Actions and Evidence
@@ -1650,3 +1650,59 @@ Authorizedcleanup,2026-11-13: remotecloudSHA256andlocalbyteSHAoforiginalQwen24,5
 P3 routing cause observed,2026-11-13: exp-1113-140529-307680native2/fakeTP0/TP1allreturn0,businesscomplete. Actualweight/hiddeninputs/local logitsandnativeTPlogitsallmatch;local indicesmatch;remote509/511indicesdiffer. NativeEPexpertrows508/516plus488/536=996/1052;fake766/258plus756/268=1522/526exactoriginalaudit. Per-expertrankrowerrors52.811%/50%,totalassignmentsboth2048. Thisconfirmszero-filledremotepretablelogitsasworkloadcause,nottimingpass. Correctionreuseactualreplicatedgeneratorinputsandcopiedconfig;waitlauncherterminal/hashcheckbeforecoreedit.
 
 P4 fixed-generator correction,2026-11-13: originalexp-1113-140529-307680Succeeded,node0401,exit0/restart0,launcher31947exit0;sourcehashesmatch. Copiedrouterconfigfake_tp1avoidszero-remote-gatheronlyinsim_routing;actuallocaldefaultscores/indicesrepeatacrossverifiedreplicatedTPinputs. Native/modelconfig/localhiddenstatesunchanged. Exactactualgeneratorregressionnow4/4pass;affectedTE/RoPE/CMD/NVTX/routingtotal71PASS3.59s,Python3.9grammar/diffPASS. FreshGPUtableandfullstepverificationpending,nofullnativeidentity/timingpass. OriginalDensefrozen5664818andtwoexistinglauncherspreserved.
+
+P4 corrected GPU verification submitted,2026-11-13: fixedtable nativeTP2/fakeTP0/TP1 exp-1113-141302-877189,launcher49278,2H800;corrected15steptraceon/audit rank0/rank7 exp-1113-141302-026097,launcher66506,1H800. Dense1remains0301;totalrequests4≤8. CPUexactcommandsrequireDO_TRACETrue/15iters/8microbatches/statefingerprints;bothjobsusefrozen31141f0/localNFS/pinnedimage. Bothnewreport/cachepaths1113c;original1113a/1113bevidencepreserved. Addedlessons.mdwithonlyverifiedobservationsandexplicitcorrection/migrationlimits;notafinalmigrationskillorcompletionarchive.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline/worktrees已记录。 |
+| P2 | PASS | 固定target、8GPU、协议及阈值保持。 |
+| P3 | TODO | Routing GPU原因确认；Dense13/48，严格native身份未完成。 |
+| P4 | TODO | Routing correction71CPU通过，两个GPU回归运行中；CMD未完成。 |
+| P5a | PASS | Target mapping已完成。 |
+| P5b | TODO | P3/P4之后迁移。 |
+| P6B | TODO | 完整精度、overlap/fullfake未验收。 |
+| P6A | TODO | B之后全尺寸精度。 |
+| P7 | TODO | 已记录verified lessons；skill/archive待迁移及A证据。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 69fe260至31141f0routing原因/修正｜**当前前沿：** P3/P4工作身份与计时。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Routing脚本产出实际原因，回归直接验证修正；原报告授权清理已结束。 |
+| D2 细节反复重试 | CLEAR | 端口FileStore修正后original对照成功；两项新运行检验模型修正。 |
+| D3 支线问题修补 | CLEAR | 每个expert rank约50%row差异直接阻塞compute验收。 |
+| D4 可并行任务停滞 | CLEAR | Dense与两项回归并行；native8卡仍与总额冲突。 |
+| D5 超范围镀金 | CLEAR | 原生路径、core schema和算法不扩展；只有已测generator语义修正。 |
+| D6 分析空转 | CLEAR | weight/input/logits对照形成原因并转为71CPU通过及GPU回归。 |
+| D7 路线违背 | CLEAR | 固定source/阈值/B先A后及原Dense冻结保持。 |
+
+**文档检查：** S5：CurrentState旧GPU job与总量已更新到两个新回归/4卡。S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：先更新实际GPU状态再继续。
+
+**文档更新（先执行）：**
+1. progress.md CurrentState及lessons.md：记录实际scope/4GPU，保留GPU修正未验证限制（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. Fixed-table GPU回归：requireexactweights/inputs/logits/scores/indices/counts，核对source/terminal后归档。
+2. 并行完整fake15steps：require8F/8B/1finalization/1finite成功optimizer及修正expertrows/通信记录；不能代替native身份和5%/10%。
+3. 保持Dense原矩阵/自动simulator；资源释放后native8卡，P3/P4后迁移。
+
+## 4. 最值得关注的 3 点
+
+1. 原因对应两个expert ranks的52.8%/50%工作量偏差；corrected GPU仍待通过。
+2. 两个旧launcher和两项回归均保留；总额4≤8。
+3. 全矩阵精度、迁移、overlap、A和最终skill仍未完成。
