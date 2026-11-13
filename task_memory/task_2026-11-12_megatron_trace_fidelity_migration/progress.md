@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Qualified both unchanged native off cases across three repetitions; released all 15 source freezes and retained observed step spread. |
 | 2026-11-13 | Verified company-image distributed debugger failure propagation; resumed the existing pipeline audit. |
 | 2026-11-13 | Completed16case/rank/CPUstaging verification, integrated nativepipeline replay and submittedGPU/CPU follow-ups. |
 | 2026-11-13 | Recorded actual worker89-check PASS and assigned all-rank/CPU-stage nodes; comparisons proceed from existing outputs. |
@@ -60,7 +61,7 @@
 - **completed P3 native-exit debugger prerequisite:** basic image check `exp-1113-181416-868927` and two-rank check `exp-1113-182739-179859` both Succeeded/exit0/restart0 on nodes0256/0104. Image Python3.9.18 passes 0/7/SIGABRT255 and torchrun normal0/abort1 with actual stack. Both owners ended after creator/image/local parent NFS and four/six source hashes verified. Native GPU diagnostic completed with24 normal exits but did not reproduce the abort; corrupting component UNKNOWN. Fresh unperturbed references are now running.
 
 - **completed P3/P4 first-dispatch peer RCA:** `exp-1113-185141-645929` Succeeded/exit0/restart0; owner62571 ended after creator/image/local parent NFS and all four hashes verified. All8 actual full native dispatch assemblies and fake self-only assemblies pass. Missing peer rows4064/8192 at the first MoE boundary; local offsets and order are correct. Remote receive correction, TP and training state remain pending.
-- **in-progress P3 native off reference:** `exp-1113-185812-155245`,8H800/64CPU/256GB/codesign, launcher11592 alive,15 native source/input files frozen. Unchanged six commands cover2cases x3repetitions/5warmup/10measured. GDB diagnostic `exp-1113-185210-797611` ended Succeeded with21 hashes unchanged; its normal24 exits do not repair the original abort. Fresh no-GDB references preserve failures and must be fully qualified before acceptance.
+- **completed P3 native off reference prerequisite:** `exp-1113-185812-155245` Succeeded, exit0/restart0, owner11592 ended normally. All six commands and48 native rank processes pass5warmup/10measured/8F/8B/finite successful optimizer:720 complete rank-steps,480 measured. All15 source/input hashes unchanged; source freezes released. Expert-replicas native step median340.894070ms (repetition medians336.192016/371.708831/340.894070ms); tensor-parallel429.164303ms (470.655295/429.164303/424.081235ms). Repetition-median ranges10.418725%/10.852268%; this is observed reference variability, not capture bias or a simulator acceptance pass. Earlier native SIGABRT remains unresolved. Native compute attribution and corrected matching remain P3/P4.
 
 - **pending — P5b/P6B/P6A/P7:** migrate the fixed target, validate overlap and B full fake workflows, establish A resources and full-model accuracy, then deliver the experience skill and English archive. Final branch consolidation remains required; no source needed by the native job or comparison waiter may change during their execution.
 
@@ -2603,3 +2604,60 @@ P3/P4 actual peer RCA milestone,2026-11-13: CPUquery passed all8ranks on Python3
 1. EP首次差异来自缺失peer values，已用真实native输入和fake结果证明；不再修改self offsets。
 2. GDB三轮没有复现abort，原因UNKNOWN；freshoff保持完整失败处理。
 3. P3/P4尚未完成，迁移/A/skills不可据此称为通过。
+
+
+P3 native off reference qualification, 2026-11-13: consumed existing job without resubmission. Personal Python API confirms creator, Succeeded replica and local parent NFS; owner ended normally. `timeout 60s python3 /data/ycfeng/tmp/megatron-qwen-native-off-qualify-1113e.py` uses existing `summarize_ranks`, independently verifies all six command vectors,48 rank samples/720 steps,5+10 windows,finite norms,8F/8B and exact15 frozen hashes. Result PASS for reference completeness only. Native medians/spread and boundaries are in `native_off_reference_qualification_1113e.json` and `test_report_2026-11-13_qwen_native_off_reference.md`. No changed runtime, timing thresholds or teardown behavior.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Original baseline and isolated worktrees retained. |
+| P2 | PASS | Fixed target, B-before-A, eight GPU ceiling and5%/10% criteria retained. |
+| P3 | TODO | Both complete native off references qualified; native compute and matched comparisons remain. |
+| P4 | TODO | First EP missing peer payload proved; remote TP/EP correction and state/timing remain. |
+| P5a | PASS | Fixed-target runtime/API mapping recorded. |
+| P5b | TODO | Established correction must precede final migration acceptance. |
+| P6B | TODO | Accuracy, overlap and full fake regressions remain. |
+| P6A | TODO | Full-model resources and accuracy follow B. |
+| P7 | TODO | Experience skill, archive and final branch consolidation remain. |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** c768ec2至完整 native off reference核验｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Reused summarize_ranks; no new general validator or debugger extension. |
+| D2 细节反复重试 | CLEAR | Existing approved no-GDB reference consumed once; original abort retained. |
+| D3 支线问题修补 | CLEAR | Reference completeness directly supports required comparison. |
+| D4 可并行任务停滞 | CLEAR | Sole8GPU job consumed; source reads advance the next correction. |
+| D5 超范围镀金 | CLEAR | No core interface, format, scope or tolerance change. |
+| D6 分析空转 | CLEAR | Delivered720 qualified rank-steps and actual medians/spread. |
+| D7 路线违背 | CLEAR | No Failed-to-PASS conversion; native off completeness distinct from timing accuracy. |
+
+**文档检查：** S5 progress.md Current State retained outdated running/freeze text; now corrected. S1–S4/S6 checked against requirements/plan and no defects found.
+**归因：** 无执行偏离；S5为运行状态过期。
+
+## 3. 纠正建议
+
+**分支：** B：先更新过期运行状态。
+
+**文档更新（先执行）：**
+1. progress.md Current State and native off report: record Succeeded/owner exit,15 unchanged hashes and released freezes（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4: prepare the minimum remote receive correction using actual collective operands and existing replay machinery → 完成标志：local work remains checked; first missing peer value is restored and further discrepancies remain visible.
+2. P3/P4: qualify full work/state, then compare three repetitions against native compute and steps → 完成标志：per-case/rank total/F/B/optimizer≤5% and simulator≤10%.
+3. P5b/P6B: migrate the fixed target and verify overlap/full fake, then P6A/P7.
+
+## 4. 最值得关注的 3 点
+
+1. All48 native ranks and720 complete steps now have successful no-GDB off references; original abort remains unresolved.
+2. Native step repetition-median spread is10.42%/10.85%; report it during comparisons instead of treating it as a proven capture error.
+3. Next change must address actual missing remote payload; migration/A/skills remain incomplete.
