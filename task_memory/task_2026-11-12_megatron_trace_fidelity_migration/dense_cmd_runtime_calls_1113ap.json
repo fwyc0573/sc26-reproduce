@@ -1,0 +1,910 @@
+{
+  "scope": "Same-thread CUDA runtime calls inside retained coarse CMD ranges, excluding explicit replay ranges. Runtime duration is not a GPU gap decomposition or proof of cause. Rank0/repetition0 measured samples only.",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "source_sqlite": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_corrected_rank0_1113a/rank0_on_nvtx.sqlite",
+  "sqlite_bytes": 67096576,
+  "steps": [
+    {
+      "ordinal": 5,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.021967999999999998,
+            "cudaMemcpyAsync_v3020": 0.208505,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.02976,
+          "event_ms": 2.16,
+          "execution_span_ms": 0.363838
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.6856860000000013,
+            "cudaStreamIsCapturing_v10000": 0.3088439999999997,
+            "cudaMemsetAsync_v3020": 1.449875,
+            "cudaLaunchKernelExC_v11060": 1.6123059999999991,
+            "cuLaunchKernel": 1.0659530000000002
+          },
+          "active_ms": 20.671262000000002,
+          "event_ms": 96.61,
+          "execution_span_ms": 95.75613700000001
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.565772,
+          "event_ms": 161.32,
+          "execution_span_ms": 140.339114
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.037598,
+            "cudaEventCreateWithFlags_v3020": 0.021911,
+            "cudaEventRecord_v3020": 0.020541999999999998
+          },
+          "active_ms": 4.67116,
+          "event_ms": 4.94,
+          "execution_span_ms": 4.676824
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.986246999999995,
+            "cudaEventCreateWithFlags_v3020": 0.016687,
+            "cudaEventRecord_v3020": 0.016523,
+            "cudaMemcpyAsync_v3020": 45.116483,
+            "cudaStreamSynchronize_v3020": 0.016579
+          },
+          "active_ms": 88.890021,
+          "event_ms": 88.44,
+          "execution_span_ms": 100.444931
+        }
+      }
+    },
+    {
+      "ordinal": 6,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.019881000000000003,
+            "cudaMemcpyAsync_v3020": 0.22141700000000006,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.029856000000000004,
+          "event_ms": 2.15,
+          "execution_span_ms": 0.375741
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.650271999999997,
+            "cudaStreamIsCapturing_v10000": 0.30777,
+            "cudaMemsetAsync_v3020": 1.3451829999999994,
+            "cudaLaunchKernelExC_v11060": 1.6282759999999992,
+            "cuLaunchKernel": 1.0526560000000005
+          },
+          "active_ms": 20.690219,
+          "event_ms": 95.53,
+          "execution_span_ms": 94.67656500000001
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.75242,
+          "event_ms": 164.96,
+          "execution_span_ms": 144.91555799999998
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.038456000000000004,
+            "cudaEventCreateWithFlags_v3020": 0.028321000000000002,
+            "cudaEventRecord_v3020": 0.031112
+          },
+          "active_ms": 4.673048,
+          "event_ms": 4.94,
+          "execution_span_ms": 4.677208
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.9109809999999947,
+            "cudaEventCreateWithFlags_v3020": 0.013588000000000001,
+            "cudaEventRecord_v3020": 0.016428,
+            "cudaMemcpyAsync_v3020": 45.168589,
+            "cudaStreamSynchronize_v3020": 0.016892
+          },
+          "active_ms": 88.888447,
+          "event_ms": 88.44,
+          "execution_span_ms": 98.209653
+        }
+      }
+    },
+    {
+      "ordinal": 7,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.022131999999999992,
+            "cudaMemcpyAsync_v3020": 0.22148500000000002,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.029664,
+          "event_ms": 2.22,
+          "execution_span_ms": 0.38185199999999997
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.6287610000000017,
+            "cudaStreamIsCapturing_v10000": 0.30620400000000014,
+            "cudaMemsetAsync_v3020": 1.2822239999999994,
+            "cudaLaunchKernelExC_v11060": 1.5703460000000014,
+            "cuLaunchKernel": 1.0350999999999997
+          },
+          "active_ms": 20.60449,
+          "event_ms": 94.08,
+          "execution_span_ms": 93.16864000000001
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.643624,
+          "event_ms": 271.05,
+          "execution_span_ms": 142.02284500000002
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.037413,
+            "cudaEventCreateWithFlags_v3020": 0.028316,
+            "cudaEventRecord_v3020": 0.032157
+          },
+          "active_ms": 4.67388,
+          "event_ms": 4.95,
+          "execution_span_ms": 4.6782
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.9139560000000024,
+            "cudaEventCreateWithFlags_v3020": 0.013233,
+            "cudaEventRecord_v3020": 0.015846,
+            "cudaMemcpyAsync_v3020": 45.149137,
+            "cudaStreamSynchronize_v3020": 0.015986
+          },
+          "active_ms": 88.866561,
+          "event_ms": 88.34,
+          "execution_span_ms": 98.494739
+        }
+      }
+    },
+    {
+      "ordinal": 8,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.020314000000000002,
+            "cudaMemcpyAsync_v3020": 0.194846,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.029569,
+          "event_ms": 1.91,
+          "execution_span_ms": 0.357149
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.886905,
+            "cudaStreamIsCapturing_v10000": 0.30578900000000014,
+            "cudaMemsetAsync_v3020": 1.2637550000000006,
+            "cudaLaunchKernelExC_v11060": 1.5651969999999993,
+            "cuLaunchKernel": 1.0479109999999996
+          },
+          "active_ms": 20.663957,
+          "event_ms": 93.56,
+          "execution_span_ms": 92.782723
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.623325,
+          "event_ms": 159.7,
+          "execution_span_ms": 141.934463
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.034874999999999996,
+            "cudaEventCreateWithFlags_v3020": 0.02148,
+            "cudaEventRecord_v3020": 0.020607
+          },
+          "active_ms": 4.673592,
+          "event_ms": 4.94,
+          "execution_span_ms": 4.677688
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.949034000000006,
+            "cudaEventCreateWithFlags_v3020": 0.012067999999999999,
+            "cudaEventRecord_v3020": 0.0171,
+            "cudaMemcpyAsync_v3020": 45.103721,
+            "cudaStreamSynchronize_v3020": 0.015529000000000001
+          },
+          "active_ms": 88.813358,
+          "event_ms": 88.3,
+          "execution_span_ms": 97.975288
+        }
+      }
+    },
+    {
+      "ordinal": 9,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.019834,
+            "cudaMemcpyAsync_v3020": 0.20221799999999998,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.03008,
+          "event_ms": 1.9,
+          "execution_span_ms": 0.373404
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.5464319999999985,
+            "cudaStreamIsCapturing_v10000": 0.3040389999999995,
+            "cudaMemsetAsync_v3020": 1.2661179999999999,
+            "cudaLaunchKernelExC_v11060": 1.5469390000000005,
+            "cuLaunchKernel": 1.0272720000000002
+          },
+          "active_ms": 20.673496,
+          "event_ms": 92.00999999999999,
+          "execution_span_ms": 91.246929
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.642956000000005,
+          "event_ms": 157.45,
+          "execution_span_ms": 139.48318700000002
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.034409999999999996,
+            "cudaEventCreateWithFlags_v3020": 0.02964,
+            "cudaEventRecord_v3020": 0.031321
+          },
+          "active_ms": 4.674104,
+          "event_ms": 4.93,
+          "execution_span_ms": 4.678936
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.9953510000000025,
+            "cudaEventCreateWithFlags_v3020": 0.011937,
+            "cudaEventRecord_v3020": 0.02903,
+            "cudaMemcpyAsync_v3020": 45.063932,
+            "cudaStreamSynchronize_v3020": 0.018064
+          },
+          "active_ms": 88.868381,
+          "event_ms": 88.56,
+          "execution_span_ms": 97.88966
+        }
+      }
+    },
+    {
+      "ordinal": 10,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.02184500000000001,
+            "cudaMemcpyAsync_v3020": 0.22726100000000002,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.029888,
+          "event_ms": 2.23,
+          "execution_span_ms": 0.480828
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.851623,
+            "cudaStreamIsCapturing_v10000": 0.4205799999999995,
+            "cudaMemsetAsync_v3020": 1.3226190000000002,
+            "cudaLaunchKernelExC_v11060": 1.668529,
+            "cuLaunchKernel": 1.04602
+          },
+          "active_ms": 20.639939,
+          "event_ms": 97.85000000000001,
+          "execution_span_ms": 96.91770000000001
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.513084,
+          "event_ms": 171.75,
+          "execution_span_ms": 149.600837
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.037601,
+            "cudaEventCreateWithFlags_v3020": 0.028685,
+            "cudaEventRecord_v3020": 0.030914999999999998
+          },
+          "active_ms": 4.6726,
+          "event_ms": 4.97,
+          "execution_span_ms": 4.676536
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 4.068049,
+            "cudaEventCreateWithFlags_v3020": 0.013827,
+            "cudaEventRecord_v3020": 0.016460999999999996,
+            "cudaMemcpyAsync_v3020": 44.937551,
+            "cudaStreamSynchronize_v3020": 0.017995
+          },
+          "active_ms": 88.770742,
+          "event_ms": 88.38,
+          "execution_span_ms": 98.261306
+        }
+      }
+    },
+    {
+      "ordinal": 11,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.020176999999999997,
+            "cudaMemcpyAsync_v3020": 0.21077699999999996,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.030016,
+          "event_ms": 2.21,
+          "execution_span_ms": 0.383292
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.681990000000002,
+            "cudaStreamIsCapturing_v10000": 0.3067759999999998,
+            "cudaMemsetAsync_v3020": 1.3093350000000001,
+            "cudaLaunchKernelExC_v11060": 1.605818,
+            "cuLaunchKernel": 1.1535500000000005
+          },
+          "active_ms": 20.615485,
+          "event_ms": 95.61,
+          "execution_span_ms": 94.703287
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.27202200000001,
+          "event_ms": 161.12,
+          "execution_span_ms": 141.080431
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.036444,
+            "cudaEventCreateWithFlags_v3020": 0.0263,
+            "cudaEventRecord_v3020": 0.030632
+          },
+          "active_ms": 4.671,
+          "event_ms": 4.94,
+          "execution_span_ms": 4.675256
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.961725000000007,
+            "cudaEventCreateWithFlags_v3020": 0.010189,
+            "cudaEventRecord_v3020": 0.017214,
+            "cudaMemcpyAsync_v3020": 45.133016000000005,
+            "cudaStreamSynchronize_v3020": 0.016922
+          },
+          "active_ms": 88.921279,
+          "event_ms": 88.51,
+          "execution_span_ms": 97.240062
+        }
+      }
+    },
+    {
+      "ordinal": 12,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.028178,
+            "cudaMemcpyAsync_v3020": 0.19266199999999997,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.030048000000000002,
+          "event_ms": 2.08,
+          "execution_span_ms": 0.36422099999999996
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.651879000000003,
+            "cudaStreamIsCapturing_v10000": 0.2995909999999998,
+            "cudaMemsetAsync_v3020": 1.2943389999999997,
+            "cudaLaunchKernelExC_v11060": 1.5553740000000005,
+            "cuLaunchKernel": 1.0332030000000003
+          },
+          "active_ms": 20.673526,
+          "event_ms": 93.53999999999999,
+          "execution_span_ms": 92.74035800000001
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.570967,
+          "event_ms": 163.89,
+          "execution_span_ms": 144.13563000000002
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.036980000000000006,
+            "cudaEventCreateWithFlags_v3020": 0.029286,
+            "cudaEventRecord_v3020": 0.032517
+          },
+          "active_ms": 4.673528,
+          "event_ms": 4.96,
+          "execution_span_ms": 4.677592
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 4.031449,
+            "cudaEventCreateWithFlags_v3020": 0.011561,
+            "cudaEventRecord_v3020": 0.017191,
+            "cudaMemcpyAsync_v3020": 45.102159,
+            "cudaStreamSynchronize_v3020": 0.016801
+          },
+          "active_ms": 88.865697,
+          "event_ms": 88.43,
+          "execution_span_ms": 98.517266
+        }
+      }
+    },
+    {
+      "ordinal": 13,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.021017,
+            "cudaMemcpyAsync_v3020": 0.23094599999999996,
+            "cudaEventCreateWithFlags_v3020": 0.0
+          },
+          "active_ms": 0.029727999999999997,
+          "event_ms": 2.26,
+          "execution_span_ms": 0.387132
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.646873000000004,
+            "cudaStreamIsCapturing_v10000": 0.2996479999999996,
+            "cudaMemsetAsync_v3020": 1.2658729999999996,
+            "cudaLaunchKernelExC_v11060": 1.574633999999999,
+            "cuLaunchKernel": 1.0269300000000001
+          },
+          "active_ms": 20.675746,
+          "event_ms": 94.19999999999999,
+          "execution_span_ms": 93.34169499999999
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.626757999999995,
+          "event_ms": 242.68999999999997,
+          "execution_span_ms": 141.76633299999997
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.036038,
+            "cudaEventCreateWithFlags_v3020": 0.026478,
+            "cudaEventRecord_v3020": 0.036053
+          },
+          "active_ms": 4.672119,
+          "event_ms": 4.94,
+          "execution_span_ms": 4.677015
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.9662180000000014,
+            "cudaEventCreateWithFlags_v3020": 0.013605,
+            "cudaEventRecord_v3020": 0.01761,
+            "cudaMemcpyAsync_v3020": 45.076575999999996,
+            "cudaStreamSynchronize_v3020": 0.015932
+          },
+          "active_ms": 88.85683,
+          "event_ms": 88.51,
+          "execution_span_ms": 97.879439
+        }
+      }
+    },
+    {
+      "ordinal": 14,
+      "operations": {
+        "get_batch": {
+          "counts": {
+            "cudaEventRecord_v3020": 20,
+            "cudaMemcpyAsync_v3020": 20,
+            "cudaEventCreateWithFlags_v3020": 15
+          },
+          "runtime_ms": {
+            "cudaEventRecord_v3020": 0.017301999999999998,
+            "cudaMemcpyAsync_v3020": 0.19329400000000002,
+            "cudaEventCreateWithFlags_v3020": 0.009627
+          },
+          "active_ms": 0.029728,
+          "event_ms": 1.56,
+          "execution_span_ms": 0.358877
+        },
+        "forward_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 656,
+            "cudaStreamIsCapturing_v10000": 708,
+            "cudaMemsetAsync_v3020": 256,
+            "cudaLaunchKernelExC_v11060": 256,
+            "cuLaunchKernel": 192
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 3.556216999999997,
+            "cudaStreamIsCapturing_v10000": 0.301205,
+            "cudaMemsetAsync_v3020": 1.2879019999999999,
+            "cudaLaunchKernelExC_v11060": 1.5382129999999996,
+            "cuLaunchKernel": 1.026353
+          },
+          "active_ms": 20.691710999999998,
+          "event_ms": 90.27000000000001,
+          "execution_span_ms": 89.485208
+        },
+        "backward_step": {
+          "counts": {},
+          "runtime_ms": {},
+          "active_ms": 53.710295,
+          "event_ms": 159.49,
+          "execution_span_ms": 142.191023
+        },
+        "dp_allreduce": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 4,
+            "cudaEventCreateWithFlags_v3020": 2,
+            "cudaEventRecord_v3020": 2
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 0.033356,
+            "cudaEventCreateWithFlags_v3020": 0.02146,
+            "cudaEventRecord_v3020": 0.021671000000000003
+          },
+          "active_ms": 4.672983,
+          "event_ms": 4.94,
+          "execution_span_ms": 4.677111
+        },
+        "optimizer_step": {
+          "counts": {
+            "cudaLaunchKernel_v7000": 1063,
+            "cudaEventCreateWithFlags_v3020": 4,
+            "cudaEventRecord_v3020": 4,
+            "cudaMemcpyAsync_v3020": 5,
+            "cudaStreamSynchronize_v3020": 5
+          },
+          "runtime_ms": {
+            "cudaLaunchKernel_v7000": 4.149817999999998,
+            "cudaEventCreateWithFlags_v3020": 0.014651999999999998,
+            "cudaEventRecord_v3020": 0.023904,
+            "cudaMemcpyAsync_v3020": 45.05089,
+            "cudaStreamSynchronize_v3020": 0.020451999999999998
+          },
+          "active_ms": 88.889265,
+          "event_ms": 88.56,
+          "execution_span_ms": 97.042031
+        }
+      }
+    }
+  ],
+  "summary": {
+    "get_batch": {
+      "active_ms": 0.029808,
+      "event_ms": 2.1550000000000002,
+      "sum_execution_spans_ms": 0.3745725,
+      "runtime_calls_outside_replay": {
+        "cudaEventCreateWithFlags_v3020": {
+          "count_median": 0.0,
+          "duration_ms_median": 0.0
+        },
+        "cudaEventRecord_v3020": {
+          "count_median": 20.0,
+          "duration_ms_median": 0.020665500000000003
+        },
+        "cudaMemcpyAsync_v3020": {
+          "count_median": 20.0,
+          "duration_ms_median": 0.20964099999999997
+        }
+      }
+    },
+    "forward_step": {
+      "active_ms": 20.672379,
+      "event_ms": 94.13999999999999,
+      "sum_execution_spans_ms": 93.2551675,
+      "runtime_calls_outside_replay": {
+        "cuLaunchKernel": {
+          "count_median": 192.0,
+          "duration_ms_median": 1.0405599999999997
+        },
+        "cudaLaunchKernelExC_v11060": {
+          "count_median": 256.0,
+          "duration_ms_median": 1.5724900000000002
+        },
+        "cudaLaunchKernel_v7000": {
+          "count_median": 656.0,
+          "duration_ms_median": 3.6510755
+        },
+        "cudaMemsetAsync_v3020": {
+          "count_median": 256.0,
+          "duration_ms_median": 1.2911205
+        },
+        "cudaStreamIsCapturing_v10000": {
+          "count_median": 708.0,
+          "duration_ms_median": 0.3059965000000001
+        }
+      }
+    },
+    "backward_step": {
+      "active_ms": 53.625041499999995,
+      "event_ms": 162.605,
+      "sum_execution_spans_ms": 141.978654,
+      "runtime_calls_outside_replay": {}
+    },
+    "dp_allreduce": {
+      "active_ms": 4.6730155,
+      "event_ms": 4.94,
+      "sum_execution_spans_ms": 4.6771595,
+      "runtime_calls_outside_replay": {
+        "cudaEventCreateWithFlags_v3020": {
+          "count_median": 2.0,
+          "duration_ms_median": 0.027397
+        },
+        "cudaEventRecord_v3020": {
+          "count_median": 2.0,
+          "duration_ms_median": 0.0310135
+        },
+        "cudaLaunchKernel_v7000": {
+          "count_median": 4.0,
+          "duration_ms_median": 0.036712
+        }
+      }
+    },
+    "optimizer_step": {
+      "active_ms": 88.867471,
+      "event_ms": 88.44,
+      "sum_execution_spans_ms": 98.0924705,
+      "runtime_calls_outside_replay": {
+        "cudaEventCreateWithFlags_v3020": {
+          "count_median": 4.0,
+          "duration_ms_median": 0.0134105
+        },
+        "cudaEventRecord_v3020": {
+          "count_median": 4.0,
+          "duration_ms_median": 0.0171455
+        },
+        "cudaLaunchKernel_v7000": {
+          "count_median": 1063.0,
+          "duration_ms_median": 3.9762324999999983
+        },
+        "cudaMemcpyAsync_v3020": {
+          "count_median": 5.0,
+          "duration_ms_median": 45.102940000000004
+        },
+        "cudaStreamSynchronize_v3020": {
+          "count_median": 5.0,
+          "duration_ms_median": 0.0168465
+        }
+      }
+    }
+  },
+  "passed": true,
+  "query_source": "/data/ycfeng/tmp/megatron-dense-runtime-calls-readonly-1113ap.py",
+  "query_source_sha256": "97cfe238ee809fc79ef99ac3d2eec099a737c72705f3be45a1e2b6b2a7172c73",
+  "activity_input": "old_dense_corrected_rank0_on_nvtx_gpu_1113a.json",
+  "activity_input_sha256": "c175d9af9fb0f2d0557472710cb6593e8d26ccf3273eef83d8ea8f9b457e47c1",
+  "qualification_limits": [
+    "Coarse labels exclude phase and autograd_node labels; repeated parent UIDs are not duplicate coarse operations.",
+    "Only runtime calls on the outer coarse CMD thread are counted. Backward launches on autograd threads are outside this query.",
+    "Same-capture event_ms values come from on_nvtx samples; the separate raw numerical check uses non-Nsight on durations.",
+    "Runtime API time cannot be subtracted from GPU idle time or treated as a cause without further measurement."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "exp-1113-233725-518729",
-  "phase": "Running",
+  "phase": "Succeeded",
   "source_hashes": 40,
   "replicas": [
     {
@@ -11,19 +11,22 @@
             "type": "Initialized",
             "status": "True",
             "lastProbeTime": null,
-            "lastTransitionTime": "2026-11-13T15:37:45Z"
+            "lastTransitionTime": "2026-11-13T15:37:45Z",
+            "reason": "PodCompleted"
           },
           {
             "type": "Ready",
-            "status": "True",
+            "status": "False",
             "lastProbeTime": null,
-            "lastTransitionTime": "2026-11-13T15:37:59Z"
+            "lastTransitionTime": "2026-11-13T15:49:22Z",
+            "reason": "PodCompleted"
           },
           {
             "type": "ContainersReady",
-            "status": "True",
+            "status": "False",
             "lastProbeTime": null,
-            "lastTransitionTime": "2026-11-13T15:37:59Z"
+            "lastTransitionTime": "2026-11-13T15:49:22Z",
+            "reason": "PodCompleted"
           },
           {
             "type": "PodScheduled",
@@ -44,22 +47,27 @@
           {
             "name": "default",
             "state": {
-              "running": {
-                "startedAt": "2026-11-13T15:37:59Z"
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-13T15:37:59Z",
+                "finishedAt": "2026-11-13T15:49:22Z",
+                "containerID": "containerd://7cca7eef7a778d87df8be5db1009335a2a24d9ccb5214a0f217e15323f131239"
               }
             },
             "lastState": {},
-            "ready": true,
+            "ready": false,
             "restartCount": 0,
             "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
             "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
             "containerID": "containerd://7cca7eef7a778d87df8be5db1009335a2a24d9ccb5214a0f217e15323f131239",
-            "started": true
+            "started": false
           }
         ],
         "qosClass": "Guaranteed",
-        "phase": "Running",
-        "nodeName": "gpu-h800-0162.host.platform.shaipower.com"
+        "phase": "Succeeded",
+        "nodeName": "gpu-h800-0162.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T15:49:23Z"
       }
     }
   ],

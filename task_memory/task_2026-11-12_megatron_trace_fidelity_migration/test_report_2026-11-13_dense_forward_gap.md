@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded the scoped main-thread runtime query and separate unprofiled raw-duration disagreement; no timer correction follows. |
 | 2026-11-13 | Added CPU-range intersection with actual GPU idle intervals; retained every original GPU metric and API count. |
 | 2026-11-13 | Compared completed native, fake NVTX-only and fake CMD-on forward launch intervals. |
 
@@ -53,3 +54,16 @@ Medians of ten complete four-forward steps, in milliseconds. Each column is aggr
 PASS: every measured step has1360GPUactivities and9500PyTorch ranges; all40sample records preserve every existing GPU metric, runtime API count and runtime API duration exactly. Per sample, GPU idle equals span minus active within1e-10ms, idle intersections lie within the idle interval union, and no idle interval lies outside its outer host CMD range. The separate CPU-scope query agrees on PyTorch and uncovered host unions. Local `python3 -` checks extracted `merged`/`intersection` functions via AST and verified nested, adjacent, disjoint and empty interval cases; the same invocation compared all original and extended JSON samples. `git diff --check` passes. No persistent test suite or GPU experiment was added for this read-only analysis.
 
 Observed: native and CMD-off fake both spend substantial time between GPU activities while PyTorch CPU ranges are active. This narrows the investigation away from extra fake GPU work and interior synchronization. Inference remains limited: neither an enclosing PyTorch range nor an uncovered host interval divides normal Python/PyTorch launch cost, `emit_nvtx` cost and Nsight observer cost. The unperturbed phase elapsed comparison and formal compute/step criteria remain pending; no timing correction, scaling factor or acceptance claim follows from these intersections.
+
+
+## Coarse main-thread CUDA runtime check
+
+This final read-only extension consumes the same corrected rank0/repetition0 SQLite; it allocates no GPU. Command executed with local `/usr/bin/python3`3.10.6: `python3` sends `/data/ycfeng/tmp/megatron-dense-runtime-calls-readonly-1113ap.py` through SSH stdin to `test "$(id -un)" = i-fengyicheng && timeout 60s systemd-run --user --scope -p MemoryMax=30G python3 -`. Remote interpreter and exact query/input hashes are in `dense_cmd_runtime_calls_1113ap.json`; selected ten measured steps qualify. Raw stderr remains `/data/ycfeng/tmp/megatron-dense-runtime-calls-readonly-1113ap.log`.
+
+Two initial query assertions rejected repeated CMD UIDs. Exact NVTX inspection found phase labels and autograd-node labels that reuse the coarse parent UID. Excluding both kinds leaves140distinct outer CMD ranges; no production attribution or timer behavior changed. The scoped query counts only calls on each outer CMD thread and excludes explicitly marked replay ranges.
+
+Observed: forward has the same launch counts as the existing query and no interior synchronizing CUDA APIs. Optimizer main-thread medians include five cudaMemcpyAsync calls with45.102940ms combined API duration and five cudaStreamSynchronize calls with0.0168465ms combined duration. Backward has no counted main-thread runtime calls because its launches are on autograd worker threads; this cannot establish absence of backward synchronization. API durations are host observations and cannot be subtracted from GPU idle intervals.
+
+The same-capture on_nvtx event medians are forward94.140ms, backward162.605ms and optimizer88.440ms. They differ from the non-Nsight `on` medians used by `dense_raw_compute_check_1113ao.json`: forward68.140ms, backward including finalization69.495ms and optimizer86.960ms. These modes must remain separate; observer overhead is a remaining formal comparison. The raw numerical check reruns `/data/ycfeng/tmp/megatron-dense-raw-compute-check-1113ao.py --evidence task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_corrected_rank0_on_nvtx_gpu_1113a.json --relative-tolerance 0.05` and intentionally exits1: total34.249891%, forward230.071708%, backward19.314124%, optimizer1.877710% against native active. This proves numerical disagreement under the stated quantities, not a timer defect.
+
+Outcome: PASS for the ten-step main-thread query, expected FAIL for the raw elapsed-vs-active diagnostic. Existing measured active work remains qualified; formal all-rank/repetition/observer comparisons and simulator errors are pending. Stop extending this scoped query; consume the Dense formal matrix next. No timer, coarse operation, arbitrary scale or acceptance change is made from these observations.

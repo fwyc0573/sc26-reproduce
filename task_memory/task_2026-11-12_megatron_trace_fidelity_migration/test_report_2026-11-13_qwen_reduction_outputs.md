@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified all eight ranks and both complete native steps with exact optimizer/model state, terminal evidence and source release. |
 | 2026-11-13 | Consumed actual64payload pairs; recorded LL/SIMPLE whole-buffer results and fixed-schedule follow-up. |
 | 2026-11-13 | Qualified native outputs and installed NCCL2.18.6; started CPU64-pair analysis and prepared explicit LL/SIMPLE source hypotheses. |
 | 2026-11-13 | Recorded CPU exact-mask verification and the existing queued native capture; actual payload validation is pending. |
@@ -119,3 +120,24 @@ Command: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatro
 Rank0 observedPASS: two complete steps,384exactEPexchanges, all13statechecksperstep exact, complete native/fake optimizer/model state. Selectedactualauditmetadata qwen_two_step_rank0_lr_state_1113an.json confirms allthreegroupLRs0 atstep0 and0.00012 atstep1,schedulersteps0/32,andchangedmodelweightsafterstep1inbothnative/fake. The previousLR0 limitation isresolvedforrank0; allotherranksmustqualifyindependently. Fullrawreport `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank0/expert_receive_probe.json`.
 
 Overalljob completion/terminal/source-release, allranks, TP2, default-algorithm formal5/10/3timing,migration/B/A/skills remainpending.
+
+
+All-rank two-step GPU state verification, 2026-11-13
+
+Exact launch: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-two-step-launch-1113ak.py`. Exact consumption query: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-query-qwen-two-step-1113ak.py`. The immutable command manifest and 40 source/input hashes are in `qwen_two_step_state_submission_1113ak.json`. Source at submission was d0983ab; no source file changed during execution.
+
+Job exp-1113-233725-518729 used oneH800/8CPU/64GB/codesign, sequentially executing all eight logical TP1/PP2/DP4/EP2 ranks. Actual node0162 differs from the excluded Dense measurement node0346. Personal API verifies creator i-fengyicheng, current local NFS100.96.128.195:/data/ycfeng:/data/ycfeng and the pinned old company image. Worker Python3.9.18/Torch2.1.2. Platform/replica Succeeded, owner31971 exit0, containerexit0/restart0, start15:37:59Z and finish15:49:22Z on November13. All40 frozen hashes were independently rechecked and released after consumption. Dense's independent276-file freeze remains active.
+
+| Check | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| Complete rank-steps | Eight ranks × two steps =16 |16, all subprocesses exit0 | PASS |
+| F/B/finalization/optimizer per rank-step |8/8/1/1 | All16 work and state comparisons qualify | PASS |
+| Strict EP exchanges |384 perrank,3072 total | All3072 exact; no rejection | PASS |
+| Full state checks |13 perrank-step |208/208 true, including pre/post-DP gradients, moments/main weights, model weights, scheduler and scalars | PASS |
+| Actual rank0 learning rates | Native/fake match each step | Step0[0,0,0], step1[0.00012,0.00012,0.00012] | PASS |
+| Actual rank0 weight update | Both second-step states differ from first | All55 weight identifiers compared; native/fake second-step state exact | PASS |
+| Source, owner and platform evidence | Unchanged hashes and successful actual terminals |40/40, owner0, container0, Succeeded | PASS |
+
+Business evidence: `qwen_two_step_state_1113ak.json`; independent learning-rate evidence: `qwen_two_step_rank0_lr_state_1113an.json`. Full audits remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank0` through `rank7`; native operands remain tied to1113z/1113ah and the fixed arithmetic schedule1113ag.
+
+This verifies deterministic-backward two-step work/state on TP1/EP2. It supplies no predicted/actual milliseconds or formal timing error, does not cover TP2 or default algorithms, and does not establish5warmup/10measured/3repetitions, profiler perturbation, overlap, simulator accuracy, migration, full-model B/A or skills.

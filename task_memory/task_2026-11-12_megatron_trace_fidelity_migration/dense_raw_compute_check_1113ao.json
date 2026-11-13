@@ -1,0 +1,37 @@
+{
+  "scope": "Retained corrected rank0/repetition0 diagnostic. Flags numerical disagreement of raw CMD elapsed and native active time; does not establish a timer defect or formal acceptance.",
+  "evidence": "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_corrected_rank0_on_nvtx_gpu_1113a.json",
+  "evidence_sha256": "c175d9af9fb0f2d0557472710cb6593e8d26ccf3273eef83d8ea8f9b457e47c1",
+  "relative_tolerance": 0.05,
+  "comparisons": {
+    "total": {
+      "predicted_ms": 224.89999999999998,
+      "actual_ms": 167.5234135,
+      "absolute_error_ms": 57.37658649999997,
+      "relative_error_percent": 34.24989098613369,
+      "within_tolerance": false
+    },
+    "forward": {
+      "predicted_ms": 68.14,
+      "actual_ms": 20.643999,
+      "absolute_error_ms": 47.496001,
+      "relative_error_percent": 230.0717075213964,
+      "within_tolerance": false
+    },
+    "backward": {
+      "predicted_ms": 69.495,
+      "actual_ms": 58.2454095,
+      "absolute_error_ms": 11.249590500000004,
+      "relative_error_percent": 19.314123802323003,
+      "within_tolerance": false
+    },
+    "optimizer": {
+      "predicted_ms": 86.96,
+      "actual_ms": 88.624104,
+      "absolute_error_ms": 1.664104000000009,
+      "relative_error_percent": 1.8777103800112989,
+      "within_tolerance": true
+    }
+  },
+  "passed": false
+}

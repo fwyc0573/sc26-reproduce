@@ -1,0 +1,947 @@
+{
+  "scope": "All eight logical expert-replicas ranks, two native steps with strict state, run sequentially on one H800; no formal timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "node": "gpu-h800-0162.host.platform.shaipower.com",
+  "excluded_measurement_node": "gpu-h800-0346.host.platform.shaipower.com",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-c05fae33-cf0e-6897-cbae-7f0381a20433)\n",
+  "ranks": [
+    {
+      "rank": 0,
+      "started_at": "2026-11-13T15:38:00.064171+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "0",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank0",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank0_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:39:32.187236+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank0/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 0,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "started_at": "2026-11-13T15:39:32.198575+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "1",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank1",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank1_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:40:54.161168+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank1/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 1,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "started_at": "2026-11-13T15:40:54.176124+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "2",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank2",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank2_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:42:16.279856+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank2/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 2,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "started_at": "2026-11-13T15:42:16.296128+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "3",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank3",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank3_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:43:38.452741+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank3/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 3,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "started_at": "2026-11-13T15:43:38.468923+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "4",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank4",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank4_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:45:05.414326+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank4/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 4,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "started_at": "2026-11-13T15:45:05.425344+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "5",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank5",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank5_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:46:33.020575+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank5/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 5,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "started_at": "2026-11-13T15:46:33.036483+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "6",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank6",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank6_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:48:00.109360+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank6/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 6,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "started_at": "2026-11-13T15:48:00.121087+00:00",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+        "--ranks",
+        "7",
+        "--native-pipeline-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_pipeline_ready_1113ah.json",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step1_ready_1113ah.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank7",
+        "--local-report",
+        "/data/ycfeng/tmp/qwen_two_step_state_rank7_1113ak.json"
+      ],
+      "returncode": 0,
+      "finished_at": "2026-11-13T15:49:22.219930+00:00",
+      "raw_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_two_step_state_1113ak/rank7/expert_receive_probe.json",
+      "execution_completed": true,
+      "exact_state": true,
+      "steps": 2,
+      "exchanges": 384,
+      "rejected": null,
+      "state_comparison": {
+        "rank": 7,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          },
+          {
+            "step": 1,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      },
+      "comparison_checks": [
+        {
+          "ordinal": 0,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        },
+        {
+          "ordinal": 1,
+          "checks": {
+            "forward_count": true,
+            "backward_count": true,
+            "finalization_count": true,
+            "optimizer_count": true,
+            "batches": true,
+            "pipeline": true,
+            "module_layouts": true,
+            "moe_record_identities": true,
+            "moe_values": true
+          }
+        }
+      ]
+    }
+  ],
+  "execution_completed": true,
+  "exact_state": true
+}

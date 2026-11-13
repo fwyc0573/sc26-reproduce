@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed successful all-rank Qwen two-step state and released its 40-file freeze; Dense formal reader remains active. |
 | 2026-11-13 | Consumed successful rank0 strict state, released 37 source hashes and advanced to complete native steps and Dense formal controls. |
 | 2026-11-13 | Consumed AA and tested whole-buffer LL/SIMPLE hypotheses; recorded fixed-schedule reconstruction prediction. |
 | 2026-11-13 | Consumed native reduction capture1113w; all64collective records and18source hashes verified, CPU payload qualification next. |
@@ -251,15 +252,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。 |
-| P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。 |
-| P3 旧实现测量和 RCA | TODO | pre-DP匹配；完整状态和正式timing仍未完成。 |
-| P4 修正偏差 | TODO | norm已提交；actual fake finalization已实现，rank0通过，其他rank待验证。 |
-| P5a 目标映射 | PASS | fixed target兼容性映射已记录。 |
-| P5b 迁移 | TODO | runtime普通kernels通过；完整模型和port待执行。 |
-| P6B 小模型精度/full fake | TODO | 等待P3/P4/P5b。 |
-| P6A full真实精度 | TODO | B后确定资源。 |
-| P7 skills/归档 | TODO | 等待迁移和验证经验。 |
+| P1 基线和 worktree | PASS | 固定身份和隔离分支已提交。
+| P2 方案和授权 | PASS | Q1–Q6/B 协议已记录。
+| P3 旧实现测量和 RCA | TODO | pre-DP匹配；完整状态和正式timing仍未完成。
+| P4 修正偏差 | TODO | norm已提交；actual fake finalization已实现，rank0通过，其他rank待验证。
+| P5a 目标映射 | PASS | fixed target兼容性映射已记录。
+| P5b 迁移 | TODO | runtime普通kernels通过；完整模型和port待执行。
+| P6B 小模型精度/full fake | TODO | 等待P3/P4/P5b。
+| P6A full真实精度 | TODO | B后确定资源。
+| P7 skills/归档 | TODO | 等待迁移和验证经验。
 
 ## 2. 偏离检测
 
@@ -268,13 +269,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | norm原/修正probe结束；不扩展无关probe。 |
-| D2 细节反复重试 | CLEAR | 同输入norm一次修正即通过；CPU29项也通过。 |
-| D3 支线问题修补 | CLEAR | norm和backward归属均影响完整compute验收。 |
-| D4 可并行任务停滞 | CLEAR | CPU检查与两卡norm并行；无额外agent授权。 |
-| D5 超范围镀金 | CLEAR | 未新增模型、阈值或接口。 |
-| D6 分析空转 | CLEAR | action98形成实际修正数值证据。 |
-| D7 路线违背 | CLEAR | 保留原结果、fixed target和B-before-A。 |
+| D1 工具打磨 | CLEAR | norm原/修正probe结束；不扩展无关probe。
+| D2 细节反复重试 | CLEAR | 同输入norm一次修正即通过；CPU29项也通过。
+| D3 支线问题修补 | CLEAR | norm和backward归属均影响完整compute验收。
+| D4 可并行任务停滞 | CLEAR | CPU检查与两卡norm并行；无额外agent授权。
+| D5 超范围镀金 | CLEAR | 未新增模型、阈值或接口。
+| D6 分析空转 | CLEAR | action98形成实际修正数值证据。
+| D7 路线违背 | CLEAR | 保留原结果、fixed target和B-before-A。
 
 **文档检查：** S5 progress.md Current State曾保留早期fit作业和P4未启动状态，已按实际jobs/commits修正；S1/S2/S3/S4/S6未见缺陷。
 **归因：** 无。
@@ -314,14 +315,14 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 基线与独立worktree固定。 |
-| P2 | PASS | Q1–Q6与B protocol已授权。 |
-| P3 | TODO | 四rank完整活动归属通过；native状态和正式窗口未验收。 |
-| P4 | TODO | local finalization/engine/scopes已验证；simulator75项通过，metadata GPU待验证。 |
-| P5a | PASS | fixed target API和依赖mapping已完成。 |
-| P5b | TODO | 尚未迁移production integration。 |
-| P6B/P6A | TODO | 小模型/overlap/full功能和后续A未完成。 |
-| P7 | TODO | experience skill与English archive待实际迁移证据。 |
+| P1 | PASS | 基线与独立worktree固定。
+| P2 | PASS | Q1–Q6与B protocol已授权。
+| P3 | TODO | 四rank完整活动归属通过；native状态和正式窗口未验收。
+| P4 | TODO | local finalization/engine/scopes已验证；simulator75项通过，metadata GPU待验证。
+| P5a | PASS | fixed target API和依赖mapping已完成。
+| P5b | TODO | 尚未迁移production integration。
+| P6B/P6A | TODO | 小模型/overlap/full功能和后续A未完成。
+| P7 | TODO | experience skill与English archive待实际迁移证据。
 
 ## 2. 偏离检测
 
@@ -330,13 +331,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | attribution已完成；新对照仅解决同模式event/gap因果证据。 |
-| D2 细节反复重试 | CLEAR | 新红测试分别识别simulator丢失和metadata未发出，一次原因修复。 |
-| D3 支线问题修补 | CLEAR | 改动均影响compute/step验收。 |
-| D4 可并行任务停滞 | CLEAR | simulator CPU与现有GPU结果分析并行；production capture source冲突暂时冻结。 |
-| D5 超范围镀金 | CLEAR | 无新增模型、阈值、schema、registry或额外GPU授权。 |
-| D6 分析空转 | CLEAR | 四rank完整归属与数值结果落档，形成simulator修正。 |
-| D7 路线违背 | CLEAR | B≤8H800、fixed target、原始证据保留。 |
+| D1 工具打磨 | CLEAR | attribution已完成；新对照仅解决同模式event/gap因果证据。
+| D2 细节反复重试 | CLEAR | 新红测试分别识别simulator丢失和metadata未发出，一次原因修复。
+| D3 支线问题修补 | CLEAR | 改动均影响compute/step验收。
+| D4 可并行任务停滞 | CLEAR | simulator CPU与现有GPU结果分析并行；production capture source冲突暂时冻结。
+| D5 超范围镀金 | CLEAR | 无新增模型、阈值、schema、registry或额外GPU授权。
+| D6 分析空转 | CLEAR | 四rank完整归属与数值结果落档，形成simulator修正。
+| D7 路线违背 | CLEAR | B≤8H800、fixed target、原始证据保留。
 
 **文档检查：** S1–S6均未发现明显缺陷；过期作业状态已按action113收回结果更新。
 **归因：** 无。
@@ -372,15 +373,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原实现与独立worktree已固定。 |
-| P2 | PASS | Q1–Q6和B protocol已有明确授权。 |
-| P3 | TODO | 完整measured归属和timer原因已有证据；native完整状态及正式窗口未验收。 |
-| P4 | TODO | Active conversion/compute preservation已验证；Qwen/overlap及matched native修正仍待验证。 |
-| P5a | PASS | 固定target API及环境映射已有证据。 |
-| P5b | TODO | target kernels通过；production集成迁移未完成。 |
-| P6B | TODO | old/new正式矩阵和full fake待完成。 |
-| P6A | TODO | B后再确定资源，不提前分配。 |
-| P7 | TODO | 迁移经验skill和English completion archive待实测经验。 |
+| P1 | PASS | 原实现与独立worktree已固定。
+| P2 | PASS | Q1–Q6和B protocol已有明确授权。
+| P3 | TODO | 完整measured归属和timer原因已有证据；native完整状态及正式窗口未验收。
+| P4 | TODO | Active conversion/compute preservation已验证；Qwen/overlap及matched native修正仍待验证。
+| P5a | PASS | 固定target API及环境映射已有证据。
+| P5b | TODO | target kernels通过；production集成迁移未完成。
+| P6B | TODO | old/new正式矩阵和full fake待完成。
+| P6A | TODO | B后再确定资源，不提前分配。
+| P7 | TODO | 迁移经验skill和English completion archive待实测经验。
 
 ## 2. 偏离检测
 
@@ -389,13 +390,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 转换是使GPU active进入现有simulator的必要步骤；四rank已验证，停止扩展无关解析。 |
-| D2 细节反复重试 | CLEAR | 红测试分别定位字段遗漏、混入其他step、rounding和parent duplicate；每次结果缩小原因。 |
-| D3 支线问题修补 | CLEAR | precision和parent成本直接影响实际compute保留。 |
-| D4 可并行任务停滞 | CLEAR | 无agent授权；source迁移按真实P3/P4依赖等待，资源未扩大。 |
-| D5 超范围镀金 | CLEAR | 使用现有字段/操作/输入；未增加模型或降低阈值。 |
-| D6 分析空转 | CLEAR | 本窗口交付了可执行转换及四rank实际timeline证据。 |
-| D7 路线违背 | CLEAR | 固定target、B先于A、原始证据和GPU≤8约束均保持。 |
+| D1 工具打磨 | CLEAR | 转换是使GPU active进入现有simulator的必要步骤；四rank已验证，停止扩展无关解析。
+| D2 细节反复重试 | CLEAR | 红测试分别定位字段遗漏、混入其他step、rounding和parent duplicate；每次结果缩小原因。
+| D3 支线问题修补 | CLEAR | precision和parent成本直接影响实际compute保留。
+| D4 可并行任务停滞 | CLEAR | 无agent授权；source迁移按真实P3/P4依赖等待，资源未扩大。
+| D5 超范围镀金 | CLEAR | 使用现有字段/操作/输入；未增加模型或降低阈值。
+| D6 分析空转 | CLEAR | 本窗口交付了可执行转换及四rank实际timeline证据。
+| D7 路线违背 | CLEAR | 固定target、B先于A、原始证据和GPU≤8约束均保持。
 
 **文档检查：** S5 progress Current State仍写simulator在回归验证，已按012e06d/action123更正；S1/S2/S3/S4/S6未见明显缺陷。
 **归因：** 无。
@@ -434,15 +435,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原实现和worktree固定。 |
-| P2 | PASS | Q1–Q6/B协议已授权。 |
-| P3 | TODO | native完整状态作业排队；正式窗口待验证。 |
-| P4 | TODO | active转换和逐step完整trace片段通过CPU验证；native精度未验收。 |
-| P5a | PASS | target兼容性mapping已有证据。 |
-| P5b | TODO | production迁移待P3/P4。 |
-| P6B | TODO | 正式矩阵和full fake未完成。 |
-| P6A | TODO | B后确认资源。 |
-| P7 | TODO | 待迁移经验和A结果。 |
+| P1 | PASS | 原实现和worktree固定。
+| P2 | PASS | Q1–Q6/B协议已授权。
+| P3 | TODO | native完整状态作业排队；正式窗口待验证。
+| P4 | TODO | active转换和逐step完整trace片段通过CPU验证；native精度未验收。
+| P5a | PASS | target兼容性mapping已有证据。
+| P5b | TODO | production迁移待P3/P4。
+| P6B | TODO | 正式矩阵和full fake未完成。
+| P6A | TODO | B后确认资源。
+| P7 | TODO | 待迁移经验和A结果。
 
 ## 2. 偏离检测
 
@@ -451,13 +452,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | trace切片修复已实测漏记的通信并支持已要求的多step窗口；35项通过后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 当前原作业只读查询，不因排队重提；切片一次修复通过。 |
-| D3 支线问题修补 | CLEAR | native完整状态与trace完整性均在P3验收路径。 |
-| D4 可并行任务停滞 | CLEAR | GPU排队期间CPU切片验证并行；B资源上限保持。 |
-| D5 超范围镀金 | CLEAR | 无模型、阈值或simulator格式扩展。 |
-| D6 分析空转 | CLEAR | action126–127交付可执行切片。 |
-| D7 路线违背 | CLEAR | fixed target、B先于A和≤8GPU不变。 |
+| D1 工具打磨 | CLEAR | trace切片修复已实测漏记的通信并支持已要求的多step窗口；35项通过后停止扩展。
+| D2 细节反复重试 | CLEAR | 当前原作业只读查询，不因排队重提；切片一次修复通过。
+| D3 支线问题修补 | CLEAR | native完整状态与trace完整性均在P3验收路径。
+| D4 可并行任务停滞 | CLEAR | GPU排队期间CPU切片验证并行；B资源上限保持。
+| D5 超范围镀金 | CLEAR | 无模型、阈值或simulator格式扩展。
+| D6 分析空转 | CLEAR | action126–127交付可执行切片。
+| D7 路线违背 | CLEAR | fixed target、B先于A和≤8GPU不变。
 
 **文档检查：** S5 Current State无active job已按action125修正；S1/S2/S3/S4/S6无明显缺陷。
 **归因：** 无。
@@ -490,13 +491,13 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1/P2/P5a | PASS | 已记录的基线、授权和target mapping。 |
-| P3 | TODO | native state排队；实际operand/replay CPU已准备。 |
-| P4 | TODO | Dense转换和状态修正待matched GPU验证。 |
-| P5b | TODO | 等待P3/P4完成。 |
-| P6B | TODO | 正式矩阵/full fake待完成。 |
-| P6A | TODO | B后确认资源。 |
-| P7 | TODO | 待实测迁移经验和A证据。 |
+| P1/P2/P5a | PASS | 已记录的基线、授权和target mapping。
+| P3 | TODO | native state排队；实际operand/replay CPU已准备。
+| P4 | TODO | Dense转换和状态修正待matched GPU验证。
+| P5b | TODO | 等待P3/P4完成。
+| P6B | TODO | 正式矩阵/full fake待完成。
+| P6A | TODO | B后确认资源。
+| P7 | TODO | 待实测迁移经验和A证据。
 
 ## 2. 偏离检测
 
@@ -505,13 +506,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | native post-reduction输出缺少实际远端输入；此次capture/replay是验证完整状态的必要最小实验，未扩展Qwen/overlap。 |
-| D2 细节反复重试 | CLEAR | 原作业保持排队，无重复提交；新实验验证不同的operand/state边界。 |
-| D3 支线问题修补 | CLEAR | 完整状态属于P3/P4，不修无关module。 |
-| D4 可并行任务停滞 | CLEAR | CPU准备与当前GPU排队并行，源文件未改动原作业路径。 |
-| D5 超范围镀金 | CLEAR | 无production接口或format扩展，严格限制Dense2成员group。 |
-| D6 分析空转 | CLEAR | 可运行实验及50CPU检查已准备。 |
-| D7 路线违背 | CLEAR | fixed target、B先于A、8GPU总上限保持。 |
+| D1 工具打磨 | CLEAR | native post-reduction输出缺少实际远端输入；此次capture/replay是验证完整状态的必要最小实验，未扩展Qwen/overlap。
+| D2 细节反复重试 | CLEAR | 原作业保持排队，无重复提交；新实验验证不同的operand/state边界。
+| D3 支线问题修补 | CLEAR | 完整状态属于P3/P4，不修无关module。
+| D4 可并行任务停滞 | CLEAR | CPU准备与当前GPU排队并行，源文件未改动原作业路径。
+| D5 超范围镀金 | CLEAR | 无production接口或format扩展，严格限制Dense2成员group。
+| D6 分析空转 | CLEAR | 可运行实验及50CPU检查已准备。
+| D7 路线违背 | CLEAR | fixed target、B先于A、8GPU总上限保持。
 
 **文档检查：** S1–S6无明显缺陷；当前GPU仍以实际状态记录。
 **归因：** 无。
@@ -565,15 +566,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 基线/worktree已固定。 |
-| P2 | PASS | Q1–Q6/B协议已记录。 |
-| P3 | TODO | Dense8/8完整状态合格；native正式窗口已运行，compute归因/扰动待分析。 |
-| P4 | TODO | 已验证状态修正；正式timing矩阵待验收。 |
-| P5a | PASS | target兼容性mapping完成。 |
-| P5b | TODO | 等待P3/P4。 |
-| P6B | TODO | 正式矩阵/full fake待完成。 |
-| P6A | TODO | B后确认资源。 |
-| P7 | TODO | 待实测迁移经验/A证据。 |
+| P1 | PASS | 基线/worktree已固定。
+| P2 | PASS | Q1–Q6/B协议已记录。
+| P3 | TODO | Dense8/8完整状态合格；native正式窗口已运行，compute归因/扰动待分析。
+| P4 | TODO | 已验证状态修正；正式timing矩阵待验收。
+| P5a | PASS | target兼容性mapping完成。
+| P5b | TODO | 等待P3/P4。
+| P6B | TODO | 正式矩阵/full fake待完成。
+| P6A | TODO | B后确认资源。
+| P7 | TODO | 待实测迁移经验/A证据。
 
 ## 2. 偏离检测
 
@@ -582,13 +583,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 最小export/summary入口复用已完成的oracle；CPU验证后转向真实报告。 |
-| D2 细节反复重试 | CLEAR | strict达到8/8 exact；native既有launcher成功进入正式窗口，无重复submission。 |
-| D3 支线问题修补 | CLEAR | state/nsysexport均在P3/P4验收路径。 |
-| D4 可并行任务停滞 | CLEAR | GPU native与CPU归因准备并行；分析任务等待测量结束以免CPU干扰。 |
-| D5 超范围镀金 | CLEAR | 只处理既有Dense测量，不新增接口/format或模型。 |
-| D6 分析空转 | CLEAR | 实际state milestone完成并获得前两次正式native medians。 |
-| D7 路线违背 | CLEAR | fixed target/B先于A/≤8GPU/阈值保持；大扰动不标PASS。 |
+| D1 工具打磨 | CLEAR | 最小export/summary入口复用已完成的oracle；CPU验证后转向真实报告。
+| D2 细节反复重试 | CLEAR | strict达到8/8 exact；native既有launcher成功进入正式窗口，无重复submission。
+| D3 支线问题修补 | CLEAR | state/nsysexport均在P3/P4验收路径。
+| D4 可并行任务停滞 | CLEAR | GPU native与CPU归因准备并行；分析任务等待测量结束以免CPU干扰。
+| D5 超范围镀金 | CLEAR | 只处理既有Dense测量，不新增接口/format或模型。
+| D6 分析空转 | CLEAR | 实际state milestone完成并获得前两次正式native medians。
+| D7 路线违背 | CLEAR | fixed target/B先于A/≤8GPU/阈值保持；大扰动不标PASS。
 
 **文档检查：** S5的rank3 pending和native未提交文本已由实际完成/提交证据修正；S1/S2/S3/S4/S6无明显缺陷。
 **归因：** 无。
@@ -624,15 +625,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原基线与独立worktree固定。 |
-| P2 | PASS | Q1–Q6/B协议已授权。 |
-| P3 | TODO | 全rank两step state exact；正式native step完成，compute未分类。 |
-| P4 | TODO | fake正式准备3ce8b12已验证；matched timing尚未运行。 |
-| P5a | PASS | 固定target compatibility mapping完成。 |
-| P5b | TODO | production迁移等待P3/P4证据。 |
-| P6B | TODO | Qwen/overlap/full fake与迁移验收未完成。 |
-| P6A | TODO | B后确认资源。 |
-| P7 | TODO | 迁移经验skill和完成archive待实测经验。 |
+| P1 | PASS | 原基线与独立worktree固定。
+| P2 | PASS | Q1–Q6/B协议已授权。
+| P3 | TODO | 全rank两step state exact；正式native step完成，compute未分类。
+| P4 | TODO | fake正式准备3ce8b12已验证；matched timing尚未运行。
+| P5a | PASS | 固定target compatibility mapping完成。
+| P5b | TODO | production迁移等待P3/P4证据。
+| P6B | TODO | Qwen/overlap/full fake与迁移验收未完成。
+| P6A | TODO | B后确认资源。
+| P7 | TODO | 迁移经验skill和完成archive待实测经验。
 
 ## 2. 偏离检测
 
@@ -641,13 +642,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 现有replay/capture扩展只支持已接受5/10/3；19项通过后转向真实artifact。 |
-| D2 细节反复重试 | CLEAR | sampler原因通过实际类验证；input capture是匹配正式window，未重复提交。 |
-| D3 支线问题修补 | CLEAR | unknown CUDA活动和完整输入直接影响compute验收。 |
-| D4 可并行任务停滞 | CLEAR | native4GPU capture与CPU fake验证/云分析并行；production source按真实运行冲突冻结。 |
-| D5 超范围镀金 | CLEAR | 模型、阈值、GPU上限和接口未扩大。 |
-| D6 分析空转 | CLEAR | 正式native参考已交付；fake准备可运行，native分析给出不合格结果。 |
-| D7 路线违背 | CLEAR | fixed target、B先于A、≤8GPU和原始证据保持。 |
+| D1 工具打磨 | CLEAR | 现有replay/capture扩展只支持已接受5/10/3；19项通过后转向真实artifact。
+| D2 细节反复重试 | CLEAR | sampler原因通过实际类验证；input capture是匹配正式window，未重复提交。
+| D3 支线问题修补 | CLEAR | unknown CUDA活动和完整输入直接影响compute验收。
+| D4 可并行任务停滞 | CLEAR | native4GPU capture与CPU fake验证/云分析并行；production source按真实运行冲突冻结。
+| D5 超范围镀金 | CLEAR | 模型、阈值、GPU上限和接口未扩大。
+| D6 分析空转 | CLEAR | 正式native参考已交付；fake准备可运行，native分析给出不合格结果。
+| D7 路线违背 | CLEAR | fixed target、B先于A、≤8GPU和原始证据保持。
 
 **文档检查：** S5 progress旧状态已按action138/139更新；S1/S2/S3/S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -685,13 +686,13 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1/P2/P5a | PASS | 已记录的baseline、授权和固定target mapping。 |
-| P3 | TODO | Native正式参考完成；unknown/comm错误已定位，当前inputs完成5/15steps/rank。 |
-| P4 | TODO | fake准备3ce8b12、native observer96ab0c0已提交；scope patch临时副本6/6，GPU效果待验证。 |
-| P5b | TODO | 真实P3/P4验收仍未完成。 |
-| P6B | TODO | Qwen/overlap/full fake和迁移未验收。 |
-| P6A | TODO | B后确定资源。 |
-| P7 | TODO | 待实际迁移和A证据形成skills/archive。 |
+| P1/P2/P5a | PASS | 已记录的baseline、授权和固定target mapping。
+| P3 | TODO | Native正式参考完成；unknown/comm错误已定位，当前inputs完成5/15steps/rank。
+| P4 | TODO | fake准备3ce8b12、native observer96ab0c0已提交；scope patch临时副本6/6，GPU效果待验证。
+| P5b | TODO | 真实P3/P4验收仍未完成。
+| P6B | TODO | Qwen/overlap/full fake和迁移未验收。
+| P6A | TODO | B后确定资源。
+| P7 | TODO | 待实际迁移和A证据形成skills/archive。
 
 ## 2. 偏离检测
 
@@ -700,13 +701,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | source/body拒绝检查对应三个实测缺陷；接续launcher只执行已决定的依赖顺序，验证后转向GPU。 |
-| D2 细节反复重试 | CLEAR | 无GPU重提；132kernel查询超时后改成一次范围读取，得到main4/worker128的真实原因分解。 |
-| D3 支线问题修补 | CLEAR | 每个修正直接解决P3完整compute或comm归属。 |
-| D4 可并行任务停滞 | CLEAR | nativeinput4GPU与CPUscope验证/接续准备并行；新GPU测量等待host释放，Qwen8GPU受B上限约束。 |
-| D5 超范围镀金 | CLEAR | 没有新模型、阈值、接口、schema、额外GPU授权。 |
-| D6 分析空转 | CLEAR | 实测scope证据产生3源码最小补丁与6项通过的临时副本；随后真实测量已具备执行路径。 |
-| D7 路线违背 | CLEAR | B先于A/fixed target/≤8GPU/原始证据/运行source冻结均保持。 |
+| D1 工具打磨 | CLEAR | source/body拒绝检查对应三个实测缺陷；接续launcher只执行已决定的依赖顺序，验证后转向GPU。
+| D2 细节反复重试 | CLEAR | 无GPU重提；132kernel查询超时后改成一次范围读取，得到main4/worker128的真实原因分解。
+| D3 支线问题修补 | CLEAR | 每个修正直接解决P3完整compute或comm归属。
+| D4 可并行任务停滞 | CLEAR | nativeinput4GPU与CPUscope验证/接续准备并行；新GPU测量等待host释放，Qwen8GPU受B上限约束。
+| D5 超范围镀金 | CLEAR | 没有新模型、阈值、接口、schema、额外GPU授权。
+| D6 分析空转 | CLEAR | 实测scope证据产生3源码最小补丁与6项通过的临时副本；随后真实测量已具备执行路径。
+| D7 路线违背 | CLEAR | B先于A/fixed target/≤8GPU/原始证据/运行source冻结均保持。
 
 **文档检查：** S1–S6均未发现明显缺陷；原始compute不合格和input进度已明确记录。
 **归因：** 无。
@@ -739,15 +740,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline/source与worktree已记录。 |
-| P2 | PASS | Q1–Q6和执行授权已记录。 |
-| P3 | TODO | Native step参考已完成；inputs仍Running，正式fake/native compute未配对。 |
-| P4 | TODO | Scope补丁仍待inputs释放后验证；不能称为已证实的F/B timer优化。 |
-| P5a | PASS | 固定target兼容性mapping已完成。 |
-| P5b | TODO | 等P3/P4测量结论。 |
-| P6B | TODO | Qwen/overlap与迁移/full fake未验收。 |
-| P6A | TODO | B后确定资源并测量。 |
-| P7 | TODO | 等实际迁移经验与A证据。 |
+| P1 | PASS | Baseline/source与worktree已记录。
+| P2 | PASS | Q1–Q6和执行授权已记录。
+| P3 | TODO | Native step参考已完成；inputs仍Running，正式fake/native compute未配对。
+| P4 | TODO | Scope补丁仍待inputs释放后验证；不能称为已证实的F/B timer优化。
+| P5a | PASS | 固定target兼容性mapping已完成。
+| P5b | TODO | 等P3/P4测量结论。
+| P6B | TODO | Qwen/overlap与迁移/full fake未验收。
+| P6A | TODO | B后确定资源并测量。
+| P7 | TODO | 等实际迁移经验与A证据。
 
 ## 2. 偏离检测
 
@@ -756,13 +757,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只解释现有分析器、纠正误导标签；未扩展harness。 |
-| D2 细节反复重试 | CLEAR | 既有launcher存活，一次personal精确状态核查；未重提GPU。 |
-| D3 支线问题修补 | CLEAR | 最新用户明确请求澄清F/B与分类的关系。 |
-| D4 可并行任务停滞 | CLEAR | Native inputs占4GPU；后续测量按host资源约束串行，CPUscope准备已完成。 |
-| D5 超范围镀金 | CLEAR | 未改变coarse ops、阈值、资源、source target或schema。 |
-| D6 分析空转 | CLEAR | 澄清给出具体结论与记录修正，自动接续继续等待已运行的inputs。 |
-| D7 路线违背 | CLEAR | 保持B先于A、固定target、最多8GPU和source冻结。 |
+| D1 工具打磨 | CLEAR | 只解释现有分析器、纠正误导标签；未扩展harness。
+| D2 细节反复重试 | CLEAR | 既有launcher存活，一次personal精确状态核查；未重提GPU。
+| D3 支线问题修补 | CLEAR | 最新用户明确请求澄清F/B与分类的关系。
+| D4 可并行任务停滞 | CLEAR | Native inputs占4GPU；后续测量按host资源约束串行，CPUscope准备已完成。
+| D5 超范围镀金 | CLEAR | 未改变coarse ops、阈值、资源、source target或schema。
+| D6 分析空转 | CLEAR | 澄清给出具体结论与记录修正，自动接续继续等待已运行的inputs。
+| D7 路线违背 | CLEAR | 保持B先于A、固定target、最多8GPU和source冻结。
 
 **文档检查：** S1–S6均未发现影响scope/acceptance的缺陷；报告诊断差值的措辞已澄清，未更改标准。
 **归因：** 无。
@@ -796,15 +797,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline和worktree已记录。 |
-| P2 | PASS | 用户确认澄清后继续；Q1–Q6保持。 |
-| P3 | TODO | Native inputs60/240已合格；重测已创建，正式fake与compute对比待执行。 |
-| P4 | TODO | Scope correction20e4ffe已提交/70CPU通过；GPU验证待完成。 |
-| P5a | PASS | 固定target mapping已完成。 |
-| P5b | TODO | 待P3/P4。 |
-| P6B | TODO | Qwen/overlap、迁移、full fake未验收。 |
-| P6A | TODO | B后确定资源。 |
-| P7 | TODO | 等实际迁移和A经验。 |
+| P1 | PASS | Baseline和worktree已记录。
+| P2 | PASS | 用户确认澄清后继续；Q1–Q6保持。
+| P3 | TODO | Native inputs60/240已合格；重测已创建，正式fake与compute对比待执行。
+| P4 | TODO | Scope correction20e4ffe已提交/70CPU通过；GPU验证待完成。
+| P5a | PASS | 固定target mapping已完成。
+| P5b | TODO | 待P3/P4。
+| P6B | TODO | Qwen/overlap、迁移、full fake未验收。
+| P6A | TODO | B后确定资源。
+| P7 | TODO | 等实际迁移和A经验。
 
 ## 2. 偏离检测
 
@@ -813,13 +814,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 新汇总仅补齐即将到达的正式报告配对；44检查后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 无GPU重提；单次错误test路径已纠正，实际检查通过。 |
-| D3 支线问题修补 | CLEAR | 全部工作服务完整输入、compute对比与RCA。 |
-| D4 可并行任务停滞 | CLEAR | Native输入/重测与CPU汇总准备并行；Qwen8GPU与当前4GPU受总上限约束。 |
-| D5 超范围镀金 | CLEAR | 没有新schema、模型、阈值或资源。 |
-| D6 分析空转 | CLEAR | Inputs实际完成并触发已决定重测；比较计算已有可执行入口。 |
-| D7 路线违背 | CLEAR | B先于A、固定target、最多8GPU与粗粒度op保持。 |
+| D1 工具打磨 | CLEAR | 新汇总仅补齐即将到达的正式报告配对；44检查后停止扩展。
+| D2 细节反复重试 | CLEAR | 无GPU重提；单次错误test路径已纠正，实际检查通过。
+| D3 支线问题修补 | CLEAR | 全部工作服务完整输入、compute对比与RCA。
+| D4 可并行任务停滞 | CLEAR | Native输入/重测与CPU汇总准备并行；Qwen8GPU与当前4GPU受总上限约束。
+| D5 超范围镀金 | CLEAR | 没有新schema、模型、阈值或资源。
+| D6 分析空转 | CLEAR | Inputs实际完成并触发已决定重测；比较计算已有可执行入口。
+| D7 路线违背 | CLEAR | B先于A、固定target、最多8GPU与粗粒度op保持。
 
 **文档检查：** S1–S6均未发现影响当前路线的缺陷。
 **归因：** 无。
@@ -850,15 +851,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline与worktree已记录。 |
-| P2 | PASS | 用户确认继续，已定资源与阈值保持。 |
-| P3 | TODO | Inputs60/240完成；新native首步失败，正式比较未完成。 |
-| P4 | TODO | 初始化顺序修复62项CPU通过，GPU效果待验证。 |
-| P5a | PASS | 固定target mapping完成。 |
-| P5b | TODO | 依赖P3/P4证据。 |
-| P6B | TODO | Qwen/overlap、迁移和full fake待验收。 |
-| P6A | TODO | B后确定资源。 |
-| P7 | TODO | 等真实迁移与A经验。 |
+| P1 | PASS | Baseline与worktree已记录。
+| P2 | PASS | 用户确认继续，已定资源与阈值保持。
+| P3 | TODO | Inputs60/240完成；新native首步失败，正式比较未完成。
+| P4 | TODO | 初始化顺序修复62项CPU通过，GPU效果待验证。
+| P5a | PASS | 固定target mapping完成。
+| P5b | TODO | 依赖P3/P4证据。
+| P6B | TODO | Qwen/overlap、迁移和full fake待验收。
+| P6A | TODO | B后确定资源。
+| P7 | TODO | 等真实迁移与A经验。
 
 ## 2. 偏离检测
 
@@ -867,13 +868,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 初始化测试复现真实首步故障；修复验证后立即转向恢复GPU。 |
-| D2 细节反复重试 | CLEAR | 首次GPU暴露新初始化顺序原因，fixture红绿验证而非改参数盲重跑。 |
-| D3 支线问题修补 | CLEAR | 故障直接阻塞native参考。 |
-| D4 可并行任务停滞 | CLEAR | Qwen8GPU与native4GPU共享B上限；先完成已有Dense配对。 |
-| D5 超范围镀金 | CLEAR | 一行观测修复与对应回归，无新增模型/接口/阈值。 |
-| D6 分析空转 | CLEAR | RCA产生可复现修复，恢复命令已通过dry-run。 |
-| D7 路线违背 | CLEAR | 保持固定target、B先于A、粗粒度op与资源限制。 |
+| D1 工具打磨 | CLEAR | 初始化测试复现真实首步故障；修复验证后立即转向恢复GPU。
+| D2 细节反复重试 | CLEAR | 首次GPU暴露新初始化顺序原因，fixture红绿验证而非改参数盲重跑。
+| D3 支线问题修补 | CLEAR | 故障直接阻塞native参考。
+| D4 可并行任务停滞 | CLEAR | Qwen8GPU与native4GPU共享B上限；先完成已有Dense配对。
+| D5 超范围镀金 | CLEAR | 一行观测修复与对应回归，无新增模型/接口/阈值。
+| D6 分析空转 | CLEAR | RCA产生可复现修复，恢复命令已通过dry-run。
+| D7 路线违背 | CLEAR | 保持固定target、B先于A、粗粒度op与资源限制。
 
 **文档检查：** S1–S6均未发现影响当前路线的缺陷；action147补齐最新失败事实。
 **归因：** 无。
@@ -904,11 +905,11 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1/P2/P5a | PASS | Baseline、授权、固定target mapping完成。 |
-| P3 | TODO | Native6组完成、360rank-steps norm exact；归属分析运行中。 |
-| P4 | TODO | 启动修复GPU验证完成，正式compute误差待测。 |
-| P5b/P6B | TODO | 等正式Dense、Qwen和overlap；迁移/full fake未验收。 |
-| P6A/P7 | TODO | B后资源、全尺寸准确性和最终skill/archive仍未完成。 |
+| P1/P2/P5a | PASS | Baseline、授权、固定target mapping完成。
+| P3 | TODO | Native6组完成、360rank-steps norm exact；归属分析运行中。
+| P4 | TODO | 启动修复GPU验证完成，正式compute误差待测。
+| P5b/P6B | TODO | 等正式Dense、Qwen和overlap；迁移/full fake未验收。
+| P6A/P7 | TODO | B后资源、全尺寸准确性和最终skill/archive仍未完成。
 
 ## 2. 偏离检测
 
@@ -917,13 +918,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Native运行期间接通下一步必需的真实simulator；一次真实4rank检查后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 两个调用配置报错各由代码定义直接解决，未盲改参数或重提GPU。 |
-| D3 支线问题修补 | CLEAR | Simulator step是明确验收项。 |
-| D4 可并行任务停滞 | CLEAR | GPU native与CPU simulator验证并行；后续native分析已接续。 |
-| D5 超范围镀金 | CLEAR | 未改变模型、backend公式、核心接口或阈值。 |
-| D6 分析空转 | CLEAR | Native6组实测完成、simulation真实timeline已产生。 |
-| D7 路线违背 | CLEAR | B限制、粗粒度op和原始数据保留。 |
+| D1 工具打磨 | CLEAR | Native运行期间接通下一步必需的真实simulator；一次真实4rank检查后停止扩展。
+| D2 细节反复重试 | CLEAR | 两个调用配置报错各由代码定义直接解决，未盲改参数或重提GPU。
+| D3 支线问题修补 | CLEAR | Simulator step是明确验收项。
+| D4 可并行任务停滞 | CLEAR | GPU native与CPU simulator验证并行；后续native分析已接续。
+| D5 超范围镀金 | CLEAR | 未改变模型、backend公式、核心接口或阈值。
+| D6 分析空转 | CLEAR | Native6组实测完成、simulation真实timeline已产生。
+| D7 路线违背 | CLEAR | B限制、粗粒度op和原始数据保留。
 
 **文档检查：** S1–S6均未发现影响路线的缺陷。
 **归因：** 无。
@@ -959,15 +960,15 @@
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline和独立worktree已记录。 |
-| P2 | PASS | 已接受的版本、范围、资源及阈值未改变。 |
-| P3 | TODO | Native归属已完整；正式fake已提交。 |
-| P4 | TODO | 已修复项有证据；正式误差仍待比较。 |
-| P5a | PASS | 固定目标mapping/runtime已有验证。 |
-| P5b | TODO | 等old版本测量/RCA完成。 |
-| P6B | TODO | Qwen、overlap和fullfake未验收。 |
-| P6A | TODO | B后确定资源并验证全尺寸。 |
-| P7 | TODO | 迁移经验skill与最终archive未完成。 |
+| P1 | PASS | Baseline和独立worktree已记录。
+| P2 | PASS | 已接受的版本、范围、资源及阈值未改变。
+| P3 | TODO | Native归属已完整；正式fake已提交。
+| P4 | TODO | 已修复项有证据；正式误差仍待比较。
+| P5a | PASS | 固定目标mapping/runtime已有验证。
+| P5b | TODO | 等old版本测量/RCA完成。
+| P6B | TODO | Qwen、overlap和fullfake未验收。
+| P6A | TODO | B后确定资源并验证全尺寸。
+| P7 | TODO | 迁移经验skill与最终archive未完成。
 
 ## 2. 偏离检测
 
@@ -976,13 +977,13 @@
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 用户授权清理解除存储故障；恢复已有结果后直接提交fake。 |
-| D2 细节反复重试 | CLEAR | 原因有精确traceback；复用云端结果，未重复native。 |
-| D3 支线问题修补 | CLEAR | 清理由用户明确请求，并解除主线阻塞。 |
-| D4 可并行任务停滞 | CLEAR | Fake运行与CPU证据恢复并行；Qwen8GPU与fake1GPU不能同跑。 |
-| D5 超范围镀金 | CLEAR | 未改变核心接口、格式或误差阈值。 |
-| D6 分析空转 | CLEAR | 已实际清理、恢复报告并提交剩余测量。 |
-| D7 路线违背 | CLEAR | 保留B先A后、8GPU上限及原始证据。 |
+| D1 工具打磨 | CLEAR | 用户授权清理解除存储故障；恢复已有结果后直接提交fake。
+| D2 细节反复重试 | CLEAR | 原因有精确traceback；复用云端结果，未重复native。
+| D3 支线问题修补 | CLEAR | 清理由用户明确请求，并解除主线阻塞。
+| D4 可并行任务停滞 | CLEAR | Fake运行与CPU证据恢复并行；Qwen8GPU与fake1GPU不能同跑。
+| D5 超范围镀金 | CLEAR | 未改变核心接口、格式或误差阈值。
+| D6 分析空转 | CLEAR | 已实际清理、恢复报告并提交剩余测量。
+| D7 路线违背 | CLEAR | 保留B先A后、8GPU上限及原始证据。
 
 **文档检查：** S5 progress当前状态仍引用早期native Running；已更新至action155。其余S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1034,15 +1035,15 @@ Next actions at the current pause:
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | baseline与独立worktree已有记录。 |
-| P2 | PASS | 已接受的版本、资源、顺序和阈值保持。 |
-| P3 | TODO | native已合格，首个fake完整capture合格；还有47captures/24exports。 |
-| P4 | TODO | 已修复项保留证据；正式误差尚未形成。 |
-| P5a | PASS | 固定target兼容性mapping已完成。 |
-| P5b | TODO | 等旧版本测量与RCA完成。 |
-| P6B | TODO | Qwen、overlap、迁移与full fake尚未验证。 |
-| P6A | TODO | B后确定资源并测量full-model accuracy。 |
-| P7 | TODO | 待迁移实证与最终archive。 |
+| P1 | PASS | baseline与独立worktree已有记录。
+| P2 | PASS | 已接受的版本、资源、顺序和阈值保持。
+| P3 | TODO | native已合格，首个fake完整capture合格；还有47captures/24exports。
+| P4 | TODO | 已修复项保留证据；正式误差尚未形成。
+| P5a | PASS | 固定target兼容性mapping已完成。
+| P5b | TODO | 等旧版本测量与RCA完成。
+| P6B | TODO | Qwen、overlap、迁移与full fake尚未验证。
+| P6A | TODO | B后确定资源并测量full-model accuracy。
+| P7 | TODO | 待迁移实证与最终archive。
 
 ## 2. 偏离检测
 
@@ -1051,13 +1052,13 @@ Next actions at the current pause:
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | action157/160/162补齐要求的sample比较与接续；入口验证后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 复用已有native与当前fake；CPU缺包/ensurepip缺失均有具体错误和对应修复。 |
-| D3 支线问题修补 | CLEAR | Qwen命令及slowdown配对/加载均属于P3/P6B已记录的前置条件。 |
-| D4 可并行任务停滞 | CLEAR | Qwen八卡与fake一张受总八卡限制；CPU命令与配对加载检查同时完成。 |
-| D5 超范围镀金 | CLEAR | 比较器只执行已接受的三种trace输入，不新增核心接口。 |
-| D6 分析空转 | CLEAR | 比较入口与配对加载均有实际执行结果；没有将其称为accuracy通过。 |
-| D7 路线违背 | CLEAR | 保留原作业、B先A后、固定target和明确测量语义。 |
+| D1 工具打磨 | CLEAR | action157/160/162补齐要求的sample比较与接续；入口验证后停止扩展。
+| D2 细节反复重试 | CLEAR | 复用已有native与当前fake；CPU缺包/ensurepip缺失均有具体错误和对应修复。
+| D3 支线问题修补 | CLEAR | Qwen命令及slowdown配对/加载均属于P3/P6B已记录的前置条件。
+| D4 可并行任务停滞 | CLEAR | Qwen八卡与fake一张受总八卡限制；CPU命令与配对加载检查同时完成。
+| D5 超范围镀金 | CLEAR | 比较器只执行已接受的三种trace输入，不新增核心接口。
+| D6 分析空转 | CLEAR | 比较入口与配对加载均有实际执行结果；没有将其称为accuracy通过。
+| D7 路线违背 | CLEAR | 保留原作业、B先A后、固定target和明确测量语义。
 
 **文档检查：** S1–S6均未发现明显缺陷；当前状态已刷新到action165。
 **归因：** 无。
@@ -1095,15 +1096,15 @@ Next actions at this pause:
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline与独立worktree已完成。 |
-| P2 | PASS | 已接受的版本、资源、阈值和执行顺序固定。 |
-| P3 | TODO | Native合格；fake已有2/48完整capture，首个on计时已分析。 |
-| P4 | TODO | Strict replay污染已定位；F/B剩余差异待GPU activity。 |
-| P5a | PASS | 固定target兼容性mapping已完成。 |
-| P5b | TODO | 等旧版本测量/RCA后迁移。 |
-| P6B | TODO | Qwen、overlap及fullfake未验收。 |
-| P6A | TODO | B后确定资源并执行全尺寸准确性测试。 |
-| P7 | TODO | Migration skill与English archive待实证。 |
+| P1 | PASS | Baseline与独立worktree已完成。
+| P2 | PASS | 已接受的版本、资源、阈值和执行顺序固定。
+| P3 | TODO | Native合格；fake已有2/48完整capture，首个on计时已分析。
+| P4 | TODO | Strict replay污染已定位；F/B剩余差异待GPU activity。
+| P5a | PASS | 固定target兼容性mapping已完成。
+| P5b | TODO | 等旧版本测量/RCA后迁移。
+| P6B | TODO | Qwen、overlap及fullfake未验收。
+| P6A | TODO | B后确定资源并执行全尺寸准确性测试。
+| P7 | TODO | Migration skill与English archive待实证。
 
 ## 2. 偏离检测
 
@@ -1112,13 +1113,13 @@ Next actions at this pause:
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | action167复用已有函数，取得首个on分析结果。 |
-| D2 细节反复重试 | CLEAR | 原作业连续执行，未重跑已合格native或交换未经验证的修复。 |
-| D3 支线问题修补 | CLEAR | 所有分析针对compute准确性验收。 |
-| D4 可并行任务停滞 | CLEAR | Qwen8GPU与Dense1GPU受总8GPU限制；CPU分析同步推进。 |
-| D5 超范围镀金 | CLEAR | 无新功能、核心接口或数据格式变化。 |
-| D6 分析空转 | CLEAR | 新增实测on结果，定位实验replay窗口污染。 |
-| D7 路线违背 | CLEAR | 保持原作业、粗粒度操作、固定target和B先A后。 |
+| D1 工具打磨 | CLEAR | action167复用已有函数，取得首个on分析结果。
+| D2 细节反复重试 | CLEAR | 原作业连续执行，未重跑已合格native或交换未经验证的修复。
+| D3 支线问题修补 | CLEAR | 所有分析针对compute准确性验收。
+| D4 可并行任务停滞 | CLEAR | Qwen8GPU与Dense1GPU受总8GPU限制；CPU分析同步推进。
+| D5 超范围镀金 | CLEAR | 无新功能、核心接口或数据格式变化。
+| D6 分析空转 | CLEAR | 新增实测on结果，定位实验replay窗口污染。
+| D7 路线违背 | CLEAR | 保持原作业、粗粒度操作、固定target和B先A后。
 
 **文档检查：** S5：progress当前状态仍记1/48，实际已2/48；同步更新。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1150,15 +1151,15 @@ Next actions at this pause:
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 基线和主worktree已有记录。 |
-| P2 | PASS | 固定target、8GPU上限、5%/10%及B先A后保持。 |
-| P3 | TODO | 主worktree的完整矩阵运行；首个rank measured活动已匹配。 |
-| P4 | TODO | Replay排除已通过43CPU测试和H800回归；完整模型修正复测待完成。 |
-| P5a | PASS | 固定target mapping已完成。 |
-| P5b | TODO | 待旧版本测量/RCA。 |
-| P6B | TODO | Qwen、overlap和fullfake未验收。 |
-| P6A | TODO | B后确定资源并执行全尺寸验证。 |
-| P7 | TODO | Migration skill和English archive待完整实证。 |
+| P1 | PASS | 基线和主worktree已有记录。
+| P2 | PASS | 固定target、8GPU上限、5%/10%及B先A后保持。
+| P3 | TODO | 主worktree的完整矩阵运行；首个rank measured活动已匹配。
+| P4 | TODO | Replay排除已通过43CPU测试和H800回归；完整模型修正复测待完成。
+| P5a | PASS | 固定target mapping已完成。
+| P5b | TODO | 待旧版本测量/RCA。
+| P6B | TODO | Qwen、overlap和fullfake未验收。
+| P6A | TODO | B后确定资源并执行全尺寸验证。
+| P7 | TODO | Migration skill和English archive待完整实证。
 
 ## 2. 偏离检测
 
@@ -1167,13 +1168,13 @@ Next actions at this pause:
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 四个CPU回归和一次H800对照直接检验已测得的计时污染。 |
-| D2 细节反复重试 | CLEAR | 确定性测试先失败1506.75vs6.75，单次修正后通过；GPU一次通过。 |
-| D3 支线问题修补 | CLEAR | Replay污染使当前计时不能作compute输入，属于P4。 |
-| D4 可并行任务停滞 | CLEAR | 主矩阵继续运行，隔离修正同步验证；临时总占用2≤8GPU。 |
-| D5 超范围镀金 | CLEAR | 只排除已标记replay，不新增配置或trace格式。 |
-| D6 分析空转 | CLEAR | 修改已实现并有实际CPU/H800验证。 |
-| D7 路线违背 | CLEAR | P3对应原因已有原始证据；原baseline源码与作业保持。 |
+| D1 工具打磨 | CLEAR | 四个CPU回归和一次H800对照直接检验已测得的计时污染。
+| D2 细节反复重试 | CLEAR | 确定性测试先失败1506.75vs6.75，单次修正后通过；GPU一次通过。
+| D3 支线问题修补 | CLEAR | Replay污染使当前计时不能作compute输入，属于P4。
+| D4 可并行任务停滞 | CLEAR | 主矩阵继续运行，隔离修正同步验证；临时总占用2≤8GPU。
+| D5 超范围镀金 | CLEAR | 只排除已标记replay，不新增配置或trace格式。
+| D6 分析空转 | CLEAR | 修改已实现并有实际CPU/H800验证。
+| D7 路线违背 | CLEAR | P3对应原因已有原始证据；原baseline源码与作业保持。
 
 **文档检查：** S5：隔离worktree继承旧current状态；已标注隔离角色，并将完整矩阵状态归属主worktree。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1217,15 +1218,15 @@ Isolated native Qwen preparation,2026-11-13: added run_old_qwen_native_controls.
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始baseline和worktree已记录。 |
-| P2 | PASS | 固定target、8H800上限及5%/10%阈值保持。 |
-| P3 | TODO | Native Dense合格，fake8/48；Qwen TP1fit通过，TP2修正fit已提交。 |
-| P4 | TODO | replay修正完整rank0通过；fixed routing CPU11项通过，GPU待结果。 |
-| P5a | PASS | 固定target兼容性mapping已完成。 |
-| P5b | TODO | 旧版完整测量/RCA后迁移。 |
-| P6B | TODO | Qwen准确性、overlap和迁移后fullfake未验收。 |
-| P6A | TODO | B后确定资源并验证fullmodel。 |
-| P7 | TODO | Skill与English archive待迁移实证。 |
+| P1 | PASS | 原始baseline和worktree已记录。
+| P2 | PASS | 固定target、8H800上限及5%/10%阈值保持。
+| P3 | TODO | Native Dense合格，fake8/48；Qwen TP1fit通过，TP2修正fit已提交。
+| P4 | TODO | replay修正完整rank0通过；fixed routing CPU11项通过，GPU待结果。
+| P5a | PASS | 固定target兼容性mapping已完成。
+| P5b | TODO | 旧版完整测量/RCA后迁移。
+| P6B | TODO | Qwen准确性、overlap和迁移后fullfake未验收。
+| P6A | TODO | B后确定资源并验证fullmodel。
+| P7 | TODO | Skill与English archive待迁移实证。
 
 ## 2. 偏离检测
 
@@ -1234,13 +1235,13 @@ Isolated native Qwen preparation,2026-11-13: added run_old_qwen_native_controls.
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 修正回归和native runner直接用于必需的Qwen case；复用现有capture/summary。 |
-| D2 细节反复重试 | CLEAR | TP2先确定复现与三种假设，再以shape/dispatch/gradient验证一次修正。 |
-| D3 支线问题修补 | CLEAR | replay和TP2均阻塞P3/P4；没有追查无关模型。 |
-| D4 可并行任务停滞 | CLEAR | Dense正式矩阵与单卡TP2fit并行；8GPU native受总资源上限约束，CPU准备已完成。 |
-| D5 超范围镀金 | CLEAR | 没有新核心schema或迁移前扩展能力。 |
-| D6 分析空转 | CLEAR | 已取得完整Dense修正实测，TP2代码已提交并启动GPU回归。 |
-| D7 路线违背 | CLEAR | 主测量源码冻结，保持B先A后与固定target。 |
+| D1 工具打磨 | CLEAR | 修正回归和native runner直接用于必需的Qwen case；复用现有capture/summary。
+| D2 细节反复重试 | CLEAR | TP2先确定复现与三种假设，再以shape/dispatch/gradient验证一次修正。
+| D3 支线问题修补 | CLEAR | replay和TP2均阻塞P3/P4；没有追查无关模型。
+| D4 可并行任务停滞 | CLEAR | Dense正式矩阵与单卡TP2fit并行；8GPU native受总资源上限约束，CPU准备已完成。
+| D5 超范围镀金 | CLEAR | 没有新核心schema或迁移前扩展能力。
+| D6 分析空转 | CLEAR | 已取得完整Dense修正实测，TP2代码已提交并启动GPU回归。
+| D7 路线违背 | CLEAR | 主测量源码冻结，保持B先A后与固定target。
 
 **文档检查：** S5：隔离顶部仍保存早期2/48状态，已更新实际8/48和修正结果；S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1277,15 +1278,15 @@ Isolated continuation,2026-11-13: expected-failure diagnostic exp-1113-125911-17
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 已记录baseline与worktree。 |
-| P2 | PASS | 固定target、资源、阈值与顺序已确认。 |
-| P3 | TODO | Dense9/48；Qwen rank7尚未fit通过。 |
-| P4 | TODO | replay/routing修正已实测；NaN正在按假设定位。 |
-| P5a | PASS | pinned source兼容性mapping完成。 |
-| P5b | TODO | 待旧版完整测量与修正。 |
-| P6B | TODO | Qwen、overlap和迁移后fullfake待验收。 |
-| P6A | TODO | B后确定资源并验证。 |
-| P7 | TODO | skill与English archive待实证。 |
+| P1 | PASS | 已记录baseline与worktree。
+| P2 | PASS | 固定target、资源、阈值与顺序已确认。
+| P3 | TODO | Dense9/48；Qwen rank7尚未fit通过。
+| P4 | TODO | replay/routing修正已实测；NaN正在按假设定位。
+| P5a | PASS | pinned source兼容性mapping完成。
+| P5b | TODO | 待旧版完整测量与修正。
+| P6B | TODO | Qwen、overlap和迁移后fullfake待验收。
+| P6A | TODO | B后确定资源并验证。
+| P7 | TODO | skill与English archive待实证。
 
 ## 2. 偏离检测
 
@@ -1294,13 +1295,13 @@ Isolated continuation,2026-11-13: expected-failure diagnostic exp-1113-125911-17
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 一次targeted probe和实际batch/loss seam直接定位rank7阻塞。 |
-| D2 细节反复重试 | CLEAR | 先捕获首个autograd节点，再按记录的三种预测观测；尚未交换修复。 |
-| D3 支线问题修补 | CLEAR | NaN使完整Qwen步无法验证，归属P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | Dense与单GPU诊断并行；8GPU native受总8GPU约束。 |
-| D5 超范围镀金 | CLEAR | 未改变core接口、schema或验收标准。 |
-| D6 分析空转 | CLEAR | 首个NaN节点和确定性CPU红测提供新证据。 |
-| D7 路线违背 | CLEAR | 保持主源码冻结、B先A后和粗粒度compute语义。 |
+| D1 工具打磨 | CLEAR | 一次targeted probe和实际batch/loss seam直接定位rank7阻塞。
+| D2 细节反复重试 | CLEAR | 先捕获首个autograd节点，再按记录的三种预测观测；尚未交换修复。
+| D3 支线问题修补 | CLEAR | NaN使完整Qwen步无法验证，归属P3/P4。
+| D4 可并行任务停滞 | CLEAR | Dense与单GPU诊断并行；8GPU native受总8GPU约束。
+| D5 超范围镀金 | CLEAR | 未改变core接口、schema或验收标准。
+| D6 分析空转 | CLEAR | 首个NaN节点和确定性CPU红测提供新证据。
+| D7 路线违背 | CLEAR | 保持主源码冻结、B先A后和粗粒度compute语义。
 
 **文档检查：** S5：隔离Current State继承旧数据，已更新责任和实际状态。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1339,15 +1340,15 @@ Isolated P4 verified deliverable,2026-11-13: checked exp-1113-131550-154755 busi
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline与worktree已有记录。 |
-| P2 | PASS | 固定target、资源、协议和阈值已确认。 |
-| P3 | TODO | Dense10/48；Qwen rank1/rank7完整fit通过，严格身份未完成。 |
-| P4 | TODO | Replay、routing和mask已因果验证；普通CMD差异仍待解释和修正。 |
-| P5a | PASS | 固定target兼容性mapping完成。 |
-| P5b | TODO | 旧版完整测量与RCA后迁移。 |
-| P6B | TODO | Qwen准确性、overlap和fullfake待验收。 |
-| P6A | TODO | B后确定资源并验证全尺寸。 |
-| P7 | TODO | Migration skill与English archive待实证。 |
+| P1 | PASS | Baseline与worktree已有记录。
+| P2 | PASS | 固定target、资源、协议和阈值已确认。
+| P3 | TODO | Dense10/48；Qwen rank1/rank7完整fit通过，严格身份未完成。
+| P4 | TODO | Replay、routing和mask已因果验证；普通CMD差异仍待解释和修正。
+| P5a | PASS | 固定target兼容性mapping完成。
+| P5b | TODO | 旧版完整测量与RCA后迁移。
+| P6B | TODO | Qwen准确性、overlap和fullfake待验收。
+| P6A | TODO | B后确定资源并验证全尺寸。
+| P7 | TODO | Migration skill与English archive待实证。
 
 ## 2. 偏离检测
 
@@ -1356,13 +1357,13 @@ Isolated P4 verified deliverable,2026-11-13: checked exp-1113-131550-154755 busi
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 实际batch/loss seam及一次15-step回归直接验证已复现的阻塞。 |
-| D2 细节反复重试 | CLEAR | Native-main-gradient观测区分占位wgrad与真实失败，单次因果修正后通过。 |
-| D3 支线问题修补 | CLEAR | Mask使Qwen原生guard拒绝，属于P3/P4必要前置。 |
-| D4 可并行任务停滞 | CLEAR | Dense矩阵持续；8GPU native与当前1GPU冲突，CPU身份准备可继续。 |
-| D5 超范围镀金 | CLEAR | 无新增核心schema、fallback或无关功能。 |
-| D6 分析空转 | CLEAR | 原始真实失败链已转为通过的代码修正与GPU回归。 |
-| D7 路线违背 | CLEAR | 原源码冻结、粗粒度compute、固定target及B先A后保持。 |
+| D1 工具打磨 | CLEAR | 实际batch/loss seam及一次15-step回归直接验证已复现的阻塞。
+| D2 细节反复重试 | CLEAR | Native-main-gradient观测区分占位wgrad与真实失败，单次因果修正后通过。
+| D3 支线问题修补 | CLEAR | Mask使Qwen原生guard拒绝，属于P3/P4必要前置。
+| D4 可并行任务停滞 | CLEAR | Dense矩阵持续；8GPU native与当前1GPU冲突，CPU身份准备可继续。
+| D5 超范围镀金 | CLEAR | 无新增核心schema、fallback或无关功能。
+| D6 分析空转 | CLEAR | 原始真实失败链已转为通过的代码修正与GPU回归。
+| D7 路线违背 | CLEAR | 原源码冻结、粗粒度compute、固定target及B先A后保持。
 
 **文档检查：** S5：隔离Current State仍记anomaly观测运行，实际mask回归已通过；已更新。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1401,15 +1402,15 @@ P3 Qwen original all-rank observation completed,2026-11-13: exp-1113-132342-8315
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline与worktree已记录。 |
-| P2 | PASS | 固定target、8GPU、协议、阈值和顺序保持。 |
-| P3 | TODO | Dense11/48；Qwen前7rank实际audit，完整身份尚未通过。 |
-| P4 | TODO | Mask已通过15-step；TE中间工作量偏差已实测，修正待GPU验证。 |
-| P5a | PASS | Fixed-target mapping完成。 |
-| P5b | TODO | P3/P4完成后迁移。 |
-| P6B | TODO | 完整精度、overlap及fullfake待验收。 |
-| P6A | TODO | B后确定资源并验证全尺寸。 |
-| P7 | TODO | Skill与English archive待实证。 |
+| P1 | PASS | Baseline与worktree已记录。
+| P2 | PASS | 固定target、8GPU、协议、阈值和顺序保持。
+| P3 | TODO | Dense11/48；Qwen前7rank实际audit，完整身份尚未通过。
+| P4 | TODO | Mask已通过15-step；TE中间工作量偏差已实测，修正待GPU验证。
+| P5a | PASS | Fixed-target mapping完成。
+| P5b | TODO | P3/P4完成后迁移。
+| P6B | TODO | 完整精度、overlap及fullfake待验收。
+| P6A | TODO | B后确定资源并验证全尺寸。
+| P7 | TODO | Skill与English archive待实证。
 
 ## 2. 偏离检测
 
@@ -1418,13 +1419,13 @@ P3 Qwen original all-rank observation completed,2026-11-13: exp-1113-132342-8315
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 模块audit和两卡probe直接回答无法从配置推断的必需shape问题，已产出原因结论。 |
-| D2 细节反复重试 | CLEAR | Mask一次修正通过；TE按预先预测实际测得256vs128，尚无反复交换修补。 |
-| D3 支线问题修补 | CLEAR | TE中间shape不匹配阻塞P3/Qwen验收，归属P4。 |
-| D4 可并行任务停滞 | CLEAR | Dense和Qwen audit并行；TE修正另开worktree避开冻结源码，资源不超过8。 |
-| D5 超范围镀金 | CLEAR | 无新core接口、trace格式、缩放或其他模型功能。 |
-| D6 分析空转 | CLEAR | 新实测形成明确shape失败和code修正，不继续空泛检查TE版本字符串。 |
-| D7 路线违背 | CLEAR | B先A后、固定target、粗粒度compute及两个冻结源保持。 |
+| D1 工具打磨 | CLEAR | 模块audit和两卡probe直接回答无法从配置推断的必需shape问题，已产出原因结论。
+| D2 细节反复重试 | CLEAR | Mask一次修正通过；TE按预先预测实际测得256vs128，尚无反复交换修补。
+| D3 支线问题修补 | CLEAR | TE中间shape不匹配阻塞P3/Qwen验收，归属P4。
+| D4 可并行任务停滞 | CLEAR | Dense和Qwen audit并行；TE修正另开worktree避开冻结源码，资源不超过8。
+| D5 超范围镀金 | CLEAR | 无新core接口、trace格式、缩放或其他模型功能。
+| D6 分析空转 | CLEAR | 新实测形成明确shape失败和code修正，不继续空泛检查TE版本字符串。
+| D7 路线违背 | CLEAR | B先A后、固定target、粗粒度compute及两个冻结源保持。
 
 **文档检查：** S5：继承记录尚未说明第三worktree角色及合并条件；plan/currentstate已更新。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1457,15 +1458,15 @@ P4 TE boundary correction verified,2026-11-13: exp-1113-133421-277371 nativeTP2r
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline 和隔离 worktrees 已记录。 |
-| P2 | PASS | 固定 target、8 GPU、协议、阈值与 B 后 A 保持。 |
-| P3 | TODO | Dense 正式矩阵持续；Qwen 原始 audit 15/16，严格 native 身份待验证。 |
-| P4 | TODO | TE 边界修正通过；完整 F/B 与通信 metadata 正在回归，CMD gap 未完成。 |
-| P5a | PASS | Fixed-target mapping 已完成。 |
-| P5b | TODO | 原版本 RCA 后迁移。 |
-| P6B | TODO | 全矩阵精度、overlap 与 full fake 待验收。 |
-| P6A | TODO | B 后确定资源并验证全尺寸。 |
-| P7 | TODO | Experience-based skill 与 English archive 待实证。 |
+| P1 | PASS | Baseline 和隔离 worktrees 已记录。
+| P2 | PASS | 固定 target、8 GPU、协议、阈值与 B 后 A 保持。
+| P3 | TODO | Dense 正式矩阵持续；Qwen 原始 audit 15/16，严格 native 身份待验证。
+| P4 | TODO | TE 边界修正通过；完整 F/B 与通信 metadata 正在回归，CMD gap 未完成。
+| P5a | PASS | Fixed-target mapping 已完成。
+| P5b | TODO | 原版本 RCA 后迁移。
+| P6B | TODO | 全矩阵精度、overlap 与 full fake 待验收。
+| P6A | TODO | B 后确定资源并验证全尺寸。
+| P7 | TODO | Experience-based skill 与 English archive 待实证。
 
 ## 2. 偏离检测
 
@@ -1474,13 +1475,13 @@ P4 TE boundary correction verified,2026-11-13: exp-1113-133421-277371 nativeTP2r
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用已有 fit runner 和 DO_TRACE 输入，新增 probe 只回答中间工作量问题。 |
-| D2 细节反复重试 | CLEAR | TE 假设预测 256vs128，单次因果修正后 256vs256；完整回归尚无失败。 |
-| D3 支线问题修补 | CLEAR | TE 工作量偏差直接阻塞 Qwen compute 验收，归属 P4。 |
-| D4 可并行任务停滞 | CLEAR | Dense、原始 audit 和修正回归并行；8-GPU native 与当前分配冲突。 |
-| D5 超范围镀金 | CLEAR | 无 core schema、任意缩放、新 remote-value fallback 或额外模型功能。 |
-| D6 分析空转 | CLEAR | 已实测原因转为 GPU 边界通过，继续实际完整 F/B。 |
-| D7 路线违背 | CLEAR | 固定版本、粗粒度 compute、8 GPU、B 后 A 与冻结源码均保持。 |
+| D1 工具打磨 | CLEAR | 复用已有 fit runner 和 DO_TRACE 输入，新增 probe 只回答中间工作量问题。
+| D2 细节反复重试 | CLEAR | TE 假设预测 256vs128，单次因果修正后 256vs256；完整回归尚无失败。
+| D3 支线问题修补 | CLEAR | TE 工作量偏差直接阻塞 Qwen compute 验收，归属 P4。
+| D4 可并行任务停滞 | CLEAR | Dense、原始 audit 和修正回归并行；8-GPU native 与当前分配冲突。
+| D5 超范围镀金 | CLEAR | 无 core schema、任意缩放、新 remote-value fallback 或额外模型功能。
+| D6 分析空转 | CLEAR | 已实测原因转为 GPU 边界通过，继续实际完整 F/B。
+| D7 路线违背 | CLEAR | 固定版本、粗粒度 compute、8 GPU、B 后 A 与冻结源码均保持。
 
 **文档检查：** S5：Current State 仍写边界待验证，已更新为通过及新回归状态。S1–S4/S6 无明显缺陷。
 **归因：** 无。
@@ -1517,15 +1518,15 @@ P3/P4 Dense forward-gap hypothesis test,2026-11-13: existing completed rank0/rep
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline 与 worktrees 已记录。 |
-| P2 | PASS | 固定 target、协议、阈值、8 GPU 与 B 后 A 保持。 |
-| P3 | TODO | Qwen audit16/16 完成；Dense 矩阵、严格 native 身份与精度待完成。 |
-| P4 | TODO | TE 边界通过，RoPE 已定位并通过 CPU 回归；完整 GPU 回归初始化中。 |
-| P5a | PASS | Pinned-target mapping 已完成。 |
-| P5b | TODO | P3/P4 完成后迁移。 |
-| P6B | TODO | 精度、overlap 和 full fake 待验收。 |
-| P6A | TODO | B 后确定资源和全尺寸精度。 |
-| P7 | TODO | Migration skill 与 English archive 待实证。 |
+| P1 | PASS | Baseline 与 worktrees 已记录。
+| P2 | PASS | 固定 target、协议、阈值、8 GPU 与 B 后 A 保持。
+| P3 | TODO | Qwen audit16/16 完成；Dense 矩阵、严格 native 身份与精度待完成。
+| P4 | TODO | TE 边界通过，RoPE 已定位并通过 CPU 回归；完整 GPU 回归初始化中。
+| P5a | PASS | Pinned-target mapping 已完成。
+| P5b | TODO | P3/P4 完成后迁移。
+| P6B | TODO | 精度、overlap 和 full fake 待验收。
+| P6A | TODO | B 后确定资源和全尺寸精度。
+| P7 | TODO | Migration skill 与 English archive 待实证。
 
 ## 2. 偏离检测
 
@@ -1534,13 +1535,13 @@ P3/P4 Dense forward-gap hypothesis test,2026-11-13: existing completed rank0/rep
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用 fit；只读 gap query 检查已有 profile，已回答必要同步假设。 |
-| D2 细节反复重试 | CLEAR | 完整 forward 的 RoPE 异常对应实际方法4个失败检查，单次移除错误特例后通过64项。 |
-| D3 支线问题修补 | CLEAR | RoPE 阻止必需 Qwen forward；gap 直接对应用户 compute 偏差问题。 |
-| D4 可并行任务停滞 | CLEAR | Dense 与 TE 回归并行，原 audit 已归档；8-GPU native 与当前2卡总额冲突。 |
-| D5 超范围镀金 | CLEAR | 未增加 data format、core interface、任意缩放或新 remote 值替代。 |
-| D6 分析空转 | CLEAR | 两个观察形成可排除的同步解释与 RoPE 代码修正。 |
-| D7 路线违背 | CLEAR | 原始 Dense 源、阈值、固定版本和 B 后 A 都保持。 |
+| D1 工具打磨 | CLEAR | 复用 fit；只读 gap query 检查已有 profile，已回答必要同步假设。
+| D2 细节反复重试 | CLEAR | 完整 forward 的 RoPE 异常对应实际方法4个失败检查，单次移除错误特例后通过64项。
+| D3 支线问题修补 | CLEAR | RoPE 阻止必需 Qwen forward；gap 直接对应用户 compute 偏差问题。
+| D4 可并行任务停滞 | CLEAR | Dense 与 TE 回归并行，原 audit 已归档；8-GPU native 与当前2卡总额冲突。
+| D5 超范围镀金 | CLEAR | 未增加 data format、core interface、任意缩放或新 remote 值替代。
+| D6 分析空转 | CLEAR | 两个观察形成可排除的同步解释与 RoPE 代码修正。
+| D7 路线违背 | CLEAR | 原始 Dense 源、阈值、固定版本和 B 后 A 都保持。
 
 **文档检查：** S5：Current State 仍保留已结束 audit 和第一轮 TE 状态，已修正。S1–S4/S6 无明显缺陷。
 **归因：** 无。
@@ -1573,15 +1574,15 @@ P4 TE/RoPE correction verified,2026-11-13: exp-1113-134352-078567Succeeded,node0
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline 和 worktrees 已记录。 |
-| P2 | PASS | 固定 target、资源、协议和阈值保持。 |
-| P3 | TODO | Qwen 原 audit16/16 与 Dense gap 观察完成；正式矩阵和严格身份待完成。 |
-| P4 | TODO | TE/RoPE 能力回归通过，其他计时/身份原因仍待完成。 |
-| P5a | PASS | Target mapping 已完成。 |
-| P5b | TODO | P3/P4 后迁移。 |
-| P6B | TODO | 全矩阵精度、overlap 和 full fake 待验收。 |
-| P6A | TODO | B 后全尺寸精度。 |
-| P7 | TODO | Skill 和 English archive 待实证。 |
+| P1 | PASS | Baseline 和 worktrees 已记录。
+| P2 | PASS | 固定 target、资源、协议和阈值保持。
+| P3 | TODO | Qwen 原 audit16/16 与 Dense gap 观察完成；正式矩阵和严格身份待完成。
+| P4 | TODO | TE/RoPE 能力回归通过，其他计时/身份原因仍待完成。
+| P5a | PASS | Target mapping 已完成。
+| P5b | TODO | P3/P4 后迁移。
+| P6B | TODO | 全矩阵精度、overlap 和 full fake 待验收。
+| P6A | TODO | B 后全尺寸精度。
+| P7 | TODO | Skill 和 English archive 待实证。
 
 ## 2. 偏离检测
 
@@ -1590,13 +1591,13 @@ P4 TE/RoPE correction verified,2026-11-13: exp-1113-134352-078567Succeeded,node0
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 已有 runner 验证实际 F/B 和 metadata，完成后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 唯一全 forward 失败由实际 RoPE 方法复现，修正后原场景通过。 |
-| D3 支线问题修补 | CLEAR | TE/RoPE 直接阻塞所需 Qwen 工作量。 |
-| D4 可并行任务停滞 | CLEAR | Dense 持续，Qwen audit 与 TE 已完成，下一步合并已释放源码。 |
-| D5 超范围镀金 | CLEAR | 复用 mappings 和 metadata schema，保留 guard，无缩放/新 remote fallback。 |
-| D6 分析空转 | CLEAR | 当前窗口产出实际64CPU及两个rank各15步通过。 |
-| D7 路线违背 | CLEAR | 原矩阵源码、8GPU、固定版本、B 后 A 和粗粒度 compute 保持。 |
+| D1 工具打磨 | CLEAR | 已有 runner 验证实际 F/B 和 metadata，完成后停止扩展。
+| D2 细节反复重试 | CLEAR | 唯一全 forward 失败由实际 RoPE 方法复现，修正后原场景通过。
+| D3 支线问题修补 | CLEAR | TE/RoPE 直接阻塞所需 Qwen 工作量。
+| D4 可并行任务停滞 | CLEAR | Dense 持续，Qwen audit 与 TE 已完成，下一步合并已释放源码。
+| D5 超范围镀金 | CLEAR | 复用 mappings 和 metadata schema，保留 guard，无缩放/新 remote fallback。
+| D6 分析空转 | CLEAR | 当前窗口产出实际64CPU及两个rank各15步通过。
+| D7 路线违背 | CLEAR | 原矩阵源码、8GPU、固定版本、B 后 A 和粗粒度 compute 保持。
 
 **文档检查：** S5：Current State 的 GPU 初始化状态已更新为通过。S1–S4/S6 无明显缺陷。
 **归因：** 无。
@@ -1638,15 +1639,15 @@ P3 routing probe recovery,2026-11-13: FileStorecorrectedexp-1113-140529-307680su
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline及隔离worktrees已记录。 |
-| P2 | PASS | 固定target、8GPU和5%/10%保持。 |
-| P3 | TODO | Dense13/48；Qwen routing CPU复现，GPU对照运行中。 |
-| P4 | TODO | TE/RoPE已合入；routing及CMD原因待完成。 |
-| P5a | PASS | Target compatibility map完成。 |
-| P5b | TODO | 等P3/P4完成后迁移。 |
-| P6B | TODO | 精度、overlap、full fake待验收。 |
-| P6A | TODO | B之后资源及全尺寸精度。 |
-| P7 | TODO | Skill与English archive待实证。 |
+| P1 | PASS | Baseline及隔离worktrees已记录。
+| P2 | PASS | 固定target、8GPU和5%/10%保持。
+| P3 | TODO | Dense13/48；Qwen routing CPU复现，GPU对照运行中。
+| P4 | TODO | TE/RoPE已合入；routing及CMD原因待完成。
+| P5a | PASS | Target compatibility map完成。
+| P5b | TODO | 等P3/P4完成后迁移。
+| P6B | TODO | 精度、overlap、full fake待验收。
+| P6A | TODO | B之后资源及全尺寸精度。
+| P7 | TODO | Skill与English archive待实证。
 
 ## 2. 偏离检测
 
@@ -1655,13 +1656,13 @@ P3 routing probe recovery,2026-11-13: FileStorecorrectedexp-1113-140529-307680su
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Probe只比较必要routing身份；端口修正是执行该对照的最小条件。 |
-| D2 细节反复重试 | CLEAR | 一次TCPStore失败有原始异常；FileStore占用端口CPU对照通过后再运行。 |
-| D3 支线问题修补 | CLEAR | Routing决定必需expert计算行数，直接影响compute验收。 |
-| D4 可并行任务停滞 | CLEAR | Dense与2卡probe同时执行；8卡native与Dense1卡存在总额冲突。 |
-| D5 超范围镀金 | CLEAR | 未增加core接口、trace格式、缩放或模型功能。 |
-| D6 分析空转 | CLEAR | 实际CPU两处indices失败，GPU对照已提交。 |
-| D7 路线违背 | CLEAR | 两个原launcher和冻结源码保持，B先A后和固定target未改。 |
+| D1 工具打磨 | CLEAR | Probe只比较必要routing身份；端口修正是执行该对照的最小条件。
+| D2 细节反复重试 | CLEAR | 一次TCPStore失败有原始异常；FileStore占用端口CPU对照通过后再运行。
+| D3 支线问题修补 | CLEAR | Routing决定必需expert计算行数，直接影响compute验收。
+| D4 可并行任务停滞 | CLEAR | Dense与2卡probe同时执行；8卡native与Dense1卡存在总额冲突。
+| D5 超范围镀金 | CLEAR | 未增加core接口、trace格式、缩放或模型功能。
+| D6 分析空转 | CLEAR | 实际CPU两处indices失败，GPU对照已提交。
+| D7 路线违背 | CLEAR | 两个原launcher和冻结源码保持，B先A后和固定target未改。
 
 **文档检查：** S5：CurrentState原写仅Dense1卡，已更新为Dense1加routing2。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1699,15 +1700,15 @@ P4 corrected GPU verification submitted,2026-11-13: fixedtable nativeTP2/fakeTP0
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline/worktrees已记录。 |
-| P2 | PASS | 固定target、8GPU、协议及阈值保持。 |
-| P3 | TODO | Routing GPU原因确认；Dense13/48，严格native身份未完成。 |
-| P4 | TODO | Routing correction71CPU通过，两个GPU回归运行中；CMD未完成。 |
-| P5a | PASS | Target mapping已完成。 |
-| P5b | TODO | P3/P4之后迁移。 |
-| P6B | TODO | 完整精度、overlap/fullfake未验收。 |
-| P6A | TODO | B之后全尺寸精度。 |
-| P7 | TODO | 已记录verified lessons；skill/archive待迁移及A证据。 |
+| P1 | PASS | Baseline/worktrees已记录。
+| P2 | PASS | 固定target、8GPU、协议及阈值保持。
+| P3 | TODO | Routing GPU原因确认；Dense13/48，严格native身份未完成。
+| P4 | TODO | Routing correction71CPU通过，两个GPU回归运行中；CMD未完成。
+| P5a | PASS | Target mapping已完成。
+| P5b | TODO | P3/P4之后迁移。
+| P6B | TODO | 完整精度、overlap/fullfake未验收。
+| P6A | TODO | B之后全尺寸精度。
+| P7 | TODO | 已记录verified lessons；skill/archive待迁移及A证据。
 
 ## 2. 偏离检测
 
@@ -1716,13 +1717,13 @@ P4 corrected GPU verification submitted,2026-11-13: fixedtable nativeTP2/fakeTP0
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Routing脚本产出实际原因，回归直接验证修正；原报告授权清理已结束。 |
-| D2 细节反复重试 | CLEAR | 端口FileStore修正后original对照成功；两项新运行检验模型修正。 |
-| D3 支线问题修补 | CLEAR | 每个expert rank约50%row差异直接阻塞compute验收。 |
-| D4 可并行任务停滞 | CLEAR | Dense与两项回归并行；native8卡仍与总额冲突。 |
-| D5 超范围镀金 | CLEAR | 原生路径、core schema和算法不扩展；只有已测generator语义修正。 |
-| D6 分析空转 | CLEAR | weight/input/logits对照形成原因并转为71CPU通过及GPU回归。 |
-| D7 路线违背 | CLEAR | 固定source/阈值/B先A后及原Dense冻结保持。 |
+| D1 工具打磨 | CLEAR | Routing脚本产出实际原因，回归直接验证修正；原报告授权清理已结束。
+| D2 细节反复重试 | CLEAR | 端口FileStore修正后original对照成功；两项新运行检验模型修正。
+| D3 支线问题修补 | CLEAR | 每个expert rank约50%row差异直接阻塞compute验收。
+| D4 可并行任务停滞 | CLEAR | Dense与两项回归并行；native8卡仍与总额冲突。
+| D5 超范围镀金 | CLEAR | 原生路径、core schema和算法不扩展；只有已测generator语义修正。
+| D6 分析空转 | CLEAR | weight/input/logits对照形成原因并转为71CPU通过及GPU回归。
+| D7 路线违背 | CLEAR | 固定source/阈值/B先A后及原Dense冻结保持。
 
 **文档检查：** S5：CurrentState旧GPU job与总量已更新到两个新回归/4卡。S1–S4/S6未发现明显缺陷。
 **归因：** 无。
@@ -1759,15 +1760,15 @@ P3 native continuation activation,2026-11-13: prior dry-run session19852 exited0
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 固定 baseline 和隔离 worktrees 已记录。 |
-| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。 |
-| P3 | TODO | Dense14/48；native Qwen 完整身份和 timing 待完成。 |
-| P4 | TODO | Routing 的 CPU、GPU table 和完整 step 回归通过；其他计时原因待完成。 |
-| P5a | PASS | Target API、group 和 runtime 证据已记录。 |
-| P5b | TODO | 依赖 P3/P4。 |
-| P6B | TODO | 全矩阵精度、overlap 和 full fake 待验收。 |
-| P6A | TODO | B 后全尺寸 accuracy 与资源待完成。 |
-| P7 | TODO | Verified lessons 已更新；skill/archive 待迁移实证。 |
+| P1 | PASS | 固定 baseline 和隔离 worktrees 已记录。
+| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。
+| P3 | TODO | Dense14/48；native Qwen 完整身份和 timing 待完成。
+| P4 | TODO | Routing 的 CPU、GPU table 和完整 step 回归通过；其他计时原因待完成。
+| P5a | PASS | Target API、group 和 runtime 证据已记录。
+| P5b | TODO | 依赖 P3/P4。
+| P6B | TODO | 全矩阵精度、overlap 和 full fake 待验收。
+| P6A | TODO | B 后全尺寸 accuracy 与资源待完成。
+| P7 | TODO | Verified lessons 已更新；skill/archive 待迁移实证。
 
 ## 2. 偏离检测
 
@@ -1776,13 +1777,13 @@ P3 native continuation activation,2026-11-13: prior dry-run session19852 exited0
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 核对已运行 corrected 结果后结束该修正；native snapshot 只补充诊断缺失的实际 MoE 值，CPU preflight 通过后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 两个 corrected GPU 作业各一次完成，没有相同失败循环。 |
-| D3 支线问题修补 | CLEAR | Expert rows 与真实 compute 工作量直接相关。 |
-| D4 可并行任务停滞 | CLEAR | Dense 持续；native8卡与当前1卡存在真实资源冲突，接续 launcher40574 已启动。 |
-| D5 超范围镀金 | CLEAR | 只归档所需 corrected workload，并通过现有 native audit 保存实际 tensors；没有新 core 功能。 |
-| D6 分析空转 | CLEAR | 产出四组 routing identity、两 ranks15步、提交 d32f170，以及9项 actual-hook CPU checks 通过。 |
-| D7 路线违背 | CLEAR | 原 Dense source/launcher、阈值、fixed target、B先A保持。 |
+| D1 工具打磨 | CLEAR | 核对已运行 corrected 结果后结束该修正；native snapshot 只补充诊断缺失的实际 MoE 值，CPU preflight 通过后停止扩展。
+| D2 细节反复重试 | CLEAR | 两个 corrected GPU 作业各一次完成，没有相同失败循环。
+| D3 支线问题修补 | CLEAR | Expert rows 与真实 compute 工作量直接相关。
+| D4 可并行任务停滞 | CLEAR | Dense 持续；native8卡与当前1卡存在真实资源冲突，接续 launcher40574 已启动。
+| D5 超范围镀金 | CLEAR | 只归档所需 corrected workload，并通过现有 native audit 保存实际 tensors；没有新 core 功能。
+| D6 分析空转 | CLEAR | 产出四组 routing identity、两 ranks15步、提交 d32f170，以及9项 actual-hook CPU checks 通过。
+| D7 路线违背 | CLEAR | 原 Dense source/launcher、阈值、fixed target、B先A保持。
 
 **文档检查：** S5：Current State 已更新为 corrected GPU 成功、Dense14/48、native waiter 已启动。S1–S4/S6 无明显缺陷。
 **归因：** 无。
@@ -1818,15 +1819,15 @@ P3 Dense CPU-scope evidence,2026-11-13: archived the verified four-mode intersec
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline及隔离worktrees已记录。 |
-| P2 | PASS | Fixed target、B先A、8GPU与5%/10%保持。 |
-| P3 | TODO | CPU/GPU空隙证据已归档；Dense矩阵及native Qwen身份待完成。 |
-| P4 | TODO | Routing/TE修正已验证；完整计时修正仍未验收。 |
-| P5a | PASS | Target兼容性及runtime mapping已记录。 |
-| P5b | TODO | 等待P3/P4完成。 |
-| P6B | TODO | 完整精度、overlap/full fake待验证。 |
-| P6A | TODO | B后全尺寸精度及资源待完成。 |
-| P7 | TODO | Verified lessons已记录；skill/archive待迁移及A证据。 |
+| P1 | PASS | Baseline及隔离worktrees已记录。
+| P2 | PASS | Fixed target、B先A、8GPU与5%/10%保持。
+| P3 | TODO | CPU/GPU空隙证据已归档；Dense矩阵及native Qwen身份待完成。
+| P4 | TODO | Routing/TE修正已验证；完整计时修正仍未验收。
+| P5a | PASS | Target兼容性及runtime mapping已记录。
+| P5b | TODO | 等待P3/P4完成。
+| P6B | TODO | 完整精度、overlap/full fake待验证。
+| P6A | TODO | B后全尺寸精度及资源待完成。
+| P7 | TODO | Verified lessons已记录；skill/archive待迁移及A证据。
 
 ## 2. 偏离检测
 
@@ -1835,13 +1836,13 @@ P3 Dense CPU-scope evidence,2026-11-13: archived the verified four-mode intersec
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 归档已完成query并停止扩展，直接回答forward空隙原因；无新增GPU probe。 |
-| D2 细节反复重试 | CLEAR | 只有既有结果的区间/identity核验，未重试模型修正。 |
-| D3 支线问题修补 | CLEAR | Forward elapsed与active差异属于P3/P4已记录RCA。 |
-| D4 可并行任务停滞 | CLEAR | Dense继续；native8卡与Dense1卡有资源冲突，唯一接续进程保持。 |
-| D5 超范围镀金 | CLEAR | 没有新增core接口、格式或功能。 |
-| D6 分析空转 | CLEAR | 新交集证据已产出并结束该分析，不继续扩展CPU观察工具。 |
-| D7 路线违背 | CLEAR | Source冻结、fixed target、阈值及B先A保持。 |
+| D1 工具打磨 | CLEAR | 归档已完成query并停止扩展，直接回答forward空隙原因；无新增GPU probe。
+| D2 细节反复重试 | CLEAR | 只有既有结果的区间/identity核验，未重试模型修正。
+| D3 支线问题修补 | CLEAR | Forward elapsed与active差异属于P3/P4已记录RCA。
+| D4 可并行任务停滞 | CLEAR | Dense继续；native8卡与Dense1卡有资源冲突，唯一接续进程保持。
+| D5 超范围镀金 | CLEAR | 没有新增core接口、格式或功能。
+| D6 分析空转 | CLEAR | 新交集证据已产出并结束该分析，不继续扩展CPU观察工具。
+| D7 路线违背 | CLEAR | Source冻结、fixed target、阈值及B先A保持。
 
 **文档检查：** S1–S6均未发现明显缺陷。
 **归因：** 无。
@@ -1872,15 +1873,15 @@ P3 Qwen values and backward prerequisite,2026-11-13: observed actual corrected f
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline/worktrees已记录。 |
-| P2 | PASS | Scope、fixed target、8GPU、5%/10%与B先A保持。 |
-| P3 | TODO | Fake全零expert证据已确认；Dense及native实际值待完成。 |
-| P4 | TODO | Routing/TE修正已验证，native值匹配和完整timing尚未验收。 |
-| P5a | PASS | Target兼容性及runtime已记录。 |
-| P5b | TODO | 依赖P3/P4完成。 |
-| P6B | TODO | 全矩阵精度、overlap/full fake待完成。 |
-| P6A | TODO | B之后资源及全尺寸精度待完成。 |
-| P7 | TODO | Verified lessons已有；最终skill/archive待实证。 |
+| P1 | PASS | Baseline/worktrees已记录。
+| P2 | PASS | Scope、fixed target、8GPU、5%/10%与B先A保持。
+| P3 | TODO | Fake全零expert证据已确认；Dense及native实际值待完成。
+| P4 | TODO | Routing/TE修正已验证，native值匹配和完整timing尚未验收。
+| P5a | PASS | Target兼容性及runtime已记录。
+| P5b | TODO | 依赖P3/P4完成。
+| P6B | TODO | 全矩阵精度、overlap/full fake待完成。
+| P6A | TODO | B之后资源及全尺寸精度待完成。
+| P7 | TODO | Verified lessons已有；最终skill/archive待实证。
 
 ## 2. 偏离检测
 
@@ -1889,13 +1890,13 @@ P3 Qwen values and backward prerequisite,2026-11-13: observed actual corrected f
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 新query确定实际expert输入/gradient全零；四个backward值是同次native诊断所需，11CPU检查后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 一次red/green验证missing backward evidence，没有同一失败循环。 |
-| D3 支线问题修补 | CLEAR | MoE值及gradient直接属于完整工作/state匹配要求。 |
-| D4 可并行任务停滞 | CLEAR | Dense继续；native8卡与其1卡资源冲突，唯一接续保持。 |
-| D5 超范围镀金 | CLEAR | 仅既有task auditor/query；无新core接口、格式或算法。 |
-| D6 分析空转 | CLEAR | 已确认实际1440/360zeroidentities并补齐native收集必要证据。 |
-| D7 路线违背 | CLEAR | 没有改运行中baseline、额度、target、阈值或B先A。 |
+| D1 工具打磨 | CLEAR | 新query确定实际expert输入/gradient全零；四个backward值是同次native诊断所需，11CPU检查后停止扩展。
+| D2 细节反复重试 | CLEAR | 一次red/green验证missing backward evidence，没有同一失败循环。
+| D3 支线问题修补 | CLEAR | MoE值及gradient直接属于完整工作/state匹配要求。
+| D4 可并行任务停滞 | CLEAR | Dense继续；native8卡与其1卡资源冲突，唯一接续保持。
+| D5 超范围镀金 | CLEAR | 仅既有task auditor/query；无新core接口、格式或算法。
+| D6 分析空转 | CLEAR | 已确认实际1440/360zeroidentities并补齐native收集必要证据。
+| D7 路线违背 | CLEAR | 没有改运行中baseline、额度、target、阈值或B先A。
 
 **文档检查：** S1–S6均未发现明显缺陷。
 **归因：** 无。
@@ -1928,15 +1929,15 @@ P3 resource-route proposal,2026-11-13: first-repetition measuredwall3.387453672h
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline 和隔离 worktrees 已记录。 |
-| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。 |
-| P3 | TODO | 首轮四 ranks 的完整 compute 诊断完成；native Qwen 值和完整矩阵仍待完成。 |
-| P4 | TODO | Replay、routing、TE 修正已有证据；完整 corrected timing 尚未验收。 |
-| P5a | PASS | Target compatibility 和 runtime mapping 已记录。 |
-| P5b | TODO | 依赖 P3/P4 完成。 |
-| P6B | TODO | 完整精度、overlap 和 full fake 待完成。 |
-| P6A | TODO | B 后全尺寸 accuracy 和资源待完成。 |
-| P7 | TODO | Verified lessons 已记录；最终 skill/archive 待迁移和 A 实证。 |
+| P1 | PASS | Baseline 和隔离 worktrees 已记录。
+| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。
+| P3 | TODO | 首轮四 ranks 的完整 compute 诊断完成；native Qwen 值和完整矩阵仍待完成。
+| P4 | TODO | Replay、routing、TE 修正已有证据；完整 corrected timing 尚未验收。
+| P5a | PASS | Target compatibility 和 runtime mapping 已记录。
+| P5b | TODO | 依赖 P3/P4 完成。
+| P6B | TODO | 完整精度、overlap 和 full fake 待完成。
+| P6A | TODO | B 后全尺寸 accuracy 和资源待完成。
+| P7 | TODO | Verified lessons 已记录；最终 skill/archive 待迁移和 A 实证。
 
 ## 2. 偏离检测
 
@@ -1945,13 +1946,13 @@ P3 resource-route proposal,2026-11-13: first-repetition measuredwall3.387453672h
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用正式 analyzer 读取已完成的 8 exports，解决首轮四 ranks 的缺失比较；80 samples/32 comparisons 验证后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 一次 CPU 分析运行成功；文档写入的 SyntaxError 修正一次，没有模型或测量重试。 |
-| D3 支线问题修补 | CLEAR | Replay 污染和 native MoE 值直接处于 compute 验收路径。 |
-| D4 可并行任务停滞 | CLEAR | CPU 分析与 Dense 并行；native 8 卡和 Dense 1 卡有真实资源冲突。 |
-| D5 超范围镀金 | CLEAR | 没有新 core 功能、schema 或 native 观察工具；候选接续只处理具体的待批准 stop。 |
-| D6 分析空转 | CLEAR | 产出最大 active 差异 0.2871%、原 CMD 59–74 秒及 3.39 小时 measured wall；形成可审核的停止/接续建议。 |
-| D7 路线违背 | CLEAR | 没有实际 stop、替换 waiter 或缩减已批准正式验收；原 source 和 live launchers 保持。 |
+| D1 工具打磨 | CLEAR | 复用正式 analyzer 读取已完成的 8 exports，解决首轮四 ranks 的缺失比较；80 samples/32 comparisons 验证后停止扩展。
+| D2 细节反复重试 | CLEAR | 一次 CPU 分析运行成功；文档写入的 SyntaxError 修正一次，没有模型或测量重试。
+| D3 支线问题修补 | CLEAR | Replay 污染和 native MoE 值直接处于 compute 验收路径。
+| D4 可并行任务停滞 | CLEAR | CPU 分析与 Dense 并行；native 8 卡和 Dense 1 卡有真实资源冲突。
+| D5 超范围镀金 | CLEAR | 没有新 core 功能、schema 或 native 观察工具；候选接续只处理具体的待批准 stop。
+| D6 分析空转 | CLEAR | 产出最大 active 差异 0.2871%、原 CMD 59–74 秒及 3.39 小时 measured wall；形成可审核的停止/接续建议。
+| D7 路线违背 | CLEAR | 没有实际 stop、替换 waiter 或缩减已批准正式验收；原 source 和 live launchers 保持。
 
 **文档检查：** S1–S6 均未发现明显缺陷；Current State 已反映首轮完成和 CPU job 终态，候选 route 明确标为未批准。
 **归因：** 无。
@@ -1988,15 +1989,15 @@ P3/P4 stop request, 2026-11-13 15:37:54 HKT: prescribed personal-auth `rjob_stop
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 隔离 worktrees 和原始 source 已记录。 |
-| P2 | PASS | 固定 target、B 先 A、8 GPU、5%/10% 和本次 stop 授权已记录。 |
-| P3 | TODO | 原始 Dense 首轮已归档；Qwen native work 和计时尚待完成。 |
-| P4 | TODO | 已验证 replay/routing/TE 修正；完整 corrected 验收未完成。 |
-| P5a | PASS | 固定 target runtime 和兼容性调查已完成。 |
-| P5b | TODO | 迁移依赖 P3/P4。 |
-| P6B | TODO | 完整 accuracy、overlap 和 full fake 仍待完成。 |
-| P6A | TODO | B 后全尺寸 accuracy 及资源仍待完成。 |
-| P7 | TODO | 最终 experience skill 和 archive 待实证。 |
+| P1 | PASS | 隔离 worktrees 和原始 source 已记录。
+| P2 | PASS | 固定 target、B 先 A、8 GPU、5%/10% 和本次 stop 授权已记录。
+| P3 | TODO | 原始 Dense 首轮已归档；Qwen native work 和计时尚待完成。
+| P4 | TODO | 已验证 replay/routing/TE 修正；完整 corrected 验收未完成。
+| P5a | PASS | 固定 target runtime 和兼容性调查已完成。
+| P5b | TODO | 迁移依赖 P3/P4。
+| P6B | TODO | 完整 accuracy、overlap 和 full fake 仍待完成。
+| P6A | TODO | B 后全尺寸 accuracy 及资源仍待完成。
+| P7 | TODO | 最终 experience skill 和 archive 待实证。
 
 ## 2. 偏离检测
 
@@ -2005,13 +2006,13 @@ P3/P4 stop request, 2026-11-13 15:37:54 HKT: prescribed personal-auth `rjob_stop
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | stop query 解决实际 container 结束的资源依赖；native/fake comparator 仅比较本次已有审计。 |
-| D2 细节反复重试 | CLEAR | 只有一次已授权 stop；后续为真实状态查询，没有重复 stop 或模型试错。 |
-| D3 支线问题修补 | CLEAR | GPU 释放和 MoE 首次值差异直接属于 P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | native 8 卡与未结束的 Dense 1 卡有资源冲突；同时推进 CPU 比较准备。 |
-| D5 超范围镀金 | CLEAR | 原生 observer、core 接口、格式、资源和验收范围均未扩展。 |
-| D6 分析空转 | CLEAR | 用户批准后已经发出 stop，保留真实停止证据并准备具体比较。 |
-| D7 路线违背 | CLEAR | 原始 Dense 缩减为首轮诊断来自明确新授权；正式 corrected 三轮要求保持。 |
+| D1 工具打磨 | CLEAR | stop query 解决实际 container 结束的资源依赖；native/fake comparator 仅比较本次已有审计。
+| D2 细节反复重试 | CLEAR | 只有一次已授权 stop；后续为真实状态查询，没有重复 stop 或模型试错。
+| D3 支线问题修补 | CLEAR | GPU 释放和 MoE 首次值差异直接属于 P3/P4。
+| D4 可并行任务停滞 | CLEAR | native 8 卡与未结束的 Dense 1 卡有资源冲突；同时推进 CPU 比较准备。
+| D5 超范围镀金 | CLEAR | 原生 observer、core 接口、格式、资源和验收范围均未扩展。
+| D6 分析空转 | CLEAR | 用户批准后已经发出 stop，保留真实停止证据并准备具体比较。
+| D7 路线违背 | CLEAR | 原始 Dense 缩减为首轮诊断来自明确新授权；正式 corrected 三轮要求保持。
 
 **文档检查：** S1–S6 未发现当前缺陷；requirements 和 plan 中旧待批准状态已按实际授权更新，历史 entries 保留。
 **归因：** 无。
@@ -2046,15 +2047,15 @@ P3/P4 approved route executed, 2026-11-13: exact Dense workerExitCode=-1 at15:42
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始 source 和 worktrees 已保存。 |
-| P2 | PASS | 原始 stop/native 接续获批准，5%/10%、8GPU 和 B先A 保持。 |
-| P3 | TODO | 原始首轮完整，旧 Dense 已停止；native8卡已提交，实际值待完成。 |
-| P4 | TODO | 已验证修正保持；完整 corrected timing 尚未完成。 |
-| P5a | PASS | 固定 target runtime 和兼容性已记录。 |
-| P5b | TODO | 依赖 P3/P4 的实证完成。 |
-| P6B | TODO | 完整 accuracy、overlap、full fake 未完成。 |
-| P6A | TODO | B 后全尺寸 accuracy 和资源未完成。 |
-| P7 | TODO | 最终 skill 和 completion archive 未完成。 |
+| P1 | PASS | 原始 source 和 worktrees 已保存。
+| P2 | PASS | 原始 stop/native 接续获批准，5%/10%、8GPU 和 B先A 保持。
+| P3 | TODO | 原始首轮完整，旧 Dense 已停止；native8卡已提交，实际值待完成。
+| P4 | TODO | 已验证修正保持；完整 corrected timing 尚未完成。
+| P5a | PASS | 固定 target runtime 和兼容性已记录。
+| P5b | TODO | 依赖 P3/P4 的实证完成。
+| P6B | TODO | 完整 accuracy、overlap、full fake 未完成。
+| P6A | TODO | B 后全尺寸 accuracy 和资源未完成。
+| P7 | TODO | 最终 skill 和 completion archive 未完成。
 
 ## 2. 偏离检测
 
@@ -2063,13 +2064,13 @@ P3/P4 approved route executed, 2026-11-13: exact Dense workerExitCode=-1 at15:42
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 已停止状态调查在 worker exit+Stopped证明后结束；native比较只读取本次已有审计，0GPU。 |
-| D2 细节反复重试 | CLEAR | 单次stop成功；实际ExitCode和Stopped证明解决已知旧container快照的错误前提，没有重复stop/模型试错。 |
-| D3 支线问题修补 | CLEAR | teardown证明是native8卡的真实资源依赖；MoE比较直接属于P3。 |
-| D4 可并行任务停滞 | CLEAR | B的8卡总额度被唯一native占用；CPU比较等待实际native文件，已有real/fake读依赖。 |
-| D5 超范围镀金 | CLEAR | 没有改变core/schema/observer、验收阈值或资源范围。 |
-| D6 分析空转 | CLEAR | native jobexp-1113-155151-483041已创建，结束stop调查，直接等待并消费实际值。 |
-| D7 路线违背 | CLEAR | 旧Dense缩减来自明确批准；旧失败和部分覆盖真实保留，corrected三轮不变。 |
+| D1 工具打磨 | CLEAR | 已停止状态调查在 worker exit+Stopped证明后结束；native比较只读取本次已有审计，0GPU。
+| D2 细节反复重试 | CLEAR | 单次stop成功；实际ExitCode和Stopped证明解决已知旧container快照的错误前提，没有重复stop/模型试错。
+| D3 支线问题修补 | CLEAR | teardown证明是native8卡的真实资源依赖；MoE比较直接属于P3。
+| D4 可并行任务停滞 | CLEAR | B的8卡总额度被唯一native占用；CPU比较等待实际native文件，已有real/fake读依赖。
+| D5 超范围镀金 | CLEAR | 没有改变core/schema/observer、验收阈值或资源范围。
+| D6 分析空转 | CLEAR | native jobexp-1113-155151-483041已创建，结束stop调查，直接等待并消费实际值。
+| D7 路线违背 | CLEAR | 旧Dense缩减来自明确批准；旧失败和部分覆盖真实保留，corrected三轮不变。
 
 **文档检查：** S5 plan的worktree角色段落仍称旧Dense矩阵active；已直接更新为Stopped/partial evidence和当前native源冻结。S1–S4/S6未发现当前缺陷。
 **归因：** 无执行偏离；旧角色描述是S5，现已修正。
@@ -2110,15 +2111,15 @@ P3 native analysis prerequisite, 2026-11-13 16:11 HKT: direct old-function execu
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline 和隔离 worktrees 已保存。 |
-| P2 | PASS | 固定 target、8GPU、5%/10%、B先A 和 stop/native 接续授权保持。 |
-| P3 | TODO | 原始 Dense 首轮诊断完成；native 已调度 node0320，真实 Qwen 值和计时待完成。 |
-| P4 | TODO | Replay/TE/routing 修正已验证；完整 corrected 三轮未验收。 |
-| P5a | PASS | 固定 target API/runtime compatibility 完成。 |
-| P5b | TODO | 依赖 P3/P4 的实际结论。 |
-| P6B | TODO | 完整 accuracy、overlap 和 full fake 待完成。 |
-| P6A | TODO | B 后全模型 accuracy 和资源待完成。 |
-| P7 | TODO | Experience skill 和最终 archive 待实证。 |
+| P1 | PASS | Baseline 和隔离 worktrees 已保存。
+| P2 | PASS | 固定 target、8GPU、5%/10%、B先A 和 stop/native 接续授权保持。
+| P3 | TODO | 原始 Dense 首轮诊断完成；native 已调度 node0320，真实 Qwen 值和计时待完成。
+| P4 | TODO | Replay/TE/routing 修正已验证；完整 corrected 三轮未验收。
+| P5a | PASS | 固定 target API/runtime compatibility 完成。
+| P5b | TODO | 依赖 P3/P4 的实际结论。
+| P6B | TODO | 完整 accuracy、overlap 和 full fake 待完成。
+| P6A | TODO | B 后全模型 accuracy 和资源待完成。
+| P7 | TODO | Experience skill 和最终 archive 待实证。
 
 ## 2. 偏离检测
 
@@ -2127,13 +2128,13 @@ P3 native analysis prerequisite, 2026-11-13 16:11 HKT: direct old-function execu
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 现有 analyzer 的4rank/3filename限制阻塞所需 Qwen8rank timing；16项故障检查、43项受影响检查和实际命令验证后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 对明确 hardcoding 假设一次 red/green；无重复 GPU submit 或模型参数试错。 |
-| D3 支线问题修补 | CLEAR | 全部 ranks 的真实 compute 覆盖直接属于 P3/P4 和5%验收。 |
-| D4 可并行任务停滞 | CLEAR | 唯一 native 请求占8GPU总规格；CPU分析在启动等待期间完成，值比较等待真实产物。 |
-| D5 超范围镀金 | CLEAR | 复用既有 analyzer/phase集合，未增加core接口、格式、observer或阈值。 |
-| D6 分析空转 | CLEAR | 产出可执行八-rank分析和缺失rank拒绝证据，native 已分配node0320。 |
-| D7 路线违背 | CLEAR | 保持所有native/comparator hashes、唯一job、原始部分证据、固定target和B先A。 |
+| D1 工具打磨 | CLEAR | 现有 analyzer 的4rank/3filename限制阻塞所需 Qwen8rank timing；16项故障检查、43项受影响检查和实际命令验证后停止扩展。
+| D2 细节反复重试 | CLEAR | 对明确 hardcoding 假设一次 red/green；无重复 GPU submit 或模型参数试错。
+| D3 支线问题修补 | CLEAR | 全部 ranks 的真实 compute 覆盖直接属于 P3/P4 和5%验收。
+| D4 可并行任务停滞 | CLEAR | 唯一 native 请求占8GPU总规格；CPU分析在启动等待期间完成，值比较等待真实产物。
+| D5 超范围镀金 | CLEAR | 复用既有 analyzer/phase集合，未增加core接口、格式、observer或阈值。
+| D6 分析空转 | CLEAR | 产出可执行八-rank分析和缺失rank拒绝证据，native 已分配node0320。
+| D7 路线违背 | CLEAR | 保持所有native/comparator hashes、唯一job、原始部分证据、固定target和B先A。
 
 **文档检查：** S5 progress Current State 仍称旧Dense Running/native未提交；plan worktree roles仍称已merged的TE纠正待merge。已按实际stop、提交和Git ancestry修正。S1–S4/S6未发现当前缺陷。
 **归因：** 无执行偏离；两处是 S5 过期状态，已修正。
@@ -2173,15 +2174,15 @@ P3/P4 resumption,2026-11-13 16:40HKT: new worktree `trace-fidelity-qwen-output-s
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始来源和隔离 worktrees 已记录。 |
-| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。 |
-| P3 | TODO | Native audit 和已有 fake 比较完成；native off reference 退出失败，完整 timing 待完成。 |
-| P4 | TODO | Vocab/sequence/RNG CPU 修正通过；实际一卡 audit 排队。 |
-| P5a | PASS | 固定 target runtime/API 已调查。 |
-| P5b | TODO | 依赖 P3/P4。 |
-| P6B | TODO | Overlap/full fake/完整 B 待完成。 |
-| P6A | TODO | B 后全尺寸 accuracy 和 resources 待完成。 |
-| P7 | TODO | Skill/archive 待实证。 |
+| P1 | PASS | 原始来源和隔离 worktrees 已记录。
+| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。
+| P3 | TODO | Native audit 和已有 fake 比较完成；native off reference 退出失败，完整 timing 待完成。
+| P4 | TODO | Vocab/sequence/RNG CPU 修正通过；实际一卡 audit 排队。
+| P5a | PASS | 固定 target runtime/API 已调查。
+| P5b | TODO | 依赖 P3/P4。
+| P6B | TODO | Overlap/full fake/完整 B 待完成。
+| P6A | TODO | B 后全尺寸 accuracy 和 resources 待完成。
+| P7 | TODO | Skill/archive 待实证。
 
 ## 2. 偏离检测
 
@@ -2190,13 +2191,13 @@ P3/P4 resumption,2026-11-13 16:40HKT: new worktree `trace-fidelity-qwen-output-s
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 原始形状和 seed 故障经实际源码 red/green 修正；66 检查后停止 CPU 扩展。 |
-| D2 细节反复重试 | CLEAR | 每项一次明确假设修正；native 首次 SIGABRT 保留 RCA，没有直接重复或掩盖退出。 |
-| D3 支线问题修补 | CLEAR | 输出工作量、初始化和 reference 失败直接属于 P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | 八 GPU reference 期间推进 CPU；失败容器结束后只申请一 GPU。 |
-| D5 超范围镀金 | CLEAR | 复用 seed/mappings/batch/run-fit；无 core 接口、simulator format 或阈值扩展。 |
-| D6 分析空转 | CLEAR | 2054126/4f33185/a297274 是实际代码修正；已提交真实 CUDA 验证。 |
-| D7 路线违背 | CLEAR | B 先 A、资源、原始 evidence 和未达标状态保持。 |
+| D1 工具打磨 | CLEAR | 原始形状和 seed 故障经实际源码 red/green 修正；66 检查后停止 CPU 扩展。
+| D2 细节反复重试 | CLEAR | 每项一次明确假设修正；native 首次 SIGABRT 保留 RCA，没有直接重复或掩盖退出。
+| D3 支线问题修补 | CLEAR | 输出工作量、初始化和 reference 失败直接属于 P3/P4。
+| D4 可并行任务停滞 | CLEAR | 八 GPU reference 期间推进 CPU；失败容器结束后只申请一 GPU。
+| D5 超范围镀金 | CLEAR | 复用 seed/mappings/batch/run-fit；无 core 接口、simulator format 或阈值扩展。
+| D6 分析空转 | CLEAR | 2054126/4f33185/a297274 是实际代码修正；已提交真实 CUDA 验证。
+| D7 路线违背 | CLEAR | B 先 A、资源、原始 evidence 和未达标状态保持。
 
 **文档检查：** S5 plan/progress 仍称 native off reader 活跃；已依据 Failed 终态与新 GPU receipt 更新。S1–S4/S6 未发现缺陷。
 **归因：** 无执行偏离。
@@ -2248,15 +2249,15 @@ P4 CUDA milestone, 2026-11-13 17:36 HKT: consumed existing audit instead of subm
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始证据及隔离 worktrees 已保存。 |
-| P2 | PASS | 固定 target、B先A、8GPU和5%/10%保持。 |
-| P3 | TODO | 原始比较完成；native off reference失败，完整 timing未完成。 |
-| P4 | TODO | 三项CUDA shapes/initial weights已验证；remote values及timing未完成。 |
-| P5a | PASS | 固定target runtime/API映射已记录。 |
-| P5b | TODO | 依赖P3/P4实证。 |
-| P6B | TODO | Accuracy、overlap和full fake未完成。 |
-| P6A | TODO | B后full-model accuracy和资源未完成。 |
-| P7 | TODO | Skills、archive和最终整合未完成。 |
+| P1 | PASS | 原始证据及隔离 worktrees 已保存。
+| P2 | PASS | 固定 target、B先A、8GPU和5%/10%保持。
+| P3 | TODO | 原始比较完成；native off reference失败，完整 timing未完成。
+| P4 | TODO | 三项CUDA shapes/initial weights已验证；remote values及timing未完成。
+| P5a | PASS | 固定target runtime/API映射已记录。
+| P5b | TODO | 依赖P3/P4实证。
+| P6B | TODO | Accuracy、overlap和full fake未完成。
+| P6A | TODO | B后full-model accuracy和资源未完成。
+| P7 | TODO | Skills、archive和最终整合未完成。
 
 ## 2. 偏离检测
 
@@ -2265,13 +2266,13 @@ P4 CUDA milestone, 2026-11-13 17:36 HKT: consumed existing audit instead of subm
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用现有comparator读取实际产物，没有扩展observer/analyzer。 |
-| D2 细节反复重试 | CLEAR | 先消费已完成audit，无重复提交；三项修正消除了已记录差异。 |
-| D3 支线问题修补 | CLEAR | Self/remote operand直接属于已要求的workload identity和RCA。 |
-| D4 可并行任务停滞 | CLEAR | 主机验证推进时唯一GPU audit运行；无新增A或迁移越序。 |
-| D5 超范围镀金 | CLEAR | 未增加core接口、格式、阈值或测试类别。 |
-| D6 分析空转 | CLEAR | 完成CUDA shapes/initial-weight比较，明确剩余最早值差异。 |
-| D7 路线违背 | CLEAR | 固定target、B先A和资源保持；Failed reference未改成通过。 |
+| D1 工具打磨 | CLEAR | 复用现有comparator读取实际产物，没有扩展observer/analyzer。
+| D2 细节反复重试 | CLEAR | 先消费已完成audit，无重复提交；三项修正消除了已记录差异。
+| D3 支线问题修补 | CLEAR | Self/remote operand直接属于已要求的workload identity和RCA。
+| D4 可并行任务停滞 | CLEAR | 主机验证推进时唯一GPU audit运行；无新增A或迁移越序。
+| D5 超范围镀金 | CLEAR | 未增加core接口、格式、阈值或测试类别。
+| D6 分析空转 | CLEAR | 完成CUDA shapes/initial-weight比较，明确剩余最早值差异。
+| D7 路线违背 | CLEAR | 固定target、B先A和资源保持；Failed reference未改成通过。
 
 **文档检查：** S5 progress/plan仍称audit排队和源冻结；已按Succeeded/已结束更新。S1–S4/S6未发现缺陷。
 **归因：** 无执行偏离；过期状态是S5。
@@ -2320,15 +2321,15 @@ P4 expert-replicas CUDA milestone,2026-11-13 18:03HKT: boundedexactreadcompleted
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 基线和 worktrees 已记录。 |
-| P2 | PASS | 固定 target、B先A、八GPU和5%/10%已确定。 |
-| P3 | TODO | 原始证据齐备；native第三轮退出失败，完整 timing仍待完成。 |
-| P4 | TODO | Self correction的八rankCUDA结果通过；remote值/state及另一case待验证。 |
-| P5a | PASS | 固定 target runtime/API 已调查。 |
-| P5b | TODO | 依赖P3/P4完成。 |
-| P6B | TODO | Timing、overlap和fullfake尚未完成。 |
-| P6A | TODO | B完成后再确定fullmodel资源和测量。 |
-| P7 | TODO | Skills、archive和最终branch整合尚未完成。 |
+| P1 | PASS | 基线和 worktrees 已记录。
+| P2 | PASS | 固定 target、B先A、八GPU和5%/10%已确定。
+| P3 | TODO | 原始证据齐备；native第三轮退出失败，完整 timing仍待完成。
+| P4 | TODO | Self correction的八rankCUDA结果通过；remote值/state及另一case待验证。
+| P5a | PASS | 固定 target runtime/API 已调查。
+| P5b | TODO | 依赖P3/P4完成。
+| P6B | TODO | Timing、overlap和fullfake尚未完成。
+| P6A | TODO | B完成后再确定fullmodel资源和测量。
+| P7 | TODO | Skills、archive和最终branch整合尚未完成。
 
 ## 2. 偏离检测
 
@@ -2337,13 +2338,13 @@ P4 expert-replicas CUDA milestone,2026-11-13 18:03HKT: boundedexactreadcompleted
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用compare_rank和实际audit文件；没有扩展analyzer。 |
-| D2 细节反复重试 | CLEAR | 消费现有jobs，已有self假设得到了CUDA实证；无重提。 |
-| D3 支线问题修补 | CLEAR | Self/remote输入和state直接属于既定workload身份要求。 |
-| D4 可并行任务停滞 | CLEAR | 同时推进零GPUstaging和已有GPU结果；八GPU已占满。 |
-| D5 超范围镀金 | CLEAR | 无core接口、format、阈值或runtime变化。 |
-| D6 分析空转 | CLEAR | 实际444参数及5760records验证推进P4，且定位首次dispatch差异。 |
-| D7 路线违背 | CLEAR | 保持target、B先A和资源；nativeFailed不改成PASS。 |
+| D1 工具打磨 | CLEAR | 复用compare_rank和实际audit文件；没有扩展analyzer。
+| D2 细节反复重试 | CLEAR | 消费现有jobs，已有self假设得到了CUDA实证；无重提。
+| D3 支线问题修补 | CLEAR | Self/remote输入和state直接属于既定workload身份要求。
+| D4 可并行任务停滞 | CLEAR | 同时推进零GPUstaging和已有GPU结果；八GPU已占满。
+| D5 超范围镀金 | CLEAR | 无core接口、format、阈值或runtime变化。
+| D6 分析空转 | CLEAR | 实际444参数及5760records验证推进P4，且定位首次dispatch差异。
+| D7 路线违背 | CLEAR | 保持target、B先A和资源；nativeFailed不改成PASS。
 
 **文档检查：** S5 progress Current State旧称全部fake专家值为零；现有5760nonzero证据已替换。S1–S4/S6未发现缺陷。
 **归因：** 无执行偏离；S5是过期运行状态。
@@ -2385,15 +2386,15 @@ P3/P4 remainingTPinputRCA,2026-11-13: all16case/rank actuallyusedbatchfields mat
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始基线和worktrees已保存。 |
-| P2 | PASS | 固定target、B先A、八GPU和5%/10%保持。 |
-| P3 | TODO | Native完整work已记录；reference第三轮退出Failed，完整timing待完成。 |
-| P4 | TODO | 16case/rankself修正、1920pipeline tensors和TP零输入RCA已验证；remote/state/timing未完成。 |
-| P5a | PASS | 固定target runtime/API映射已完成。 |
-| P5b | TODO | 依赖P3/P4完成。 |
-| P6B | TODO | 完整accuracy、overlap和fullfake未完成。 |
-| P6A | TODO | B后再确定fullmodel资源并验证。 |
-| P7 | TODO | Skills、archive和最终branch整合待完成。 |
+| P1 | PASS | 原始基线和worktrees已保存。
+| P2 | PASS | 固定target、B先A、八GPU和5%/10%保持。
+| P3 | TODO | Native完整work已记录；reference第三轮退出Failed，完整timing待完成。
+| P4 | TODO | 16case/rankself修正、1920pipeline tensors和TP零输入RCA已验证；remote/state/timing未完成。
+| P5a | PASS | 固定target runtime/API映射已完成。
+| P5b | TODO | 依赖P3/P4完成。
+| P6B | TODO | 完整accuracy、overlap和fullfake未完成。
+| P6A | TODO | B后再确定fullmodel资源并验证。
+| P7 | TODO | Skills、archive和最终branch整合待完成。
 
 ## 2. 偏离检测
 
@@ -2402,13 +2403,13 @@ P3/P4 remainingTPinputRCA,2026-11-13: all16case/rank actuallyusedbatchfields mat
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 最小接入既有pipeline loader；gdb仅解决已记录nativeFailed取证前置条件。 |
-| D2 细节反复重试 | CLEAR | 已有两个jobs都先消费；新任务各提交一次；inline语法故障在CPU预检中一次修正。 |
-| D3 支线问题修补 | CLEAR | Pipeline、TP输入和native退出失败都直接属于P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | 8GPUwork audit与0GPUdebugger check同时推进；八GPU总上限保持。 |
-| D5 超范围镀金 | CLEAR | 复用原.pt/replay/audit机制，无core接口、simulator格式或阈值变化。 |
-| D6 分析空转 | CLEAR | 实际888参数/11520records/1920tensors已交付，并有actual-methodTP零值证明。 |
-| D7 路线违背 | CLEAR | 固定target/B先A/资源保持，nativeFailed未转PASS；未越序启动迁移/A。 |
+| D1 工具打磨 | CLEAR | 最小接入既有pipeline loader；gdb仅解决已记录nativeFailed取证前置条件。
+| D2 细节反复重试 | CLEAR | 已有两个jobs都先消费；新任务各提交一次；inline语法故障在CPU预检中一次修正。
+| D3 支线问题修补 | CLEAR | Pipeline、TP输入和native退出失败都直接属于P3/P4。
+| D4 可并行任务停滞 | CLEAR | 8GPUwork audit与0GPUdebugger check同时推进；八GPU总上限保持。
+| D5 超范围镀金 | CLEAR | 复用原.pt/replay/audit机制，无core接口、simulator格式或阈值变化。
+| D6 分析空转 | CLEAR | 实际888参数/11520records/1920tensors已交付，并有actual-methodTP零值证明。
+| D7 路线违背 | CLEAR | 固定target/B先A/资源保持，nativeFailed未转PASS；未越序启动迁移/A。
 
 **文档检查：** S1–S6均未发现当前缺陷；原S5过期运行状态已按两个Succeeded和两个新jobs更新。
 **归因：** 无。
@@ -2439,15 +2440,15 @@ P3 debugger prerequisite milestone, 2026-11-13: consumed the existing basic and 
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 基线和隔离worktrees已保存。 |
-| P2 | PASS | 固定target、B先A、八GPU和5%/10%保持。 |
-| P3 | TODO | Debugger前置验证完成；native reference第三轮Failed，完整timing未完成。 |
-| P4 | TODO | Self/shape/RNG和pipeline输入已准备；GPU replay、remote值/state未完成。 |
-| P5a | PASS | 固定target runtime/API映射已记录。 |
-| P5b | TODO | 依赖P3/P4完成。 |
-| P6B | TODO | Accuracy、overlap和fullfake待完成。 |
-| P6A | TODO | B之后full-model资源和accuracy待完成。 |
-| P7 | TODO | Skills、archive和branch整合待完成。 |
+| P1 | PASS | 基线和隔离worktrees已保存。
+| P2 | PASS | 固定target、B先A、八GPU和5%/10%保持。
+| P3 | TODO | Debugger前置验证完成；native reference第三轮Failed，完整timing未完成。
+| P4 | TODO | Self/shape/RNG和pipeline输入已准备；GPU replay、remote值/state未完成。
+| P5a | PASS | 固定target runtime/API映射已记录。
+| P5b | TODO | 依赖P3/P4完成。
+| P6B | TODO | Accuracy、overlap和fullfake待完成。
+| P6A | TODO | B之后full-model资源和accuracy待完成。
+| P7 | TODO | Skills、archive和branch整合待完成。
 
 ## 2. 偏离检测
 
@@ -2456,13 +2457,13 @@ P3 debugger prerequisite milestone, 2026-11-13: consumed the existing basic and 
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Native Failed无栈直接阻塞P3；实际two-rank验证已通过，停止扩展debugger工具。 |
-| D2 细节反复重试 | CLEAR | 消费既有GPU/CPU jobs，无重复提交；下一诊断以实际栈检验已记录teardown假设。 |
-| D3 支线问题修补 | CLEAR | Debugger和received operands均属于P3/P4既定验收路径。 |
-| D4 可并行任务停滞 | CLEAR | 唯一8GPU audit运行，CPU诊断已交付；八GPU资源冲突约束串行提交。 |
-| D5 超范围镀金 | CLEAR | 未改变core接口、format或阈值。 |
-| D6 分析空转 | CLEAR | 实际image及distributed失败传播交付；下一步消费GPU结果及native栈。 |
-| D7 路线违背 | CLEAR | 保留Failed、固定target/B先A和资源限制。 |
+| D1 工具打磨 | CLEAR | Native Failed无栈直接阻塞P3；实际two-rank验证已通过，停止扩展debugger工具。
+| D2 细节反复重试 | CLEAR | 消费既有GPU/CPU jobs，无重复提交；下一诊断以实际栈检验已记录teardown假设。
+| D3 支线问题修补 | CLEAR | Debugger和received operands均属于P3/P4既定验收路径。
+| D4 可并行任务停滞 | CLEAR | 唯一8GPU audit运行，CPU诊断已交付；八GPU资源冲突约束串行提交。
+| D5 超范围镀金 | CLEAR | 未改变core接口、format或阈值。
+| D6 分析空转 | CLEAR | 实际image及distributed失败传播交付；下一步消费GPU结果及native栈。
+| D7 路线违背 | CLEAR | 保留Failed、固定target/B先A和资源限制。
 
 **文档检查：** S5 Current State和debugger报告过期Starting已按实际Succeeded/Running更新。S1–S4/S6未发现缺陷。
 **归因：** 无执行偏离；S5是过期运行状态。
@@ -2507,15 +2508,15 @@ P3/P4 next submissions, 2026-11-13: CPU peer reconstruction `exp-1113-185141-645
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始基线和worktrees保留。 |
-| P2 | PASS | 固定target/B先A/八GPU/5%和10%保持。 |
-| P3 | TODO | Pipeline和CPU debugger验证完成；native reference成功/完整timing待完成。 |
-| P4 | TODO | 1920 received tensors通过；remote TP/EP、state和timing未完成。 |
-| P5a | PASS | 固定target runtime/API映射已记录。 |
-| P5b | TODO | 依赖P3/P4。 |
-| P6B | TODO | Accuracy、overlap、fullfake待完成。 |
-| P6A | TODO | B后full-model资源和accuracy待完成。 |
-| P7 | TODO | Skills、archive、最终整合待完成。 |
+| P1 | PASS | 原始基线和worktrees保留。
+| P2 | PASS | 固定target/B先A/八GPU/5%和10%保持。
+| P3 | TODO | Pipeline和CPU debugger验证完成；native reference成功/完整timing待完成。
+| P4 | TODO | 1920 received tensors通过；remote TP/EP、state和timing未完成。
+| P5a | PASS | 固定target runtime/API映射已记录。
+| P5b | TODO | 依赖P3/P4。
+| P6B | TODO | Accuracy、overlap、fullfake待完成。
+| P6A | TODO | B后full-model资源和accuracy待完成。
+| P7 | TODO | Skills、archive、最终整合待完成。
 
 ## 2. 偏离检测
 
@@ -2524,13 +2525,13 @@ P3/P4 next submissions, 2026-11-13: CPU peer reconstruction `exp-1113-185141-645
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Pipeline已完成验证；CPU peer query只检验实际首处dispatch残差，debugger不再扩展。 |
-| D2 细节反复重试 | CLEAR | 已有audit先消费；新CPU/GPU各一次，假设在执行前记录。 |
-| D3 支线问题修补 | CLEAR | Missing peer输入和native exit均直接阻塞P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | 零GPU peer query和八GPU exit诊断并行，总额度8。 |
-| D5 超范围镀金 | CLEAR | 无core接口、格式、阈值变化。 |
-| D6 分析空转 | CLEAR | 交付全部16rank/1920实际operand比较，剩余首处差异明确。 |
-| D7 路线违背 | CLEAR | 固定target/B先A保持，原native Failed和诊断的timing限制保留。 |
+| D1 工具打磨 | CLEAR | Pipeline已完成验证；CPU peer query只检验实际首处dispatch残差，debugger不再扩展。
+| D2 细节反复重试 | CLEAR | 已有audit先消费；新CPU/GPU各一次，假设在执行前记录。
+| D3 支线问题修补 | CLEAR | Missing peer输入和native exit均直接阻塞P3/P4。
+| D4 可并行任务停滞 | CLEAR | 零GPU peer query和八GPU exit诊断并行，总额度8。
+| D5 超范围镀金 | CLEAR | 无core接口、格式、阈值变化。
+| D6 分析空转 | CLEAR | 交付全部16rank/1920实际operand比较，剩余首处差异明确。
+| D7 路线违背 | CLEAR | 固定target/B先A保持，原native Failed和诊断的timing限制保留。
 
 **文档检查：** S5 Current State和pipeline报告过期Running已更新为Succeeded。S1–S4/S6未发现缺陷。
 **归因：** 无执行偏离；S5是过期运行状态。
@@ -2571,15 +2572,15 @@ P3/P4 actual peer RCA milestone,2026-11-13: CPUquery passed all8ranks on Python3
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始基线/worktrees保留。 |
-| P2 | PASS | 固定target/B先A/八GPU/5%和10%保持。 |
-| P3 | TODO | Work和RCA推进；nativeoff完整成功reference/compute未完成。 |
-| P4 | TODO | Pipeline1920exact、EPpeer首处因果通过；remote/state/timing待完成。 |
-| P5a | PASS | 固定target runtime/API映射已记录。 |
-| P5b | TODO | 依赖P3/P4。 |
-| P6B | TODO | Accuracy、overlap、fullfake待完成。 |
-| P6A | TODO | B之后full-model资源和accuracy待完成。 |
-| P7 | TODO | Skills、archive、最终整合待完成。 |
+| P1 | PASS | 原始基线/worktrees保留。
+| P2 | PASS | 固定target/B先A/八GPU/5%和10%保持。
+| P3 | TODO | Work和RCA推进；nativeoff完整成功reference/compute未完成。
+| P4 | TODO | Pipeline1920exact、EPpeer首处因果通过；remote/state/timing待完成。
+| P5a | PASS | 固定target runtime/API映射已记录。
+| P5b | TODO | 依赖P3/P4。
+| P6B | TODO | Accuracy、overlap、fullfake待完成。
+| P6A | TODO | B之后full-model资源和accuracy待完成。
+| P7 | TODO | Skills、archive、最终整合待完成。
 
 ## 2. 偏离检测
 
@@ -2588,13 +2589,13 @@ P3/P4 actual peer RCA milestone,2026-11-13: CPUquery passed all8ranks on Python3
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Peer query得到8/8实证即停止扩展；GDB只运行既定三轮。 |
-| D2 细节反复重试 | CLEAR | Peer假设已在运行前记录且通过；GDB无复现如实记录，freshoff填写既定成功reference覆盖，不宣称修复。 |
-| D3 支线问题修补 | CLEAR | Peer值和native退出均属既定P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | CPUquery与GPUdiagnostic并行；结束后才换8GPUoffreference。 |
-| D5 超范围镀金 | CLEAR | 无core接口、格式、阈值变化。 |
-| D6 分析空转 | CLEAR | 实际8rank首次dispatch因果明确，正常24native退出记录完成。 |
-| D7 路线违背 | CLEAR | 原Failed未转PASS、GDB不作timingreference、资源和target保持。 |
+| D1 工具打磨 | CLEAR | Peer query得到8/8实证即停止扩展；GDB只运行既定三轮。
+| D2 细节反复重试 | CLEAR | Peer假设已在运行前记录且通过；GDB无复现如实记录，freshoff填写既定成功reference覆盖，不宣称修复。
+| D3 支线问题修补 | CLEAR | Peer值和native退出均属既定P3/P4。
+| D4 可并行任务停滞 | CLEAR | CPUquery与GPUdiagnostic并行；结束后才换8GPUoffreference。
+| D5 超范围镀金 | CLEAR | 无core接口、格式、阈值变化。
+| D6 分析空转 | CLEAR | 实际8rank首次dispatch因果明确，正常24native退出记录完成。
+| D7 路线违背 | CLEAR | 原Failed未转PASS、GDB不作timingreference、资源和target保持。
 
 **文档检查：** S5 当前reader状态已更新。S1–S4/S6未发现缺陷。
 **归因：** 无执行偏离；S5是过期运行状态。
@@ -2754,15 +2755,15 @@ P3 native Nsight prerequisite completed,2026-11-13: consumed existing job, all s
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原 baseline 和独立 worktrees 已保留。 |
-| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10% 已确认。 |
-| P3 | TODO | 完整 native off/Nsight 已核验；compute attribution 和配对比较待完成。 |
-| P4 | TODO | 1152 项 native assembly 和 CPU receive guards 通过；GPU work/state 待验证。 |
-| P5a | PASS | Fixed-target API/runtime mapping 已记录。 |
-| P5b | TODO | 需要完成已证明问题的 correction。 |
-| P6B | TODO | 三轮 accuracy、overlap、full fake 未完成。 |
-| P6A | TODO | Full-model resources/accuracy 在 B 后执行。 |
-| P7 | TODO | Skill/archive/branch consolidation 待完成。 |
+| P1 | PASS | 原 baseline 和独立 worktrees 已保留。
+| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10% 已确认。
+| P3 | TODO | 完整 native off/Nsight 已核验；compute attribution 和配对比较待完成。
+| P4 | TODO | 1152 项 native assembly 和 CPU receive guards 通过；GPU work/state 待验证。
+| P5a | PASS | Fixed-target API/runtime mapping 已记录。
+| P5b | TODO | 需要完成已证明问题的 correction。
+| P6B | TODO | 三轮 accuracy、overlap、full fake 未完成。
+| P6A | TODO | Full-model resources/accuracy 在 B 后执行。
+| P7 | TODO | Skill/archive/branch consolidation 待完成。
 
 ## 2. 偏离检测
 
@@ -2771,13 +2772,13 @@ P3 native Nsight prerequisite completed,2026-11-13: consumed existing job, all s
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用 summarize_ranks 和已准备的 receive path；未扩展通用工具。 |
-| D2 细节反复重试 | CLEAR | 消费现有 job，未重提；CPU checks 验证已记录的 peer-copy 和 refusal 假设。 |
-| D3 支线问题修补 | CLEAR | Native reference 和 receive guards 直接服务 P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | CPU preflight 在唯一8GPU job 导出时执行；终态后 CPU attribution 与 GPU probe 可并行。 |
-| D5 超范围镀金 | CLEAR | 未改变 simulator interface、格式、阈值或覆盖范围。 |
-| D6 分析空转 | CLEAR | 交付六个完整 profiles 和720个已核验 rank-steps；下一步执行 prepared probe。 |
-| D7 路线违背 | CLEAR | 保留 native off reference、原 Failed 状态和8GPU ceiling。 |
+| D1 工具打磨 | CLEAR | 复用 summarize_ranks 和已准备的 receive path；未扩展通用工具。
+| D2 细节反复重试 | CLEAR | 消费现有 job，未重提；CPU checks 验证已记录的 peer-copy 和 refusal 假设。
+| D3 支线问题修补 | CLEAR | Native reference 和 receive guards 直接服务 P3/P4。
+| D4 可并行任务停滞 | CLEAR | CPU preflight 在唯一8GPU job 导出时执行；终态后 CPU attribution 与 GPU probe 可并行。
+| D5 超范围镀金 | CLEAR | 未改变 simulator interface、格式、阈值或覆盖范围。
+| D6 分析空转 | CLEAR | 交付六个完整 profiles 和720个已核验 rank-steps；下一步执行 prepared probe。
+| D7 路线违背 | CLEAR | 保留 native off reference、原 Failed 状态和8GPU ceiling。
 
 **文档检查：** S5 plan.md/progress.md 保留已结束 job 的冻结状态；已按实际 Succeeded/owner exit0 更新。S1–S4/S6 未发现缺陷。
 **归因：** 无执行偏离；S5 为运行状态过期。
@@ -2830,15 +2831,15 @@ P4 auxiliary loss correction,2026-11-13: added the native MoEAuxLossAutoScaler c
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline、worktrees 和 source identities 已保留。 |
-| P2 | PASS | Fixed target、B-before-A、8GPU 与5%/10% 已确认。 |
-| P3 | TODO | 完整 native references 已核验；首份 compute coverage 未通过，CPU analyzer 仍运行。 |
-| P4 | TODO | 首次 GPU local backward refusal 已保留；auxiliary-scale CPU correction 通过，GPU effect 待验证。 |
-| P5a | PASS | 固定 target 的 API/runtime mapping 已记录。 |
-| P5b | TODO | 需要完成已证明问题的 correction 与验证。 |
-| P6B | TODO | 三轮 accuracy、overlap、full fake 待完成。 |
-| P6A | TODO | Full-model accuracy 与独立资源在 B 后执行。 |
-| P7 | TODO | Experience skill、archive 和分支 consolidation 待完成。 |
+| P1 | PASS | Baseline、worktrees 和 source identities 已保留。
+| P2 | PASS | Fixed target、B-before-A、8GPU 与5%/10% 已确认。
+| P3 | TODO | 完整 native references 已核验；首份 compute coverage 未通过，CPU analyzer 仍运行。
+| P4 | TODO | 首次 GPU local backward refusal 已保留；auxiliary-scale CPU correction 通过，GPU effect 待验证。
+| P5a | PASS | 固定 target 的 API/runtime mapping 已记录。
+| P5b | TODO | 需要完成已证明问题的 correction 与验证。
+| P6B | TODO | 三轮 accuracy、overlap、full fake 待完成。
+| P6A | TODO | Full-model accuracy 与独立资源在 B 后执行。
+| P7 | TODO | Experience skill、archive 和分支 consolidation 待完成。
 
 ## 2. 偏离检测
 
@@ -2847,13 +2848,13 @@ P4 auxiliary loss correction,2026-11-13: added the native MoEAuxLossAutoScaler c
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 现有 probe 提供 exact 拒绝点；回归仅覆盖实际 auxiliary 梯度路径。 |
-| D2 细节反复重试 | CLEAR | 启动前已记录 scale 假设；原 GPU 结果和 actual CPU 梯度收窄原因。 |
-| D3 支线问题修补 | CLEAR | Auxiliary scale 与 native attribution 都是匹配 compute 的必要条件。 |
-| D4 可并行任务停滞 | CLEAR | 单个8GPU probe 与0GPU analyzer 同时推进；原 GPU 已结束。 |
-| D5 超范围镀金 | CLEAR | 未改变 core interface、格式、scope 或 tolerances。 |
-| D6 分析空转 | CLEAR | 交付明确首次拒绝、160项 exact checks 和已验证最小 correction。 |
-| D7 路线违背 | CLEAR | 保留 Failed 原结果；CPU 不声称 whole-model/timing PASS。 |
+| D1 工具打磨 | CLEAR | 现有 probe 提供 exact 拒绝点；回归仅覆盖实际 auxiliary 梯度路径。
+| D2 细节反复重试 | CLEAR | 启动前已记录 scale 假设；原 GPU 结果和 actual CPU 梯度收窄原因。
+| D3 支线问题修补 | CLEAR | Auxiliary scale 与 native attribution 都是匹配 compute 的必要条件。
+| D4 可并行任务停滞 | CLEAR | 单个8GPU probe 与0GPU analyzer 同时推进；原 GPU 已结束。
+| D5 超范围镀金 | CLEAR | 未改变 core interface、格式、scope 或 tolerances。
+| D6 分析空转 | CLEAR | 交付明确首次拒绝、160项 exact checks 和已验证最小 correction。
+| D7 路线违背 | CLEAR | 保留 Failed 原结果；CPU 不声称 whole-model/timing PASS。
 
 **文档检查：** S5 progress.md Current State 保留已结束 EP 的 queued/freeze 状态，已纠正。S1–S4/S6 未发现缺陷。
 **归因：** 无执行偏离；S5 为运行状态过期。
@@ -2895,15 +2896,15 @@ P3/P4 checkpoint after preflight corrections,2026-11-13: actual shell-sequence C
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原 baseline/worktrees/source identities 已保留。 |
-| P2 | PASS | 固定 target、B-before-A、8GPU 与5%/10%不变。 |
-| P3 | TODO | Native off/Nsight完整；scalar所有 measured owners 已核验，完整 analyzer 仍运行。 |
-| P4 | TODO | 原160项 exact exchanges 与首次拒绝保留；scale CPU回归通过，实际模块 preflight 重跑中。 |
-| P5a | PASS | 固定 target 的 API/runtime mapping 已记录。 |
-| P5b | TODO | Correction 的完整 work/state 和 timing 待验证。 |
-| P6B | TODO | 三轮 accuracy、overlap、full fake 待完成。 |
-| P6A | TODO | Full-model accuracy/resources 在 B 后执行。 |
-| P7 | TODO | Skill/archive/分支 consolidation 待完成。 |
+| P1 | PASS | 原 baseline/worktrees/source identities 已保留。
+| P2 | PASS | 固定 target、B-before-A、8GPU 与5%/10%不变。
+| P3 | TODO | Native off/Nsight完整；scalar所有 measured owners 已核验，完整 analyzer 仍运行。
+| P4 | TODO | 原160项 exact exchanges 与首次拒绝保留；scale CPU回归通过，实际模块 preflight 重跑中。
+| P5a | PASS | 固定 target 的 API/runtime mapping 已记录。
+| P5b | TODO | Correction 的完整 work/state 和 timing 待验证。
+| P6B | TODO | 三轮 accuracy、overlap、full fake 待完成。
+| P6A | TODO | Full-model accuracy/resources 在 B 后执行。
+| P7 | TODO | Skill/archive/分支 consolidation 待完成。
 
 ## 2. 偏离检测
 
@@ -2912,13 +2913,13 @@ P3/P4 checkpoint after preflight corrections,2026-11-13: actual shell-sequence C
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 修复实际 preflight 阻断；没有扩展通用平台工具。 |
-| D2 细节反复重试 | CLEAR | 不同结果分别识别 import order、exec entrypoint；CPU命令验证和实际 trace提供新因果证据。 |
-| D3 支线问题修补 | CLEAR | 两个 launcher/test 缺陷直接阻断 P4 GPU验证；native coverage直接服务P3。 |
-| D4 可并行任务停滞 | CLEAR | 原 native analyzer 与 zeroGPU preflight/coverage 同时推进，资源与冻结明确。 |
-| D5 超范围镀金 | CLEAR | 无 core接口、format、scope或tolerance扩展。 |
-| D6 分析空转 | CLEAR | 交付已验证 scale correction、1920项唯一UID evidence 和具体 launcher correction。 |
-| D7 路线违背 | CLEAR | Failed和Succeeded但无business结果均诚实保留；正式criteria未降低。 |
+| D1 工具打磨 | CLEAR | 修复实际 preflight 阻断；没有扩展通用平台工具。
+| D2 细节反复重试 | CLEAR | 不同结果分别识别 import order、exec entrypoint；CPU命令验证和实际 trace提供新因果证据。
+| D3 支线问题修补 | CLEAR | 两个 launcher/test 缺陷直接阻断 P4 GPU验证；native coverage直接服务P3。
+| D4 可并行任务停滞 | CLEAR | 原 native analyzer 与 zeroGPU preflight/coverage 同时推进，资源与冻结明确。
+| D5 超范围镀金 | CLEAR | 无 core接口、format、scope或tolerance扩展。
+| D6 分析空转 | CLEAR | 交付已验证 scale correction、1920项唯一UID evidence 和具体 launcher correction。
+| D7 路线违背 | CLEAR | Failed和Succeeded但无business结果均诚实保留；正式criteria未降低。
 
 **文档检查：** S1–S6均未发现明显缺陷；当前计划已有P3/P4 diagnosis/correction loop及 source-freeze约束。
 **归因：** 无。
@@ -2956,15 +2957,15 @@ P4 corrected EP consumption,2026-11-13: personal creator, local NFS, company ima
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline、worktrees及source identities保留。 |
-| P2 | PASS | Fixed target、B-before-A、8GPU及5%/10%已确认。 |
-| P3 | TODO | 四份native projections完成；最后两份CPU分析仍运行。 |
-| P4 | TODO | Actual image12/12通过；corrected EP仍拒绝，唯一scale原因被否定。 |
-| P5a | PASS | Fixed-target API/runtime mapping已记录。 |
-| P5b | TODO | Corrections完整work/state/timing验证待完成。 |
-| P6B | TODO | 三轮accuracy、overlap、full fake未完成。 |
-| P6A | TODO | B后选择资源并完成full-model accuracy。 |
-| P7 | TODO | Experience skill、archive及branch consolidation待完成。 |
+| P1 | PASS | Baseline、worktrees及source identities保留。
+| P2 | PASS | Fixed target、B-before-A、8GPU及5%/10%已确认。
+| P3 | TODO | 四份native projections完成；最后两份CPU分析仍运行。
+| P4 | TODO | Actual image12/12通过；corrected EP仍拒绝，唯一scale原因被否定。
+| P5a | PASS | Fixed-target API/runtime mapping已记录。
+| P5b | TODO | Corrections完整work/state/timing验证待完成。
+| P6B | TODO | 三轮accuracy、overlap、full fake未完成。
+| P6A | TODO | B后选择资源并完成full-model accuracy。
+| P7 | TODO | Experience skill、archive及branch consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -2973,13 +2974,13 @@ P4 corrected EP consumption,2026-11-13: personal creator, local NFS, company ima
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只消费existing jobs；下一实验缩为actual permutation boundary。 |
-| D2 细节反复重试 | CLEAR | 启动前scale预测被actual GPU残差否定；先检验更小因果实验，再考虑重跑。 |
-| D3 支线问题修补 | CLEAR | Exact work/state资格直接阻断compute comparison。 |
-| D4 可并行任务停滞 | CLEAR | 独立0GPU analyzer持续推进；singleGPU准备与其文件分离。 |
-| D5 超范围镀金 | CLEAR | 未改变scope、interface、format或tolerances。 |
-| D6 分析空转 | CLEAR | Failed结果、160exact exchanges及28hash释放已交付commit9101d9e。 |
-| D7 路线违背 | CLEAR | 保留实际失败；未用tensor残差替代timing PASS。 |
+| D1 工具打磨 | CLEAR | 只消费existing jobs；下一实验缩为actual permutation boundary。
+| D2 细节反复重试 | CLEAR | 启动前scale预测被actual GPU残差否定；先检验更小因果实验，再考虑重跑。
+| D3 支线问题修补 | CLEAR | Exact work/state资格直接阻断compute comparison。
+| D4 可并行任务停滞 | CLEAR | 独立0GPU analyzer持续推进；singleGPU准备与其文件分离。
+| D5 超范围镀金 | CLEAR | 未改变scope、interface、format或tolerances。
+| D6 分析空转 | CLEAR | Failed结果、160exact exchanges及28hash释放已交付commit9101d9e。
+| D7 路线违背 | CLEAR | 保留实际失败；未用tensor残差替代timing PASS。
 
 **文档检查：** S5 progress.md/plan.md的corrected EP运行状态已按终态更新；S1–S4/S6无明显缺陷。
 **归因：** 无执行偏离；S5为实际job状态过期。
@@ -3020,15 +3021,15 @@ P4 next-boundary preparation,2026-11-13: observe_qwen_expert_backward.py reuses 
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原source/worktrees保留。 |
-| P2 | PASS | Fixed target、8GPU、B-before-A、5%/10%不变。 |
-| P3 | TODO | 第五份export完成；原六份完整归属仍待最终输出。 |
-| P4 | TODO | 实际BF16 permutation重复性已验证；完整梯度残差未解释。 |
-| P5a | PASS | Fixed-target mapping完成。 |
-| P5b | TODO | Migration依赖完整old-source correction验证。 |
-| P6B | TODO | 三轮accuracy、overlap及full fake待完成。 |
-| P6A | TODO | B后full-model resources/accuracy待完成。 |
-| P7 | TODO | Skill/archive/branch consolidation待完成。 |
+| P1 | PASS | 原source/worktrees保留。
+| P2 | PASS | Fixed target、8GPU、B-before-A、5%/10%不变。
+| P3 | TODO | 第五份export完成；原六份完整归属仍待最终输出。
+| P4 | TODO | 实际BF16 permutation重复性已验证；完整梯度残差未解释。
+| P5a | PASS | Fixed-target mapping完成。
+| P5b | TODO | Migration依赖完整old-source correction验证。
+| P6B | TODO | 三轮accuracy、overlap及full fake待完成。
+| P6A | TODO | B后full-model resources/accuracy待完成。
+| P7 | TODO | Skill/archive/branch consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3037,13 +3038,13 @@ P4 next-boundary preparation,2026-11-13: observe_qwen_expert_backward.py reuses 
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 两个观测脚本分别验证actual primitive和首次完整梯度边界，复用现有hooks；只有1GPU。 |
-| D2 细节反复重试 | CLEAR | 先记录default/deterministic预测，再测出actual variation；下一实验区分不同梯度来源。 |
-| D3 支线问题修补 | CLEAR | Numerical repeatability直接约束matched-work资格。 |
-| D4 可并行任务停滞 | CLEAR | CPU原analyzer持续运行；GPU诊断文件独立。 |
-| D5 超范围镀金 | CLEAR | 未加入production flags、core format、scaling或relaxed equality。 |
-| D6 分析空转 | CLEAR | 1H800实测交付8f4a77a；新观测脚本CPU验证完成cd45cd6。 |
-| D7 路线违背 | CLEAR | Primitive差异未被当成完整梯度原因或timing PASS。 |
+| D1 工具打磨 | CLEAR | 两个观测脚本分别验证actual primitive和首次完整梯度边界，复用现有hooks；只有1GPU。
+| D2 细节反复重试 | CLEAR | 先记录default/deterministic预测，再测出actual variation；下一实验区分不同梯度来源。
+| D3 支线问题修补 | CLEAR | Numerical repeatability直接约束matched-work资格。
+| D4 可并行任务停滞 | CLEAR | CPU原analyzer持续运行；GPU诊断文件独立。
+| D5 超范围镀金 | CLEAR | 未加入production flags、core format、scaling或relaxed equality。
+| D6 分析空转 | CLEAR | 1H800实测交付8f4a77a；新观测脚本CPU验证完成cd45cd6。
+| D7 路线违背 | CLEAR | Primitive差异未被当成完整梯度原因或timing PASS。
 
 **文档检查：** S1–S6无明显缺陷；原scope已有P3/P4 per-cause loop及source freeze。
 **归因：** 无。
@@ -3079,15 +3080,15 @@ P4 observation preflight correction,2026-11-13: actual finally path records unqu
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原source/worktrees保留。 |
-| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10%不变。 |
-| P3 | TODO | Native analyzer仍Running；TP finalization缺口已实证。 |
-| P4 | TODO | 原observation启动失败已修正并CPU验证；完整梯度原因待实测。 |
-| P5a | PASS | Fixed-target mapping已记录。 |
-| P5b | TODO | 完整old-source correction与migration待验证。 |
-| P6B | TODO | 三轮accuracy、overlap和full fake待完成。 |
-| P6A | TODO | B后资源与full-model accuracy待完成。 |
-| P7 | TODO | Skill/archive/consolidation待完成。 |
+| P1 | PASS | 原source/worktrees保留。
+| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10%不变。
+| P3 | TODO | Native analyzer仍Running；TP finalization缺口已实证。
+| P4 | TODO | 原observation启动失败已修正并CPU验证；完整梯度原因待实测。
+| P5a | PASS | Fixed-target mapping已记录。
+| P5b | TODO | 完整old-source correction与migration待验证。
+| P6B | TODO | 三轮accuracy、overlap和full fake待完成。
+| P6A | TODO | B后资源与full-model accuracy待完成。
+| P7 | TODO | Skill/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3096,13 +3097,13 @@ P4 observation preflight correction,2026-11-13: actual finally path records unqu
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 五个fault-injection检查覆盖已发生的startup/finally缺陷，直接解阻P4。 |
-| D2 细节反复重试 | CLEAR | 原始missing env已确认；下一GPU沿原梯度因果预测执行。 |
-| D3 支线问题修补 | CLEAR | TP finalization缺口直接影响P3 capture/coverage。 |
-| D4 可并行任务停滞 | CLEAR | 0GPU analyzer与1GPU准备并进；四文件冻结仍是真实依赖。 |
-| D5 超范围镀金 | CLEAR | 无core接口、format、threshold或scope扩展。 |
-| D6 分析空转 | CLEAR | 2f64d15交付TP证据；当前preflight产生实际修正。 |
-| D7 路线违背 | CLEAR | 原Failed和unqualified保留；未把数值差异称为timer缺陷。 |
+| D1 工具打磨 | CLEAR | 五个fault-injection检查覆盖已发生的startup/finally缺陷，直接解阻P4。
+| D2 细节反复重试 | CLEAR | 原始missing env已确认；下一GPU沿原梯度因果预测执行。
+| D3 支线问题修补 | CLEAR | TP finalization缺口直接影响P3 capture/coverage。
+| D4 可并行任务停滞 | CLEAR | 0GPU analyzer与1GPU准备并进；四文件冻结仍是真实依赖。
+| D5 超范围镀金 | CLEAR | 无core接口、format、threshold或scope扩展。
+| D6 分析空转 | CLEAR | 2f64d15交付TP证据；当前preflight产生实际修正。
+| D7 路线违背 | CLEAR | 原Failed和unqualified保留；未把数值差异称为timer缺陷。
 
 **文档检查：** S1–S6均未发现明显缺陷；最新plan/progress已包含TP缺口与observer失败。
 **归因：** 无。
@@ -3140,15 +3141,15 @@ P3 existingSQLite reanalysis submitted,2026-11-13: exp-1113-210237-533668/owner2
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原sources/worktrees与baseline证据保留。 |
-| P2 | PASS | Fixed target、8GPU、B-before-A、5%/10%不变。 |
-| P3 | TODO | 原六份完整分析已消费；修正后重算正在运行。 |
-| P4 | TODO | 首个gradient差异已定位；TP correction的CPU/module/simulator验证通过，GPU/full-state待验证。 |
-| P5a | PASS | Fixed-target mapping已记录。 |
-| P5b | TODO | 依赖完整old-source correction。 |
-| P6B | TODO | 正式accuracy、overlap和full fake待完成。 |
-| P6A | TODO | B后资源与full-model accuracy待完成。 |
-| P7 | TODO | Skill/archive/consolidation待完成。 |
+| P1 | PASS | 原sources/worktrees与baseline证据保留。
+| P2 | PASS | Fixed target、8GPU、B-before-A、5%/10%不变。
+| P3 | TODO | 原六份完整分析已消费；修正后重算正在运行。
+| P4 | TODO | 首个gradient差异已定位；TP correction的CPU/module/simulator验证通过，GPU/full-state待验证。
+| P5a | PASS | Fixed-target mapping已记录。
+| P5b | TODO | 依赖完整old-source correction。
+| P6B | TODO | 正式accuracy、overlap和full fake待完成。
+| P6A | TODO | B后资源与full-model accuracy待完成。
+| P7 | TODO | Skill/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3157,13 +3158,13 @@ P3 existingSQLite reanalysis submitted,2026-11-13: exp-1113-210237-533668/owner2
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Observer修复后完成1GPU实测；新增TP检查直接验证已测capture缺口。 |
-| D2 细节反复重试 | CLEAR | Actuallayer5结果区分梯度来源；simulator首次发现duplicatecomm后修正，没有重复完整模型重跑。 |
-| D3 支线问题修补 | CLEAR | TPcall/metadata/compute-sequencing是已观测缺口的完整路径。 |
-| D4 可并行任务停滞 | CLEAR | CPUreanalysis与0GPUmodule及1GPU准备并进；明确sourcefreeze。 |
-| D5 超范围镀金 | CLEAR | 保留coarseops、现有_reduce/CMD/decomposition/traceformat；无新coreAPI/schema。 |
-| D6 分析空转 | CLEAR | d1ac6cf交付实际梯度/六份原输出；TPcapture与simulatorchecks形成可验证修正。 |
-| D7 路线违背 | CLEAR | OriginalFailed/unqualified不改，未放宽equality或formalcriteria；B总GPU≤1。 |
+| D1 工具打磨 | CLEAR | Observer修复后完成1GPU实测；新增TP检查直接验证已测capture缺口。
+| D2 细节反复重试 | CLEAR | Actuallayer5结果区分梯度来源；simulator首次发现duplicatecomm后修正，没有重复完整模型重跑。
+| D3 支线问题修补 | CLEAR | TPcall/metadata/compute-sequencing是已观测缺口的完整路径。
+| D4 可并行任务停滞 | CLEAR | CPUreanalysis与0GPUmodule及1GPU准备并进；明确sourcefreeze。
+| D5 超范围镀金 | CLEAR | 保留coarseops、现有_reduce/CMD/decomposition/traceformat；无新coreAPI/schema。
+| D6 分析空转 | CLEAR | d1ac6cf交付实际梯度/六份原输出；TPcapture与simulatorchecks形成可验证修正。
+| D7 路线违背 | CLEAR | OriginalFailed/unqualified不改，未放宽equality或formalcriteria；B总GPU≤1。
 
 **文档检查：** S5：plan/progress旧reader状态已按终态更新；S1–S4/S6无明显缺陷。
 **归因：** 无执行偏离。
@@ -3197,15 +3198,15 @@ P4 actual TP primitive milestone,2026-11-13: exp-1113-210655-002424/owner26915 e
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原source与worktrees保留。 |
-| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%不变。 |
-| P3 | TODO | 六份native SQLite重算Running；完整覆盖待验。 |
-| P4 | TODO | TP primitive已实测通过；local backward和完整state仍待验。 |
-| P5a | PASS | Target mapping已有记录。 |
-| P5b | TODO | 依赖完成old-source correction。 |
-| P6B | TODO | 正式三轮accuracy、overlap、full fake待验。 |
-| P6A | TODO | B后资源和full-model accuracy待验。 |
-| P7 | TODO | Experience skill、archive、最终consolidation待完成。 |
+| P1 | PASS | 原source与worktrees保留。
+| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%不变。
+| P3 | TODO | 六份native SQLite重算Running；完整覆盖待验。
+| P4 | TODO | TP primitive已实测通过；local backward和完整state仍待验。
+| P5a | PASS | Target mapping已有记录。
+| P5b | TODO | 依赖完成old-source correction。
+| P6B | TODO | 正式三轮accuracy、overlap、full fake待验。
+| P6A | TODO | B后资源和full-model accuracy待验。
+| P7 | TODO | Experience skill、archive、最终consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3214,13 +3215,13 @@ P4 actual TP primitive milestone,2026-11-13: exp-1113-210655-002424/owner26915 e
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 直接消费已提交primitive，没有扩展测试工具。 |
-| D2 细节反复重试 | CLEAR | 未重跑full strict模型；下一实验分解first backward差异。 |
-| D3 支线问题修补 | CLEAR | TP finalization是已观察的实际compute/metadata缺口。 |
-| D4 可并行任务停滞 | CLEAR | CPU reanalysis继续，已消费独立1GPU primitive；5filefreeze是真实依赖。 |
-| D5 超范围镀金 | CLEAR | 无coreAPI、trace schema、threshold或scope扩展。 |
-| D6 分析空转 | CLEAR | TP实际GPU结果已形成验证交付。 |
-| D7 路线违背 | CLEAR | Coarseops、strict equality、B-before-A均保留。 |
+| D1 工具打磨 | CLEAR | 直接消费已提交primitive，没有扩展测试工具。
+| D2 细节反复重试 | CLEAR | 未重跑full strict模型；下一实验分解first backward差异。
+| D3 支线问题修补 | CLEAR | TP finalization是已观察的实际compute/metadata缺口。
+| D4 可并行任务停滞 | CLEAR | CPU reanalysis继续，已消费独立1GPU primitive；5filefreeze是真实依赖。
+| D5 超范围镀金 | CLEAR | 无coreAPI、trace schema、threshold或scope扩展。
+| D6 分析空转 | CLEAR | TP实际GPU结果已形成验证交付。
+| D7 路线违背 | CLEAR | Coarseops、strict equality、B-before-A均保留。
 
 **文档检查：** S1–S6未发现明显缺陷；P4仍未标成完整PASS。
 **归因：** 无。
@@ -3255,15 +3256,15 @@ P4 actuallocal backward branches,2026-11-13: exp-1113-211533-581415/owner35237ex
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Original source和隔离worktrees保留。 |
-| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%不变。 |
-| P3 | TODO | 六份corrected native reanalysis仍待最终消费。 |
-| P4 | TODO | Actual TP和local backward已验证；matched deterministic full-work/state待验。 |
-| P5a | PASS | Target mapping已有记录。 |
-| P5b | TODO | Old-source fidelity仍未完成。 |
-| P6B | TODO | Formal timing、overlap和full fake待验。 |
-| P6A | TODO | B后资源和full-model accuracy待验。 |
-| P7 | TODO | Skills、archive、最终consolidation待完成。 |
+| P1 | PASS | Original source和隔离worktrees保留。
+| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%不变。
+| P3 | TODO | 六份corrected native reanalysis仍待最终消费。
+| P4 | TODO | Actual TP和local backward已验证；matched deterministic full-work/state待验。
+| P5a | PASS | Target mapping已有记录。
+| P5b | TODO | Old-source fidelity仍未完成。
+| P6B | TODO | Formal timing、overlap和full fake待验。
+| P6A | TODO | B后资源和full-model accuracy待验。
+| P7 | TODO | Skills、archive、最终consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3272,13 +3273,13 @@ P4 actuallocal backward branches,2026-11-13: exp-1113-211533-581415/owner35237ex
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Branch probe直接区分first backward原因，并已停止；新增mode仅服务matched work。 |
-| D2 细节反复重试 | CLEAR | 预记录三假设，实际结果定位expert重复累加并排除观察到的router变化；下一步匹配两侧mode。 |
-| D3 支线问题修补 | CLEAR | 首个backward差异阻止exact replay/state资格，归P4。 |
-| D4 可并行任务停滞 | CLEAR | CPU reanalysis与GPU分支诊断并行；GPU下一步串行遵守总8卡上限。 |
-| D5 超范围镀金 | CLEAR | Audit-only mode属于已发生计算差异验证，没有core schema/threshold扩展。 |
-| D6 分析空转 | CLEAR | 实际branch结果收窄原因，产生matched-control决策。 |
-| D7 路线违背 | CLEAR | 不用fake-onlydeterminism声称native匹配；strict和正式标准保持。 |
+| D1 工具打磨 | CLEAR | Branch probe直接区分first backward原因，并已停止；新增mode仅服务matched work。
+| D2 细节反复重试 | CLEAR | 预记录三假设，实际结果定位expert重复累加并排除观察到的router变化；下一步匹配两侧mode。
+| D3 支线问题修补 | CLEAR | 首个backward差异阻止exact replay/state资格，归P4。
+| D4 可并行任务停滞 | CLEAR | CPU reanalysis与GPU分支诊断并行；GPU下一步串行遵守总8卡上限。
+| D5 超范围镀金 | CLEAR | Audit-only mode属于已发生计算差异验证，没有core schema/threshold扩展。
+| D6 分析空转 | CLEAR | 实际branch结果收窄原因，产生matched-control决策。
+| D7 路线违背 | CLEAR | 不用fake-onlydeterminism声称native匹配；strict和正式标准保持。
 
 **文档检查：** S5 plan读者状态已补充实际终态与新route；S1–S4/S6无明显缺陷。
 **归因：** 无执行偏离。
@@ -3315,15 +3316,15 @@ P4 global-mode admission correction,2026-11-13: exp-1113-212126-972725 intention
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Original source与worktrees保留。 |
-| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10%保持。 |
-| P3 | TODO | Six-profile oracle已完整；matchedfake及unperturbedstep仍未验。 |
-| P4 | TODO | TP与localbranch验证完成；backward-only native/fake与state待验。 |
-| P5a | PASS | Compatibility mapping已记录。 |
-| P5b | TODO | Old-source correction/accuracy仍未完成。 |
-| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
-| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
-| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+| P1 | PASS | Original source与worktrees保留。
+| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10%保持。
+| P3 | TODO | Six-profile oracle已完整；matchedfake及unperturbedstep仍未验。
+| P4 | TODO | TP与localbranch验证完成；backward-only native/fake与state待验。
+| P5a | PASS | Compatibility mapping已记录。
+| P5b | TODO | Old-source correction/accuracy仍未完成。
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。
+| P6A | TODO | B后resources/fullmodelaccuracy待验。
+| P7 | TODO | Experience skill/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3332,13 +3333,13 @@ P4 global-mode admission correction,2026-11-13: exp-1113-212126-972725 intention
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 直接消费完整oracle；scope检查针对已识别可达CUDAhistc限制。 |
-| D2 细节反复重试 | CLEAR | Globaladmission未产nativework并主动停止；下一配置基于文档/代码定位具体forward限制。 |
-| D3 支线问题修补 | CLEAR | Matchedcontrol仍用于firstgradient资格，不修无关行为。 |
-| D4 可并行任务停滞 | CLEAR | CPUoracle与GPUroute并进；GPUadmission受总8卡限制串行。 |
-| D5 超范围镀金 | CLEAR | Globalmode被同一步移除；backwardscope复用existingobserver，formalcriteria不变。 |
-| D6 分析空转 | CLEAR | 480samples完整qualified和16rankphase数值形成P3交付。 |
-| D7 路线违背 | CLEAR | Nativecoverage不称fakeaccuracy；主动stop的actualstate/Pod403限制保留。 |
+| D1 工具打磨 | CLEAR | 直接消费完整oracle；scope检查针对已识别可达CUDAhistc限制。
+| D2 细节反复重试 | CLEAR | Globaladmission未产nativework并主动停止；下一配置基于文档/代码定位具体forward限制。
+| D3 支线问题修补 | CLEAR | Matchedcontrol仍用于firstgradient资格，不修无关行为。
+| D4 可并行任务停滞 | CLEAR | CPUoracle与GPUroute并进；GPUadmission受总8卡限制串行。
+| D5 超范围镀金 | CLEAR | Globalmode被同一步移除；backwardscope复用existingobserver，formalcriteria不变。
+| D6 分析空转 | CLEAR | 480samples完整qualified和16rankphase数值形成P3交付。
+| D7 路线违背 | CLEAR | Nativecoverage不称fakeaccuracy；主动stop的actualstate/Pod403限制保留。
 
 **文档检查：** S5：plan的globalmode描述已按实际control修正；S1–S4/S6无明显缺陷。
 **归因：** 无执行偏离。
@@ -3376,15 +3377,15 @@ P4 matched deterministic native milestone,2026-11-13: exp-1113-213051-270158/own
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原source与隔离worktrees保留。 |
-| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%保持。 |
-| P3 | TODO | Native oracle完整；matchedfake、unperturbedstep未验。 |
-| P4 | TODO | 两步native backward-only reference已成功；CPU operands和fake/state待验。 |
-| P5a | PASS | Target compatibility mapping已记录。 |
-| P5b | TODO | Old-source fidelity仍未完成。 |
-| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
-| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
-| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+| P1 | PASS | 原source与隔离worktrees保留。
+| P2 | PASS | Fixed target、B-before-A、8H800、5%/10%保持。
+| P3 | TODO | Native oracle完整；matchedfake、unperturbedstep未验。
+| P4 | TODO | 两步native backward-only reference已成功；CPU operands和fake/state待验。
+| P5a | PASS | Target compatibility mapping已记录。
+| P5b | TODO | Old-source fidelity仍未完成。
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。
+| P6A | TODO | B后resources/fullmodelaccuracy待验。
+| P7 | TODO | Experience skill/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3393,13 +3394,13 @@ P4 matched deterministic native milestone,2026-11-13: exp-1113-213051-270158/own
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 修改existingprobe只为匹配实际2-step native scheduler和1GPUfirstboundary；六项CPU检查已停止。 |
-| D2 细节反复重试 | CLEAR | 消费预记录expert-accumulation假设的matchednative control；没有重复提交或重新试defaultfullmodel。 |
-| D3 支线问题修补 | CLEAR | Starting状态读取修正仅保证正确消费当前job，未改变business行为。 |
-| D4 可并行任务停滞 | CLEAR | Native8卡终态后CPUinputs已提交；fake必须等待READY，遵守8卡总上限。 |
-| D5 超范围镀金 | CLEAR | 未改core接口、equality、measurement标准或scope。 |
-| D6 分析空转 | CLEAR | Native16完整rank-steps、真实container/owner终态与12hashes已形成交付。 |
-| D7 路线违背 | CLEAR | 两侧matchedmode、coarseops、strict、B-before-A均保留。 |
+| D1 工具打磨 | CLEAR | 修改existingprobe只为匹配实际2-step native scheduler和1GPUfirstboundary；六项CPU检查已停止。
+| D2 细节反复重试 | CLEAR | 消费预记录expert-accumulation假设的matchednative control；没有重复提交或重新试defaultfullmodel。
+| D3 支线问题修补 | CLEAR | Starting状态读取修正仅保证正确消费当前job，未改变business行为。
+| D4 可并行任务停滞 | CLEAR | Native8卡终态后CPUinputs已提交；fake必须等待READY，遵守8卡总上限。
+| D5 超范围镀金 | CLEAR | 未改core接口、equality、measurement标准或scope。
+| D6 分析空转 | CLEAR | Native16完整rank-steps、真实container/owner终态与12hashes已形成交付。
+| D7 路线违背 | CLEAR | 两侧matchedmode、coarseops、strict、B-before-A均保留。
 
 **文档检查：** S1–S6未发现明显缺陷；plan已记录native终态、CPU8filefreeze与1GPUroute。
 **归因：** 无。
@@ -3430,15 +3431,15 @@ P4 CPU deterministic operands milestone,2026-11-13: exp-1113-214259-617821/owner
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原source与worktrees保留。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%保持。 |
-| P3 | TODO | Nativeoracle完整；matchedfake和unperturbedstep待验。 |
-| P4 | TODO | Nativecontrol与CPUoperands已完成；strictfake/state仍待验。 |
-| P5a | PASS | Compatibilitymapping已记录。 |
-| P5b | TODO | Old-sourcefidelity尚未完成。 |
-| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
-| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
-| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+| P1 | PASS | 原source与worktrees保留。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%保持。
+| P3 | TODO | Nativeoracle完整；matchedfake和unperturbedstep待验。
+| P4 | TODO | Nativecontrol与CPUoperands已完成；strictfake/state仍待验。
+| P5a | PASS | Compatibilitymapping已记录。
+| P5b | TODO | Old-sourcefidelity尚未完成。
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。
+| P6A | TODO | B后resources/fullmodelaccuracy待验。
+| P7 | TODO | Experience skill/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3447,13 +3448,13 @@ P4 CPU deterministic operands milestone,2026-11-13: exp-1113-214259-617821/owner
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只消费CPUready和当前1GPUprobe必要的actual-inputdryrun。 |
-| D2 细节反复重试 | CLEAR | CPUjob一次成功，无重复提交；待验证预记录matchedgradient假设。 |
-| D3 支线问题修补 | CLEAR | 没有新sidefix。 |
-| D4 可并行任务停滞 | CLEAR | Fake依赖实际READY；native/CPU已结束，1GPUroute现在可执行。 |
-| D5 超范围镀金 | CLEAR | 没有coreAPI/threshold/scope扩展。 |
-| D6 分析空转 | CLEAR | 128tensors/384boundaries与16actualbackwardmode验证交付已形成。 |
-| D7 路线违背 | CLEAR | Exactequality、matchedmode/window和B资源保持。 |
+| D1 工具打磨 | CLEAR | 只消费CPUready和当前1GPUprobe必要的actual-inputdryrun。
+| D2 细节反复重试 | CLEAR | CPUjob一次成功，无重复提交；待验证预记录matchedgradient假设。
+| D3 支线问题修补 | CLEAR | 没有新sidefix。
+| D4 可并行任务停滞 | CLEAR | Fake依赖实际READY；native/CPU已结束，1GPUroute现在可执行。
+| D5 超范围镀金 | CLEAR | 没有coreAPI/threshold/scope扩展。
+| D6 分析空转 | CLEAR | 128tensors/384boundaries与16actualbackwardmode验证交付已形成。
+| D7 路线违背 | CLEAR | Exactequality、matchedmode/window和B资源保持。
 
 **文档检查：** S1–S6未发现明显缺陷；plan已更新CPUterminal/8hashrelease/1GPUroute。
 **归因：** 无。
@@ -3484,15 +3485,15 @@ P4 matched deterministic strict fake milestone,2026-11-13: exp-1113-215002-45393
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline与worktrees保留。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%保持。 |
-| P3 | TODO | Nativeoracle完整；matchedtiming与unperturbedstep待验。 |
-| P4 | TODO | Rank0firstbackward与全部55preDPgradients已exact；remoteDP/state待验。 |
-| P5a | PASS | Compatibilitymapping已记录。 |
-| P5b | TODO | Old-sourcefidelity尚未完成。 |
-| P6B | TODO | Formalaccuracy、overlap、fullfake待验。 |
-| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
-| P7 | TODO | Experience skill/archive/consolidation待完成。 |
+| P1 | PASS | Baseline与worktrees保留。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%保持。
+| P3 | TODO | Nativeoracle完整；matchedtiming与unperturbedstep待验。
+| P4 | TODO | Rank0firstbackward与全部55preDPgradients已exact；remoteDP/state待验。
+| P5a | PASS | Compatibilitymapping已记录。
+| P5b | TODO | Old-sourcefidelity尚未完成。
+| P6B | TODO | Formalaccuracy、overlap、fullfake待验。
+| P6A | TODO | B后resources/fullmodelaccuracy待验。
+| P7 | TODO | Experience skill/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3501,13 +3502,13 @@ P4 matched deterministic strict fake milestone,2026-11-13: exp-1113-215002-45393
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 没有扩展probe；直接执行actualinputs与strictcomparison并消费结果。 |
-| D2 细节反复重试 | CLEAR | Matchedcontrol一次成功，192exchanges/55preDPexact将原因收窄至下一个真实DPboundary。 |
-| D3 支线问题修补 | CLEAR | Selectedlr/scaling证据只用于解释当前optimizer资格。 |
-| D4 可并行任务停滞 | CLEAR | Runtime33core/inputfreeze是真实共享文件依赖；后续native8卡与其他GPU工作仍须串行。 |
-| D5 超范围镀金 | CLEAR | 未改coreAPI/threshold/scope。 |
-| D6 分析空转 | CLEAR | Actualcompletefirststep和exactpreDP形成P4验证交付。 |
-| D7 路线违背 | CLEAR | 不把lr0weightsTrue、DP残差或auditwalltime当完整state/timingpass。 |
+| D1 工具打磨 | CLEAR | 没有扩展probe；直接执行actualinputs与strictcomparison并消费结果。
+| D2 细节反复重试 | CLEAR | Matchedcontrol一次成功，192exchanges/55preDPexact将原因收窄至下一个真实DPboundary。
+| D3 支线问题修补 | CLEAR | Selectedlr/scaling证据只用于解释当前optimizer资格。
+| D4 可并行任务停滞 | CLEAR | Runtime33core/inputfreeze是真实共享文件依赖；后续native8卡与其他GPU工作仍须串行。
+| D5 超范围镀金 | CLEAR | 未改coreAPI/threshold/scope。
+| D6 分析空转 | CLEAR | Actualcompletefirststep和exactpreDP形成P4验证交付。
+| D7 路线违背 | CLEAR | 不把lr0weightsTrue、DP残差或auditwalltime当完整state/timingpass。
 
 **文档检查：** S1–S6未发现明显缺陷；plan已更新33hashrelease、actualfirststep与DPfrontier。
 **归因：** 无。
@@ -3541,15 +3542,15 @@ P4 native reduction capture milestone,2026-11-13: exp-1113-220245-701836/owner54
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline和worktrees已保留。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%已接受。 |
-| P3 | TODO | 正式matchedtiming、profilerperturbation和step对比未完成。 |
-| P4 | TODO | Rank0preDPexact；native64reductioninputs已产出，replay/state待验。 |
-| P5a | PASS | Targetcompatibilitymapping已记录。 |
-| P5b | TODO | Old-sourcefidelity尚未完成。 |
-| P6B | TODO | Accuracy、overlap、fullfake待验。 |
-| P6A | TODO | B后资源及fullmodelaccuracy待验。 |
-| P7 | TODO | Experience skill、archive及consolidation未完成。 |
+| P1 | PASS | Baseline和worktrees已保留。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%已接受。
+| P3 | TODO | 正式matchedtiming、profilerperturbation和step对比未完成。
+| P4 | TODO | Rank0preDPexact；native64reductioninputs已产出，replay/state待验。
+| P5a | PASS | Targetcompatibilitymapping已记录。
+| P5b | TODO | Old-sourcefidelity尚未完成。
+| P6B | TODO | Accuracy、overlap、fullfake待验。
+| P6A | TODO | B后资源及fullmodelaccuracy待验。
+| P7 | TODO | Experience skill、archive及consolidation未完成。
 
 ## 2. 偏离检测
 
@@ -3558,13 +3559,13 @@ P4 native reduction capture milestone,2026-11-13: exp-1113-220245-701836/owner54
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 6f0fa5b补齐当前DPstate所需的实际groupcapture，未扩展无关工具。 |
-| D2 细节反复重试 | CLEAR | PreDPexact后只测下一个DPboundary；nativecapture一次成功。 |
-| D3 支线问题修补 | CLEAR | Capture拒绝DP4和遗漏expertDP直接阻塞P4state资格。 |
-| D4 可并行任务停滞 | CLEAR | Native8GPU遵守总资源上限；Denseformalcommands已独立准备。 |
-| D5 超范围镀金 | CLEAR | 未改core接口、equality或验收scope。 |
-| D6 分析空转 | CLEAR | Native64records及16完整rank-steps形成实际交付。 |
-| D7 路线违背 | CLEAR | 保留coarseops、strict、CPUbeforeGPU和B-before-A。 |
+| D1 工具打磨 | CLEAR | 6f0fa5b补齐当前DPstate所需的实际groupcapture，未扩展无关工具。
+| D2 细节反复重试 | CLEAR | PreDPexact后只测下一个DPboundary；nativecapture一次成功。
+| D3 支线问题修补 | CLEAR | Capture拒绝DP4和遗漏expertDP直接阻塞P4state资格。
+| D4 可并行任务停滞 | CLEAR | Native8GPU遵守总资源上限；Denseformalcommands已独立准备。
+| D5 超范围镀金 | CLEAR | 未改core接口、equality或验收scope。
+| D6 分析空转 | CLEAR | Native64records及16完整rank-steps形成实际交付。
+| D7 路线违背 | CLEAR | 保留coarseops、strict、CPUbeforeGPU和B-before-A。
 
 **文档检查：** S1–S6未发现明显缺陷；P4已拥有remoteDP/state和nativecapture工作。
 **归因：** 无。
@@ -3600,15 +3601,15 @@ P4 CPU reduction qualification completed,2026-11-13: exp-1113-221254-336882/laun
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline及worktrees已记录。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU和5%/10%保持。 |
-| P3 | TODO | 正式timing和profilerperturbation待完成。 |
-| P4 | TODO | Native64payloads和DP2重构已通过；DP4和完整fake state待验。 |
-| P5a | PASS | Compatibilitymapping已有记录。 |
-| P5b | TODO | 迁移尚未开始。 |
-| P6B | TODO | Accuracy、overlap及fullfake待验。 |
-| P6A | TODO | B后资源和fullmodelaccuracy待确定。 |
-| P7 | TODO | Skills、archive和consolidation未完成。 |
+| P1 | PASS | Baseline及worktrees已记录。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU和5%/10%保持。
+| P3 | TODO | 正式timing和profilerperturbation待完成。
+| P4 | TODO | Native64payloads和DP2重构已通过；DP4和完整fake state待验。
+| P5a | PASS | Compatibilitymapping已有记录。
+| P5b | TODO | 迁移尚未开始。
+| P6B | TODO | Accuracy、overlap及fullfake待验。
+| P6A | TODO | B后资源和fullmodelaccuracy待确定。
+| P7 | TODO | Skills、archive和consolidation未完成。
 
 ## 2. 偏离检测
 
@@ -3617,13 +3618,13 @@ P4 CPU reduction qualification completed,2026-11-13: exp-1113-221254-336882/laun
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Inspector只验证当前64实际operands；完成后停止扩展。 |
-| D2 细节反复重试 | CLEAR | 预记录的global addition-tree假设被实际数据排除，DP2原因已收窄。 |
-| D3 支线问题修补 | CLEAR | HTTPResponse读取修正只恢复同一job的只读观察。 |
-| D4 可并行任务停滞 | CLEAR | 全部fake依赖实际READY；Denseformalcommands已准备，后续DP4取证占用同一8GPU预算。 |
-| D5 超范围镀金 | CLEAR | 没有core接口、验收或模型scope扩展。 |
-| D6 分析空转 | CLEAR | Native64payloads和24实际DP2重构形成交付，DP4四组结果已决定下一步。 |
-| D7 路线违背 | CLEAR | 保留strict、CPUbeforeGPU、coarseops和B-before-A。 |
+| D1 工具打磨 | CLEAR | Inspector只验证当前64实际operands；完成后停止扩展。
+| D2 细节反复重试 | CLEAR | 预记录的global addition-tree假设被实际数据排除，DP2原因已收窄。
+| D3 支线问题修补 | CLEAR | HTTPResponse读取修正只恢复同一job的只读观察。
+| D4 可并行任务停滞 | CLEAR | 全部fake依赖实际READY；Denseformalcommands已准备，后续DP4取证占用同一8GPU预算。
+| D5 超范围镀金 | CLEAR | 没有core接口、验收或模型scope扩展。
+| D6 分析空转 | CLEAR | Native64payloads和24实际DP2重构形成交付，DP4四组结果已决定下一步。
+| D7 路线违背 | CLEAR | 保留strict、CPUbeforeGPU、coarseops和B-before-A。
 
 **文档检查：** S1–S6未发现明显缺陷；P4已有DP/state证据及后续诊断归属。
 **归因：** 无。
@@ -3662,15 +3663,15 @@ P4 resume checkpoint,2026-11-13: resumed worktree trace-fidelity-qwen-output-sha
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline、source和worktree已保留。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU和5%/10%已确认。 |
-| P3 | TODO | Formaltiming和profilerperturbation尚未完成。 |
-| P4 | TODO | DP2exact；DP4actualoutputs等待现有nativejob。 |
-| P5a | PASS | Targetcompatibilitymapping已记录。 |
-| P5b | TODO | 依赖P3/P4完成后迁移。 |
-| P6B | TODO | Accuracy、overlap及fullfake待验证。 |
-| P6A | TODO | B后资源及fullmodelaccuracy待验证。 |
-| P7 | TODO | Skills、archive和consolidation尚未完成。 |
+| P1 | PASS | Baseline、source和worktree已保留。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU和5%/10%已确认。
+| P3 | TODO | Formaltiming和profilerperturbation尚未完成。
+| P4 | TODO | DP2exact；DP4actualoutputs等待现有nativejob。
+| P5a | PASS | Targetcompatibilitymapping已记录。
+| P5b | TODO | 依赖P3/P4完成后迁移。
+| P6B | TODO | Accuracy、overlap及fullfake待验证。
+| P6A | TODO | B后资源及fullmodelaccuracy待验证。
+| P7 | TODO | Skills、archive和consolidation尚未完成。
 
 ## 2. 偏离检测
 
@@ -3679,13 +3680,13 @@ P4 resume checkpoint,2026-11-13: resumed worktree trace-fidelity-qwen-output-sha
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 输出和mask补充仅服务当前DP4求和顺序缺口。 |
-| D2 细节反复重试 | CLEAR | 不重复native提交；现有DP2/globaltree结果明确限定下一假设。 |
-| D3 支线问题修补 | CLEAR | 没有修复非主线问题。 |
-| D4 可并行任务停滞 | CLEAR | 8GPU资源已由Z请求；CPU分析已准备，DenseCPU准备可继续。 |
-| D5 超范围镀金 | CLEAR | 未改coreformat、equality、threshold或scope。 |
-| D6 分析空转 | CLEAR | 输出验证能力和可执行CPUlauncher已形成；等待真实outputs。 |
-| D7 路线违背 | CLEAR | 保持coarseops、strict和CPUbeforeGPU；source冻结未变。 |
+| D1 工具打磨 | CLEAR | 输出和mask补充仅服务当前DP4求和顺序缺口。
+| D2 细节反复重试 | CLEAR | 不重复native提交；现有DP2/globaltree结果明确限定下一假设。
+| D3 支线问题修补 | CLEAR | 没有修复非主线问题。
+| D4 可并行任务停滞 | CLEAR | 8GPU资源已由Z请求；CPU分析已准备，DenseCPU准备可继续。
+| D5 超范围镀金 | CLEAR | 未改coreformat、equality、threshold或scope。
+| D6 分析空转 | CLEAR | 输出验证能力和可执行CPUlauncher已形成；等待真实outputs。
+| D7 路线违背 | CLEAR | 保持coarseops、strict和CPUbeforeGPU；source冻结未变。
 
 **文档检查：** S1–S6均未发现明显缺陷；P4明确拥有DP/state资格。
 **归因：** 无。
@@ -3716,15 +3717,15 @@ P3 existing Dense input milestone,2026-11-13: investigation found old_dense_matc
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline和隔离worktree保持。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU及5%/10%保持。 |
-| P3 | TODO | Denseinputs已复核；correctedformal测量仍待验。 |
-| P4 | TODO | DP4actualoutputs等待Z，完整state待验。 |
-| P5a | PASS | Targetmapping已记录。 |
-| P5b | TODO | 迁移依赖P3/P4。 |
-| P6B | TODO | Formalaccuracy、overlap/fullfake未完成。 |
-| P6A | TODO | B后resources/fullmodelaccuracy未完成。 |
-| P7 | TODO | Skills/archive/consolidation未完成。 |
+| P1 | PASS | Baseline和隔离worktree保持。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU及5%/10%保持。
+| P3 | TODO | Denseinputs已复核；correctedformal测量仍待验。
+| P4 | TODO | DP4actualoutputs等待Z，完整state待验。
+| P5a | PASS | Targetmapping已记录。
+| P5b | TODO | 迁移依赖P3/P4。
+| P6B | TODO | Formalaccuracy、overlap/fullfake未完成。
+| P6A | TODO | B后resources/fullmodelaccuracy未完成。
+| P7 | TODO | Skills/archive/consolidation未完成。
 
 ## 2. 偏离检测
 
@@ -3733,13 +3734,13 @@ P3 existing Dense input milestone,2026-11-13: investigation found old_dense_matc
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只复核正式Dense输入，无新validator泛化。 |
-| D2 细节反复重试 | CLEAR | 复用既有native与960strict结果，未重复capture。 |
-| D3 支线问题修补 | CLEAR | Dense正式窗口是P3验收必要输入。 |
-| D4 可并行任务停滞 | CLEAR | Z请求8GPU等待调度；独立CPU准备已推进。 |
-| D5 超范围镀金 | CLEAR | 未改scope、core、format或equality。 |
-| D6 分析空转 | CLEAR | Durableinputsready证据形成，避免重复GPU准备。 |
-| D7 路线违背 | CLEAR | 不把priorbaseline的工作资格称correctedtimingpass。 |
+| D1 工具打磨 | CLEAR | 只复核正式Dense输入，无新validator泛化。
+| D2 细节反复重试 | CLEAR | 复用既有native与960strict结果，未重复capture。
+| D3 支线问题修补 | CLEAR | Dense正式窗口是P3验收必要输入。
+| D4 可并行任务停滞 | CLEAR | Z请求8GPU等待调度；独立CPU准备已推进。
+| D5 超范围镀金 | CLEAR | 未改scope、core、format或equality。
+| D6 分析空转 | CLEAR | Durableinputsready证据形成，避免重复GPU准备。
+| D7 路线违背 | CLEAR | 不把priorbaseline的工作资格称correctedtimingpass。
 
 **文档检查：** S5 `test_report_2026-11-13_matched_input_preparation.md`仍称GPUqualificationpending，实际已有完成capture与strictledger；已在原文件更新。S1–S4/S6未发现明显缺陷。
 **归因：** 无；发现文档问题，但没有造成执行偏离。
@@ -3777,15 +3778,15 @@ P4 actualoutput CPU validation,2026-11-13: watchowner45147 waitedforZSucceeded A
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | Baseline和worktree保持。 |
-| P2 | PASS | Fixedtarget、B-before-A、8GPU及5%/10%保持。 |
-| P3 | TODO | Denseinputs已ready；formal源/perturbation/step仍待验。 |
-| P4 | TODO | Nativeoutputs已捕获，AAactualpayloads和DP4算术待验。 |
-| P5a | PASS | Targetmapping和基本runtime已记录。 |
-| P5b | TODO | 迁移等待P3/P4完成。 |
-| P6B | TODO | Formalaccuracy、overlap/fullfake待验。 |
-| P6A | TODO | B后resources/fullmodelaccuracy待验。 |
-| P7 | TODO | Skills/archive/consolidation待完成。 |
+| P1 | PASS | Baseline和worktree保持。
+| P2 | PASS | Fixedtarget、B-before-A、8GPU及5%/10%保持。
+| P3 | TODO | Denseinputs已ready；formal源/perturbation/step仍待验。
+| P4 | TODO | Nativeoutputs已捕获，AAactualpayloads和DP4算术待验。
+| P5a | PASS | Targetmapping和基本runtime已记录。
+| P5b | TODO | 迁移等待P3/P4完成。
+| P6B | TODO | Formalaccuracy、overlap/fullfake待验。
+| P6A | TODO | B后resources/fullmodelaccuracy待验。
+| P7 | TODO | Skills/archive/consolidation待完成。
 
 ## 2. 偏离检测
 
@@ -3794,13 +3795,13 @@ P4 actualoutput CPU validation,2026-11-13: watchowner45147 waitedforZSucceeded A
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | Version/source和chunk检查仅补齐DP4已有诊断缺口。 |
-| D2 细节反复重试 | CLEAR | Z一次提交成功；actual2.18.6和dispatch规则收窄假设，LL/SIMPLE预测先于mask检查。 |
-| D3 支线问题修补 | CLEAR | Literal宏guard修正仅核实同一源码公式，无核心行为修补。 |
-| D4 可并行任务停滞 | CLEAR | 已完成独立Denseinputs复核和0GPUversion；Dense仍有source/timer资格未完成，AA五文件共享冻结真实存在。 |
-| D5 超范围镀金 | CLEAR | 新inspector只验证现有DP4ring能力；未扩coreformat/threshold。 |
-| D6 分析空转 | CLEAR | 64实际outputs和actualruntime形成交付，AA已执行。 |
-| D7 路线违背 | CLEAR | 不将kernelname当actualprotocol，不复制outputs或放宽strict；总GPU<=8。 |
+| D1 工具打磨 | CLEAR | Version/source和chunk检查仅补齐DP4已有诊断缺口。
+| D2 细节反复重试 | CLEAR | Z一次提交成功；actual2.18.6和dispatch规则收窄假设，LL/SIMPLE预测先于mask检查。
+| D3 支线问题修补 | CLEAR | Literal宏guard修正仅核实同一源码公式，无核心行为修补。
+| D4 可并行任务停滞 | CLEAR | 已完成独立Denseinputs复核和0GPUversion；Dense仍有source/timer资格未完成，AA五文件共享冻结真实存在。
+| D5 超范围镀金 | CLEAR | 新inspector只验证现有DP4ring能力；未扩coreformat/threshold。
+| D6 分析空转 | CLEAR | 64实际outputs和actualruntime形成交付，AA已执行。
+| D7 路线违背 | CLEAR | 不将kernelname当actualprotocol，不复制outputs或放宽strict；总GPU<=8。
 
 **文档检查：** S5 `plan.md`仍称nativeoutputs下一步capture，实际1113z完成；已改为AA及chunk验证。S1–S4/S6未发现明显缺陷。
 **归因：** 无；文档问题已纠正。
@@ -3837,15 +3838,15 @@ P4 inspection repair: readonlyNFS/JuiceFS np.load(mmap_mode="r") raised OSError1
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 已保存 baseline 和隔离 worktrees。 |
-| P2 | PASS | 固定 target、B-before-A、8 H800 和 5%/10% 条件保持。 |
-| P3 | TODO | Dense inputs 已准备；正式测量和 profiler perturbation 未完成。 |
-| P4 | TODO | AA 已完成，SIMPLE 布局兼容；固定算术重构和完整 state 未完成。 |
-| P5a | PASS | Target compatibility mapping 和 runtime 已记录。 |
-| P5b | TODO | 等待已验证的 P3/P4 能力迁移。 |
-| P6B | TODO | Accuracy、overlap 和 full fake 验证未完成。 |
-| P6A | TODO | B 后确定资源并验证 full-model accuracy。 |
-| P7 | TODO | Experience skills、archive 和 consolidation 未完成。 |
+| P1 | PASS | 已保存 baseline 和隔离 worktrees。
+| P2 | PASS | 固定 target、B-before-A、8 H800 和 5%/10% 条件保持。
+| P3 | TODO | Dense inputs 已准备；正式测量和 profiler perturbation 未完成。
+| P4 | TODO | AA 已完成，SIMPLE 布局兼容；固定算术重构和完整 state 未完成。
+| P5a | PASS | Target compatibility mapping 和 runtime 已记录。
+| P5b | TODO | 等待已验证的 P3/P4 能力迁移。
+| P6B | TODO | Accuracy、overlap 和 full fake 验证未完成。
+| P6A | TODO | B 后确定资源并验证 full-model accuracy。
+| P7 | TODO | Experience skills、archive 和 consolidation 未完成。
 
 ## 2. 偏离检测
 
@@ -3854,13 +3855,13 @@ P4 inspection repair: readonlyNFS/JuiceFS np.load(mmap_mode="r") raised OSError1
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只读取当前 DP4 masks；普通 NumPy load 修复实际 cloud mmap 限制。 |
-| D2 细节反复重试 | CLEAR | AA 无重复提交；预记录的 LL 被排除，SIMPLE 匹配并暴露一个 channel 的歧义。 |
-| D3 支线问题修补 | CLEAR | 没有修复无关组件。 |
-| D4 可并行任务停滞 | CLEAR | 本窗口释放 AA 共享文件冻结；Dense inputs/commands 已准备，下一窗口可独立核验源。 |
-| D5 超范围镀金 | CLEAR | 未改 core schema、equality、模型或正式验收条件。 |
-| D6 分析空转 | CLEAR | 64 实际 pairs 和全 buffer 结果产生固定重构的具体预测。 |
-| D7 路线违背 | CLEAR | 原 per-channel 唯一性 FAIL 保留；不把兼容算术当作实际 protocol。 |
+| D1 工具打磨 | CLEAR | 只读取当前 DP4 masks；普通 NumPy load 修复实际 cloud mmap 限制。
+| D2 细节反复重试 | CLEAR | AA 无重复提交；预记录的 LL 被排除，SIMPLE 匹配并暴露一个 channel 的歧义。
+| D3 支线问题修补 | CLEAR | 没有修复无关组件。
+| D4 可并行任务停滞 | CLEAR | 本窗口释放 AA 共享文件冻结；Dense inputs/commands 已准备，下一窗口可独立核验源。
+| D5 超范围镀金 | CLEAR | 未改 core schema、equality、模型或正式验收条件。
+| D6 分析空转 | CLEAR | 64 实际 pairs 和全 buffer 结果产生固定重构的具体预测。
+| D7 路线违背 | CLEAR | 原 per-channel 唯一性 FAIL 保留；不把兼容算术当作实际 protocol。
 
 **文档检查：** S3 内部诊断条件要求每个 channel 唯一，但当前 group[0,1,2,3] channel15 在两步都不能区分两个候选；正式数值条件没有冲突。S5 plan 仍称 AA 运行中，实际已结束。S1/S2/S4/S6 未发现明显缺陷。
 **归因：** 无；文档条件已根据测量纠正。
@@ -3905,15 +3906,15 @@ P4 first-step state integration CPU step completed, 2026-11-13: existing expert-
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始证据和隔离 worktrees 保留。 |
-| P2 | PASS | Target、资源、顺序和数值条件保持。 |
-| P3 | TODO | Dense 正式命令复核通过，实际 timing/perturbation 未完成。 |
-| P4 | TODO | 原镜像 DP4 和两步输入已通过；GPU 完整状态待验。 |
-| P5a | PASS | Target compatibility/runtime 已记录。 |
-| P5b | TODO | 等待已验证捕获能力迁移。 |
-| P6B | TODO | 正式 accuracy、overlap 和 full fake 未完成。 |
-| P6A | TODO | B 后 full-model accuracy 和资源未完成。 |
-| P7 | TODO | Skills、archive 和 consolidation 未完成。 |
+| P1 | PASS | 原始证据和隔离 worktrees 保留。
+| P2 | PASS | Target、资源、顺序和数值条件保持。
+| P3 | TODO | Dense 正式命令复核通过，实际 timing/perturbation 未完成。
+| P4 | TODO | 原镜像 DP4 和两步输入已通过；GPU 完整状态待验。
+| P5a | PASS | Target compatibility/runtime 已记录。
+| P5b | TODO | 等待已验证捕获能力迁移。
+| P6B | TODO | 正式 accuracy、overlap 和 full fake 未完成。
+| P6A | TODO | B 后 full-model accuracy 和资源未完成。
+| P7 | TODO | Skills、archive 和 consolidation 未完成。
 
 ## 2. 偏离检测
 
@@ -3922,13 +3923,13 @@ P4 first-step state integration CPU step completed, 2026-11-13: existing expert-
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 新能力只补现有 DP4/state 缺口；28 个相关 checks 后进入实际 GPU 验证。 |
-| D2 细节反复重试 | CLEAR | 固定预测在两种 CPU runtimes 的 16 次完整重构均通过；没有更改 equality。 |
-| D3 支线问题修补 | CLEAR | 未修复无关组件。 |
-| D4 可并行任务停滞 | CLEAR | P3 正式命令复核与 P4 CPU 重构同时推进；CPU 先于 GPU。 |
-| D5 超范围镀金 | CLEAR | 原粗粒度 operations、schema 和正式条件保持。 |
-| D6 分析空转 | CLEAR | 重构和原镜像输入完成，已提交可执行 state integration。 |
-| D7 路线违背 | CLEAR | B 总量维持 1 H800；first-step state 没有被称为正式 timing 或 A 完成。 |
+| D1 工具打磨 | CLEAR | 新能力只补现有 DP4/state 缺口；28 个相关 checks 后进入实际 GPU 验证。
+| D2 细节反复重试 | CLEAR | 固定预测在两种 CPU runtimes 的 16 次完整重构均通过；没有更改 equality。
+| D3 支线问题修补 | CLEAR | 未修复无关组件。
+| D4 可并行任务停滞 | CLEAR | P3 正式命令复核与 P4 CPU 重构同时推进；CPU 先于 GPU。
+| D5 超范围镀金 | CLEAR | 原粗粒度 operations、schema 和正式条件保持。
+| D6 分析空转 | CLEAR | 重构和原镜像输入完成，已提交可执行 state integration。
+| D7 路线违背 | CLEAR | B 总量维持 1 H800；first-step state 没有被称为正式 timing 或 A 完成。
 
 **文档检查：** S1–S6 未发现新的明显缺陷；plan 已同步 1113ah 资格和 GPU state 前置条件。
 **归因：** 无。
@@ -3961,15 +3962,15 @@ A Failed configmap Event was observed after successful container completion. Exa
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 隔离 worktrees 和旧 source 证据保留。 |
-| P2 | PASS | 固定 target、资源、顺序和标准不变。 |
-| P3 | TODO | Dense measured window 合格；正式三轮和 perturbation 未完成。 |
-| P4 | TODO | Rank0 first-step state exact；后续非零 LR、其他 ranks 和 timing 待验。 |
-| P5a | PASS | 固定 target compatibility/runtime 已记录。 |
-| P5b | TODO | 等待 P3/P4 交付。 |
-| P6B | TODO | 正式 accuracy、overlap 和 full fake 未完成。 |
-| P6A | TODO | B 后验证，资源未确定。 |
-| P7 | TODO | Skills、archive 和 consolidation 未完成。 |
+| P1 | PASS | 隔离 worktrees 和旧 source 证据保留。
+| P2 | PASS | 固定 target、资源、顺序和标准不变。
+| P3 | TODO | Dense measured window 合格；正式三轮和 perturbation 未完成。
+| P4 | TODO | Rank0 first-step state exact；后续非零 LR、其他 ranks 和 timing 待验。
+| P5a | PASS | 固定 target compatibility/runtime 已记录。
+| P5b | TODO | 等待 P3/P4 交付。
+| P6B | TODO | 正式 accuracy、overlap 和 full fake 未完成。
+| P6A | TODO | B 后验证，资源未确定。
+| P7 | TODO | Skills、archive 和 consolidation 未完成。
 
 ## 2. 偏离检测
 
@@ -3978,13 +3979,13 @@ A Failed configmap Event was observed after successful container completion. Exa
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 消费已有实际 GPU state，没有扩展无关 harness。 |
-| D2 细节反复重试 | CLEAR | 唯一 job 通过已有严格条件，无重复提交。 |
-| D3 支线问题修补 | CLEAR | Configmap Event 只核实，不修补无关平台组件。 |
-| D4 可并行任务停滞 | CLEAR | Dense 资格与 Qwen state 消费独立推进；下一步正式矩阵需隔离测量节点。 |
-| D5 超范围镀金 | CLEAR | 未改模型、equality、operation schema 或数值标准。 |
-| D6 分析空转 | CLEAR | State gate 已由实际 GPU 结果通过。 |
-| D7 路线违背 | CLEAR | First-step LR0 未当作非零 LR 或正式 timing 通过。 |
+| D1 工具打磨 | CLEAR | 消费已有实际 GPU state，没有扩展无关 harness。
+| D2 细节反复重试 | CLEAR | 唯一 job 通过已有严格条件，无重复提交。
+| D3 支线问题修补 | CLEAR | Configmap Event 只核实，不修补无关平台组件。
+| D4 可并行任务停滞 | CLEAR | Dense 资格与 Qwen state 消费独立推进；下一步正式矩阵需隔离测量节点。
+| D5 超范围镀金 | CLEAR | 未改模型、equality、operation schema 或数值标准。
+| D6 分析空转 | CLEAR | State gate 已由实际 GPU 结果通过。
+| D7 路线违背 | CLEAR | First-step LR0 未当作非零 LR 或正式 timing 通过。
 
 **文档检查：** S5 plan 的 first-step GPU pending 已落后于实际 Succeeded；本次直接同步。S1/S2/S3/S4/S6 未发现新缺陷。
 **归因：** 无。
@@ -4030,15 +4031,15 @@ P4 nonzero-LR rank0 milestone: bothnative/fake havegroupLRs[0,0,0] atstep0 and[0
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 | PASS | 原始源与隔离分支保留。 |
-| P2 | PASS | Target、资源、顺序和 criteria 保持。 |
-| P3 | TODO | Dense 正式 5/10/3 job 已 Running，完整结果待验。 |
-| P4 | TODO | Rank0 两步 state exact，非零 LR 更新通过；全 ranks 和 timing 待验。 |
-| P5a | PASS | 固定 target compatibility/runtime 已记录。 |
-| P5b | TODO | 等待已验证捕获能力迁移。 |
-| P6B | TODO | 正式 accuracy、overlap/full fake 未完成。 |
-| P6A | TODO | B 后完成，资源待确定。 |
-| P7 | TODO | Skills、archive/consolidation 未完成。 |
+| P1 | PASS | 原始源与隔离分支保留。
+| P2 | PASS | Target、资源、顺序和 criteria 保持。
+| P3 | TODO | Dense 正式 5/10/3 job 已 Running，完整结果待验。
+| P4 | TODO | Rank0 两步 state exact，非零 LR 更新通过；全 ranks 和 timing 待验。
+| P5a | PASS | 固定 target compatibility/runtime 已记录。
+| P5b | TODO | 等待已验证捕获能力迁移。
+| P6B | TODO | 正式 accuracy、overlap/full fake 未完成。
+| P6A | TODO | B 后完成，资源待确定。
+| P7 | TODO | Skills、archive/consolidation 未完成。
 
 ## 2. 偏离检测
 
@@ -4047,13 +4048,13 @@ P4 nonzero-LR rank0 milestone: bothnative/fake havegroupLRs[0,0,0] atstep0 and[0
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 两步支持用于真实非零 LR gate；node exclusion 用于正式测量隔离。 |
-| D2 细节反复重试 | CLEAR | CPU 历史 Pod404和错误序列化检查各有具体修正；两条GPU jobs均唯一。 |
-| D3 支线问题修补 | CLEAR | 不修改平台或无关组件。 |
-| D4 可并行任务停滞 | CLEAR | P3/P4在不同nodes同步推进，总2H800。 |
-| D5 超范围镀金 | CLEAR | 未改core接口、trace格式或标准。 |
-| D6 分析空转 | CLEAR | 非零LR与状态由实际GPU结果验证。 |
-| D7 路线违背 | CLEAR | 原source冻结、strict equality、5/10/3和B-before-A保留。 |
+| D1 工具打磨 | CLEAR | 两步支持用于真实非零 LR gate；node exclusion 用于正式测量隔离。
+| D2 细节反复重试 | CLEAR | CPU 历史 Pod404和错误序列化检查各有具体修正；两条GPU jobs均唯一。
+| D3 支线问题修补 | CLEAR | 不修改平台或无关组件。
+| D4 可并行任务停滞 | CLEAR | P3/P4在不同nodes同步推进，总2H800。
+| D5 超范围镀金 | CLEAR | 未改core接口、trace格式或标准。
+| D6 分析空转 | CLEAR | 非零LR与状态由实际GPU结果验证。
+| D7 路线违背 | CLEAR | 原source冻结、strict equality、5/10/3和B-before-A保留。
 
 **文档检查：** S1–S6 未发现新缺陷；plan已同步实际jobs和partialrank0完成。
 **归因：** 无。
@@ -4074,3 +4075,65 @@ P4 nonzero-LR rank0 milestone: bothnative/fake havegroupLRs[0,0,0] atstep0 and[0
 1. Rank0的非零LR第二步和完整optimizer/modelstate已exact。
 2. 两个GPUjobs真实隔离且都保持唯一，不能重复提交或提前释放源。
 3. Raw CMD elapsed与GPUactive差异仍须RCA；当前active诊断不能代替simulator和正式trace-duration验收。
+
+
+P4 all-rank two-step state completed, 2026-11-13: exp-1113-233725-518729/owner31971 ended Succeeded/exit0, containerexit0/restart0 on node0162. Personal API rechecked creator/image/currentlocalNFS, required exclusion ofDense0346 and40/40source hashes. Business reports16complete rank-steps,3072exact EPexchanges and208/208statechecks. Rank0 second-step LR0.00012 and changed native/fake weights are retained separately. Source freeze released only after consumption; Dense exp-1113-233310-179776/owner65086 remains Running with276frozen files andoneH800. Commands andlimits are in test_report_2026-11-13_qwen_reduction_outputs.md. Default-algorithm/TP2/formal timing and migration/B/A/skills are still pending.
+
+P3 existing-trace RCA probe: raw elapsed-vs-active diagnostic dense_raw_compute_check_1113ao.json reproducibly reports total34.2499%, forward230.0717%, backward19.3141%, optimizer1.8777%; expected numerical FAIL, not proof of timer defect. Existing forward-gap report already excludes interior synchronization as its cause. A new main-thread CUDA API query initially rejects duplicate UIDs: phase labels were excluded but autograd-node labels on the worker thread retain their parent UID. Exact label inspection demonstrates this; the temporary query now selects coarse labels by excluding both metadata kinds. This changes no production analyzer or timer. The query must remain scoped to main-thread API observations; it cannot classify autograd-thread launches or subtract API durations from GPU gaps.
+
+
+P3 runtime query completed, 2026-11-13: dense_cmd_runtime_calls_1113ap.json covers10measured steps; selected query/input hashes retained. Outer CUDA calls confirm existing forward launch counts with no interior synchronization. Backward calls are on autograd threads and outside this main-thread query. Optimizer5async memcpy calls total45.102940ms API median,5stream synchronizations total0.0168465ms; neither is a GPU gap decomposition. Same-capture on_nvtx elapsed medians94.14/162.605/88.44ms differ from rawon68.14/69.495/86.96ms. Keepmodes separate andstop extendingthis diagnostic. Result/limits appended in test_report_2026-11-13_dense_forward_gap.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始源与隔离分支证据保留。
+| P2 | PASS | Fixed target、B-before-A、8H800 ceiling 和数值标准保持。
+| P3 | TODO | Dense 正式矩阵 Running；scoped runtime query 已完成，observer/simulator 待验。
+| P4 | TODO | TP1 两步全8ranks/state gate 已完成；TP2、default algorithms 和正式 timing 待验。
+| P5a | PASS | Fixed target compatibility/runtime 已记录。
+| P5b | TODO | 按依赖等待 P3/P4 交付。
+| P6B | TODO | Accuracy、overlap、full fake 未完成。
+| P6A | TODO | B 后 full-model accuracy 与资源未完成。
+| P7 | TODO | Skills、archive/consolidation 未完成。
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 7547480 至全rank两步Qwen消费和scoped runtime查询｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | Runtime查询仅覆盖剩余coarse main-thread观察，已写明结束；下一步不扩展该工具。
+| D2 细节反复重试 | CLEAR | 临时查询的两次UID拒绝经实际phase/autograd标签定位后通过；无GPU重复提交或计时行为尝试。
+| D3 支线问题修补 | CLEAR | 不改平台、环境或无关代码。
+| D4 可并行任务停滞 | CLEAR | Qwen消费、CPU RCA与独立Dense正式job并行；另一个8GPU native job受总量上限限制。
+| D5 超范围镀金 | CLEAR | 不增core接口、trace格式、容差或scope。
+| D6 分析空转 | CLEAR | 全8rank两步state由实际结果完成；runtime查询已结束并回到正式矩阵/TP2。
+| D7 路线违背 | CLEAR | State gate未替代default-algorithm或formal timing；Dense276文件冻结保持。
+
+**文档检查：** S5 plan末尾仍称Qwen Running，已直接同步Succeeded、全ranks通过和40hashes释放。S1/S2/S3/S4/S6无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：状态记录存在缺陷，已同步后继续。
+
+**文档更新（先执行）：**
+1. plan.md reader checkpoint：记录全8ranks两步state/3072exchanges，释放40hashes并保持Dense276freeze（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：消费唯一Dense正式矩阵 → 完成标志：48captures/24exports、完整5/10/3、strict work、source/owner/container终态。
+2. 并行：P4读取已保留TP2真实/仿真first差异并准备最小验证 ‖ P3矩阵监控和正式分析命令；全部遵守Dense源冻结和8GPU总量。
+3. P3/P4正式compute/observer/simstep → fixed-target迁移/B → A → skills，保留原验收条件。
+
+## 4. 最值得关注的 3 点
+
+1. 16rank-steps和208statechecks全部exact；实际非零LR更新已验证。
+2. CMD elapsed、GPUactive和profiled spans仍不同；runtime查询没有证明新的timer缺陷。
+3. Dense唯一在途job保持oneH800；TP2/default/formal timing和迁移/B/A/skills仍未完成。
