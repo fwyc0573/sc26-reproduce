@@ -1,0 +1,61 @@
+# Replay exclusion from CMD timing
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-13 | Recorded the failing regression, isolated timer correction, 43 CPU checks and real H800 CUDA-event validation. |
+
+## Reason and scope
+
+The first formal rank0 trace-on capture recorded a median59012.22ms for `dp_allreduce`. The strict experiment's native operand reads, equality checks, transfers and output hashing occur inside this CMD. `replay_io_range` identified those operations for Nsight but did not exclude them from the elapsed event interval. This is experiment contamination, not evidence that the original timer mismeasured ordinary model execution.
+
+The change in `megatron/profiler/cmd.py` records CUDA boundaries around explicit replay scopes and sums the intervening compute intervals at the existing final synchronization. CPU-timed commands subtract the corresponding host replay intervals. Existing operation identities, trace format, rounding and trace-off behavior remain unchanged. No constant correction or fitted scaling is used. The scope does not exclude ordinary host launch gaps or unrelated work.
+
+Implementation is isolated on branch `trace-fidelity-replay-timing`, worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing`, created from `c9e73f6`. The live formal matrix still reads `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade`; its source must remain unchanged until capture completes. Consolidate this branch's code and task records into that final branch afterward. This isolation does not change accepted task scope or authorize A-stage resources.
+
+## CPU regression
+
+Environment: `/data/ycfeng/envs/miles-agent-opd-cpu/bin/python`, Python3.12.13, Torch2.11.0+cu130, pytest9.1.1. The new test exercises actual `CMD` and `replay_io_range` control flow with a deterministic clock and CUDA-event substitute. It distinguishes three compute intervals totaling6.75ms from two replay intervals totaling1500ms.
+
+Before the fix:
+
+```bash
+/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_cmd_trace_controls.py -k 'excludes_replay or replay_inside' --tb=short
+```
+
+Result: **2 failed, 2 passed**. Both CUDA- and CPU-timed commands recorded1506.75ms instead of6.75ms. Trace-off cases already passed. Exact error is retained in `/data/ycfeng/tmp/megatron-replay-timing-red-1113.log`.
+
+After the fix:
+
+```bash
+/data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_cmd_trace_controls.py tests/unit_tests/profiler/test_cmd_subop_sync_mode.py tests/unit_tests/profiler/test_cmd_kernel_ground_truth_nvtx.py tests/unit_tests/profiler/test_cmd_ddp_overlap_schema.py --tb=short
+```
+
+Result: **43 passed in2.04s**. Replay-free recorded duration6.75ms, one existing final synchronization, one trace record, and no timing events/synchronization for trace-off. Existing sub-operation timing, NVTX, asynchronous tracing and DDP overlap schema regressions also pass. Log: `/data/ycfeng/tmp/megatron-replay-timing-green-1113.log`. Python3.9 AST parsing and the GPU probe CLI loading pass.
+
+## Real H800 regression
+
+Job `exp-1113-105658-626532`, one H800/codesign,4CPU/16GB, creator `i-fengyicheng`. The original capture continued on another GPU; total task allocation was2≤8. This diagnostic allocated its own H800 on node `gpu-h800-0255.host.platform.shaipower.com`; the formal capture was on node0301. Company image digest `sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4`, Python3.9.18, Torch2.1.2. Local source mount `100.96.128.195:/data/ycfeng/sc26-reproduce:/data/ycfeng/sc26-reproduce` includes both frozen and corrected source files.
+
+Exact worker command:
+
+```bash
+/opt/conda/envs/megatron_env/bin/python -u /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_cmd_replay_timing.py --baseline-cmd /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/megatron/profiler/cmd.py --sleep-cycles 10000000 --delay-seconds 0.05 --absolute-tolerance-ms 0.1 --cloud-report /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/cmd_replay_timing_1113a.json --local-report /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/cmd_replay_timing_1113a.json
+```
+
+The probe executes GPU work before, during and after a marked replay scope, with an intentional50ms CPU delay in replay. Independent CUDA event pairs bracket the two retained compute intervals. Pass requires baseline timing to reproduce the full window, detect a material replay contribution, and corrected timing to agree with independent compute within0.1ms. This is a timer regression, not the formal5/10/3 model protocol.
+
+| Version | Recorded CMD, ms | Independent compute, ms | Absolute difference, ms | Relative difference | Raw CMD window, ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 60.330000 | 10.126048 | 50.203952 | 495.790207% | 60.334270 |
+| Corrected | 10.160000 | 10.124448 | 0.035552 | 0.351152% | 60.307713 |
+
+**PASS:** corrected timing excludes50.147713ms of the raw window and retains the two compute intervals. All statements derive from `cmd_replay_timing_1113a.json`; the baseline and corrected source hashes are recorded there. Platform and replica Succeeded, container exit0/restart0, business report `qualified=true`. Exact submission and terminal evidence are in `cmd_replay_timing_submission_1113a.json`; launcher3217 completed normally.
+
+## Limits and next validation
+
+- This proves the real CUDA timing mechanism for the demonstrated replay pattern, alongside the CPU control regressions. It does not qualify the full Dense/Qwen measurement matrix or simulator step accuracy.
+- Marked replay is excluded from recorded CMD duration; replay execution still happens and may influence GPU state or wall time. Its I/O has not been accelerated by this change.
+- Existing first-rank fake/native activity agreement does not replace the remaining ranks, repetitions, on+NVTX control or overlap tests.
+- Keep the running baseline source fixed. After all original captures finish, consolidate the isolated fix and rerun the affected complete-step comparison before claiming corrected model accuracy. Migration, full fake regressions and A remain unfinished.

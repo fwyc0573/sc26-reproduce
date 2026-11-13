@@ -263,3 +263,46 @@ def test_replay_io_scope_is_observation_only_without_cuda_synchronization(enable
     cuda_calls.event.assert_not_called()
     if enabled:
         cuda_calls.push.assert_called_once_with("scaling_replay_io|rank=3")
+
+
+@pytest.mark.parametrize("use_cuda", [True, False])
+def test_command_duration_excludes_replay_but_preserves_compute_intervals(use_cuda, cuda_calls):
+    clock_ms = [0.0]
+
+    class Event:
+        def record(self):
+            self.timestamp = clock_ms[0]
+
+        def elapsed_time(self, other):
+            return other.timestamp - self.timestamp
+
+    cuda_calls.event.side_effect = lambda **kwargs: Event()
+    cmd = build_cmd()
+    cmd.use_cuda = use_cuda
+    CMD.set_current_cmd(cmd)
+    with mock.patch.object(cmd_module.time, "perf_counter", lambda: clock_ms[0] / 1000):
+        with cmd:
+            clock_ms[0] += 2.125
+            with CMD.replay_io_range(cmd.args):
+                clock_ms[0] += 1000
+            clock_ms[0] += 3.375
+            with CMD.replay_io_range(cmd.args):
+                clock_ms[0] += 500
+            clock_ms[0] += 1.25
+    assert cmd.duration == 6.75
+    assert len(cmd.stage_operations_trace_dict[0]) == 1
+    assert "duration=6.75," in cmd.stage_operations_trace_dict[0][0]
+    cuda_calls.sync.assert_called_once()
+    assert CMD.get_current_cmd() is None
+
+
+@pytest.mark.parametrize("nvtx", [False, True])
+def test_replay_inside_trace_off_command_keeps_timing_disabled(nvtx, cuda_calls):
+    cmd = build_cmd(do_trace=False, nvtx=nvtx)
+    cmd.args.fake_current_rank_id = 0
+    CMD.set_current_cmd(cmd)
+    with cmd:
+        with CMD.replay_io_range(cmd.args):
+            pass
+    assert_no_timing(cmd, cuda_calls)
+    assert cuda_calls.push.call_count == cuda_calls.pop.call_count

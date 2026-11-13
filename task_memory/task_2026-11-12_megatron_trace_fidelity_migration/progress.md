@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified isolated replay timing correction with 43 CPU cases and a real H800 event comparison; merging remains pending the live baseline. |
 | 2026-11-13 | Qualified the second formal capture and recorded raw event totals with experimental replay contamination; kept both existing launchers. |
 | 2026-11-13 | Verified the per-sample simulator comparator, prepared Qwen commands and resumed existing fake-job monitoring. |
 | 2026-11-13 | Recorded authorized cleanup, recovered native attribution, completed ENOSPC failure collection and resumed remaining fake controls. |
@@ -26,6 +27,10 @@
 | 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
 
 ## Current State
+
+This worktree owns only the isolated P4 replay-timer correction. The active matrix and its newest reports remain in `../trace-fidelity-megatron-upgrade`; at this checkpoint it has3/48captures and1/24exports and is running on+NVTX. Its rank0/repetition0 measured GPU activity matches native within0.15%for every required phase. Keep original launchers63909/22631 and partial-analysis launcher51715 alive. The inherited baseline notes below are the state at the isolation point; the preceding worktree's progress owns subsequent matrix updates.
+
+**Completed within P4:** explicit replay exclusion, deterministic red/green test and real H800 marker regression. CPU43/43pass. Job exp-1113-105658-626532 Succeeded/exit0/restart0; baseline60.33ms versus corrected10.16ms and independent10.124448ms, absolute difference0.035552ms. The original source hash remains unchanged. Full Dense/Qwen acceptance, final consolidation, migration and A are unfinished.
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
@@ -1094,3 +1099,58 @@ Next actions at this pause:
 1. Strict work匹配已在off/on各15步通过，计时精度仍未验收。
 2. Raw finalization含约59秒实验replay，不能归咎于原timer；forward差异还待独立GPU证据。
 3. 两个launcher保持运行；Qwen、迁移、A和最终skill未完成。
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 基线和主worktree已有记录。 |
+| P2 | PASS | 固定target、8GPU上限、5%/10%及B先A后保持。 |
+| P3 | TODO | 主worktree的完整矩阵运行；首个rank measured活动已匹配。 |
+| P4 | TODO | Replay排除已通过43CPU测试和H800回归；完整模型修正复测待完成。 |
+| P5a | PASS | 固定target mapping已完成。 |
+| P5b | TODO | 待旧版本测量/RCA。 |
+| P6B | TODO | Qwen、overlap和fullfake未验收。 |
+| P6A | TODO | B后确定资源并执行全尺寸验证。 |
+| P7 | TODO | Migration skill和English archive待完整实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 主worktree action167至本次H800回归｜**当前前沿：** P3/P4 Dense测量和replay污染修正。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 四个CPU回归和一次H800对照直接检验已测得的计时污染。 |
+| D2 细节反复重试 | CLEAR | 确定性测试先失败1506.75vs6.75，单次修正后通过；GPU一次通过。 |
+| D3 支线问题修补 | CLEAR | Replay污染使当前计时不能作compute输入，属于P4。 |
+| D4 可并行任务停滞 | CLEAR | 主矩阵继续运行，隔离修正同步验证；临时总占用2≤8GPU。 |
+| D5 超范围镀金 | CLEAR | 只排除已标记replay，不新增配置或trace格式。 |
+| D6 分析空转 | CLEAR | 修改已实现并有实际CPU/H800验证。 |
+| D7 路线违背 | CLEAR | P3对应原因已有原始证据；原baseline源码与作业保持。 |
+
+**文档检查：** S5：隔离worktree继承旧current状态；已标注隔离角色，并将完整矩阵状态归属主worktree。S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：补充隔离worktree的状态归属后继续。
+
+**文档更新（先执行）：**
+1. plan.md/progress.md：记录P4隔离职责与baseline完成后合并条件（可直接执行，已完成）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 回主worktree读取on+NVTX结果，完成原48captures/24exports及逐rank/phase和simulator对照。
+2. 原baseline不再读取源码后，合并此worktree代码和task记录，复测受影响的完整步计时；H800小回归不代替模型验收。
+3. Qwen/overlap→固定target迁移→Bfullfake；B后确定A资源。
+
+## 4. 最值得关注的 3 点
+
+1. Replay排除方法的真实CUDA误差0.035552ms；没有缩放模型耗时。
+2. 基线源码未改动；隔离branch尚须合并并复测完整模型。
+3. 正常launch gap、完整矩阵、迁移和A仍待完成。

@@ -99,6 +99,8 @@ class CMD:
         self.stop_event = None
         self.start_time = None
         self.stop_time = None
+        self._replay_intervals = []
+        self._replay_wall_ms = 0.0
         self.simu_start = simu_start
         self.trace_start = trace_start
         self.current_iter = current_iter
@@ -308,7 +310,16 @@ class CMD:
     @staticmethod
     @contextmanager
     def replay_io_range(args):
-        """Identify physical replay transfers without treating them as model compute."""
+        """Exclude experiment replay from the enclosing command's elapsed time."""
+        cmd = CMD.get_current_cmd()
+        timed = cmd is not None and cmd._is_timing_enabled()
+        if timed:
+            if cmd.use_cuda:
+                start = torch.cuda.Event(enable_timing=True)
+                stop = torch.cuda.Event(enable_timing=True)
+                start.record()
+            else:
+                started = time.perf_counter()
         enabled = bool(getattr(args, "trace_kernel_ground_truth", False)
                        and getattr(args, "trace_kernel_ground_truth_phase", False))
         if enabled:
@@ -318,6 +329,12 @@ class CMD:
         finally:
             if enabled:
                 nvtx.range_pop()
+            if timed:
+                if cmd.use_cuda:
+                    stop.record()
+                    cmd._replay_intervals.append((start, stop))
+                else:
+                    cmd._replay_wall_ms += (time.perf_counter() - started) * 1000
 
     @contextmanager
     def autograd_provenance(self, output_tensors):
@@ -419,7 +436,12 @@ class CMD:
                     self._sync_for_cmd_timing()
                     self.stop_time = time.perf_counter()
                     if self.start_event is not None:
-                        self.duration = self.start_event.elapsed_time(self.stop_event)
+                        start = self.start_event
+                        self.duration = 0.0
+                        for replay_start, replay_stop in self._replay_intervals:
+                            self.duration += start.elapsed_time(replay_start)
+                            start = replay_stop
+                        self.duration += start.elapsed_time(self.stop_event)
                     else:
                         self.duration = 0.0
                 else:
@@ -428,7 +450,7 @@ class CMD:
                 torch.cuda.synchronize()
                 self.stop_time = time.perf_counter()
                 if self.start_time is not None:
-                    self.duration = (self.stop_time - self.start_time) * 1000
+                    self.duration = (self.stop_time - self.start_time) * 1000 - self._replay_wall_ms
                 else:
                     self.duration = 0.0
             

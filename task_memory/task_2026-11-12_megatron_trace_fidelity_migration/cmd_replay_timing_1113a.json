@@ -1,0 +1,37 @@
+{
+  "scope": "Real CUDA timer regression only; full-model timing acceptance remains pending.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-9b6a8d12-9750-f3cf-b973-613a4f23df63)\n",
+  "device": "NVIDIA H800",
+  "sleep_cycles": 10000000,
+  "delay_seconds": 0.05,
+  "absolute_tolerance_ms": 0.1,
+  "baseline": {
+    "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/megatron/profiler/cmd.py",
+    "source_sha256": "35527a8b440f2329f2302c155277116fe3d4b4383d714e5a4c91bf44be2c1ebf",
+    "command_ms": 60.33,
+    "independent_compute_ms": 10.126047611236572,
+    "raw_command_window_ms": 60.33427047729492,
+    "excluded_ms": 0.00427047729492358,
+    "compute_absolute_difference_ms": 50.203952388763426,
+    "compute_relative_difference_percent": 495.7902067639264,
+    "trace": [
+      "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=60.33,description=None,group_kind=None,cmd_uid=cmd-32c74bc71a92,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=10538347229.65,sub_operations=[])"
+    ]
+  },
+  "corrected": {
+    "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/megatron/profiler/cmd.py",
+    "source_sha256": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c",
+    "command_ms": 10.16,
+    "independent_compute_ms": 10.1244478225708,
+    "raw_command_window_ms": 60.30771255493164,
+    "excluded_ms": 50.147712554931644,
+    "compute_absolute_difference_ms": 0.03555217742919936,
+    "compute_relative_difference_percent": 0.3511517670123362,
+    "trace": [
+      "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=10.16,description=None,group_kind=None,cmd_uid=cmd-3b3381980894,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=10538347310.64,sub_operations=[])"
+    ]
+  },
+  "qualified": true
+}
