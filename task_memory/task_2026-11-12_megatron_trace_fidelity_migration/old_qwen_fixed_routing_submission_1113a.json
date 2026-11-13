@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-11-13T06:01:13.365926+00:00",
+  "scope": "Fixed-routing generation diagnostic only.",
+  "gpu": 2,
+  "other_task_gpus": 1,
+  "total_task_gpus": 3,
+  "cpu": 16,
+  "mem_gb": 128,
+  "charged_group": "codesign",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-c",
+    "import os,sys; assert os.environ['NODE_NAME'] != 'gpu-h800-0301.host.platform.shaipower.com', 'Concurrent Dense measurement uses this node'; os.execv(sys.argv[1],sys.argv[1:])",
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--case",
+    "tensor_parallel",
+    "--seed",
+    "1234",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_1113a",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_1113a.json"
+  ],
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "source_commit": "f9229c5d5bbf3412e6d57adf4d6322453fe6740e",
+  "expected_nfs": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py": "75ff5f200e7118932af9d04ae275d5644ce236425327539a8bc830770c6e2044",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/megatron/profiler/moe/sim_routing.py": "9f10221377adcba24394fb2bcfaaf5bd9480fd6f014043662fab8a8edaa7062c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/megatron/profiler/moe/router_wrapper.py": "ab96692349e717f21a582e8ad3a093f53775828e07fdefe2c61d05155098e09b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/megatron/core/transformer/moe/router.py": "02b0d2eb390918cd182051b94712382f61aaca214ea997fe8f23b505b9623ab4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/megatron/core/tensor_parallel/mappings.py": "3bf8bd60b76761af461761a247316bf70098088955785428bf2a7be92bf1a7ee"
+  },
+  "dense_phase": "Running",
+  "capacity_http_status": 200,
+  "name": "exp-1113-140114-427555"
+}

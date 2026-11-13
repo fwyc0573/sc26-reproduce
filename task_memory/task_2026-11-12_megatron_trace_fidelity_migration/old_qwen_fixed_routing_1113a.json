@@ -1,0 +1,100 @@
+{
+  "scope": "Fixed-routing generation diagnostic; not full Qwen state or timing acceptance.",
+  "dimensions": {
+    "tp": 2,
+    "ep": 2,
+    "sequence": 256,
+    "micro_batch_size": 1,
+    "hidden_size": 1024,
+    "experts": 32,
+    "topk": 4
+  },
+  "commands": [
+    {
+      "mode": "native",
+      "tp_rank": null,
+      "world_size": 2,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "2",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--case",
+        "tensor_parallel",
+        "--seed",
+        "1234",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_1113a.json",
+        "--worker-mode",
+        "native"
+      ],
+      "returncode": 0
+    },
+    {
+      "mode": "fake",
+      "tp_rank": 0,
+      "world_size": 1,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "1",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--case",
+        "tensor_parallel",
+        "--seed",
+        "1234",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_1113a.json",
+        "--worker-mode",
+        "fake",
+        "--tp-rank",
+        "0"
+      ],
+      "returncode": 1
+    },
+    {
+      "mode": "fake",
+      "tp_rank": 1,
+      "world_size": 1,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "1",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--case",
+        "tensor_parallel",
+        "--seed",
+        "1234",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_1113a",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_1113a.json",
+        "--worker-mode",
+        "fake",
+        "--tp-rank",
+        "1"
+      ]
+    }
+  ],
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-460264c4-121e-08ec-6790-871d9f0430f9)\nGPU 1: NVIDIA H800 (UUID: GPU-541d026a-2d47-f95a-f54c-8f99f43369a5)\n",
+  "execution_completed": false
+}
