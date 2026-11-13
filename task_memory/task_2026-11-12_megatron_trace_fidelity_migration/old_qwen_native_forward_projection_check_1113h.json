@@ -1,0 +1,186 @@
+{
+  "original": {
+    "qualified": false,
+    "unknown_count": 3,
+    "compute": {
+      "kernel_ms": 0.00544,
+      "memory_ms": 0.0,
+      "gpu_activity_ms": 0.00544,
+      "active_ms": 0.00544
+    },
+    "communication": {
+      "kernel_ms": 0.317279,
+      "memory_ms": 0.0,
+      "gpu_activity_ms": 0.317279,
+      "active_ms": 0.317279
+    },
+    "activities": [
+      {
+        "activity": "kernel",
+        "activity_id": 482258,
+        "correlation_id": 949786,
+        "launch_tid": 281488599810860,
+        "start_ns": 24031270960,
+        "end_ns": 24031276400,
+        "launch_ns": 24031255216,
+        "stream": 7,
+        "op": "forward_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false,
+        "kernel_id": 482258
+      },
+      {
+        "activity": "kernel",
+        "activity_id": 482456,
+        "correlation_id": 950769,
+        "launch_tid": 281488599810860,
+        "start_ns": 24035639271,
+        "end_ns": 24035956550,
+        "launch_ns": 24035628945,
+        "stream": 84,
+        "op": "forward_step",
+        "kind": "comm",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false,
+        "kernel_id": 482456
+      },
+      {
+        "activity": "kernel",
+        "activity_id": 484837,
+        "correlation_id": 960327,
+        "launch_tid": 281488599810860,
+        "start_ns": 24066435845,
+        "end_ns": 24066437349,
+        "launch_ns": 24066428879,
+        "stream": 7,
+        "op": null,
+        "kind": null,
+        "cmd_uid": null,
+        "outlives_cmd": false,
+        "kernel_id": 484837
+      },
+      {
+        "activity": "kernel",
+        "activity_id": 484839,
+        "correlation_id": 960337,
+        "launch_tid": 281488599810860,
+        "start_ns": 24066457092,
+        "end_ns": 24066458500,
+        "launch_ns": 24066450707,
+        "stream": 7,
+        "op": null,
+        "kind": null,
+        "cmd_uid": null,
+        "outlives_cmd": false,
+        "kernel_id": 484839
+      },
+      {
+        "activity": "memcpy",
+        "activity_id": 37788,
+        "correlation_id": 960317,
+        "launch_tid": 281488599810860,
+        "start_ns": 24066403429,
+        "end_ns": 24066404197,
+        "launch_ns": 24066389819,
+        "stream": 7,
+        "op": null,
+        "kind": null,
+        "cmd_uid": null,
+        "outlives_cmd": false
+      }
+    ]
+  },
+  "candidate": {
+    "qualified": true,
+    "unknown_count": 0,
+    "compute": {
+      "kernel_ms": 0.008352,
+      "memory_ms": 0.000768,
+      "gpu_activity_ms": 0.00912,
+      "active_ms": 0.00912
+    },
+    "communication": {
+      "kernel_ms": 0.317279,
+      "memory_ms": 0.0,
+      "gpu_activity_ms": 0.317279,
+      "active_ms": 0.317279
+    },
+    "activities": [
+      {
+        "activity": "kernel",
+        "activity_id": 482258,
+        "correlation_id": 949786,
+        "launch_tid": 281488599810860,
+        "start_ns": 24031270960,
+        "end_ns": 24031276400,
+        "launch_ns": 24031255216,
+        "stream": 7,
+        "op": "forward_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false,
+        "kernel_id": 482258
+      },
+      {
+        "activity": "kernel",
+        "activity_id": 482456,
+        "correlation_id": 950769,
+        "launch_tid": 281488599810860,
+        "start_ns": 24035639271,
+        "end_ns": 24035956550,
+        "launch_ns": 24035628945,
+        "stream": 84,
+        "op": "forward_step",
+        "kind": "comm",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false,
+        "kernel_id": 482456
+      },
+      {
+        "activity": "kernel",
+        "activity_id": 484837,
+        "correlation_id": 960327,
+        "launch_tid": 281488599810860,
+        "start_ns": 24066435845,
+        "end_ns": 24066437349,
+        "launch_ns": 24066428879,
+        "stream": 7,
+        "op": "forward_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false,
+        "kernel_id": 484837
+      },
+      {
+        "activity": "kernel",
+        "activity_id": 484839,
+        "correlation_id": 960337,
+        "launch_tid": 281488599810860,
+        "start_ns": 24066457092,
+        "end_ns": 24066458500,
+        "launch_ns": 24066450707,
+        "stream": 7,
+        "op": "forward_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false,
+        "kernel_id": 484839
+      },
+      {
+        "activity": "memcpy",
+        "activity_id": 37788,
+        "correlation_id": 960317,
+        "launch_tid": 281488599810860,
+        "start_ns": 24066403429,
+        "end_ns": 24066404197,
+        "launch_ns": 24066389819,
+        "stream": 7,
+        "op": "forward_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-d42ecadb7cfa",
+        "outlives_cmd": false
+      }
+    ]
+  }
+}
