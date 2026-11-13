@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Qualified the second formal capture and recorded raw event totals with experimental replay contamination; kept both existing launchers. |
 | 2026-11-13 | Verified the per-sample simulator comparator, prepared Qwen commands and resumed existing fake-job monitoring. |
 | 2026-11-13 | Recorded authorized cleanup, recovered native attribution, completed ENOSPC failure collection and resumed remaining fake controls. |
 | 2026-11-13 | Recorded native startup failure, verified initialization-order correction, and recovery preparation. |
@@ -28,7 +29,7 @@
 
 - **completed — P1:** Inspected baseline source, timer paths, reference tools, and existing AE evidence; queried upstream public metadata; created the requested independent worktree.
 - **completed — P2:** Q1 accepted: real distributed compute is the reference. Q2 accepted: stable `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, fixed during the task. Q3 accepted: GPT and Qwen only. Q4 accepted: B first, then A because of resources. Q5 accepted: at most eight H800 GPUs concurrently across B-stage jobs. Q6 accepted: compute total/phase errors at most 5%, step error at most 10%. The concrete protocol is recorded and the latest “continue” confirms entering implementation; runtime/input qualifications precede timing acceptance.
-- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Native inputs qualified60rank-steps/240collectives. Scoped native controls completed360rank-steps/240measured; unperturbed step302.472950891ms and Nsight488.423701376ms (+61.476819642%). Recovered native_compute from cloud: all3repetitions qualified, unknown/unclassified/orphan0. Native analysis RJob failed only when writing the local report on a full filesystem; no native rerun required. Authorized cleanup reclaimed4600176640file bytes. Remaining-only launcher63909 submitted exp-1113-093713-924416 for formal48fake captures/24exports,1H800/codesign; it is Running on gpu-h800-0301, status verified09:57HKT; first formal repetition0/rank0/off capture completed at10:14HKT: all15rank-steps and60collectives qualify, native norms exact, trace-off records0; 1/48captures and0/24exports complete. The job continues with trace-on. The per-sample simulator comparison entry is verified; conditional launcher22631 waits for the existing fake/compute continuation and has jobs=[]. Formal input projection and90comparisons remain pending. The archived slowdown pair matches its manifest and loads exactly under an isolated pinned CPU environment; held-out and H800 overlap qualification remain pending. Formal compute5%/step10%, Qwen/overlap, migration, Bfullfake, Aresources/accuracy and finalskill remain unfinished.
+- **in-progress — P3/P4; completed — P5a; pending — P5b/P6B/P6A/P7:** Native inputs qualified60rank-steps/240collectives. Scoped native controls completed360rank-steps/240measured; unperturbed step302.472950891ms and Nsight488.423701376ms (+61.476819642%). Recovered native_compute from cloud: all3repetitions qualified, unknown/unclassified/orphan0. Native analysis RJob failed only when writing the local report on a full filesystem; no native rerun required. Authorized cleanup reclaimed4600176640file bytes. Remaining-only launcher63909 submitted exp-1113-093713-924416 for formal48fake captures/24exports,1H800/codesign; it is Running on gpu-h800-0301, status verified10:41HKT; formal repetition0/rank0/off andon captures each qualify all15steps/60collectives with exact native norms; 2/48captures and0/24exports complete. The job continues with NVTX-only capture. First on raw event total59235.25ms is dominated by experimental replay inside dp_allreduce59012.22ms; this is not an original timer-bias finding. Detailed partial measurements are in old_dense_formal_rank0_on_1113a.json. The per-sample simulator comparison entry is verified; conditional launcher22631 waits for the existing fake/compute continuation and has jobs=[]. Formal input projection and90comparisons remain pending. The archived slowdown pair matches its manifest and loads exactly under an isolated pinned CPU environment; held-out and H800 overlap qualification remain pending. Formal compute5%/step10%, Qwen/overlap, migration, Bfullfake, Aresources/accuracy and finalskill remain unfinished.
 
 ## Actions and Evidence
 
@@ -1032,6 +1033,64 @@ Next actions at the current pause:
 
 
 Next actions at this pause:
-1. Keep original launcher63909 and conditional simulator launcher22631 alive. Monitor exactjob exp-1113-093713-924416; do not duplicate the running48-capture matrix. It has completed1capture and is running repetition0_rank0_on. Query the current receipt before taking over any pending stage.
+1. Keep original launcher63909 and conditional simulator launcher22631 alive. Monitor exactjob exp-1113-093713-924416; do not duplicate the running48-capture matrix. At the latest inspection it has completed2captures and is running repetition0_rank0_nvtx. Query the current receipt before taking over any pending stage.
 2. Original launcher automatically runs0GPU compute analysis after allcaptures/exports. Launcher22631 then runs0GPU trace projection, localCPU90step comparisons and0GPU cloud archival. Inspect actual per-rank phase errors, sample spread and replay/profiler effects; these remain required before claiming5%/10%acceptance or changing capture behavior.
 3. Continue Qwen/overlap, fixed-target migration andBfullfake. The isolated slowdown CPU environment loads the matched archivedpair, but archived held-out inputs and H800 overlap qualification remain missing. Establish Aresources only afterB, then full-model accuracy and experience-based skill/archive.
+
+166. Resumed atf836151 after confirmation and handoff. Read requirements/plan and actual receipts; personal Python inspection confirms exp-1113-093713-924416 Running with creator/localNFS/node0301/restart0. Original launcher63909 and conditional launcher22631 remain alive, with the latter still waiting and jobs=[]. Two of48captures and zero of24exports are complete. Existing unrelated status modifications remain unstaged.
+167. Independently recovered repetition0_rank0_on samples and reduction replay. Existing qualification function passes all15steps,60collectives and native optimizer norms; source hashes match off. Existing trace_totals reports raw total median59235.25ms, forward65.715ms, backward59080.86ms, optimizer89.495ms. The dp_allreduce median59012.22ms accounts for median99.6234%of per-sample totals. Inspected call path proves strict replay reads/transfers/equality/hash work falls inside that event; it cannot establish an original timer error. Per-sample evidence is old_dense_formal_rank0_on_1113a.json and the maintained formal capture report. No active measurement source was edited.
+168. The off/on fake wall medians differ by−47.8107%, but both include replay with different ranges; no observer-speedup claim. The next NVTX-only capture has at least5warmup+2measured visible in its buffered log. The next diagnostic is existing Nsight launch analysis as soon as its export completes, preserving separate event/active/native-step quantities. No extra analyzer or test suite is needed.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline与独立worktree已完成。 |
+| P2 | PASS | 已接受的版本、资源、阈值和执行顺序固定。 |
+| P3 | TODO | Native合格；fake已有2/48完整capture，首个on计时已分析。 |
+| P4 | TODO | Strict replay污染已定位；F/B剩余差异待GPU activity。 |
+| P5a | PASS | 固定target兼容性mapping已完成。 |
+| P5b | TODO | 等旧版本测量/RCA后迁移。 |
+| P6B | TODO | Qwen、overlap及fullfake未验收。 |
+| P6A | TODO | B后确定资源并执行全尺寸准确性测试。 |
+| P7 | TODO | Migration skill与English archive待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** action165至168｜**当前前沿：** P3/P4完整Dense测量与RCA。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | action167复用已有函数，取得首个on分析结果。 |
+| D2 细节反复重试 | CLEAR | 原作业连续执行，未重跑已合格native或交换未经验证的修复。 |
+| D3 支线问题修补 | CLEAR | 所有分析针对compute准确性验收。 |
+| D4 可并行任务停滞 | CLEAR | Qwen8GPU与Dense1GPU受总8GPU限制；CPU分析同步推进。 |
+| D5 超范围镀金 | CLEAR | 无新功能、核心接口或数据格式变化。 |
+| D6 分析空转 | CLEAR | 新增实测on结果，定位实验replay窗口污染。 |
+| D7 路线违背 | CLEAR | 保持原作业、粗粒度操作、固定target和B先A后。 |
+
+**文档检查：** S5：progress当前状态仍记1/48，实际已2/48；同步更新。S1–S4/S6未发现明显缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：progress状态陈旧，更新后继续既定路线。
+
+**文档更新（先执行）：**
+1. progress.md当前状态及下一步：更新2/48和首个on诊断（可直接执行）。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 复用正在采集的NVTX结果，验证活动归属和replay成本；完成标志：可区分raw event、GPU activity与native step。
+2. 保持两条launcher，完成48captures/24exports及逐sample模拟；完成标志：每rank/phase5%和step10%可判定，已证明的原因得到修正复测。
+3. Qwen/overlap→固定target迁移→Bfullfake；B后确定A资源。
+
+## 4. 最值得关注的 3 点
+
+1. Strict work匹配已在off/on各15步通过，计时精度仍未验收。
+2. Raw finalization含约59秒实验replay，不能归咎于原timer；forward差异还待独立GPU证据。
+3. 两个launcher保持运行；Qwen、迁移、A和最终skill未完成。

@@ -1,0 +1,1489 @@
+{
+  "scope": "Partial repetition0/rank0 raw event diagnostic. Experimental strict replay contaminates event and wall windows; not a compute or step acceptance verdict.",
+  "recorded_at": "2026-11-13T02:40:34.134144+00:00",
+  "job": "exp-1113-093713-924416",
+  "tag": "repetition0_rank0_on",
+  "capture_returncode": 0,
+  "qualified_work": true,
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "completed_capture_count": 2,
+  "required_capture_count": 48,
+  "completed_export_count": 0,
+  "required_export_count": 24,
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-7e61a83d-7a2f-c45e-5818-15910f40d236)\n",
+  "runtime": {
+    "analysis_python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "capture_python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2"
+  },
+  "source_sha256": {
+    "megatron/training/training.py": "5ce8291c7280d0ac4bda8c2b14a2e774122fadc03bcd10a1e138ed6ecb81f6cd",
+    "megatron/profiler/utils.py": "cba3f1e47beb88d1f576f4c451a4e1d6a0c4271cf88f39f866ed29c3a7135fb7",
+    "megatron/profiler/cmd.py": "35527a8b440f2329f2302c155277116fe3d4b4383d714e5a4c91bf44be2c1ebf",
+    "megatron/core/optimizer/optimizer.py": "baeda35f61e848179af11e8e8424c43a0f6e453a1761c8ec626862c25af8b512"
+  },
+  "wall_summary": {
+    "qualified_work": true,
+    "wall_samples_ms": [
+      63344.51552806422,
+      62020.01064782962,
+      62377.41396622732,
+      62810.410753358155,
+      62836.83075988665,
+      63907.80109539628,
+      63134.10320971161,
+      65530.24861495942,
+      63808.97131469101,
+      63731.20258329436
+    ],
+    "wall_median_ms": 63239.309368887916,
+    "wall_min_ms": 62020.01064782962,
+    "wall_max_ms": 65530.24861495942,
+    "scope": "Complete local/reduced work and norms; replay I/O is included in fake wall time."
+  },
+  "wall_on_vs_off_including_replay": {
+    "predicted_ms": 63239.309368887916,
+    "actual_ms": 121172.95878031291,
+    "signed_difference_ms": -57933.649411424994,
+    "absolute_difference_ms": 57933.649411424994,
+    "relative_difference_percent": 47.810707929034685
+  },
+  "raw_event_vs_native_active_diagnostic": {
+    "total": {
+      "predicted_ms": 59235.25,
+      "actual_ms": 167.5234135,
+      "signed_difference_ms": 59067.7265865,
+      "absolute_difference_ms": 59067.7265865,
+      "relative_difference_percent": 35259.38574938362,
+      "event_min_ms": 58182.100000000006,
+      "event_max_ms": 60409.259999999995
+    },
+    "forward": {
+      "predicted_ms": 65.715,
+      "actual_ms": 20.643999,
+      "signed_difference_ms": 45.071001,
+      "absolute_difference_ms": 45.071001,
+      "relative_difference_percent": 218.32495244744004,
+      "event_min_ms": 60.61999999999999,
+      "event_max_ms": 77.54
+    },
+    "backward": {
+      "predicted_ms": 59080.86,
+      "actual_ms": 58.2454095,
+      "signed_difference_ms": 59022.6145905,
+      "absolute_difference_ms": 59022.6145905,
+      "relative_difference_percent": 101334.3628230479,
+      "event_min_ms": 58026.9,
+      "event_max_ms": 60251.81
+    },
+    "optimizer": {
+      "predicted_ms": 89.495,
+      "actual_ms": 88.624104,
+      "signed_difference_ms": 0.8708960000000019,
+      "absolute_difference_ms": 0.8708960000000019,
+      "relative_difference_percent": 0.9826852523101411,
+      "event_min_ms": 89.05,
+      "event_max_ms": 89.78
+    }
+  },
+  "operation_event_summary": {
+    "get_batch": {
+      "median_ms": 1.485,
+      "min_ms": 1.06,
+      "max_ms": 1.8900000000000001
+    },
+    "forward_step": {
+      "median_ms": 64.19999999999999,
+      "min_ms": 59.56,
+      "max_ms": 76.05
+    },
+    "backward_step": {
+      "median_ms": 68.97999999999999,
+      "min_ms": 68.06,
+      "max_ms": 69.62
+    },
+    "dp_allreduce": {
+      "median_ms": 59012.22,
+      "min_ms": 57958.46,
+      "max_ms": 60182.45
+    },
+    "ep_allreduce": {
+      "median_ms": 0.0,
+      "min_ms": 0.0,
+      "max_ms": 0.0
+    },
+    "optimizer_step": {
+      "median_ms": 89.495,
+      "min_ms": 89.05,
+      "max_ms": 89.78
+    }
+  },
+  "median_per_sample_dp_fraction_of_raw_total_percent": 99.62341734779804,
+  "steps": [
+    {
+      "ordinal": 0,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 572.2834743376748,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 63656.21499205008,
+      "native_norm": 572.2834743376748,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 0
+    },
+    {
+      "ordinal": 1,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 582.3237125946358,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 64018.93237186596,
+      "native_norm": 582.3237125946358,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 0
+    },
+    {
+      "ordinal": 2,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 619.0268067701107,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 61889.376061968505,
+      "native_norm": 619.0268067701107,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 0
+    },
+    {
+      "ordinal": 3,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 584.0990391192233,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 64626.64709612727,
+      "native_norm": 584.0990391192233,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 0
+    },
+    {
+      "ordinal": 4,
+      "measured": false,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 581.9703332215483,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 62176.870132796466,
+      "native_norm": 581.9703332215483,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 0
+    },
+    {
+      "ordinal": 5,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 582.2349718970855,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 63344.51552806422,
+      "native_norm": 582.2349718970855,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 59501.92,
+        "phases_ms": {
+          "forward": 65.71,
+          "backward": 59346.71,
+          "optimizer": 89.5
+        },
+        "operations_ms": {
+          "get_batch": 1.55,
+          "forward_step": 64.16,
+          "backward_step": 68.11999999999999,
+          "dp_allreduce": 59278.59,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.5
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 59501.92,
+          "actual_ms": 167.453807,
+          "signed_difference_ms": 59334.466193,
+          "absolute_difference_ms": 59334.466193,
+          "relative_difference_percent": 35433.33367929939
+        },
+        "forward": {
+          "predicted_ms": 65.71,
+          "actual_ms": 20.659462,
+          "signed_difference_ms": 45.05053799999999,
+          "absolute_difference_ms": 45.05053799999999,
+          "relative_difference_percent": 218.06249359252425
+        },
+        "backward": {
+          "predicted_ms": 59346.71,
+          "actual_ms": 58.185176,
+          "signed_difference_ms": 59288.524824,
+          "absolute_difference_ms": 59288.524824,
+          "relative_difference_percent": 101896.27135268957
+        },
+        "optimizer": {
+          "predicted_ms": 89.5,
+          "actual_ms": 88.609169,
+          "signed_difference_ms": 0.8908310000000057,
+          "absolute_difference_ms": 0.8908310000000057,
+          "relative_difference_percent": 1.005348554843129
+        }
+      }
+    },
+    {
+      "ordinal": 6,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 542.057250205179,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 62020.01064782962,
+      "native_norm": 542.057250205179,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 58182.100000000006,
+        "phases_ms": {
+          "forward": 65.72,
+          "backward": 58026.9,
+          "optimizer": 89.48
+        },
+        "operations_ms": {
+          "get_batch": 1.48,
+          "forward_step": 64.24,
+          "backward_step": 68.44,
+          "dp_allreduce": 57958.46,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.48
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 58182.100000000006,
+          "actual_ms": 167.606055,
+          "signed_difference_ms": 58014.49394500001,
+          "absolute_difference_ms": 58014.49394500001,
+          "relative_difference_percent": 34613.60267980772
+        },
+        "forward": {
+          "predicted_ms": 65.72,
+          "actual_ms": 20.648741,
+          "signed_difference_ms": 45.071259,
+          "absolute_difference_ms": 45.071259,
+          "relative_difference_percent": 218.2760634171352
+        },
+        "backward": {
+          "predicted_ms": 58026.9,
+          "actual_ms": 58.3332,
+          "signed_difference_ms": 57968.5668,
+          "absolute_difference_ms": 57968.5668,
+          "relative_difference_percent": 99374.91308551563
+        },
+        "optimizer": {
+          "predicted_ms": 89.48,
+          "actual_ms": 88.624114,
+          "signed_difference_ms": 0.8558859999999981,
+          "absolute_difference_ms": 0.8558859999999981,
+          "relative_difference_percent": 0.965748441784138
+        }
+      }
+    },
+    {
+      "ordinal": 7,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 111.952626699868,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 62377.41396622732,
+      "native_norm": 111.952626699868,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 58489.37000000001,
+        "phases_ms": {
+          "forward": 68.65,
+          "backward": 58331.670000000006,
+          "optimizer": 89.05
+        },
+        "operations_ms": {
+          "get_batch": 1.47,
+          "forward_step": 67.17999999999999,
+          "backward_step": 69.62,
+          "dp_allreduce": 58262.05,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.05
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 58489.37000000001,
+          "actual_ms": 167.674446,
+          "signed_difference_ms": 58321.69555400001,
+          "absolute_difference_ms": 58321.69555400001,
+          "relative_difference_percent": 34782.69762942888
+        },
+        "forward": {
+          "predicted_ms": 68.65,
+          "actual_ms": 20.669234,
+          "signed_difference_ms": 47.980766,
+          "absolute_difference_ms": 47.980766,
+          "relative_difference_percent": 232.1361594725765
+        },
+        "backward": {
+          "predicted_ms": 58331.670000000006,
+          "actual_ms": 58.365806,
+          "signed_difference_ms": 58273.304194000004,
+          "absolute_difference_ms": 58273.304194000004,
+          "relative_difference_percent": 99841.51370067605
+        },
+        "optimizer": {
+          "predicted_ms": 89.05,
+          "actual_ms": 88.639406,
+          "signed_difference_ms": 0.41059400000000323,
+          "absolute_difference_ms": 0.41059400000000323,
+          "relative_difference_percent": 0.4632183568558698
+        }
+      }
+    },
+    {
+      "ordinal": 8,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 59.52969568180867,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 62810.410753358155,
+      "native_norm": 59.52969568180867,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 58968.58,
+        "phases_ms": {
+          "forward": 63.900000000000006,
+          "backward": 58815.01,
+          "optimizer": 89.67
+        },
+        "operations_ms": {
+          "get_batch": 1.3800000000000001,
+          "forward_step": 62.519999999999996,
+          "backward_step": 69.16,
+          "dp_allreduce": 58745.85,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.67
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 58968.58,
+          "actual_ms": 167.579971,
+          "signed_difference_ms": 58801.000029,
+          "absolute_difference_ms": 58801.000029,
+          "relative_difference_percent": 35088.3221175638
+        },
+        "forward": {
+          "predicted_ms": 63.900000000000006,
+          "actual_ms": 20.628727,
+          "signed_difference_ms": 43.27127300000001,
+          "absolute_difference_ms": 43.27127300000001,
+          "relative_difference_percent": 209.7622068487309
+        },
+        "backward": {
+          "predicted_ms": 58815.01,
+          "actual_ms": 58.331145,
+          "signed_difference_ms": 58756.678855000006,
+          "absolute_difference_ms": 58756.678855000006,
+          "relative_difference_percent": 100729.51397576716
+        },
+        "optimizer": {
+          "predicted_ms": 89.67,
+          "actual_ms": 88.620099,
+          "signed_difference_ms": 1.0499010000000055,
+          "absolute_difference_ms": 1.0499010000000055,
+          "relative_difference_percent": 1.1847210868044795
+        }
+      }
+    },
+    {
+      "ordinal": 9,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 99.03416392841412,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 62836.83075988665,
+      "native_norm": 99.03416392841412,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 58868.39,
+        "phases_ms": {
+          "forward": 77.54,
+          "backward": 58701.5,
+          "optimizer": 89.35
+        },
+        "operations_ms": {
+          "get_batch": 1.4900000000000002,
+          "forward_step": 76.05,
+          "backward_step": 68.06,
+          "dp_allreduce": 58633.44,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.35
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 58868.39,
+          "actual_ms": 167.519626,
+          "signed_difference_ms": 58700.870374,
+          "absolute_difference_ms": 58700.870374,
+          "relative_difference_percent": 35041.18996421351
+        },
+        "forward": {
+          "predicted_ms": 77.54,
+          "actual_ms": 20.640709,
+          "signed_difference_ms": 56.899291000000005,
+          "absolute_difference_ms": 56.899291000000005,
+          "relative_difference_percent": 275.66539017627736
+        },
+        "backward": {
+          "predicted_ms": 58701.5,
+          "actual_ms": 58.21655,
+          "signed_difference_ms": 58643.28345,
+          "absolute_difference_ms": 58643.28345,
+          "relative_difference_percent": 100733.01054425245
+        },
+        "optimizer": {
+          "predicted_ms": 89.35,
+          "actual_ms": 88.662367,
+          "signed_difference_ms": 0.6876329999999911,
+          "absolute_difference_ms": 0.6876329999999911,
+          "relative_difference_percent": 0.7755635488504283
+        }
+      }
+    },
+    {
+      "ordinal": 10,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 27.694596253079656,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 63907.80109539628,
+      "native_norm": 27.694596253079656,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 59722.60999999999,
+        "phases_ms": {
+          "forward": 64.64000000000001,
+          "backward": 59568.189999999995,
+          "optimizer": 89.78
+        },
+        "operations_ms": {
+          "get_batch": 1.5100000000000002,
+          "forward_step": 63.13000000000001,
+          "backward_step": 69.49,
+          "dp_allreduce": 59498.7,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.78
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 59722.60999999999,
+          "actual_ms": 167.450489,
+          "signed_difference_ms": 59555.15951099999,
+          "absolute_difference_ms": 59555.15951099999,
+          "relative_difference_percent": 35565.83194630144
+        },
+        "forward": {
+          "predicted_ms": 64.64000000000001,
+          "actual_ms": 20.668173,
+          "signed_difference_ms": 43.97182700000002,
+          "absolute_difference_ms": 43.97182700000002,
+          "relative_difference_percent": 212.7513980069744
+        },
+        "backward": {
+          "predicted_ms": 59568.189999999995,
+          "actual_ms": 58.158222,
+          "signed_difference_ms": 59510.031778,
+          "absolute_difference_ms": 59510.031778,
+          "relative_difference_percent": 102324.3657242479
+        },
+        "optimizer": {
+          "predicted_ms": 89.78,
+          "actual_ms": 88.624094,
+          "signed_difference_ms": 1.1559060000000017,
+          "absolute_difference_ms": 1.1559060000000017,
+          "relative_difference_percent": 1.304279624003831
+        }
+      }
+    },
+    {
+      "ordinal": 11,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 250.1949942669717,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 63134.10320971161,
+      "native_norm": 250.1949942669717,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 58717.21000000001,
+        "phases_ms": {
+          "forward": 68.44,
+          "backward": 58559.420000000006,
+          "optimizer": 89.35
+        },
+        "operations_ms": {
+          "get_batch": 1.8900000000000001,
+          "forward_step": 66.55,
+          "backward_step": 69.25999999999999,
+          "dp_allreduce": 58490.16,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.35
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 58717.21000000001,
+          "actual_ms": 167.527201,
+          "signed_difference_ms": 58549.68279900001,
+          "absolute_difference_ms": 58549.68279900001,
+          "relative_difference_percent": 34949.35893962677
+        },
+        "forward": {
+          "predicted_ms": 68.44,
+          "actual_ms": 20.645146,
+          "signed_difference_ms": 47.794854,
+          "absolute_difference_ms": 47.794854,
+          "relative_difference_percent": 231.50649552199823
+        },
+        "backward": {
+          "predicted_ms": 58559.420000000006,
+          "actual_ms": 58.249654,
+          "signed_difference_ms": 58501.170346000006,
+          "absolute_difference_ms": 58501.170346000006,
+          "relative_difference_percent": 100431.79028325216
+        },
+        "optimizer": {
+          "predicted_ms": 89.35,
+          "actual_ms": 88.632401,
+          "signed_difference_ms": 0.7175989999999928,
+          "absolute_difference_ms": 0.7175989999999928,
+          "relative_difference_percent": 0.8096350678799651
+        }
+      }
+    },
+    {
+      "ordinal": 12,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 292.20064809989725,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 65530.24861495942,
+      "native_norm": 292.20064809989725,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 60409.259999999995,
+        "phases_ms": {
+          "forward": 67.96,
+          "backward": 60251.81,
+          "optimizer": 89.49
+        },
+        "operations_ms": {
+          "get_batch": 1.8900000000000001,
+          "forward_step": 66.07,
+          "backward_step": 69.36,
+          "dp_allreduce": 60182.45,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.49
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 60409.259999999995,
+          "actual_ms": 167.476857,
+          "signed_difference_ms": 60241.78314299999,
+          "absolute_difference_ms": 60241.78314299999,
+          "relative_difference_percent": 35970.213569866544
+        },
+        "forward": {
+          "predicted_ms": 67.96,
+          "actual_ms": 20.63673,
+          "signed_difference_ms": 47.323269999999994,
+          "absolute_difference_ms": 47.323269999999994,
+          "relative_difference_percent": 229.31573946066064
+        },
+        "backward": {
+          "predicted_ms": 60251.81,
+          "actual_ms": 58.226683,
+          "signed_difference_ms": 60193.583317,
+          "absolute_difference_ms": 60193.583317,
+          "relative_difference_percent": 103378.00509261363
+        },
+        "optimizer": {
+          "predicted_ms": 89.49,
+          "actual_ms": 88.613444,
+          "signed_difference_ms": 0.8765559999999937,
+          "absolute_difference_ms": 0.8765559999999937,
+          "relative_difference_percent": 0.9891907598129169
+        }
+      }
+    },
+    {
+      "ordinal": 13,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 33.361272267476366,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 63808.97131469101,
+      "native_norm": 33.361272267476366,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 59675.82,
+        "phases_ms": {
+          "forward": 65.03,
+          "backward": 59521.26,
+          "optimizer": 89.53
+        },
+        "operations_ms": {
+          "get_batch": 1.36,
+          "forward_step": 63.669999999999995,
+          "backward_step": 68.11,
+          "dp_allreduce": 59453.15,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.53
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 59675.82,
+          "actual_ms": 167.532989,
+          "signed_difference_ms": 59508.287011,
+          "absolute_difference_ms": 59508.287011,
+          "relative_difference_percent": 35520.3398245345
+        },
+        "forward": {
+          "predicted_ms": 65.03,
+          "actual_ms": 20.642852,
+          "signed_difference_ms": 44.387147999999996,
+          "absolute_difference_ms": 44.387147999999996,
+          "relative_difference_percent": 215.0242999368498
+        },
+        "backward": {
+          "predicted_ms": 59521.26,
+          "actual_ms": 58.282351,
+          "signed_difference_ms": 59462.977649,
+          "absolute_difference_ms": 59462.977649,
+          "relative_difference_percent": 102025.70182695617
+        },
+        "optimizer": {
+          "predicted_ms": 89.53,
+          "actual_ms": 88.607786,
+          "signed_difference_ms": 0.9222139999999968,
+          "absolute_difference_ms": 0.9222139999999968,
+          "relative_difference_percent": 1.0407821272049351
+        }
+      }
+    },
+    {
+      "ordinal": 14,
+      "measured": true,
+      "forward_count": 4,
+      "backward_count": 4,
+      "finalization_count": 1,
+      "optimizer_count": 1,
+      "optimizer": {
+        "update_successful": true,
+        "grad_norm": 79.85816283809064,
+        "grad_norm_finite": true
+      },
+      "wall_ms": 63731.20258329436,
+      "native_norm": 79.85816283809064,
+      "norm_absolute_difference": 0.0,
+      "collectives": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 2,
+          "op": "MAX",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "trace_record_count": 15,
+      "trace": {
+        "total_ms": 59662.93,
+        "phases_ms": {
+          "forward": 60.61999999999999,
+          "backward": 59512.68,
+          "optimizer": 89.63
+        },
+        "operations_ms": {
+          "get_batch": 1.06,
+          "forward_step": 59.56,
+          "backward_step": 68.8,
+          "dp_allreduce": 59443.88,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 89.63
+        },
+        "scope": "Raw CMD elapsed spans; strict experimental replay may occur inside them."
+      },
+      "raw_event_vs_native_active_diagnostic": {
+        "total": {
+          "predicted_ms": 59662.93,
+          "actual_ms": 167.494362,
+          "signed_difference_ms": 59495.435638,
+          "absolute_difference_ms": 59495.435638,
+          "relative_difference_percent": 35520.85868896292
+        },
+        "forward": {
+          "predicted_ms": 60.61999999999999,
+          "actual_ms": 20.628197,
+          "signed_difference_ms": 39.99180299999999,
+          "absolute_difference_ms": 39.99180299999999,
+          "relative_difference_percent": 193.86959994613193
+        },
+        "backward": {
+          "predicted_ms": 59512.68,
+          "actual_ms": 58.241165,
+          "signed_difference_ms": 59454.438835,
+          "absolute_difference_ms": 59454.438835,
+          "relative_difference_percent": 102083.18950178967
+        },
+        "optimizer": {
+          "predicted_ms": 89.63,
+          "actual_ms": 88.625,
+          "signed_difference_ms": 1.0049999999999955,
+          "absolute_difference_ms": 1.0049999999999955,
+          "relative_difference_percent": 1.1339915373765816
+        }
+      }
+    }
+  ],
+  "samples_cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a/repetition0_rank0_on/samples.json",
+  "replay_cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_formal_fake_1113a/repetition0_rank0_on/reduction_replay.json",
+  "native_reference": "old_dense_native_scoped_compute_1113b.json: repetition0/rank0",
+  "pending": [
+    "Complete Nsight evidence for this rank and mode",
+    "All required ranks and repetitions",
+    "Separate observer perturbation and replay cost",
+    "Correct demonstrated causes and rerun acceptance"
+  ]
+}
