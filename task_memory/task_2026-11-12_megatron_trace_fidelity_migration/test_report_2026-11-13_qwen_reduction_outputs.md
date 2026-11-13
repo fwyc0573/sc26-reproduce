@@ -12,7 +12,7 @@ The existing `inspect_qwen_reduction_inputs.py` now verifies actual reduced payl
 
 Environment: `/data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python`, Python3.10.6, Torch2.1.0+cu121, NumPy1.24.3, zero GPUs. `TMPDIR=/data/ycfeng/tmp`, `PYTHONDONTWRITEBYTECODE=1`.
 
-Direct CPU command imported `four_member_sums`, formed all fifteen candidates from FP32 vectors containing finite values, signed zeros and cancellation, verified each candidate bit against its own result, and round-tripped every mask through NumPy uint16 `.npy`. Expected fifteen distinct names and exact mask roundtrips; actual **PASS** for all fifteen. Existing signed-zero equality and separate raw fingerprints **PASS**. Python3.9 grammar and script `--help` **PASS**. The direct validation command is retained in the session execution/progress record; no native-output arithmetic result is claimed.
+Direct CPU command imported `four_member_sums`, formed all fifteen candidates from FP32 vectors containing finite values, signed zeros and cancellation, verified each candidate bit against its own result, and round-tripped every mask through NumPy uint16 `.npy`. Expected fifteen distinct names and exact mask roundtrips; actual **PASS** for all fifteen. Existing signed-zero equality and separate raw fingerprints **PASS**. Python3.9 grammar and script `--help` **PASS**. Exact check command: `TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python /data/ycfeng/tmp/megatron-reduction-mask-cpu-check-1113ab.py`; no native-output arithmetic result is claimed.
 
 ## Native Job and Pending Checks
 

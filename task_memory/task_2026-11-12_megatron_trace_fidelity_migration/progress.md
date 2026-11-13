@@ -3704,3 +3704,61 @@ P4 resume checkpoint,2026-11-13: resumed worktree trace-fidelity-qwen-output-sha
 1. Z等待调度已有具体PodScheduledFalse证据；launcher保留，不重提。
 2. DP4不能从nativeoutputs复制或逐元素挑选匹配树作为fake结果，必须验证固定chunk求和规则。
 3. 正式timing、完整state、migration/B/A和skills均未完成。
+
+
+P3 existing Dense input milestone,2026-11-13: investigation found old_dense_matched_inputs_1113a.json already execution_completed/qualified_inputs/returncode0 from exp-1113-003119-326045, while its preparation report still saidpending. Do not repeat this capture. Exact localcommand python3 /data/ycfeng/tmp/megatron-dense-existing-input-readiness-1113ab.py uses boundedpersonalSSHreadsonly. PASS:60manifests/240operands/120completeDP2peergroups/240pipeline tensors;437,610,948,720payloadbytes equalretainednative report; all15norms/rank match formalreference;16originalsamplehashes unchanged and960prior localinput/outputstrictreplay checks exact. Existingcontentqualification reused; no fullrescan/newGPU orcorrectedtimingclaim. Evidence dense_existing_inputs_ready_1113ab.json. Updated stale report andplan to markinputsready, retainingcorrectedsource/runtime/GPU gates. Exact maskCPUcheck saved to /data/ycfeng/tmp/megatron-reduction-mask-cpu-check-1113ab.py andrerunPASS.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和隔离worktree保持。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU及5%/10%保持。 |
+| P3 | TODO | Denseinputs已复核；correctedformal测量仍待验。 |
+| P4 | TODO | DP4actualoutputs等待Z，完整state待验。 |
+| P5a | PASS | Targetmapping已记录。 |
+| P5b | TODO | 迁移依赖P3/P4。 |
+| P6B | TODO | Formalaccuracy、overlap/fullfake未完成。 |
+| P6A | TODO | B后resources/fullmodelaccuracy未完成。 |
+| P7 | TODO | Skills/archive/consolidation未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 7233a17至Denseinputreadiness复核｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 只复核正式Dense输入，无新validator泛化。 |
+| D2 细节反复重试 | CLEAR | 复用既有native与960strict结果，未重复capture。 |
+| D3 支线问题修补 | CLEAR | Dense正式窗口是P3验收必要输入。 |
+| D4 可并行任务停滞 | CLEAR | Z请求8GPU等待调度；独立CPU准备已推进。 |
+| D5 超范围镀金 | CLEAR | 未改scope、core、format或equality。 |
+| D6 分析空转 | CLEAR | Durableinputsready证据形成，避免重复GPU准备。 |
+| D7 路线违背 | CLEAR | 不把priorbaseline的工作资格称correctedtimingpass。 |
+
+**文档检查：** S5 `test_report_2026-11-13_matched_input_preparation.md`仍称GPUqualificationpending，实际已有完成capture与strictledger；已在原文件更新。S1–S4/S6未发现明显缺陷。
+**归因：** 无；发现文档问题，但没有造成执行偏离。
+
+## 3. 纠正建议
+
+**分支：** B：存在S5，已先更新文档再继续。
+
+**文档更新（先执行）：**
+1. `test_report_2026-11-13_matched_input_preparation.md`：写入actualcapture/960priorstrict及metadata复核，移除当前pending误述（可直接执行，已完成）。
+2. `plan.md`当前Dense依赖：inputsready，source/runtime/isolatedGPU仍pending（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费现有Z，随后0GPUAA → 完成标志：64input/outputpairs与actualruntime资格明确。
+2. P4：验证固定DP4chunk算术，再全部rank/state → 完成标志：local/peer计算exact。
+3. P3：复用已readyDenseinputs完成correctedformal源和运行资格，再formal5/10/3、migration/B/A/skills。
+
+## 4. 最值得关注的 3 点
+
+1. Dense正式inputs已经存在，不重复437GB产物的capture或扫描。
+2. NativeZ仍由现有owner持有；21sourcehashes保持冻结，AA尚未提交。
+3. 960priorstrict证明既有payload工作资格，不能代替correctedformal5%/10%验收。
