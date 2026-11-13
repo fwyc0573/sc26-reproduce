@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified optional reduced-tensor capture on CPU after all global four-member sum hypotheses failed. |
 | 2026-11-13 | Consumed the native eight-H800 capture and verified all rank-step collective manifests, source hashes and terminal evidence. |
 | 2026-11-13 | Recorded the observed post-DP gap, two failing capture regressions, verified fixes, real CPU collectives and prepared native/Dense formal commands. |
 
@@ -57,3 +58,20 @@ Job `exp-1113-220245-701836` PASS: Succeeded, containerexit0/restart0, creator `
 Expected:8ranks ×2complete steps with8F/8B/onefinalization/oneoptimizer, successful native updates and nonempty reduction manifests. Actual:all16rank-steps meet those conditions; each contains4collectives,64records total. DenseDP4, expert-replicaDP2 and optimizer model-parallel scalar group contents still need payload/peer validation before replay. Native payloads retain original input tensors and metadata; reduced outputs are identities, not copied tensors.
 
 Cloud operands: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_inputs_1113w/collectives/expert_replicas`. CPU qualification and exact local-plus-peer reconstruction remain pending. This capture is work/state evidence only; it does not qualify fake state or formal compute/step timing.
+
+## Reduced-output diagnostic capture prerequisite
+
+The completed CPU qualification excludes all15 whole-buffer binary addition trees for all four nativeDP4 reductions. Native input payloads alone cannot locate elementwise differences or chunk boundaries, so `DenseReductionCapture(..., output_directory=...)` optionally retains the actual post-collective tensor in a separate new file. The native hook and Qwen runner accept `--reduction-output-directory` through the existing capture path. The runner also records installed Torch/CUDA/NCCL versions and a fixed list of relevant NCCL environment values, without changing those values. This improves state-diagnosis evidence; strict replay still uses only original local/peer operands and output identities.
+
+Two output-capture regressions initially **FAIL** with the absent constructor argument. After the change, the existing complete test file **PASS16**,1.76s:
+
+```bash
+TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python -m pytest -q tests/unit_tests/profiler/test_dense_reduction_replay.py
+TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python -m torch.distributed.run --standalone --nproc-per-node 4 /data/ycfeng/tmp/megatron-native-reduction-outputs-cpu-1113z.py /data/ycfeng/tmp/megatron-native-reduction-outputs-cpu-evidence-1113z
+```
+
+Environment Python3.10.6/Torch2.1.0+cu121, zero GPUs. All six real Gloo captures **PASS** across four-member and two-member groups: original inputs, actual output tensors, metadata/output sizes, output identities and original `None` returns agree. Launcherexit0; existing TypedStorage warnings only.
+
+Native command dry-run and Python3.9 AST checks **PASS** for the three changed capture scripts. The prepared command is the existing expert-replicas two-step capture with both reduction directories and deterministic backward,8ranks/8microbatches/traceoff/overlapoff. Exact command report `/data/ycfeng/tmp/megatron-native-reduction-outputs-commands-1113z.json`. An initial CPU command accidentally omitted `--dry-run`, then failed at the absent local cloud mount with PermissionError before training or submission; correcting that invocation passed. No code behavior was changed to hide the error.
+
+Actual company-runtime NCCL output capture, unchanged-work comparison with1113w and chunk arithmetic remain pending.

@@ -9,8 +9,10 @@ from audit_old_dense_work import tensor_identity
 class DenseReductionCapture:
     """Retain each actual local operand and its reduced-output identity."""
 
-    def __init__(self, directory, rank, step):
+    def __init__(self, directory, rank, step, output_directory=None):
         self.directory = Path(directory) / f"rank{rank}" / f"step{step}"
+        self.output_directory = (Path(output_directory) / f"rank{rank}" / f"step{step}"
+                                 if output_directory is not None else None)
         self.rank = rank
         self.step = step
         self.records = []
@@ -30,6 +32,12 @@ class DenseReductionCapture:
         result = original()
         record.update(path=str(destination), bytes=destination.stat().st_size,
                       output_identity=tensor_identity(tensor))
+        if self.output_directory is not None:
+            self.output_directory.mkdir(parents=True, exist_ok=True)
+            output_path = self.output_directory / f"collective{ordinal}.pt"
+            with output_path.open("xb") as output:
+                torch.save(dict(record, output=tensor.detach().cpu()), output)
+            record.update(output_path=str(output_path), output_bytes=output_path.stat().st_size)
         self.records.append(record)
         return result
 

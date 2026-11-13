@@ -3642,3 +3642,6 @@ P4 CPU reduction qualification completed,2026-11-13: exp-1113-221254-336882/laun
 1. Native64inputs和全部逻辑groups已通过；24个DP2 reductions全部exact。
 2. 4个DP4 outputs均不匹配15种global addition trees；必须补充块级证据，不能猜求和顺序。
 3. 这是state prerequisite；正式timing、migration/B/A和skills仍未完成。
+
+
+P4 reduced-output capture CPU step completed,2026-11-13: optional output_directory in existing DenseReductionCapture retains actual reduced tensors separately from immutable inputs, preserving original returns; native hook/runner forward the same directory. Runner records actual Torch/CUDA/NCCL version and selected existing NCCL environment fields without changing them. Both new regressions initially FAIL with missing constructor argument; all16 affected tests then PASS1.76s. Six real four/two-member Gloo captures PASS with original inputs, actual outputs, metadata/identities and returns. Native two-step command dry-run and three-script Python3.9 grammar PASS. First local invocation omitted --dry-run and failed on the absent cloud mount before workload/submission; corrected command PASS. No strict replay arithmetic or simulator/core format changed. Actual8H800 NCCL diagnostic capture follows.

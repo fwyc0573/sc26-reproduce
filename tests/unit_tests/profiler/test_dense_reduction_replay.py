@@ -121,3 +121,30 @@ def test_four_member_capture_keeps_local_operand_and_real_collective_result(tmp_
     assert torch.equal(tensor, reduced)
     assert record["members"] == [0, 1, 2, 3]
     assert record["output_identity"] == tensor_identity(reduced)
+
+
+@pytest.mark.parametrize("members", [[0, 1], [0, 1, 2, 3]])
+def test_output_capture_preserves_native_inputs_and_actual_reduced_tensor(tmp_path, members):
+    from audit_old_dense_work import tensor_identity
+
+    before = torch.tensor([1.0, -2.0, 3.0])
+    reduced = torch.tensor([10.0, 20.0, 30.0])
+    tensor = before.clone()
+    capture = DenseReductionCapture(tmp_path / "inputs", 0, 0,
+                                    output_directory=tmp_path / "outputs")
+
+    def execute():
+        tensor.copy_(reduced)
+        return "native-result"
+
+    assert capture.all_reduce(tensor, "SUM", members, execute) == "native-result"
+    record = json.loads(capture.finish().read_text())["records"][0]
+    original = torch.load(record["path"], weights_only=True)
+    output = torch.load(record["output_path"], weights_only=True)
+    assert torch.equal(original["input"], before)
+    assert torch.equal(output["output"], reduced)
+    assert torch.equal(tensor, reduced)
+    assert record["output_identity"] == tensor_identity(output["output"])
+    for key in ("rank", "step", "ordinal", "op", "members"):
+        assert original[key] == output[key] == record[key]
+    assert record["output_bytes"] == Path(record["output_path"]).stat().st_size

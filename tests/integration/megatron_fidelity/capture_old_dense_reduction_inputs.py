@@ -11,8 +11,11 @@ from dense_reduction_replay import DenseReductionCapture
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reduction-input-directory", type=Path, required=True)
+    parser.add_argument("--reduction-output-directory", type=Path)
     options, remaining = parser.parse_known_args()
     options.reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.reduction_output_directory is not None:
+        options.reduction_output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(root))
 
@@ -33,7 +36,8 @@ def main():
         resolved = get_args()
         if resolved.is_scaling_mode or resolved.overlap_grad_reduce:
             raise ValueError("Native operand capture requires real execution with overlap off")
-        active = DenseReductionCapture(options.reduction_input_directory, resolved.rank, step)
+        active = DenseReductionCapture(options.reduction_input_directory, resolved.rank, step,
+                                       output_directory=options.reduction_output_directory)
         try:
             result = original_step(*args, **kwargs)
             path = active.finish()

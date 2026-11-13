@@ -19,7 +19,10 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--deterministic-backward", action="store_true")
     parser.add_argument("--reduction-input-directory", type=Path)
+    parser.add_argument("--reduction-output-directory", type=Path)
     options = parser.parse_args()
+    if options.reduction_output_directory is not None and options.reduction_input_directory is None:
+        parser.error("reduction output capture requires reduction input capture")
     if min(options.warmup_steps, options.measured_steps) <= 0:
         parser.error("warmup and measured step counts must be positive")
     cases = json.loads(options.native_command_report.read_text())["cases"]
@@ -30,6 +33,8 @@ def main():
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     if options.reduction_input_directory is not None:
         options.reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.reduction_output_directory is not None:
+        options.reduction_output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     scripts = Path(__file__).resolve().parent
     commands = []
     steps = options.warmup_steps + options.measured_steps
@@ -54,18 +59,28 @@ def main():
             command.append("--deterministic-backward")
         if options.reduction_input_directory is not None:
             command.extend(["--reduction-input-directory", str(options.reduction_input_directory / case["case"])])
+        if options.reduction_output_directory is not None:
+            command.extend(["--reduction-output-directory", str(options.reduction_output_directory / case["case"])])
         commands.append({"case": case["case"], "world_size": case["world_size"],
                          "microbatches": case["microbatches"], "command": command})
     report = {"scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
               "python": sys.version, "source": str(scripts.parents[2]), "commands": commands,
               "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
               "deterministic_backward": options.deterministic_backward,
-              "reduction_input_directory": str(options.reduction_input_directory) if options.reduction_input_directory is not None else None}
+              "reduction_input_directory": str(options.reduction_input_directory) if options.reduction_input_directory is not None else None,
+              "reduction_output_directory": str(options.reduction_output_directory) if options.reduction_output_directory is not None else None}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
     cloud.mkdir(parents=True, exist_ok=False)
     report["nvidia_smi"] = subprocess.check_output(["nvidia-smi", "-L"], text=True)
+    if options.reduction_output_directory is not None:
+        import torch
+
+        report["reduction_runtime"] = {"torch": torch.__version__, "cuda": torch.version.cuda,
+            "nccl": list(torch.cuda.nccl.version()), "environment": {name: os.environ.get(name) for name in
+                ("NCCL_ALGO", "NCCL_PROTO", "NCCL_BUFFSIZE", "NCCL_LL_BUFFSIZE", "NCCL_NTHREADS",
+                 "NCCL_MIN_NCHANNELS", "NCCL_MAX_NCHANNELS", "NCCL_DEBUG")}}
     env = dict(os.environ, CUDA_DEVICE_MAX_CONNECTIONS="1")
     env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
 
@@ -108,6 +123,11 @@ def main():
                     manifest = json.loads(manifest_path.read_text())
                     if not manifest["completed"] or manifest["rank"] != rank or manifest["step"] != ordinal or not manifest["records"]:
                         raise ValueError("Native Qwen collective capture is incomplete: " + str(manifest_path))
+                    if options.reduction_output_directory is not None:
+                        for record in manifest["records"]:
+                            output_path = Path(record["output_path"])
+                            if not output_path.is_file() or output_path.stat().st_size != record["output_bytes"]:
+                                raise ValueError("Native reduced tensor capture is missing: " + str(output_path))
                     reductions.append({"step": ordinal, "manifest": str(manifest_path), "collective_count": len(manifest["records"])})
             ranks.append({"rank": rank, "reduction_collectives": reductions, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
                           "complete_steps": len(audit["steps"]), "steps": [{
