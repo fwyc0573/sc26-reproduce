@@ -1,0 +1,120 @@
+{
+  "scope": "Retained immutable native JSON inputs for the pending all-rank fake comparison.",
+  "other_audits": [
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank0.json",
+      "sha256": "bd9186060ceeae9ac0d62d33b60b3aa5a287561848a04797ddfabc8553d60775",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank1.json",
+      "sha256": "c74f4ecd7f929f47485008ad57528f69861b6775fcc53f20e48da9decf17f3d0",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank2.json",
+      "sha256": "ec77ee37069feecfa6aced1fca5719159444238d83caeba6433f652b2168a2ab",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank3.json",
+      "sha256": "9d0656d6c081a358952be44e8fbe4e1cef9320e6cdba41b92d13ad878cd7ff3a",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank4.json",
+      "sha256": "6d62d1497b4b64cdd4b07429f6660f95d089e569211b1d216aa7c9b28ce90d05",
+      "steps": 15,
+      "parameters": 56
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank5.json",
+      "sha256": "c2711fa22d64c46b6421af018e93de85a2a830c63c49f7c5829efb8471c8663a",
+      "steps": 15,
+      "parameters": 56
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank6.json",
+      "sha256": "73f22fbc636148dfb0bd7ff0dea822bf17be3d5d0e5c3d607d5634acc4a9ce8b",
+      "steps": 15,
+      "parameters": 56
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank7.json",
+      "sha256": "0ee05796427632fb9bff137202c89057b673ba86be435298ca1e2df6fc2b07a8",
+      "steps": 15,
+      "parameters": 56
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank1.json",
+      "sha256": "99947d2b78d7be0de70ba24aae5e956410cd2d13839eacbf845dd94cf9cdcfe7",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 2,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank2.json",
+      "sha256": "1562af48ea22b763d9f09884b2a1445842d5ba92735ee33dc580fa571bb2f99c",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 3,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank3.json",
+      "sha256": "9ea621fb713eafe9099484666a26b739fa7a8767fd0c8c50b7d0be8c08ced961",
+      "steps": 15,
+      "parameters": 55
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 4,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank4.json",
+      "sha256": "34c571bd56088115ae9ae06b9e587ee942c8f7039bfb29cf028843f333cddcac",
+      "steps": 15,
+      "parameters": 56
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 5,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank5.json",
+      "sha256": "91f66acb94d75242bffa342c58b10c997a06ee43a41d1896be51017e64209f00",
+      "steps": 15,
+      "parameters": 56
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 6,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank6.json",
+      "sha256": "8afe16c8c7cf00a820e8bf8480d0cdc111a30b492b304934216f7c113036a9c1",
+      "steps": 15,
+      "parameters": 56
+    }
+  ],
+  "already_read": "/data/ycfeng/tmp/megatron-qwen-native-two-audits-1113b.json",
+  "inspection_limit": "timeout60s, RLIMIT_AS30GiB after systemd transient scope rejected interactive authentication",
+  "peak_rss_mb": 64.17578125
+}

@@ -896,7 +896,14 @@
           "native": 1.1495046723706985,
           "fake": 231.69622488292725
         }
-      ]
+      ],
+      "used_batch_fields": [
+        "tokens",
+        "position_ids",
+        "attention_mask"
+      ],
+      "used_batch_fields_exact_steps": 15,
+      "batch_metadata_note": "Raw comparison includes fields unused by the selected pipeline stage; rank7 extra tokens/position_ids do not change its used input values."
     },
     {
       "rank": 7,
@@ -1857,7 +1864,14 @@
           "native": 1.1487701374831418,
           "fake": 0.30768785421880696
         }
-      ]
+      ],
+      "used_batch_fields": [
+        "labels",
+        "loss_mask",
+        "attention_mask"
+      ],
+      "used_batch_fields_exact_steps": 15,
+      "batch_metadata_note": "Raw comparison includes fields unused by the selected pipeline stage; rank7 extra tokens/position_ids do not change its used input values."
     }
   ]
 }
