@@ -1,0 +1,69 @@
+{
+  "scope": "Measured-window qualification of existing rank0/repetition0 diagnostic only; no new capture or full formal acceptance.",
+  "observed_at": "2026-11-13T15:23:59.771649+00:00",
+  "input": "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_corrected_rank0_on_nvtx_gpu_1113a.json",
+  "input_sha256": "c175d9af9fb0f2d0557472710cb6593e8d26ccf3273eef83d8ea8f9b457e47c1",
+  "qualified_work": true,
+  "measured_ordinals": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "measured_activity_qualified": true,
+  "all_step_activity_qualified": false,
+  "unqualified_warmup_ordinals": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "orphan_correlation_count": 0,
+  "comparisons": {
+    "total": {
+      "predicted_ms": 167.82309700000002,
+      "actual_ms": 167.5234135,
+      "signed_difference_ms": 0.29968350000001465,
+      "absolute_difference_ms": 0.29968350000001465,
+      "relative_difference_percent": 0.17889051669784334,
+      "minimum_ms": 167.509802,
+      "maximum_ms": 168.03399
+    },
+    "forward": {
+      "predicted_ms": 20.702298,
+      "actual_ms": 20.643999,
+      "signed_difference_ms": 0.0582989999999981,
+      "absolute_difference_ms": 0.0582989999999981,
+      "relative_difference_percent": 0.28240168002332344,
+      "minimum_ms": 20.634154,
+      "maximum_ms": 20.721439
+    },
+    "backward": {
+      "predicted_ms": 58.297897,
+      "actual_ms": 58.2454095,
+      "signed_difference_ms": 0.05248749999999802,
+      "absolute_difference_ms": 0.05248749999999802,
+      "relative_difference_percent": 0.0901143977706913,
+      "minimum_ms": 57.943022,
+      "maximum_ms": 58.425468
+    },
+    "optimizer": {
+      "predicted_ms": 88.867471,
+      "actual_ms": 88.624104,
+      "signed_difference_ms": 0.24336699999999212,
+      "absolute_difference_ms": 0.24336699999999212,
+      "relative_difference_percent": 0.27460587923122143,
+      "minimum_ms": 88.770742,
+      "maximum_ms": 88.921279
+    }
+  },
+  "formal_compute_qualification": "Pending all ranks/repetitions and profiler perturbation; raw event durations remain separate.",
+  "main_analyzer_behavior": "analyze_old_dense_controls.py selects samples[warmup_steps:] before activity qualification. No analyzer code change is required."
+}

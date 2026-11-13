@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed successful rank0 strict state, released 37 source hashes and advanced to complete native steps and Dense formal controls. |
 | 2026-11-13 | Consumed AA and tested whole-buffer LL/SIMPLE hypotheses; recorded fixed-schedule reconstruction prediction. |
 | 2026-11-13 | Consumed native reduction capture1113w; all64collective records and18source hashes verified, CPU payload qualification next. |
 | 2026-11-13 | Verified the completed backward-only native job and prepared a one-GPU strict fake continuation with matched scheduler and input provenance. |
@@ -3948,3 +3949,62 @@ P4 first-step state integration CPU step completed, 2026-11-13: existing expert-
 1. 原镜像 16 次完整 DP4 重构已通过，128 pipeline tensors 和两步 768 expert boundaries 已准备。
 2. GPU state 尚未通过；1 H800 实际运行将检验 post-DP、moments/main weights 和 scalar decisions。
 3. 正式测量、migration、B/A 和 skills 仍需完成，不从 first-step 结果外推。
+
+
+P4 first-step GPU state completed, 2026-11-13: unique job exp-1113-232011-309919 is Succeeded; owner30669 exit0, containerexit0/restart0 on gpu-h800-0346. Source37 hashes, fixed image, creator i-fengyicheng and current local NFS verified; freeze released. Business qwen_strict_state_1113ai.json reports8F/8B/onefinalization/oneoptimizer,192strict EP exchanges,55exact initial parameters and exact pre/post-DP gradients, optimizer moments/main weights, model weights, scheduler and scalar decisions. The native first-step LR is0, so nonzero-LR and other ranks remain pending. Query: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-query-strict-state-1113ai.py.
+
+A Failed configmap Event was observed after successful container completion. Exact job/replica/business remain Succeeded; the Event's initiating timestamp/cause is unknown. Preserve its literal content in the submission receipt; do not resubmit or label this as a workload failure. Dense measured-window evidence dense_measured_activity_ready_1113aj.json qualifies the ten measured samples only; active total167.823097ms vs native167.5234135ms, absolute0.2996835ms/0.1788905%. Raw CMD elapsed remains separate, and formal all-rank/three-repetition/observer acceptance is unfinished.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 隔离 worktrees 和旧 source 证据保留。 |
+| P2 | PASS | 固定 target、资源、顺序和标准不变。 |
+| P3 | TODO | Dense measured window 合格；正式三轮和 perturbation 未完成。 |
+| P4 | TODO | Rank0 first-step state exact；后续非零 LR、其他 ranks 和 timing 待验。 |
+| P5a | PASS | 固定 target compatibility/runtime 已记录。 |
+| P5b | TODO | 等待 P3/P4 交付。 |
+| P6B | TODO | 正式 accuracy、overlap 和 full fake 未完成。 |
+| P6A | TODO | B 后验证，资源未确定。 |
+| P7 | TODO | Skills、archive 和 consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** bf18e74 至本次 GPU state 消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 消费已有实际 GPU state，没有扩展无关 harness。 |
+| D2 细节反复重试 | CLEAR | 唯一 job 通过已有严格条件，无重复提交。 |
+| D3 支线问题修补 | CLEAR | Configmap Event 只核实，不修补无关平台组件。 |
+| D4 可并行任务停滞 | CLEAR | Dense 资格与 Qwen state 消费独立推进；下一步正式矩阵需隔离测量节点。 |
+| D5 超范围镀金 | CLEAR | 未改模型、equality、operation schema 或数值标准。 |
+| D6 分析空转 | CLEAR | State gate 已由实际 GPU 结果通过。 |
+| D7 路线违背 | CLEAR | First-step LR0 未当作非零 LR 或正式 timing 通过。 |
+
+**文档检查：** S5 plan 的 first-step GPU pending 已落后于实际 Succeeded；本次直接同步。S1/S2/S3/S4/S6 未发现新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：状态记录存在缺陷，先同步后继续。
+
+**文档更新（先执行）：**
+1. plan.md P4 当前证据：记录 first-step exact、37 hashes 释放和后续步骤（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：启动 Dense 正式 5/10/3 controls → 完成标志：所有 ranks/modes/repetitions 完整、strict work 和 activity qualification 有结果。
+2. 并行：P4 完整 native 两步 strict state ‖ P3 Dense controls；两 GPU jobs 不共享测量节点，共享源只读。
+3. P4 其他 ranks/TP、正式 timing → migration/B → A → skills。
+
+## 4. 最值得关注的 3 点
+
+1. Rank0 第一完整步骤的 gradients 和全部 optimizer/model state exact，但 LR0 不能验证后续更新。
+2. Dense measured samples 已合格，仍需全 ranks/三轮和 profiler perturbation。
+3. 迁移、B/A、skills 保持未完成；下一次 GPU retry 只能由具体新假设驱动。

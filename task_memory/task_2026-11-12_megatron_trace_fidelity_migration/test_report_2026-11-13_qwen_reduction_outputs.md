@@ -89,3 +89,12 @@ CPU checks:
 - `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-strict-state-launch-1113ai.py --dry-run`, then the generated runner command using the CPU test interpreter and `--dry-run`: PASS. Exactly one fake rank, actual native inputs/readiness from1113z/1113ah, both reduction arguments, optimizer-state fingerprints, deterministic backward and preserved native two-step scheduler (`train-iters=2`, `lr-decay-iters=2`) were verified. Only native step0 is measured by this diagnostic; no nonzero-LR later-step pass is claimed.
 
 The next GPU run tests the concrete prediction that previously exact pre-DP work plus qualified DP4/DP2/MP arithmetic yields exact first-step post-DP gradients and optimizer state. Formal5/10/3 timing, all-rank and later-step state, migration, overlap, B/A and skills remain pending.
+
+
+First-step actual GPU state, 2026-11-13
+
+Command: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-strict-state-launch-1113ai.py. Exact generated workload and environment are in qwen_strict_state_submission_1113ai.json; worker Python3.9.18/Torch2.1.2 on one H800,8CPU/64GB/codesign with the fixed company image/current local NFS. Job exp-1113-232011-309919 and replica Succeeded; owner30669exit0, containerexit0/restart0. All37 source/input hashes PASS and freeze released. Container ran15:21:54Z–15:22:56Z on November13,2026.
+
+Expected: one complete matched rank0 native step,8F/8B/onefinalization/oneoptimizer,192exact expert exchanges, exact gradients before/after DP, optimizer moments/main weights, model weights, scheduler and scalar decisions. Actual: all PASS, execution_completed=true and exact_state=true in qwen_strict_state_1113ai.json.55 initial parameters exact; all14 state checks PASS. This is a state comparison, not a predicted/actual time comparison; no timing pass follows. Step0 LR0 means nonzero-LR subsequent steps and other ranks remain unverified.
+
+Exact query command: bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-query-strict-state-1113ai.py. Events query used megatron-strict-state-events-1113ai.py. A literal Failed/configmap-not-found Event was observed after completion; exact business/platform remain Succeeded. Initiating Event time/cause is UNKNOWN. No duplicate job or failure-recovery substitute was submitted.

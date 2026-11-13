@@ -1,0 +1,3285 @@
+{
+  "scope": "First complete-step EP receive diagnostic only; 5/10/3 timing, TP2 and DP state remain unqualified.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "commands": [
+    {
+      "tag": "expert_replicas_rank0",
+      "rank": 0,
+      "case": "expert_replicas",
+      "expected_microbatches": 8,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "1",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/replay_qwen_expert_receives.py",
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "32",
+        "--train-iters",
+        "2",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "2",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16",
+        "--do-trace",
+        "False",
+        "--trace-start",
+        "1",
+        "--trace-subop-sync-mode",
+        "event",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "1",
+        "--global-batch-size",
+        "32",
+        "--is-scaling-mode",
+        "--fake-world-size",
+        "8",
+        "--fake-wrank",
+        "0",
+        "--fake-gpus-per-node",
+        "8",
+        "--fake-local-rank",
+        "0",
+        "--fake-pp",
+        "2",
+        "--fake-dp",
+        "4",
+        "--fake-tp",
+        "1",
+        "--fake-exp",
+        "2",
+        "--fake-num-experts",
+        "32",
+        "--fake-current-rank-id",
+        "0",
+        "--scaling-comm-adjacent-copy-iters",
+        "0",
+        "--scaling-min-warmup-iters",
+        "0",
+        "--scaling-profile-iters",
+        "1",
+        "--scaling-replay-cache-tag",
+        "qwen_strict_state_1113ai_expert_replicas_rank0",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_strict_state_1113ai/expert_replicas_rank0",
+        "--optimizer-state-fingerprints",
+        "--native-replay-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_reduction_operands_1113ah/pipeline/expert_replicas/rank0",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/expert_replicas/audit",
+        "--native-expert-ready",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_expert_step0_ready_1113ah.json",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas",
+        "--native-reduction-ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--deterministic-backward"
+      ],
+      "returncode": 0
+    }
+  ],
+  "ranks": [
+    {
+      "rank": 0,
+      "returncode": 0,
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_strict_state_1113ai/expert_replicas_rank0/expert_receive_replay.json",
+      "completed": true,
+      "exchanges": [
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 0,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 0,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 0,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 0,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 0,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 0,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 0,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 0,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 0,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 0,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 1,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 1,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 1,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 1,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 1,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 1,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 1,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 1,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 1,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 1,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 1,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 1,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 0,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 0,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 0,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 0,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 0,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 2,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 2,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 2,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 2,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 2,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 2,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 2,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 2,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 2,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 2,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 2,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 2,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 1,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 1,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 1,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 1,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 1,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 1,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 1,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 1,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 1,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 1,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 1,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 1,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 3,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 3,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 3,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 3,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 3,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 3,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 3,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 3,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 3,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 3,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 3,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 3,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 2,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 2,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 2,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 2,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 2,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 2,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 2,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 2,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 2,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 2,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 2,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 2,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 4,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 4,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 4,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 4,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 4,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 4,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 4,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 4,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 4,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 4,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 4,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 4,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 3,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 3,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 3,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 3,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 3,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 3,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 3,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 3,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 3,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 3,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 3,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 3,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 5,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 5,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 5,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 5,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 5,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 5,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 5,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 5,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 5,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 5,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 5,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 5,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 4,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 4,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 4,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 4,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 4,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 4,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 4,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 4,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 4,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 4,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 4,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 4,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 6,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 6,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 6,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 6,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 6,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 6,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 6,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 6,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 6,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 6,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 6,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 6,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 5,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 5,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 5,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 5,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 5,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 5,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 5,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 5,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 5,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 5,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 5,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 5,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 7,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 7,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 7,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 7,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 7,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 7,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 7,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 7,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 7,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 7,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 7,
+          "exchange": "forward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 7,
+          "exchange": "forward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 6,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 6,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 6,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 6,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 6,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 6,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 6,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 6,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 6,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 6,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 6,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 6,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 7,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.5.mlp",
+          "microbatch": 7,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 7,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 7,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 7,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.3.mlp",
+          "microbatch": 7,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 7,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.2.mlp",
+          "microbatch": 7,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 7,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.1.mlp",
+          "microbatch": 7,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 7,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 495
+        },
+        {
+          "layer": "0.decoder.layers.0.mlp",
+          "microbatch": 7,
+          "exchange": "backward_dispatch",
+          "splits_exact": true,
+          "local_input_exact": true,
+          "receive_exact": true,
+          "peer_rows": 521
+        }
+      ],
+      "rejected": null,
+      "successful_step": true,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_strict_state_1113ai/expert_replicas_rank0/rank0.json",
+      "comparison": {
+        "rank": 0,
+        "native_completed": true,
+        "fake_completed": true,
+        "step_counts_match": true,
+        "initial_parameters": {
+          "reference_count": 55,
+          "candidate_count": 55,
+          "missing": [],
+          "extra": [],
+          "mismatches": [],
+          "exact": true
+        },
+        "steps": [
+          {
+            "ordinal": 0,
+            "measured": true,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "finalization_count": true,
+              "optimizer_count": true,
+              "batches": true,
+              "pipeline": true,
+              "module_layouts": true,
+              "moe_record_identities": true,
+              "moe_values": true
+            },
+            "moe": [
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 0,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 0,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 0,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 0,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 0,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 0,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 1,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 1,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 1,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 1,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 1,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 1,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 2,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 2,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 2,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 2,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 2,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 2,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 3,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 3,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 3,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 3,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 3,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 3,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 4,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 4,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 4,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 4,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 4,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 4,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 5,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 5,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 5,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 5,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 5,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 5,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 6,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 6,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 6,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 6,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 6,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 6,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.0.mlp",
+                "microbatch": 7,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.1.mlp",
+                "microbatch": 7,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.2.mlp",
+                "microbatch": 7,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.3.mlp",
+                "microbatch": 7,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.4.mlp",
+                "microbatch": 7,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              },
+              {
+                "layer": "0.decoder.layers.5.mlp",
+                "microbatch": 7,
+                "checks": {
+                  "input": true,
+                  "routing_indices": true,
+                  "routing_scores": true,
+                  "local_expert_indices": true,
+                  "tokens_per_expert": true,
+                  "dispatched_input": true,
+                  "expert_output": true,
+                  "output": true
+                },
+                "native_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                },
+                "fake_zero": {
+                  "input": false,
+                  "dispatched_input": false,
+                  "expert_output": false,
+                  "output": false
+                }
+              }
+            ],
+            "gradients": {
+              "pre_dp_grads": {
+                "reference_count": 55,
+                "candidate_count": 55,
+                "missing": [],
+                "extra": [],
+                "mismatches": [],
+                "exact": true
+              },
+              "post_dp_grads": {
+                "reference_count": 55,
+                "candidate_count": 55,
+                "missing": [],
+                "extra": [],
+                "mismatches": [],
+                "exact": true
+              },
+              "grads_before_optimizer": {
+                "reference_count": 55,
+                "candidate_count": 55,
+                "missing": [],
+                "extra": [],
+                "mismatches": [],
+                "exact": true
+              }
+            },
+            "state": {
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true
+            },
+            "native_optimizer": {
+              "unscale_calls_total": 0,
+              "scaler_updates": [],
+              "update_successful": true,
+              "grad_norm": 175.34038569163747,
+              "grad_norm_finite": true,
+              "num_zeros": 0.0,
+              "grad_scale_func_set": true,
+              "loss_scale": 1.0,
+              "peak_allocated_mb": 4098.71826171875
+            },
+            "fake_optimizer": {
+              "unscale_calls_total": 0,
+              "scaler_updates": [],
+              "update_successful": true,
+              "grad_norm": 175.34038569163747,
+              "grad_norm_finite": true,
+              "num_zeros": 0.0,
+              "grad_scale_func_set": true,
+              "loss_scale": 1.0,
+              "peak_allocated_mb": 4098.72021484375
+            }
+          }
+        ]
+      },
+      "state_comparison": {
+        "rank": 0,
+        "native_completed": true,
+        "fake_completed": true,
+        "rank_matches": true,
+        "complete_steps": true,
+        "steps": [
+          {
+            "step": 0,
+            "checks": {
+              "forward_count": true,
+              "backward_count": true,
+              "batches": true,
+              "pipeline": true,
+              "pre_dp_grads": true,
+              "post_dp_grads": true,
+              "grads_before_optimizer": true,
+              "optimizer_state": true,
+              "model_weights_after_optimizer": true,
+              "scheduler_before_step": true,
+              "optimizer_scalars": true,
+              "successful_finite_update": true,
+              "strict_collective_replay": true
+            },
+            "exact": true
+          }
+        ],
+        "exact": true,
+        "scope": "Exact local/reduced work and optimizer/model state; not timing acceptance."
+      }
+    }
+  ],
+  "native_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_reduction_outputs_work_1113z.json",
+  "deterministic_backward": true,
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-fcfb3306-0531-fdb4-7758-95949804ce8f)\n",
+  "execution_completed": true,
+  "exact_state": true
+}
