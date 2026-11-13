@@ -58,3 +58,9 @@ All measured samples have zero unknown activities, unclassified compute and orph
 The collector obtained Events, exact objects,11incident log rows and a successful existing-DeepScan query with0flows. Both all-operation audit queries timed out after12seconds. Their missing actor/reason/time fields remain UNKNOWN. The direct ENOSPC traceback and exit chronology establish the local write failure; later critical-task cleanup does not establish an initiating manual stop.
 
 Formal fake48captures/24exports, per-rank5%compute,10%simulator-step, Qwen/overlap, migration, full fake regressions and A remain unfinished. The current run uses1H800 and the existing15-step strict native inputs; no native GPU/profile repetition was submitted.
+
+## Prepared next comparison (actual execution pending)
+
+`tests/integration/megatron_fidelity/prepare_old_dense_simulation.py` prepares separate raw event and active-time inputs while preserving each complete measured sample, all4ranks and each repetition. It uses the existing launch analyzer and `convert_trace`; it does not modify running captures or the simulator. This prevents averaging operations before constructing a complete simulated step.
+
+Executed checks: `python3 tests/integration/megatron_fidelity/prepare_old_dense_simulation.py --help` exited0; `ast.parse(source, feature_version=(3, 9))` passed. These settle syntax/import compatibility only. Actual input projection and numerical correctness remain pending the48formal captures. The existing simulator integration result is not substituted for that pending validation.

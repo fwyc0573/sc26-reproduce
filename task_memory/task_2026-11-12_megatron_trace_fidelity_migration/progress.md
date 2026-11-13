@@ -958,3 +958,10 @@
 3. 正式fake正在启动；5%/10%准确性、迁移及A仍未完成。
 
 156. Post-cleanup scoped target imports PASS: torch, TE and five pinned Megatron modules imported in22.27s; process exit0. The first full CPU probe exceeded50s; retained as a timeout without assigning a cause or changing runtime behavior. Cleanup/recovery report is test_report_2026-11-13_cleanup_native_recovery.md. GPU fake is Running, creator/codesign/localNFS verified, launcher63909 alive.
+
+157. Prepared tests/integration/megatron_fidelity/prepare_old_dense_simulation.py for the next formal comparison. It reuses the existing qualified launch analyzer and convert_trace, retains each measured sample/rank/repetition, and emits separate event_on/event_on_nvtx/active_on_nvtx inputs. Python3.9 AST and CLI import/help PASS. Actual preparation remains pending the formal capture; no output or accuracy is claimed. Current fake exp-1113-093713-924416 has completed3warmup steps at09:45HKT, no command terminal yet. Per-step strict replay reads two6.88GB DP operands plus shared-gradient operands and validates exact equality; large fake wall time includes this experimental work. No changes were made to the running measurement code.
+
+Next actions at the current pause:
+1. Keep launcher63909 alive; inspect exactjob exp-1113-093713-924416, record48captures/24exports, native norm/operand equality, workerGPU and terminal state. The launcher automatically submits0GPU matched analysis only after completion.
+2. Run prepare_old_dense_simulation.py against the completed formal report, recover its small trace inputs locally, and run simulate_trace_step.py for every complete sample using the already qualified4microbatch schedule. Report event, active and unperturbed-step quantities independently; perform measured RCA before changing capture behavior.
+3. Continue Qwen/overlap, fixed-target migration and Bfullfake. Determine Aresources only afterB, then full-model accuracy and experience-based skill/archive. These remain unfinished.
