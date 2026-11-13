@@ -49,3 +49,8 @@ Python3.9 grammar for both edited files and `git diff --check`: PASS. The correc
 exp-1113-200625-722955 failed before EP startup: worker12:07:51–12:08:01UTC/exit2/restart0/node0042, owner98712 exit1, all27 hashes unchanged. Exact incident traceback is `ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler'`. The standalone test imported profiler first; earlier complete suites/native training initialize core first. This is an isolated test-entry defect, not an auxiliary-gradient/timing result.
 
 The test now imports the actual AutoScaler through core before profiler.utils. The actual function regression still passes8/8. Full-module zero-GPU regression launcher: `/data/ycfeng/tmp/megatron-qwen-aux-regression-launch-1113i.py`,4CPU/16GB/company image/current NFS/codesign, with exact pytest argv and JUnit path in its receipt. Outcome pending; next GPU probe waits for actual12/12 PASS.
+
+
+## Zero-GPU Command Execution — Platform Succeeded, Business Unqualified
+
+exp-1113-201210-690812/owner99120 ended normally with5 unchanged hashes, but the0second container executed only directory creation and produced no JUnit. No12/12 test pass is claimed. RJob.submit wraps the entrypoint as `bash -lc "cd <mount> && exec <entrypoint>"`; a raw `mkdir && cd && pytest` entrypoint is replaced by mkdir and never reaches pytest. Source and actual container/JUnit observations are in qwen_auxiliary_regression_command_qualification_1113i.json. Re-run uses an explicit nested `bash -lc` entrypoint, then requires actual JUnit12/12 plus terminal success before GPU submission.

@@ -1,0 +1,80 @@
+{
+  "scope": "Platform success without the requested business execution.",
+  "platform_phase": "Succeeded",
+  "creator": "i-fengyicheng",
+  "source_hashes_unchanged": true,
+  "replicas": [
+    {
+      "name": "exp-1113-201210-690812-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:12:44Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:17:10Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:17:10Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:12:44Z"
+          }
+        ],
+        "hostIP": "10.191.4.22",
+        "podIP": "10.191.4.22",
+        "podIPs": [
+          {
+            "ip": "10.191.4.22"
+          }
+        ],
+        "startTime": "2026-11-13T12:12:44Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-13T12:17:08Z",
+                "finishedAt": "2026-11-13T12:17:08Z",
+                "containerID": "containerd://f9391e647acf74091bd048f6c7c155b572dcf9648574a28b798f97d46c5d4522"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://f9391e647acf74091bd048f6c7c155b572dcf9648574a28b798f97d46c5d4522",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Succeeded",
+        "nodeName": "gpu-h800-0406.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T12:17:22Z"
+      }
+    }
+  ],
+  "expected_tests": 12,
+  "junit_exists": false,
+  "business_qualified": false,
+  "cause": "RJob.submit wraps an entrypoint as bash -lc \"cd <mount> && exec <entrypoint>\". A raw mkdir && cd && pytest entrypoint replaces that shell with mkdir before it reaches later commands. The zero-duration container succeeded only at directory creation.",
+  "correction": "Make the entrypoint one explicit bash -lc argument so the complete shell sequence executes and returns pytest status."
+}
