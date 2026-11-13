@@ -30,7 +30,7 @@ def inspect(ready, protocol, channels, chunk_elements, minimum_chunk_elements):
         path.relative_to(Path("/mnt/codesign-exp/ycfeng"))
         if path.stat().st_size != record["bytes"]:
             raise ValueError("Candidate mask size differs from its report")
-        mask = np.load(path, mmap_mode="r").reshape(-1)
+        mask = np.load(path).reshape(-1)
         if mask.dtype != np.uint16 or mask.size != record["elements"]:
             raise ValueError("Candidate mask dtype or element count differs from its report")
         ranks = len(group["members"])

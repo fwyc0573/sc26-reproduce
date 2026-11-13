@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed AA and tested whole-buffer LL/SIMPLE hypotheses; recorded fixed-schedule reconstruction prediction. |
 | 2026-11-13 | Consumed native reduction capture1113w; all64collective records and18source hashes verified, CPU payload qualification next. |
 | 2026-11-13 | Verified the completed backward-only native job and prepared a one-GPU strict fake continuation with matched scheduler and input provenance. |
 | 2026-11-13 | Verified the completed H800 TP primitive and kept the five-file native reanalysis freeze active. |
@@ -3822,3 +3823,64 @@ P4 actualoutput CPU validation,2026-11-13: watchowner45147 waitedforZSucceeded A
 1. ActualinstalledNCCL2.18.6和genericLLentrydispatch已核实；旧kernelname推断不能作为protocol事实。
 2. AA仍在运行，五文件freeze必须保持；Z已成功不能代替64actualpayloads验证。
 3. CoarseF/B/optimizer、strict和正式阈值不变；全state/timing/migration/B/A/skills仍未完成。
+
+
+P4 CPU AA completed,2026-11-13: consumedexistingexp-1113-225230-290490/owner45147exit0/Succeeded/container0/restart0/node0206;allfivehashesverifiedandfreeze_released.64actualinput/outputpairs,28groups,24DP2groups/48memberreplays exact;allfourDP4masks havezero_candidate_elements0. Native recapture identity comparison1113af:64/64inputs exact,48/64outputs exact;all16differences belong toDP4. Whole-bufferreadonlySSH checks excludeLL8192/interleaved andsupportSIMPLE524288/channel-major,min1024,channels16. Stage1groupchannel15 permits two cycles atbothsteps;31otherchannels across thetwogroups are unique. Allcandidate sets persist acrosssteps;unique-per-channel diagnostic gate FAIL,all-bufferSIMPLEcompatibility PASS. Onecommon groupcycle[0,1,3,2]is unique forbothgroupsandsteps. Prediction1113ag: compute completebuffers fromlocal/peerinputs using thisonefixedschedule andstrictoutputfingerprints;nooutputs/masks consumed by replay.
+
+P4 inspection repair: readonlyNFS/JuiceFS np.load(mmap_mode="r") raised OSError19NoSuchDevice; switchtheexistinginspector toordinarynp.load underMemoryMax30G. Initialwrapper suppressedstderr; retainederror aftermakingtemporarywrapperprintit. Same boundedpersonalSSHanalysis thenfinishedfor bothhypotheses;noextraGPU,remoteartifactwrites orpayloadscan. Commandpython3 /data/ycfeng/tmp/megatron-readonly-chunks-1113af.py;remotePython3.12.3/NumPy2.4.6.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 已保存 baseline 和隔离 worktrees。 |
+| P2 | PASS | 固定 target、B-before-A、8 H800 和 5%/10% 条件保持。 |
+| P3 | TODO | Dense inputs 已准备；正式测量和 profiler perturbation 未完成。 |
+| P4 | TODO | AA 已完成，SIMPLE 布局兼容；固定算术重构和完整 state 未完成。 |
+| P5a | PASS | Target compatibility mapping 和 runtime 已记录。 |
+| P5b | TODO | 等待已验证的 P3/P4 能力迁移。 |
+| P6B | TODO | Accuracy、overlap 和 full fake 验证未完成。 |
+| P6A | TODO | B 后确定资源并验证 full-model accuracy。 |
+| P7 | TODO | Experience skills、archive 和 consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 95b413c 至 AA 消费和全 buffer chunk 检查｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 只读取当前 DP4 masks；普通 NumPy load 修复实际 cloud mmap 限制。 |
+| D2 细节反复重试 | CLEAR | AA 无重复提交；预记录的 LL 被排除，SIMPLE 匹配并暴露一个 channel 的歧义。 |
+| D3 支线问题修补 | CLEAR | 没有修复无关组件。 |
+| D4 可并行任务停滞 | CLEAR | 本窗口释放 AA 共享文件冻结；Dense inputs/commands 已准备，下一窗口可独立核验源。 |
+| D5 超范围镀金 | CLEAR | 未改 core schema、equality、模型或正式验收条件。 |
+| D6 分析空转 | CLEAR | 64 实际 pairs 和全 buffer 结果产生固定重构的具体预测。 |
+| D7 路线违背 | CLEAR | 原 per-channel 唯一性 FAIL 保留；不把兼容算术当作实际 protocol。 |
+
+**文档检查：** S3 内部诊断条件要求每个 channel 唯一，但当前 group[0,1,2,3] channel15 在两步都不能区分两个候选；正式数值条件没有冲突。S5 plan 仍称 AA 运行中，实际已结束。S1/S2/S4/S6 未发现明显缺陷。
+**归因：** 无；文档条件已根据测量纠正。
+
+## 3. 纠正建议
+
+**分支：** B：存在内部条件和状态缺陷，已先更新文档。
+
+**文档更新（先执行）：**
+1. `plan.md` P4 当前证据：记录 AA 完成、五份冻结释放，以及 LL/SIMPLE 结果（可直接执行，已完成）。
+2. `plan.md` 内部诊断条件：保留 channel15 歧义；使用一个固定组级 cycle 的完整 input-only 重构作为下一步条件，仍要求 strict fingerprints，不宣称实际 physical protocol（可直接执行，已完成；未改变用户验收）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：固定 SIMPLE 布局和 cycle，从实际 local/peer inputs 重构 → 完成标志：四个完整 buffers、全部成员和两步的 native fingerprints exact。
+2. 并行：P3 Dense corrected 源和命令资格 ‖ P4 CPU 重构；共用文件的修改保持串行，GPU 总量不超过 8 H800。
+3. P4 全 ranks/state 和非零 LR 后续步 → 正式 5/10/3 测量 → migration、B/A、skills。
+
+## 4. 最值得关注的 3 点
+
+1. 64/64 inputs 跨 native jobs 相同，DP4 outputs 不同；引用的算术顺序必须绑定到具体 run。
+2. SIMPLE 固定组级 cycle 兼容所有已检查元素，但一个 channel 的物理 ring 仍有歧义，完整 input-only 重构尚未执行。
+3. 正式 timing、完整 optimizer state、migration、B/A 和 skills 仍未完成。

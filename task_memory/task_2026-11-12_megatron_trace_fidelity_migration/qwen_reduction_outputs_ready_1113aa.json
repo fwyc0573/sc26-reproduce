@@ -1,0 +1,4361 @@
+{
+  "scope": "CPU operand qualification and arithmetic hypotheses; no fake-state or timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "threads": 8,
+  "created_at": "2026-11-13T14:57:32.294479+00:00",
+  "payloads": [
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step0/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "2ba655cb9e44f2cda4b3080adffcab3fcea6575a09e044fdb83efc987eb61c9b",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "79ed141624617b2d6501a3f0904bc540adae5b8631ee51ef4d622cb4a731f954",
+        "raw_sha256": "79ed141624617b2d6501a3f0904bc540adae5b8631ee51ef4d622cb4a731f954"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608",
+        "raw_sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step0/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "d511d9e448d65972d300f68399597d27ed411be4dbc3bcd48bb80c8d0e548d80",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "10827720a48608fbb1ebe0c629cda92f4e34e1311b7207feef8eb3f3edb9013a",
+        "raw_sha256": "10827720a48608fbb1ebe0c629cda92f4e34e1311b7207feef8eb3f3edb9013a"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608",
+        "raw_sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step0/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "f0bab027b9c18db45c7d48e8c4f9ce4c41e3ba32e7a9d86d978ef5019cd1eaa6",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6ea5226d04c6e88ea605f79c26ac7f797cd905e9c1646fdec54012d93508f17b",
+        "raw_sha256": "6ea5226d04c6e88ea605f79c26ac7f797cd905e9c1646fdec54012d93508f17b"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608",
+        "raw_sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step0/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "3bbfbad29aa1dce12d055f202920ea81a11ccb68e69c43215ab3993ce5cddaa7",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1d1a6c57638150b914bab25cf59dcd01c7a867c147969c839dfeb492772189ac",
+        "raw_sha256": "1d1a6c57638150b914bab25cf59dcd01c7a867c147969c839dfeb492772189ac"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608",
+        "raw_sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step0/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "5170c12a523840ca6b3f00a09e428dd4b1202b2a02ffae0d4d95b4e64a982ef7",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "e7412f78de6ac3ea53064745225f9aa4bcfd66d0d69617c6428969710efdb989",
+        "raw_sha256": "e7412f78de6ac3ea53064745225f9aa4bcfd66d0d69617c6428969710efdb989"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26",
+        "raw_sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step0/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "c37dfa4f48bdc651d7f4652d9e1d5ecfdf40a2b64bea771a24bbc9b80ed88154",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "5152a247e3de21e367a2e2fc93b85ada117cf2dc3bef7081c89d67bc15c04549",
+        "raw_sha256": "5152a247e3de21e367a2e2fc93b85ada117cf2dc3bef7081c89d67bc15c04549"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26",
+        "raw_sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step0/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "8fe3c5ecb2ecc9391ebf1c8e113c544b965de4b18f089afe9741fd8bfad69981",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "c0fd6d03f51386117d0f40e1c81b171feed9d7a8eb9f59ade327c2976a775b63",
+        "raw_sha256": "c0fd6d03f51386117d0f40e1c81b171feed9d7a8eb9f59ade327c2976a775b63"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26",
+        "raw_sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step0/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "900d9c6fcdb4f704ce1613ba030c93384195141fa33faa86dd3af47041191a35",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "4d13126812c38323fe4022f2c9af838feb24f07855ecf2aa410f253e20a2efda",
+        "raw_sha256": "4d13126812c38323fe4022f2c9af838feb24f07855ecf2aa410f253e20a2efda"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26",
+        "raw_sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step0/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "2ba655cb9e44f2cda4b3080adffcab3fcea6575a09e044fdb83efc987eb61c9b",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "218044886606541d168d5ce88d34a5453809fafb186b16cedb87f102b40e895e",
+        "raw_sha256": "218044886606541d168d5ce88d34a5453809fafb186b16cedb87f102b40e895e"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b",
+        "raw_sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "f0bab027b9c18db45c7d48e8c4f9ce4c41e3ba32e7a9d86d978ef5019cd1eaa6",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bb77c3fa53941208c8cd015bd1061cf7306abc951170c033002ecd3734080460",
+        "raw_sha256": "bb77c3fa53941208c8cd015bd1061cf7306abc951170c033002ecd3734080460"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b",
+        "raw_sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "d511d9e448d65972d300f68399597d27ed411be4dbc3bcd48bb80c8d0e548d80",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "661219e84d0495bc19b62b26d8d5b42eb173a7db6efdcdb38f8d1c313d1a90d4",
+        "raw_sha256": "661219e84d0495bc19b62b26d8d5b42eb173a7db6efdcdb38f8d1c313d1a90d4"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9",
+        "raw_sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "3bbfbad29aa1dce12d055f202920ea81a11ccb68e69c43215ab3993ce5cddaa7",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d90517115356a5a46f6047c57ffcd8afce1fe539b29380bac80675522aa0188e",
+        "raw_sha256": "d90517115356a5a46f6047c57ffcd8afce1fe539b29380bac80675522aa0188e"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9",
+        "raw_sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        4,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "5170c12a523840ca6b3f00a09e428dd4b1202b2a02ffae0d4d95b4e64a982ef7",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7c3c9668f1b630f53821d9085a6bf6561f1c62ae3fe7f00d6a970a895f0d437f",
+        "raw_sha256": "7c3c9668f1b630f53821d9085a6bf6561f1c62ae3fe7f00d6a970a895f0d437f"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e",
+        "raw_sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        4,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "8fe3c5ecb2ecc9391ebf1c8e113c544b965de4b18f089afe9741fd8bfad69981",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6528e61dafa8fcbc3ee8353f5ce7e65f9487975780076930b8dc8d264dc1817b",
+        "raw_sha256": "6528e61dafa8fcbc3ee8353f5ce7e65f9487975780076930b8dc8d264dc1817b"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e",
+        "raw_sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        5,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "c37dfa4f48bdc651d7f4652d9e1d5ecfdf40a2b64bea771a24bbc9b80ed88154",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "346c6e18c2f03463d7169a958de178ff6fb49c27a56c92e9982b12b3ffbf8dd1",
+        "raw_sha256": "346c6e18c2f03463d7169a958de178ff6fb49c27a56c92e9982b12b3ffbf8dd1"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc",
+        "raw_sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        5,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step0/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "900d9c6fcdb4f704ce1613ba030c93384195141fa33faa86dd3af47041191a35",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "087e9c89e005ecef18bf90b3eb1301bdc06a72a3c46179c521970f896824a8e9",
+        "raw_sha256": "087e9c89e005ecef18bf90b3eb1301bdc06a72a3c46179c521970f896824a8e9"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc",
+        "raw_sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step0/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "2ba655cb9e44f2cda4b3080adffcab3fcea6575a09e044fdb83efc987eb61c9b",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+        "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "5170c12a523840ca6b3f00a09e428dd4b1202b2a02ffae0d4d95b4e64a982ef7",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+        "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "d511d9e448d65972d300f68399597d27ed411be4dbc3bcd48bb80c8d0e548d80",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+        "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "c37dfa4f48bdc651d7f4652d9e1d5ecfdf40a2b64bea771a24bbc9b80ed88154",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+        "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "f0bab027b9c18db45c7d48e8c4f9ce4c41e3ba32e7a9d86d978ef5019cd1eaa6",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+        "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "8fe3c5ecb2ecc9391ebf1c8e113c544b965de4b18f089afe9741fd8bfad69981",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+        "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "3bbfbad29aa1dce12d055f202920ea81a11ccb68e69c43215ab3993ce5cddaa7",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5",
+        "raw_sha256": "a78ae5ad6d9d85c11d4b3a90a63ca90f48af85ebeb9b0492e96cd0082408c4e5"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step0/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "900d9c6fcdb4f704ce1613ba030c93384195141fa33faa86dd3af47041191a35",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181",
+        "raw_sha256": "65c89ac467220fe0906ae3752c6e38614c2a1230480c16f12ded594e335ee181"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step0/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "2ba655cb9e44f2cda4b3080adffcab3fcea6575a09e044fdb83efc987eb61c9b",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043",
+        "raw_sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+        "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "5170c12a523840ca6b3f00a09e428dd4b1202b2a02ffae0d4d95b4e64a982ef7",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214",
+        "raw_sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+        "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "d511d9e448d65972d300f68399597d27ed411be4dbc3bcd48bb80c8d0e548d80",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2",
+        "raw_sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+        "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "c37dfa4f48bdc651d7f4652d9e1d5ecfdf40a2b64bea771a24bbc9b80ed88154",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24",
+        "raw_sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+        "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "f0bab027b9c18db45c7d48e8c4f9ce4c41e3ba32e7a9d86d978ef5019cd1eaa6",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043",
+        "raw_sha256": "c0f010027f04ec1d4bd92e6dbd4b01ec773738daecb4dd269f08f7f21a9ea043"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+        "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "8fe3c5ecb2ecc9391ebf1c8e113c544b965de4b18f089afe9741fd8bfad69981",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214",
+        "raw_sha256": "7d7cf69fe4c6cef494029d78630d64563a70820196a812b8f4788f1457f50214"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+        "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "3bbfbad29aa1dce12d055f202920ea81a11ccb68e69c43215ab3993ce5cddaa7",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2",
+        "raw_sha256": "0e846f18f50ab07428c7b868ff72b95e741825d67316b2e1a3ff4f55509e7ed2"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+        "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step0/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "900d9c6fcdb4f704ce1613ba030c93384195141fa33faa86dd3af47041191a35",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24",
+        "raw_sha256": "193cbec65e71568a697a43343deab7ac632e428b6a83d5a26670ff5702b0ad24"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+        "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step0/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step1/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "f744bdbd1c1b40273fc220f9eabb2677acf678db87e5791d878944c2b01de9fb",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "25957b65d1e010b078b23bd7861cfe10f7a7af810945f6386c60ff915f371194",
+        "raw_sha256": "25957b65d1e010b078b23bd7861cfe10f7a7af810945f6386c60ff915f371194"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada",
+        "raw_sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step1/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "cab4925bf68c0d194e58612a7cce35ba17417a4862a54604d252bad0b4df80fa",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "688c58863f720d152a829ca949f77aed5f595c9c8fc3ac6d056637f3f1ebe905",
+        "raw_sha256": "688c58863f720d152a829ca949f77aed5f595c9c8fc3ac6d056637f3f1ebe905"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada",
+        "raw_sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step1/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "e4c23cb4b06bc2aae6151e505efebbc4a92800b286d3d48482d6e6d1fc9a30c1",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "fd623040b6d8e698b49958a16cc8c409ef4b4a93ae684115dc57b13e21daccdf",
+        "raw_sha256": "fd623040b6d8e698b49958a16cc8c409ef4b4a93ae684115dc57b13e21daccdf"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada",
+        "raw_sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step1/collective0.pt",
+      "bytes": 328523292,
+      "manifest_sha256": "0e99407d0e7a21ed45fd8fe5d8dcbd8945996b8c1909c9fbab47f6491d061312",
+      "input_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "01b88aed8f72d60000eb45c199714514e7a677c69792a33ece4e760e74d630ee",
+        "raw_sha256": "01b88aed8f72d60000eb45c199714514e7a677c69792a33ece4e760e74d630ee"
+      },
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada",
+        "raw_sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step1/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "c10863319b89349ef4695eef25db1fe8a7d0a574c0ce9a6313f7a552022488b8",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "e793c520e49c42132101771cab2105d61d1eece4cca726ea59ba74c7ec729695",
+        "raw_sha256": "e793c520e49c42132101771cab2105d61d1eece4cca726ea59ba74c7ec729695"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36",
+        "raw_sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step1/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "1bff368de15dfe710b366d546b724be901db7d29a01b5a26e8e0b41fdabeb32e",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b23d7f1cd7a20329a5c0e79161a3a95266fa90c89c3fa25d32b0d3cc2607966e",
+        "raw_sha256": "b23d7f1cd7a20329a5c0e79161a3a95266fa90c89c3fa25d32b0d3cc2607966e"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36",
+        "raw_sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step1/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "0d56f8bab753620f5157d67c701e81b029b377bd1cb49ed43a25e5b0f0b1047f",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "e7c3b4cd975acbfd743981db4c179dd4ab607defc5292a48b7c411f9e6083598",
+        "raw_sha256": "e7c3b4cd975acbfd743981db4c179dd4ab607defc5292a48b7c411f9e6083598"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36",
+        "raw_sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step1/collective0.pt",
+      "bytes": 328527388,
+      "manifest_sha256": "98264b5171e2fa4c5b2653b51b05bdb0311e76196457d310f5a8c8308895125e",
+      "input_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "624ec07df3fd4b7e842c3ceef78be5a805288ce3543f551439519fb74f8eedf8",
+        "raw_sha256": "624ec07df3fd4b7e842c3ceef78be5a805288ce3543f551439519fb74f8eedf8"
+      },
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36",
+        "raw_sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step1/collective0.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "f744bdbd1c1b40273fc220f9eabb2677acf678db87e5791d878944c2b01de9fb",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2299d3314c79e9d06bb9e557896368acc2ad07eea5e7f795e508f53cb4fed034",
+        "raw_sha256": "2299d3314c79e9d06bb9e557896368acc2ad07eea5e7f795e508f53cb4fed034"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f",
+        "raw_sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "e4c23cb4b06bc2aae6151e505efebbc4a92800b286d3d48482d6e6d1fc9a30c1",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6e03f2aca3015e8ff9ee3cf35fbdfe2389dabbf2732c29a8bce7dbc8e81143f8",
+        "raw_sha256": "6e03f2aca3015e8ff9ee3cf35fbdfe2389dabbf2732c29a8bce7dbc8e81143f8"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f",
+        "raw_sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "cab4925bf68c0d194e58612a7cce35ba17417a4862a54604d252bad0b4df80fa",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "59056993291640d23163220860b4a38e3329106d7a76dbc38c2af014c76ec9f7",
+        "raw_sha256": "59056993291640d23163220860b4a38e3329106d7a76dbc38c2af014c76ec9f7"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f",
+        "raw_sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "0e99407d0e7a21ed45fd8fe5d8dcbd8945996b8c1909c9fbab47f6491d061312",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "15c9445498d8613abc5456803f8553fdece36c12a61784921de9925ae05662f1",
+        "raw_sha256": "15c9445498d8613abc5456803f8553fdece36c12a61784921de9925ae05662f1"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f",
+        "raw_sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        4,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "c10863319b89349ef4695eef25db1fe8a7d0a574c0ce9a6313f7a552022488b8",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6c7e6b5cdb9dd695d3dc6755a5201cf9430cf82be8ad18183ff55e35afd83f92",
+        "raw_sha256": "6c7e6b5cdb9dd695d3dc6755a5201cf9430cf82be8ad18183ff55e35afd83f92"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec",
+        "raw_sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        4,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "0d56f8bab753620f5157d67c701e81b029b377bd1cb49ed43a25e5b0f0b1047f",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "eeca9f2a72f141507456bae3661ca0d1e02e9b5e802cb536eb0de2ae032b6437",
+        "raw_sha256": "eeca9f2a72f141507456bae3661ca0d1e02e9b5e802cb536eb0de2ae032b6437"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec",
+        "raw_sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        5,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "1bff368de15dfe710b366d546b724be901db7d29a01b5a26e8e0b41fdabeb32e",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "c64bb7ab4c9049383e58a92c670370785fad653265b9149c0e7ff0382b5fb311",
+        "raw_sha256": "c64bb7ab4c9049383e58a92c670370785fad653265b9149c0e7ff0382b5fb311"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975",
+        "raw_sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        5,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step1/collective1.pt",
+      "bytes": 603981276,
+      "manifest_sha256": "98264b5171e2fa4c5b2653b51b05bdb0311e76196457d310f5a8c8308895125e",
+      "input_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bcffbe75b1eeed7a4ab014b21efc59cc880503e9b5bc3622268cb7a78b40135e",
+        "raw_sha256": "bcffbe75b1eeed7a4ab014b21efc59cc880503e9b5bc3622268cb7a78b40135e"
+      },
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975",
+        "raw_sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step1/collective1.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "f744bdbd1c1b40273fc220f9eabb2677acf678db87e5791d878944c2b01de9fb",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+        "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "c10863319b89349ef4695eef25db1fe8a7d0a574c0ce9a6313f7a552022488b8",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+        "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "cab4925bf68c0d194e58612a7cce35ba17417a4862a54604d252bad0b4df80fa",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+        "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "1bff368de15dfe710b366d546b724be901db7d29a01b5a26e8e0b41fdabeb32e",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+        "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "e4c23cb4b06bc2aae6151e505efebbc4a92800b286d3d48482d6e6d1fc9a30c1",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+        "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "0d56f8bab753620f5157d67c701e81b029b377bd1cb49ed43a25e5b0f0b1047f",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+        "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "0e99407d0e7a21ed45fd8fe5d8dcbd8945996b8c1909c9fbab47f6491d061312",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c",
+        "raw_sha256": "9baf892b1f5cb93d0b3d230bc447cd8e8a8436d4501c208f5a0389d9f4b1225c"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step1/collective2.pt",
+      "bytes": 1500,
+      "manifest_sha256": "98264b5171e2fa4c5b2653b51b05bdb0311e76196457d310f5a8c8308895125e",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58",
+        "raw_sha256": "8000ec185e170c805edf50f826dd8325610c971f12ad43cfc9a0a7526559ab58"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step1/collective2.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank0/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "f744bdbd1c1b40273fc220f9eabb2677acf678db87e5791d878944c2b01de9fb",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0",
+        "raw_sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+        "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank0/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank4/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "c10863319b89349ef4695eef25db1fe8a7d0a574c0ce9a6313f7a552022488b8",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4",
+        "raw_sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+        "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank4/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank1/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "cab4925bf68c0d194e58612a7cce35ba17417a4862a54604d252bad0b4df80fa",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda",
+        "raw_sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+        "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank1/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank5/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "1bff368de15dfe710b366d546b724be901db7d29a01b5a26e8e0b41fdabeb32e",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68",
+        "raw_sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+        "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank5/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank2/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "e4c23cb4b06bc2aae6151e505efebbc4a92800b286d3d48482d6e6d1fc9a30c1",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0",
+        "raw_sha256": "a371bf2bcc5b324e8aeb2fc5a8d86e1a50b6fef0cb8c89642a69807802a91ee0"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+        "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank2/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank6/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "0d56f8bab753620f5157d67c701e81b029b377bd1cb49ed43a25e5b0f0b1047f",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4",
+        "raw_sha256": "466cde14e3d7c98dea7b2b9ed4bf8a334fc7ed35b881baf31802c786180646f4"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+        "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank6/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank3/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "0e99407d0e7a21ed45fd8fe5d8dcbd8945996b8c1909c9fbab47f6491d061312",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda",
+        "raw_sha256": "360b7e558068ecbfd8cbaaba1194f296219e8e81aa899387108e7440ac528bda"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+        "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank3/step1/collective3.pt",
+      "output_payload_exact": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/collectives/expert_replicas/rank7/step1/collective3.pt",
+      "bytes": 1500,
+      "manifest_sha256": "98264b5171e2fa4c5b2653b51b05bdb0311e76196457d310f5a8c8308895125e",
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68",
+        "raw_sha256": "0f0a437ca429162491f5b6547cbe1d5ca85499f817706e08c2e135c43dc76c68"
+      },
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+        "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+      },
+      "payload_exact": true,
+      "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_outputs_1113z/reduced/expert_replicas/rank7/step1/collective3.pt",
+      "output_payload_exact": true
+    }
+  ],
+  "groups": [
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "shape": [
+        82130432
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608",
+        "raw_sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608"
+      },
+      "candidates": [
+        {
+          "tree": "(((0+1)+2)+3)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b1e95922222d3ccec0ea09dfaf440c884dc6809db1467138ec639404148b366f",
+            "raw_sha256": "b1e95922222d3ccec0ea09dfaf440c884dc6809db1467138ec639404148b366f"
+          },
+          "output_exact": false,
+          "different_elements": 9409802,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+1)+3)+2)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9305ece11b440868c83cc8afa44aa801dc3d29ea6004a652e1f6656ecf7f48a0",
+            "raw_sha256": "9305ece11b440868c83cc8afa44aa801dc3d29ea6004a652e1f6656ecf7f48a0"
+          },
+          "output_exact": false,
+          "different_elements": 8300688,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+2)+1)+3)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "15b5d0c0471b355a1d24fbbabdc516eed7ec81e7a7ff9a981525d591f2bb8055",
+            "raw_sha256": "15b5d0c0471b355a1d24fbbabdc516eed7ec81e7a7ff9a981525d591f2bb8055"
+          },
+          "output_exact": false,
+          "different_elements": 8489040,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((0+2)+3)+1)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "ee648bcbded43a4bf439e8a5ce6450a3b550031f9f5add4824fddb81b95cb4d7",
+            "raw_sha256": "ee648bcbded43a4bf439e8a5ce6450a3b550031f9f5add4824fddb81b95cb4d7"
+          },
+          "output_exact": false,
+          "different_elements": 9236474,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+3)+1)+2)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "62903e4a1c33f19136c7200370746f313ba00ca22104d4f347f622e996f5bce9",
+            "raw_sha256": "62903e4a1c33f19136c7200370746f313ba00ca22104d4f347f622e996f5bce9"
+          },
+          "output_exact": false,
+          "different_elements": 9654552,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+3)+2)+1)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "1110cd0f828e5ad9ff2392952c9a36878bd35e28a03a40f3501b1ca8869fe801",
+            "raw_sha256": "1110cd0f828e5ad9ff2392952c9a36878bd35e28a03a40f3501b1ca8869fe801"
+          },
+          "output_exact": false,
+          "different_elements": 9670381,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+2)+0)+3)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f6912b4e6481c4975d5653a58c7ac0a1627b578559d34387dc57d94801b88672",
+            "raw_sha256": "f6912b4e6481c4975d5653a58c7ac0a1627b578559d34387dc57d94801b88672"
+          },
+          "output_exact": false,
+          "different_elements": 9881282,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+2)+3)+0)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9268bbf46a9ef25af0fcdfe4771d4f2d3c858f5ab3dbcb753e573d440ff4e7b5",
+            "raw_sha256": "9268bbf46a9ef25af0fcdfe4771d4f2d3c858f5ab3dbcb753e573d440ff4e7b5"
+          },
+          "output_exact": false,
+          "different_elements": 9731832,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((1+3)+0)+2)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "a679e46adacbfd841e35b33888c48a283c0347ad859cfde160c128b3a2fa270b",
+            "raw_sha256": "a679e46adacbfd841e35b33888c48a283c0347ad859cfde160c128b3a2fa270b"
+          },
+          "output_exact": false,
+          "different_elements": 9178857,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+3)+2)+0)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "29cd94271df24d985b9dfb7e1d0e30e3d36f0b9d4eb0f8f718d581ce5ec01158",
+            "raw_sha256": "29cd94271df24d985b9dfb7e1d0e30e3d36f0b9d4eb0f8f718d581ce5ec01158"
+          },
+          "output_exact": false,
+          "different_elements": 8274398,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((2+3)+0)+1)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "62adb06ca49a271f5ed3d9c67f474fd0a9f830b0c5d7b44d6dd53fe1b95e4247",
+            "raw_sha256": "62adb06ca49a271f5ed3d9c67f474fd0a9f830b0c5d7b44d6dd53fe1b95e4247"
+          },
+          "output_exact": false,
+          "different_elements": 8291277,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((2+3)+1)+0)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d02e359bf7128a1102270c68a8fa6bfec9398be4a87442d72cb82dd8cfa64e7d",
+            "raw_sha256": "d02e359bf7128a1102270c68a8fa6bfec9398be4a87442d72cb82dd8cfa64e7d"
+          },
+          "output_exact": false,
+          "different_elements": 9147681,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+1)+(2+3))",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "51b93c7077ebc9764f16fdb00a739cf668517bcb5d6741a44a757012b1bf55ac",
+            "raw_sha256": "51b93c7077ebc9764f16fdb00a739cf668517bcb5d6741a44a757012b1bf55ac"
+          },
+          "output_exact": false,
+          "different_elements": 8996019,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "((0+2)+(1+3))",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "37fcee921d432dd50f59dd7f454745167b81687a47a86c86de713ba555e7d3ef",
+            "raw_sha256": "37fcee921d432dd50f59dd7f454745167b81687a47a86c86de713ba555e7d3ef"
+          },
+          "output_exact": false,
+          "different_elements": 9163933,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "((0+3)+(1+2))",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6b1e481ba1735057042fb98bdb7d8bd086c19c191100b9fd2778ce3bebe1d9bd",
+            "raw_sha256": "6b1e481ba1735057042fb98bdb7d8bd086c19c191100b9fd2778ce3bebe1d9bd"
+          },
+          "output_exact": false,
+          "different_elements": 10261859,
+          "max_absolute_difference": 5.960464477539063e-08
+        }
+      ],
+      "exact_reconstruction": false,
+      "zero_candidate_elements": 0,
+      "candidate_masks": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_reduction_chunk_masks_1113aa/expert_replicas_step0_ordinal0_rank0.npy",
+        "bytes": 164260992,
+        "elements": 82130432,
+        "dtype": "uint16",
+        "trees": [
+          "(((0+1)+2)+3)",
+          "(((0+1)+3)+2)",
+          "(((0+2)+1)+3)",
+          "(((0+2)+3)+1)",
+          "(((0+3)+1)+2)",
+          "(((0+3)+2)+1)",
+          "(((1+2)+0)+3)",
+          "(((1+2)+3)+0)",
+          "(((1+3)+0)+2)",
+          "(((1+3)+2)+0)",
+          "(((2+3)+0)+1)",
+          "(((2+3)+1)+0)",
+          "((0+1)+(2+3))",
+          "((0+2)+(1+3))",
+          "((0+3)+(1+2))"
+        ]
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        82131456
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26",
+        "raw_sha256": "8c0576b049e92e04b2713a6888fc9e9a356d64aa9e2b3805a77c2e033d526a26"
+      },
+      "candidates": [
+        {
+          "tree": "(((0+1)+2)+3)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7004c5cbfb4c1deccb94564b2ed9cef25f5dd0cd5ea55ae6dccc547d49420364",
+            "raw_sha256": "7004c5cbfb4c1deccb94564b2ed9cef25f5dd0cd5ea55ae6dccc547d49420364"
+          },
+          "output_exact": false,
+          "different_elements": 23208098,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+1)+3)+2)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5a05c3d20342cdf3f4948536885a8d48b4e215fa55d44b706d4b2026bce37d0d",
+            "raw_sha256": "5a05c3d20342cdf3f4948536885a8d48b4e215fa55d44b706d4b2026bce37d0d"
+          },
+          "output_exact": false,
+          "different_elements": 20949468,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+2)+1)+3)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "57050d4b207ac0ea2551864a54806889177d9706888b9001a896ca3ebd49a7da",
+            "raw_sha256": "57050d4b207ac0ea2551864a54806889177d9706888b9001a896ca3ebd49a7da"
+          },
+          "output_exact": false,
+          "different_elements": 20951830,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+2)+3)+1)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6f2a7a0be1930cad5fa7f8f4dc6fbf7dd3ba9ccadf0b23adab9ab03c25c0f2bb",
+            "raw_sha256": "6f2a7a0be1930cad5fa7f8f4dc6fbf7dd3ba9ccadf0b23adab9ab03c25c0f2bb"
+          },
+          "output_exact": false,
+          "different_elements": 23039841,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+3)+1)+2)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "60bb6458dc6e5bd608a3ab05f4c13d020c45c4640287461c9f8cb9702c5b8584",
+            "raw_sha256": "60bb6458dc6e5bd608a3ab05f4c13d020c45c4640287461c9f8cb9702c5b8584"
+          },
+          "output_exact": false,
+          "different_elements": 24424493,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+3)+2)+1)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6775c4608cbd1929e5f674a1c77c442c467ab4ad2bee41015dff5e84e87200cf",
+            "raw_sha256": "6775c4608cbd1929e5f674a1c77c442c467ab4ad2bee41015dff5e84e87200cf"
+          },
+          "output_exact": false,
+          "different_elements": 24327857,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+2)+0)+3)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f62ae3e51359c23841dc8648014abb39387cbd2c8a9ec51eed459eecaa80bcae",
+            "raw_sha256": "f62ae3e51359c23841dc8648014abb39387cbd2c8a9ec51eed459eecaa80bcae"
+          },
+          "output_exact": false,
+          "different_elements": 24443804,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+2)+3)+0)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d81bf09b7b3145d0bf07b45290ec21eeb95b2e71bc9d4760f52585d2c4d40b22",
+            "raw_sha256": "d81bf09b7b3145d0bf07b45290ec21eeb95b2e71bc9d4760f52585d2c4d40b22"
+          },
+          "output_exact": false,
+          "different_elements": 24440726,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+3)+0)+2)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "5b3b79a3565358daaf415f1ef4934424c93b4635671ca12631161a40669d8c3f",
+            "raw_sha256": "5b3b79a3565358daaf415f1ef4934424c93b4635671ca12631161a40669d8c3f"
+          },
+          "output_exact": false,
+          "different_elements": 23168714,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+3)+2)+0)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "ecfbca4545efd349377ff59a798f38bbc9d37879d72ab6ccfdb6b328664c139c",
+            "raw_sha256": "ecfbca4545efd349377ff59a798f38bbc9d37879d72ab6ccfdb6b328664c139c"
+          },
+          "output_exact": false,
+          "different_elements": 20908939,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "tree": "(((2+3)+0)+1)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "76511a6208ca1dd685a838cadb081343a94921a763a862fc00b09daa6e0f5f42",
+            "raw_sha256": "76511a6208ca1dd685a838cadb081343a94921a763a862fc00b09daa6e0f5f42"
+          },
+          "output_exact": false,
+          "different_elements": 20771945,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((2+3)+1)+0)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "262ae25015a97f8953e93bf200119b3bed823c00e2e5517444a644903da0d34c",
+            "raw_sha256": "262ae25015a97f8953e93bf200119b3bed823c00e2e5517444a644903da0d34c"
+          },
+          "output_exact": false,
+          "different_elements": 22983990,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+1)+(2+3))",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0fe9bdbed0ccf8267c4b75ac2e5502fc2c60618909400a272cd40cd3597b24de",
+            "raw_sha256": "0fe9bdbed0ccf8267c4b75ac2e5502fc2c60618909400a272cd40cd3597b24de"
+          },
+          "output_exact": false,
+          "different_elements": 22514020,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+2)+(1+3))",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7ade48c82da37ccc31db1490f12e253ef3aea30937987ef0809cf8b63162ef2d",
+            "raw_sha256": "7ade48c82da37ccc31db1490f12e253ef3aea30937987ef0809cf8b63162ef2d"
+          },
+          "output_exact": false,
+          "different_elements": 22772425,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+3)+(1+2))",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "ca43b28ffb27c859dcf941d47aec815fb31af65f40b691361ff9f047eed5c260",
+            "raw_sha256": "ca43b28ffb27c859dcf941d47aec815fb31af65f40b691361ff9f047eed5c260"
+          },
+          "output_exact": false,
+          "different_elements": 25647581,
+          "max_absolute_difference": 1.1920928955078125e-07
+        }
+      ],
+      "exact_reconstruction": false,
+      "zero_candidate_elements": 0,
+      "candidate_masks": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_reduction_chunk_masks_1113aa/expert_replicas_step0_ordinal0_rank4.npy",
+        "bytes": 164263040,
+        "elements": 82131456,
+        "dtype": "uint16",
+        "trees": [
+          "(((0+1)+2)+3)",
+          "(((0+1)+3)+2)",
+          "(((0+2)+1)+3)",
+          "(((0+2)+3)+1)",
+          "(((0+3)+1)+2)",
+          "(((0+3)+2)+1)",
+          "(((1+2)+0)+3)",
+          "(((1+2)+3)+0)",
+          "(((1+3)+0)+2)",
+          "(((1+3)+2)+0)",
+          "(((2+3)+0)+1)",
+          "(((2+3)+1)+0)",
+          "((0+1)+(2+3))",
+          "((0+2)+(1+3))",
+          "((0+3)+(1+2))"
+        ]
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b",
+        "raw_sha256": "ce98a10e3f83d9ef7b1826c45a56088fedfd024b881c334dcf45dc2ae2f3a57b"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 0,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9",
+        "raw_sha256": "d3f7adc129f7471672a96b4f4a9de9c043c8bf41855d2af8fa3329422a6e63c9"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 1,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        4,
+        6
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e",
+        "raw_sha256": "b6c08a7eb49c7e380cf90ad52ce0f97cf7c8453d99b3e72ec148b775ebbeac0e"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 4,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        5,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc",
+        "raw_sha256": "1dd7e64c08fd927715836dc11af102c6253f7a97453a39d00bf8b151ce4aacfc"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 5,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 0,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 4,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 1,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 5,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 2,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a",
+        "raw_sha256": "bdaeb93b7c87a6ee954fd527aced868a66f69ac96a663ec5a90c36b9b7fb056a"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 3,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+        "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 0,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 4,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+        "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 1,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 5,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a",
+        "raw_sha256": "03f1284715559ded4d96aea93e95304ca938631809618943e07b710d5bc25a2a"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 2,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125",
+        "raw_sha256": "8bcd14e128f10dab2f6a7a879131d019ebffa940baf33102443fa0d9c68ac125"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 3,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "shape": [
+        82130432
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada",
+        "raw_sha256": "7d4f7b7911915908b8a247af0258b24e794bdf6f942f3158c488e4cb3ff6fada"
+      },
+      "candidates": [
+        {
+          "tree": "(((0+1)+2)+3)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "773ef213ef70751cc4f3793617539b2f03da84ce594436005f64fed92ae7d4f8",
+            "raw_sha256": "773ef213ef70751cc4f3793617539b2f03da84ce594436005f64fed92ae7d4f8"
+          },
+          "output_exact": false,
+          "different_elements": 9299627,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((0+1)+3)+2)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9d16b8ae531a935facbcde436c8415eb9e4e571aba6b70c99fb254bf0539327b",
+            "raw_sha256": "9d16b8ae531a935facbcde436c8415eb9e4e571aba6b70c99fb254bf0539327b"
+          },
+          "output_exact": false,
+          "different_elements": 8350140,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((0+2)+1)+3)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "cc89fde244406db6692a91e056b34029e28b49b9bbec2494184c490fe8b4da0d",
+            "raw_sha256": "cc89fde244406db6692a91e056b34029e28b49b9bbec2494184c490fe8b4da0d"
+          },
+          "output_exact": false,
+          "different_elements": 8516447,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((0+2)+3)+1)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eff15a7d9069f49601092a6cd3ca40076b2943b645c7c8b0e9b8c82e29226073",
+            "raw_sha256": "eff15a7d9069f49601092a6cd3ca40076b2943b645c7c8b0e9b8c82e29226073"
+          },
+          "output_exact": false,
+          "different_elements": 9400662,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((0+3)+1)+2)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "169a49931e741acd0106457319b02cf2669708b690580aab24e4d3ee8e6f2bc0",
+            "raw_sha256": "169a49931e741acd0106457319b02cf2669708b690580aab24e4d3ee8e6f2bc0"
+          },
+          "output_exact": false,
+          "different_elements": 9666891,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((0+3)+2)+1)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "281f68dd2abd5fcb562120e25ce78557cb0b81bf035fc668044c345b1a509fe2",
+            "raw_sha256": "281f68dd2abd5fcb562120e25ce78557cb0b81bf035fc668044c345b1a509fe2"
+          },
+          "output_exact": false,
+          "different_elements": 9710431,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((1+2)+0)+3)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9d6535a899f68e39f3cafe593f2d6a7f00975612818aeaea05d5a3fdd914b113",
+            "raw_sha256": "9d6535a899f68e39f3cafe593f2d6a7f00975612818aeaea05d5a3fdd914b113"
+          },
+          "output_exact": false,
+          "different_elements": 9851103,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((1+2)+3)+0)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "91fbf61491bb9d63307fb503a6f4611400ec367e1a6cd87280b857e98dc72556",
+            "raw_sha256": "91fbf61491bb9d63307fb503a6f4611400ec367e1a6cd87280b857e98dc72556"
+          },
+          "output_exact": false,
+          "different_elements": 9961560,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((1+3)+0)+2)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b7b720cebb747bc76890c747d04b85aa5f68f785581f83dae4ce6d2a559aa123",
+            "raw_sha256": "b7b720cebb747bc76890c747d04b85aa5f68f785581f83dae4ce6d2a559aa123"
+          },
+          "output_exact": false,
+          "different_elements": 9304774,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((1+3)+2)+0)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "bc00a708d5b080ce9c947aff719d969daf0ffb8de562104571cfe64c15008f1f",
+            "raw_sha256": "bc00a708d5b080ce9c947aff719d969daf0ffb8de562104571cfe64c15008f1f"
+          },
+          "output_exact": false,
+          "different_elements": 8519005,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((2+3)+0)+1)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b85236763da57f4ebba1bb99e87963ed00506e08e916183780049bf7fe79f798",
+            "raw_sha256": "b85236763da57f4ebba1bb99e87963ed00506e08e916183780049bf7fe79f798"
+          },
+          "output_exact": false,
+          "different_elements": 8400730,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "(((2+3)+1)+0)",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "07e21356dc4e49b238e8cd5f2d224b5b74e01516dc1425149b49c16b76f26bec",
+            "raw_sha256": "07e21356dc4e49b238e8cd5f2d224b5b74e01516dc1425149b49c16b76f26bec"
+          },
+          "output_exact": false,
+          "different_elements": 9475634,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "((0+1)+(2+3))",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "17f80a4d1c2eabda8ba996adb23f96df9c72c23836648f65fb824cbe0d8a67e8",
+            "raw_sha256": "17f80a4d1c2eabda8ba996adb23f96df9c72c23836648f65fb824cbe0d8a67e8"
+          },
+          "output_exact": false,
+          "different_elements": 8975048,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "((0+2)+(1+3))",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "fc4a5073f9b537b7ed74837efbd79cc993a1c848960e7c89730896ed7a4232f3",
+            "raw_sha256": "fc4a5073f9b537b7ed74837efbd79cc993a1c848960e7c89730896ed7a4232f3"
+          },
+          "output_exact": false,
+          "different_elements": 9472941,
+          "max_absolute_difference": 5.960464477539063e-08
+        },
+        {
+          "tree": "((0+3)+(1+2))",
+          "identity": {
+            "shape": [
+              82130432
+            ],
+            "dtype": "torch.float32",
+            "sha256": "21a66262a001142cd90261e6d0efb1924ee727aae4b3ea7fb2f07bb8bbff85ed",
+            "raw_sha256": "21a66262a001142cd90261e6d0efb1924ee727aae4b3ea7fb2f07bb8bbff85ed"
+          },
+          "output_exact": false,
+          "different_elements": 10235947,
+          "max_absolute_difference": 5.960464477539063e-08
+        }
+      ],
+      "exact_reconstruction": false,
+      "zero_candidate_elements": 0,
+      "candidate_masks": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_reduction_chunk_masks_1113aa/expert_replicas_step1_ordinal0_rank0.npy",
+        "bytes": 164260992,
+        "elements": 82130432,
+        "dtype": "uint16",
+        "trees": [
+          "(((0+1)+2)+3)",
+          "(((0+1)+3)+2)",
+          "(((0+2)+1)+3)",
+          "(((0+2)+3)+1)",
+          "(((0+3)+1)+2)",
+          "(((0+3)+2)+1)",
+          "(((1+2)+0)+3)",
+          "(((1+2)+3)+0)",
+          "(((1+3)+0)+2)",
+          "(((1+3)+2)+0)",
+          "(((2+3)+0)+1)",
+          "(((2+3)+1)+0)",
+          "((0+1)+(2+3))",
+          "((0+2)+(1+3))",
+          "((0+3)+(1+2))"
+        ]
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        82131456
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          82131456
+        ],
+        "dtype": "torch.float32",
+        "sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36",
+        "raw_sha256": "677d1957ed4198b67151fd4adaad02502a46e21853e98d6d5ee39ad92369fe36"
+      },
+      "candidates": [
+        {
+          "tree": "(((0+1)+2)+3)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0fe818b6b83e55a061b30fae0da296633e32a38ca55d09c0269147b70fde5d3a",
+            "raw_sha256": "0fe818b6b83e55a061b30fae0da296633e32a38ca55d09c0269147b70fde5d3a"
+          },
+          "output_exact": false,
+          "different_elements": 23305687,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+1)+3)+2)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "96ed6238d722826d75cbc10e0085a7f2a6baca0e88630f466d0dc4a4f51ffb63",
+            "raw_sha256": "96ed6238d722826d75cbc10e0085a7f2a6baca0e88630f466d0dc4a4f51ffb63"
+          },
+          "output_exact": false,
+          "different_elements": 20779794,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+2)+1)+3)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0dafb1012b9c8be750ed1dd9df9bb90a5e0a07f918c94e7826d7ca3c6b135b31",
+            "raw_sha256": "0dafb1012b9c8be750ed1dd9df9bb90a5e0a07f918c94e7826d7ca3c6b135b31"
+          },
+          "output_exact": false,
+          "different_elements": 21224353,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+2)+3)+1)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6ac4e3052c0802bdad8c155c6254607b7d12d0458600867bc005a17e964c0be7",
+            "raw_sha256": "6ac4e3052c0802bdad8c155c6254607b7d12d0458600867bc005a17e964c0be7"
+          },
+          "output_exact": false,
+          "different_elements": 23488035,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+3)+1)+2)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "da3a0fd6bcf1a343b482fcaeedbf1fd9c3d9ecd9fbbbff70f906ef4dd10317ec",
+            "raw_sha256": "da3a0fd6bcf1a343b482fcaeedbf1fd9c3d9ecd9fbbbff70f906ef4dd10317ec"
+          },
+          "output_exact": false,
+          "different_elements": 24194418,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((0+3)+2)+1)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "992c534a1df69af5dd2472a895d9b011f21fb085049070fdefb5430c875955c1",
+            "raw_sha256": "992c534a1df69af5dd2472a895d9b011f21fb085049070fdefb5430c875955c1"
+          },
+          "output_exact": false,
+          "different_elements": 24401299,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+2)+0)+3)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "73a1d90de42c7a10b226fc2541d072abc607bfedf79377f92170ae14de4004fa",
+            "raw_sha256": "73a1d90de42c7a10b226fc2541d072abc607bfedf79377f92170ae14de4004fa"
+          },
+          "output_exact": false,
+          "different_elements": 24663180,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+2)+3)+0)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "eb96a7c184a9b338f2addb7350490f026cd0a6e8875ac859acc004a89131014b",
+            "raw_sha256": "eb96a7c184a9b338f2addb7350490f026cd0a6e8875ac859acc004a89131014b"
+          },
+          "output_exact": false,
+          "different_elements": 24504704,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+3)+0)+2)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0816d28c966ef55a3dabe4ff52fb9cac5e3b8a6f8d9489156c7e4e5b7dea47a6",
+            "raw_sha256": "0816d28c966ef55a3dabe4ff52fb9cac5e3b8a6f8d9489156c7e4e5b7dea47a6"
+          },
+          "output_exact": false,
+          "different_elements": 23107569,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((1+3)+2)+0)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d882898bbe308ee62d540a47b8350702edc7a1d06abd6b9da58a86b1784a3ee2",
+            "raw_sha256": "d882898bbe308ee62d540a47b8350702edc7a1d06abd6b9da58a86b1784a3ee2"
+          },
+          "output_exact": false,
+          "different_elements": 21122925,
+          "max_absolute_difference": 2.9802322387695312e-08
+        },
+        {
+          "tree": "(((2+3)+0)+1)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4c3b5ec4df765d8faac0d9021ee0f4adf984b1016624e808036b0255fd353900",
+            "raw_sha256": "4c3b5ec4df765d8faac0d9021ee0f4adf984b1016624e808036b0255fd353900"
+          },
+          "output_exact": false,
+          "different_elements": 21069787,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "(((2+3)+1)+0)",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "6d30a6a7e0ba24204618b8633db05339fc8a7e19f54b6e7321037f31e1e8f291",
+            "raw_sha256": "6d30a6a7e0ba24204618b8633db05339fc8a7e19f54b6e7321037f31e1e8f291"
+          },
+          "output_exact": false,
+          "different_elements": 23369617,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+1)+(2+3))",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c9ee6e948aff22f17b81f3c4ab84d2a0bc27b7cca71b777d3d74af4d841b8e68",
+            "raw_sha256": "c9ee6e948aff22f17b81f3c4ab84d2a0bc27b7cca71b777d3d74af4d841b8e68"
+          },
+          "output_exact": false,
+          "different_elements": 22454937,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+2)+(1+3))",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "11668a83596ba270b4a1697cbb123ce28cb0009cf407781f1ffa349aaef9bdab",
+            "raw_sha256": "11668a83596ba270b4a1697cbb123ce28cb0009cf407781f1ffa349aaef9bdab"
+          },
+          "output_exact": false,
+          "different_elements": 23331902,
+          "max_absolute_difference": 1.1920928955078125e-07
+        },
+        {
+          "tree": "((0+3)+(1+2))",
+          "identity": {
+            "shape": [
+              82131456
+            ],
+            "dtype": "torch.float32",
+            "sha256": "279a07818ec9e9433500bc6e4044c154080af6fe84b1b147377b98ce75337fb9",
+            "raw_sha256": "279a07818ec9e9433500bc6e4044c154080af6fe84b1b147377b98ce75337fb9"
+          },
+          "output_exact": false,
+          "different_elements": 25510556,
+          "max_absolute_difference": 1.1920928955078125e-07
+        }
+      ],
+      "exact_reconstruction": false,
+      "zero_candidate_elements": 0,
+      "candidate_masks": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_reduction_chunk_masks_1113aa/expert_replicas_step1_ordinal0_rank4.npy",
+        "bytes": 164263040,
+        "elements": 82131456,
+        "dtype": "uint16",
+        "trees": [
+          "(((0+1)+2)+3)",
+          "(((0+1)+3)+2)",
+          "(((0+2)+1)+3)",
+          "(((0+2)+3)+1)",
+          "(((0+3)+1)+2)",
+          "(((0+3)+2)+1)",
+          "(((1+2)+0)+3)",
+          "(((1+2)+3)+0)",
+          "(((1+3)+0)+2)",
+          "(((1+3)+2)+0)",
+          "(((2+3)+0)+1)",
+          "(((2+3)+1)+0)",
+          "((0+1)+(2+3))",
+          "((0+2)+(1+3))",
+          "((0+3)+(1+2))"
+        ]
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f",
+        "raw_sha256": "d056968ff42566020af142b7cb5f2b649ab8109774436cc7d40d5772d1e3268f"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 0,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f",
+        "raw_sha256": "2e523401890f7d948b7305e9bccd663afda5986f95a43aa139760ad21a9c796f"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 1,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        4,
+        6
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec",
+        "raw_sha256": "45ccb7cf9d759f5d37aaa89c208b02f95fa382eaf788f8a6f59ee845aaa92cec"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 4,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        5,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        150994944
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          150994944
+        ],
+        "dtype": "torch.float32",
+        "sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975",
+        "raw_sha256": "174038dfcfe19e3bb9531e409a4ce8e93b737deb9bac610fb542090252301975"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 5,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 0,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 4,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 1,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 5,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 2,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e",
+        "raw_sha256": "1f3b243689ed81e8bc3417127d60168259edeac84522cb81b9bdf4e6db1f7f5e"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 3,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        0,
+        4
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+        "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 0,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 4,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            4
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        1,
+        5
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+        "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 1,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 5,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            1,
+            5
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        2,
+        6
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12",
+        "raw_sha256": "6274cf9f65e18aa5d637a3b964b1f9e87fe74c1d6906703c32f17d9b226dba12"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 2,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 6,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            2,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        3,
+        7
+      ],
+      "op": "SUM",
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "output_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd",
+        "raw_sha256": "f15c9aba796f8085e8a8cb1d8ce099b556eeb8ad739bfccbea7b2a156f4709dd"
+      },
+      "candidates": [],
+      "two_member_replay": [
+        {
+          "rank": 3,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "rank": 7,
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            3,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ],
+      "exact_reconstruction": true
+    }
+  ],
+  "output_payload_count": 64,
+  "payload_count": 64,
+  "bytes": 14920153856,
+  "group_count": 28,
+  "two_member_groups_exact": true,
+  "four_member_groups_exact": false,
+  "execution_completed": true,
+  "finished_at": "2026-11-13T15:01:53.841758+00:00",
+  "native_work_sha256": "fcb4588deb5a9ee4e71810a00a51561a0a1a5141679c4b91a61cb1d4fbcc1354",
+  "source_sha256": "0b05c640541f7225d3d0cb77fbb56b5b7bea5dd1167da08653ab766e8d360f6f"
+}

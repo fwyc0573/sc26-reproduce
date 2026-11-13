@@ -1,0 +1,1227 @@
+{
+  "scope": "Source-derived ring chunk hypothesis against actual masks; no fake result or timing acceptance.",
+  "created_at": "2026-11-13T15:06:52.757759+00:00",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024
+  },
+  "groups": [
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elements": 82130432,
+      "segments": 192,
+      "zero_candidate_elements": 0,
+      "channels": [
+        {
+          "channel": 0,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 2,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 3,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 4,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 5,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 6,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 7,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 8,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 9,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 10,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 11,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 12,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 13,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 14,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 15,
+          "allowed_tree_masks": [
+            512,
+            32767,
+            32767,
+            32767
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ],
+            [
+              0,
+              3,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "schedule_matches": true,
+      "schedule_unique": false
+    },
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "elements": 82131456,
+      "segments": 192,
+      "zero_candidate_elements": 0,
+      "channels": [
+        {
+          "channel": 0,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 2,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 3,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 4,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 5,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 6,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 7,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 8,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 9,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 10,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 11,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 12,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 13,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 14,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 15,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "schedule_matches": true,
+      "schedule_unique": true
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elements": 82130432,
+      "segments": 192,
+      "zero_candidate_elements": 0,
+      "channels": [
+        {
+          "channel": 0,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 2,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 3,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 4,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 5,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 6,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 7,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 8,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 9,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 10,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 11,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 12,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 13,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 14,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 15,
+          "allowed_tree_masks": [
+            512,
+            32767,
+            32767,
+            32767
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ],
+            [
+              0,
+              3,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "schedule_matches": true,
+      "schedule_unique": false
+    },
+    {
+      "case": "expert_replicas",
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "elements": 82131456,
+      "segments": 192,
+      "zero_candidate_elements": 0,
+      "channels": [
+        {
+          "channel": 0,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 2,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 3,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 4,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 5,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 6,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 7,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 8,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 9,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 10,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 11,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 12,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 13,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 14,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "channel": 15,
+          "allowed_tree_masks": [
+            512,
+            1024,
+            4,
+            2
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "schedule_matches": true,
+      "schedule_unique": true
+    }
+  ],
+  "held_out_steps": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_step": 0,
+      "reference_unique": false,
+      "comparisons": [
+        {
+          "step": 1,
+          "cycles_equal": true
+        }
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "reference_step": 0,
+      "reference_unique": true,
+      "comparisons": [
+        {
+          "step": 1,
+          "cycles_equal": true
+        }
+      ]
+    }
+  ],
+  "all_schedules_match": true,
+  "all_schedules_unique": false,
+  "held_out_cycles_equal": false,
+  "execution_completed": true,
+  "ready_sha256": "d0ba6d4012755ae9fd97aa3481708aaf5c43a8031773fc9d9d17512f49cbc4db",
+  "source_sha256": "15b7227d8d556ed14dc99e72de5f018e039a76076013b66ef666c4936f18fbdd",
+  "access": "Read-only personal SSH; only candidate masks in personal cloud directory; no remote output writes.",
+  "numpy": "2.4.6"
+}

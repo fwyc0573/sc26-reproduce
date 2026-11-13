@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed actual64payload pairs; recorded LL/SIMPLE whole-buffer results and fixed-schedule follow-up. |
 | 2026-11-13 | Qualified native outputs and installed NCCL2.18.6; started CPU64-pair analysis and prepared explicit LL/SIMPLE source hypotheses. |
 | 2026-11-13 | Recorded CPU exact-mask verification and the existing queued native capture; actual payload validation is pending. |
 
@@ -45,3 +46,15 @@ Predictions recorded BEFORE reading actual masks: LL16channels/8192FP32elements 
 Exact source-record check: `python3 /data/ycfeng/tmp/megatron-record-nccl-ring-source-1113ae.py`. An initial temporary probe asserted literal `ALLREDUCE_CHUNKSTEPS 4` and failed because the inspected source defines it as `(NCCL_STEPS/2)`. The source defines NCCL_STEPS8, so the value remains4; correcting the source guard **PASS**. No arithmetic behavior, failure handling or tolerance was changed.
 
 A bounded read-only personal cloud NumPy preflight **PASS** on shai-ycfeng: Python3.12.3/NumPy2.4.6, allowing mask analysis without anotherGPU or image pull. All analysis remains confined to the personal task cloud directory and outputs are retained locally.
+
+
+Actual CPU qualification and chunk diagnosis, 2026-11-13
+
+- Command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-consume-reduction-outputs-1113aa.py`. Existing job `exp-1113-225230-290490` succeeded, owner45147 exit0, container0/restart0. Creator/image/current local NFS and allfive frozen hashes PASS; freeze released. Worker Python3.9.18/Torch2.1.2.
+- Payload expected/actual:64inputs,64outputs,28completegroups;PASS.24DP2groups reconstruct forbothmembers (48exact comparisons);PASS. FourDP4globaltree tests remainFAIL;allmaskelements match at leastone ofthe15trees, zero_candidate_elements0. Each candidate's different-element count and maximum absolute difference are retained in `qwen_reduction_outputs_ready_1113aa.json`; maximum observed difference is1.1920928955078125e-7. These are tensor errors, not timing errors.
+- Metadata-only comparison to prior qualified1113y:64/64inputidentities exact;48/64outputidentities exact. All16differentoutputs areDP4. Observation: identical qualifiedinputs do not imply the same output across differentnativejobs. Inference: native arithmetic schedule/provenance must be bound to the reference run; this does not identify a timer defect. Evidence `qwen_reduction_recapture_identity_1113af.json`.
+- Command: `python3 /data/ycfeng/tmp/megatron-readonly-chunks-1113af.py`; remote `timeout60s systemd-run --user --scope -p MemoryMax=30G python3 -` through readonlypersonalSSH. Python3.12.3/NumPy2.4.6. Everyelementof fourbuffers inspected using masks, with noremoteoutput writes.
+- LL:16channels,8192elements/chunk,1024minimum,interleaved layout; expected fullcoverage/compatiblefixedcycles;actualfourgroups incompatible,FAIL.
+- SIMPLE:16channels,524288elements/chunk,1024minimum,channel-major layout; fullcoverageand compatiblecycles in allfourbuffers,PASS. Channel15 ofgroup[0,1,2,3] permits two cycles;other31channels are unique. Per-channeluniqueness FAIL. Candidate sets unchanged atstep1 forbothgroups,PASS. The original `held_out_cycles_equal` aggregate remainsfalse because it also requiresper-channeluniqueness.
+- Recorded nextprediction `qwen_reduction_fixed_schedule_hypothesis_1113ag.json`: one fixed groupcycle[0,1,3,2],uniquelycommon toallchannels, must reconstructbothfulloutputs fromonlylocal/peerinputs. This has notyetexecuted. Physicalprotocol/channel15ring remainunidentified; compatibility with an arithmetic model is not runtimeprotocol evidence.
+- Original remoteinspection failedwith `OSError:[Errno19]No such device` atnumpy memorymapping onthepersonalcloudmount. Ordinaryload resolvedthis observed filesystem limitation; analysis rerunPASS. No simulationtiming oroptimizerstateacceptance follows fromthese checks.
