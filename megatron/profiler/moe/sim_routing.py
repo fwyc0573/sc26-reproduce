@@ -1,6 +1,7 @@
 # Copyright (c) 2024, Yicheng Feng. All rights reserved.
 
 from typing import Callable, Optional, Tuple
+import copy
 import torch
 
 from megatron.profiler.moe.router_wrapper import TopKRouterWrapper
@@ -56,7 +57,14 @@ def sim_routing(config: TransformerConfig, hidden_states_shape: Tuple[int, int, 
     torch.manual_seed(args.seed)
     routing_profile = getattr(args, 'moe_routing_profile', 'default')
 
-    router_wrapper = TopKRouterWrapper(config=config)
+    replicated_tp_size = (config.fake_tp if config.is_scaling_mode
+                          and config.moe_token_dispatcher_type == 'alltoall' else 1)
+    routing_config = config
+    if replicated_tp_size > 1:
+        # This generator uses identical weights and seed+EP inputs on every native TP rank.
+        routing_config = copy.copy(config)
+        routing_config.fake_tp = 1
+    router_wrapper = TopKRouterWrapper(config=routing_config)
     router_wrapper.to(device='cuda', dtype=config.params_dtype)
     # Dictionary to store routing results for each EP rank
     routing_results = {}
@@ -92,6 +100,9 @@ def sim_routing(config: TransformerConfig, hidden_states_shape: Tuple[int, int, 
             # TODO-YC: add customized load-balance func API cotrol
             if controlled_indices is None:
                 scores, indices = router_wrapper(hidden_states)
+                if replicated_tp_size > 1:
+                    scores = scores.repeat(replicated_tp_size, 1)
+                    indices = indices.repeat(replicated_tp_size, 1)
             else:
                 indices = controlled_indices.to(device='cuda', non_blocking=True)
                 scores = torch.full(

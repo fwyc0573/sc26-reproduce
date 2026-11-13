@@ -94,3 +94,81 @@ def test_fixed_routing_preserves_token_layout_and_local_gradients(scaling, tp_si
     assert local_logits.grad.shape == local_logits.shape
     assert torch.isfinite(local_logits.grad).all()
     assert local_logits.grad.abs().sum().item() > 0
+
+
+@pytest.mark.parametrize("tp_size,tp_rank,dispatcher", [
+    (1, 0, "alltoall"), (2, 0, "alltoall"), (2, 1, "alltoall"), (2, 1, "allgather"),
+])
+def test_generated_fixed_routes_match_native_tp_inputs(monkeypatch, tp_size, tp_rank, dispatcher):
+    import copy
+    import sys
+    from types import ModuleType
+    from typing import Tuple
+
+    def function(path, name, namespace):
+        tree = ast.parse((ROOT / path).read_text())
+        node = next(item for item in tree.body if isinstance(item, ast.FunctionDef) and item.name == name)
+        scope = dict(namespace)
+        exec(compile(ast.Module(body=[node], type_ignores=[]), str(ROOT / path), "exec"), scope)
+        return scope[name]
+
+    topk = function("megatron/core/transformer/moe/moe_utils.py", "topk_routing_with_score_function", {"torch": torch})
+    mode = {"fake": False}
+
+    def gather(logits):
+        parts = [torch.zeros_like(logits) for _ in range(tp_size)] if mode["fake"] else [logits] * tp_size
+        parts[tp_rank] = logits
+        return torch.cat(parts)
+
+    route = load_method("megatron/core/transformer/moe/router.py", "TopKRouter", "routing", {
+        "gather_from_sequence_parallel_region": gather, "topk_routing_with_score_function": topk,
+    })
+    gate = load_method("megatron/core/transformer/moe/router.py", "Router", "gating", {})
+
+    class Router:
+        def __init__(self, config):
+            self.config = config
+            self.weight = torch.randn(config.num_moe_experts, config.hidden_size)
+            self.topk = config.moe_router_topk
+            self.num_experts = config.num_moe_experts
+            self.routing_type = "none"
+            self.score_function = "softmax"
+            self.expert_bias = None
+            self.training = True
+
+        def to(self, **kwargs):
+            return self
+
+        def apply_z_loss(self, logits):
+            return logits
+
+        def _apply_expert_bias(self, routing_map):
+            pass
+
+        def __call__(self, inputs):
+            return route(self, gate(self, inputs))
+
+    args = SimpleNamespace(seed=1234, moe_routing_profile="default")
+    training = ModuleType("megatron.training")
+    training.get_args = lambda: args
+    monkeypatch.setitem(sys.modules, "megatron.training", training)
+    cpu_torch = SimpleNamespace(manual_seed=torch.manual_seed, no_grad=torch.no_grad,
+        rand=lambda shape, dtype, device: torch.rand(shape, dtype=dtype))
+    generate = function("megatron/profiler/moe/sim_routing.py", "sim_routing", {
+        "torch": cpu_torch, "copy": copy, "TopKRouterWrapper": Router,
+        "TransformerConfig": SimpleNamespace, "Tuple": Tuple,
+    })
+    config = SimpleNamespace(is_scaling_mode=False, fake_tp=tp_size, tensor_model_parallel_size=tp_size,
+        expert_model_parallel_size=2, params_dtype=torch.float32, hidden_size=32, num_moe_experts=32,
+        moe_router_topk=4, moe_token_dispatcher_type=dispatcher, moe_router_dtype=None,
+        moe_router_num_groups=None, moe_router_group_topk=None, moe_router_topk_scaling_factor=None)
+    shape = (256 // tp_size, 1, config.hidden_size)
+    native = generate(config, shape)
+    config.is_scaling_mode = True
+    mode["fake"] = True
+    fake = generate(config, shape)
+    assert config.fake_tp == tp_size
+    for ep_rank in range(config.expert_model_parallel_size):
+        assert torch.equal(native[ep_rank]["hidden_states"], fake[ep_rank]["hidden_states"])
+        assert torch.equal(native[ep_rank]["indices"], fake[ep_rank]["indices"])
+        torch.testing.assert_close(native[ep_rank]["scores"], fake[ep_rank]["scores"], rtol=0, atol=0)

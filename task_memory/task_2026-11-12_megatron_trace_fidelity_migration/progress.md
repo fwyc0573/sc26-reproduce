@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Confirmed TP2 fixed-generator remote-zero routing bias and verified the smallest correction with71 CPU checks. |
 | 2026-11-13 | Verified and archived the corrected TP2 rank1/rank7 15-step fit after proving the uninitialized mask causes real main-gradient NaNs. |
 | 2026-11-13 | Recovered rank7 anomaly at attention projection; prepared falsifiable loss/operand observations. |
 | 2026-11-13 | Archived corrected full Dense rank0 regression and remaining elapsed/active discrepancy; recorded possible early shared-node overlap. |
@@ -1643,3 +1644,9 @@ P3 routing probe recovery,2026-11-13: FileStorecorrectedexp-1113-140529-307680su
 1. TP2远端indices的CPU差异已复现；BF16/native结果未出，不能认定GPU原因。
 2. Dense原始输入和source保持，完整5%/10%仍未验收。
 3. 迁移、overlap、fullfake、A和最终skill均保持未完成。
+
+Authorizedcleanup,2026-11-13: remotecloudSHA256andlocalbyteSHAoforiginalQwen24,572,224BfitandTE/RoPE11,037,804BfitmatchretainedsummarySHA. OriginjobsSucceededandcurrentlauncher/probecodenotreadingthesefilenames. Removedonlythetwo untrackedduplicate localrawreports;fullcloudbytesandselectedevidenceretained. Noformalinputs/runtimes/livejobsourcechanged. fuserunavailableand/procglobalFDinspectionpermissiondenied;cleanupdecisionusescompletedoriginjobsandactualcurrentlauncherinputs,ratheraunverifiedclaimofglobalFDcoverage.
+
+P3 routing cause observed,2026-11-13: exp-1113-140529-307680native2/fakeTP0/TP1allreturn0,businesscomplete. Actualweight/hiddeninputs/local logitsandnativeTPlogitsallmatch;local indicesmatch;remote509/511indicesdiffer. NativeEPexpertrows508/516plus488/536=996/1052;fake766/258plus756/268=1522/526exactoriginalaudit. Per-expertrankrowerrors52.811%/50%,totalassignmentsboth2048. Thisconfirmszero-filledremotepretablelogitsasworkloadcause,nottimingpass. Correctionreuseactualreplicatedgeneratorinputsandcopiedconfig;waitlauncherterminal/hashcheckbeforecoreedit.
+
+P4 fixed-generator correction,2026-11-13: originalexp-1113-140529-307680Succeeded,node0018,exit0/restart0,launcher31947exit0;sourcehashesmatch. Copiedrouterconfigfake_tp1avoidszero-remote-gatheronlyinsim_routing;actuallocaldefaultscores/indicesrepeatacrossverifiedreplicatedTPinputs. Native/modelconfig/localhiddenstatesunchanged. Exactactualgeneratorregressionnow4/4pass;affectedTE/RoPE/CMD/NVTX/routingtotal71PASS3.59s,Python3.9grammar/diffPASS. FreshGPUtableandfullstepverificationpending,nofullnativeidentity/timingpass. OriginalDensefrozen5664818andtwoexistinglauncherspreserved.

@@ -89,3 +89,29 @@ Correction applies only to this isolated single-node harness: each subprocess gr
 Collector complete with partial coverage: objects/live and historical Events/incident logs/existing DeepScan reads succeeded; both all-operation audit queries timed out18s. DeepScan count0. Platform and replica Failed, containerexit1/restart0 at06:03:58Z; system critical-task cleanup06:03:59Z and launcher stop06:04:02.440Z follow the fake subprocess error06:03:25Z. Initiating manual-stop actor/time remain UNKNOWN. Selected record `old_qwen_fixed_routing_failure_1113a.json`; no OOM/preemption cause inferred.
 
 CPU regression command: `PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py --tb=short`. Actual real generator/router/gating/topk method bodies with CPU tensor and collective substitutes: **2FAILED/10PASSED in3.09s**, only fakeTP2/alltoall logical ranks0/1 fail exact indices identity. Fake remote zero-logit half selects the same four experts on every row; TP1/allgather controls pass. This is a method-body regression, not BF16/GPU evidence. An initial test fixture omitted `num_experts`; that fixture error was corrected before recording this actual failure. GPU1113b remains in progress from3240f7a.
+
+
+### Native/fake generation result
+
+`exp-1113-140529-307680` from3240f7a: nativeTP2ranks0/1 andfakeTP0/TP1 subprocesses allreturn0; business comparison completes. ForbothlogicalTPranks, actual routerweights/hidden inputs/local gating logitsmatch, andnativeTP0/TP1gating logitsmatch. Local selectedindicesmatch. Onlyremotehalf differs:509indices forEPinput0 and511forEPinput1; scoresdiffer andnative/fake tableidentityFAIL. Shapesmatch256x4.
+
+| EP input | Native expert-rank0/rank1 rows | Fake expert-rank0/rank1 rows |
+| --- | --- | --- |
+| 0 | 508 / 516 | 766 / 258 |
+| 1 | 488 / 536 | 756 / 268 |
+| Total | 996 / 1052 | 1522 / 526 |
+
+The fake totals exactly reproduce the1522/526dispatched rows observed in the originalTP2 audit. Absolute rowdifferences526and526; relative errors52.81124498%and50.0%. These are workload errors, not measured timingerrors. Bothmodes keep2048totalassignments, so a cross-rank total canhide the per-rank mismatch.
+
+Causeconfirmed: actualfixedgenerator createsidenticalper-TP inputsusingseed+EPandidenticalrouterweights; nativegathers replicated logits, whilefakegather replacesremote logitswithzeros. That changesremote top-kassignments andexpertloads beforetraining. H1supported; H2/H3predictionsruledoutfor this generation scope. The correction will compute each generatedlocal routeonce witha copiedrouterconfig havingfake_tp1, thenrepeatits actualscores/indicesacrossthelogicalTPchunks. Preservethelocalhidden inputandoriginalmodelconfig. This uses the generator's demonstratedreplicated inputs; itdoesnotclaim arbitrary realmodelremote valuesareidentical.
+
+
+### Correction and CPU verification
+
+Afteralloriginalsubprocessesfinishedandlauncher31947exited0,platform/replicaSucceeded,node0018,exit0/restart0,creator/localNFS/imageandsourcehashesmatch. Preservedoriginal1113bcomparisonandterminalreceiptbeforeeditingcore.
+
+`sim_routing` nowusesacopiedrouterconfigwithfake_tp1onlyforfakealltoallTP>1fixedgenerator. Itcomputeslocalactualscores/indicesandrepeatsthoseTPchunks,matchingthegenerator's native replicated inputs. Originalmodelconfigandlocalhiddenstatesarepreserved; nativegeneratorusestheexistingrouter/gather. Gain: correctper-expertrankworkloadswithoutzero-logittopkcontamination. Thisexistingfakegathercannotknowthegenerator's deterministicallyreplicatedremotevalues,soonlythegeneratorreconstructsthem; no newtraceformat,scalingfactororordinaryroutingpolicy.
+
+Exactcommand: `PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/transformer/moe/test_fixed_routing_sequence_parallel.py tests/unit_tests/profiler/test_sim_routing_skew.py tests/unit_tests/transformer/test_te_sequence_parallel_interception.py tests/unit_tests/profiler/test_cmd_trace_controls.py tests/unit_tests/profiler/test_cmd_kernel_ground_truth_nvtx.py --tb=short`.
+
+Actual **71PASSED in3.59s**,Python3.12.13/Torch2.11.0+cu130. Thenew4generatorcasesrequireexacthidden/indices/scoresidentitywithnativeTPinputsandunchangedoriginalfake_tp;existingTE/RoPE/CMD/NVTXandroutingchecksalsopass. Python3.9ASTgrammaranddiffchecksPASS. PreparingfreshcorrectedGPUtablecomparisonand15complete-stepregression;GPUcorrectionvalidationandfullnative8rankidentity/timingremainpending.
