@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Verified TP2/EP2 capture and reconstruction on CPU; preserved the original alias failure and real Gloo evidence. |
 | 2026-11-14 | Closed the fixed embedding GPU gate and source release; checkpoint retains P3/P4 and the resource dependency. |
 | 2026-11-14 | Verified the isolated logical-TP embedding dispatch correction and reused actual native operands on CPU. |
 | 2026-11-14 | Resumed both existing readers; identified the outer physical-TP singleton guard as the isolated embedding replay failure. |
@@ -4269,3 +4270,60 @@ P4 fixed embedding GPU milestone, 2026-11-14: consumed prior query session96370 
 1. Physical guard 的遗漏已由实际 GPU call path 修正并验证。
 2. 原 Dense reader 和276hashes继续冻结；不能合并 core 或重复提交。
 3. Embedding PASS 不代表完整 TP2/default/formal timing；这些仍在主线。
+
+P4 CPU capture milestone, 2026-11-14: native TP2 needs TP sequence collectives and tensor all-to-all in addition to the verified embedding. New capture composes existing native work/DP auditors and records original TP/EP sends plus completed results. Local private-alias regression initially1FAIL/34PASS4.24s demonstrates distributed_c10d globals bypassing torch.distributed exported replacements; fixing both bindings yields35PASS1.89s. Final36PASS4.02s includes actual two-rank Gloo with six exact all-reduce/gather/all-to-all outputs. Diagnostic async waits preserve the actual handle but preclude timing claims. Native two-step TP2/PP2/EP2/8rank/mock-data/scheduler command dry-run and Python3.9 grammar pass. Optional systemd user/system scopes refused before pytest; direct bounded small Gloo probe passed. Company runtime0GPU prerequisite owner5913 has started; source files are frozen while it reads. No8GPU native job submitted, Dense65086 remains the only allocated GPU job.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 与隔离 sources 保留。 |
+| P2 | PASS | Fixed target、B-before-A、8H800 和阈值保持。 |
+| P3 | TODO | Dense 正式矩阵 Running，当前4/72 commands 完成。 |
+| P4 | TODO | TP2 embedding GPU 已通过；完整 TP/EP capture CPU 已通过，native GPU 待资源。 |
+| P5a | PASS | Target compatibility/runtime 已记录。 |
+| P5b | TODO | 必要 capture 验证和 P3/P4 完整结果未完成。 |
+| P6B | TODO | Formal accuracy、overlap/full fake 未完成。 |
+| P6A | TODO | B 后 full-model accuracy 与资源未完成。 |
+| P7 | TODO | Skills、archive/consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 4d47b30 至 TP2 native capture CPU milestone｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 新 capture 补齐 TP1 replay 无法观察的实际 TP2 boundaries；现有 audit 复用。 |
+| D2 细节反复重试 | CLEAR | 唯一 alias 拒绝对应实际 dispatcher 证据，修正后 CPU 与 Gloo 通过。 |
+| D3 支线问题修补 | CLEAR | Systemd 拒绝仅记录，不修 host 配置。 |
+| D4 可并行任务停滞 | CLEAR | Dense GPU 矩阵与 CPU prerequisite 并行；native8与Dense1有明确资源冲突。 |
+| D5 超范围镀金 | CLEAR | 仅记录当前 TP2/EP2 case 需要的四种 primitives，不改变 core schema/timer。 |
+| D6 分析空转 | CLEAR | 36CPU checks 和实际 Gloo 通过，产出可执行 native command。 |
+| D7 路线违背 | CLEAR | 保留 coarse ops、strict equality、阈值和原 Dense freeze；数值 probe 不算 timing PASS。 |
+
+**文档检查：** S1 原“等待 Dense”可能被误读为成功结果依赖；现已明确只有 GPU 资源依赖。S2 完整 TP/EP capture 已归 P4 所有；其余 S3–S6 无新缺陷。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** B：澄清资源依赖后继续。
+
+**文档更新（先执行）：**
+1. plan.md TP2 capture preparation：记录 artifacts/CPU evidence，并明确 native 提交依赖 Dense GPU 释放而非 timing 成功（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费 company-runtime0GPU prerequisite → 完成标志：实际 checks、business、owner/container/hash 终态。 |
+2. 并行：P3 唯一 Dense 正式矩阵 ‖ P4 native8GPU deferred launcher 准备；GPU 实际占用合计最多8。 |
+3. P4 native TP2 outputs/input qualification/strict fake state 与 P3 full compute/simulator → migration/B → A → skills。
+
+## 4. 最值得关注的 3 点
+
+1. 完整 TP2 capture 的实际 Torch alias 调用问题在 GPU 前被回归检查捕获。
+2. 36CPU checks 和真实 Gloo 已通过，公司 runtime 尚待消费，NCCL/full-state 未通过。
+3. Dense 继续 Running；native8GPU 等其1GPU释放，不能重复提交或超过总量。
+

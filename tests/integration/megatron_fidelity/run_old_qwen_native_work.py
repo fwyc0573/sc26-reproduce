@@ -20,9 +20,12 @@ def main():
     parser.add_argument("--deterministic-backward", action="store_true")
     parser.add_argument("--reduction-input-directory", type=Path)
     parser.add_argument("--reduction-output-directory", type=Path)
+    parser.add_argument("--parallel-input-directory", type=Path)
     options = parser.parse_args()
     if options.reduction_output_directory is not None and options.reduction_input_directory is None:
         parser.error("reduction output capture requires reduction input capture")
+    if options.parallel_input_directory is not None and options.reduction_input_directory is None:
+        parser.error("parallel operand capture also requires native DP reduction capture")
     if min(options.warmup_steps, options.measured_steps) <= 0:
         parser.error("warmup and measured step counts must be positive")
     cases = json.loads(options.native_command_report.read_text())["cases"]
@@ -35,6 +38,8 @@ def main():
         options.reduction_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     if options.reduction_output_directory is not None:
         options.reduction_output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if options.parallel_input_directory is not None:
+        options.parallel_input_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     scripts = Path(__file__).resolve().parent
     commands = []
     steps = options.warmup_steps + options.measured_steps
@@ -49,9 +54,17 @@ def main():
             arguments[arguments.index(flag) + 1] = str(value)
         if arguments[arguments.index("--do-trace") + 1] != "False" or "--overlap-grad-reduce" in arguments:
             parser.error("native work capture requires the retained trace-off, overlap-off case")
+        if options.parallel_input_directory is not None:
+            if (case["expected_options"]["--tensor-model-parallel-size"] != "2"
+                    or case["expected_options"]["--expert-model-parallel-size"] != "2"):
+                parser.error("parallel operand capture requires the recorded TP2/EP2 case")
+            capture_script = "capture_qwen_parallel_inputs.py"
+        elif options.reduction_input_directory is not None:
+            capture_script = "capture_old_dense_reduction_inputs.py"
+        else:
+            capture_script = "audit_old_dense_work.py"
         command = [sys.executable, "-m", "torch.distributed.run", "--standalone",
-                   "--nproc-per-node", str(case["world_size"]), str(scripts / ("audit_old_dense_work.py" if options.reduction_input_directory is None
-                       else "capture_old_dense_reduction_inputs.py")),
+                   "--nproc-per-node", str(case["world_size"]), str(scripts / capture_script),
                    *arguments, "--output-directory", str(cloud / case["case"] / "audit"),
                    "--native-replay-directory", str(cloud / case["case"] / "pipeline_replay"),
                    "--optimizer-state-fingerprints"]
@@ -61,12 +74,15 @@ def main():
             command.extend(["--reduction-input-directory", str(options.reduction_input_directory / case["case"])])
         if options.reduction_output_directory is not None:
             command.extend(["--reduction-output-directory", str(options.reduction_output_directory / case["case"])])
+        if options.parallel_input_directory is not None:
+            command.extend(["--parallel-input-directory", str(options.parallel_input_directory / case["case"])])
         commands.append({"case": case["case"], "world_size": case["world_size"],
                          "microbatches": case["microbatches"], "command": command})
     report = {"scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
               "python": sys.version, "source": str(scripts.parents[2]), "commands": commands,
               "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
               "deterministic_backward": options.deterministic_backward,
+              "parallel_input_directory": str(options.parallel_input_directory) if options.parallel_input_directory is not None else None,
               "reduction_input_directory": str(options.reduction_input_directory) if options.reduction_input_directory is not None else None,
               "reduction_output_directory": str(options.reduction_output_directory) if options.reduction_output_directory is not None else None}
     if options.dry_run:
@@ -129,7 +145,15 @@ def main():
                             if not output_path.is_file() or output_path.stat().st_size != record["output_bytes"]:
                                 raise ValueError("Native reduced tensor capture is missing: " + str(output_path))
                     reductions.append({"step": ordinal, "manifest": str(manifest_path), "collective_count": len(manifest["records"])})
-            ranks.append({"rank": rank, "reduction_collectives": reductions, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
+            parallel_collectives = []
+            if options.parallel_input_directory is not None:
+                for ordinal in range(steps):
+                    path = options.parallel_input_directory / item["case"] / f"rank{rank}" / f"step{ordinal}" / "collectives.json"
+                    manifest = json.loads(path.read_text())
+                    if not manifest["completed"] or manifest["rank"] != rank or manifest["step"] != ordinal or not manifest["records"]:
+                        raise ValueError("Native TP/EP collective capture is incomplete: " + str(path))
+                    parallel_collectives.append({"step": ordinal, "manifest": str(path), "collective_count": len(manifest["records"])})
+            ranks.append({"rank": rank, "parallel_collectives": parallel_collectives, "reduction_collectives": reductions, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
                           "complete_steps": len(audit["steps"]), "steps": [{
                               "ordinal": ordinal, "measured": ordinal >= options.warmup_steps,
                               "forward_count": row["forward_count"], "backward_count": row["backward_count"],
