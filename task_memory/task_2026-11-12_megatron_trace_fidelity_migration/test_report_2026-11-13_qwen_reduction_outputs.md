@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Qualified native outputs and installed NCCL2.18.6; started CPU64-pair analysis and prepared explicit LL/SIMPLE source hypotheses. |
 | 2026-11-13 | Recorded CPU exact-mask verification and the existing queued native capture; actual payload validation is pending. |
 
 ## CPU Analysis Verification
@@ -23,3 +24,24 @@ After successful native business/platform/owner completion and freeze release, p
 ## Verification Limits
 
 This CPU code check does not pass formal compute or step timing, complete optimizer state, migration, B/A or final skills. Preserve the5%/10% criteria and5warmup/10measured/3repetitions.
+
+
+## Native Output Capture and Actual Runtime
+
+`exp-1113-222840-328883` **PASS**: platform/replicaSucceeded, containerexit0/restart0, launcher97968exit0. Container ran14:49:47Z–14:51:43Z on November13,2026, node0221. Exact company image, personal creator/current local NFS and eight actualH800 identities pass. All8ranks have2complete steps with8F/8B/onefinalization/oneoptimizer each;64reductions have actual input and output manifests. All21source/input hashes were rechecked unchanged before the freeze was released. Native runtime is Python3.9.18/Torch2.1.2/CUDA12.1/**NCCL2.18.6**; selected NCCL env settings remain unset and were not modified. This qualifies capture completion, not payload contents or fake state. Receipt/business: `qwen_native_reduction_outputs_submission_1113z.json`, `qwen_native_reduction_outputs_work_1113z.json`.
+
+Independent0GPU/2CPU/8GB fixed-image query `exp-1113-224552-424241` **PASS**: node0496, Succeeded/container0/restart0/launcher20784exit0, Python3.9.18/Torch2.1.2/CUDA12.1/NCCL2.18.6, cuda_availableFalse. Exact command and validated creator/image/local NFS/terminal are in `image_nccl_runtime_submission_1113ac.json`; business `image_nccl_runtime_1113ac.json`. The same version is confirmed in the actual native GPU process. A4-minutecold-imagePulling Event preceded the CPU command; no workload failure occurred.
+
+## CPU Payload Analysis in Progress
+
+The local automatic continuation `/data/ycfeng/tmp/megatron-native-outputs-to-cpu-1113ad.py` waited for native success AND owner terminal, invoked the existing native consumer once, then submitted only `exp-1113-225230-290490` for64input/outputpairs. Launcher45147 stays alive. The CPU job is0GPU/8CPU/32GB on codesign, fixed image/current local NFS, node0206; container started14:57:30Z. Five source/input files remain frozen. Do not re-run a consumer that modifies the nativeZreceipt until the CPU freeze ends.
+
+## Source-Derived Arithmetic Hypotheses
+
+Official NCCLv2.18.6-1 source was read from primary raw GitHub URLs after the web tool returned no content. Source paths, hashes, evidence and parameter derivations are retained in `qwen_nccl_ring_source_1113ae.json`. Candidate2.18.1 does not establish the actual installed version. The actual2.18.6 `common.h` generates only LL inline CUDA entry kernels and dispatches other work.funcIndex values through the device function table. Thus the Nsight `_LL` entry label does not establish LL as the executed protocol. The earlier kernel-name observation remains literal evidence only.
+
+Predictions recorded BEFORE reading actual masks: LL16channels/8192FP32elements perchunk/minimum1024 with interleaved chunk/channel offsets; SIMPLE16channels/524288elements perchunk/minimum1024 with channel-major offsets. Both parameter sets come from their source formulas and existing launch observations; actual configuration must be tested. `inspect_qwen_reduction_chunks.py` checks complete-mask intersections for each channel/chunk, six possible four-member ring cycles, and later-step preservation. Its24ring-to-tree mappings, Python3.9AST and CLIhelp **PASS** on localPython3.10.6/Torch2.1.0+cu121. No native-mask or arithmetic pass is claimed yet.
+
+Exact source-record check: `python3 /data/ycfeng/tmp/megatron-record-nccl-ring-source-1113ae.py`. An initial temporary probe asserted literal `ALLREDUCE_CHUNKSTEPS 4` and failed because the inspected source defines it as `(NCCL_STEPS/2)`. The source defines NCCL_STEPS8, so the value remains4; correcting the source guard **PASS**. No arithmetic behavior, failure handling or tolerance was changed.
+
+A bounded read-only personal cloud NumPy preflight **PASS** on shai-ycfeng: Python3.12.3/NumPy2.4.6, allowing mask analysis without anotherGPU or image pull. All analysis remains confined to the personal task cloud directory and outputs are retained locally.

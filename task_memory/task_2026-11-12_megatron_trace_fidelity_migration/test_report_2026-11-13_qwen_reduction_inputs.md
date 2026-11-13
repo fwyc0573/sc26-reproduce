@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Clarified actualNCCL2.18.6 and genericLL-entry dispatch; executed protocol remains a mask-tested hypothesis. |
 | 2026-11-13 | Recorded complete payload and group validation, exact two-member reconstruction and the failed four-member arithmetic hypotheses. |
 
 ## Execution and acceptance
@@ -33,3 +34,8 @@ A bounded read of the existing `expert_replicas_repetition0_nvtx.sqlite` shows n
 ## Limits and next check
 
 All native inputs and logical memberships qualify; two-member arithmetic qualifies. Four-member reconstruction, fake post-DP/optimizer state and later nonzero-LR steps remain unqualified. The next bounded native capture must retain reduced tensors as a diagnostic oracle and runtime reduction information. Its tensors are compared with results computed from local/peer inputs; they are never the replay result. Formal5% compute/10% simulated-step accuracy, profiler perturbation, migration, B/A and final skills remain unfinished.
+
+
+## Later Runtime and Kernel-Entry Clarification
+
+The completed native output capture1113z and independent fixed-imageCPUquery1113ac establish installedNCCL2.18.6, not the earlier2.18.1 candidate. Official2.18.6 `common.h` generates LL-named inline entry kernels but dispatches nonmatching work.funcIndex through ncclFuncs. Therefore the retained `_RING_LL_` kernel name is not proof of the executed protocol. Subsequent source-derived LL and SIMPLE chunk hypotheses must pass actual output masks; see `test_report_2026-11-13_qwen_reduction_outputs.md` and `qwen_nccl_ring_source_1113ae.json`. Original64input qualification, DP2exact and globalDP4tree-failure observations are unchanged.

@@ -1,0 +1,96 @@
+{
+  "scope": "Installed-version primary source analysis and hypotheses; actual protocol/chunk/ring arithmetic remains to be tested against native output masks.",
+  "version": [
+    2,
+    18,
+    6
+  ],
+  "version_evidence": [
+    "image_nccl_runtime_1113ac.json",
+    "qwen_native_reduction_outputs_work_1113z.json"
+  ],
+  "sources": [
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/collectives/device/all_reduce.cu",
+      "relative_path": "src/collectives/device/all_reduce.cu",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/collectives/device/all_reduce.cu",
+      "sha256": "cf31b162cf8cb1dd575416cafe25622193dd414cdea602bdf59a928946c5cf60"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/collectives/device/all_reduce.h",
+      "relative_path": "src/collectives/device/all_reduce.h",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/collectives/device/all_reduce.h",
+      "sha256": "0af48427becc791b764218f19fa404db45ef47fd7ee98c367834e687f1eb1b41"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/collectives/device/common.h",
+      "relative_path": "src/collectives/device/common.h",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/collectives/device/common.h",
+      "sha256": "4658fe6ff144aeea94d16bf8c81dfbb1a9e39022b819cc59edad714137e6dd02"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/collectives/device/primitives.h",
+      "relative_path": "src/collectives/device/primitives.h",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/collectives/device/primitives.h",
+      "sha256": "4f9e05d4410493b6a8b88f2c13b27a1c20680385112e1b8566e9882be7495760"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/collectives/device/prims_ll.h",
+      "relative_path": "src/collectives/device/prims_ll.h",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/collectives/device/prims_ll.h",
+      "sha256": "6f8adc3422ec543c772de8f7738248b756c3a3b85030b14ce2228257b2c2ba83"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/enqueue.cc",
+      "relative_path": "src/enqueue.cc",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/enqueue.cc",
+      "sha256": "e680f419fa63cbede855bd6b75860c3fa1fc8fde7127d411a4763bb1bca8c25a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/graph/tuning.cc",
+      "relative_path": "src/graph/tuning.cc",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/graph/tuning.cc",
+      "sha256": "fc567d27e7bcbe9dc9f3bba7b087e93b4e1ae73ef517a51c68bcca1394a0ed4b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/include/collectives.h",
+      "relative_path": "src/include/collectives.h",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/include/collectives.h",
+      "sha256": "500efab3893de803e68faae7fa5d117773a1498cc3fd8d17c0bd49769a7af292"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/include/devcomm.h",
+      "relative_path": "src/include/devcomm.h",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/include/devcomm.h",
+      "sha256": "1ea24e5e10431aff7b159d41edffbe876daeefc8838f6e2eb06236f4d9be9fb7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/nccl-v2.18.6-1/src/init.cc",
+      "relative_path": "src/init.cc",
+      "source": "https://raw.githubusercontent.com/NVIDIA/nccl/v2.18.6-1/src/init.cc",
+      "sha256": "bec82798ee712aa2a85e257bd39abfb30d67b3bb341b818594f126891347c1d1"
+    }
+  ],
+  "observations": {
+    "kernel_names_do_not_identify_actual_protocol": "common.h IMPL_COLL4 creates only LL inline CUDA kernel entry points; ncclKernel dispatches different header.funcIndex through ncclFuncs.",
+    "actual_buffer_configuration": "Native report records unset NCCL_BUFFSIZE/LL_BUFFSIZE/NTHREADS, but config-file and executed work arguments are not directly captured.",
+    "profile_launch": "Existing same-case profile has named RING_LL float all-reduces at gridX16/blockX544. SIMPLE source adds a sync warp; this motivates testing SIMPLE rather than assuming LL from the name."
+  },
+  "predictions": [
+    {
+      "protocol": "LL",
+      "channels": 16,
+      "chunk_elements": 8192,
+      "minimum_chunk_elements": 1024,
+      "reason": "Default LL buffer8*512*8*16bytes, eight FIFO steps, half payload, FP32size4; minimum512threads*8bytes/4. Test interleaved chunk/channel offsets."
+    },
+    {
+      "protocol": "SIMPLE",
+      "channels": 16,
+      "chunk_elements": 524288,
+      "minimum_chunk_elements": 1024,
+      "reason": "Default4MiB buffer /8 FIFO steps /4 FP32 bytes *ALLREDUCE_CHUNKSTEPS (NCCL_STEPS/2=4); minimum(544-32)*8bytes/4. Test channel-major chunk offsets."
+    }
+  ],
+  "acceptance": "Each full-buffer element must allow the source-derived ring tree. All16channels must have a unique rank0-anchored ring cycle, and step1 must preserve cycles inferred from step0. Subsequent replay must compute from local/peer inputs and verify native output fingerprints; no per-element tree selection or copied output."
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Fixed-image CPU runtime query; GPU process configuration remains unverified.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "cuda": "12.1",
+  "nccl": [
+    2,
+    18,
+    6
+  ],
+  "cuda_available": false
+}
