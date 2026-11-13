@@ -1,0 +1,352 @@
+{
+  "scope": "Qualified original native Nsight active-compute only; not matched fake or unperturbed-step accuracy.",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "repetitions_per_case": 3,
+  "cases": 2,
+  "world_size_per_case": 8,
+  "complete_rank_steps": 720,
+  "measured_rank_steps": 480,
+  "unknown_activities": 0,
+  "unclassified_compute": 0,
+  "orphan_correlations": 0,
+  "aggregation": "Median of the three within-repetition complete-step medians, independently for total and each phase.",
+  "ranks": [
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "native_active_median_ms": 60.9360915,
+      "phase_active_medians_ms": {
+        "forward": 23.0074,
+        "backward": 33.674279999999996,
+        "optimizer": 4.276312
+      },
+      "repetition_total_medians_ms": [
+        60.9360915,
+        63.116538,
+        60.6281475
+      ],
+      "original_unqualified_active_median_ms": 60.9043795,
+      "attribution_addition_ms": 0.03171200000000596,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "native_active_median_ms": 62.1048075,
+      "phase_active_medians_ms": {
+        "forward": 22.650814500000003,
+        "backward": 35.26190750000001,
+        "optimizer": 4.284868
+      },
+      "repetition_total_medians_ms": [
+        62.1048075,
+        60.617454,
+        62.5595115
+      ],
+      "original_unqualified_active_median_ms": 62.073383,
+      "attribution_addition_ms": 0.031424499999999966,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "native_active_median_ms": 61.6868245,
+      "phase_active_medians_ms": {
+        "forward": 23.008976,
+        "backward": 34.5087355,
+        "optimizer": 4.2830325
+      },
+      "repetition_total_medians_ms": [
+        61.534812,
+        61.6868245,
+        61.999033
+      ],
+      "original_unqualified_active_median_ms": 61.655001,
+      "attribution_addition_ms": 0.03182350000000156,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "native_active_median_ms": 62.034705,
+      "phase_active_medians_ms": {
+        "forward": 22.803068,
+        "backward": 35.1001995,
+        "optimizer": 4.281988
+      },
+      "repetition_total_medians_ms": [
+        62.034705,
+        62.0525055,
+        61.6479985
+      ],
+      "original_unqualified_active_median_ms": 62.002609,
+      "attribution_addition_ms": 0.03209600000000279,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "native_active_median_ms": 62.6194215,
+      "phase_active_medians_ms": {
+        "forward": 25.2420765,
+        "backward": 33.0577065,
+        "optimizer": 4.283162
+      },
+      "repetition_total_medians_ms": [
+        62.6194215,
+        64.16805350000001,
+        61.539567
+      ],
+      "original_unqualified_active_median_ms": 62.5884935,
+      "attribution_addition_ms": 0.030928000000002953,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "native_active_median_ms": 63.163459,
+      "phase_active_medians_ms": {
+        "forward": 24.981989499999997,
+        "backward": 34.282215,
+        "optimizer": 4.292013
+      },
+      "repetition_total_medians_ms": [
+        63.163459,
+        62.881328999999994,
+        64.17508000000001
+      ],
+      "original_unqualified_active_median_ms": 63.1330275,
+      "attribution_addition_ms": 0.03043150000000594,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "native_active_median_ms": 63.96356900000001,
+      "phase_active_medians_ms": {
+        "forward": 25.290077,
+        "backward": 34.4170785,
+        "optimizer": 4.285289000000001
+      },
+      "repetition_total_medians_ms": [
+        63.992096000000004,
+        63.96356900000001,
+        63.053348
+      ],
+      "original_unqualified_active_median_ms": 63.9328345,
+      "attribution_addition_ms": 0.030734500000008325,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "native_active_median_ms": 62.826381999999995,
+      "phase_active_medians_ms": {
+        "forward": 24.924084999999998,
+        "backward": 33.745492999999996,
+        "optimizer": 4.2931455
+      },
+      "repetition_total_medians_ms": [
+        62.372493500000004,
+        62.826381999999995,
+        63.437859
+      ],
+      "original_unqualified_active_median_ms": 62.796414,
+      "attribution_addition_ms": 0.029967999999996664,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 0,
+      "native_active_median_ms": 111.933255,
+      "phase_active_medians_ms": {
+        "forward": 36.9343095,
+        "backward": 60.705518999999995,
+        "optimizer": 2.235005
+      },
+      "repetition_total_medians_ms": [
+        79.7027705,
+        111.933255,
+        126.0121585
+      ],
+      "original_unqualified_active_median_ms": 111.8552705,
+      "attribution_addition_ms": 0.07798449999999946,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "native_active_median_ms": 136.784875,
+      "phase_active_medians_ms": {
+        "forward": 65.9694385,
+        "backward": 61.873967,
+        "optimizer": 2.2302975
+      },
+      "repetition_total_medians_ms": [
+        153.571022,
+        136.784875,
+        84.54399749999999
+      ],
+      "original_unqualified_active_median_ms": 136.708268,
+      "attribution_addition_ms": 0.07660699999999565,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 2,
+      "native_active_median_ms": 141.7261145,
+      "phase_active_medians_ms": {
+        "forward": 39.616637999999995,
+        "backward": 73.647681,
+        "optimizer": 2.230763
+      },
+      "repetition_total_medians_ms": [
+        141.7261145,
+        144.8573695,
+        86.5216825
+      ],
+      "original_unqualified_active_median_ms": 141.648596,
+      "attribution_addition_ms": 0.07751849999999649,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 3,
+      "native_active_median_ms": 107.94633400000001,
+      "phase_active_medians_ms": {
+        "forward": 59.5316215,
+        "backward": 52.058628,
+        "optimizer": 2.2364205
+      },
+      "repetition_total_medians_ms": [
+        89.978366,
+        107.94633400000001,
+        138.08013749999998
+      ],
+      "original_unqualified_active_median_ms": 107.86867000000001,
+      "attribution_addition_ms": 0.07766399999999862,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 4,
+      "native_active_median_ms": 94.66259149999999,
+      "phase_active_medians_ms": {
+        "forward": 32.573767000000004,
+        "backward": 60.052629499999995,
+        "optimizer": 2.235838
+      },
+      "repetition_total_medians_ms": [
+        74.204593,
+        94.66259149999999,
+        152.7440355
+      ],
+      "original_unqualified_active_median_ms": 94.586224,
+      "attribution_addition_ms": 0.07636749999998926,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 5,
+      "native_active_median_ms": 140.799086,
+      "phase_active_medians_ms": {
+        "forward": 70.7289255,
+        "backward": 60.315635,
+        "optimizer": 2.2442145
+      },
+      "repetition_total_medians_ms": [
+        196.0681915,
+        140.799086,
+        94.7419435
+      ],
+      "original_unqualified_active_median_ms": 140.7237585,
+      "attribution_addition_ms": 0.075327499999986,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 6,
+      "native_active_median_ms": 108.0763075,
+      "phase_active_medians_ms": {
+        "forward": 41.235119499999996,
+        "backward": 55.297819000000004,
+        "optimizer": 2.2401565000000003
+      },
+      "repetition_total_medians_ms": [
+        106.25437149999999,
+        108.0763075,
+        169.092403
+      ],
+      "original_unqualified_active_median_ms": 107.998099,
+      "attribution_addition_ms": 0.07820850000000235,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 7,
+      "native_active_median_ms": 132.8462185,
+      "phase_active_medians_ms": {
+        "forward": 57.560863,
+        "backward": 63.699681,
+        "optimizer": 2.2354070000000004
+      },
+      "repetition_total_medians_ms": [
+        132.8462185,
+        185.4588855,
+        124.3822585
+      ],
+      "original_unqualified_active_median_ms": 132.7706025,
+      "attribution_addition_ms": 0.07561599999999657,
+      "fake_prediction_ms": null,
+      "absolute_error_ms": null,
+      "relative_error": null,
+      "comparison_status": "Pending matched fake work/state; no accuracy verdict."
+    }
+  ]
+}

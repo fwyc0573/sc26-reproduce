@@ -3298,3 +3298,6 @@ P4 actuallocal backward branches,2026-11-13: exp-1113-211533-581415/owner35237ex
 1. Default expert backward存在同一输入的实测变化；router分支20次及跨mode都是exact。
 2. Deterministic local结果仍与old default native不exact，必须匹配两侧控制。
 3. 两步native work audit不能代替正式5warmup/10measured/3repetitions。
+
+
+P3 six-profile reanalysis milestone,2026-11-13: exp-1113-210237-533668/owner2867exit0, Succeeded/container0/restart0/node0451/currentlocalNFS/exactimage;5hashesverified/released. No GPU and no newexport. All6profilescomplete/qualified:720rank-steps/480measured,0unknown/unclassified/orphans. EPtotalactive rankmedians60.936–63.964ms; TP94.663–141.726ms. CoveragecorrectionaddsEP0.030–0.032ms/TP0.075–0.078ms, notfakebias. Allperrankphase/repetition/rawsamplesretained; report/compactaggregatewritten. Nativeprofiledstep786.292/1036.381ms remainsdistinct fromcompute/unperturbedstep. Matchedfake/stateandformal5%/10% stillpending.
