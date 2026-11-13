@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded confirmation to continue after cleanup and recovery; prior scope and resources remain unchanged. |
 | 2026-11-12 | Recorded the original request, worktree instruction, and unresolved interview decisions. |
 | 2026-11-12 | Recorded the user's acceptance of Q1: real distributed compute as the reference and separate step-time comparison. |
 | 2026-11-12 | Recorded Q2 choice A: pin the latest stable release core_v0.20.0; separated model-family selection from model size and topology decisions. |
@@ -205,3 +206,11 @@ Continue the accepted investigation and migration. Keep coarse F/B/optimizer tot
 ```
 
 The user authorizes cleanup of large artifacts and smoke files introduced by this task. Remove regenerable caches, downloads and redundant temporary outputs after checking task ownership and current use. Preserve formal measurement inputs, the working target runtime, recovery scripts and necessary original evidence. This authorization resolves the approval pending at progress action152; no further confirmation is needed for these removals.
+
+## [Original Request] Confirmation After Recovery
+
+```text
+确认，继续
+```
+
+Continue the existing B-stage work and retain the running Dense fake experiment. The fixed source target, complete-step measurement semantics, eight-GPU total ceiling, numerical criteria, B-before-A sequence and cleanup authorization remain unchanged.

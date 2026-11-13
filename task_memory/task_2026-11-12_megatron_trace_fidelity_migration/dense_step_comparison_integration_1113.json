@@ -1,0 +1,40 @@
+{
+  "scope": "Subprocess integration regression against the previous simulator result; actual_ms is the prior simulator value, not a native measurement.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "previous_report": "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_simulator_step_entry_1113.json",
+  "result": {
+    "mode": "integration_replay",
+    "repetition": 0,
+    "ordinal": 0,
+    "trace_directory": "/data/ycfeng/tmp/megatron-active-compute-validation",
+    "actual_ms": 257.52,
+    "predicted_ms": 257.52,
+    "signed_difference_ms": 0.0,
+    "absolute_difference_ms": 0.0,
+    "relative_difference_percent": 0.0,
+    "command": [
+      "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade/tests/integration/megatron_fidelity/simulate_trace_step.py",
+      "--trace-directory",
+      "/data/ycfeng/tmp/megatron-active-compute-validation",
+      "--schedule-directory",
+      "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+      "--report",
+      "/data/ycfeng/tmp/megatron-dense-step-comparison-yd20e26y/integration_replay/repetition0_sample0/simulation.json",
+      "--world-size",
+      "4",
+      "--local-size",
+      "4",
+      "--pp-size",
+      "2",
+      "--tp-size",
+      "1",
+      "--exp-size",
+      "1",
+      "--microbatches",
+      "4"
+    ],
+    "simulation_report": "/data/ycfeng/tmp/megatron-dense-step-comparison-yd20e26y/integration_replay/repetition0_sample0/simulation.json"
+  },
+  "status": "PASS"
+}
