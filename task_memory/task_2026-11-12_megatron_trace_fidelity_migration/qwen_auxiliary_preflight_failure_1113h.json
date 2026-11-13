@@ -1,0 +1,302 @@
+{
+  "scope": "Isolated test import-order failure before EP workload startup; not a correction GPU result.",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-200625-722955",
+        "uid": "377e128c-714c-4b20-97c9-bdaf425fe45f",
+        "creationTimestamp": "2026-11-13T12:06:25Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-13T12:08:03Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-13T12:08:03Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-200625-722955-cfcd2084",
+        "uid": "8b619d0a-781e-4cc3-95b3-76e1ce158be8",
+        "creationTimestamp": "2026-11-13T12:06:45Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1113-200625-722955",
+            "uid": "377e128c-714c-4b20-97c9-bdaf425fe45f",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:07:09Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:08:01Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:08:01Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T12:07:09Z"
+          }
+        ],
+        "hostIP": "10.191.6.54",
+        "podIP": "10.191.6.54",
+        "podIPs": [
+          {
+            "ip": "10.191.6.54"
+          }
+        ],
+        "startTime": "2026-11-13T12:07:09Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 2,
+                "reason": "Error",
+                "message": "user command: exit status 2",
+                "startedAt": "2026-11-13T12:07:51Z",
+                "finishedAt": "2026-11-13T12:08:01Z",
+                "containerID": "containerd://8286949a1de24436a26d59a3560a281d86d8a730bd8eb5f5a5c830a2186bc096"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://8286949a1de24436a26d59a3560a281d86d8a730bd8eb5f5a5c830a2186bc096",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0042.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T12:08:03Z"
+      }
+    }
+  },
+  "query_index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-13T12:07:40+00:00",
+      "end": "2026-11-13T12:08:10+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": true
+      },
+      {
+        "query": "replica-audit",
+        "ok": true
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "selected_incident_logs": [
+    {
+      "timestamp": "1794571680338794000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> ==================================== ERRORS ====================================",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "==================================== ERRORS ===================================="
+    },
+    {
+      "timestamp": "1794571680338798000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> ____________ ERROR collecting tests/unit_tests/test_scaling_loss.py ____________",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "____________ ERROR collecting tests/unit_tests/test_scaling_loss.py ____________"
+    },
+    {
+      "timestamp": "1794571680338802000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> ImportError while importing test module '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py'.",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "ImportError while importing test module '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py'."
+    },
+    {
+      "timestamp": "1794571680338831000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> Traceback:",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "Traceback:"
+    },
+    {
+      "timestamp": "1794571680338840000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py:10: in <module>",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py:10: in <module>"
+    },
+    {
+      "timestamp": "1794571680338841000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >>     from megatron.profiler import utils",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "    from megatron.profiler import utils"
+    },
+    {
+      "timestamp": "1794571680338843000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/__init__.py:7: in <module>",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/__init__.py:7: in <module>"
+    },
+    {
+      "timestamp": "1794571680338857000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/v1/communication_hooks.py:9: in <module>",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/v1/communication_hooks.py:9: in <module>"
+    },
+    {
+      "timestamp": "1794571680338858000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >>     from megatron.core import parallel_state",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "    from megatron.core import parallel_state"
+    },
+    {
+      "timestamp": "1794571680338860000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/__init__.py:1: in <module>",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/__init__.py:1: in <module>"
+    },
+    {
+      "timestamp": "1794571680338862000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/__init__.py:3: in <module>",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/__init__.py:3: in <module>"
+    },
+    {
+      "timestamp": "1794571680338866000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/layers.py:22: in <module>",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/core/tensor_parallel/layers.py:22: in <module>"
+    },
+    {
+      "timestamp": "1794571680338867000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >>     from megatron.profiler import trace_decorator",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "    from megatron.profiler import trace_decorator"
+    },
+    {
+      "timestamp": "1794571680338869000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> E   ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler' (most likely due to a circular import) (/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/__init__.py)",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "E   ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler' (most likely due to a circular import) (/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/megatron/profiler/__init__.py)"
+    },
+    {
+      "timestamp": "1794571680339114000",
+      "line": "[2026-11-13T20:08:00+08:00] exp-1113-200625-722955-cfcd2084 >> ERROR sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "ERROR sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/unit_tests/test_scaling_loss.py"
+    },
+    {
+      "timestamp": "1794571681389995000",
+      "line": "[2026-11-13T20:08:01+08:00] exp-1113-200625-722955-cfcd2084 >> ExitCode= 2",
+      "pod": "exp-1113-200625-722955-cfcd2084",
+      "node": "gpu-h800-0042.host.platform.shaipower.com",
+      "message": "ExitCode= 2"
+    }
+  ],
+  "cause": "Profiler-first test collection enters profiler -> communication_hooks -> core -> tensor_parallel.layers -> profiler.trace_decorator before that decorator exists. Native training/core-first bootstrap does not take this import order.",
+  "correction": "Import actual AutoScaler through core before profiler.utils in the isolated persistent test; qualify on zero GPUs before next EP job.",
+  "manual_stop_actor": "UNKNOWN",
+  "manual_stop_reason": "UNKNOWN",
+  "manual_stop_request_time": "UNKNOWN"
+}

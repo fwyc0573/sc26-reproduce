@@ -2868,3 +2868,6 @@ P4 auxiliary loss correction,2026-11-13: added the native MoEAuxLossAutoScaler c
 1. 原失败有 exact 拒绝点和完整 source freeze 核验；未知残差不能被 peer copy 或 tolerance 隐藏。
 2. Native scalar activities 在 model CMD 之后仍属于实际 forward call；这是独立覆盖问题。
 3. DP/TP/full optimizer、正式比较与 migration 仍未完成。
+
+
+P4 preflight failure,2026-11-13: corrected receive job exp-1113-200625-722955 Failed/exit2/restart0/node0042 after10seconds, before EP probe startup. Owner98712 ended1 and all27 frozen hashes unchanged before release. Eight-query RCA succeeds and actual traceback identifies a profiler-first circular import in isolated pytest collection, not a missing package/cwd or model gradient verdict. Earlier Dense suites imported core before this test and hid the isolated order. Test now imports actual AutoScaler through core first, matching native training bootstrap; production profiler initialization unchanged. CPU function replay remains8/8; use prepared zero-GPU image regression before another GPU allocation. Selected evidence qwen_auxiliary_preflight_failure_1113h.json; preserve failed receipt.

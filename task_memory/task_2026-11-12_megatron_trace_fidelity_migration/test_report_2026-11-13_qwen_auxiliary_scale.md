@@ -42,3 +42,10 @@ timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python /data/ycfeng/
 Host Python3.10.6/Torch2.1.0+cu121/pytest8.3.5: direct pytest collection has the known `ModuleNotFoundError: transformer_engine` limitation and is not a full import pass. The second command executes actual AutoScaler and actual fake function ASTs with the same persistent test and mocked model call: original source fails auxiliary gradient assertion; corrected source passes8/8. It does not exercise full framework imports. An initial temporary-module binding mistake was repaired before the original red assertion and did not change production behavior.
 
 Python3.9 grammar for both edited files and `git diff --check`: PASS. The corrected company-image import/regression and actual8-rank probe are pending. Native compute remains independently unqualified; no5%/10% timing pass is claimed.
+
+
+## Isolated Company-Image Test Collection — FAIL, Corrected Entry Pending
+
+exp-1113-200625-722955 failed before EP startup: worker12:07:51–12:08:01UTC/exit2/restart0/node0042, owner98712 exit1, all27 hashes unchanged. Exact incident traceback is `ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler'`. The standalone test imported profiler first; earlier complete suites/native training initialize core first. This is an isolated test-entry defect, not an auxiliary-gradient/timing result.
+
+The test now imports the actual AutoScaler through core before profiler.utils. The actual function regression still passes8/8. Full-module zero-GPU regression launcher: `/data/ycfeng/tmp/megatron-qwen-aux-regression-launch-1113i.py`,4CPU/16GB/company image/current NFS/codesign, with exact pytest argv and JUnit path in its receipt. Outcome pending; next GPU probe waits for actual12/12 PASS.

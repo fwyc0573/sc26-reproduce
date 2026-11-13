@@ -7,6 +7,7 @@ from unittest import mock
 import pytest
 import torch
 
+from megatron.core.transformer.moe.moe_utils import MoEAuxLossAutoScaler
 from megatron.profiler import utils
 
 
@@ -43,7 +44,7 @@ def test_fake_loss_uses_logical_microbatches_before_backward_scaling(microbatche
 @pytest.mark.parametrize("loss_scale", [None, 16.0])
 @pytest.mark.parametrize("post_process", [False, True])
 def test_fake_moe_auxiliary_gradient_matches_pipeline_loss_scale(microbatches, loss_scale, post_process):
-    scaler = utils.MoEAuxLossAutoScaler
+    scaler = MoEAuxLossAutoScaler
     previous_scale = scaler.main_loss_backward_scale
     weight = torch.nn.Parameter(torch.tensor(2.0))
     auxiliary_weight = torch.nn.Parameter(torch.tensor(3.0))
