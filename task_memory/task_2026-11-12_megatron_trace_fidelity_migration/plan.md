@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Prepared a pending-approval original-baseline stop route from complete first-repetition evidence; active dependencies remain unchanged. |
 | 2026-11-13 | Prepared native MoE tensor evidence within the existing work-identity audit and resource sequence. |
 | 2026-11-13 | Isolated the measured TE sequence-parallel correction while the Dense baseline and Qwen audit retain their sources. |
 | 2026-11-13 | Isolated the evidence-backed replay timer correction so the running baseline matrix keeps its original source. |
@@ -116,3 +117,12 @@ Capture all logical ranks in these small cases (4+8+8), avoiding an unproved rep
 P3 baseline measurement and P5a read-only pinned-target compatibility mapping can advance independently after shared understanding. P4 changes only demonstrated causes and reruns affected pairs; preserve original numbers. Port the established capture/communication/simulator integration onto the fixed target, accounting for API and execution-semantic changes rather than relying on package version alone. Native target real runs are their own reference; differing old/new runtimes are explicit, so their absolute speeds alone cannot identify capture bias.
 
 Commit verified code steps and task evidence promptly on `trace-fidelity-megatron-upgrade`. After B, report its accuracy/functionality and remaining A resource dependency explicitly. A requires full-dimension matched real/fake runs with resources established separately. Create repository-local `.agents/skills/megatron-migration/SKILL.md` and supporting verified lessons from actual migration/test experience, using skill-creator/writing-for-agents at that point; do not install globally or publish without a separate request. Complete P7/English archive only after required A evidence exists.
+
+
+## Candidate Resource Route — Awaiting User Decision
+
+The all-rank first original repetition now has16captures/8exports,80qualified GPU samples and32active comparisons with maximum0.287120750%difference. The160measured fake steps spent3.387453672wall-hours, while rawCMD totals59–74seconds contain known replay contamination. Evidence: `test_report_2026-11-13_dense_original_repetition.md` and `old_dense_original_repetition0_1113a.json`.
+
+Proposed only: preserve the completed first original repetition and partial later artifacts; stop`exp-1113-093713-924416`; keep actualStopped and incomplete original coverage; then replace the unsubmitted native owner only after it records its truthful dependency failure, using the unchanged two-case nativeworkcommand with8H800/64CPU/256GB. Validate all old GPU containers ended before submission. The reviewed candidate is `/data/ycfeng/tmp/megatron-qwen-native-work-after-approved-baseline-stop-1113a.py`; command/negative-prerequisite preflight pass. The stop tool was run only with`--dry-run`.
+
+This would change original-baseline repetition coverage and the native waiter's successful-Dense dependency. It requires explicit user approval; it is not the current route. Keep the live original Dense and both existing waiters while the decision is pending. Corrected/migrated5warmup/10measured/3repetitions,5%compute/10%step, fixed target, B-before-A, final scope and eight-GPU B ceiling do not change. No formal validator may accept the partial original matrix as complete. If approved, update requirements and the actual dependency records before executing the prepared control route.

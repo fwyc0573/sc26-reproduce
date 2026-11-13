@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Extended the elapsed/active lesson with the completed four-rank original repetition and its limits. |
 | 2026-11-13 | Added observed all-zero fake expert values/gradients and limits of functional optimizer success. |
 | 2026-11-13 | Recorded measured TE, RoPE, timing and fixed-routing lessons for the later migration skill. |
 
@@ -17,7 +18,7 @@ Evidence: `test_report_2026-11-13_qwen_te_sequence_parallel.md`, jobs exp-1113-1
 
 The rank0/repetition0 native and fake CMD-off forward profiles both contained approximately70msbetween GPU activities, with equal1360activities per complete four-forward step and no interior synchronization API calls. Event elapsed, active-compute interval union and whole-step elapsed answer different questions. A span-active difference alone does not establish a fake timer defect or communication overlap slowdown. Check paired native/fake controls and profiling perturbation before attributing ordinary host/launch gaps to the recorder.
 
-Evidence: `test_report_2026-11-13_dense_forward_gap.md`. Scope: profiled forward intervals only; CPU sampling was disabled and the detailed CPU/observer causes remain unresolved.
+Evidence: `test_report_2026-11-13_dense_forward_gap.md`. Scope: profiled forward intervals only; CPU sampling was disabled and the detailed CPU/observer causes remain unresolved. The complete first original repetition later showed all32total/phase active comparisons within0.287120750% across four ranks and two profiled modes, while unprofiled coarseCMD totals included59–74seconds of replay. This corroborates the distinction across ranks; it still does not qualify three fake repetitions, normal elapsed-time attribution or simulated step accuracy. Additional evidence: `test_report_2026-11-13_dense_original_repetition.md`.
 
 ## Zero remote router logits can change expert work while conserving total work
 

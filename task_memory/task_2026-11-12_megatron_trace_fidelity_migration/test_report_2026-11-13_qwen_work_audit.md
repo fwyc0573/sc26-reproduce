@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Clarified that the earlier native-gradient expected-failure report ran a fake physical singleton. |
 | 2026-11-13 | Verified zero-valued fake dispatch, expert outputs and gradients from the completed corrected-routing audit. |
 | 2026-11-13 | Prepared actual module-layout, MoE routing/dispatch and BF16 optimizer observation for all sixteen approved logical case/ranks. |
 
@@ -76,3 +77,8 @@ Each measured step also has48/48zero dispatched inputs/outputs and12/12zero expe
 Observed code cause: `megatron/core/tensor_parallel/mappings.py::_profiled_all_to_all_single` returns `input_.new_zeros` when fake variable-split exchange has `output_split_sizes`. `MoEAlltoAllTokenDispatcher.token_permutation` feeds this output through local permutation and optional TP gather to the experts; `token_unpermutation` uses the same exchange for returning expert results. Thus a successful full fake optimizer step does not establish matched expert values, gradients or state. This is separate from the fixed-generator row-count correction.
 
 Limits: this is actual fake-value evidence only. Native per-layer values remain pending; no native/fake numerical difference or timing impact has been measured here. Zero-valued tensors can still execute GEMM kernels of the recorded shapes, so zero gradients alone do not quantify compute-time bias. The already-prepared native audit will retain the corresponding forward and backward boundary values before any correction or timing acceptance is claimed.
+
+
+## Earlier autograd diagnosis is not a distributed native reference
+
+The retained `old_qwen_tp2_rank7_native_gradients_1113a.json` is explicitly an expected-failure autograd diagnosis. Its actual command uses`--nproc-per-node 1`, `--is-scaling-mode`, `--fake-world-size 8` and`--fake-current-rank-id 7`. The filename's native-gradient wording describes the autograd diagnostic choice, not real eight-rank execution. It cannot supply the missing matched native MoE values, gradients or state. The planned two-case eight-H800 native audit remains the source for that evidence.

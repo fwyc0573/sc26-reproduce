@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified all-rank original first-repetition compute and prepared, but did not activate, a baseline-stop/native route. |
 | 2026-11-13 | Verified all-zero fake expert values/gradients and prepared matching native backward tensors;11CPUchecksPASS. |
 | 2026-11-13 | Archived Dense CPU/GPU idle intersections; all original metrics remain unchanged, with no new timing claim. |
 | 2026-11-13 | Prepared actual native MoE tensor evidence through existing hooks; nine CPU checks and native preflight pass. |
@@ -39,7 +40,7 @@
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** TE/RoPE layout regression and fixed-generator routing correction are integrated on `trace-fidelity-replay-timing`. Corrected routing job `exp-1113-141302-877189` matches every native/fake weight, input, local logit, score, index and expert count; node0401, Succeeded, exit0/restart0. Corrected full-step audit `exp-1113-141302-026097` passes rank0/rank7 each15 steps and10 measured trace steps; expert rows996/1052 and expected TE metadata match. Node0240, Succeeded, exit0/restart0. Both source hashes and personal local NFS identity match. These results qualify the demonstrated capability/workload corrections, not full native model values or timing. The existing corrected audit now confirms all1440dispatched expert inputs/outputs and360expert gradients match zero despite nonzero MoE inputs; native value and timing impact remain pending.
-- **in-progress — P3 Dense:** `exp-1113-093713-924416` remains Running on0301;15/48 captures and7/24 exports at14:50HKT. Launchers63909/22631 remain alive and original source5664818 remains frozen. The profiled forward gap exists in native and fake CMD-off; CPU-range intersections are archived in old_dense_forward_gap_1113b.json and preserve all original metrics. Personal Python API confirms Running at14:42:59HKT, with the expected image/mount and no restart. Detailed CPU/observer causes and full-matrix accuracy remain pending. The current task owns one GPU.
+- **in-progress — P3 Dense:** `exp-1113-093713-924416` remains Running on0301. The complete first repetition has16/48captures and8/24exports, all successful and individually work-qualified. Original source5664818 and launchers63909/22631 remain unchanged. New zero-GPU analyzer `exp-1113-150117-988112` Succeeded on0221,exit0/restart0; all80GPU samples qualified and all32per-rank total/F/B/optimizer active comparisons differ by at most0.287120750%. Original unprofiled CMD totals59.24–74.24seconds retain replay contamination; all160measured fake wall samples total3.387453672hours. Selected evidence `old_dense_original_repetition0_1113a.json`; formal three-repetition acceptance and simulator comparison remain unfinished. Proposed stopping of remaining polluted baseline repetitions is pending explicit approval; the stop tool only performed a dry-run. The current task still owns one GPU.
 - **waiting — P3 native Qwen work:** conditional launcher40574 waits for the Dense job and both corrected Qwen jobs to have successful terminal receipts, then independently verifies that all containers ended before submitting eightH800/64CPU/256GB. It is alive but has submitted no native job. Its existing native replay directory now also retains per-step MoE tensors; 11CPUhook/snapshot checks and native preflight pass, including matching backward tensors; GPU collection remains pending. Do not duplicate this launcher or allocate another task GPU job across its eventual eight-GPU ownership. Receipt: `old_qwen_native_work_continuation_1113a.json`; script/log under `/data/ycfeng/tmp/megatron-qwen-native-work-continuation-1113a.*`.
 - **pending — P5b/P6B/P6A/P7:** complete native/fake work and timing, target migration, overlap, B full fake, A resources/accuracy, migration skill and English archive. Final branch consolidation waits for Dense to release its source.
 
@@ -1880,3 +1881,59 @@ P3 Qwen values and backward prerequisite,2026-11-13: observed actual corrected f
 1. Routingrows匹配及optimizer成功掩盖了实际expert全零输入和gradient；native及timing影响仍待测量。
 2. 本次准备没有增加GPU；原Dense和唯一nativewaiter继续，rawfit文件仍是必要输入。
 3. 迁移、完整5%/10%、overlap、A和最终skill尚未完成。
+
+
+P3 original all-rank repetition diagnosis,2026-11-13: reused existing formal accounting in tests/integration/megatron_fidelity/inspect_dense_completed_repetition.py without bypassing formal completeness checks. CPU imports/three negative guards/AST/diffPASS. Zero-GPU jobexp-1113-150117-988112,8CPU/32GB,codesign,node0221,Succeeded/exit0/restart0; source/hash/image/localNFS match. Complete first repetition16captures/8exports,160measured sample identities,80qualified GPU samples,32individual active comparisons; max0.287120750%,selected/raw medians and all absolute/relative differences recomputedPASS. Raw cloud path in selected report. Original unprofiled CMDtotal59235.25–74241.975ms versus nativeactive167.523414–168.047577ms; both full original repeats and corrected acceptance remain pending. Gain: all-rank evidence now separates actual compute agreement from replay-contaminated CMD/wall values, answering P3 without more GPU capture. No timer/simulator/source change; no native observer extension.
+
+P3 resource-route proposal,2026-11-13: first-repetition measuredwall3.387453672hours; nativeoff step median302.472950891ms. Prepared exact originalDense stop dry-run and alternative native continuation script preservingStopped/incomplete status rather thanSucceeded. Dry-run validatescreator/name/Running; nativecandidate AST/unchanged8-GPUcommand and missing-approval rejectionPASS. It is only a concrete proposal; no approval record, noGPUstop, no replacementnativeowner. OldDense63909/simulator22631/native40574 stayalive; native8GPUs stillnot submitted. Existing expected-failure reportold_qwen_tp2_rank7_native_gradients_1113a.json actually launchednproc1/is-scaling-mode/fake-rank7 and doesnot provide an8-ranknative reference. Testreporttest_report_2026-11-13_dense_original_repetition.md. Stopdecision must come fromuserbeforedependent control actions; original5/10/3 and formalcorrected5%/10% remain unchanged meanwhile.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 和隔离 worktrees 已记录。 |
+| P2 | PASS | 固定 target、B 先 A、8 GPU 和 5%/10% 保持。 |
+| P3 | TODO | 首轮四 ranks 的完整 compute 诊断完成；native Qwen 值和完整矩阵仍待完成。 |
+| P4 | TODO | Replay、routing、TE 修正已有证据；完整 corrected timing 尚未验收。 |
+| P5a | PASS | Target compatibility 和 runtime mapping 已记录。 |
+| P5b | TODO | 依赖 P3/P4 完成。 |
+| P6B | TODO | 完整精度、overlap 和 full fake 待完成。 |
+| P6A | TODO | B 后全尺寸 accuracy 和资源待完成。 |
+| P7 | TODO | Verified lessons 已记录；最终 skill/archive 待迁移和 A 实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** b833270 至首轮四个 rank 的诊断归档和待批准资源方案｜**当前前沿：** P3/P4 工作身份与 timing。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 复用正式 analyzer 读取已完成的 8 exports，解决首轮四 ranks 的缺失比较；80 samples/32 comparisons 验证后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 一次 CPU 分析运行成功；文档写入的 SyntaxError 修正一次，没有模型或测量重试。 |
+| D3 支线问题修补 | CLEAR | Replay 污染和 native MoE 值直接处于 compute 验收路径。 |
+| D4 可并行任务停滞 | CLEAR | CPU 分析与 Dense 并行；native 8 卡和 Dense 1 卡有真实资源冲突。 |
+| D5 超范围镀金 | CLEAR | 没有新 core 功能、schema 或 native 观察工具；候选接续只处理具体的待批准 stop。 |
+| D6 分析空转 | CLEAR | 产出最大 active 差异 0.2871%、原 CMD 59–74 秒及 3.39 小时 measured wall；形成可审核的停止/接续建议。 |
+| D7 路线违背 | CLEAR | 没有实际 stop、替换 waiter 或缩减已批准正式验收；原 source 和 live launchers 保持。 |
+
+**文档检查：** S1–S6 均未发现明显缺陷；Current State 已反映首轮完成和 CPU job 终态，候选 route 明确标为未批准。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan 合理，无需更改已批准要求。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 提交首轮分析与证据；请求确认具体 Dense stop/native 接续方案。批准前保持现有 Dense 和两个 waiters，不执行依赖该决定的控制。
+2. Native Qwen 工作身份：原路线资源释放，或批准并验证 stop 后，完成两个 8-rank cases 的实际 forward/backward/state 比较；不继续扩展 observer。
+3. P3/P4：定位首次值差异并完成 corrected 5%/10% 验收，再进行固定 target 迁移；正式 repetitions 和最终 A 范围保持。
+
+## 4. 最值得关注的 3 点
+
+1. 首轮四 ranks 的实际 GPU compute 与 native 接近，原始 CMD/wall 却受到 replay 污染；这些量不能直接互换。
+2. 停止旧 baseline 是改变此前保留运行的决定，当前仅 dry-run；native 候选接续保留真实 Stopped 和 incomplete 状态。
+3. 完整 5%/10%、native Qwen 值、migration、overlap、A 和最终 skill 尚未完成。
