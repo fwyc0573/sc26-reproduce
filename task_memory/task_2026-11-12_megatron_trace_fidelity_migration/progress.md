@@ -1946,3 +1946,55 @@ Final inspection,2026-11-13 15:17HKT: personalAPI confirms Denseexp-1113-093713-
 P3/P4 route activation, 2026-11-13: the user replied `continue` to the concrete original Dense stop/native continuation proposal. Recorded the exact job and retained first repetition in `old_dense_baseline_stop_approval_1113a.json`; updated requirements and plan to remove obsolete pending-approval state. No stop or native submission has occurred at this entry. Next: stop only the approved Dense job, verify its actual containers ended, allow old owners to record real dependency failures, and launch the unchanged prepared eight-H800 native audit. Keep the required 22 MB fake-fit input.
 
 P3/P4 stop request, 2026-11-13 15:37:54 HKT: prescribed personal-auth `rjob_stop.sh --creator i-fengyicheng --reason 'User-approved: retain original Dense evidence and release its H800 for the prepared native Qwen audit.' exp-1113-093713-924416` returned success for the exact Running job/creator/codesign. At 15:39:43 HKT the platform records `stopped-by=i-fengyicheng`, while job and container are still Running; actual termination remains pending. Do not submit native until containers end. The initial local shell had no `python` executable; scoped CPU reads used `/usr/bin/python3` instead. A too-wide temporary-file listing was stopped and replaced with a top-level task-specific glob.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 隔离 worktrees 和原始 source 已记录。 |
+| P2 | PASS | 固定 target、B 先 A、8 GPU、5%/10% 和本次 stop 授权已记录。 |
+| P3 | TODO | 原始 Dense 首轮已归档；Qwen native work 和计时尚待完成。 |
+| P4 | TODO | 已验证 replay/routing/TE 修正；完整 corrected 验收未完成。 |
+| P5a | PASS | 固定 target runtime 和兼容性调查已完成。 |
+| P5b | TODO | 迁移依赖 P3/P4。 |
+| P6B | TODO | 完整 accuracy、overlap 和 full fake 仍待完成。 |
+| P6A | TODO | B 后全尺寸 accuracy 及资源仍待完成。 |
+| P7 | TODO | 最终 experience skill 和 archive 待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 4995af1/7736e05 至 1285539 授权和 stop 请求｜**当前前沿：** P3/P4 工作身份及 corrected timing。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | stop query 解决实际 container 结束的资源依赖；native/fake comparator 仅比较本次已有审计。 |
+| D2 细节反复重试 | CLEAR | 只有一次已授权 stop；后续为真实状态查询，没有重复 stop 或模型试错。 |
+| D3 支线问题修补 | CLEAR | GPU 释放和 MoE 首次值差异直接属于 P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | native 8 卡与未结束的 Dense 1 卡有资源冲突；同时推进 CPU 比较准备。 |
+| D5 超范围镀金 | CLEAR | 原生 observer、core 接口、格式、资源和验收范围均未扩展。 |
+| D6 分析空转 | CLEAR | 用户批准后已经发出 stop，保留真实停止证据并准备具体比较。 |
+| D7 路线违背 | CLEAR | 原始 Dense 缩减为首轮诊断来自明确新授权；正式 corrected 三轮要求保持。 |
+
+**文档检查：** S1–S6 未发现当前缺陷；requirements 和 plan 中旧待批准状态已按实际授权更新，历史 entries 保留。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan 合理，无需改动。
+
+**需停止的偏离行为：** 无。
+
+**接下去的路线：**
+1. 核实 Dense containers 全部结束及原 waiters 实际 dependency failure，再提交唯一 native audit。
+2. 用该次 native forward/backward/state 证据与保留 fake audit 核对首次差异，测量受影响计算；不再扩展 observer。
+3. 完成 P3/P4 的 corrected 5%/10% 后进行固定 target 迁移及 B 验证。
+
+## 4. 最值得关注的 3 点
+
+1. stop 请求成功及 stopped-by annotation 尚不能证明 GPU container 结束。
+2. native 尚未提交；8 GPU 总上限和已有首轮原始证据保持。
+3. native identity、完整 timing、migration、overlap、A 和最终 skill 仍未完成。
