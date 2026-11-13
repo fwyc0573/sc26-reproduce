@@ -78,3 +78,9 @@ Command: `/usr/bin/python3 tests/integration/megatron_fidelity/probe_qwen_fixed_
 Python3.10.6 command construction: PASS, exactly nativeTP2 plus fakeTP0/TP1. Python3.9 AST grammar: PASS. Worker runtime will use the already-qualified company interpreter `/opt/conda/envs/megatron_env/bin/python`, Python3.9.18/Torch2.1.2/TE1.3.0+5b90b7f. GPU result, platform terminal state and routing comparisons remain pending. No timings are predicted or measured by this probe; absolute/relative timing errors are not applicable.
 
 Cloud evidence: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fixed_routing_1113a/`.
+
+### First diagnostic execution and rendezvous correction
+
+Job `exp-1113-140114-427555`, launcher76334: nativeTP2 processes exit0 and preserve their inputs/logits/routes; fakeTP0 exits1 before routing at `torch.distributed.init_process_group` because TCPStore cannot bind39477 (address already in use). Native routing identity is not claimed; no native/fake table comparison exists. The worker is on node0401; launcher observes Failed and exits after14:04:02HKT. Exact traceback is retained at `/data/ycfeng/tmp/megatron-routing-fake-business-1113a.log`; collector output `/data/ycfeng/tmp/rca-exp-1113-140114-427555` is being read.
+
+Correction applies only to this isolated single-node harness: each subprocess group uses a distinct worker-local FileStore with explicit physical rank/worldsize. Model config and NCCL operations are unchanged. CPU test deliberately holds MASTER_PORT occupied, then initializes the actual FileStore/Gloo world1 and completes an exact all-reduce: PASS withTorch2.11.0+cu130. This checks port independence, not GPU routing. Python3.9grammar and command construction remain PASS; preparing a fresh1113b output without overwriting1113a evidence.

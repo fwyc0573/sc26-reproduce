@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -58,9 +59,11 @@ def main():
         env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
         for item in commands:
             tag = item["mode"] + ("" if item["tp_rank"] is None else "_rank" + str(item["tp_rank"]))
-            with (output / (tag + ".log")).open("w") as log:
-                result = subprocess.run(item["command"], cwd=output, env=env,
-                                        stdout=log, stderr=subprocess.STDOUT)
+            with tempfile.TemporaryDirectory(prefix="qwen-routing-store-") as directory:
+                env["QWEN_ROUTING_STORE"] = str(Path(directory) / "store")
+                with (output / (tag + ".log")).open("w") as log:
+                    result = subprocess.run(item["command"], cwd=output, env=env,
+                                            stdout=log, stderr=subprocess.STDOUT)
             item["returncode"] = result.returncode
             if result.returncode:
                 report["execution_completed"] = False
@@ -126,7 +129,10 @@ def main():
     set_args(SimpleNamespace(is_scaling_mode=fake, fake_tp=tp, tp_rank=rank, do_trace=False,
                              seed=options.seed, moe_routing_profile="default"))
     torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
-    torch.distributed.init_process_group("nccl")
+    world_size = int(os.environ["WORLD_SIZE"])
+    store = torch.distributed.FileStore(os.environ["QWEN_ROUTING_STORE"], world_size)
+    torch.distributed.init_process_group("nccl", store=store, rank=int(os.environ["RANK"]),
+                                        world_size=world_size)
     parallel_state.initialize_model_parallel(tensor_model_parallel_size=1 if fake else tp)
     model_parallel_cuda_manual_seed(options.seed)
     config = TransformerConfig(
