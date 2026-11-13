@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Added exact received-pipeline and native expert-send evidence, distinguishing peer reconstruction from local output substitution. |
 | 2026-11-13 | Verified logical vocab/sequence/RNG corrections against actual native weights and module layouts. |
 | 2026-11-13 | Extended the elapsed/active lesson with the completed four-rank original repetition and its limits. |
 | 2026-11-13 | Added observed all-zero fake expert values/gradients and limits of functional optimizer success. |
@@ -42,3 +43,18 @@ Evidence: `test_report_2026-11-13_qwen_work_audit.md`, `old_qwen_fake_values_111
 The old fake path used physical TP1 to pad vocabulary, gather an ordinary output projection and select model/expert RNG trackers. For matching logical TP2, native vocabulary49153pads to49408/shard24704, while original fake padded to49280/shard24640 and projected128rather than256rows. Rank7 had25/56different initial parameters. Reusing logical padding/mappings and reseeding custom trackers after rank selection (while preserving default warmup RNG state) restores all111initial parameter identities and every552-call module layout per step for ranks0/7 on H800.
 
 Evidence: commits2054126/4f33185/a297274, jobexp-1113-164832-263216, `old_qwen_output_shape_comparison_1113b.json` and `test_report_2026-11-13_qwen_output_shapes.md`. Scope: old Python3.9/Torch2.1.2/TE1.3 Qwen TP2; native/fake values and timing still differ. The output GEMM row correction does not establish a twofold change in totalF/Btime. Match exact initialized shards and intermediate module inputs/outputs before analyzing compute error; retain value and remote-operand checks afterward.
+
+
+## Validate actual receive operands separately from computed outgoing values
+
+The all-rank Qwen pipeline audit has1920 exact received tensors (960 activations and960 output gradients) across both topologies. Its combined pipeline equality still fails because the same audit includes computed outgoing values, which depend on missing TP/EP payloads. A single aggregate false result does not identify which receive path failed. Compare the actual incoming activation and output-gradient fields separately, then trace the earliest computed boundary that differs.
+
+Evidence: `test_report_2026-11-13_qwen_native_pipeline_replay.md`, jobexp-1113-181146-417877. Scope: both measured old Qwen topologies, all16case/ranks/15steps/8microbatches. This does not qualify remote collectives or optimizer state.
+
+## Derive remote expert sends and keep local computation checked
+
+Actual first native TP1/EP2 dispatch is exactly the sender/expert assembly from retained native inputs/routes; the fake dispatch is exactly the self-only assembly. Missing4064/8192 first-boundary peer rows are therefore a value cause, while self offsets/order are correct. Do not continue changing offsets after this check passes.
+
+Using the existing snapshots, sender-derived forward dispatch/combine and backward combine payloads reproduce all384 native step0 boundaries, including expert-output gradients:1152 exact checks. A separate differentiable CPU graph checks the corresponding full dispatch input gradient. Remote receive replay can retain the existing local self block and fill only the selected peer send block. It must first check the local send shape/dtype/value and input/output splits; a changed local operand is a new discrepancy rather than an invitation to substitute a native result.
+
+Evidence: `qwen_expert_peer_diagnosis_1113d.json`, `qwen_expert_exchanges_1113f.json`, `test_report_2026-11-13_qwen_expert_exchange_assembly.md`, commit2e9e83d. Scope: measured old TP1/EP2 Qwen pair groups and step0 only. Whole-model GPU gradients, DP reductions, optimizer state and compute-duration bias remain unqualified; TP2 needs its own actual operand evidence.

@@ -1,0 +1,384 @@
+{
+  "scope": "Native Nsight reference completeness only; native attribution, fake compute and simulator accuracy remain separate. Step differences versus off are confounded by profiling and node identity.",
+  "job": "exp-1113-191433-477177",
+  "business_sha256": "573c1f5b18c216b8190d150a0eb6f007a07f476cc9c8489ec8c05aa87fc9538d",
+  "receipt_sha256": "641851173f4a71f3f8570aef8cbf1d96804488522e2fbcad54b47879a8adca83",
+  "source_hashes_unchanged": true,
+  "launcher_exit_code": 0,
+  "native_rank_processes": 48,
+  "complete_rank_steps": 720,
+  "measured_rank_steps": 480,
+  "cases": {
+    "expert_replicas": {
+      "median_of_repetition_medians_ms": 786.292030941695,
+      "repetition_median_range_ms": 168.34085853770375,
+      "repetition_median_range_relative": 0.214094575441763,
+      "repetitions": [
+        {
+          "repetition": 0,
+          "distributed_median_ms": 864.3275527283549,
+          "distributed_min_ms": 713.16656190902,
+          "distributed_max_ms": 1112.4530658125877,
+          "ranks": [
+            {
+              "rank": 0,
+              "median_ms": 863.9007424935699,
+              "min_ms": 713.0951015278697,
+              "max_ms": 1111.7186285555363
+            },
+            {
+              "rank": 1,
+              "median_ms": 864.1839814372361,
+              "min_ms": 713.16656190902,
+              "max_ms": 1111.905412748456
+            },
+            {
+              "rank": 2,
+              "median_ms": 863.9429272152483,
+              "min_ms": 712.9770889878273,
+              "max_ms": 1111.6837123408914
+            },
+            {
+              "rank": 3,
+              "median_ms": 864.203053060919,
+              "min_ms": 713.093027472496,
+              "max_ms": 1112.2565511614084
+            },
+            {
+              "rank": 4,
+              "median_ms": 863.9396168291569,
+              "min_ms": 713.1051011383533,
+              "max_ms": 1111.8959225714207
+            },
+            {
+              "rank": 5,
+              "median_ms": 864.1458423808217,
+              "min_ms": 713.1473012268543,
+              "max_ms": 1111.989718861878
+            },
+            {
+              "rank": 6,
+              "median_ms": 863.9102107845247,
+              "min_ms": 713.0451519042253,
+              "max_ms": 1111.7344619706273
+            },
+            {
+              "rank": 7,
+              "median_ms": 864.1974139027297,
+              "min_ms": 713.0287429317832,
+              "max_ms": 1112.4530658125877
+            }
+          ]
+        },
+        {
+          "repetition": 1,
+          "distributed_median_ms": 695.9866941906512,
+          "distributed_min_ms": 644.4477457553148,
+          "distributed_max_ms": 965.8236308023334,
+          "ranks": [
+            {
+              "rank": 0,
+              "median_ms": 695.8104446530342,
+              "min_ms": 644.111692905426,
+              "max_ms": 965.7008182257414
+            },
+            {
+              "rank": 1,
+              "median_ms": 695.8824903704226,
+              "min_ms": 644.0324541181326,
+              "max_ms": 965.4419980943203
+            },
+            {
+              "rank": 2,
+              "median_ms": 695.8335833624005,
+              "min_ms": 643.9720410853624,
+              "max_ms": 965.4034385457635
+            },
+            {
+              "rank": 3,
+              "median_ms": 695.9774657152593,
+              "min_ms": 643.9858470112085,
+              "max_ms": 965.3723584488034
+            },
+            {
+              "rank": 4,
+              "median_ms": 695.8648865111172,
+              "min_ms": 644.4477457553148,
+              "max_ms": 965.8236308023334
+            },
+            {
+              "rank": 5,
+              "median_ms": 695.8854338154197,
+              "min_ms": 644.0136702731252,
+              "max_ms": 965.3627825900912
+            },
+            {
+              "rank": 6,
+              "median_ms": 695.8237560465932,
+              "min_ms": 643.9721984788775,
+              "max_ms": 965.4229125007987
+            },
+            {
+              "rank": 7,
+              "median_ms": 695.9848878905177,
+              "min_ms": 644.0157731994987,
+              "max_ms": 965.3946096077561
+            }
+          ]
+        },
+        {
+          "repetition": 2,
+          "distributed_median_ms": 786.292030941695,
+          "distributed_min_ms": 684.8720358684659,
+          "distributed_max_ms": 1010.3713739663363,
+          "ranks": [
+            {
+              "rank": 0,
+              "median_ms": 785.9359649010003,
+              "min_ms": 684.1534050181508,
+              "max_ms": 1009.7984401509166
+            },
+            {
+              "rank": 1,
+              "median_ms": 786.0289914533496,
+              "min_ms": 684.192911721766,
+              "max_ms": 1010.095807723701
+            },
+            {
+              "rank": 2,
+              "median_ms": 785.9796173870564,
+              "min_ms": 684.3666546046734,
+              "max_ms": 1009.914611466229
+            },
+            {
+              "rank": 3,
+              "median_ms": 785.869874060154,
+              "min_ms": 684.8294837400317,
+              "max_ms": 1010.324090719223
+            },
+            {
+              "rank": 4,
+              "median_ms": 785.953167360276,
+              "min_ms": 684.1358318924904,
+              "max_ms": 1009.8150344565511
+            },
+            {
+              "rank": 5,
+              "median_ms": 786.0860275104642,
+              "min_ms": 684.2094669118524,
+              "max_ms": 1010.1931253448129
+            },
+            {
+              "rank": 6,
+              "median_ms": 786.0539937391877,
+              "min_ms": 684.2329762876034,
+              "max_ms": 1009.9726840853691
+            },
+            {
+              "rank": 7,
+              "median_ms": 785.8667643740773,
+              "min_ms": 684.8720358684659,
+              "max_ms": 1010.3713739663363
+            }
+          ]
+        }
+      ],
+      "difference_vs_off": {
+        "off_step_ms": 340.89406952261925,
+        "nsight_step_ms": 786.292030941695,
+        "absolute_difference_ms": 445.3979614190757,
+        "relative_difference": 1.3065582573577812,
+        "interpretation": "Observed difference; different nodes and profiler mode prevent attributing all of it to the profiler."
+      }
+    },
+    "tensor_parallel": {
+      "median_of_repetition_medians_ms": 1036.380941979587,
+      "repetition_median_range_ms": 142.12557673454285,
+      "repetition_median_range_relative": 0.1371364244339242,
+      "repetitions": [
+        {
+          "repetition": 0,
+          "distributed_median_ms": 1036.380941979587,
+          "distributed_min_ms": 861.1350618302822,
+          "distributed_max_ms": 1205.7209704071283,
+          "ranks": [
+            {
+              "rank": 0,
+              "median_ms": 1036.3145470619202,
+              "min_ms": 860.9971757978201,
+              "max_ms": 1205.5954914540052
+            },
+            {
+              "rank": 1,
+              "median_ms": 1036.3428951241076,
+              "min_ms": 861.1350618302822,
+              "max_ms": 1205.5571619421244
+            },
+            {
+              "rank": 2,
+              "median_ms": 1035.7206813059747,
+              "min_ms": 860.412010923028,
+              "max_ms": 1203.3516569063067
+            },
+            {
+              "rank": 3,
+              "median_ms": 1035.697323270142,
+              "min_ms": 860.4115433990955,
+              "max_ms": 1203.3450938761234
+            },
+            {
+              "rank": 4,
+              "median_ms": 1036.3275376148522,
+              "min_ms": 861.00007686764,
+              "max_ms": 1205.7209704071283
+            },
+            {
+              "rank": 5,
+              "median_ms": 1036.3123379647732,
+              "min_ms": 861.0141165554523,
+              "max_ms": 1205.5825470015407
+            },
+            {
+              "rank": 6,
+              "median_ms": 1035.6987002305686,
+              "min_ms": 860.4227248579264,
+              "max_ms": 1203.5191431641579
+            },
+            {
+              "rank": 7,
+              "median_ms": 1035.8174219727516,
+              "min_ms": 860.3746872395277,
+              "max_ms": 1203.3305056393147
+            }
+          ]
+        },
+        {
+          "repetition": 1,
+          "distributed_median_ms": 1049.561400897801,
+          "distributed_min_ms": 955.3272584453225,
+          "distributed_max_ms": 1168.274436146021,
+          "ranks": [
+            {
+              "rank": 0,
+              "median_ms": 1049.4568715803325,
+              "min_ms": 954.851945862174,
+              "max_ms": 1168.157460168004
+            },
+            {
+              "rank": 1,
+              "median_ms": 1049.4667231105268,
+              "min_ms": 954.8742873594165,
+              "max_ms": 1168.1187143549323
+            },
+            {
+              "rank": 2,
+              "median_ms": 1048.6770942807198,
+              "min_ms": 955.208757892251,
+              "max_ms": 1167.68111102283
+            },
+            {
+              "rank": 3,
+              "median_ms": 1048.6711198464036,
+              "min_ms": 955.1414009183645,
+              "max_ms": 1167.540448717773
+            },
+            {
+              "rank": 4,
+              "median_ms": 1049.5229023508728,
+              "min_ms": 954.9648743122816,
+              "max_ms": 1168.274436146021
+            },
+            {
+              "rank": 5,
+              "median_ms": 1049.5019746012986,
+              "min_ms": 954.8826115205884,
+              "max_ms": 1168.1006671860814
+            },
+            {
+              "rank": 6,
+              "median_ms": 1048.7782610580325,
+              "min_ms": 955.2103765308857,
+              "max_ms": 1167.5462098792195
+            },
+            {
+              "rank": 7,
+              "median_ms": 1048.7301414832473,
+              "min_ms": 955.3272584453225,
+              "max_ms": 1167.543737217784
+            }
+          ]
+        },
+        {
+          "repetition": 2,
+          "distributed_median_ms": 907.4358241632581,
+          "distributed_min_ms": 812.039328739047,
+          "distributed_max_ms": 1105.2941866219044,
+          "ranks": [
+            {
+              "rank": 0,
+              "median_ms": 906.9724343717098,
+              "min_ms": 810.9164703637362,
+              "max_ms": 1105.0009904429317
+            },
+            {
+              "rank": 1,
+              "median_ms": 906.9547923281789,
+              "min_ms": 810.916243121028,
+              "max_ms": 1105.019949376583
+            },
+            {
+              "rank": 2,
+              "median_ms": 906.4683713950217,
+              "min_ms": 811.8810513988137,
+              "max_ms": 1105.292897671461
+            },
+            {
+              "rank": 3,
+              "median_ms": 906.4774885773659,
+              "min_ms": 811.9130954146385,
+              "max_ms": 1105.2929796278477
+            },
+            {
+              "rank": 4,
+              "median_ms": 906.9819073192775,
+              "min_ms": 810.921860858798,
+              "max_ms": 1104.9912543967366
+            },
+            {
+              "rank": 5,
+              "median_ms": 907.0240939036012,
+              "min_ms": 810.9833002090454,
+              "max_ms": 1105.0662910565734
+            },
+            {
+              "rank": 6,
+              "median_ms": 906.5258242189884,
+              "min_ms": 811.8999749422073,
+              "max_ms": 1105.2941866219044
+            },
+            {
+              "rank": 7,
+              "median_ms": 906.5705970861018,
+              "min_ms": 812.039328739047,
+              "max_ms": 1105.2806610241532
+            }
+          ]
+        }
+      ],
+      "difference_vs_off": {
+        "off_step_ms": 429.1643025353551,
+        "nsight_step_ms": 1036.380941979587,
+        "absolute_difference_ms": 607.216639444232,
+        "relative_difference": 1.4148815170716784,
+        "interpretation": "Observed difference; different nodes and profiler mode prevent attributing all of it to the profiler."
+      }
+    }
+  },
+  "qualified": true,
+  "nsight_node": [
+    "gpu-h800-0042.host.platform.shaipower.com"
+  ],
+  "off_node": [
+    "gpu-h800-0080.host.platform.shaipower.com"
+  ]
+}

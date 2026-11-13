@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Rechecked the actual self exchange and receive wrapper on CPU, including changed local operand rejection. |
 | 2026-11-13 | Verified actual first-step forward and backward sends before GPU receive replay. |
 
 ## Purpose and Expected Result
@@ -20,7 +21,7 @@ Local independent differentiable multi-expert graph:
 timeout 60s /data/ycfeng/tmp/megatron-fidelity-cpu-venv/bin/python /data/ycfeng/tmp/megatron-qwen-exchange-autograd-1113f.py
 ```
 
-Host Python3.10.6, PyTorch2.1.0+cu121, CPU float64 graph, two senders/four experts/topk2. Expected independent autograd gradients and all observable exchange boundaries match exactly: PASS, including full dispatch input gradients. This small graph validates the derivative/order reasoning; actual bf16 inputs are verified separately below.
+Host Python3.10.6, PyTorch2.1.0+cu121, CPU float64 graph, two senders/four experts/topk2. Expected independent autograd gradients and all observable exchange boundaries match exactly: PASS, including full dispatch input gradients. The same command now also executes the inspected `_profiled_all_to_all_single` and receive-wrapper function bodies against all four CPU flows: all four exact outputs PASS. Changed local values and changed splits both raise the expected refusal before the exchange ordinal advances: PASS. This verifies the implemented tensor-copy path on CPU; decorators, GPU kernels and whole-model execution remain separate. This small graph validates the derivative/order reasoning; actual bf16 inputs are verified separately below.
 
 CPU worker entry:
 

@@ -63,6 +63,9 @@
 - **completed P3/P4 first-dispatch peer RCA:** `exp-1113-185141-645929` Succeeded/exit0/restart0; owner62571 ended after creator/image/local parent NFS and all four hashes verified. All8 actual full native dispatch assemblies and fake self-only assemblies pass. Missing peer rows4064/8192 at the first MoE boundary; local offsets and order are correct. Remote receive correction, TP and training state remain pending.
 - **completed P3 native off reference prerequisite:** `exp-1113-185812-155245` Succeeded, exit0/restart0, owner11592 ended normally. All six commands and48 native rank processes pass5warmup/10measured/8F/8B/finite successful optimizer:720 complete rank-steps,480 measured. All15 source/input hashes unchanged; source freezes released. Expert-replicas native step median340.894070ms (repetition medians336.192016/371.708831/340.894070ms); tensor-parallel429.164303ms (470.655295/429.164303/424.081235ms). Repetition-median ranges10.418725%/10.852268%; this is observed reference variability, not capture bias or a simulator acceptance pass. Earlier native SIGABRT remains unresolved. Native compute attribution and corrected matching remain P3/P4.
 
+- **completed P4 native EP send assembly prerequisite:** `exp-1113-190931-194197` Succeeded, owner48366 exit0, six unchanged source hashes released. All384 native step0 boundaries match dispatch, combine and expert-output gradients (1152 exact checks), commit2e9e83d. Strict actual fake receive scripts prepared; GPU execution still pending.
+- **completed P3 native Nsight capture prerequisite:** `exp-1113-191433-477177` Succeeded/exit0/restart0 on node0042; owner48184 exited0. All six commands,48 native processes/720 complete rank-steps/480 measured steps pass8F/8B/successful finite optimizer. All15 source/input hashes unchanged; freezes released. Nsight medians786.292031/1036.380942ms versus off340.894070/429.164303ms; different nodes and modes confound attribution. Native compute analysis and EP GPU receive probe are next; timing accuracy remains unqualified.
+
 - **pending — P5b/P6B/P6A/P7:** migrate the fixed target, validate overlap and B full fake workflows, establish A resources and full-model accuracy, then deliver the experience skill and English archive. Final branch consolidation remains required; no source needed by the native job or comparison waiter may change during their execution.
 
 ## Actions and Evidence
@@ -2724,3 +2727,65 @@ P4 actual native exchange assembly milestone,2026-11-13: CPU job `exp-1113-19093
 1. All1152 actual forward/backward assembly checks passed without copying native collective outputs.
 2. Native compute capture advances independently; only one eight-GPU workload may run at once.
 3. Whole-model gradients/state and timing still require execution; CPU success is a prerequisite.
+
+
+P4 remaining native DP observation,2026-11-13: bounded read of existing first-step native audits finds all55/56 initial parameter identities match within each expert-replica pair, but0/55 or0/56 pre-DP gradient identities match; after native synchronization all55/56match. For same-initial dense parameters acrossEP owners,0/43 or0/44pre-DPmatch, then43/44post-DPmatch. Actual source RankGenerator yields denseDP[0,1,2,3]/[4,5,6,7] and expertDP[0,2]/[1,3]/[4,6]/[5,7]. This is observation from existing data, not a gradient-replication fix: do not multiply a local gradient by group size. Actual remote DP operands remain necessary for matched optimizer state. Selected evidence `qwen_native_replica_gradient_identities_1113f.json`; no new native capture or core interface change.
+
+
+P4 receive preflight,2026-11-13: repeated the existing independent CPU autograd command with Python3.10.6/Torch2.1.0+cu121; actual self-mapping and peer-copy function bodies pass all four flows, and changed local values/splits are rejected before ordinal advancement. The actual receive-probe dry-run produces eight ranks with one complete step, existing native pipeline replay, and unchanged scheduler horizon. Selected dry-run `/data/ycfeng/tmp/megatron-qwen-expert-receive-dry-run-1113g.json`. Native Nsight still owns the eight GPUs; no duplicate or EP GPU job submitted.
+
+
+P3 native Nsight prerequisite completed,2026-11-13: consumed existing job, all six completed profiles and all rank-steps verified with reused summarize_ranks. Personal platform and owner Succeeded/exit0;15 native source/input hashes unchanged. Evidence `native_nvtx_reference_qualification_1113g.json`, `test_report_2026-11-13_qwen_native_nsight_reference.md`. Release expired native freeze; next run only the prepared EP probe and existing zero-GPU compute analyzer. Nsight/off differences are observed, node-confounded and not a correction factor.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原 baseline 和独立 worktrees 已保留。 |
+| P2 | PASS | Fixed target、B-before-A、8GPU、5%/10% 已确认。 |
+| P3 | TODO | 完整 native off/Nsight 已核验；compute attribution 和配对比较待完成。 |
+| P4 | TODO | 1152 项 native assembly 和 CPU receive guards 通过；GPU work/state 待验证。 |
+| P5a | PASS | Fixed-target API/runtime mapping 已记录。 |
+| P5b | TODO | 需要完成已证明问题的 correction。 |
+| P6B | TODO | 三轮 accuracy、overlap、full fake 未完成。 |
+| P6A | TODO | Full-model resources/accuracy 在 B 后执行。 |
+| P7 | TODO | Skill/archive/branch consolidation 待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 2e9e83d 至完整 native Nsight 核验｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 复用 summarize_ranks 和已准备的 receive path；未扩展通用工具。 |
+| D2 细节反复重试 | CLEAR | 消费现有 job，未重提；CPU checks 验证已记录的 peer-copy 和 refusal 假设。 |
+| D3 支线问题修补 | CLEAR | Native reference 和 receive guards 直接服务 P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | CPU preflight 在唯一8GPU job 导出时执行；终态后 CPU attribution 与 GPU probe 可并行。 |
+| D5 超范围镀金 | CLEAR | 未改变 simulator interface、格式、阈值或覆盖范围。 |
+| D6 分析空转 | CLEAR | 交付六个完整 profiles 和720个已核验 rank-steps；下一步执行 prepared probe。 |
+| D7 路线违背 | CLEAR | 保留 native off reference、原 Failed 状态和8GPU ceiling。 |
+
+**文档检查：** S5 plan.md/progress.md 保留已结束 job 的冻结状态；已按实际 Succeeded/owner exit0 更新。S1–S4/S6 未发现缺陷。
+**归因：** 无执行偏离；S5 为运行状态过期。
+
+## 3. 纠正建议
+
+**分支：** B：先更新已结束 reader 的状态。
+
+**文档更新（先执行）：**
+1. plan.md reader update 和 progress.md Current State：记录 native Nsight Succeeded、释放15文件 freeze（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. 并行 P3 ‖ P4：现有 zero-GPU native compute analyzer ‖ prepared eight-GPU EP receive probe → 完成标志：完整活动归属，或明确 unknown；exact local sends 和 restored peer receives，或明确首次 residual。
+2. P3/P4：完整匹配 work/state 后运行三轮5% compute/10% step 比较；通过后进入 P5b/P6B，再 P6A/P7。
+
+## 4. 最值得关注的 3 点
+
+1. 完整 native Nsight 和 off references 都已保留；compute attribution 仍未完成。
+2. Nsight/off wall difference 同时受 node 和 profiling mode 影响，不能作为缩放因子。
+3. EP probe 只验证 step0；DP state、TP2、正式三轮和 migration 仍在主线。
