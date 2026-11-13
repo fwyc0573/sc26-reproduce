@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed original EP refusal, released its source freeze, and CPU-verified native auxiliary gradient normalization. |
 | 2026-11-13 | Qualified both unchanged native off cases across three repetitions; released all 15 source freezes and retained observed step spread. |
 | 2026-11-13 | Verified company-image distributed debugger failure propagation; resumed the existing pipeline audit. |
 | 2026-11-13 | Completed16case/rank/CPUstaging verification, integrated nativepipeline replay and submittedGPU/CPU follow-ups. |
@@ -63,7 +64,7 @@
 - **completed P3/P4 first-dispatch peer RCA:** `exp-1113-185141-645929` Succeeded/exit0/restart0; owner62571 ended after creator/image/local parent NFS and all four hashes verified. All8 actual full native dispatch assemblies and fake self-only assemblies pass. Missing peer rows4064/8192 at the first MoE boundary; local offsets and order are correct. Remote receive correction, TP and training state remain pending.
 - **completed P3 native off reference prerequisite:** `exp-1113-185812-155245` Succeeded, exit0/restart0, owner11592 ended normally. All six commands and48 native rank processes pass5warmup/10measured/8F/8B/finite successful optimizer:720 complete rank-steps,480 measured. All15 source/input hashes unchanged; source freezes released. Expert-replicas native step median340.894070ms (repetition medians336.192016/371.708831/340.894070ms); tensor-parallel429.164303ms (470.655295/429.164303/424.081235ms). Repetition-median ranges10.418725%/10.852268%; this is observed reference variability, not capture bias or a simulator acceptance pass. Earlier native SIGABRT remains unresolved. Native compute attribution and corrected matching remain P3/P4.
 
-- **completed P4 native EP send assembly prerequisite:** `exp-1113-190931-194197` Succeeded, owner48366 exit0, six unchanged hashes released;384 boundaries/1152 exact checks, commit2e9e83d. Strict receive probe `exp-1113-193724-980744` is queued with owner75036 and26 files frozen; no assigned worker or GPU result yet. Native auxiliary-scale1/8 versus fake default1 is a recorded CPU-supported backward hypothesis; candidate remains temporary and unapplied.
+- **completed P4 native EP send assembly prerequisite:** `exp-1113-190931-194197` Succeeded, owner48366 exit0, six unchanged hashes released;384 boundaries/1152 exact checks, commit2e9e83d. Original strict receive probe `exp-1113-193724-980744` Failed/exit1/restart0/node0195; owner75036 ended1 and all26 hashes verified unchanged, releasing its freeze. All8 ranks passed160 local/peer exchanges before layer4/microbatch0 backward_combine refusal. Fake auxiliary-scale omission is CPU-proven; native scale correction now passes8 actual function regressions. Its GPU effect remains pending; DP/TP/full state/timing remain unqualified.
 - **completed P3 native Nsight capture prerequisite:** `exp-1113-191433-477177` Succeeded/exit0/restart0 on node0042; owner48184 exited0. All six commands,48 native processes/720 complete rank-steps/480 measured steps pass8F/8B/successful finite optimizer. All15 source/input hashes unchanged; freezes released. Nsight medians786.292031/1036.380942ms versus off340.894070/429.164303ms; different nodes and modes confound attribution. Native compute analysis and EP GPU receive probe are next; timing accuracy remains unqualified.
 
 - **in-progress P3 native compute attribution:** zero-GPU job `exp-1113-193717-443959`, owner68990, Running/node0451; existing analyzer exports all six completed Nsight profiles. Four source/input files frozen. No qualified compute result yet.
@@ -2806,3 +2807,64 @@ P4 scheduling observation at 2026-11-13T11:43:00.726716+00:00: exact EP job/repl
 
 
 P4 candidate preparation while source remains frozen,2026-11-13: drafted `/data/ycfeng/tmp/megatron-qwen-aux-scale-candidate-1113g.patch` without editing the active core file. It reuses the native AutoScaler, optimizer grad_scale_func and actual microbatch count inside the existing forward compute phase; no literal8, post-hoc gradient multiplication, timer scaling or new flag. Python3.9 grammar passes and the active utils.py hash still matches the EP receipt. Apply only after consuming the unchanged GPU probe and releasing its source freeze; actual regression remains pending.
+
+
+P3 first native coverage result,2026-11-13: bounded streaming read of completed expert_replicas repetition0 (1,415,999,060bytes, at most one step object retained) verifies all120 step identities and80 measured samples. All80 have16 unknown kernels plus8 unknown memory activities (24 per step,1920 total); orphan correlations0, unclassified compute0. `qualified_compute=False`, retained in `old_qwen_native_first_compute_coverage_1113g.json`. Source queries bind first kernels to actual cudaLaunchKernel, Torch aten::mul/aten::div and enclosing native `0_wm_mixed_forward_step_-1`; adjacent4-byte H2D copy matches scalar creation. These launches occur after the inner model CMD closes, consistent with native auxiliary-loss normalization. This is an independent observation-coverage issue, not proof of a missing coarse F/B operation or an8x compute-time bias. Full six-profile analyzer continues unmodified/frozen.
+
+
+P3/P4 resume checkpoint,2026-11-13: consumed actual owner75036 exit1 and personal platform Failed/worker exit1, not a queue/preemption failure. All26 source/input hashes unchanged before release. All8 ranks pass160 exchanges then refuse layer4/microbatch0 backward_combine, splits exact; max differences7.62939453125e-06 through4.76837158203125e-07. Earlier prediction names the auxiliary-gradient cause before workload startup. Exact8-query RCA succeeds; retained selected objects/events/query coverage in qwen_expert_receive_first_rca_1113h.json. CPU analyzer owner68990 remains Running/node0451 with4 files frozen; its original coverage remains unqualified.
+
+P4 auxiliary loss correction,2026-11-13: added the native MoEAuxLossAutoScaler call within the existing forward compute phase using actual config.grad_scale_func and get_num_microbatches. Gain: fake auxiliary backward gradients now match native normalization; ordinary main-loss normalization did not cover the independent auxiliary autograd path. No timer scaling, extra flag, arbitrary literal8 or tolerance change. Existing real-call seam regression extended for4/8 microbatches, absent/present scaler and both pipeline output roles. CPU direct pytest collection has the known missing-TE import limitation; actual AST function replay goes red on the original auxiliary gradient then passes all8 configurations after correction. Python3.9 grammar and git diff --check pass. Full company-image import/test and corrected GPU probe remain pending.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline、worktrees 和 source identities 已保留。 |
+| P2 | PASS | Fixed target、B-before-A、8GPU 与5%/10% 已确认。 |
+| P3 | TODO | 完整 native references 已核验；首份 compute coverage 未通过，CPU analyzer 仍运行。 |
+| P4 | TODO | 首次 GPU local backward refusal 已保留；auxiliary-scale CPU correction 通过，GPU effect 待验证。 |
+| P5a | PASS | 固定 target 的 API/runtime mapping 已记录。 |
+| P5b | TODO | 需要完成已证明问题的 correction 与验证。 |
+| P6B | TODO | 三轮 accuracy、overlap、full fake 待完成。 |
+| P6A | TODO | Full-model accuracy 与独立资源在 B 后执行。 |
+| P7 | TODO | Experience skill、archive 和分支 consolidation 待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 3b3c3b5 至首次 EP GPU refusal/CPU correction｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 现有 probe 提供 exact 拒绝点；回归仅覆盖实际 auxiliary 梯度路径。 |
+| D2 细节反复重试 | CLEAR | 启动前已记录 scale 假设；原 GPU 结果和 actual CPU 梯度收窄原因。 |
+| D3 支线问题修补 | CLEAR | Auxiliary scale 与 native attribution 都是匹配 compute 的必要条件。 |
+| D4 可并行任务停滞 | CLEAR | 单个8GPU probe 与0GPU analyzer 同时推进；原 GPU 已结束。 |
+| D5 超范围镀金 | CLEAR | 未改变 core interface、格式、scope 或 tolerances。 |
+| D6 分析空转 | CLEAR | 交付明确首次拒绝、160项 exact checks 和已验证最小 correction。 |
+| D7 路线违背 | CLEAR | 保留 Failed 原结果；CPU 不声称 whole-model/timing PASS。 |
+
+**文档检查：** S5 progress.md Current State 保留已结束 EP 的 queued/freeze 状态，已纠正。S1–S4/S6 未发现缺陷。
+**归因：** 无执行偏离；S5 为运行状态过期。
+
+## 3. 纠正建议
+
+**分支：** B：先更新实际运行状态。
+
+**文档更新（先执行）：**
+1. progress.md Current State 与 plan.md reader update：释放原 EP26文件 freeze；保留 CPU analyzer4文件 freeze（可直接执行，已执行）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. 并行 P4 ‖ P3：复跑 corrected EP exact sends ‖ 消费现有 native analyzer，准备按实际 forward call 补齐 scalar activity 归属 → 完成标志：明确 correction effect、完整 coverage 或首次 residual。
+2. P3/P4：匹配全部 work/state 后正式三轮5% compute/10% step；再 P5b/P6B、P6A/P7。
+
+## 4. 最值得关注的 3 点
+
+1. 原失败有 exact 拒绝点和完整 source freeze 核验；未知残差不能被 peer copy 或 tolerance 隐藏。
+2. Native scalar activities 在 model CMD 之后仍属于实际 forward call；这是独立覆盖问题。
+3. DP/TP/full optimizer、正式比较与 migration 仍未完成。

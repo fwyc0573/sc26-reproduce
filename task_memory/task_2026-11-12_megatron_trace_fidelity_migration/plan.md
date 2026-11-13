@@ -137,3 +137,6 @@ Resource route execution, 2026-11-13: original Dense is Stopped with worker exit
 
 
 P3/P4 reader update,2026-11-13: pipeline, peer query, native GDB and native off owners have ended with verified unchanged files; their source freezes are released. The first-step exchange CPU validation also completed Succeeded with six unchanged source hashes. Native Nsight job `exp-1113-191433-477177` has completed Succeeded with owner exit0 and15 unchanged source/input hashes; its freeze is released. All six profiles and48 processes/720 rank-steps are qualified for complete work. The prepared eight-GPU EP receive probe and zero-GPU native attribution can now run concurrently, retaining total B GPUs≤8. Source branches and native sources remain separate; final consolidation is pending. Scope, acceptance and dependencies are unchanged.
+
+
+P3/P4 reader update,2026-11-13: original EP probe exp-1113-193724-980744 is Failed/worker exit1/owner75036 exit1, all26 hashes verified unchanged and its freeze released. The minimum native auxiliary-scale correction is CPU-verified; its actual GPU effect remains pending. Existing zero-GPU analyzer exp-1113-193717-443959/owner68990 remains Running; preserve its4-file freeze and original unqualified attribution outputs. No scope, resource ceiling, acceptance threshold or fixed-target change.

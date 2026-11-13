@@ -1,0 +1,536 @@
+{
+  "observed_at": "2026-11-13T12:05:28.225530+00:00",
+  "scope": "Original strict EP receive refusal and platform RCA; correction effect remains pending.",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-193724-980744",
+        "uid": "78a14d21-3b21-4f84-a0f2-3c5c4a02750b",
+        "creationTimestamp": "2026-11-13T11:37:25Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-13T11:54:32Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-13T11:54:32Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1113-193724-980744-cfcd2084",
+        "uid": "76136016-2b12-40a5-9def-37c3514f634f",
+        "creationTimestamp": "2026-11-13T11:37:30Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1113-193724-980744",
+            "uid": "78a14d21-3b21-4f84-a0f2-3c5c4a02750b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T11:49:17Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T11:54:17Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T11:54:17Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T11:49:17Z"
+          }
+        ],
+        "hostIP": "10.191.9.19",
+        "podIP": "10.191.9.19",
+        "podIPs": [
+          {
+            "ip": "10.191.9.19"
+          }
+        ],
+        "startTime": "2026-11-13T11:49:17Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-13T11:53:32Z",
+                "finishedAt": "2026-11-13T11:54:17Z",
+                "containerID": "containerd://454742ef32c4ea1f9e6adc372c99a0fb30ad195469da23eb07c5994b2613f34d"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://454742ef32c4ea1f9e6adc372c99a0fb30ad195469da23eb07c5994b2613f34d",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0195.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-13T11:54:31Z"
+      }
+    }
+  },
+  "query_index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-13T11:53:00+00:00",
+      "end": "2026-11-13T11:55:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": true
+      },
+      {
+        "query": "replica-audit",
+        "ok": true
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "events": [
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[] member gap 1, coscheduling: podGroup shai-core/exp-1113-193724-980744-default gets rejected due to Pod exp-1113-193724-980744-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+      "event_time": null,
+      "first_timestamp": "2026-11-13 11:38:44+00:00",
+      "last_timestamp": "2026-11-13 11:47:17+00:00",
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "RJob",
+        "name": "exp-1113-193724-980744",
+        "namespace": "shai-core",
+        "resource_version": "1660734253",
+        "uid": "78a14d21-3b21-4f84-a0f2-3c5c4a02750b"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[] member gap 1, coscheduling: podGroup shai-core/exp-1113-193724-980744-default gets rejected due to Pod exp-1113-193724-980744-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+      "event_time": "2026-11-13 11:38:44.905638+00:00",
+      "first_timestamp": null,
+      "last_timestamp": null,
+      "source": {
+        "component": null,
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": null,
+        "kind": "Pod",
+        "name": "exp-1113-193724-980744-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45773452132",
+        "uid": "2a3237da-5220-4487-a26d-4f59883ea639"
+      }
+    },
+    {
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\" in 4m9.561140546s (4m9.561151266s including waiting)",
+      "event_time": null,
+      "first_timestamp": "2026-11-13 11:53:31+00:00",
+      "last_timestamp": "2026-11-13 11:53:31+00:00",
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0195.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1113-193724-980744-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45773852010",
+        "uid": "2a3237da-5220-4487-a26d-4f59883ea639"
+      }
+    },
+    {
+      "reason": "Created",
+      "message": "Created container default",
+      "event_time": null,
+      "first_timestamp": "2026-11-13 11:53:31+00:00",
+      "last_timestamp": "2026-11-13 11:53:31+00:00",
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0195.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1113-193724-980744-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45773852010",
+        "uid": "2a3237da-5220-4487-a26d-4f59883ea639"
+      }
+    },
+    {
+      "reason": "Started",
+      "message": "Started container default",
+      "event_time": null,
+      "first_timestamp": "2026-11-13 11:53:32+00:00",
+      "last_timestamp": "2026-11-13 11:53:32+00:00",
+      "source": {
+        "component": "kubelet",
+        "host": "gpu-h800-0195.host.platform.shaipower.com"
+      },
+      "involved_object": {
+        "api_version": "v1",
+        "field_path": "spec.containers{default}",
+        "kind": "Pod",
+        "name": "exp-1113-193724-980744-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "45773852010",
+        "uid": "2a3237da-5220-4487-a26d-4f59883ea639"
+      }
+    },
+    {
+      "reason": "FailedScheduling",
+      "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[] member gap 1, coscheduling: podGroup shai-core/exp-1113-193724-980744-default gets rejected due to Pod exp-1113-193724-980744-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+      "event_time": null,
+      "first_timestamp": "2026-11-13 11:38:44+00:00",
+      "last_timestamp": "2026-11-13 11:47:17+00:00",
+      "source": {
+        "component": "rjob-controller",
+        "host": null
+      },
+      "involved_object": {
+        "api_version": "rjob.brainpp.cn/v1alpha1",
+        "field_path": null,
+        "kind": "Replica",
+        "name": "exp-1113-193724-980744-cfcd2084",
+        "namespace": "shai-core",
+        "resource_version": "1660733967",
+        "uid": "76136016-2b12-40a5-9def-37c3514f634f"
+      }
+    }
+  ],
+  "queries": {
+    "rjob-live-events": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.885298+00:00",
+      "finished_at": "2026-11-13T12:02:16.274353+00:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/shai-core/events",
+        "field_selector": "involvedObject.name=exp-1113-193724-980744"
+      }
+    },
+    "replica-live-events": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.886615+00:00",
+      "finished_at": "2026-11-13T12:02:16.349214+00:00",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/namespaces/shai-core/events",
+        "field_selector": "involvedObject.name=exp-1113-193724-980744-cfcd2084"
+      }
+    },
+    "incident-logs": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.887384+00:00",
+      "finished_at": "2026-11-13T12:02:16.982946+00:00",
+      "request": null
+    },
+    "existing-deepscan": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.892683+00:00",
+      "finished_at": "2026-11-13T12:02:17.237604+00:00",
+      "request": null
+    },
+    "replica-historical-events": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.883998+00:00",
+      "finished_at": "2026-11-13T12:02:22.995092+00:00",
+      "request": null
+    },
+    "rjob-historical-events": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.882436+00:00",
+      "finished_at": "2026-11-13T12:02:23.040126+00:00",
+      "request": null
+    },
+    "replica-audit": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.891170+00:00",
+      "finished_at": "2026-11-13T12:02:43.556596+00:00",
+      "request": null
+    },
+    "rjob-audit": {
+      "ok": true,
+      "started_at": "2026-11-13T12:02:15.888638+00:00",
+      "finished_at": "2026-11-13T12:02:43.560605+00:00",
+      "request": null
+    }
+  },
+  "native_probe": {
+    "execution_completed": false,
+    "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-0df0b303-0d68-d809-a2ca-0e75fceaa87e)\nGPU 1: NVIDIA H800 (UUID: GPU-427890fc-209c-3641-1884-40626398feb1)\nGPU 2: NVIDIA H800 (UUID: GPU-8bb9ed2c-d0d9-e15d-1c32-078d0eb4b1bd)\nGPU 3: NVIDIA H800 (UUID: GPU-b36b52e8-f528-892f-d0c2-f4f9cd3de0d0)\nGPU 4: NVIDIA H800 (UUID: GPU-2aa452ad-2797-a52f-d7e7-ec2fd84fd3e5)\nGPU 5: NVIDIA H800 (UUID: GPU-7d515f08-bba9-1778-d8d5-05ac64eb6c37)\nGPU 6: NVIDIA H800 (UUID: GPU-69921c48-9afa-7568-78e8-8e72f2f4a377)\nGPU 7: NVIDIA H800 (UUID: GPU-f3557f6e-eef4-cc5a-1e82-01c0f4ebe991)\n",
+    "checked_exchanges": 160,
+    "ranks": [
+      {
+        "rank": 0,
+        "checked_exchanges": 26,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 568119,
+          "max_absolute_difference": 7.62939453125e-06
+        },
+        "partial_work": [
+          {
+            "forward_count": 2,
+            "backward_count": 1,
+            "moe_boundaries_started": 12
+          }
+        ]
+      },
+      {
+        "rank": 1,
+        "checked_exchanges": 26,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 571382,
+          "max_absolute_difference": 3.814697265625e-06
+        },
+        "partial_work": [
+          {
+            "forward_count": 2,
+            "backward_count": 1,
+            "moe_boundaries_started": 12
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "checked_exchanges": 26,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 558009,
+          "max_absolute_difference": 3.814697265625e-06
+        },
+        "partial_work": [
+          {
+            "forward_count": 2,
+            "backward_count": 1,
+            "moe_boundaries_started": 12
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "checked_exchanges": 26,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 571478,
+          "max_absolute_difference": 1.9073486328125e-06
+        },
+        "partial_work": [
+          {
+            "forward_count": 2,
+            "backward_count": 1,
+            "moe_boundaries_started": 12
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "checked_exchanges": 14,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 634603,
+          "max_absolute_difference": 7.152557373046875e-07
+        },
+        "partial_work": [
+          {
+            "forward_count": 1,
+            "backward_count": 1,
+            "moe_boundaries_started": 6
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "checked_exchanges": 14,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 540149,
+          "max_absolute_difference": 4.76837158203125e-07
+        },
+        "partial_work": [
+          {
+            "forward_count": 1,
+            "backward_count": 1,
+            "moe_boundaries_started": 6
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "checked_exchanges": 14,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 523549,
+          "max_absolute_difference": 7.152557373046875e-07
+        },
+        "partial_work": [
+          {
+            "forward_count": 1,
+            "backward_count": 1,
+            "moe_boundaries_started": 6
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "checked_exchanges": 14,
+        "rejected": {
+          "layer": "0.decoder.layers.4.mlp",
+          "microbatch": 0,
+          "exchange": "backward_combine",
+          "splits_exact": true,
+          "local_input_exact": false,
+          "different_elements": 552866,
+          "max_absolute_difference": 7.152557373046875e-07
+        },
+        "partial_work": [
+          {
+            "forward_count": 1,
+            "backward_count": 1,
+            "moe_boundaries_started": 6
+          }
+        ]
+      }
+    ]
+  },
+  "cause": "Explicit local backward-combine equality failure initiated the workload failure. Missing fake MoE auxiliary microbatch scale is the CPU-proven mechanism and GPU-supported hypothesis; corrected GPU result is pending.",
+  "manual_stop_actor": "UNKNOWN",
+  "manual_stop_reason": "UNKNOWN",
+  "manual_stop_request_time": "UNKNOWN",
+  "limits": "All eight collector queries succeeded. No deeper node investigation is needed to identify the explicit application refusal. Platform cleanup is distinct from the initiating equality failure. Full model/optimizer/timing remain unqualified."
+}

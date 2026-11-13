@@ -6,6 +6,7 @@ from torch.autograd.variable import Variable
 from megatron.training import get_num_microbatches
 from megatron.training.utils import unwrap_model
 from megatron.core.utils import get_attr_wrapped_model
+from megatron.core.transformer.moe.moe_utils import MoEAuxLossAutoScaler
 # from easy_timer import CUDATimer  
 from megatron.profiler.cmd import CMD, current_cmd_var
 
@@ -479,6 +480,13 @@ def sim_forward_step(rank_id, model, model_type, args, parallel_state, config, t
 
         with cmd.phase_range("compute"):
             output_tensor = unwrapped_model(tokens, position_ids, attention_mask, labels=labels)
+            if hasattr(config, "num_moe_experts") and config.num_moe_experts is not None:
+                loss_scale = (
+                    config.grad_scale_func(torch.tensor(1.0, device=output_tensor.device))
+                    if config.grad_scale_func is not None
+                    else torch.tensor(1.0)
+                )
+                MoEAuxLossAutoScaler.set_loss_scale(loss_scale / get_num_microbatches())
 
         # torch.cuda.synchronize()
         # print(f"Rank {rank_id} after fwd: {torch.cuda.memory_allocated() / 1024**2:.2f} MB")
