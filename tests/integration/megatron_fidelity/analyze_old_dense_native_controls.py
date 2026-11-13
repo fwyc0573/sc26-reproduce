@@ -13,7 +13,7 @@ from analyze_nsys_launches import analyze, summarize
 
 PHASE_OPERATIONS = {
     "forward": {"get_batch", "forward_step", "loss_func"},
-    "backward": {"backward_step", "dp_allreduce", "ep_allreduce"},
+    "backward": {"backward_step", "dp_allreduce", "ep_allreduce", "tp_allreduce", "finalize_model_grads"},
     "optimizer": {"optimizer_step"},
 }
 

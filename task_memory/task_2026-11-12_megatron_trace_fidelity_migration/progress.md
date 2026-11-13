@@ -3118,3 +3118,8 @@ P4 observation preflight correction,2026-11-13: actual finally path records unqu
 1. Missing CUDA_DEVICE_MAX_CONNECTIONS是launcher缺陷；原启动失败没有任何gradient结果。
 2. TP finalization确实遗漏flatten/copy及TP通信；scalar-only重算不能通过TP coverage。
 3. Same-operand2.98e-08 variability仍不足以解释完整模型3.81e-06残差；equality未放宽。
+
+
+P4 actual first backward boundary,2026-11-13: exp-1113-205030-751199 Failed/exit1/restart0/owner24679exit1 after the unchanged strict layer4 refusal. Complete rank0/layer5/microbatch0 observation qualifies:7 forward tensors and4 preceding gradients exact; only input_gradient differs845elements/max1.49e-08/relativeL2 0.0002202. Next layer4 send differs34993/max3.81e-06;26 exchanges accepted. Prediction narrowed first cause to local MoE backward; later amplification remains unverified. All7hashes unchanged/released. SixRCAqueries succeed; two45second audit timeouts retain unavailable coverage. No equality or core backward change. Test report and selected tensors retained; no fresh nvidia-smi artifact for this job.
+
+P3 original six-profile analyzer complete,2026-11-13: owner68990exit0,platformSucceeded/container0/restart0/current local NFS/company image/personalcreator and4hashes verified; freeze released before analyzer edits. All6profiles/720rank-steps/480measured complete,orphans0, allunqualified. Per repetition EPunknown1920, TPunknown4520. Original outputs preserved. Applied nativeforward scalar and realfinalization call attribution with explicitCMDpriority and no fabricatedUID. ExactTPfixture3activities:compute0.004896ms,comm1.023678ms. Original12PASS/4FAIL; candidate16PASS; appliedproduction/comparison38PASS0.23s. FullsixSQLite reanalysis pending.

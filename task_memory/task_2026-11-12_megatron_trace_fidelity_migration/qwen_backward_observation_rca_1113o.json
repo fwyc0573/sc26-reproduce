@@ -1,0 +1,95 @@
+{
+  "job": "exp-1113-205030-751199",
+  "initiating_cause": "Actual strict local-send refusal at layer4 after retaining the complete layer5 backward boundary.",
+  "worker_phase": "Failed",
+  "worker_exit": 1,
+  "restart_count": 0,
+  "cleanup": "Local owner later raised and stopped after the worker business failure.",
+  "audit_limit": "Both exact all-operation audit queries timed out after45seconds; stop actor/reason/request time remain UNKNOWN.",
+  "queries": [
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-13T12:53:57.772001+00:00",
+      "finished_at": "2026-11-13T12:53:59.341426+00:00"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-11-13T12:53:57.767828+00:00",
+      "finished_at": "2026-11-13T12:53:59.440039+00:00"
+    },
+    {
+      "query": "replica-audit",
+      "ok": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=45.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "replicas",
+          "resourceName": "exp-1113-205030-751199-cfcd2084",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 45.0,
+        "scope": "/shai/shai-core"
+      },
+      "started_at": "2026-11-13T12:53:57.770547+00:00",
+      "finished_at": "2026-11-13T12:54:43.954397+00:00"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-13T12:53:57.764567+00:00",
+      "finished_at": "2026-11-13T12:54:09.303063+00:00"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-13T12:53:57.767213+00:00",
+      "finished_at": "2026-11-13T12:53:58.251726+00:00"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false,
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=45.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "rjobs",
+          "resourceName": "exp-1113-205030-751199",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 45.0,
+        "scope": "/shai/shai-core"
+      },
+      "started_at": "2026-11-13T12:53:57.769259+00:00",
+      "finished_at": "2026-11-13T12:54:43.916212+00:00"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-13T12:53:57.763009+00:00",
+      "finished_at": "2026-11-13T12:54:09.284285+00:00"
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-13T12:53:57.765824+00:00",
+      "finished_at": "2026-11-13T12:53:58.145185+00:00"
+    }
+  ]
+}

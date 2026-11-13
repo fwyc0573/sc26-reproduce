@@ -5,6 +5,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 import importlib.util
 import json
+import re
 from pathlib import Path
 import sqlite3
 import sys
@@ -39,6 +40,9 @@ def summarize(activities):
 def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
     ranges = []
     engine_ranges = []
+    forward_calls = []
+    native_calls = []
+    native_collectives = []
     steps = []
     columns = {row[1] for row in conn.execute("PRAGMA table_info(NVTX_EVENTS)")}
     text_column = "COALESCE(n.text,s.value)" if "textId" in columns else "n.text"
@@ -52,6 +56,12 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         row = {"start": start, "end": end, "tid": tid, "text": text}
         if text.startswith(step_prefix + "|"):
             steps.append(row)
+        if re.fullmatch(r"\d+_(?:wm|sd)_mixed_forward_step_-?\d+", text):
+            forward_calls.append(row)
+        if re.fullmatch(r"\d+_finalize_model_grads_func", text):
+            native_calls.append(dict(row, fields={"op": "finalize_model_grads", "native_call": text}))
+        if re.fullmatch(r"(?:c10d::allreduce_|nccl:all_reduce)(?:,.*)?", text):
+            native_collectives.append(row)
         if text.startswith("autograd::engine::evaluate_function: "):
             engine_ranges.append(row)
         if text.startswith("scaling_replay_io|"):
@@ -59,6 +69,25 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         fields = breakdown.parse_cmd_nvtx_label(text, cmd_prefix)
         if fields is not None:
             ranges.append(dict(row, fields=fields))
+    for call in native_calls:
+        ranges.append(call)
+        ranges.append(dict(call, fields=dict(call["fields"], phase="compute")))
+        for collective in native_collectives:
+            if (collective["tid"] == call["tid"] and call["start"] <= collective["start"]
+                    and collective["end"] <= call["end"]):
+                ranges.append(dict(collective, fields=dict(call["fields"], phase="comm")))
+    forward_commands = defaultdict(list)
+    for row in ranges:
+        if row["fields"].get("op") == "forward_step" and "phase" not in row["fields"]:
+            forward_commands[row["tid"]].append(row)
+    for call in forward_calls:
+        commands = [row for row in forward_commands[call["tid"]]
+                    if call["start"] <= row["start"] and row["end"] <= call["end"]]
+        command_ids = {row["fields"].get("cmd_uid") for row in commands}
+        if len(command_ids) == 1 and None not in command_ids:
+            fields = commands[0]["fields"]
+            ranges.append(dict(call, fields=dict(fields)))
+            ranges.append(dict(call, fields=dict(fields, phase="compute")))
     nodes = [row for row in ranges if "autograd_node" in row["fields"]
              and "phase" not in row["fields"]]
     nodes_by_thread = defaultdict(list)
@@ -147,6 +176,8 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             parents = [r for r in enclosing if "phase" not in r["fields"]]
             parent = min(parents, key=lambda r: r["end"] - r["start"]) if parents else None
             phases = [r for r in enclosing if r["fields"].get("phase") in ("compute", "comm", "replay_io")]
+            explicit_phases = [r for r in phases if "native_call" not in r["fields"]]
+            phases = explicit_phases or phases
             phase = min(phases, key=lambda r: r["end"] - r["start"]) if phases else None
             kind = phase["fields"]["phase"] if phase else None
             identity = phase if phase is not None and kind != "replay_io" else parent
@@ -159,6 +190,8 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
                 "cmd_uid": identity["fields"].get("cmd_uid") if identity else None,
                 "outlives_cmd": bool(parent and end > parent["end"]),
             }
+            if identity and "native_call" in identity["fields"]:
+                record["native_call"] = identity["fields"]["native_call"]
             if activity == "kernel":
                 record["kernel_id"] = activity_id
             activities.append(record)

@@ -1,0 +1,376 @@
+{
+  "observed_at": "2026-11-13T12:54:12.331538+00:00",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_backward_observation_1113o/expert_replicas_rank0",
+  "job": "exp-1113-205030-751199",
+  "observed_moe_gradients.json": {
+    "scope": "Actual backward-boundary observation; strict replay still refuses mismatched local sends.",
+    "rank": 0,
+    "layer": "0.decoder.layers.5.mlp",
+    "microbatch": 0,
+    "observed_boundary_count": 1,
+    "qualified_observation": true,
+    "comparisons": {
+      "input": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 511.9959501799552,
+        "expected_norm": 511.9959501799552,
+        "relative_l2_error": 0.0
+      },
+      "routing_indices": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 557.3033285384181,
+        "expected_norm": 557.3033285384181,
+        "relative_l2_error": 0.0
+      },
+      "tokens_per_expert": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 575.9878470940164,
+        "expected_norm": 575.9878470940164,
+        "relative_l2_error": 0.0
+      },
+      "routing_scores": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 8.536607590108114,
+        "expected_norm": 8.536607590108114,
+        "relative_l2_error": 0.0
+      },
+      "dispatched_input": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 1010.9068240720079,
+        "expected_norm": 1010.9068240720079,
+        "relative_l2_error": 0.0
+      },
+      "expert_output": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 21.50068849377163,
+        "expected_norm": 21.50068849377163,
+        "relative_l2_error": 0.0
+      },
+      "output": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 5.852671407186279,
+        "expected_norm": 5.852671407186279,
+        "relative_l2_error": 0.0
+      },
+      "output_gradient": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 0.030428102197648018,
+        "expected_norm": 0.030428102197648018,
+        "relative_l2_error": 0.0
+      },
+      "expert_output_gradient": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 0.015120886842646404,
+        "expected_norm": 0.015120886842646404,
+        "relative_l2_error": 0.0
+      },
+      "dispatched_input_gradient": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 0.0004785947910252669,
+        "expected_norm": 0.0004785947910252669,
+        "relative_l2_error": 0.0
+      },
+      "routing_scores_gradient": {
+        "exact": true,
+        "different_elements": 0,
+        "max_absolute_difference": 0.0,
+        "actual_norm": 0.001983162302919978,
+        "expected_norm": 0.001983162302919978,
+        "relative_l2_error": 0.0
+      },
+      "input_gradient": {
+        "exact": false,
+        "different_elements": 845,
+        "max_absolute_difference": 1.4901161193847656e-08,
+        "actual_norm": 0.0005471500605753998,
+        "expected_norm": 0.0005471501347354642,
+        "relative_l2_error": 0.0002202006731357202
+      }
+    },
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2",
+    "replay_error": {
+      "type": "ValueError",
+      "message": "Fake local expert send differs from native; remote replay refused: {'layer': '0.decoder.layers.4.mlp', 'microbatch': 0, 'exchange': 'backward_combine', 'splits_exact': True, 'local_input_exact': False, 'different_elements': 34993, 'max_absolute_difference': 3.814697265625e-06}"
+    },
+    "missing_native_gradients": []
+  },
+  "expert_receive_replay.json": {
+    "scope": "Strict remote expert receive diagnostic; DP reductions and timing remain separate.",
+    "completed": false,
+    "exchanges": [
+      {
+        "layer": "0.decoder.layers.0.mlp",
+        "microbatch": 0,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.0.mlp",
+        "microbatch": 0,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.1.mlp",
+        "microbatch": 0,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.1.mlp",
+        "microbatch": 0,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.2.mlp",
+        "microbatch": 0,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.2.mlp",
+        "microbatch": 0,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.3.mlp",
+        "microbatch": 0,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.3.mlp",
+        "microbatch": 0,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.4.mlp",
+        "microbatch": 0,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.4.mlp",
+        "microbatch": 0,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.5.mlp",
+        "microbatch": 0,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.5.mlp",
+        "microbatch": 0,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.0.mlp",
+        "microbatch": 1,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.0.mlp",
+        "microbatch": 1,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.1.mlp",
+        "microbatch": 1,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.1.mlp",
+        "microbatch": 1,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.2.mlp",
+        "microbatch": 1,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.2.mlp",
+        "microbatch": 1,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.3.mlp",
+        "microbatch": 1,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.3.mlp",
+        "microbatch": 1,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.4.mlp",
+        "microbatch": 1,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.4.mlp",
+        "microbatch": 1,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.5.mlp",
+        "microbatch": 1,
+        "exchange": "forward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.5.mlp",
+        "microbatch": 1,
+        "exchange": "forward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      },
+      {
+        "layer": "0.decoder.layers.5.mlp",
+        "microbatch": 0,
+        "exchange": "backward_combine",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 495
+      },
+      {
+        "layer": "0.decoder.layers.5.mlp",
+        "microbatch": 0,
+        "exchange": "backward_dispatch",
+        "splits_exact": true,
+        "local_input_exact": true,
+        "receive_exact": true,
+        "peer_rows": 521
+      }
+    ],
+    "rejected": {
+      "layer": "0.decoder.layers.4.mlp",
+      "microbatch": 0,
+      "exchange": "backward_combine",
+      "splits_exact": true,
+      "local_input_exact": false,
+      "different_elements": 34993,
+      "max_absolute_difference": 3.814697265625e-06
+    },
+    "native_audit_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit",
+    "cpu_ready": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_exchanges_1113f.json",
+    "cpu_ready_sha256": "6842630fb3f91d9f57194fcd58c234be86dfb86fe36c0fbd972fb03b5c65b729",
+    "rank": 0,
+    "members": [
+      0,
+      1
+    ]
+  },
+  "gradient_tensor_bytes": 10288882
+}

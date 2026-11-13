@@ -15,9 +15,9 @@ spec.loader.exec_module(oracle)
 fixture = root / "tests/integration/megatron_fidelity/fixtures/async_launch_projection.json"
 
 
-def connection():
+def connection(projection=fixture):
     conn = sqlite3.connect(":memory:")
-    tables = json.loads(fixture.read_text())["tables"]
+    tables = json.loads(projection.read_text())["tables"]
     for name, table in tables.items():
         conn.execute('CREATE TABLE "' + name + '" (' + ','.join('"' + col + '"' for col in table["columns"]) + ')')
         conn.executemany('INSERT INTO "' + name + '" VALUES (' + ','.join('?' for _ in table["columns"]) + ')', table["rows"])
@@ -175,3 +175,84 @@ def test_empty_communication_scope_retains_actual_launch_boundary():
     assert scope["start"] == start + 1
     assert scope["end"] == start + 11
     assert scope["fields"]["phase"] == "comm"
+
+
+def native_qwen_forward_connection():
+    return connection(root / "tests/integration/megatron_fidelity/fixtures/native_qwen_forward_scalar_activities.json")
+
+
+def test_native_forward_call_owns_scalar_work_after_model_cmd():
+    with native_qwen_forward_connection() as conn:
+        report = oracle.analyze(conn, "dense_native_sample")
+    step = report["steps"][0]
+    assert report["qualified"]
+    assert len(step["activities"]) == 5
+    assert not step["unknown_activities"]
+    assert sum(row["kind"] == "comm" for row in step["activities"]) == 1
+    assert step["communication"]["active_ms"] == 0.317279
+    assert step["compute"]["active_ms"] == 0.00912
+    for activity in step["activities"]:
+        if activity["kind"] == "compute":
+            assert activity["op"] == "forward_step"
+            assert activity["cmd_uid"] == "cmd-d42ecadb7cfa"
+
+
+def test_native_forward_call_with_multiple_command_uids_stays_unqualified():
+    with native_qwen_forward_connection() as conn:
+        row = conn.execute("SELECT start,end,globalTid,text FROM NVTX_EVENTS WHERE text LIKE 'cmd_trace|%' AND text NOT LIKE '%phase=%' AND text LIKE '%op=forward_step|%'").fetchone()
+        conn.execute("INSERT INTO NVTX_EVENTS VALUES (?,?,?,?)", (*row[:3], row[3].replace("cmd-d42ecadb7cfa", "ambiguous-second-command")))
+        report = oracle.analyze(conn, "dense_native_sample")
+    assert not report["qualified"]
+    assert len(report["steps"][0]["unknown_activities"]) == 3
+
+
+TP_FINALIZATION = root / "tests/integration/megatron_fidelity/fixtures/native_qwen_tp_finalization_activities.json"
+
+
+def test_native_finalization_owns_local_work_and_real_collective_without_cmd_uid():
+    with connection(TP_FINALIZATION) as conn:
+        report = oracle.analyze(conn, "dense_native_sample")
+    assert report["qualified"]
+    step = report["steps"][0]
+    assert len(step["activities"]) == 3
+    assert step["compute"]["active_ms"] == 0.004896
+    assert step["communication"]["active_ms"] == 1.023678
+    assert sum(row["kind"] == "comm" for row in step["activities"]) == 1
+    for row in step["activities"]:
+        assert row["op"] == "finalize_model_grads"
+        assert row["cmd_uid"] is None
+        assert row["native_call"] == "2_finalize_model_grads_func"
+
+
+def test_native_finalization_classification_uses_launch_scope_not_kernel_name():
+    with connection(TP_FINALIZATION) as conn:
+        conn.execute("UPDATE StringIds SET value='local_kernel' WHERE id=(SELECT demangledName FROM CUPTI_ACTIVITY_KIND_KERNEL WHERE rowid=625927)")
+        conn.execute("UPDATE StringIds SET value='nccl_misleading_name' WHERE id=(SELECT demangledName FROM CUPTI_ACTIVITY_KIND_KERNEL WHERE rowid=625925)")
+        report = oracle.analyze(conn, "dense_native_sample")
+    assert report["qualified"]
+    assert report["steps"][0]["communication"]["active_ms"] == 1.023678
+    assert report["steps"][0]["compute"]["active_ms"] == 0.004896
+
+
+def test_missing_native_finalization_scope_does_not_claim_its_activities():
+    with connection(TP_FINALIZATION) as conn:
+        conn.execute("DELETE FROM NVTX_EVENTS WHERE text='2_finalize_model_grads_func'")
+        report = oracle.analyze(conn, "dense_native_sample")
+    assert not report["qualified"]
+    assert len(report["steps"][0]["unknown_activities"]) == 3
+
+
+def test_explicit_cmd_phase_keeps_identity_inside_native_finalization():
+    with connection(TP_FINALIZATION) as conn:
+        label = "cmd_trace|rank=2|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=actual-dp-command"
+        conn.executemany("INSERT INTO NVTX_EVENTS(start,end,globalTid,text) VALUES (?,?,?,?)", [
+            (23372436222, 23372474909, 281647178065944, label),
+            (23372436222, 23372474909, 281647178065944, label + "|phase=compute"),
+        ])
+        report = oracle.analyze(conn, "dense_native_sample")
+    assert report["qualified"]
+    rows = {row["activity_id"]: row for row in report["steps"][0]["activities"]}
+    assert rows[625925]["cmd_uid"] == "actual-dp-command"
+    assert rows[625925]["op"] == "dp_allreduce"
+    assert rows[625927]["cmd_uid"] is None
+    assert rows[54709]["cmd_uid"] is None

@@ -1,0 +1,219 @@
+{
+  "source": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_nvtx_controls_1113f/tensor_parallel_repetition0_nvtx.sqlite",
+  "scope": "Exact native TP finalization launch rows and their enclosing NVTX ranges; no invented CMD identity.",
+  "tables": {
+    "NVTX_EVENTS": {
+      "columns": [
+        "rowid",
+        "start",
+        "end",
+        "globalTid",
+        "text",
+        "textId"
+      ],
+      "rows": [
+        [
+          2665562,
+          22343010404,
+          23378436150,
+          281647178065944,
+          "iteration:5",
+          null
+        ],
+        [
+          2665569,
+          22343033013,
+          23378431082,
+          281647178065944,
+          "dense_native_sample|rank=2|sample=5",
+          null
+        ],
+        [
+          2665610,
+          22343453168,
+          23373594816,
+          281647178065944,
+          "fwd_bwd_func",
+          null
+        ],
+        [
+          3254095,
+          23358144070,
+          23373509010,
+          281647178065944,
+          "2_finalize_model_grads_func",
+          null
+        ],
+        [
+          3255237,
+          23372365276,
+          23372480757,
+          281647178065944,
+          "aten::flatten_dense_tensors, seq = 22144, op_id = 316975",
+          null
+        ],
+        [
+          3255270,
+          23372436222,
+          23372474909,
+          281647178065944,
+          "aten::cat, seq = 22144, op_id = 317006",
+          null
+        ],
+        [
+          3255301,
+          23372500547,
+          23372592550,
+          281647178065944,
+          "c10d::allreduce_, seq = 22144, op_id = 317007",
+          null
+        ],
+        [
+          3255302,
+          23372507041,
+          23372590127,
+          281647178065944,
+          "record_param_comms, op_id = 317008",
+          null
+        ],
+        [
+          3255303,
+          23372521733,
+          23372584980,
+          281647178065944,
+          "nccl:all_reduce, op_id = 317009",
+          null
+        ],
+        [
+          3255306,
+          23372530801,
+          23372564237,
+          281647178065944,
+          null,
+          60
+        ],
+        [
+          3255568,
+          23372856854,
+          23372887956,
+          281647178065944,
+          "aten::copy_, seq = 22144, op_id = 317132",
+          null
+        ]
+      ]
+    },
+    "CUPTI_ACTIVITY_KIND_RUNTIME": {
+      "columns": [
+        "start",
+        "globalTid",
+        "correlationId",
+        "nameId"
+      ],
+      "rows": [
+        [
+          23372458547,
+          281647178065944,
+          1905697,
+          132
+        ],
+        [
+          23372548205,
+          281647178065944,
+          1905718,
+          123
+        ],
+        [
+          23372864633,
+          281647178065944,
+          1905756,
+          158
+        ]
+      ]
+    },
+    "CUPTI_ACTIVITY_KIND_KERNEL": {
+      "columns": [
+        "rowid",
+        "start",
+        "end",
+        "streamId",
+        "globalPid",
+        "correlationId",
+        "demangledName"
+      ],
+      "rows": [
+        [
+          625925,
+          23372470445,
+          23372473965,
+          7,
+          281647178055680,
+          1905697,
+          529
+        ],
+        [
+          625927,
+          23372558766,
+          23373582444,
+          24,
+          281647178055680,
+          1905718,
+          530
+        ]
+      ]
+    },
+    "CUPTI_ACTIVITY_KIND_MEMCPY": {
+      "columns": [
+        "rowid",
+        "start",
+        "end",
+        "streamId",
+        "globalPid",
+        "correlationId",
+        "bytes"
+      ],
+      "rows": [
+        [
+          54709,
+          23373583596,
+          23373584972,
+          7,
+          281647178055680,
+          1905756,
+          4096
+        ]
+      ]
+    },
+    "StringIds": {
+      "columns": [
+        "id",
+        "value"
+      ],
+      "rows": [
+        [
+          60,
+          "ncclGroupEnd"
+        ],
+        [
+          123,
+          "cudaLaunchKernelExC_v11060"
+        ],
+        [
+          132,
+          "cudaLaunchKernel_v7000"
+        ],
+        [
+          158,
+          "cudaMemcpyAsync_v3020"
+        ],
+        [
+          529,
+          "void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<float, unsigned int, (int)1, (int)128, (int)1>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)"
+        ],
+        [
+          530,
+          "ncclKernel_AllReduce_TREE_LL_Sum_float(ncclDevComm *, unsigned long, ncclWork *)"
+        ]
+      ]
+    }
+  }
+}
