@@ -1,4 +1,4 @@
-"""Export completed native controls and retain launch-based compute qualification."""
+"""Export recorded native controls and qualify every distributed rank and step."""
 
 import argparse
 import json
@@ -18,7 +18,7 @@ PHASE_OPERATIONS = {
 }
 
 
-def summarize_steps(analysis, warmup_steps, measured_steps):
+def summarize_steps(analysis, warmup_steps, measured_steps, world_size):
     """Preserve every step and refuse to qualify incomplete launch attribution."""
     results = []
     for step in analysis["steps"]:
@@ -41,13 +41,13 @@ def summarize_steps(analysis, warmup_steps, measured_steps):
             "unclassified_compute_examples": unclassified_compute[:8],
             "qualified": step["qualified"] and not unclassified_compute,
         })
-    expected = {(rank, ordinal) for rank in range(4)
+    expected = {(rank, ordinal) for rank in range(world_size)
                 for ordinal in range(warmup_steps + measured_steps)}
     identities = [(step["rank"], step["ordinal"]) for step in results]
     complete = len(identities) == len(set(identities)) and set(identities) == expected
     qualified = complete and all(step["qualified"] for step in results if step["measured"])
     ranks = []
-    for rank in range(4):
+    for rank in range(world_size):
         samples = sorted((step for step in results if step["rank"] == rank and step["measured"]),
                          key=lambda step: step["ordinal"])
         ranks.append({"rank": rank, "samples": samples,
@@ -60,6 +60,35 @@ def summarize_steps(analysis, warmup_steps, measured_steps):
             "scope": "Native launch attribution only; unknown work prevents compute acceptance."}
 
 
+def export_commands(native, cloud):
+    """Use completed runner records to identify each required native profile."""
+    if not native.get("execution_completed") or native["repetitions"] != 3:
+        raise ValueError("Native controls must complete the accepted three repetitions before analysis")
+    cases = set(native["cases"]) if "cases" in native else {None}
+    profiles = [item for item in native["commands"] if item["mode"] == "nvtx"]
+    expected = {(case, repetition) for case in cases for repetition in range(native["repetitions"])}
+    identities = [(item.get("case"), item["repetition"]) for item in profiles]
+    if len(identities) != len(expected) or set(identities) != expected:
+        raise ValueError("Native profiles have missing, duplicate or unexpected case/repetition identities")
+    commands = []
+    for item in profiles:
+        if item.get("returncode") != 0 or not item["results"]["qualified_work"]:
+            raise ValueError("Native profile capture did not complete qualified work")
+        argv = item["command"]
+        world_size = int(argv[argv.index("--nproc-per-node") + 1])
+        if "world_size" in item and item["world_size"] != world_size:
+            raise ValueError("Native profile world size differs from its actual launcher")
+        tag = item["tag"]
+        command = {"tag": tag, "repetition": item["repetition"], "world_size": world_size,
+                   "command": ["nsys", "export", "--type=sqlite",
+                               "--output=" + str(cloud / (tag + ".sqlite")),
+                               str(cloud / (tag + ".nsys-rep"))]}
+        if "case" in item:
+            command["case"] = item["case"]
+        commands.append(command)
+    return commands
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cloud-directory", type=Path, required=True)
@@ -68,17 +97,11 @@ def main():
     options = parser.parse_args()
     cloud = options.cloud_directory.resolve()
     cloud.relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    commands = []
-    for repetition in range(3):
-        tag = f"repetition{repetition}_nvtx"
-        commands.append({"tag": tag, "command": ["nsys", "export", "--type=sqlite",
-            "--output=" + str(cloud / (tag + ".sqlite")), str(cloud / (tag + ".nsys-rep"))]})
+    native = json.loads((cloud / "native_controls.json").read_text())
+    commands = export_commands(native, cloud)
     if options.dry_run:
         print(json.dumps({"commands": commands}, indent=2))
         return 0
-    native = json.loads((cloud / "native_controls.json").read_text())
-    if not native.get("execution_completed") or native["repetitions"] != 3:
-        raise ValueError("Native controls must complete the accepted three repetitions before analysis")
     report = {"scope": "Native Nsight attribution; matched fake and simulator accuracy remain pending.",
               "source": str(Path(__file__).resolve()), "python": sys.version,
               "native_controls": str(cloud / "native_controls.json"), "commands": commands,
@@ -96,15 +119,19 @@ def main():
         raw = cloud / (tag + "_launches.json")
         with raw.open("x") as output:
             json.dump(analysis, output)
-        summary = summarize_steps(analysis, native["warmup_steps"], native["measured_steps"])
-        report["repetitions"].append(dict(summary, tag=tag, sqlite=str(database), launches=str(raw)))
+        summary = summarize_steps(analysis, native["warmup_steps"], native["measured_steps"],
+                                  item["world_size"])
+        summary.update({key: item[key] for key in ("tag", "repetition", "world_size")})
+        if "case" in item:
+            summary["case"] = item["case"]
+        report["repetitions"].append(dict(summary, sqlite=str(database), launches=str(raw)))
     report["execution_completed"] = True
     report["qualified_compute"] = all(row["qualified_compute"] for row in report["repetitions"])
     for path in (cloud / "native_compute.json", options.local_report):
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x") as output:
             output.write(json.dumps(report, indent=2) + "\n")
-    print("DENSE_NATIVE_COMPUTE_ANALYSIS_COMPLETED", "qualified=" + str(report["qualified_compute"]), flush=True)
+    print("NATIVE_COMPUTE_ANALYSIS_COMPLETED", "qualified=" + str(report["qualified_compute"]), flush=True)
     return 0
 
 

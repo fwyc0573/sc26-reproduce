@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded native placement on node0320 and verified the separate eight-rank timing analysis prerequisite. |
 | 2026-11-13 | Prepared retained native/fake comparison and activated the explicitly approved Dense-stop continuation. |
 | 2026-11-13 | Added microbatch-specific native backward tensors after observing all-zero fake expert work;11CPUchecksPASS. |
 | 2026-11-13 | Added actual native MoE tensors to the existing replay-directory capture and verified CPU hooks and command construction. |
@@ -103,3 +104,10 @@ Dry-run session38135 and Python3.9 AST pass:0GPU/8CPU/32GB, the same company ima
 Latest platform checkpoint at2026-11-13 15:57:28HKT: nativeRJob remainsStarting; replicaPodScheduled=False/Unschedulable, assigned0. The scheduler returns `coscheduling prefilter resource gap: map[] member gap 1`. No node or worker GPU has yet been observed. Preserve this exact queued job and its live launcher; do not duplicate submission or treat queued work as a native validation result. The later CPU comparison has a real dependency on complete native artifacts.
 
 Local source check confirms all seven native workload SHA256 identities unchanged. Native launcherPID1272673/session26293 and comparison waiterPID1321954/session37080 remain alive. HEAD38c89d7 contains the verified stop route; native source identity remains its captured853c036 code/hashes. Completed GPU values, final audit files, comparison outputs and numerical timing acceptance remain unavailable at this checkpoint.
+
+
+## Resumed native placement and analysis prerequisite
+
+Personal API command `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-platform-1113b.py` at2026-11-13 16:12:20HKT observes the same exact job, UID, creator and local NFS source. PodScheduled=True, node0320; container state remains waiting/ContainerCreating, imageID empty, restart0. Evidence `old_qwen_native_platform_1113c.json`. Placement is observed; actual worker GPU, native tensors, business completion and terminal success are still pending. Both existing launcher PIDs remain alive.
+
+Independent CPU timing preflight corrected the existing analyzer's four-rank/fixed-Dense-filename assumptions for the required two eight-rank cases. Exact four-rank summaries remain unchanged,43affectedCPUchecks and actual Qwen12command dry-run pass. Evidence `test_report_2026-11-13_native_compute_manifest.md`. This is not a native observer extension and all seven active native/comparator source identities remain unchanged. No second GPU job or timing measurement was submitted.

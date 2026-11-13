@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Corrected completed worktree-merge roles and recorded the two-case eight-rank native analysis prerequisite. |
 | 2026-11-13 | Activated the user-approved original Dense stop and native Qwen continuation route while preserving partial baseline status and full corrected acceptance. |
 | 2026-11-13 | Prepared native MoE tensor evidence within the existing work-identity audit and resource sequence. |
 | 2026-11-13 | Isolated the measured TE sequence-parallel correction while the Dense baseline and Qwen audit retain their sources. |
@@ -40,11 +41,11 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 
 ## Dependencies
 
-Completed integration,2026-11-13: originalQwenauditda56655andverifiedTE/RoPE5f85df2arenowconsolidatedontrace-fidelity-replay-timing;merged64CPUchecksPASS3.27s. Denseprimarysource5664818remainsfrozenwithitsoriginalcaptureandsimulationlaunchers. FinalbranchconsolidationwaitsforDensecapturecompletion.
+Completed integration, 2026-11-13: the Qwen audit and verified TE/RoPE correction are consolidated on `trace-fidelity-replay-timing`; their merged CPU checks passed. The original Dense source `5664818` is preserved on `trace-fidelity-megatron-upgrade`, and its job/owners have ended after the approved stop. Its first repetition and later partial artifacts remain diagnosis evidence.
 
-P4 TE sequence-parallel role: `trace-fidelity-te-sequence-parallel` starts at406a82c and owns the demonstrated TE internal gather/reduce-scatter work mismatch. The stopped Dense baseline remains on the primary branch with its original source preserved; the current two-case eight-rank native Qwen audit runs from `trace-fidelity-replay-timing`, whose recorded workload sources remain frozen. Merge this correction and its task records into the replay branch after its audit finishes, and consolidate both into the final branch after Dense stops reading source. This is the existing P3/P4 cause/correction loop, without changing core interfaces, trace formats, resources or acceptance.
+P4 TE sequence-parallel worktree role: `trace-fidelity-te-sequence-parallel` preserves the demonstrated TE internal gather/reduce-scatter correction, which is already merged with its task records into the replay branch. The current two-case eight-rank native Qwen audit reads the replay branch's frozen workload sources. Preserve that source and the comparator until their active readers finish; no further correction merge from the TE worktree is pending.
 
-P4 replay-timing worktree role: implement and verify exclusion of explicitly marked experiment replay in `trace-fidelity-replay-timing`. The stopped original matrix remains in `trace-fidelity-megatron-upgrade` as partial evidence. The isolated timer regression and CPU controls can complete now; merging code and task records into the final branch waits until the baseline capture subprocesses finish reading their frozen source. Full-model correction validation, normal launch-gap diagnosis and P5b remain pending under the dependencies below.
+P4 replay-timing worktree role: `trace-fidelity-replay-timing` contains the verified exclusion of explicitly marked experiment replay and the combined Qwen corrections. The stopped original matrix remains in `trace-fidelity-megatron-upgrade` as partial evidence. The current branch also owns the CPU analysis prerequisite for both eight-rank Qwen timing cases: reuse native launch attribution and coarse F/B/optimizer summaries with recorded case/rank/repetition identities. This analyzer does not alter the running native auditor. Final branch consolidation remains required after the current readers finish. Full-matrix corrected validation, ordinary launch-gap diagnosis and P5b remain pending under the dependencies below.
 
 ```text
 P1 -> P2 -> {P3, P5a}

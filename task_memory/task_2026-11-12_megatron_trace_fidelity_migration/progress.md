@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Corrected stale Current State after approved Dense stop/native submission and identified the eight-rank analysis prerequisite. |
 | 2026-11-13 | Recorded approved Dense-stop/native-continuation authority and resumed exact platform control. |
 | 2026-11-13 | Verified all-rank original first-repetition compute and prepared, but did not activate, a baseline-stop/native route. |
 | 2026-11-13 | Verified all-zero fake expert values/gradients and prepared matching native backward tensors;11CPUchecksPASS. |
@@ -40,10 +41,11 @@
 ## Current State
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
-- **completed isolated P4 corrections:** TE/RoPE layout regression and fixed-generator routing correction are integrated on `trace-fidelity-replay-timing`. Corrected routing job `exp-1113-141302-877189` matches every native/fake weight, input, local logit, score, index and expert count; node0401, Succeeded, exit0/restart0. Corrected full-step audit `exp-1113-141302-026097` passes rank0/rank7 each15 steps and10 measured trace steps; expert rows996/1052 and expected TE metadata match. Node0240, Succeeded, exit0/restart0. Both source hashes and personal local NFS identity match. These results qualify the demonstrated capability/workload corrections, not full native model values or timing. The existing corrected audit now confirms all1440dispatched expert inputs/outputs and360expert gradients match zero despite nonzero MoE inputs; native value and timing impact remain pending.
-- **in-progress — P3 Dense:** `exp-1113-093713-924416` remains Running on0301. At15:17HKT, overall capture progress is17/48 and exports8/24. The diagnosed first repetition accounts for16captures/8exports, all successful and individually work-qualified. Original source5664818 and launchers63909/22631 remain unchanged. New zero-GPU analyzer `exp-1113-150117-988112` Succeeded on0221,exit0/restart0; all80GPU samples qualified and all32per-rank total/F/B/optimizer active comparisons differ by at most0.287120750%. Original unprofiled CMD totals59.24–74.24seconds retain replay contamination; all160measured fake wall samples total3.387453672hours. Selected evidence `old_dense_original_repetition0_1113a.json`; formal three-repetition acceptance and simulator comparison remain unfinished. Proposed stopping of remaining polluted baseline repetitions is pending explicit approval; the stop tool only performed a dry-run. The current task still owns one GPU.
-- **waiting — P3 native Qwen work:** conditional launcher40574 waits for the Dense job and both corrected Qwen jobs to have successful terminal receipts, then independently verifies that all containers ended before submitting eightH800/64CPU/256GB. It is alive but has submitted no native job. Its existing native replay directory now also retains per-step MoE tensors; 11CPUhook/snapshot checks and native preflight pass, including matching backward tensors; GPU collection remains pending. Do not duplicate this launcher or allocate another task GPU job across its eventual eight-GPU ownership. Receipt: `old_qwen_native_work_continuation_1113a.json`; script/log under `/data/ycfeng/tmp/megatron-qwen-native-work-continuation-1113a.*`.
-- **pending — P5b/P6B/P6A/P7:** complete native/fake work and timing, target migration, overlap, B full fake, A resources/accuracy, migration skill and English archive. Final branch consolidation waits for Dense to release its source.
+- **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
+- **retained — P3 original Dense diagnosis:** `exp-1113-093713-924416` is Stopped under explicit user approval. Its worker exited at 15:42:57 HKT, replica finished at 15:47:53 HKT and RJob finished at 15:47:56 HKT on 2026-11-13. Retained coverage is 18 captures / 8 exports; only repetition0 is complete (16 captures / 8 exports). All 80 measured GPU samples qualify and all 32 per-rank total/F/B/optimizer active comparisons differ by at most 0.287120750%. Original CMD totals retain 59–74 seconds of experiment replay; the first repetition's measured wall samples total 3.387453672 hours. Original source `5664818` is preserved. Original Dense/simulator/native owners ended with truthful dependency failures. This is partial original diagnosis, not formal corrected acceptance.
+- **starting — P3 native Qwen work:** `exp-1113-155151-483041` was submitted at 15:51:51 HKT on 2026-11-13 for eight H800 / 64 CPU / 256 GB in codesign. At 16:12:20 HKT it is Starting, PodScheduled=True on node0320, with ContainerCreating and no running worker evidence. Exact creator and current-host NFS source match. Owner PID1272673/session26293 and zero-GPU comparison waiter PID1321954/session37080 are alive. The native owner's seven source hashes and the comparator hash remain frozen. No native business report or comparison output exists yet. Preserve this queued job; no duplicate submission or new GPU probe.
+- **pending — P3/P4 completion:** use the queued job's actual native forward/backward/state evidence to locate the first fake value difference and measure its timing effect. Complete corrected 5-warmup/10-measured/3-repetition, per-case/rank 5% compute and 10% step acceptance. During queuing, CPU preflight found that the existing native Nsight analyzer assumes four ranks and three Dense filenames; extend only this analysis path to the accepted two eight-rank Qwen cases, using the existing runtime manifest.
+- **pending — P5b/P6B/P6A/P7:** migrate the fixed target, validate overlap and B full fake workflows, establish A resources and full-model accuracy, then deliver the experience skill and English archive. Final branch consolidation remains required; no source needed by the native job or comparison waiter may change during their execution.
 
 ## Actions and Evidence
 
@@ -2062,3 +2064,65 @@ P3/P4 approved route executed, 2026-11-13: exact Dense workerExitCode=-1 at15:42
 
 
 P3/P4 current-state handoff, 2026-11-13 15:57:28HKT: exactnativejobexp-1113-155151-483041Starting;replicaPodScheduledFalse/Unschedulable, assigned0, coscheduling membergap1. This is a platform scheduling prerequisite, not a failed workload. Keepnative launcherPID1272673/session26293 alive; comparisonwaiterPID1321954/session37080 waitsfor exactnativeSucceeded then submits0GPU. Sevenworkloadsourcehashes853c036 remainunchanged; currentbranchHEAD38c89d7. OldDenseandoldwaitershaveended; original18captures/8exportsandcompletefirstrepetitionarepreserved. Onlyrequired22MBfakefitdependencyisuntracked;keepit. No pending approval for this B resource route. Unfinished: native work collection, first value/state mismatch andtimingimpact, corrected3repetition5%/10%,fixedtargetmigration,overlap,Bfullfake,Aresources/accuracy,andexperience skill/archive. Nextactions:1.monitoronlytheexistingnativejobandcollectworker/source/GPU/business/terminalproof;2.consumeitsactualauditswiththeprepared0GPUcomparisonandlocatefirstdifference;3.correctmeasuredcausesandcompleteP3/P4beforeP5b/B/A/P7. Clusterplacementmustchangebeforedependentnativeworkcanprogress;do not reopenobserver or stop investigations.
+
+
+P3 resumption, 2026-11-13 16:08 HKT: actual personal API still shows native exp-1113-155151-483041 Starting/Unschedulable/assigned0. Seven frozen workload hashes and comparator SHA256 match; no native output/comparison receipt exists and both launchers remain alive. Corrected stale Current State (S5) which still described the pre-approval route. Independent timing preflight inspected analyze_old_dense_native_controls.py: summarize_steps expects ranks0–3 and main exports only repetition0–2_nvtx, whereas the approved Qwen runner writes two case-prefixed sets of eight ranks. Hypothesis: this hardcoding rejects a complete eight-rank profile and could qualify a profile missing ranks4–7; replacing fixed rank/file assumptions with exact completed native manifest inputs must preserve Dense results and reject missing/duplicate/unqualified Qwen samples. This CPU analysis prerequisite changes no running workload, comparator, core interface, GPU allocation or acceptance threshold. Stop after actual manifest/4-and-8-rank regression checks pass; then consume native evidence.
+
+
+P3 native analysis prerequisite, 2026-11-13 16:11 HKT: direct old-function execution rejects a complete eight-rank profile but qualifies its ranks0–3 subset. Implemented only exact native manifest filenames/cases/repetitions and actual launcher world size in the existing analyzer; preserved phase sets and independent all-step active union. CPU regression16fail0.34s ->43pass0.40s; full original/current four-rank summary exact, actual retained Dense3export commands exact, actual Qwen builder12commands/6profiles/8ranks/8microbatches/5+10/3/traceoff/syncnone PASS. Python3.9AST/diff and seven frozen native/comparator hashes PASS. Evidence native_compute_manifest_cpu_1113a.json and test_report_2026-11-13_native_compute_manifest.md. No GPU submission or additional observer; stop analyzer extension after this verified prerequisite. Latest personal platform observation16:10:33HKT shows native PodScheduled=True onnode0320, ContainerCreating, no actual GPU/business result. Updated stale completed-merge/source-reader roles in plan; native numerical diagnosis remains the next mainline work.
+
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline 和隔离 worktrees 已保存。 |
+| P2 | PASS | 固定 target、8GPU、5%/10%、B先A 和 stop/native 接续授权保持。 |
+| P3 | TODO | 原始 Dense 首轮诊断完成；native 已调度 node0320，真实 Qwen 值和计时待完成。 |
+| P4 | TODO | Replay/TE/routing 修正已验证；完整 corrected 三轮未验收。 |
+| P5a | PASS | 固定 target API/runtime compatibility 完成。 |
+| P5b | TODO | 依赖 P3/P4 的实际结论。 |
+| P6B | TODO | 完整 accuracy、overlap 和 full fake 待完成。 |
+| P6A | TODO | B 后全模型 accuracy 和资源待完成。 |
+| P7 | TODO | Experience skill 和最终 archive 待实证。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 42e4be9 至 native 调度及八-rank analysis 验证｜**当前前沿：** P3/P4 实际 MoE 值与 corrected timing。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 现有 analyzer 的4rank/3filename限制阻塞所需 Qwen8rank timing；16项故障检查、43项受影响检查和实际命令验证后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 对明确 hardcoding 假设一次 red/green；无重复 GPU submit 或模型参数试错。 |
+| D3 支线问题修补 | CLEAR | 全部 ranks 的真实 compute 覆盖直接属于 P3/P4 和5%验收。 |
+| D4 可并行任务停滞 | CLEAR | 唯一 native 请求占8GPU总规格；CPU分析在启动等待期间完成，值比较等待真实产物。 |
+| D5 超范围镀金 | CLEAR | 复用既有 analyzer/phase集合，未增加core接口、格式、observer或阈值。 |
+| D6 分析空转 | CLEAR | 产出可执行八-rank分析和缺失rank拒绝证据，native 已分配node0320。 |
+| D7 路线违背 | CLEAR | 保持所有native/comparator hashes、唯一job、原始部分证据、固定target和B先A。 |
+
+**文档检查：** S5 progress Current State 仍称旧Dense Running/native未提交；plan worktree roles仍称已merged的TE纠正待merge。已按实际stop、提交和Git ancestry修正。S1–S4/S6未发现当前缺陷。
+**归因：** 无执行偏离；两处是 S5 过期状态，已修正。
+
+## 3. 纠正建议
+
+**分支：** B：记录存在过期状态，先更新再继续。
+
+**文档更新（先执行）：**
+1. progress.md Current State：记录旧DenseStopped、native已调度及现有source readers（可直接执行，已完成）。
+2. plan.md worktree roles：记录TE已merged和当前native/comparator的实际冻结依赖（可直接执行，已完成）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3 native：核验实际H800、完整16case/rank与15steps的forward/backward/state证据及终态。
+2. P3/P4比较：完成已有0GPU比较，定位首次值差异和timing影响；不再扩展observer/analyzer。
+3. Corrected三轮5%/10%后，进入固定target迁移及B验证。
+
+## 4. 最值得关注的 3 点
+
+1. native已调度但16:12仍ContainerCreating；没有业务或数值通过证据。
+2. 八-rank analyzer现在拒绝缺失rank，Dense4rank汇总保持exact；这仅是CPU分析能力验证。
+3. 完整timing、migration、overlap、Bfullfake、A与最终skill仍未完成。

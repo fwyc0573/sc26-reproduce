@@ -1,0 +1,75 @@
+{
+  "observed_at": "2026-11-13T08:12:20.552026+00:00",
+  "name": "exp-1113-155151-483041",
+  "uid": "10abe837-b1eb-4c94-a980-c10244b2cf97",
+  "phase": "Starting",
+  "creator": "i-fengyicheng",
+  "charged_group": "codesign",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing"
+  },
+  "replicas": [
+    {
+      "name": "exp-1113-155151-483041-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T08:06:41Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T08:06:41Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [default]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T08:06:41Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [default]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-13T08:06:41Z"
+          }
+        ],
+        "hostIP": "10.191.0.30",
+        "podIP": "10.191.0.30",
+        "podIPs": [
+          {
+            "ip": "10.191.0.30"
+          }
+        ],
+        "startTime": "2026-11-13T08:06:41Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "waiting": {
+                "reason": "ContainerCreating"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "imageID": "",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Starting",
+        "nodeName": "gpu-h800-0320.host.platform.shaipower.com"
+      }
+    }
+  ]
+}

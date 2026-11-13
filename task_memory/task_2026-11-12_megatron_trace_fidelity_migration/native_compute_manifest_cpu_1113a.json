@@ -1,0 +1,109 @@
+{
+  "observed_at": "2026-11-13T08:10:55.692532+00:00",
+  "scope": "CPU analysis and actual command-construction regression only; no native Qwen result or timing acceptance.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "original_complete_8_rank_qualified": false,
+  "original_only_ranks0_to3_qualified": true,
+  "corrected_complete_8_rank_qualified": true,
+  "corrected_only_ranks0_to3_when_world8_qualified": false,
+  "dense_summary_exactly_preserved": true,
+  "retained_dense_manifest": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_controls_1112a.json",
+  "retained_dense_manifest_sha256": "d719135be0144a055875a9f954e13d52b391fc995c5c421e26dda8d17ec1eafc",
+  "retained_dense_exports": [
+    {
+      "tag": "repetition0_nvtx",
+      "repetition": 0,
+      "world_size": 4,
+      "command": [
+        "nsys",
+        "export",
+        "--type=sqlite",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition0_nvtx.sqlite",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition0_nvtx.nsys-rep"
+      ]
+    },
+    {
+      "tag": "repetition1_nvtx",
+      "repetition": 1,
+      "world_size": 4,
+      "command": [
+        "nsys",
+        "export",
+        "--type=sqlite",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition1_nvtx.sqlite",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition1_nvtx.nsys-rep"
+      ]
+    },
+    {
+      "tag": "repetition2_nvtx",
+      "repetition": 2,
+      "world_size": 4,
+      "command": [
+        "nsys",
+        "export",
+        "--type=sqlite",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition2_nvtx.sqlite",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition2_nvtx.nsys-rep"
+      ]
+    }
+  ],
+  "qwen_dry_run_command": [
+    "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/tests/integration/megatron_fidelity/run_old_qwen_native_controls.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_controls_1113a",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-replay-timing/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_controls_1113a.json",
+    "--cases",
+    "expert_replicas",
+    "tensor_parallel",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10",
+    "--repetitions",
+    "3",
+    "--dry-run"
+  ],
+  "qwen_command_count": 12,
+  "qwen_profiles": [
+    {
+      "tag": "expert_replicas_repetition0_nvtx",
+      "case": "expert_replicas",
+      "world_size": 8,
+      "microbatches": 8
+    },
+    {
+      "tag": "expert_replicas_repetition1_nvtx",
+      "case": "expert_replicas",
+      "world_size": 8,
+      "microbatches": 8
+    },
+    {
+      "tag": "expert_replicas_repetition2_nvtx",
+      "case": "expert_replicas",
+      "world_size": 8,
+      "microbatches": 8
+    },
+    {
+      "tag": "tensor_parallel_repetition0_nvtx",
+      "case": "tensor_parallel",
+      "world_size": 8,
+      "microbatches": 8
+    },
+    {
+      "tag": "tensor_parallel_repetition1_nvtx",
+      "case": "tensor_parallel",
+      "world_size": 8,
+      "microbatches": 8
+    },
+    {
+      "tag": "tensor_parallel_repetition2_nvtx",
+      "case": "tensor_parallel",
+      "world_size": 8,
+      "microbatches": 8
+    }
+  ]
+}
