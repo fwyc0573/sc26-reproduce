@@ -66,7 +66,7 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with10/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
+Latest checkpoint, 2026-11-14: the paragraphs below retain historical evidence; current active owners are Dense65086, deferred native76600 and Dense analysis87199. Dense is Running with11/72 successful commands and276 unchanged source hashes. Native owner waits without a job name or GPU allocation. Complete TP2 embedding, native capture CPU/runtime and strict parallel replay CPU/runtime gates PASS, while full TP2 GPU replay/state/default/timing remain pending.
 
 - **completed — P1/P2/P5a:** baseline, accepted scope, eight-GPU ceiling, numerical criteria and pinned-target compatibility map are recorded.
 - **completed isolated P4 corrections:** replay timing, TE/RoPE and fixed-generator routing corrections are integrated on `trace-fidelity-replay-timing`. Corrected Qwen routing and the two fake ranks completed on H800. Their exact row counts and local layouts pass, but every observed dispatched input, expert/output value and expert gradient is zero; native values and timing impact remain unqualified.
@@ -4617,3 +4617,5 @@ P4 call-site adapter CPU step completed,2026-11-14:57checksPASS5.23s,including11
 1. Output-projection aliases与TE安装时机已由实际方法测试覆盖。
 2. 新adapter的input-view mutation已修正；native算术与完整GPU state仍待验证。
 3. 原有Dense和两个waiters继续运行，没有额外GPU占用。
+
+P4 company CPU adapter prerequisite started,2026-11-14: exp-1114-015218-166448/owner47070,0GPU/8CPU/64GB,node0381; creator/image/localNFS and15sourcehashesverified,Starting. Keepthese15filesunchangeduntilreaderends. Densecontinueswith11/72successfulcommands; its276hashesandnativewaiter'sfiveCPU-qualifiedfilesremainunchanged. Newcodeiscommitted1176a9d. Repositoryskillreference adds onlyCPU-verified alias/view experience,frontmatter/referencesPASS; nofinalskillclaim. No newGPUallocation.

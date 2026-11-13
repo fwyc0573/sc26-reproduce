@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-11-13T17:52:18.130332+00:00",
+  "scope": "CPU company-runtime prerequisites for strict TP2 collective replay; no GPU allocation or timing acceptance.",
+  "gpu": 0,
+  "cpu": 8,
+  "mem_gb": 64,
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114e.py"
+  ],
+  "source_commit": "1176a9d8c63ebfb4139d39778095018c5985f5fb",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-parallel-mapping-image-preflight-1114e.py": "11ab7b7443d8cba7ab6626e42debef8211f92480b151fefe3362bbc704d392f7",
+    "/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114e.py": "df55af8fcbf03124028bce986b07bf73c27b952ffbec2bfc4b9d5e94b2beaad2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_parallel_collective_capture.py": "b65e71b32adca668079ec66314eb4a175122fdd79bf64b52bd6e8eaa6b8d99c7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/parallel_collective_replay.py": "f9b67773099fba965cd21fea87b4d9f5cdf7bd075e42ad6f84b7bf014d60cc94",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "471adb42ff6f57febb0afda67700ad60e8ad8a4305bd6051f6ae84e9d10d4f0d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_parallel_inputs.py": "7e5d4193f0321cbb40d2a4789419190ef0361e945ee430cf6232c8f5160f2811",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_parallel_replay.py": "20ce6faebac5e5f4fdb94dda3848fb3392dc1ce059ba65a80bbc07f1681ef579",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_parallel_mapping_replay.py": "c0bb3f0441a4cd44b1d5344f2eff4870a3f4425d8e1fe48defdc707486ad6f43",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/mappings.py": "84a3819e287d531c7191630a296bd55fcfde8cff534c6a2711e263aee5522e51",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/layers.py": "bc94ce30f2dac09acb39d17412d4cf33604aa1dc3552b05241bdc0a851ce5fda",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/utils.py": "36029f81e6f0689b127ef9cca153a0e603d1bbf84dcf0edec8d6d1365d3e4914",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/transformer/custom_layers/transformer_engine.py": "5ddf6dd28942569715f3ca4a01a38f408be8ccd93b81a9caed36229a38261a5f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/comm_utils/interception_comm.py": "282e3a3955eef3ef206cfebe9aabb1b3e0d571bbecacd9baf35582dbbb51b5c6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/cmd.py": "c56175b813da400be03c1505f6ad6903ab57e2f95ec12b28ac66ceb198c7574c"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "measurement_isolation": {
+    "excluded_measurement_node": "gpu-h800-0346.host.platform.shaipower.com",
+    "measurement_job": "exp-1113-233310-179776"
+  },
+  "task_gpu_commitment_before_submission": 1,
+  "task_gpu_commitment_after_submission": 1,
+  "envs": {
+    "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+    "MC_DISABLE_METACACHE": "1"
+  },
+  "prediction": "Eleven new mapping/autograd checks and eight actual imported-runtime results must pass; this does not qualify GPU model state or timing.",
+  "freeze_released": false,
+  "name": "exp-1114-015218-166448",
+  "phase": "parallel_replay_cpu_preflight_running"
+}

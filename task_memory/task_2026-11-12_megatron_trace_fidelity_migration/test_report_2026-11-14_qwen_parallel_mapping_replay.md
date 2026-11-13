@@ -39,10 +39,14 @@ Dry-run: `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-dry-run-1114e.jso
 bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114e.py --dry-run
 ```
 
-SDK dry-run: **PASS**,0GPU/8CPU/64GB/codesign, pinned company image and local parent NFS; Dense node0346 is excluded. The worker runs the11new checks, then imports the actual Megatron modules and reconstructs all four primitives for each of the two logical ranks on CPU. Physical group accessors are replaced because this prerequisite allocates no GPUs; the actual mapping/profiler functions remain in use. Business, owner/container terminal state and source release are pending.
+SDK dry-run: **PASS**,0GPU/8CPU/64GB/codesign, pinned company image and local parent NFS; Dense node0346 is excluded. The worker runs the11new checks, then imports the actual Megatron modules and reconstructs all four primitives for each of the two logical ranks on CPU. Physical group accessors are replaced because this prerequisite allocates no GPUs; the actual mapping/profiler functions remain in use. Submitted through the local personal Python backend as `exp-1114-015218-166448`, owner47070, source1176a9d,15frozenfiles. At the latest personal API query it isStarting onnode0381, different fromDense0346. Creator, pinned image, local NFS and all15hashes match. Business, owner/container terminal state and source release are pending. Receipt: `qwen_parallel_mapping_preflight_submission_1114e.json`; selected live evidence: `qwen_parallel_mapping_preflight_live_1114e.json`; launcher log: `/data/ycfeng/tmp/megatron-parallel-mapping-preflight-launch-1114e.log`.
 
 ## Preserved work and limits
 
-Dense `exp-1113-233310-179776` remains Running with10/72commands completed, all completed return codes0. Owners65086,76600,87199remain active. Dense276source hashes and the five original native-capture CPU-qualified files remain unchanged; no new GPU job is submitted. The native resource waiter has no job name and the Dense analysis waiter has jobs=[] at this checkpoint.
+Dense `exp-1113-233310-179776` remains Running with11/72commands completed, all completed return codes0. Owners65086,76600,87199remain active. Dense276source hashes and the five original native-capture CPU-qualified files remain unchanged; no new GPU job is submitted. The native resource waiter has no job name and the Dense analysis waiter has jobs=[] at this checkpoint.
 
 Next: consume this company CPU prerequisite; then consume the existing native TP2 capture after Dense resource release, qualify actual operands including four-rank model-parallel scalars, and connect the adapter to complete fake step/state execution. No full TP2,5%/10% acceptance, migration, B/A or final skill completion is claimed.
+
+## Experience draft check
+
+The existing repository skill reference now records the verified CPU function-binding and input-view findings with this report as evidence. `skill-creator/scripts/quick_validate.py skills/megatron-capture-migration` and every local Markdown reference target pass. No global installation or final migration-skill completion is claimed.
