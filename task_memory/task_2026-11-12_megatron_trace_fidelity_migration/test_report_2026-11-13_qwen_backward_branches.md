@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Verified the H800 branch results, terminal identity and nine source/input hashes. |
 | 2026-11-13 | Recorded the hypotheses, actual CPU preflight and prepared one-H800 local branch probe. |
 
 The first complete backward observation has exact native/fake forward values and exact output/expert/dispatched/routing-score gradients, but layer5 input_gradient differs845elements by at most1.49e-08. The next layer4 strict send still refuses34993elements/max3.81e-06. The earlier same-operand permutation probe found default-mode variation and deterministic-mode repeat equality. This experiment tests the first local backward source; it does not rerun the full strict model or alter any equality.
@@ -25,4 +26,24 @@ CPU Python3.10.6/Torch2.1.0+cu121: actual production permute is loaded through A
 
 The locally installed Torch2.1.0 API documentation requires CUBLAS_WORKSPACE_CONFIG=:4096:8 or :16:8 for deterministic CUDA BLAS operations. Both GPU modes use the same explicit :4096:8 setting, and the forward score comparison checks equality against native values. The old native run did not record this workspace setting, so an algorithm difference versus that native run remains a verification limit even when the new local modes repeat exactly.
 
-Actual GPU command, source/input hashes, image, local NFS and terminal verification will be retained in qwen_backward_branches_submission_1113r.json. GPU result is pending; no complete-model state or compute/step acceptance is claimed.
+Actual GPU `exp-1113-211533-581415` completed on H800 node0240, UUID GPU-8db1f922-e759-103b-ce15-62c62104a2a3, Python3.9.18/Torch2.1.2/CUDA12.1. Router initial weight hash matches native (`1dcf82c8322b1ffd188bb830169f17abc7edf9b019acea5a636c4b3461240ea6`); all retained local operands match; routing scores are exact in both modes. Native loss scale1.0/microbatches8 gives aux-loss backward scale0.125.
+
+| Quantity | Default20repeats | Deterministic20repeats |
+| --- | --- | --- |
+| Expert gradient versus first repeat |19nonexact, max2.9802322387695312e-08, up to9837elements | All exact |
+| Router gradient versus first repeat | All exact | All exact |
+| Combined input gradient versus first repeat |19nonexact, max1.1920928955078125e-07, up to8145elements | All exact |
+| Common-input gradient versus independently computed branch sum | All20nonexact | All20exact |
+| First result versus retained native input gradient |2613elements, max1.1920928955078125e-07, relativeL2 0.0007024503713106579 |863elements, max1.4901161193847656e-08, relativeL2 0.00021529381611903734 |
+| First result versus retained fake input gradient |2102elements, max1.1920928955078125e-07, relativeL2 0.0006853743376498387 |598elements, max1.4901161193847656e-08, relativeL2 0.0002186442789721523 |
+
+The first default versus deterministic expert reference differs9370elements/max2.98e-08, while the router reference is exact. Their combined gradients differ2202elements/max1.19e-07. This directly supports H1 and narrows H2: the production expert-branch accumulation varies on identical operands, whereas the measured router branch is repeat-exact and identical across modes. Deterministic common-input gradients equal the independent branch sums, so this experiment provides no evidence of a separate unstable final-addition path under stable branches. Default branch-sum differences do not isolate final addition because the expert branch is independently reevaluated and already varies.
+
+This does not prove that every original layer5 differing element or downstream layer4 difference has the same cause. Deterministic fake/local calculation alone still fails equality against the old default native gradient. Next action is a matched native/fake deterministic work audit, with both sides retaining explicit mode/environment identity and unchanged strict local-send equality. No ordinary F/B timer defect follows from this numerical finding.
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-backward-branches-launch-1113r.py
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-consume-backward-branches-1113r.py
+```
+
+Personal API reinspection confirms creator i-fengyicheng, exact approved company image/current local NFS, Succeeded/container0/restart0 and launcher35237exit0. All9source/input hashes were checked before release. Complete local experiment and qualified operands PASS; full-model state/timing remain pending. Local artifacts: qwen_backward_branches_1113r.json and qwen_backward_branches_submission_1113r.json. Durable cloud artifacts: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_backward_branches_1113r/backward_branches.json` and `backward_branch_tensors.pt`.

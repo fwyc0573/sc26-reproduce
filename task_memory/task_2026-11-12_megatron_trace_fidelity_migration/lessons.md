@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Recorded actual TP primitive requirements and the isolated backward repeatability evidence. |
 | 2026-11-13 | Added exact received-pipeline and native expert-send evidence, distinguishing peer reconstruction from local output substitution. |
 | 2026-11-13 | Verified logical vocab/sequence/RNG corrections against actual native weights and module layouts. |
 | 2026-11-13 | Extended the elapsed/active lesson with the completed four-rank original repetition and its limits. |
@@ -61,3 +62,6 @@ Evidence: `qwen_expert_peer_diagnosis_1113d.json`, `qwen_expert_exchanges_1113f.
 
 
 A flatten/copy GPU probe must use at least two separately allocated gradient buffers. A single buffer can make flatten return the original buffer and make the final copy a no-op, so an exact gradient result would not demonstrate the intended local work. Verified by actual H800 primitive `exp-1113-210655-002424` and `test_report_2026-11-13_tp_finalization_capture.md`; this evidence is local finalization and metadata only, not full-model timing.
+
+
+Exact intermediate gradients can still lead to different input gradients when token-gradient accumulation is nondeterministic. On rank0/layer5/microbatch0, production permutation/router branch decomposition showed default expert and combined gradients vary over20repeats; router gradients are exact across repeats and modes; deterministic branches and their combined gradients repeat exactly. A deterministic local result still differs from the old default native result, so matched native/fake deterministic controls must precede claiming exact state identity. Evidence: `test_report_2026-11-13_qwen_backward_branches.md`, exp-1113-211533-581415. Limit: one local backward boundary; neither full downstream causality nor timer error is established.
