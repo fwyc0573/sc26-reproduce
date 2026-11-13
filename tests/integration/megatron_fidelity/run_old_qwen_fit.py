@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--measured-steps", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--audit-work", action="store_true",
+                        help="Observe actual module, MoE and optimizer work; excludes timing acceptance")
     options = parser.parse_args()
     if min(options.warmup_steps, options.measured_steps) <= 0:
         parser.error("warmup and measured steps must be positive")
@@ -67,12 +69,19 @@ def main():
                 "--scaling-profile-iters", str(options.measured_steps),
                 "--scaling-replay-cache-tag", cloud.name + "_" + tag,
                 "--output", str(cloud / tag / "samples.json")]
+            if options.audit_work:
+                entry = command.index(str(Path(__file__).with_name("capture_old_dense_controls.py")))
+                command[entry] = str(Path(__file__).with_name("audit_old_dense_work.py"))
+                output = command.index("--output")
+                command[output:output + 2] = ["--output-directory", str(cloud / tag),
+                                             "--optimizer-state-fingerprints"]
             commands.append({"tag": tag, "rank": rank, "case": case["case"],
                 "expected_microbatches": case["microbatches"], "command": command})
     report = {"scope": "Fake runtime and complete-step fit only; native work, routing identity and accuracy are unqualified.",
         "python": sys.version, "source": str(root), "commands": commands,
         "native_command_report": str(options.native_command_report),
-        "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps}
+        "warmup_steps": options.warmup_steps, "measured_steps": options.measured_steps,
+        "audit_work": options.audit_work}
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0
@@ -95,18 +104,26 @@ def main():
         save()
         if result.returncode:
             return result.returncode
-        capture = json.loads((cloud / item["tag"] / "samples.json").read_text())
-        item["samples"] = capture["samples"]
+        if options.audit_work:
+            capture = json.loads((cloud / item["tag"] / "rank0.json").read_text())
+            item["audit"] = capture
+            samples = capture["steps"]
+            complete = capture.get("execution_completed") and capture["logical_rank"] == item["rank"]
+        else:
+            capture = json.loads((cloud / item["tag"] / "samples.json").read_text())
+            item["samples"] = capture["samples"]
+            item["resolved_arguments"] = capture["arguments"]
+            samples = capture["samples"]
+            complete = capture.get("execution_completed") and all(
+                row["ordinal"] == ordinal and row["measured"] == (ordinal >= options.warmup_steps)
+                for ordinal, row in enumerate(samples))
         item["source_sha256"] = capture["source_sha256"]
-        item["resolved_arguments"] = capture["arguments"]
-        complete = capture.get("execution_completed") and len(capture["samples"]) == (
-            options.warmup_steps + options.measured_steps)
+        complete = complete and len(samples) == options.warmup_steps + options.measured_steps
         complete = complete and all(
-            row["ordinal"] == ordinal and row["measured"] == (ordinal >= options.warmup_steps)
-            and row["forward_count"] == row["backward_count"] == item["expected_microbatches"]
+            row["forward_count"] == row["backward_count"] == item["expected_microbatches"]
             and row["finalization_count"] == row["optimizer_count"] == 1
             and row["optimizer"]["update_successful"] and row["optimizer"]["grad_norm_finite"]
-            for ordinal, row in enumerate(capture["samples"]))
+            for row in samples)
         item["functional_fit_pass"] = bool(complete)
         save()
         if not complete:

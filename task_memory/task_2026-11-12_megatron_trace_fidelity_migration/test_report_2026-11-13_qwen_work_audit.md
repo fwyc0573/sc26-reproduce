@@ -1,0 +1,49 @@
+# Qwen fake module and MoE work observation
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-13 | Prepared actual module-layout, MoE routing/dispatch and BF16 optimizer observation for all sixteen approved logical case/ranks. |
+
+## Purpose and limits
+
+This is the P3 work-identity prerequisite. It observes actual inputs/outputs of leaf modules, actual routing indices/scores, dispatched expert inputs, tokens per expert, expert outputs and MoE outputs. It reuses the existing work audit, Qwen fit runner and optimizer-state fingerprints. Core simulation interfaces and trace formats remain unchanged. Transfers and hashes make this an observation workload, never a timing control or accuracy pass. Both accepted Qwen topologies are retained; each logical rank0..7 runs on one physical GPU with one warmup and one observed complete step. Formal5/10/3 work/timing validation still follows matched native capture.
+
+## Predictions recorded before GPU execution
+
+1. If TE internal TP collectives use the physical singleton group rather than the logical TP2 layout, fake attention projection sequence dimensions will differ from the native TP2 execution contract even when parameter shards have the expected shape. Record actual QKV/projection module inputs/outputs; do not infer correctness from config.tensor_model_parallel_size alone.
+2. If metadata-only MoE exchange or row restoration changes expert work, the actual dispatched input rows/values or per-expert counts will show the change while the restored MoE output shape can still fit. Record both boundaries, not just final output.
+3. If the BF16/chained-optimizer observer is now sufficient, all sixteen cases/ranks will produce complete two-step audits with actual model weights and Adam moments. Any observer failure is a prerequisite failure, not evidence that model computation failed.
+
+## CPU command and result
+
+`PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_optimizer.py tests/unit_tests/profiler/test_work_audit_tensor_identity.py tests/unit_tests/profiler/test_scaling_tp_batch.py --tb=short`
+
+Python3.12.13/Torch2.11.0+cu130:19PASSED in3.75s. An initial command used the nonexistent test_work_tensor_identity.py and exited4 without executing tests; corrected to the existing test_work_audit_tensor_identity.py. Python3.9 grammar and git diff checks pass. These tests preserve tensor/BF16/optimizer and batch semantics; actual module hooks still require GPU execution.
+
+Dry-run:
+
+`python3 tests/integration/megatron_fidelity/run_old_qwen_fit.py --native-command-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json --cloud-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fake_work_1113a --local-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fake_work_1113a.json --ranks 0 1 2 3 4 5 6 7 --warmup-steps 1 --measured-steps 1 --audit-work --dry-run`
+
+Actual:16commands, original case/rank/model fields,2train steps,8microbatches,traceoff,optimizer-state-fingerprints,one physical GPU. Exact dry-run `/data/ycfeng/tmp/megatron-qwen-work-audit-dry-run-1113.json`. Existing non-audit fit execution remains available through the same runner.
+
+## GPU execution
+
+Launcher: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-fake-work-launch-1113.py`. OneH800/codesign,16CPU/128GB,pinned company image,local isolated-worktree mount; node guard excludes the live Dense node0301. All task requests total2H800, within the accepted8GPU ceiling. Exact submission/model/terminal evidence will be recorded in old_qwen_fake_work_submission_1113a.json and old_qwen_fake_work_1113a.json. Raw data remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_fake_work_1113a/`. Result pending.
+
+Pre-submission launcher attempt exited1 at exclusive report-file creation because the copied temporary launcher retained the previous fit submission filename. No RJob was created, and the existing fit evidence was preserved. Corrected only the new launcher report filename before submitting the prepared audit.
+
+## Isolated TE sequence-parallel comparison
+
+The same recorded hypothesis also has a smaller direct check: construct the repository's actual TELayerNormColumnParallelLinear QKV and TERowParallelLinear projection at the retained Qwen TP2 dimensions. Real execution uses two physical TP ranks and fake execution uses one physical rank with logicalTP2. Keep BF16, sequence parallelism, RMSNorm epsilon, head/query-group/KV widths and actual fit seed1234. Run forward only with finite synthetic inputs; PP/DP/EP and full attention/backward/optimizer are outside this isolated diagnostic. This settles the specific boundary shape question while the eight-GPU full reference remains resource-dependent.
+
+Expected if the singleton-group hypothesis is correct: identical QKV weight shard shape1536x1024, native QKV output sequence256 versus fake128, and different projection input sequence despite both final projection outputs restoring128local rows. If output layouts agree, this hypothesis is rejected for the inspected wrapper/runtime. No TE runtime source or core behavior is changed for the probe.
+
+Script: `tests/integration/megatron_fidelity/probe_qwen_te_sequence_parallel.py`. Dry-run with `--native-command-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json --case tensor_parallel --seed 1234 --output-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_te_sequence_parallel_1113a --local-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_te_sequence_parallel_1113a.json --dry-run` produces native2/fake1commands at12layers/hidden1024/sequence256/MBS1/16heads/4querygroups/KV128/FFN3072. Python3.9 grammar passes. Seed comes from the actual corrected fit's resolved_arguments, not a new model assumption.
+
+Launcher `/data/ycfeng/tmp/megatron-qwen-te-sequence-launch-1113.py` requests2H800/16CPU/128GB/codesign,company image/local isolated mount,excludes Dense0301. With Dense1and queued audit1, total task requests4≤8. No full native reference is claimed from this allocation. Result pending.
+
+Actual isolated TE result: exp-1113-132624-304478 completedSucceeded,modelsubprocesses/native2ranks/fake1rankallreturn0,containerexit0/restart0,on node0401 distinct from Dense0301 and audit0162. All outputs finite. QKV weights both1536x1024. NativeQKV output256x1x1536,fake128x1x1536; nativeprojection input256x1x1024,fake128x1x1024; finalprojection outputboth128x1x1024. The predicted missing sequence-parallel work is observed; this is a work-identity failure, not a full-model compute-error measurement. InstalledTEversion1.3.0+5b90b7f base.py,linear.py,layernorm_linear.py bytes exactly match the public5b90b7f sources fetched for inspection; the earlier TE anomaly-placeholder explanation now has verified installed-source identity. Exact source hashes and per-rank layouts are retained in old_qwen_te_sequence_parallel_1113a.json and submission/terminal evidence in old_qwen_te_sequence_parallel_submission_1113a.json. Fetches used bounded40second curl; web page extraction returned no readable content, so conclusions rely on the verified local source and actual probe outputs.
+
+All-rank work observation is still running. First three expert-replica ranks have each two complete8F/8B/1finalization/1optimizersteps,552leaf-modulecalls and48MoErecords perstep, actual3optimizerparametergroups with fingerprints. This validates the observer's actual TP1 model path only; no claim for remaining ranks, TP2 or native identity yet.

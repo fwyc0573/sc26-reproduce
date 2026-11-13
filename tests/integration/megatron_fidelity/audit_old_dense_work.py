@@ -62,6 +62,82 @@ def optimizer_state_identities(optimizer):
     return groups
 
 
+
+def tensor_layout(value):
+    """Record module tensor layouts without adding tensor transfers."""
+    import torch
+
+    if torch.is_tensor(value):
+        return {"shape": list(value.shape), "dtype": str(value.dtype)}
+    if isinstance(value, (tuple, list)):
+        return [tensor_layout(item) for item in value]
+    if isinstance(value, dict):
+        return {key: tensor_layout(item) for key, item in value.items()}
+    return None
+
+
+def observe_module_work(model, current_step, moe_layer_type):
+    """Observe actual leaf-module layouts and MoE routing/dispatch boundaries."""
+    def install_moe(layer, name):
+        active = None
+
+        def begin(module, inputs):
+            nonlocal active
+            step = current_step()
+            if step is None:
+                return
+            active = {"layer": name, "microbatch": step["forward_count"] - 1,
+                      "input": tensor_identity(inputs[0]),
+                      "local_expert_indices": list(module.local_expert_indices),
+                      "fixed_routing": bool(getattr(module.config, "pre_fixed_routing_results", None))}
+            step.setdefault("moe", []).append(active)
+
+        def end(module, inputs, output):
+            if active is not None:
+                active["output"] = tensor_identity(output[0])
+
+        original_permutation = layer.token_dispatcher.token_permutation
+        original_unpermutation = layer.token_dispatcher.token_unpermutation
+
+        @wraps(original_permutation)
+        def permutation(hidden_states, scores, indices):
+            result = original_permutation(hidden_states, scores, indices)
+            if active is not None:
+                dispatched, counts = result
+                active.update(routing_indices=tensor_identity(indices), routing_scores=tensor_identity(scores),
+                              dispatched_input=tensor_identity(dispatched), tokens_per_expert=counts.tolist())
+            return result
+
+        @wraps(original_unpermutation)
+        def unpermutation(hidden_states, bias=None):
+            if active is not None:
+                active["expert_output"] = tensor_identity(hidden_states)
+            return original_unpermutation(hidden_states, bias)
+
+        layer.register_forward_pre_hook(begin)
+        layer.register_forward_hook(end)
+        layer.token_dispatcher.token_permutation = permutation
+        layer.token_dispatcher.token_unpermutation = unpermutation
+
+    for chunk_index, chunk in enumerate(model):
+        for name, module in chunk.named_modules():
+            label = str(chunk_index) + "." + name
+            if isinstance(module, moe_layer_type):
+                install_moe(module, label)
+            if list(module.children()):
+                continue
+
+            def leaf(module, inputs, output, label=label):
+                step = current_step()
+                if step is not None:
+                    step.setdefault("module_calls", []).append({
+                        "module": label, "type": type(module).__name__,
+                        "microbatch": step["forward_count"] - 1,
+                        "inputs": tensor_layout(inputs), "output": tensor_layout(output)})
+
+            module.register_forward_hook(leaf)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-directory", type=Path, required=True)
@@ -87,6 +163,7 @@ def main():
     from megatron.training.utils import unwrap_model
     from megatron.core.enums import ModelType
     from megatron.core.utils import get_model_config
+    from megatron.core.transformer.moe.moe_layer import MoELayer
 
     report = {"scope": "Work identity audit with tensor copies; not timing acceptance.",
               "source": str(root), "python": sys.version, "torch": torch.__version__,
@@ -102,7 +179,7 @@ def main():
         args = get_args()
         current = {"iteration": args.iteration, "current_iter": args.current_iter,
                    "simu_start": args.simu_start, "forward_count": 0, "backward_count": 0,
-                   "batches": [], "pipeline": []}
+                   "batches": [], "pipeline": [], "finalization_count": 0, "optimizer_count": 0}
         report["steps"].append(current)
 
     def observe_batch(function):
@@ -169,6 +246,7 @@ def main():
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         config = get_model_config(model[0])
         resolved = get_args()
+        observe_module_work(unwrap_model(model), lambda: current, MoELayer)
         if options.native_reduction_directory is not None and resolved.is_scaling_mode:
             raise ValueError("Native reduction capture requires real distributed execution")
         if options.native_replay_directory is not None:
@@ -203,6 +281,7 @@ def main():
             original_finish = model_chunk.finish_grad_sync
 
             def finish_grad_sync(original=original_finish):
+                current["finalization_count"] += 1
                 current["pre_dp_grads"] = gradient_identities()
                 expected = gradient_identities(local_scaling=True) if resolved.is_scaling_mode else None
                 result = original()
@@ -257,6 +336,7 @@ def main():
 
         @wraps(original_step)
         def optimizer_step(*step_args, **step_kwargs):
+            current["optimizer_count"] += 1
             current["grads_before_optimizer"] = gradient_identities()
             if options.native_reduction_directory is not None:
                 rank = resolved.rank
