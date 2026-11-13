@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-13T07:43:28.105087+00:00",
+  "name": "exp-1113-093713-924416-cfcd2084",
+  "namespace": "shai-core",
+  "error": {
+    "type": "ForbiddenException",
+    "status": 403,
+    "message": "(403)\nReason: Forbidden\nHTTP response headers: HTTPHeaderDict({'audit-id': 'a29e5d59-6d49-4161-8239-5e87cdff88eb', 'cache-control': 'no-cache, private', 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'x-kubernetes-pf-flowschema-uid': 'bb9a21e1-c624-4681-a37b-f9e9cefbadb6', 'x-kubernetes-pf-prioritylevel-uid': '6cc3b69b-3d5d-4f36-8276-a0fe04161ae2', 'date': 'Fri, 13 Nov 2026 07:43:28 GMT', 'content-length': '355', 'x-envoy-upstream-service-time': '17', 'x-request-id': 'c318b50e-1e95-44c9-8e4f-e6c6246cf8a8', 'server': 'envoy'})\nHTTP response body: {\"kind\":\"Status\",\"apiVersion\":\"v1\",\"metadata\":{},\"status\":\"Failure\",\"message\":\"pods \\\"exp-1113-093713-924416-cfcd2084\\\" is"
+  }
+}

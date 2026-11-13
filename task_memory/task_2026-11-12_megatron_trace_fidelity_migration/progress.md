@@ -1998,3 +1998,6 @@ P3/P4 stop request, 2026-11-13 15:37:54 HKT: prescribed personal-auth `rjob_stop
 1. stop 请求成功及 stopped-by annotation 尚不能证明 GPU container 结束。
 2. native 尚未提交；8 GPU 总上限和已有首轮原始证据保持。
 3. native identity、完整 timing、migration、overlap、A 和最终 skill 仍未完成。
+
+
+P3/P4 native continuation preparation, 2026-11-13 15:47 HKT: reviewed candidate session62913 stays alive until the old owner writes its actual dependency failure; no native RJob exists yet. Added only a wait for this reachable pending prerequisite to the temporary script; exact8-H800/two-case command and all submission guards unchanged. Comparison commitc0192c9 reuses existing identity/gradient/zero checks and records explicit layer/microbatch differences and missing fake coverage. CPU import/3.9AST, retained fake first-step self-comparison and a changed-dispatch identity detection PASS. Gain: consume prepared native evidence to locate the first actual value/state mismatch; no core or observer change. Updated existing `test_report_2026-11-13_qwen_native_work.md` after an initial new-file assertion correctly found it already existed. A log inspection received a Response rather than str; inspected SDK and corrected only the temporary reader to use `.text`. Actual Dense container termination remains pending.

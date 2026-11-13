@@ -1,0 +1,143 @@
+{
+  "observed_at": "2026-11-13T07:42:37.543905+00:00",
+  "objects": [
+    {
+      "name": "exp-1113-093713-924416",
+      "uid": "3b3d0313-9c85-455f-b8ff-3a5b181b9f21",
+      "metadata": {
+        "deletionTimestamp": null,
+        "generation": null
+      },
+      "spec_keys": [
+        "backoffLimit",
+        "selector",
+        "taskSpecs",
+        "stopTimestamp",
+        "autoDeleteDuration"
+      ],
+      "stop_spec": {
+        "stopTimestamp": "2026-11-13T07:37:54Z"
+      },
+      "status_keys": [
+        "phase",
+        "reason",
+        "message",
+        "taskStatuses",
+        "taskStage"
+      ],
+      "phase": "Running",
+      "events": [
+        {
+          "action": null,
+          "api_version": null,
+          "count": 4,
+          "event_time": null,
+          "first_timestamp": "2026-11-13 07:37:55+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1113-093713-924416",
+            "namespace": "shai-core",
+            "resource_version": "1659171417",
+            "uid": "3b3d0313-9c85-455f-b8ff-3a5b181b9f21"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-13 07:38:08+00:00",
+          "message": "Close replica/exp-1113-093713-924416-cfcd2084",
+          "metadata": {
+            "annotations": null,
+            "creation_timestamp": "2026-11-13 07:37:55+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:count": {},
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-13 07:38:08+00:00"
+              }
+            ],
+            "name": "exp-1113-093713-924416.18e78ab284b9f9e9",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45762784294",
+            "self_link": null,
+            "uid": "665c4886-8fca-4211-972a-0bb570aa01fe"
+          },
+          "reason": "Close replica",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        }
+      ]
+    },
+    {
+      "name": "exp-1113-093713-924416-cfcd2084",
+      "uid": "a5770942-e10c-4389-b2c4-d2c939fdbc36",
+      "metadata": {
+        "deletionTimestamp": null,
+        "generation": null
+      },
+      "spec_keys": [
+        "volumes",
+        "containers",
+        "restartPolicy",
+        "terminationGracePeriodSeconds",
+        "dnsPolicy",
+        "hostNetwork",
+        "securityContext",
+        "imagePullSecrets",
+        "hostname",
+        "subdomain",
+        "affinity",
+        "dnsConfig",
+        "enableServiceLinks",
+        "type",
+        "selector",
+        "stopTimestamp"
+      ],
+      "stop_spec": {
+        "terminationGracePeriodSeconds": 30,
+        "stopTimestamp": "2026-11-13T07:37:55Z"
+      },
+      "status_keys": [
+        "conditions",
+        "hostIP",
+        "podIP",
+        "podIPs",
+        "startTime",
+        "containerStatuses",
+        "qosClass",
+        "phase",
+        "nodeName"
+      ],
+      "phase": "Running",
+      "events": []
+    }
+  ]
+}

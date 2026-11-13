@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Prepared retained native/fake comparison and activated the explicitly approved Dense-stop continuation. |
 | 2026-11-13 | Added microbatch-specific native backward tensors after observing all-zero fake expert work;11CPUchecksPASS. |
 | 2026-11-13 | Added actual native MoE tensors to the existing replay-directory capture and verified CPU hooks and command construction. |
 | 2026-11-13 | Activated the conditional launcher after its dry-run; no native job submitted yet. |
@@ -53,3 +54,22 @@ CPU red command: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp /data/ycfeng
 CPU green command: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -m pytest -q tests/unit_tests/profiler/test_work_audit_moe_snapshot.py tests/unit_tests/profiler/test_work_audit_tensor_identity.py tests/unit_tests/profiler/test_work_audit_optimizer.py --tb=short`. **11passed in4.88s**, Python3.12.13/Torch2.11.0+cu130/pytest9.1.1. Log `/data/ycfeng/tmp/megatron-qwen-native-backward-green-1113a.log`. Actual observer/writer checks verify all four analytical gradients for two forwards followed by reversed backwards, unchanged input gradients, independent copied gradients after mutation and save/load, and unchanged hash-only backward. They use the small CPU MoE substitute, not distributed TE or grouped-GEMM CUDA kernels.
 
 Repeated the exact native preflight command above; output `/data/ycfeng/tmp/megatron-qwen-native-backward-dry-run-1113a.json`: two8-rank/8-microbatch cases,15steps,traceoff/overlapoff and existing native replay/optimizer evidence PASS. Python3.9AST anddiffchecksPASS. Unique launcher40574 still waits; Dense remains active and no new GPU allocation exists. The launcher records final source hashes when it submits. Native gradient capture and all matched-value/timing criteria remain pending.
+
+
+## Approved stop route and work comparison
+
+The user approved retaining the original Dense first repetition, stopping only `exp-1113-093713-924416`, and then continuing the unchanged prepared eight-H800 native audit once containers end. Authorization and accepted stop request are retained in `old_dense_baseline_stop_approval_1113a.json` and `old_dense_baseline_stop_request_1113a.json`. Actual stop request: 2026-11-13 15:37:54 HKT. RJob/replica stop timestamps and controller close event match that request. Later platform observations still show Running; a direct Pod read returned HTTP403. These observations do not prove container termination.
+
+Exact continuation command:
+
+```bash
+bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-work-after-approved-baseline-stop-1113a.py
+```
+
+Launcher session62913 now waits for the original native owner's real dependency-failure receipt; its exact two-case worker command, eight-GPU shape and ended-container guard remain unchanged. No native job name exists yet. The original waiters preserve their actual states; no baseline completion flag is modified.
+
+`tests/integration/megatron_fidelity/compare_qwen_work_audits.py` reuses normalized tensor identities, named gradient comparisons and zero-storage identity checks. It compares initial parameters, batches, pipeline operands, module layouts, explicit MoE layer/microbatch identities, dispatch/expert/output values, gradient boundaries and optimizer/model state. The retained fake audit covers only tensor-parallel ranks0/7; missing native case/rank coverage is recorded, and the comparison is diagnostic only.
+
+CPU checks used `PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/miles-agent-opd-cpu/bin/python -` with `sys.path.insert(0, 'tests/integration/megatron_fidelity')`: import PASS; source `ast.parse(..., feature_version=(3,9))` PASS. Loaded `old_qwen_fixed_routing_fit_1113c.json`, retained its first command's first audit step, and called `compare_rank(audit, audit, 5)`. Initial-parameter equality, every work check and each gradient comparison are exact: PASS. A deep copy changed only the first MoE `dispatched_input.sha256` to `diagnostic-mismatch`; that record's dispatched-input check and the step `moe_values` check both fail: PASS. These checks use retained fake evidence only and establish no native result.
+
+Native collection, actual value/state comparison, timing impact and full three-repetition5%/10% acceptance remain pending. No core or native-observer extension was added.
