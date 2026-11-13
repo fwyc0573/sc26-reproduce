@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed native reduction capture1113w; all64collective records and18source hashes verified, CPU payload qualification next. |
 | 2026-11-13 | Verified the completed backward-only native job and prepared a one-GPU strict fake continuation with matched scheduler and input provenance. |
 | 2026-11-13 | Verified the completed H800 TP primitive and kept the five-file native reanalysis freeze active. |
 | 2026-11-13 | Qualified the corrected single-rank observation launcher and original-error preservation. |
@@ -3528,3 +3529,57 @@ P4 matched deterministic strict fake milestone,2026-11-13: exp-1113-215002-45393
 
 
 P4 native reduction capture preparation,2026-11-13: two new regressions initiallyFAIL(1.60s): native4-member operand guard and omittedexpert-replica group. Minimumfix removes capture-onlygroup-size assumption, adds existingexpertDPgetter tocentralnativegradientselection, and givesexistingnativeQwenrunner --reduction-input-directory for thatsamecaptureentry/manifests. All14affectedtestsPASS1.69s. FouractualGlooranks+two-member subgroup produce6PASS captures withpreinputs/reducedidentities/originalreturns;noGPU/NCCLclaim. NativeQwen2step/8rank/8microbatch/backwarddeterministic/captureentrydry-runPASS. IndependentDensecorrected5warm/10measured/3rep/all4rank/all4modecommandcoveragePASS:48captures/24exports; actualnativeinputreadiness/sourcequalificationandGPUrunsremainpending. Scope/equality/formalthresholds unchanged.
+
+
+P4 native reduction capture milestone,2026-11-13: exp-1113-220245-701836/owner54302exit0/Succeeded/container0/restart0. Eight H800, creator i-fengyicheng, fixedcompanyimage/currentlocalNFS verified. All16rank-steps complete with8F/8B/onefinalization/oneoptimizer and successfulupdates;4collectives perrank/step,64total. All18source/evidencehashes recheckedunchanged;freeze released. Receipt/business retained. CPU payload and peer validation now precedes any fake GPU. Native reduced tensors were not saved by this capture; output identities are the strict oracle.
+
+## 1. 规划完成情况
+
+**汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | Baseline和worktrees已保留。 |
+| P2 | PASS | Fixedtarget、B-before-A、8GPU、5%/10%已接受。 |
+| P3 | TODO | 正式matchedtiming、profilerperturbation和step对比未完成。 |
+| P4 | TODO | Rank0preDPexact；native64reductioninputs已产出，replay/state待验。 |
+| P5a | PASS | Targetcompatibilitymapping已记录。 |
+| P5b | TODO | Old-sourcefidelity尚未完成。 |
+| P6B | TODO | Accuracy、overlap、fullfake待验。 |
+| P6A | TODO | B后资源及fullmodelaccuracy待验。 |
+| P7 | TODO | Experience skill、archive及consolidation未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 7e35f1d至nativecapture1113w终态消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 6f0fa5b补齐当前DPstate所需的实际groupcapture，未扩展无关工具。 |
+| D2 细节反复重试 | CLEAR | PreDPexact后只测下一个DPboundary；nativecapture一次成功。 |
+| D3 支线问题修补 | CLEAR | Capture拒绝DP4和遗漏expertDP直接阻塞P4state资格。 |
+| D4 可并行任务停滞 | CLEAR | Native8GPU遵守总资源上限；Denseformalcommands已独立准备。 |
+| D5 超范围镀金 | CLEAR | 未改core接口、equality或验收scope。 |
+| D6 分析空转 | CLEAR | Native64records及16完整rank-steps形成实际交付。 |
+| D7 路线违背 | CLEAR | 保留coarseops、strict、CPUbeforeGPU和B-before-A。 |
+
+**文档检查：** S1–S6未发现明显缺陷；P4已拥有remoteDP/state和nativecapture工作。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：0GPU完整验证64payloads及peeridentities → 完成标志：rank/step/ordinal/group/input和实际outputoracle均已核验。
+2. P4：先验证DP2，再实测DP4的FP32计算顺序 → 完成标志：从实际local/peerinputs重构并exact匹配native；不复制reducedresult、不放宽equality。
+3. P3/P4：全部ranks和非零LR后续state资格，再formal5/10/3、migration、B、A、skills。
+
+## 4. 最值得关注的 3 点
+
+1. Native64reductionrecords已经完成；CPUpeer验证仍未完成，不重复native提交。
+2. DP4的FP32求和顺序尚未验证；output只有identity，不能假设CPU相加可重现NCCL。
+3. 正式timing、migration、B/A和experience skill都仍未完成。

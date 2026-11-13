@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-13 | Consumed the native eight-H800 capture and verified all rank-step collective manifests, source hashes and terminal evidence. |
 | 2026-11-13 | Recorded the observed post-DP gap, two failing capture regressions, verified fixes, real CPU collectives and prepared native/Dense formal commands. |
 
 ## Cause and change
@@ -46,3 +47,13 @@ PASS: one expert-replicas case,8ranks/8microbatches/two complete steps, matchedt
 The existing `run_old_dense_controls.py` command dry-run used `--native-replay-source /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a --initial-loss-scale 128 --warmup-steps 5 --measured-steps 10 --repetitions 3 --strict-reductions --ranks 0 1 2 3 --modes off on nvtx on_nvtx` and cloudoutput `old_dense_corrected_controls_1113x`. Commandcoverage PASS:48captures,24exports, complete3×4×4identities,15steps andstrictreduction/pipeline flags. Output `/data/ycfeng/tmp/megatron-dense-corrected-commands-1113x.json`. This is CPU preparation only. Cheap exact native input readiness/provenance and any source-dependent qualification still precede allocation; measurement GPUs must stay isolated under the eight-H800 total ceiling.
 
 No compute or step-time errors have been measured for these candidates. Five-percent compute and ten-percent simulated-step acceptance remain pending, as do full Qwen state, migration, B/A and final skills.
+
+## Actual native NCCL capture
+
+Launcher command: `bash /data/ycfeng/tmp/megatron-personal-run.sh /data/ycfeng/tmp/megatron-qwen-native-reduction-launch-1113w.py`. Consumer: `/data/ycfeng/tmp/megatron-consume-native-reduction-1113w.py`. Launcher session54302 consumed with exit0. Exact workload command, source hashes, image and personal API evidence are retained in `qwen_native_reduction_submission_1113w.json`; business outputs are in `qwen_native_reduction_work_1113w.json`.
+
+Job `exp-1113-220245-701836` PASS: Succeeded, containerexit0/restart0, creator `i-fengyicheng`, node `gpu-h800-0320.host.platform.shaipower.com`, local NFS `100.96.128.195:/data/ycfeng:/data/ycfeng`, eight actual H800 identities. Runtime Python3.9.18/Torch2.1.2; immutable company image digest as recorded in the receipt. Container ran14:03:53Z–14:05:36Z on November13,2026. All18 frozen source/evidence hashes match; the reader has ended and its freeze is released.
+
+Expected:8ranks ×2complete steps with8F/8B/onefinalization/oneoptimizer, successful native updates and nonempty reduction manifests. Actual:all16rank-steps meet those conditions; each contains4collectives,64records total. DenseDP4, expert-replicaDP2 and optimizer model-parallel scalar group contents still need payload/peer validation before replay. Native payloads retain original input tensors and metadata; reduced outputs are identities, not copied tensors.
+
+Cloud operands: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_reduction_inputs_1113w/collectives/expert_replicas`. CPU qualification and exact local-plus-peer reconstruction remain pending. This capture is work/state evidence only; it does not qualify fake state or formal compute/step timing.
