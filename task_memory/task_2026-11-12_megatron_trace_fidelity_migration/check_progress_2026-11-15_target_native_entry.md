@@ -4,18 +4,18 @@ Modification History
 
 | Date | Change |
 | --- | --- |
-| 2026-11-15 | Corrected native operand successor is submitted; independent cleanup/source release is complete; consume actual GPU work before CPU qualification. |
+| 2026-11-15 | Both Qwen CPU cases independently pass; stop the configuration probe and advance native dataset/constructor preparation. |
 
 **汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 baseline/worktree | PASS | 隔离branch/source已记录。 |
-| P2 decisions | PASS | 固定target、B先A后、8H800和清理授权保持。 |
-| P3 old measurement/RCA | TODO | Dense4294运行，历史forward/default失败未解决。 |
-| P4 justified corrections | TODO | Qwen720exact fake rank-steps已保留；formal未通过。 |
+| P1 baseline/worktree | PASS | 隔离 branch/source 已记录。 |
+| P2 decisions | PASS | 固定 target、B先A后、8H800、数值标准和清理授权保持。 |
+| P3 old measurement/RCA | TODO | Dense4294运行；历史forward/default失败保留。 |
+| P4 justified corrections | TODO | 旧Qwen720 exact fake rank-steps完成；formal未通过。 |
 | P5a target mapping | PASS | 原生API/runtime映射完成。 |
-| P5b target port | TODO | native60rank-steps已完成；实际audit root-chain失败已修正，nativeChainCPU8steps通过；target initializer/pipeline CPU通过；actual operands/fake-state待完成。 |
+| P5b target port | TODO | native training60rank-steps及CPU初始化/pipeline能力完成；当前native operands运行；QwenCPU全部16rank配置独立通过；实际dataset/constructor准备待完成。 |
 | P6B validation | TODO | migrated compute/default/overlap/fullfake待验证。 |
 | P6A full-model accuracy | TODO | B之后确定资源和实际精度。 |
 | P7 skills/archive | TODO | 最终skills/archive/branch整合待完成。 |
@@ -23,34 +23,34 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 5612206至1115ge/gf/gg｜**当前前沿：** Dense同CMD RCA ‖ target完整native operands。
+**检测窗口：** 6d9cc16至1115gk/gl/gm/gp｜**当前前沿：** Dense同CMD RCA ‖ target Dense完整native publication ‖ target QwenCPU配置。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 已通过的Gloo4不再扩展；新native initializer/pipeline replay CPU验证推进target fake前置能力。 |
-| D2 细节反复重试 | CLEAR | actual nativeChain失败有同类CPUred和明确child归属修正，CPUgreen已闭环；未反复替换环境/参数。 |
-| D3 支线问题修补 | CLEAR | 实际singleton/members/ordinal决定input-only reconstruction，CPUred/green已验证。 |
-| D4 可并行任务停滞 | CLEAR | Dense4294持续capture，targetCPU入口/四卡准备独立推进；总5≤8。 |
-| D5 超范围镀金 | CLEAR | 仅Dense实际路径、现有operand格式和native state接口；没有core schema/随机缩放变化。 |
-| D6 分析空转 | CLEAR | GPU successor已完成日志5/15iterations；Gloo4修正及fakeBackendCPU prerequisite通过，完整publication待完成。 |
-| D7 路线违背 | CLEAR | B资源、固定target、coarse语义和先CPU后GPU保持。 |
+| D1 工具打磨 | CLEAR | 新Qwen配置准备服务实际两种8rank拓扑，16个配置全部通过后停止扩展；已通过DenseCPU probe不再重跑。 |
+| D2 细节反复重试 | CLEAR | gh预先预测nativeCUDAcap查询，gi验证首个case后暴露入口不同，gj验证入口修正后暴露TP专用major查询；各次明确假设并缩小原因。 |
+| D3 支线问题修补 | CLEAR | 两种Qwen原生配置是P5b必需；无无关kernel/环境修补。 |
+| D4 可并行任务停滞 | CLEAR | Dense/native两GPU消费者继续，QwenCPU准备独立推进；总5≤8，frozen文件不编辑。 |
+| D5 超范围镀金 | CLEAR | 保留实际原生参数，只移除旧observer参数；没有新模型、schema、fusion关闭或缩放。 |
+| D6 分析空转 | CLEAR | 全部16配置/26fields独立通过并准备提交；原CPU probe到此结束。 |
+| D7 路线违背 | CLEAR | B先A后、固定target、严格相等、coarse语义和先CPU后GPU保持。 |
 
-**文档检查：** S5此前plan.md前沿状态已同步实际submission/verified cleanup；当前规范无新缺陷。S1–S4/S6无明显缺陷；native原始输入审计是独立资格，formal capture仍依赖P3/P4结果。
+**文档检查：** S1–S6均未发现明显缺陷。GPU真实硬件资格仍为独立条件；CPU硬件fixture仅用于读取配置，不能授予GPU/算术/路由资格。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/plan合理，既有状态纠正已应用。
+**分支：** A：spec/plan合理，无需改变scope或标准。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 保持已提交1115fk的owner26016，消费实际原始输入capture，再执行CPU原始输入qualification → 完成标志：全部60rank-steps及初始化/RNG/pipeline/collective/state/cloud证据，独立business/source/container确认。
-2. 并行：Dense完整same-CMD RCA ‖ target Qwen原生普通top-k CPU配置/构造前置准备；target Dense严格fake仍等完整input qualification，保持source freeze。
-3. CPU完整qualification通过且frozen readers释放后，推进target strict fake/state；P6B formal/default/overlap/fullfake → P6A资源/精度 → P7最终skill/archive/branch整合。
+1. 提交已通过的16rank配置与独立验证；推进native dataset/constructor CPU依赖 → 完成标志：实际原生数据构建所需资产与构造依赖已核实，不提前分配GPU。
+2. 并行：Dense完整same-CMD RCA ‖ native operand publication消费 ‖ Qwen实际构造依赖检查；等待完整native输入通过CPUqualification并释放reader后推进Dense strict fake。
+3. P6B formal/default/overlap/fullfake → P6A资源/精度 → P7 skill/archive/branch整合。
 
 ## 4. 最值得关注的 3 点
 
-1. CPU audit通过不能代替GPU/NCCL/fake-state或timing验收。
-2. Target CPU16个F/B pair验证原receive对象/gradient和native初始化接口；实际CUDA/FusedAdam/collectives仍待验证。
-3. 清理19个重复本机文件约0.93MiB；原82.46GB回收属于云端。必要420MB初始化/native source/runtime保留。
+1. Qwen16rank CPU配置及26fields/rank独立通过；普通路由GPU算术/native训练仍未通过。
+2. Native audit日志6/15iterations及24个completed collective manifests是局部进度，完整60rank-steps/business尚未发布。
+3. 清理19个本机重复文件约0.93MiB；原82.46GB回收属于云端。必要420MB初始化/runtime/source保留。

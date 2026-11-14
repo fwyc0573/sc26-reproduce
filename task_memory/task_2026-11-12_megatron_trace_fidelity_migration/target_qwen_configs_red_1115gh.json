@@ -1,0 +1,19 @@
+{
+  "scope": "CPU actual target Qwen argument/config/runtime-service preparation; capability is a declared CPU fixture. No model constructor, CUDA routing/expert arithmetic, native training, fake/state or timing acceptance.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "device_capability_fixture": null,
+  "native_report_sha256": "fae407245c1c58fe1d38c74dbbde319099548c56d0eb7f0858ff07cd589b6c5b",
+  "target_source": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "cases": [],
+  "execution_completed": false,
+  "passed": false,
+  "error_type": "RuntimeError",
+  "error": "No CUDA GPUs are available",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_target_qwen.py": "a81c0144b667e51e0da76333ca385ea0fa6cb0b96a8baeee41521fa33eb860dc",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/arguments.py": "6e17772e4c97caf2ad3ede1bbd7c14cbfc5d8f7b5c2e08d4204bdce7172ed486",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/router.py": "660e9f97bce995179a26629b67ce1073e304cda876da19203d25799a4765e815"
+  }
+}

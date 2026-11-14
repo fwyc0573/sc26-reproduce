@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "configuration_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+  "configuration_report_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+  "native_report_sha256": "fae407245c1c58fe1d38c74dbbde319099548c56d0eb7f0858ff07cd589b6c5b",
+  "source_hashes_unchanged": 4,
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "ranks": 8,
+      "microbatches_per_rank": 8,
+      "checked_core_fields_per_rank": 26,
+      "native_training_arguments_preserved": true,
+      "train_iters": 15,
+      "lr_decay_iters": 15
+    },
+    {
+      "case": "tensor_parallel",
+      "ranks": 8,
+      "microbatches_per_rank": 8,
+      "checked_core_fields_per_rank": 26,
+      "native_training_arguments_preserved": true,
+      "train_iters": 15,
+      "lr_decay_iters": 15
+    }
+  ],
+  "ranks_verified": 16,
+  "moe_router_force_biased_expected": null,
+  "scope": "Independent CPU configuration and source identity verification; no GPU/model constructor/routing/state/timing claim."
+}
