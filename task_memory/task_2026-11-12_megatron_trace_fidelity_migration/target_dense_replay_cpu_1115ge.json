@@ -1,0 +1,51 @@
+{
+  "scope": "CPU native ChainedOptimizer/FP32 checkpoint APIs and actual target F/B schedule receive-buffer preservation. CUDA scalar allocation/RNG use CPU fixtures; inner updates use Torch Adam. No CUDA/FusedAdam/reduction/fullfake/timing acceptance.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "cases": [
+    {
+      "stage": 0,
+      "initial_model_optimizer_scheduler_rng_exact": true,
+      "native_steps": 2,
+      "native_forward_backward_pairs": 8,
+      "receives_preserved": 8,
+      "native_functions_restored": true
+    },
+    {
+      "stage": 1,
+      "initial_model_optimizer_scheduler_rng_exact": true,
+      "native_steps": 2,
+      "native_forward_backward_pairs": 8,
+      "receives_preserved": 8,
+      "native_functions_restored": true
+    }
+  ],
+  "refusals": [
+    {
+      "kind": "unexpected terminal receive",
+      "error": "Fake pipeline receive exists at a native terminal boundary"
+    },
+    {
+      "kind": "wrong checkpoint rank",
+      "error": "Native initial checkpoint belongs to another rank"
+    },
+    {
+      "kind": "missing receive",
+      "error": "Fake pipeline receive is missing at a native boundary"
+    },
+    {
+      "kind": "wrong receive dtype",
+      "error": "Fake pipeline receive shape or dtype differs from native"
+    },
+    {
+      "kind": "wrong checkpoint rank",
+      "error": "Native initial checkpoint belongs to another rank"
+    }
+  ],
+  "execution_completed": true,
+  "passed": true,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_target_dense_replay.py": "656b3539b17f4b91fa9ed4fd311176189d26dd7ff458997e5b7e683e842b751c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/target_dense_replay.py": "19ceb02b2f4cbc589a78790e03d1ac80288ecc7a97c376e0a0dcd36a0e7819d9"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "observed_at": "2026-11-14T21:20:53.582207+00:00",
+  "passed": true,
+  "scope": "Authorized cleanup of an exact duplicate extracted archive and superseded tiny CPU probe outputs. Required inputs/runtime/source and original red evidence remain. No cloud deletion or job control.",
+  "removed_files": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-completed-analysis-1114h/evidence.tar",
+      "bytes": 890880,
+      "sha256": "923addb27ae2f195d2fc32464d9f2deadfefa9714246524658e6bccd37d7f0b9"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/initial_rank0.pt",
+      "bytes": 26911,
+      "sha256": "6ebfa8bd1a6c895891f5c92fa19f240736a6230c18853e673038a354bd6f148b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/initial_rank1.pt",
+      "bytes": 26911,
+      "sha256": "cd6f5ffd6dceadba08f87d5e956b3f46a69ebb6eccc7eca05d1ebe59188c3438"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 1753,
+      "sha256": "d98df0fe890615c19220ea3c2e45dc550e30577da06ab0426c58df8612db0c15"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 1753,
+      "sha256": "cac68d3312369311f68ff32980cca6716d34aee249c4fb8c3b0994df1b1b7e58"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 1753,
+      "sha256": "964079c36d440297a90f55238600d3e66a85d0afba8497877a49cc2852cbe6e4"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 1753,
+      "sha256": "23a5a1e0b09cd69e6140cdbb155d86d741db91d7c6399810a04945e9d51ecc2f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 1753,
+      "sha256": "c46a479cc6610afef84be15c5e488a14d9c874c04b429128a783e0ab9f19fe86"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 1753,
+      "sha256": "839d5a34d3ccaa22cd94250feff9c6160d8e46dd6e57ce1f3995e14f235124c1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 1753,
+      "sha256": "ffa9d4c9805eb0d954525b1bab728b80b5f2c5261d78bf35af236aea9ae369be"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage0/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 1753,
+      "sha256": "b638272c2c6f67b305c1c1fe9907e1c0ef9f605e959968a59b3343ada933db6f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter0_mb0.pt",
+      "bytes": 1795,
+      "sha256": "1e566a5653d4dd2cfa70258afa909cca925fa1d2364040dd03202465c5fba5be"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter0_mb1.pt",
+      "bytes": 1795,
+      "sha256": "ac09d969930f2273ff30357cc32a3301b14f1c98d846de4abdef5b1136e4ab5c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter0_mb2.pt",
+      "bytes": 1795,
+      "sha256": "0a77e0b7eee4026b3ceafc4562f6bc33a69516d148cf40259f78b42f92b0436c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter0_mb3.pt",
+      "bytes": 1795,
+      "sha256": "23bb9980315a9389365c82e5f731500e36ce54241a76ceac040adff5fd18f97a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter1_mb0.pt",
+      "bytes": 1795,
+      "sha256": "c5798268c7bfd162e0556342c9a2a7d76d88006b012e5ee9c1ffdee128359dfb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter1_mb1.pt",
+      "bytes": 1795,
+      "sha256": "e551bf3417c44de77e1e185457572309719215e5ad17b90a706d18f81dc3cedd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter1_mb2.pt",
+      "bytes": 1795,
+      "sha256": "2e4b34f2c041fff803a607e180ff415b20fcb11e1fd7f6eb9b9c198016580471"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115gd/pipeline_stage1/activation_to_rank1_iter1_mb3.pt",
+      "bytes": 1795,
+      "sha256": "f9db3f94c2daf4fb08ff5f46fe763129a066f26bdcb66082c2344c36cfca4fc7"
+    }
+  ],
+  "bytes_removed": 973086,
+  "free_bytes_before": 219207733248,
+  "free_bytes_after": 219208749056,
+  "retained_extracted_archive_members": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-completed-analysis-1114h/repetition0.json",
+      "bytes": 439249,
+      "sha256": "69c2829f64ccc1d73659a87bc83d019a68a5001ef69d5d459ca0730a51a1e97d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-completed-analysis-1114h/repetition1.json",
+      "bytes": 439655,
+      "sha256": "8fa39309ae0aa5c1cbd4198959630a46cf5139750d99ebd714bc77485748ee96"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-completed-analysis-1114h/business.json",
+      "bytes": 2590,
+      "sha256": "82b954f5601225dea92a79f5f07ca80d7d34e00299c1cdb352b94d1ba52affa0"
+    }
+  ],
+  "retained_latest_cpu_probe": "target_dense_replay_cpu_1115ge.json",
+  "frozen_sources_unchanged": 2185
+}

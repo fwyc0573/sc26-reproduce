@@ -1,0 +1,184 @@
+"""Qualify target native initialization APIs and pipeline receive-object preservation on CPU."""
+
+import argparse
+from contextlib import ExitStack
+import hashlib
+import json
+from pathlib import Path
+import random
+import sys
+from unittest.mock import patch
+
+import numpy as np
+import torch
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target-source", type=Path, required=True)
+    parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    options = parser.parse_args()
+    options.directory.mkdir(parents=True, exist_ok=False)
+    sys.path.insert(0, str(options.target_source.resolve()))
+    from megatron.core.optimizer.optimizer import ChainedOptimizer, FP32Optimizer
+    from megatron.core.optimizer.optimizer_config import OptimizerConfig
+    from megatron.core.transformer.transformer_config import TransformerConfig
+    from megatron.core import tensor_parallel
+    import megatron.core.pipeline_parallel.schedules as schedules
+    import megatron.training.training as training
+    from target_work_audit import state_identities
+    from target_dense_replay import restore_initial_state, restore_rng_state, replay_pipeline_inputs
+    from audit_old_dense_work import tensor_identity
+    from compare_dense_work_audits import identity
+
+    report = {"scope": "CPU native ChainedOptimizer/FP32 checkpoint APIs and actual target F/B schedule receive-buffer preservation. CUDA scalar allocation/RNG use CPU fixtures; inner updates use Torch Adam. No CUDA/FusedAdam/reduction/fullfake/timing acceptance.",
+              "python": sys.version, "torch": torch.__version__, "cases": [], "refusals": [],
+              "execution_completed": False}
+    original_forward, original_backward = schedules.forward_step, schedules.backward_step
+
+    class Model(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.linear = torch.nn.Linear(4, 1, bias=False)
+            self.linear.weight.data.fill_(0.25)
+            self.input_tensor = None
+
+        def set_input_tensor(self, tensors):
+            self.input_tensor = tensors[0]
+
+        def forward(self, values):
+            return self.linear(values if self.input_tensor is None else self.input_tensor)
+
+    original_tensor = torch.tensor
+
+    def cpu_scalar(*args, **kwargs):
+        if kwargs.get("device") == "cuda":
+            kwargs["device"] = "cpu"
+        return original_tensor(*args, **kwargs)
+
+    try:
+        for stage in (0, 1):
+            model = Model()
+            adam = torch.optim.Adam(model.parameters(), lr=0.1)
+            with patch.object(torch, "tensor", cpu_scalar):
+                optimizer = ChainedOptimizer([FP32Optimizer(adam, OptimizerConfig(), lambda *args: None)])
+            scheduler = torch.optim.lr_scheduler.StepLR(adam, step_size=1, gamma=0.9)
+            model(torch.ones(1, 4)).sum().backward()
+            adam.step()
+            scheduler.step()
+            adam.zero_grad()
+            rng = [{"random_rng_state": random.getstate(), "np_rng_state": np.random.get_state(),
+                    "torch_rng_state": torch.get_rng_state(), "cuda_rng_state": torch.get_rng_state(),
+                    "rng_tracker_states": {"model-parallel-rng": torch.get_rng_state()}}]
+            audit = {"logical_rank": stage, "parameter_shapes": [
+                {"name": f"0.{name}", **tensor_identity(param)} for name, param in model.named_parameters()],
+                "optimizer_initial_state": json.loads(json.dumps(state_identities(optimizer.state_dict()))),
+                "scheduler_initial_state": scheduler.state_dict(), "steps": []}
+            checkpoint = options.directory / f"initial_rank{stage}.pt"
+            torch.save({"rank": stage, "model": [model.state_dict()], "optimizer": optimizer.state_dict(),
+                        "scheduler": scheduler.state_dict(), "rng_state": rng}, checkpoint)
+            model.linear.weight.data.fill_(8.0)
+            adam.state.clear()
+            scheduler.last_epoch = 9
+            saved_rng = restore_initial_state([model], optimizer, scheduler, checkpoint, audit)
+            with patch.object(torch.cuda, "set_rng_state", torch.set_rng_state):
+                restore_rng_state(saved_rng)
+            assert random.getstate() == rng[0]["random_rng_state"]
+            assert np.array_equal(np.random.get_state()[1], rng[0]["np_rng_state"][1])
+            assert torch.equal(torch.get_rng_state(), rng[0]["torch_rng_state"])
+            assert torch.equal(tensor_parallel.get_cuda_rng_tracker().get_states()["model-parallel-rng"],
+                               rng[0]["rng_tracker_states"]["model-parallel-rng"])
+            config = TransformerConfig(num_layers=2, hidden_size=4, num_attention_heads=1,
+                gradient_accumulation_fusion=False, deallocate_pipeline_outputs=False)
+            config.grad_scale_func = lambda tensor: tensor
+            directory = options.directory / f"pipeline_stage{stage}"
+            directory.mkdir()
+            for step in range(2):
+                boundaries = []
+                for microbatch in range(4):
+                    activation = torch.full((1, 4), float(microbatch + 1)) if stage else None
+                    gradient = torch.full((1, 1), float(microbatch + 1)) if not stage else None
+                    boundaries.append({"input": tensor_identity(activation),
+                                       "output_gradient": tensor_identity(gradient)})
+                    if activation is not None:
+                        torch.save(activation, directory / f"activation_to_rank{stage}_iter{step}_mb{microbatch}.pt")
+                    if gradient is not None:
+                        torch.save(gradient, directory / f"grad_to_rank{stage}_iter{step}_mb{microbatch}.pt")
+                audit["steps"].append({"pipeline": boundaries, "forward_count": 4, "backward_count": 4})
+            checked = []
+
+            def forward_func(iterator, module):
+                output = module(torch.ones(1, 4))
+                return output, lambda tensor: (tensor.sum(), {"lm loss": tensor.sum().detach()})
+
+            def native_step():
+                adam.zero_grad()
+                for microbatch in range(4):
+                    incoming = torch.full((1, 4), -9.0, requires_grad=True) if stage else None
+                    gradient = torch.full((1, 1), -8.0) if not stage else None
+                    incoming_pointer = None if incoming is None else incoming.data_ptr()
+                    gradient_pointer = None if gradient is None else gradient.data_ptr()
+                    output, tokens = schedules.forward_step(forward_func, None, model, 4,
+                        [incoming], [], config, 1, current_microbatch=microbatch, is_last_stage=bool(stage))
+                    weight = model.linear.weight.detach().clone()
+                    received_grad = schedules.backward_step([incoming], output, [gradient], config)
+                    if stage:
+                        assert incoming.data_ptr() == incoming_pointer
+                        assert torch.equal(incoming, torch.full_like(incoming, microbatch + 1.0))
+                        # Native loss scales each microbatch by the four-microbatch count.
+                        assert torch.equal(incoming.grad, weight / 4)
+                        assert torch.equal(received_grad[0], incoming.grad)
+                    else:
+                        assert gradient.data_ptr() == gradient_pointer
+                        assert torch.equal(gradient, torch.full_like(gradient, microbatch + 1.0))
+                    checked.append({"microbatch": microbatch, "original_object_and_gradient_exact": True})
+                adam.step()
+                return "native_result"
+
+            with patch.object(training, "train_step", native_step):
+                with replay_pipeline_inputs(directory, audit) as replayed:
+                    assert training.train_step() == "native_result"
+                    assert training.train_step() == "native_result"
+                assert training.train_step is native_step
+            assert schedules.forward_step is original_forward and schedules.backward_step is original_backward
+            assert len(replayed) == len(checked) == 8
+            report["cases"].append({"stage": stage, "initial_model_optimizer_scheduler_rng_exact": True,
+                "native_steps": 2, "native_forward_backward_pairs": len(checked),
+                "receives_preserved": len(replayed), "native_functions_restored": True})
+            bad_receives = [("missing receive", None),
+                            ("wrong receive dtype", torch.ones(1, 4, dtype=torch.float64))] if stage else [
+                            ("unexpected terminal receive", torch.ones(1, 4))]
+            for kind, value in bad_receives:
+                def invalid_step():
+                    return schedules.forward_step(forward_func, None, model, 4,
+                        [value], [], config, 1, current_microbatch=0, is_last_stage=bool(stage))
+                try:
+                    with patch.object(training, "train_step", invalid_step), replay_pipeline_inputs(directory, audit):
+                        training.train_step()
+                except ValueError as error:
+                    report["refusals"].append({"kind": kind, "error": str(error)})
+                else:
+                    raise AssertionError("An invalid pipeline receive was accepted: " + kind)
+            wrong_rank = dict(audit, logical_rank=stage + 2)
+            try:
+                restore_initial_state([model], optimizer, scheduler, checkpoint, wrong_rank)
+            except ValueError as error:
+                report["refusals"].append({"kind": "wrong checkpoint rank", "error": str(error)})
+            else:
+                raise AssertionError("A checkpoint from a different rank was accepted")
+        report.update(execution_completed=True, passed=True)
+    except Exception as error:
+        report.update(passed=False, error_type=type(error).__name__, error=str(error))
+        raise
+    finally:
+        report["source_sha256"] = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in
+            (Path(__file__), Path(__file__).with_name("target_dense_replay.py"))}
+        with options.output.open("x") as output:
+            json.dump(report, output, indent=2)
+    print("TARGET_DENSE_NATIVE_REPLAY_CPU_PASS", len(report["cases"]), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

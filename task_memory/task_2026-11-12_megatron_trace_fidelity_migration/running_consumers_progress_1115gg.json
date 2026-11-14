@@ -1,0 +1,178 @@
+{
+  "observed_at": "2026-11-14T21:21:13.685563+00:00",
+  "scope": "Read-only selected running-consumer progress; no complete native/state/timing verdict.",
+  "target": {
+    "business_exists": false,
+    "rank_audits_published": [],
+    "ranks": [
+      {
+        "rank": 0,
+        "collective_manifests": [
+          {
+            "step": 0,
+            "completed": true,
+            "count": 8
+          },
+          {
+            "step": 1,
+            "completed": true,
+            "count": 7
+          },
+          {
+            "step": 2,
+            "completed": true,
+            "count": 7
+          },
+          {
+            "step": 3,
+            "completed": true,
+            "count": 7
+          },
+          {
+            "step": 4,
+            "completed": true,
+            "count": 7
+          }
+        ]
+      },
+      {
+        "rank": 1,
+        "collective_manifests": [
+          {
+            "step": 0,
+            "completed": true,
+            "count": 8
+          },
+          {
+            "step": 1,
+            "completed": true,
+            "count": 7
+          },
+          {
+            "step": 2,
+            "completed": true,
+            "count": 7
+          },
+          {
+            "step": 3,
+            "completed": true,
+            "count": 7
+          },
+          {
+            "step": 4,
+            "completed": true,
+            "count": 7
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "collective_manifests": [
+          {
+            "step": 0,
+            "completed": true,
+            "count": 21
+          },
+          {
+            "step": 1,
+            "completed": true,
+            "count": 20
+          },
+          {
+            "step": 2,
+            "completed": true,
+            "count": 20
+          },
+          {
+            "step": 3,
+            "completed": true,
+            "count": 20
+          },
+          {
+            "step": 4,
+            "completed": true,
+            "count": 20
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "collective_manifests": [
+          {
+            "step": 0,
+            "completed": true,
+            "count": 21
+          },
+          {
+            "step": 1,
+            "completed": true,
+            "count": 20
+          },
+          {
+            "step": 2,
+            "completed": true,
+            "count": 20
+          },
+          {
+            "step": 3,
+            "completed": true,
+            "count": 20
+          },
+          {
+            "step": 4,
+            "completed": true,
+            "count": 20
+          }
+        ]
+      }
+    ],
+    "iteration_log_lines": [
+      " [2026-11-14 20:52:12.716215] iteration        1/      15 | consumed samples:            8 | elapsed time per iteration (ms): 556754.4 | learning rate: 4.687500E-08 | global batch size:     8 | lm loss: 1.169692E+01 | loss scale: 128.0 | grad norm: 27.578 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+      " [2026-11-14 20:59:22.561122] iteration        2/      15 | consumed samples:           16 | elapsed time per iteration (ms): 429844.8 | learning rate: 9.375000E-08 | global batch size:     8 | lm loss: 1.167017E+01 | loss scale: 128.0 | grad norm: 32.452 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+      " [2026-11-14 21:06:37.154273] iteration        3/      15 | consumed samples:           24 | elapsed time per iteration (ms): 434593.0 | learning rate: 1.406250E-07 | global batch size:     8 | lm loss: 1.161864E+01 | loss scale: 128.0 | grad norm: 28.540 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+      " [2026-11-14 21:13:49.356304] iteration        4/      15 | consumed samples:           32 | elapsed time per iteration (ms): 432202.0 | learning rate: 1.875000E-07 | global batch size:     8 | lm loss: 1.167270E+01 | loss scale: 128.0 | grad norm: 28.021 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+      " [2026-11-14 21:21:00.920778] iteration        5/      15 | consumed samples:           40 | elapsed time per iteration (ms): 431564.3 | learning rate: 2.343750E-07 | global batch size:     8 | lm loss: 1.163234E+01 | loss scale: 128.0 | grad norm: 27.532 | number of skipped iterations:   0 | number of nan iterations:   0 |"
+    ]
+  },
+  "dense": {
+    "2": {
+      "directory_exists": true,
+      "capture_json_paths": [],
+      "top_level_files": [
+        "controls.json",
+        "repetition0_rank2_nvtx.log",
+        "repetition0_rank2_nvtx.nsys-rep",
+        "repetition0_rank2_nvtx.sqlite",
+        "repetition0_rank2_nvtx_export.log",
+        "repetition0_rank2_off.log",
+        "repetition0_rank2_on.log",
+        "repetition0_rank2_on_nvtx.log",
+        "repetition0_rank2_on_nvtx.nsys-rep",
+        "repetition0_rank2_on_nvtx.sqlite",
+        "repetition0_rank2_on_nvtx_export.log",
+        "repetition1_rank2_nvtx.log",
+        "repetition1_rank2_nvtx.nsys-rep",
+        "repetition1_rank2_nvtx.sqlite",
+        "repetition1_rank2_nvtx_export.log",
+        "repetition1_rank2_off.log",
+        "repetition1_rank2_on.log",
+        "repetition1_rank2_on_nvtx.log",
+        "repetition1_rank2_on_nvtx.nsys-rep",
+        "repetition1_rank2_on_nvtx.sqlite",
+        "repetition1_rank2_on_nvtx_export.log",
+        "repetition2_rank2_nvtx.log",
+        "repetition2_rank2_nvtx.nsys-rep",
+        "repetition2_rank2_nvtx.sqlite",
+        "repetition2_rank2_nvtx_export.log",
+        "repetition2_rank2_off.log",
+        "repetition2_rank2_on.log",
+        "repetition2_rank2_on_nvtx.log"
+      ]
+    },
+    "3": {
+      "directory_exists": false,
+      "capture_json_paths": [],
+      "top_level_files": []
+    }
+  }
+}
