@@ -1,0 +1,32 @@
+{
+  "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json": {
+    "sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+    "bytes": 188937,
+    "execution_completed": true
+  },
+  "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition1/native_work.json": {
+    "sha256": "4e9bcd7212c9beb5f8207a24222e6efa90e0575bce0f7035d8b7c9d6a263303e",
+    "bytes": 188937,
+    "execution_completed": true
+  },
+  "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition2/native_work.json": {
+    "sha256": "345f0db22091fb060434fd066ef4de39291d655f9347eca02b876a00031c2e4c",
+    "bytes": 188937,
+    "execution_completed": true
+  },
+  "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json": {
+    "sha256": "9e68dc4871b14260b0d0c6d6f52cbd555dca2553b2e24ae583c0e4fde3714c64",
+    "bytes": 225897,
+    "execution_completed": true
+  },
+  "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition1/native_work.json": {
+    "sha256": "09cdb8e2ab0bc654f87ba89c5728ab53f79ea00c33ed88aec8dd473c1c587ea0",
+    "bytes": 225897,
+    "execution_completed": true
+  },
+  "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition2/native_work.json": {
+    "sha256": "ed0fe33871b80c343629361458f1d85c03b78144cc230c0441418a856932787a",
+    "bytes": 225897,
+    "execution_completed": true
+  }
+}

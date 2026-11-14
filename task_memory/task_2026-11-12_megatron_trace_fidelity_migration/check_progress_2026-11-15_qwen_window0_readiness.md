@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Rechecked native720rank-steps/355source release; preparedfullfakeGPU dependency is cleared. |
 | 2026-11-15 | Rechecked expert windows1/2 complete readiness and independent12hash release; TP2/fake remainpending. |
 | 2026-11-15 | Checked complete480-payload readiness and retained full fake/formal dependencies. |
 | 2026-11-15 | Rechecked the small independent-window skill update after15reference/packaging checks; mainline remainsP3/P4. |
@@ -26,14 +27,14 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 72fe8e7之后至1115p独立窗口完成｜**当前前沿：** P3/P4完整窗口qualification与fake验证。
+**检测窗口：** 5da65e7之后至1115m完整native窗口｜**当前前沿：** P3/P4完整窗口qualification与fake验证。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | 已有480资格/skillcase完成；新CPU入口只串联下一窗口所需现有qualifiers，未扩展算术工具。 |
 | D2 细节反复重试 | CLEAR | 固定step0假设经448held-out payloads验证；不重跑passednative/state。 |
 | D3 支线问题修补 | CLEAR | 输入资格及已授权storage属于P3/P4。 |
-| D4 可并行任务停滞 | CLEAR | native8GPU与TP2两个CPU窗口并行；expert两个窗口均完成，fake等待真实GPU释放。 |
+| D4 可并行任务停滞 | CLEAR | native六窗口已完成并释放8GPU；TP2两个CPU窗口并行，准备立即提交fullfake。 |
 | D5 超范围镀金 | CLEAR | 未改变core/schema/阈值。 |
 | D6 分析空转 | CLEAR | 新两个窗口960reductionpayloads/12hash释放有实际结果；TP2资格/fake继续。 |
 | D7 路线违背 | CLEAR | fixedtarget、strict/coarse、B-before-A及8GPU上限保持。 |
@@ -52,7 +53,7 @@
 
 **接下去的路线：**
 1. P4：消费TP2CPU8666/1160 → 完成标志：每窗口全部输入strict资格及独立终态/hash释放。
-2. 并行P3/P4：native92247完成TP2window2；对实际完整窗口准备CPUqualification → 完成标志：每case/rank/15steps及输入资格完整。
+2. 并行P3/P4：对已完成TP2window2提交CPUqualification → 完成标志：每case/rank/15steps及输入资格完整。
 3. P4：native8GPU实际结束且355hash释放后，提交已准备1115efullfake → 完成标志：当前初始化及全部15stepwork/stateexact。
 4. P3/P4剩余Dense/default/overlap/formal → P5b/P6B → P6A → P7。
 
@@ -60,4 +61,4 @@
 
 1. window0输入资格和skill的15个引用检查已完成；仍不能声称fakecompute或端到端timingPASS。
 2. 跨窗口cycle适用性必须逐窗口验证；CPU55775已完成两个新窗口的固定假设验证；完整fake/state仍待执行。
-3. native8GPU未释放；保持launcher存活并让新大产物留在个人云卷。
+3. native8GPU和355hash已独立释放；立即提交fullfake，并让新大产物留在个人云卷。

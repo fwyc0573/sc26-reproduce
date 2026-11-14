@@ -1,0 +1,108 @@
+{
+  "observed_at": "2026-11-14T16:51:11.647523+00:00",
+  "scope": "Completed deterministic native input/state observation; independent complete-window identities and terminal/source release, not unperturbed timing acceptance.",
+  "windows": [
+    {
+      "case": "expert_replicas",
+      "repetition": 0,
+      "work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+      "work_report_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+      "rank_steps": 120,
+      "forward_calls": 960,
+      "backward_calls": 960,
+      "optimizer_steps": 120
+    },
+    {
+      "case": "expert_replicas",
+      "repetition": 1,
+      "work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition1/native_work.json",
+      "work_report_sha256": "4e9bcd7212c9beb5f8207a24222e6efa90e0575bce0f7035d8b7c9d6a263303e",
+      "rank_steps": 120,
+      "forward_calls": 960,
+      "backward_calls": 960,
+      "optimizer_steps": 120
+    },
+    {
+      "case": "expert_replicas",
+      "repetition": 2,
+      "work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition2/native_work.json",
+      "work_report_sha256": "345f0db22091fb060434fd066ef4de39291d655f9347eca02b876a00031c2e4c",
+      "rank_steps": 120,
+      "forward_calls": 960,
+      "backward_calls": 960,
+      "optimizer_steps": 120
+    },
+    {
+      "case": "tensor_parallel",
+      "repetition": 0,
+      "work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json",
+      "work_report_sha256": "9e68dc4871b14260b0d0c6d6f52cbd555dca2553b2e24ae583c0e4fde3714c64",
+      "rank_steps": 120,
+      "forward_calls": 960,
+      "backward_calls": 960,
+      "optimizer_steps": 120
+    },
+    {
+      "case": "tensor_parallel",
+      "repetition": 1,
+      "work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition1/native_work.json",
+      "work_report_sha256": "09cdb8e2ab0bc654f87ba89c5728ab53f79ea00c33ed88aec8dd473c1c587ea0",
+      "rank_steps": 120,
+      "forward_calls": 960,
+      "backward_calls": 960,
+      "optimizer_steps": 120
+    },
+    {
+      "case": "tensor_parallel",
+      "repetition": 2,
+      "work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition2/native_work.json",
+      "work_report_sha256": "ed0fe33871b80c343629361458f1d85c03b78144cc230c0441418a856932787a",
+      "rank_steps": 120,
+      "forward_calls": 960,
+      "backward_calls": 960,
+      "optimizer_steps": 120
+    }
+  ],
+  "complete_rank_steps": 720,
+  "measured_rank_steps": 480,
+  "gpu_containers_ended": true,
+  "identity_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_window_identity_1115m.json",
+  "identity_sha256": "8c6505f891e8230869712dffbbac228bc1d634565ce06bdd4271fa3d189be34d",
+  "owners": [
+    {
+      "owner_session": 92247,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_formal_inputs_submission_1114ey.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_formal_inputs_1114ew.json",
+      "business_sha256": "fae407245c1c58fe1d38c74dbbde319099548c56d0eb7f0858ff07cd589b6c5b",
+      "source_hash_count": 355,
+      "hash_mismatches": [],
+      "source_freeze_released": true,
+      "job": {
+        "name": "exp-1114-232206-991894",
+        "uid": "0719394c-cc15-4c78-b4b6-139b1f9dac96",
+        "creator": "i-fengyicheng",
+        "phase": "Succeeded",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1114-232206-991894-cfcd2084",
+            "phase": "Succeeded",
+            "node": "gpu-h800-0084.host.platform.shaipower.com",
+            "containers": [
+              {
+                "exit_code": 0,
+                "reason": "Completed",
+                "finished_at": "2026-11-14T16:49:18Z",
+                "restart_count": 0,
+                "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
