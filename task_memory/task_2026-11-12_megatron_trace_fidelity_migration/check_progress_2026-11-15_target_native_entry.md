@@ -18,7 +18,7 @@ Modification History
 | P3 old measurement/RCA | TODO | Dense 同 CMD capture 在运行；首轮 forward elapsed/active/span 已记录，历史 forward/default 失败尚未解决。 |
 | P4 justified corrections | TODO | 720 exact fake rank-steps 保留；formal timing 未通过。 |
 | P5a target mapping | PASS | 原生 API、runtime 与 bootstrap 已验证。 |
-| P5b target port | TODO | Triton GPU修复通过；persistent LayerNorm实际constructor失败已复现。原生normalization/相同redloop/first-last stage构造已通过，unique GPU successor待提交。 |
+| P5b target port | TODO | Triton GPU修复通过；persistent LayerNorm实际constructor失败已复现。原生normalization/相同redloop/first-last stage构造已通过，实际GPU successor完成构造后first forward缺softmaxextension；CPU build缺SDKheader，修复后再提交。 |
 | P6B validation | TODO | Migrated compute/default/overlap/fullfake 待验证。 |
 | P6A full-model accuracy | TODO | 依约在 B 之后确定资源。 |
 | P7 skills/archive | TODO | 最终 skills、archive 和 branch 整合待完成。 |
@@ -53,7 +53,7 @@ Modification History
 
 **接下去的路线：**
 1. 已完成原生normalization CPU build/import、相同redloop、actual-size first/last stage构造和optimizer依赖检查；不要重复已通过的资格。
-2. 四H800实际native训练 → 完成标志：60rank-steps/40measured coarse samples，独立business/container/source release。CPU prerequisites未通过不得提交。
+2. 先完成实际configured softmax imports/availability和CPU SDKheader，再四H800 native训练 → 完成标志：60rank-steps/40measured coarse samples，独立business/container/source release。
 3. 并行：Dense完整same-CMD capture/分析 ‖ target native通信/remote operands/fake-state；随后B formal/default/overlap/fullfake → A → skills/archive。
 
 ## 4. 最值得关注的 3 点

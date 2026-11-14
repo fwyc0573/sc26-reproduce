@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "execution_completed": true,
+  "returncode": 1,
+  "original_error": "fatal error: cuda_profiler_api.h: No such file or directory",
+  "log": "/data/ycfeng/tmp/megatron-softmax-build-1115dv.log",
+  "log_sha256": "f2de026172dd790dcb09c348de93bdb024aec42de0208440de60e2a4fc27ea8d",
+  "native_apex_source": "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1",
+  "build_setup": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/setup.py",
+  "setup_sha256": "72101dfd0376055df0082248db6d8e17f55821d11191aa669731dd0e234271eb",
+  "native_source_modified": false,
+  "scope": "CPU cross-build prerequisite failure; no GPU allocation."
+}

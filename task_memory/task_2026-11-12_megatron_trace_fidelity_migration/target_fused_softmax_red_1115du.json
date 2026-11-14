@@ -1,0 +1,11 @@
+{
+  "execution_completed": true,
+  "passed": false,
+  "returncode": 1,
+  "script": "tests/integration/megatron_fidelity/probe_target_fused_softmax.py",
+  "script_sha256": "aab8e06c0240cd76c6a6cc4dfb2cf0842bd35ce73cb8e508b69a2723f8f98813",
+  "log": "/data/ycfeng/tmp/megatron-target-softmax-red-1115du.log",
+  "log_sha256": "7a510e077f77ad77434770f75cae4b1b17eca28b8edff3f3c83b9704d1e716a9",
+  "original_error": "ModuleNotFoundError: No module named 'scaled_masked_softmax_cuda'",
+  "scope": "Actual configured native kernel-availability branch reproduces first GPU forward failure."
+}

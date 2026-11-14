@@ -1,0 +1,113 @@
+{
+  "job": "exp-1115-035004-724641",
+  "replica": "exp-1115-035004-724641-cfcd2084",
+  "node": "gpu-h800-0535.host.platform.shaipower.com",
+  "phase": "Failed",
+  "original_error": "ModuleNotFoundError: No module named 'scaled_masked_softmax_cuda'",
+  "business_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_1115dq/business.json",
+  "business_sha256": "b8c73773f8f19a900f4bed548f6a010373ca0804efcdad2256e7f8a1525bc27b",
+  "container_finished_at_utc": "2026-11-14T19:50:58Z",
+  "launcher_cleanup_at_hkt": "2026-11-15T03:51:06.153+08:00",
+  "initiating_workload_cause": "Native fused softmax availability probe imports a missing Apex extension during first forward; target native dependency compilation prepares only dataset helpers. Actual CPU configured probe reproduces same missing module.",
+  "initiating_manual_stop_actor": "UNKNOWN",
+  "initiating_manual_stop_reason": "UNKNOWN",
+  "queries": [
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.647979+00:00",
+      "finished_at": "2026-11-14T19:53:03.083502+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/existing-deepscan.json",
+      "sha256": "a1ff0241d886c8b37791263861eeb47d65c7b1d113d9dc89b44590c819cc4e57"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.644108+00:00",
+      "finished_at": "2026-11-14T19:53:02.815337+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/incident-logs.json",
+      "sha256": "c49b8928a18f265cab83d3b24eda3ba891a497adc399cfe00042c5c4c1b6d689"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.646457+00:00",
+      "finished_at": "2026-11-14T19:53:39.636755+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/replica-audit.json",
+      "sha256": "e813ac44b47b3c48744b78b4f9127f5bad52abc3ccba23df19b239345e6b4a8d"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.641230+00:00",
+      "finished_at": "2026-11-14T19:53:06.716450+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/replica-historical-events.json",
+      "sha256": "1482b0512b11f22845921e2dae9238f53566b4dc9f03e94c70c93cbebb34b046"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.643483+00:00",
+      "finished_at": "2026-11-14T19:53:01.895871+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/replica-live-events.json",
+      "sha256": "134a56472410366c0809bb9c4eb6ec7c95dfda24f2be5878db4f9bb4fb2ec334"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.645378+00:00",
+      "finished_at": "2026-11-14T19:53:39.437759+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/rjob-audit.json",
+      "sha256": "c4ebd8a9aeb6b1e5cbf27a89916933b60666924c8e41876b6b734cef226ae4de"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.639601+00:00",
+      "finished_at": "2026-11-14T19:53:06.720740+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/rjob-historical-events.json",
+      "sha256": "f34e344e35b9342337e965df59ed975f199f9bfdd466adbc23e538083bd82d27"
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T19:53:01.642261+00:00",
+      "finished_at": "2026-11-14T19:53:01.819721+00:00",
+      "job": "exp-1115-035004-724641",
+      "replica": "exp-1115-035004-724641-cfcd2084",
+      "rjob_uid": "02dd839b-6fc0-4bb9-8a82-b8b001e18631",
+      "replica_uid": "4062adaf-3c5a-416c-8b63-3ea0a17d33cf",
+      "path": "/data/ycfeng/tmp/megatron-target-softmax-rca-1115dw/rjob-live-events.json",
+      "sha256": "262b8830c5072aa2f2d6793eb8253cb3c72cd7580449ed032c7fbaa21fdd55b5"
+    }
+  ],
+  "scope": "Native model constructors completed, first forward failed; no complete training/timing result."
+}
