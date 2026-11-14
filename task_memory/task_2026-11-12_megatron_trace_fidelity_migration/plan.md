@@ -4,7 +4,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-11-14 | Recorded exact CPU Pod-affinity rejection, prepared zero-GPU replacement and current6/12original capture frontier. |
+| 2026-11-14 | Full Dense captures and754hashrelease complete; removed6.35GiB superseded CUDA12 assets and verified the preserved target runtime. |
 | 2026-11-14 | Optimizer MP scalar caller/scheduler passes89companyCPUchecks;375hashesreleased; matched GPU timing and other backend MP paths remain next. |
 | 2026-11-14 | MP profiling/global-placement adapters pass38localchecks; native4GPU1114bm owns345frozen core/capture files; external optional backend latency remains unqualified. |
 | 2026-11-14 | NativeMP full120steps/240scalars/180exactnorms and345source release complete; strict fake1GPU1114bn runs with343source freeze. |
@@ -71,7 +71,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |
 
-P3/P4 current frontier, November 14, 2026: the one-rank actual CUDA regression has15exactnorms/60exactcollectivereplays and10optimizer compute-conservation passes; owner67566 and407hashes are released. CompanyCPU1114dq has prepared two native-exact initial weights,240pipeline links and six revisedCLIpartitions; actual posterior initializer and18CMD-onlyselection checks pass, owner81234 and438hashes are released. Verified changes are committed at5a0d103; sixsingletonH800 workers are Running underexp-1114-191644-597407/owner4904 for12strictCMD-on commands/120measuredsamples. Preserve originalfake96221 onnode0162 with343frozenfiles (sixcommandscomplete); the combined commitment is7H800≤8. Fullcoarse/native/step/default/overlap, fixedtargetmigration, B/A and finaldelivery remain unfinished.
+P3/P4 current frontier, November14,2026: corrected six-worker capture and original sequential fake both complete all12commands/120measuredranksteps/180native-exactnorms/720exactcollectivereplays. Corrected360subopobservations (120optimizer,240loss_func) conservecomputation; maxparsererror9.15527343769984e-7ms. Actual six-report assembly and three direct invalid-case refusalsPASS. IndependentpersonalAPI verifies bothSucceeded/ownerexit0/containerexit0/restart0/image/localNFS/creator and411+343unchangedhashes; bothfreezesreleased. CurrenttaskGPUcommitment0. CPUoriginal-repetition0simulation exp-1114-192446-136320 stillcannotcreateitsPod; owner87247/443sourcefreeze remain, anditsstop/replacementawaitspecificapproval. Nativeeventprobe1114ec is preparedonly. Cleanupremoves6.351837GiB supersededCUDA12runtime/compiler; qualifiedCUDA13/pinnedtarget/importprobePASS. Proceedwithactualnative/coarse/simulationerrors, eventclockRCA, requiredQwen/default/overlap, thenfixedtargetmigration/B/A/finaldelivery. Aftereachstage, checklocaldisk andremoveunusedtask-createdlargecopieswithauthorityandconsumerchecks.
 
 ## Dependencies
 

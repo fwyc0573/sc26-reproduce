@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-11-14T14:38:07.886317+00:00",
+  "authorization": "Prior explicit task-created large/smoke cleanup authorization; repeated by the user on2026-11-14.",
+  "before_free_bytes": 67188764672,
+  "items": [
+    {
+      "path": "/data/ycfeng/envs/megatron-core020",
+      "reason": "Failed Torch2.6/cu124/TE2.20.2 candidate superseded by qualified Torch2.11/cu130 runtime. No current frozen inputs, active-process mappings, qualified-runtime symlinks or .pth dependencies. Metadata and original build failures retained.",
+      "unique_allocated_bytes": 6590164992,
+      "single_link_reclaimable_bytes": 6590164992,
+      "removed": true
+    },
+    {
+      "path": "/data/ycfeng/envs/cuda-12.3.2",
+      "reason": "Superseded CUDA12.3 compiler; qualified target uses its mounted CUDA13.0.88 nvcc. No current frozen inputs, runtime symlink or process mappings. Original compiler/build manifest and errors retained.",
+      "files": 1633,
+      "unique_allocated_bytes": 230068224,
+      "single_link_reclaimable_bytes": 230068224,
+      "removed": true
+    }
+  ],
+  "preserved": [
+    "/data/ycfeng/envs/megatron-core020-cu130",
+    "/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu",
+    "/data/ycfeng/envs/cuda-compat-13-0-580.178.04",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "/data/ycfeng/tmp/megatron-initial-shared-1112e.pt",
+    "/data/ycfeng/tmp/stepmind-env",
+    "All declared443CPU/411corrected/343original source inputs; formal cloud artifacts and original evidence."
+  ],
+  "after_free_bytes": 74014507008,
+  "observed_free_delta_bytes": 6825742336,
+  "reclaimed_allocated_bytes": 6820233216,
+  "runtime_after_cleanup": {
+    "evidence": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_runtime_after_cleanup_1114en.json",
+    "process_exit_code": 0,
+    "torch": "2.11.0",
+    "transformer_engine": "2.20.2",
+    "target_module_imports": {
+      "megatron.core": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/__init__.py",
+      "megatron.core.models.gpt.gpt_model": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/models/gpt/gpt_model.py",
+      "megatron.core.transformer.moe.experts": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/experts.py",
+      "megatron.training.arguments": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/arguments.py",
+      "megatron.training.training": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py"
+    },
+    "initial_probe_timeout_preserved": "/data/ycfeng/tmp/megatron-target-after-cleanup-1114ej.log",
+    "scoped_import_diagnostic_timeout_preserved": "/data/ycfeng/tmp/megatron-cleanup-import-diagnostic-1114el.log",
+    "successful_probe_log": "/data/ycfeng/tmp/megatron-after-cleanup-runtime-check-1114en.log"
+  }
+}

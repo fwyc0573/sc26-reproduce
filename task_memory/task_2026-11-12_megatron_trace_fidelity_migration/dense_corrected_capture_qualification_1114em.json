@@ -1,0 +1,34 @@
+{
+  "scope": "Actual six completed worker reports: strict matrix assembly and direct fault-injection refusals; native timing accuracy remains separate.",
+  "execution_completed": true,
+  "worker_count": 6,
+  "commands": 12,
+  "repetitions": 3,
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "measured_rank_steps": 120,
+  "qualified_native_norms": 180,
+  "exact_collective_replays": 720,
+  "optimizer_observations": 120,
+  "all_subop_observations": 360,
+  "max_parser_error_ms": 9.15527343769984e-07,
+  "compute_conserved": true,
+  "checks": [
+    {
+      "case": "missing_worker",
+      "refused": true,
+      "error": "Dense partition has not completed strict work"
+    },
+    {
+      "case": "incomplete_capture",
+      "refused": true,
+      "error": "Dense partition has not completed strict work"
+    },
+    {
+      "case": "shared_gpu",
+      "refused": true,
+      "error": "Dense partitions must use distinct singleton GPUs"
+    }
+  ],
+  "formal_acceptance_passed": false
+}
