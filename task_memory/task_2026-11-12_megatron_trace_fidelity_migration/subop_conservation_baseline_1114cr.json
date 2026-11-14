@@ -1,0 +1,540 @@
+{
+  "execution_completed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "observations": [
+    {
+      "ordinal": 5,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-b47f59728225",
+      "parent_ms": 87.13,
+      "children_compute_ms": 89.05000019073486,
+      "absolute_error_ms": 1.9200001907348678,
+      "relative_error_percent": 2.2036040293066312,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -1.9200000762939453,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.369999885559082,
+          "compute_offset_ms": -1.9200000762939453,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 21.449999809265137,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.68000030517578,
+          "compute_offset_ms": 21.449999809265137,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-f35058d4ca1f",
+      "parent_ms": 86.89,
+      "children_compute_ms": 88.72000026702881,
+      "absolute_error_ms": 1.830000267028808,
+      "relative_error_percent": 2.1061114823671403,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -1.8299999237060547,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.110000610351562,
+          "compute_offset_ms": -1.8299999237060547,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 21.280000686645508,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.60999965667725,
+          "compute_offset_ms": 21.280000686645508,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-6289e2e27088",
+      "parent_ms": 87.0,
+      "children_compute_ms": 90.97000026702881,
+      "absolute_error_ms": 3.9700002670288086,
+      "relative_error_percent": 4.563218697734263,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -3.9700002670288086,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 24.84000015258789,
+          "compute_offset_ms": -3.9700002670288086,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 20.869999885559082,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.13000011444092,
+          "compute_offset_ms": 20.869999885559082,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-9fa727fa0b3a",
+      "parent_ms": 86.94,
+      "children_compute_ms": 90.35999965667725,
+      "absolute_error_ms": 3.4199996566772484,
+      "relative_error_percent": 3.9337470171120867,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -3.4200000762939453,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.420000076293945,
+          "compute_offset_ms": -3.4200000762939453,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 20.0,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.9399995803833,
+          "compute_offset_ms": 20.0,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 9,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-43ba3bdc68e8",
+      "parent_ms": 87.18,
+      "children_compute_ms": 90.82999992370605,
+      "absolute_error_ms": 3.649999923706048,
+      "relative_error_percent": 4.186739990486404,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -3.6499996185302734,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 24.5600004196167,
+          "compute_offset_ms": -3.6499996185302734,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 20.910000801086426,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.26999950408936,
+          "compute_offset_ms": 20.910000801086426,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 10,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-6216a94c4f67",
+      "parent_ms": 86.93,
+      "children_compute_ms": 89.28000068664551,
+      "absolute_error_ms": 2.350000686645501,
+      "relative_error_percent": 2.7033253038600034,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -2.3500003814697266,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.449999809265137,
+          "compute_offset_ms": -2.3500003814697266,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 21.09999942779541,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.83000087738037,
+          "compute_offset_ms": 21.09999942779541,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 11,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-539f59eb39e7",
+      "parent_ms": 87.02,
+      "children_compute_ms": 89.46000003814697,
+      "absolute_error_ms": 2.4400000381469766,
+      "relative_error_percent": 2.8039531580636368,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -2.439999580383301,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.039999961853027,
+          "compute_offset_ms": -2.439999580383301,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 20.600000381469727,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.42000007629395,
+          "compute_offset_ms": 20.600000381469727,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 12,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-a5a4e8dc0e93",
+      "parent_ms": 86.97,
+      "children_compute_ms": 89.64000034332275,
+      "absolute_error_ms": 2.670000343322755,
+      "relative_error_percent": 3.070024541017311,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -2.6700000762939453,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.8100004196167,
+          "compute_offset_ms": -2.6700000762939453,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 21.140000343322754,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.82999992370605,
+          "compute_offset_ms": 21.140000343322754,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 13,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-9d7b690fc488",
+      "parent_ms": 86.96,
+      "children_compute_ms": 90.03000068664551,
+      "absolute_error_ms": 3.070000686645514,
+      "relative_error_percent": 3.5303595752593306,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -3.070000648498535,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.8100004196167,
+          "compute_offset_ms": -3.070000648498535,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 20.739999771118164,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.22000026702881,
+          "compute_offset_ms": 20.739999771118164,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    },
+    {
+      "ordinal": 14,
+      "rank": 0,
+      "name": "optimizer_step",
+      "cmd_uid": "cmd-545d80fd6111",
+      "parent_ms": 86.96,
+      "children_compute_ms": 89.63000011444092,
+      "absolute_error_ms": 2.670000114440924,
+      "relative_error_percent": 3.0703773165144024,
+      "compute_conserved": false,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": -2.6700000762939453,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.550000190734863,
+          "compute_offset_ms": -2.6700000762939453,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "compute_offset_ms": 20.880000114440918,
+          "group": "mp",
+          "comm_func": "allreduce",
+          "tensor_shape": "[1]",
+          "tensor_dtype": "torch.float32"
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.07999992370605,
+          "compute_offset_ms": 20.880000114440918,
+          "group": null,
+          "comm_func": null,
+          "tensor_shape": null,
+          "tensor_dtype": "None"
+        }
+      ]
+    }
+  ],
+  "compute_conserved": false,
+  "scope": "Real fake-profile parser; communication estimator returns zero solely to inspect recorded computation. A pass qualifies conservation, not native timing accuracy.",
+  "capture": "/data/ycfeng/tmp/dense-fake-mp-cmd-rank0-repetition0-1114ci.json",
+  "capture_sha256": "cdaf4c648a60fc9e57f6180c15f3988f3157f54382f40400ebfbc1d73d286f17"
+}

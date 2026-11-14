@@ -101,6 +101,7 @@ class CMD:
         self.stop_time = None
         self._replay_intervals = []
         self._replay_wall_ms = 0.0
+        self._subop_timestamps = []
         self.simu_start = simu_start
         self.trace_start = trace_start
         self.current_iter = current_iter
@@ -436,12 +437,9 @@ class CMD:
                     self._sync_for_cmd_timing()
                     self.stop_time = time.perf_counter()
                     if self.start_event is not None:
-                        start = self.start_event
-                        self.duration = 0.0
-                        for replay_start, replay_stop in self._replay_intervals:
-                            self.duration += start.elapsed_time(replay_start)
-                            start = replay_stop
-                        self.duration += start.elapsed_time(self.stop_event)
+                        self.duration = self._compute_elapsed_to(
+                            self.stop_event, len(self._replay_intervals)
+                        )
                     else:
                         self.duration = 0.0
                 else:
@@ -460,6 +458,15 @@ class CMD:
                     and getattr(self.args, "is_scaling_mode", False)):
                 self.finalize_base_duration_ms = self.duration
             self.time_stamp = round(self.stop_time * 1000, 2)
+            for index, marker, replay_before in self._subop_timestamps:
+                if self.use_cuda:
+                    offset = self._compute_elapsed_to(marker, replay_before)
+                else:
+                    offset = (marker - self.start_time) * 1000 - replay_before
+                timestamp = round(self.time_stamp - self.duration + offset, 2)
+                prefix, suffix = self.sub_operations[index].split(",timestamp=", 1)
+                _, separator, attributes = suffix.partition(",")
+                self.sub_operations[index] = prefix + f",timestamp={timestamp}" + separator + attributes
 
             if self.rank_id not in self.stage_operations_trace_dict:
                 self.stage_operations_trace_dict[self.rank_id] = []
@@ -474,6 +481,15 @@ class CMD:
             # Ensure cleanup always happens
             if self._is_current_cmd:
                 self.reset_current_cmd()
+
+    def _compute_elapsed_to(self, stop_event, replay_count):
+        """Measure a CMD prefix on its CUDA clock, excluding explicit replay intervals."""
+        start = self.start_event
+        duration = 0.0
+        for replay_start, replay_stop in self._replay_intervals[:replay_count]:
+            duration += start.elapsed_time(replay_start)
+            start = replay_stop
+        return duration + start.elapsed_time(stop_event)
 
     def __str__(self):
         """String representation of the CMD object"""
@@ -672,6 +688,16 @@ class CMD:
                         )
                         sync_mode = CMD._get_subop_sync_mode(current_cmd=current_cmd)
                         subop_timestamp_ms = round(time.perf_counter() * 1000, 2)
+                        compute_marker = None
+                        if (metadata_only_comm and not time_metadata_only_comm
+                                and (current_cmd.start_event is not None or current_cmd.start_time is not None)):
+                            if current_cmd.use_cuda:
+                                compute_marker = torch.cuda.Event(enable_timing=True)
+                                compute_marker.record()
+                                replay_before = len(current_cmd._replay_intervals)
+                            else:
+                                compute_marker = time.perf_counter()
+                                replay_before = current_cmd._replay_wall_ms
                         if current_cmd.use_cuda:
                             if metadata_only_comm and not time_metadata_only_comm:
                                 # Scaling mode comm sub-op: keep trigger + metadata only.
@@ -750,6 +776,10 @@ class CMD:
                             attr_info,
                             timestamp_ms=subop_timestamp_ms,
                         )
+                        if compute_marker is not None:
+                            current_cmd._subop_timestamps.append(
+                                (len(current_cmd.sub_operations) - 1, compute_marker, replay_before)
+                            )
                     except ValueError:
                         raise
                     except Exception as e:

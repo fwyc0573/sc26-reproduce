@@ -40,7 +40,7 @@ def test_rebased_step_preserves_each_duration_through_profile_and_schedule(tmp_p
     (profile / "rank0.txt").write_text("\n".join(rebased) + "\n")
     rank = SimpleNamespace(world_rank=0, _get_pp_local_rank=lambda: 0)
     ranks = {0: rank}
-    mpu = SimpleNamespace(world_size=1, pp_size=1, tp_size=1, dp_size=1, exp_size=1, ep_size=1)
+    mpu = SimpleNamespace(world_size=1, pp_size=1, tp_size=1, dp_size=1, exp_size=1, ep_size=1, mp_size=1)
     profiles = simu_engine.process_mg_profile_files(str(profile), mpu, ranks)
     traces = simu_engine.process_mg_files(str(profile), ranks, simu_engine.MODE_PROFILE, profiles, True, mpu, 1)
     schedule = simu_engine.Stage(0, rank, 0, framework="megatron-lm")

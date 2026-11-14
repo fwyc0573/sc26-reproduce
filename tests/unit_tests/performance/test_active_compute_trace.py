@@ -52,7 +52,7 @@ def test_conversion_preserves_metadata_and_optimizer_zeroing_through_real_parser
     (profile / "rank0.txt").write_text("\n".join(output) + "\n")
     monkeypatch.setattr(simu_engine, "get_comm_op_exc_time", lambda **_: 3.25)
     parsed = simu_engine.process_mg_profile_files(str(profile),
-        SimpleNamespace(tp_size=1, dp_size=2, exp_size=1),
+        SimpleNamespace(tp_size=1, dp_size=2, exp_size=1, mp_size=1),
         {0: SimpleNamespace(dp_groups=[0, 1])})[0]
     assert parsed["optimizer_step"]["duration"] == 84.0
     assert parsed["dp_allreduce"]["duration"] == 4.0
@@ -113,7 +113,7 @@ def test_active_loss_suboperations_keep_submillisecond_precision(tmp_path, monke
     (profile / "rank0.txt").write_text("\n".join(output) + "\n")
     monkeypatch.setattr(simu_engine, "get_comm_op_exc_time", lambda **_: 3.25)
     parsed = simu_engine.process_mg_profile_files(str(profile),
-        SimpleNamespace(tp_size=1, dp_size=2, exp_size=1),
+        SimpleNamespace(tp_size=1, dp_size=2, exp_size=1, mp_size=1),
         {0: SimpleNamespace(dp_groups=[0, 1])})[0]
     compute = [op for op in parsed["loss_func"]["sub_ops_list"] if op.op_kind == "comp"]
     assert sum(op.duration for op in compute) == pytest.approx(0.016608)

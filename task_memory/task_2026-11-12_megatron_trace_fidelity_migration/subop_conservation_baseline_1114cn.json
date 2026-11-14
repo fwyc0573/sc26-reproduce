@@ -1,0 +1,340 @@
+{
+  "input": "/data/ycfeng/tmp/dense-fake-mp-cmd-rank0-repetition0-1114ci.json",
+  "input_sha256": "cdaf4c648a60fc9e57f6180c15f3988f3157f54382f40400ebfbc1d73d286f17",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "scope": "Actual fake rank0 repetition0 parser; communication duration set to zero only to inspect recorded computation.",
+  "execution_completed": true,
+  "samples": [
+    {
+      "ordinal": 5,
+      "parent_ms": 87.13,
+      "children_compute_ms": 89.05000019073486,
+      "absolute_error_ms": 1.9200001907348678,
+      "relative_error_percent": 2.2036040293066312,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033453591.12
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.369999885559082,
+          "start_ms": 5033453591.12
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033453614.49
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.68000030517578,
+          "start_ms": 5033453614.49
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "parent_ms": 86.89,
+      "children_compute_ms": 88.72000026702881,
+      "absolute_error_ms": 1.830000267028808,
+      "relative_error_percent": 2.1061114823671403,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033524098.11
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.110000610351562,
+          "start_ms": 5033524098.11
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033524121.22
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.60999965667725,
+          "start_ms": 5033524121.22
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "parent_ms": 87.0,
+      "children_compute_ms": 90.97000026702881,
+      "absolute_error_ms": 3.9700002670288086,
+      "relative_error_percent": 4.563218697734263,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033596048.78
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 24.84000015258789,
+          "start_ms": 5033596048.78
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033596073.62
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.13000011444092,
+          "start_ms": 5033596073.62
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "parent_ms": 86.94,
+      "children_compute_ms": 90.35999965667725,
+      "absolute_error_ms": 3.4199996566772484,
+      "relative_error_percent": 3.9337470171120867,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033666972.09
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.420000076293945,
+          "start_ms": 5033666972.09
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033666995.51
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.9399995803833,
+          "start_ms": 5033666995.51
+        }
+      ]
+    },
+    {
+      "ordinal": 9,
+      "parent_ms": 87.18,
+      "children_compute_ms": 90.82999992370605,
+      "absolute_error_ms": 3.649999923706048,
+      "relative_error_percent": 4.186739990486404,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033739795.7
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 24.5600004196167,
+          "start_ms": 5033739795.7
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033739820.26
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.26999950408936,
+          "start_ms": 5033739820.26
+        }
+      ]
+    },
+    {
+      "ordinal": 10,
+      "parent_ms": 86.93,
+      "children_compute_ms": 89.28000068664551,
+      "absolute_error_ms": 2.350000686645501,
+      "relative_error_percent": 2.7033253038600034,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033811077.99
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.449999809265137,
+          "start_ms": 5033811077.99
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033811101.44
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.83000087738037,
+          "start_ms": 5033811101.44
+        }
+      ]
+    },
+    {
+      "ordinal": 11,
+      "parent_ms": 87.02,
+      "children_compute_ms": 89.46000003814697,
+      "absolute_error_ms": 2.4400000381469766,
+      "relative_error_percent": 2.8039531580636368,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033884545.37
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.039999961853027,
+          "start_ms": 5033884545.37
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033884568.41
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.42000007629395,
+          "start_ms": 5033884568.41
+        }
+      ]
+    },
+    {
+      "ordinal": 12,
+      "parent_ms": 86.97,
+      "children_compute_ms": 89.64000034332275,
+      "absolute_error_ms": 2.670000343322755,
+      "relative_error_percent": 3.070024541017311,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033958754.0
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.8100004196167,
+          "start_ms": 5033958754.0
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5033958777.81
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 65.82999992370605,
+          "start_ms": 5033958777.81
+        }
+      ]
+    },
+    {
+      "ordinal": 13,
+      "parent_ms": 86.96,
+      "children_compute_ms": 90.03000068664551,
+      "absolute_error_ms": 3.070000686645514,
+      "relative_error_percent": 3.5303595752593306,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5034034855.65
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.8100004196167,
+          "start_ms": 5034034855.65
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5034034879.46
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.22000026702881,
+          "start_ms": 5034034879.46
+        }
+      ]
+    },
+    {
+      "ordinal": 14,
+      "parent_ms": 86.96,
+      "children_compute_ms": 89.63000011444092,
+      "absolute_error_ms": 2.670000114440924,
+      "relative_error_percent": 3.0703773165144024,
+      "children": [
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5034106411.67
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 23.550000190734863,
+          "start_ms": 5034106411.67
+        },
+        {
+          "kind": "comm",
+          "name": "mp_allreduce",
+          "duration_ms": 0.0,
+          "start_ms": 5034106435.22
+        },
+        {
+          "kind": "comp",
+          "name": "sub_comp",
+          "duration_ms": 66.07999992370605,
+          "start_ms": 5034106435.22
+        }
+      ]
+    }
+  ],
+  "compute_conserved": false
+}
