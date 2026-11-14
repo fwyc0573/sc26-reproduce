@@ -65,7 +65,7 @@ def export_commands(native, cloud):
     if not native.get("execution_completed") or native["repetitions"] != 3:
         raise ValueError("Native controls must complete the accepted three repetitions before analysis")
     cases = set(native["cases"]) if "cases" in native else {None}
-    profiles = [item for item in native["commands"] if item["mode"] == "nvtx"]
+    profiles = [item for item in native["commands"] if item["mode"] in ("nvtx", "on_nvtx")]
     expected = {(case, repetition) for case in cases for repetition in range(native["repetitions"])}
     identities = [(item.get("case"), item["repetition"]) for item in profiles]
     if len(identities) != len(expected) or set(identities) != expected:

@@ -115,3 +115,43 @@ def test_exports_refuse_incomplete_or_inconsistent_qwen_manifest(fault):
         recorded["commands"][-1]["world_size"] = 4
     with pytest.raises(ValueError):
         analyzer.export_commands(recorded, Path("/mnt/codesign-exp/ycfeng/native"))
+
+
+def cmd_nsight_manifest():
+    recorded = manifest(False)
+    recorded["commands"] = [row for row in recorded["commands"] if row["mode"] == "nvtx"]
+    for row in recorded["commands"]:
+        row["mode"] = "on_nvtx"
+        row["tag"] = f"repetition{row['repetition']}_on_nvtx"
+    return recorded
+
+
+def test_exports_use_complete_dense_cmd_nsight_capture_without_changing_mode():
+    recorded = cmd_nsight_manifest()
+    original = copy.deepcopy(recorded)
+    commands = analyzer.export_commands(recorded, Path("/mnt/codesign-exp/ycfeng/native"))
+    assert recorded == original
+    assert [row["tag"] for row in commands] == [row["tag"] for row in recorded["commands"]]
+    assert len(commands) == 3
+    assert all(row["world_size"] == 4 for row in commands)
+    assert all(row["command"][-1].endswith(row["tag"] + ".nsys-rep") for row in commands)
+
+
+@pytest.mark.parametrize("fault", ["missing_repetition", "duplicate_repetition", "failed_capture",
+                                   "unqualified_work", "mixed_observation_modes"])
+def test_cmd_nsight_exports_refuse_incomplete_or_ambiguous_measurements(fault):
+    recorded = cmd_nsight_manifest()
+    if fault == "missing_repetition":
+        recorded["commands"].pop()
+    elif fault == "duplicate_repetition":
+        recorded["commands"].append(copy.deepcopy(recorded["commands"][-1]))
+    elif fault == "failed_capture":
+        recorded["commands"][-1]["returncode"] = 1
+    elif fault == "unqualified_work":
+        recorded["commands"][-1]["results"]["qualified_work"] = False
+    else:
+        duplicate = copy.deepcopy(recorded["commands"][-1])
+        duplicate.update(mode="nvtx", tag="repetition2_nvtx")
+        recorded["commands"].append(duplicate)
+    with pytest.raises(ValueError):
+        analyzer.export_commands(recorded, Path("/mnt/codesign-exp/ycfeng/native"))
