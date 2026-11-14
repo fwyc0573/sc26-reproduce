@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Qualified24native/fake initial parameter pairs and eight15-step fake commands on0GPU; independent15hashrelease. |
 | 2026-11-15 | Recorded exact one-buffer mismatch, unique common cycle and15-step expert PASS; independently released22CPUhashes and prepared480-payload held-out qualification. |
 | 2026-11-14 | Established scalar queued-compute RCA with120qualified event steps/240scalars; released14CPUhashes and retained timing failures. |
 | 2026-11-14 | Verified completed native event/CPU inputs, released706hashes and advanced Qwen windows without repeating completed references. |
@@ -5397,3 +5398,8 @@ P4 onecollective1114fi, November15,2026: actualcompanyCPU isolatesrank0/step0/or
 
 
 P4 channel/expert1115a–c, November15,2026: independent15step expert re-read passes5760boundaries; owner23846exit0/Succeeded/container0/restart0/13hashesreleased. CPUchannel98847 actual44.689750s preserves4originalinput/outputpairs/all82130432elements. Oldchunkparameters admituniquecommoncycle[0,1,2,3]; channel15alonehassecondambiguous[0,2,1,3], everychannelrejectsold[0,1,3,2]. Allzero-candidatecounts0. Owner98847exit0/Succeeded/container0/restart0/9hashesreleased. NativephysicalNCCLalgorithmremainsunidentified; thisisfixedsource-compatible arithmetic evidence. Prepared/submittedowner21287CPU0GPU8CPU64GB derivesgroup4step0commoncycle onlyifunique, thenunchangedqualifierchecksall480payloads/15stepswithsteps1–14heldout. No productionreplay/schema/thresholdchange; no inputreadinessbeforeallcomparisonsPASS. Reuse960pipeline/5760experts; originalRejectedring retained. Local/data95%/57GiBfree; newmasks/operandsremaincloudonly.
+
+
+P3/P4 full-window CPU1115d, November15,2026: company CPU `exp-1115-001301-308451` passes24 native/fake initialization pairs (three expert-replicas windows ×8 ranks), with1332 parameter records strictly equal. Existing960 pipeline/5760 expert readiness reports retain qualified hashes and per-rank sizes/mtimes. The actual existing runner generates8 unique TP1/PP2/EP2 commands with15 training/scheduler steps, trace-start1/profile15 and an independent standalone rendezvous per rank. Owner16089 exits0; independent personal API verifies Succeeded/containerexit0/restart0, creator/companyimage/localNFS and15 unchanged hashes, then releases that reader in1115d. This does not measure current fake initialization, full state or timing. Complete480 reduction readiness, source qualification and native8GPU release remain GPU prerequisites.
+
+CPU21287 continues fixed-cycle qualification; the latest direct log reaches rank2/step12 exact. Native92247 reaches TP2 window0/step11, with remaining windows active on8 H800 and355 frozen sources. Shallow task-named temporary-file inspection finds only the required420480320-byte initial weight above100MiB; free space64393838592bytes. New large outputs stay in cloud and no deletion is claimed. Broad temporary search and guessed filename failures are not validation evidence. Next: consume480 qualification, prepare other completed windows on CPU, and execute full fake after GPU release; Dense residual/default/overlap, target migration, B/A and final archive remain unfinished.
