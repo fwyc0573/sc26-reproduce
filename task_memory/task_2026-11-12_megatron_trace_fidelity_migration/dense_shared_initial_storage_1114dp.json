@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "rank": 0,
+      "bytes": 420480320,
+      "shape": [
+        51328,
+        4096
+      ],
+      "dtype": "torch.float16",
+      "raw_sha256": "1ca19fb1cf5181dff2342d47829dd94ffd424af133c1651fed5ec61cf453eff1",
+      "positive_zero_count": 141,
+      "negative_zero_count": 126,
+      "normalized_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+      "native_parameter": {
+        "name": "embedding.word_embeddings.weight",
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109"
+      },
+      "normalized_raw_matches_native": true
+    },
+    {
+      "rank": 1,
+      "bytes": 420480320,
+      "shape": [
+        51328,
+        4096
+      ],
+      "dtype": "torch.float16",
+      "raw_sha256": "1ca19fb1cf5181dff2342d47829dd94ffd424af133c1651fed5ec61cf453eff1",
+      "positive_zero_count": 141,
+      "negative_zero_count": 126,
+      "normalized_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+      "native_parameter": {
+        "name": "embedding.word_embeddings.weight",
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109"
+      },
+      "normalized_raw_matches_native": true
+    }
+  ],
+  "python_torch": "2.5.1+cu124",
+  "scope": "Read-only CPU analysis of both source cached tensors; native nonzero values and normalized full hashes are exact. Publication and GPU qualification remain pending."
+}

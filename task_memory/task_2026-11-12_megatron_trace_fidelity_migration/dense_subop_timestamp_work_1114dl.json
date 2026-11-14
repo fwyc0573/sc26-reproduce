@@ -1,0 +1,31 @@
+{
+  "execution_completed": true,
+  "qualified_work": true,
+  "complete_steps": 15,
+  "measured_steps": 10,
+  "norms_exact": 15,
+  "collectives_exact": 60,
+  "source_capture": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_timestamp_1114cu/rank0_on/samples.json",
+  "local_capture": "/data/ycfeng/tmp/dense-subop-timestamp-rank0-1114dl.json",
+  "capture_sha256": "923c4552b8c3ceb1b0a2996245389fb23f31420c826f6259c66a62763c8b4785",
+  "measured_result": {
+    "qualified_work": true,
+    "wall_samples_ms": [
+      72634.23917489126,
+      69704.25198599696,
+      70529.56280112267,
+      68158.13021082431,
+      69457.9319008626,
+      70712.8010080196,
+      70767.58378511295,
+      69397.7406960912,
+      70782.9626002349,
+      72567.59350001812
+    ],
+    "wall_median_ms": 70621.18190457113,
+    "wall_min_ms": 68158.13021082431,
+    "wall_max_ms": 72634.23917489126,
+    "scope": "Complete local/reduced work and norms; replay I/O is included in fake wall time."
+  },
+  "scope": "Independent local recomputation of the exact completed single-rank CUDA regression. Full three-repetition/rank matrix and native timing accuracy remain pending."
+}
