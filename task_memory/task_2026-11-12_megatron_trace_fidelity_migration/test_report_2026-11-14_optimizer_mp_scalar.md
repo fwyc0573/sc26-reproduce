@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-11-14 | Recorded reproduced omissions, production-call regressions, company CPU qualification and source release. |
 | 2026-11-14 | Qualified MP profiling lookup and global collective-sim TP/PP participant mapping; retained unavailable historical-asset checks. |
+| 2026-11-14 | Consumed full native3×5/10 scalar capture, exact norm integrity and345source release; started the strict fake comparison. |
 
 ## Scope and causal evidence
 
@@ -60,3 +61,19 @@ PYTHONPATH=tests/integration/megatron_fidelity /data/ycfeng/envs/miles-agent-opd
 ```
 
 Raw logs: `/data/ycfeng/tmp/megatron-mp-backend-{baseline-1114bo,baseline-1114bp,corrected-1114bq,regression-1114br,qualified-1114bs}.log`. Four changed Python files parse with Python3.9 grammar and the diff is clean. This qualifies adapter semantics and exact participant preservation with a mocked predictor, not external collective-sim latency. A multidimension MP scenario uses the supported global-placement path; the existing group-size-only multidimension limitation is retained. The AE documents identify collective-sim as optional historical infrastructure, absent from the vendored AE path (`SC26-AE/README.md`, pinned historical identity6e06e3f). Analytical measured Dense qualification remains the active P3 path.
+
+## Actual native MP scalar capture (1114bm/1114bt)
+
+Job `exp-1114-172231-497569`, owner10790 exit0, 4H800/32CPU/256GB/codesign on node0019. The exact prepared native command from `optimizer_mp_cpu_1114bk.json` executed three repetitions of five warmup and ten measured steps, all four physical ranks. Company image, Python3.9.18 and local NFS are unchanged. Business completion, RJob/replica Succeeded, containerexit0/restart0 and independent personal-API/source release are recorded in `dense_native_mp_cmd_submission_1114bm.json` and `ended_owner_verification_1114bt.json`. All345 hashes independently match.
+
+Independent integrity command:
+
+```bash
+/data/ycfeng/envs/miles-agent-opd-cpu/bin/python /data/ycfeng/tmp/megatron-native-mp-integrity-1114bt.py
+```
+
+Actual PASS: 120measured rank-steps, 240MP scalar suboperations, complete4F/4B/1optimizer per rank-step. All180 warmup/measured optimizer norms exactly match the original immutable native inputs. Each measured optimizer records two `_all_reduce_optimizer_scalar` entries, FP32shape[1]/4bytes, `group=mp`, `comm_func=allreduce`, in increasing timestamp order. MP participant pairs [0,2]/[1,3] follow the actual TP1/PP2/DP2 topology and inspected production group lookup; the existing trace does not contain a separate runtime group-membership query.
+
+Three native step medians:304.808820598/305.994460359/304.980475456ms. All scalar event spans retained:4.81–21.24ms. These spans include communication and possible arrival waits; they are not a measured4byte backend-latency table. Per rank/repetition optimizer elapsed minus scalar elapsed has median61.805–62.225ms. That remainder is reported separately from GPU-active time and cannot yet satisfy optimizer compute acceptance. Raw values and all samples: `dense_native_mp_integrity_1114bt.json`.
+
+Fake submission initially failed on the local CPU before a receipt or GPU job was created: the launcher used a string prefix and erroneously included `megatron-sim-engine` when selecting qualified `megatron` source. Original error: `/data/ycfeng/tmp/megatron-dense-fake-mp-cmd-launch-1114bn.log`. Changing the source check to `Path.is_relative_to` makes the directory boundary test pass. No source digest or qualification result was relaxed. Successor owner96221 submitted `exp-1114-173019-582059`, oneH800/32CPU/256GB, exact prepared fake12commands/3×5/10/all4logicalranks, strict reductions and loss scale128. It reads343 frozen sources. Native-only runner and comparator are excluded after inspection showed the fake runner does not import them, allowing independent native launch/stream evidence preparation. Fake business/terminal/timing remains pending.

@@ -1,0 +1,1428 @@
+{
+  "execution_completed": true,
+  "native_measured_rank_steps": 120,
+  "native_measured_mp_scalar_suboperations": 240,
+  "native_all_step_norms_exact_to_immutable_inputs": 180,
+  "input_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_mp_cmd_1114bm.json": "3176c78dc657fa3e6d648642012b340047e7bd52ecdff2f058336a356fd1bbda",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_matched_inputs_1113a.json": "4eb4de1d2381258edfe34def42fe6bfa07c59b4dd6af73545bba3dc3f52ef185"
+  },
+  "step_medians_ms": [
+    304.80882059782743,
+    305.99446035921574,
+    304.98047545552254
+  ],
+  "scalar_payload_bytes": 4,
+  "scalar_subop_groups": "mp",
+  "scalar_span_min_ms": 4.81,
+  "scalar_span_max_ms": 21.24,
+  "samples": [
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.03,
+      "mp_scalar_elapsed_ms": [
+        19.88,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.22
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.05,
+      "mp_scalar_elapsed_ms": [
+        19.87,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.25
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 87.01,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.18000000000001
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.0,
+      "mp_scalar_elapsed_ms": [
+        19.88,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.19
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.97,
+      "mp_scalar_elapsed_ms": [
+        19.81,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.230000000000004
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 87.1,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.269999999999996
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 87.03,
+      "mp_scalar_elapsed_ms": [
+        19.84,
+        4.89
+      ],
+      "optimizer_remainder_ms": 62.3
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 87.44,
+      "mp_scalar_elapsed_ms": [
+        20.35,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.169999999999995
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.95,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.13
+    },
+    {
+      "repetition": 0,
+      "rank": 0,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 87.28,
+      "mp_scalar_elapsed_ms": [
+        19.93,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.45
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 86.95,
+      "mp_scalar_elapsed_ms": [
+        19.79,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.25
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 86.92,
+      "mp_scalar_elapsed_ms": [
+        19.81,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.190000000000005
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.86,
+      "mp_scalar_elapsed_ms": [
+        19.82,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.14
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.01,
+      "mp_scalar_elapsed_ms": [
+        19.88,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.2
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.96,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.13999999999999
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 87.0,
+      "mp_scalar_elapsed_ms": [
+        19.87,
+        4.86
+      ],
+      "optimizer_remainder_ms": 62.269999999999996
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.95,
+      "mp_scalar_elapsed_ms": [
+        19.84,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.2
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.94,
+      "mp_scalar_elapsed_ms": [
+        19.82,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.199999999999996
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.91,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.089999999999996
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.91,
+      "mp_scalar_elapsed_ms": [
+        19.81,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.19
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.11,
+      "mp_scalar_elapsed_ms": [
+        19.99,
+        5.03
+      ],
+      "optimizer_remainder_ms": 62.09
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.05,
+      "mp_scalar_elapsed_ms": [
+        19.97,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.11
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 87.1,
+      "mp_scalar_elapsed_ms": [
+        19.97,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.169999999999995
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.05,
+      "mp_scalar_elapsed_ms": [
+        19.97,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.11
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 87.04,
+      "mp_scalar_elapsed_ms": [
+        20.01,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.06
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 87.04,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.09
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 87.04,
+      "mp_scalar_elapsed_ms": [
+        19.99,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.120000000000005
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 87.07,
+      "mp_scalar_elapsed_ms": [
+        19.95,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.199999999999996
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 87.09,
+      "mp_scalar_elapsed_ms": [
+        19.99,
+        4.98
+      ],
+      "optimizer_remainder_ms": 62.120000000000005
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 87.28,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        5.16
+      ],
+      "optimizer_remainder_ms": 62.14
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 86.82,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        5.02
+      ],
+      "optimizer_remainder_ms": 61.91
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 86.76,
+      "mp_scalar_elapsed_ms": [
+        19.84,
+        4.93
+      ],
+      "optimizer_remainder_ms": 61.99000000000001
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.74,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.92
+      ],
+      "optimizer_remainder_ms": 61.919999999999995
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 86.79,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        4.94
+      ],
+      "optimizer_remainder_ms": 61.96000000000001
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.76,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.91
+      ],
+      "optimizer_remainder_ms": 61.940000000000005
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 86.78,
+      "mp_scalar_elapsed_ms": [
+        19.88,
+        4.94
+      ],
+      "optimizer_remainder_ms": 61.96
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.81,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.93
+      ],
+      "optimizer_remainder_ms": 61.97
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.85,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.97
+      ],
+      "optimizer_remainder_ms": 61.97
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.71,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.92
+      ],
+      "optimizer_remainder_ms": 61.879999999999995
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.76,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.92
+      ],
+      "optimizer_remainder_ms": 61.940000000000005
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.21,
+      "mp_scalar_elapsed_ms": [
+        20.1,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.209999999999994
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.46,
+      "mp_scalar_elapsed_ms": [
+        20.27,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.28999999999999
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.98,
+      "mp_scalar_elapsed_ms": [
+        19.93,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.13
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.24,
+      "mp_scalar_elapsed_ms": [
+        19.93,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.38999999999999
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 87.09,
+      "mp_scalar_elapsed_ms": [
+        19.96,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.2
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 87.01,
+      "mp_scalar_elapsed_ms": [
+        19.88,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.21000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.99,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.14999999999999
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 87.01,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.10000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 87.02,
+      "mp_scalar_elapsed_ms": [
+        19.97,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.129999999999995
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.97,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.18
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.04,
+      "mp_scalar_elapsed_ms": [
+        19.83,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.24000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.48,
+      "mp_scalar_elapsed_ms": [
+        20.2,
+        4.95
+      ],
+      "optimizer_remainder_ms": 62.330000000000005
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.94,
+      "mp_scalar_elapsed_ms": [
+        19.81,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.16
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.02,
+      "mp_scalar_elapsed_ms": [
+        19.74,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.31999999999999
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.95,
+      "mp_scalar_elapsed_ms": [
+        19.78,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.2
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 86.89,
+      "mp_scalar_elapsed_ms": [
+        19.82,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.11
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.79,
+      "mp_scalar_elapsed_ms": [
+        19.78,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.040000000000006
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.87,
+      "mp_scalar_elapsed_ms": [
+        19.83,
+        4.98
+      ],
+      "optimizer_remainder_ms": 62.06
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.85,
+      "mp_scalar_elapsed_ms": [
+        19.79,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.089999999999996
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.89,
+      "mp_scalar_elapsed_ms": [
+        19.8,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.129999999999995
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.09,
+      "mp_scalar_elapsed_ms": [
+        19.96,
+        4.95
+      ],
+      "optimizer_remainder_ms": 62.18000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.17,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.29
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 87.0,
+      "mp_scalar_elapsed_ms": [
+        19.93,
+        4.89
+      ],
+      "optimizer_remainder_ms": 62.18
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.35,
+      "mp_scalar_elapsed_ms": [
+        19.92,
+        5.05
+      ],
+      "optimizer_remainder_ms": 62.379999999999995
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 87.15,
+      "mp_scalar_elapsed_ms": [
+        19.95,
+        4.81
+      ],
+      "optimizer_remainder_ms": 62.39000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 87.08,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        4.88
+      ],
+      "optimizer_remainder_ms": 62.22
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 87.0,
+      "mp_scalar_elapsed_ms": [
+        19.95,
+        4.89
+      ],
+      "optimizer_remainder_ms": 62.16
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 87.09,
+      "mp_scalar_elapsed_ms": [
+        19.97,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.2
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 87.04,
+      "mp_scalar_elapsed_ms": [
+        19.95,
+        4.87
+      ],
+      "optimizer_remainder_ms": 62.220000000000006
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.97,
+      "mp_scalar_elapsed_ms": [
+        19.94,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.12
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 86.79,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        5.09
+      ],
+      "optimizer_remainder_ms": 61.81
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 86.79,
+      "mp_scalar_elapsed_ms": [
+        19.86,
+        4.97
+      ],
+      "optimizer_remainder_ms": 61.96000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.68,
+      "mp_scalar_elapsed_ms": [
+        19.86,
+        5.02
+      ],
+      "optimizer_remainder_ms": 61.80000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 86.77,
+      "mp_scalar_elapsed_ms": [
+        19.85,
+        5.03
+      ],
+      "optimizer_remainder_ms": 61.88999999999999
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.72,
+      "mp_scalar_elapsed_ms": [
+        19.85,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.86
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 86.68,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.96
+      ],
+      "optimizer_remainder_ms": 61.82000000000001
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.62,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        5.0
+      ],
+      "optimizer_remainder_ms": 61.730000000000004
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.61,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.69
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.69,
+      "mp_scalar_elapsed_ms": [
+        19.92,
+        4.98
+      ],
+      "optimizer_remainder_ms": 61.78999999999999
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.74,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.74999999999999
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.36,
+      "mp_scalar_elapsed_ms": [
+        20.26,
+        4.88
+      ],
+      "optimizer_remainder_ms": 62.22
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.17,
+      "mp_scalar_elapsed_ms": [
+        20.01,
+        4.87
+      ],
+      "optimizer_remainder_ms": 62.29
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.96,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.89
+      ],
+      "optimizer_remainder_ms": 62.169999999999995
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 86.87,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        4.88
+      ],
+      "optimizer_remainder_ms": 62.09
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.86,
+      "mp_scalar_elapsed_ms": [
+        19.73,
+        4.88
+      ],
+      "optimizer_remainder_ms": 62.25
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 86.87,
+      "mp_scalar_elapsed_ms": [
+        19.87,
+        4.88
+      ],
+      "optimizer_remainder_ms": 62.120000000000005
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.88,
+      "mp_scalar_elapsed_ms": [
+        19.85,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.11999999999999
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.87,
+      "mp_scalar_elapsed_ms": [
+        19.87,
+        4.89
+      ],
+      "optimizer_remainder_ms": 62.11
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.87,
+      "mp_scalar_elapsed_ms": [
+        19.86,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.10000000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.9,
+      "mp_scalar_elapsed_ms": [
+        19.85,
+        4.89
+      ],
+      "optimizer_remainder_ms": 62.160000000000004
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 86.97,
+      "mp_scalar_elapsed_ms": [
+        19.82,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.19
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 88.43,
+      "mp_scalar_elapsed_ms": [
+        21.24,
+        4.98
+      ],
+      "optimizer_remainder_ms": 62.21000000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.89,
+      "mp_scalar_elapsed_ms": [
+        19.79,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.13
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.87,
+      "mp_scalar_elapsed_ms": [
+        19.8,
+        5.7
+      ],
+      "optimizer_remainder_ms": 62.370000000000005
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.91,
+      "mp_scalar_elapsed_ms": [
+        19.78,
+        4.94
+      ],
+      "optimizer_remainder_ms": 62.19
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 86.9,
+      "mp_scalar_elapsed_ms": [
+        19.79,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.14000000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.91,
+      "mp_scalar_elapsed_ms": [
+        19.78,
+        4.95
+      ],
+      "optimizer_remainder_ms": 62.17999999999999
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.99,
+      "mp_scalar_elapsed_ms": [
+        19.84,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.19
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.93,
+      "mp_scalar_elapsed_ms": [
+        19.81,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.16000000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.97,
+      "mp_scalar_elapsed_ms": [
+        19.82,
+        4.97
+      ],
+      "optimizer_remainder_ms": 62.18
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 87.17,
+      "mp_scalar_elapsed_ms": [
+        19.93,
+        4.96
+      ],
+      "optimizer_remainder_ms": 62.28
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 87.2,
+      "mp_scalar_elapsed_ms": [
+        19.98,
+        4.9
+      ],
+      "optimizer_remainder_ms": 62.32
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 87.05,
+      "mp_scalar_elapsed_ms": [
+        19.96,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.17999999999999
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 87.09,
+      "mp_scalar_elapsed_ms": [
+        19.96,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.2
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 87.1,
+      "mp_scalar_elapsed_ms": [
+        19.95,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.239999999999995
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 87.04,
+      "mp_scalar_elapsed_ms": [
+        19.96,
+        4.94
+      ],
+      "optimizer_remainder_ms": 62.14
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 87.08,
+      "mp_scalar_elapsed_ms": [
+        19.87,
+        4.94
+      ],
+      "optimizer_remainder_ms": 62.269999999999996
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.95,
+      "mp_scalar_elapsed_ms": [
+        19.97,
+        4.92
+      ],
+      "optimizer_remainder_ms": 62.06
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 87.01,
+      "mp_scalar_elapsed_ms": [
+        19.96,
+        4.93
+      ],
+      "optimizer_remainder_ms": 62.120000000000005
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 87.01,
+      "mp_scalar_elapsed_ms": [
+        19.94,
+        4.91
+      ],
+      "optimizer_remainder_ms": 62.160000000000004
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 5,
+      "optimizer_elapsed_ms": 86.75,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        5.08
+      ],
+      "optimizer_remainder_ms": 61.76
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 6,
+      "optimizer_elapsed_ms": 86.96,
+      "mp_scalar_elapsed_ms": [
+        19.8,
+        4.98
+      ],
+      "optimizer_remainder_ms": 62.17999999999999
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 7,
+      "optimizer_elapsed_ms": 86.72,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.8
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 8,
+      "optimizer_elapsed_ms": 86.73,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        5.02
+      ],
+      "optimizer_remainder_ms": 61.82000000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 9,
+      "optimizer_elapsed_ms": 86.74,
+      "mp_scalar_elapsed_ms": [
+        19.9,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.83
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 10,
+      "optimizer_elapsed_ms": 86.71,
+      "mp_scalar_elapsed_ms": [
+        19.88,
+        5.03
+      ],
+      "optimizer_remainder_ms": 61.8
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 11,
+      "optimizer_elapsed_ms": 86.81,
+      "mp_scalar_elapsed_ms": [
+        19.91,
+        5.05
+      ],
+      "optimizer_remainder_ms": 61.85
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 12,
+      "optimizer_elapsed_ms": 86.76,
+      "mp_scalar_elapsed_ms": [
+        19.94,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.81
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 13,
+      "optimizer_elapsed_ms": 86.79,
+      "mp_scalar_elapsed_ms": [
+        19.93,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.85000000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "ordinal": 14,
+      "optimizer_elapsed_ms": 86.77,
+      "mp_scalar_elapsed_ms": [
+        19.89,
+        5.01
+      ],
+      "optimizer_remainder_ms": 61.87
+    }
+  ],
+  "summaries": [
+    {
+      "repetition": 0,
+      "rank": 0,
+      "optimizer_elapsed_median_ms": 87.03,
+      "mp_scalar_elapsed_median_ms": 24.814999999999998,
+      "optimizer_remainder_median_ms": 62.225
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "optimizer_elapsed_median_ms": 86.945,
+      "mp_scalar_elapsed_median_ms": 24.735,
+      "optimizer_remainder_median_ms": 62.195
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "optimizer_elapsed_median_ms": 87.06,
+      "mp_scalar_elapsed_median_ms": 24.945,
+      "optimizer_remainder_median_ms": 62.115
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "optimizer_elapsed_median_ms": 86.77000000000001,
+      "mp_scalar_elapsed_median_ms": 24.825,
+      "optimizer_remainder_median_ms": 61.95
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "optimizer_elapsed_median_ms": 87.015,
+      "mp_scalar_elapsed_median_ms": 24.87,
+      "optimizer_remainder_median_ms": 62.19
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "optimizer_elapsed_median_ms": 86.91499999999999,
+      "mp_scalar_elapsed_median_ms": 24.77,
+      "optimizer_remainder_median_ms": 62.144999999999996
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "optimizer_elapsed_median_ms": 87.08500000000001,
+      "mp_scalar_elapsed_median_ms": 24.855,
+      "optimizer_remainder_median_ms": 62.21
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "optimizer_elapsed_median_ms": 86.705,
+      "mp_scalar_elapsed_median_ms": 24.885,
+      "optimizer_remainder_median_ms": 61.80500000000001
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "optimizer_elapsed_median_ms": 86.875,
+      "mp_scalar_elapsed_median_ms": 24.765,
+      "optimizer_remainder_median_ms": 62.14
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "optimizer_elapsed_median_ms": 86.95,
+      "mp_scalar_elapsed_median_ms": 24.775,
+      "optimizer_remainder_median_ms": 62.185
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "optimizer_elapsed_median_ms": 87.065,
+      "mp_scalar_elapsed_median_ms": 24.885,
+      "optimizer_remainder_median_ms": 62.19
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "optimizer_elapsed_median_ms": 86.755,
+      "mp_scalar_elapsed_median_ms": 24.915,
+      "optimizer_remainder_median_ms": 61.825
+    }
+  ],
+  "scope": "Raw optimizer event span minus recorded scalar event spans is a remainder, not GPU-active time. MP participants [0,2]/[1,3] are inferred from the actual TP1/PP2/DP2 topology and inspected production group lookup; no runtime group query was added. Formal fake/compute/step acceptance is pending."
+}
