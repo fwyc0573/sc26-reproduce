@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-11-14T19:20:32.865432+00:00",
+  "scope": "Remove completed task-owned native fusion build objects only. Preserve extension, native source, build setup, logs, inputs and every current frozen file.",
+  "directory": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects",
+  "frozen_files_checked": 2042,
+  "removed_files": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects/build.ninja",
+      "bytes": 3078,
+      "sha256": "2f7fa7bae65b6a366545ab0908407f29f02c0c937d1e326e294e720b0e45193d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects/.ninja_log",
+      "bytes": 498,
+      "sha256": "46fb6b685a60e7482aee0d311a25c509f0feeaa0dd9be445ec581dcf9cd3b9a7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects/.ninja_deps",
+      "bytes": 762200,
+      "sha256": "d645412cbcacafcb41c0ab05135484a2e019ee385232fd1d4b124ff7b41e672b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects/csrc/megatron/fused_weight_gradient_dense.o",
+      "bytes": 16029656,
+      "sha256": "ec607cac2ca74df1409902dba7fe84450c5251dff4edefa89d67d14fd5fab8e5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects/csrc/megatron/fused_weight_gradient_dense_16bit_prec_cuda.o",
+      "bytes": 55504,
+      "sha256": "435e28595e47798ce6162b09f021cf823792c0e3876d3956d2d50a90032844cf"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects/csrc/megatron/fused_weight_gradient_dense_cuda.o",
+      "bytes": 57256,
+      "sha256": "b30a73d556c6a895897b536ca82ed28f671a78640d9fe67faa492123b2ae3e74"
+    }
+  ],
+  "extension": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/fused_weight_gradient_mlp_cuda.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "cc62fc70cfa64926a3f5f5baa1ce5b9b6c99028b89a23f95d9f6cb7f0699aa1f",
+  "removed_bytes": 16908192,
+  "directory_removed": true
+}

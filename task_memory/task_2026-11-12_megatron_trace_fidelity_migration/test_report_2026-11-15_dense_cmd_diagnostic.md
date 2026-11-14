@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Added rank2/repetition0 same-CMD forward elapsed/active/span observations; full captures and CPU scheduling remain incomplete. |
 | 2026-11-15 | Verified actual one-H800 diagnostic submission and live 366-source identity; capture is still in progress. |
 | 2026-11-15 | Recorded actual company CPU command/input qualification, source release and one-GPU sequential preparation. |
 
@@ -31,3 +32,14 @@ Before measurement, distinguish three falsifiable causes: event/record initializ
 ## Actual GPU execution in progress
 
 `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-current-readers-1115bb.py` exits0. Independent personal API reports exp-1115-020941-715401 Running, pinned image, correct local NFS, restart0 and366 source hashes unchanged. Allocation is1H800/32CPU/256000Mi with sequential rank2/rank3. The live rank2 report records Python3.9.18 and NVIDIA H800 UUID GPU-7d515f08-bba9-1778-d8d5-05ac64eb6c37. Submission/live identity: PASS. Capture/work/activity/terminal and compute/step accuracy: PENDING. Launcher owner4294 must remain alive. Evidence: dense_cmd_gpu_submission_1115as.json and current_readers_1115bb.json.
+
+## Partial same-CMD forward evidence — PASS for scoped observations only
+
+Independent read confirms rank2/repetition0off/on/nvtx/on_nvtxreturn0 and bothSQLiteexportsreturn0. Complete24captures and current all-rank comparisons remain pending. Exact read script `/data/ycfeng/tmp/megatron-dense-same-cmd-forward-1115co.py` adapts the existing `tests/integration/megatron_fidelity/inspect_dense_forward_gaps.py` to these two current SQLitefiles without altering any frozen source. BoundedSSHread uses60seconds andPythonRLIMIT_AS30GiB. The first attempted systemd scope was unavailable (`Interactive authentication required`); no query ran in that attempt. The successful bounded read is saved as `dense_same_cmd_forward_partial_1115cp.json`, retaining all10measured samples/40forwardcommands per mode.
+
+| Rank2/repetition0 mode | CMD elapsed median ms | GPU active median ms | Sum of command GPU execution spans median ms | Span minus active median ms |
+| --- | --- | --- | --- | --- |
+| nvtx | Undefined: timer disabled | 22.320018 | 96.516721 | 74.194315 |
+| on_nvtx | 94.170000 | 22.311585 | 93.052514 | 70.730057 |
+
+Foron_nvtx, median per-sampleCMDelapsed-minus-GPUspan is1.1345315ms. This difference is reported as an observation, not fake/native compute error or a correctionfactor. Activeunion alone omits ordinary launch gaps; all1432activities per measured sample remain. No gap is deducted fromCMDcompute. The sampledSQLitefiles expose noCPUcontextswitchtables, and these logwindows contain no explicit reason; host contention therefore remains unverified. ProfiledGPUspan and elapsed are distinct from unprofiled compute/step. Historical7.121255760%rawforward and15.589188276%defaultstep failures remain.
