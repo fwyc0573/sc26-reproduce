@@ -1,0 +1,254 @@
+{
+  "scope": "CPU full-rank strict replay of retained actual Gloo4 sends; no fresh native/GPU/timing run.",
+  "checks": [
+    {
+      "rank": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 0,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 0,
+      "ordinal": 2,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 0,
+      "ordinal": 3,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MIN",
+      "output_exact": true
+    },
+    {
+      "rank": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 1,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 1,
+      "ordinal": 2,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 1,
+      "ordinal": 3,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MIN",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 0,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 1,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 2,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 3,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 4,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 5,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MIN",
+      "output_exact": true
+    },
+    {
+      "rank": 2,
+      "ordinal": 6,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 0,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 1,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 2,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 3,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 4,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 5,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MIN",
+      "output_exact": true
+    },
+    {
+      "rank": 3,
+      "ordinal": 6,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "output_exact": true
+    }
+  ],
+  "complete_ranks": [
+    {
+      "rank": 0,
+      "consumed": 4,
+      "exact": true
+    },
+    {
+      "rank": 1,
+      "consumed": 4,
+      "exact": true
+    },
+    {
+      "rank": 2,
+      "consumed": 7,
+      "exact": true
+    },
+    {
+      "rank": 3,
+      "consumed": 7,
+      "exact": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "source_sha256": "1875d826cab13a9e85da961f0da446442cfd0b0ee4bcee2100a551222b1c2a77"
+}

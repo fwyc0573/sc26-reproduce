@@ -15,7 +15,7 @@ from dense_reduction_replay import DenseReductionCapture, DenseReductionReplay
 
 def native_capture(directory, op="SUM"):
     inputs = [torch.tensor([3.0, -4.0]), torch.tensor([12.0, 5.0])]
-    expected = inputs[0] + inputs[1] if op == "SUM" else torch.maximum(*inputs)
+    expected = {"SUM": torch.add, "MAX": torch.maximum, "MIN": torch.minimum}[op](*inputs)
     for rank, value in enumerate(inputs):
         capture = DenseReductionCapture(directory, rank, 0)
         observed = value.clone()
@@ -24,7 +24,7 @@ def native_capture(directory, op="SUM"):
     return inputs, expected
 
 
-@pytest.mark.parametrize("op", ["SUM", "MAX"])
+@pytest.mark.parametrize("op", ["SUM", "MAX", "MIN"])
 def test_replay_combines_exact_local_work_with_actual_remote_operand(tmp_path, op):
     inputs, expected = native_capture(tmp_path, op)
     for rank, value in enumerate(inputs):
@@ -197,3 +197,59 @@ def test_four_member_replay_without_schedule_refuses_before_mutation(tmp_path):
     with pytest.raises(ValueError, match="explicit qualified ring schedule"):
         DenseReductionReplay(tmp_path, 4, 0).all_reduce(inputs[0], "SUM", [4, 5, 6, 7])
     assert torch.equal(inputs[0], before)
+
+
+@pytest.mark.parametrize("op", ["MAX", "SUM"])
+def test_singleton_loss_replay_preserves_original_values(tmp_path, op):
+    original = torch.tensor([3.0, -0.0, 0.0])
+    capture = DenseReductionCapture(tmp_path, 2, 0)
+    capture.all_reduce(original, op, [2], lambda: None)
+    capture.finish()
+    replay = DenseReductionReplay(tmp_path, 2, 0)
+    value = original.clone()
+    replay.all_reduce(value, op, [2])
+    assert torch.equal(value, original)
+    assert replay.finish()[0]["output_exact"]
+
+
+def test_int32_world_scalar_sum_needs_no_floating_schedule(tmp_path):
+    members = [0, 1, 2, 3]
+    values = [torch.tensor([rank % 2], dtype=torch.int32) for rank in members]
+    expected = torch.tensor([2], dtype=torch.int32)
+    for rank, value in zip(members, values, strict=True):
+        capture = DenseReductionCapture(tmp_path, rank, 0)
+        observed = value.clone()
+        capture.all_reduce(observed, "SUM", members, lambda: observed.copy_(expected))
+        capture.finish()
+    for rank, value in zip(members, values, strict=True):
+        replay = DenseReductionReplay(tmp_path, rank, 0)
+        replay.all_reduce(value, "SUM", members)
+        assert torch.equal(value, expected)
+        assert replay.finish()[0]["output_exact"]
+
+
+def test_peer_order_is_local_to_members_after_singleton_loss_calls(tmp_path):
+    captures = {rank: DenseReductionCapture(tmp_path, rank, 0) for rank in (0, 2)}
+    loss = torch.tensor([3.0])
+    for op in ("MAX", "SUM"):
+        captures[2].all_reduce(loss, op, [2], lambda: None)
+    inputs = {}
+    expected = {}
+    for op in ("SUM", "MIN"):
+        inputs[op] = {rank: torch.tensor([rank + 1.0, -float(rank)]) for rank in (0, 2)}
+        expected[op] = {"SUM": torch.add, "MIN": torch.minimum}[op](inputs[op][0], inputs[op][2])
+        for rank in (0, 2):
+            observed = inputs[op][rank].clone()
+            captures[rank].all_reduce(observed, op, [0, 2], lambda: observed.copy_(expected[op]))
+    for capture in captures.values():
+        capture.finish()
+    for rank in (0, 2):
+        replay = DenseReductionReplay(tmp_path, rank, 0)
+        if rank == 2:
+            for op in ("MAX", "SUM"):
+                replay.all_reduce(loss.clone(), op, [2])
+        for op in ("SUM", "MIN"):
+            value = inputs[op][rank].clone()
+            replay.all_reduce(value, op, [0, 2])
+            assert torch.equal(value, expected[op])
+        assert all(row["output_exact"] for row in replay.finish())

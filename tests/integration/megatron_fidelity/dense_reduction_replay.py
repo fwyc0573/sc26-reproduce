@@ -4,7 +4,12 @@ from itertools import combinations
 import json
 from pathlib import Path
 
+import torch
+
 from audit_old_dense_work import tensor_identity
+
+
+REDUCTIONS = {"SUM": torch.add, "MAX": torch.maximum, "MIN": torch.minimum}
 
 
 class DenseReductionCapture:
@@ -100,6 +105,22 @@ def simple_ring_sum(inputs, schedule):
     return output
 
 
+def peer_collective(reference_records, ordinal, peer_records):
+    """Match ordered calls within the same members, preserving each rank's ordinal."""
+    reference = reference_records[ordinal]
+    members = reference["members"]
+    group_ordinal = sum(row["members"] == members for row in reference_records[:ordinal])
+    candidates = [row for row in peer_records if row["members"] == members]
+    if group_ordinal >= len(candidates):
+        raise ValueError("Native peer has fewer collective calls for the same members")
+    peer = candidates[group_ordinal]
+    if any(peer[key] != reference[key] for key in ("step", "op")) or any(
+            peer["input_identity"][key] != reference["input_identity"][key] for key in ("shape", "dtype")):
+        raise ValueError("Native peer collective order/op/shape/dtype differs")
+    return peer
+
+
+
 class DenseReductionReplay:
     """Validate local work before adding an actual remote operand; never copy a result."""
 
@@ -128,9 +149,13 @@ class DenseReductionReplay:
         members = list(members)
         if len(members) not in (1, 2, 4) or self.rank not in members:
             raise ValueError("Qualified replay requires a one-, two- or four-member logical group")
+        if op not in REDUCTIONS:
+            raise ValueError("Dense native workload has an unsupported reduction operation")
         schedule = None
         scalar_tree = None
-        if len(members) == 4 and tensor.numel() == 1:
+        integer_scalar_sum = (len(members) == 4 and tensor.numel() == 1
+                              and tensor.dtype == torch.int32 and op == "SUM")
+        if len(members) == 4 and tensor.numel() == 1 and not integer_scalar_sum:
             if self.scalar_schedule is None or op != "SUM" or tensor.dtype != torch.float32:
                 raise ValueError("Four-member FP32 scalar SUM requires a qualified scalar schedule")
             qualified = self.scalar_schedule
@@ -141,7 +166,7 @@ class DenseReductionReplay:
             if group is None or self.step not in group["steps"]:
                 raise ValueError("Native scalar group or step is absent from the qualified schedule")
             scalar_tree = group["tree"]
-        elif len(members) == 4:
+        elif len(members) == 4 and not integer_scalar_sum:
             if self.ring_schedule is None or op != "SUM":
                 raise ValueError("Four-member SUM replay requires an explicit qualified ring schedule")
             if Path(self.ring_schedule["native_input_directory"]).resolve() != self.directory.resolve():
@@ -165,12 +190,13 @@ class DenseReductionReplay:
             remote_report = json.loads(self._report_path(remote_rank).read_text())
             if not remote_report.get("completed"):
                 raise ValueError("Native remote collective operands are incomplete")
-            remote_record = remote_report["records"][self.ordinal]
+            remote_record = peer_collective(self.records, self.ordinal, remote_report["records"])
             remote = torch.load(remote_record["path"], map_location="cpu", weights_only=True)
-            for key in ("step", "ordinal", "op", "members"):
+            for key in ("step", "op", "members"):
                 if local[key] != remote[key]:
                     raise ValueError("Remote collective identity differs from local")
-            if (remote["rank"] != remote_rank or remote["input"].shape != tensor.shape
+            if (remote["rank"] != remote_rank or remote["ordinal"] != remote_record["ordinal"]
+                    or remote["input"].shape != tensor.shape
                     or remote["input"].dtype != tensor.dtype):
                 raise ValueError("Remote collective rank/shape/dtype differs from local")
             inputs[remote_rank] = remote["input"]
@@ -182,14 +208,15 @@ class DenseReductionReplay:
             tensor.copy_(candidate.to(device=tensor.device))
         elif schedule is not None:
             tensor.copy_(simple_ring_sum([inputs[rank] for rank in members], schedule).to(device=tensor.device))
-        elif len(members) == 2:
-            remote_rank = next(rank for rank in members if rank != self.rank)
-            reducers = {"SUM": tensor.add_, "MAX": lambda value: tensor.copy_(torch.maximum(tensor, value))}
-            if op not in reducers:
-                raise ValueError("Dense native workload has an unsupported reduction operation")
-            reducers[op](inputs[remote_rank].to(device=tensor.device))
-        elif op != "SUM":
-            raise ValueError("Singleton expert gradient replay requires SUM")
+        else:
+            for remote_rank in members:
+                if remote_rank == self.rank:
+                    continue
+                value = inputs[remote_rank].to(device=tensor.device)
+                if op == "SUM":
+                    tensor.add_(value)
+                else:
+                    tensor.copy_(REDUCTIONS[op](tensor, value))
         actual = tensor_identity(tensor)
         expected = record["output_identity"]
         matches = all(actual[key] == expected[key] for key in ("shape", "dtype", "sha256"))

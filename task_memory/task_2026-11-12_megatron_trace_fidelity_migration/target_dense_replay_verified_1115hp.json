@@ -1,0 +1,21 @@
+{
+  "scope": "CPU retained actual Gloo send replay and affected regression; no GPU/fake-training/timing acceptance.",
+  "red_actual_checks": 8,
+  "red_actual_errors": 14,
+  "green_actual_checks": 22,
+  "green_complete_ranks": 4,
+  "regression_red": {
+    "passed": 21,
+    "failed": 4
+  },
+  "regression_green": {
+    "passed": 49,
+    "failed": 0
+  },
+  "original_live_unique_hashes_unchanged": 2185,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/dense_reduction_replay.py": "1875d826cab13a9e85da961f0da446442cfd0b0ee4bcee2100a551222b1c2a77",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "f1530e28f214d0529ccb718a46df267d62c9fcb48a43557a161a55031b7454ad",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/unit_tests/profiler/test_dense_reduction_replay.py": "8e33112a478b38822b9b1dd8c4be4691fdbdc662498da60b98b0f737cbbce1ea"
+  }
+}

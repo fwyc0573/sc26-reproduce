@@ -9,10 +9,8 @@ import sys
 import torch
 
 from audit_old_dense_work import tensor_identity
+from dense_reduction_replay import REDUCTIONS, peer_collective
 from compare_dense_work_audits import identity
-
-
-REDUCTIONS = {"SUM": torch.add, "MAX": torch.maximum, "MIN": torch.minimum}
 
 
 def input_identity(tensor, chunk_elements):
@@ -52,21 +50,6 @@ def reduction_identity(inputs, op, chunk_elements):
             output[output == 0] = 0
         digest.update(output.view(torch.uint8).numpy().tobytes())
     return {"shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype), "sha256": digest.hexdigest()}
-
-
-def peer_collective(reference_records, ordinal, peer_records):
-    """Match ordered calls within the same members, preserving each rank's ordinal."""
-    reference = reference_records[ordinal]
-    members = reference["members"]
-    group_ordinal = sum(row["members"] == members for row in reference_records[:ordinal])
-    candidates = [row for row in peer_records if row["members"] == members]
-    if group_ordinal >= len(candidates):
-        raise ValueError("Native peer has fewer collective calls for the same members")
-    peer = candidates[group_ordinal]
-    if any(peer[key] != reference[key] for key in ("step", "op")) or any(
-            peer["input_identity"][key] != reference["input_identity"][key] for key in ("shape", "dtype")):
-        raise ValueError("Native peer collective order/op/shape/dtype differs")
-    return peer
 
 
 def main():

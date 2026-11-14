@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Isolated target reduction replay passes22 retained native Gloo boundaries/49 regressions in the existing port worktree; original runtime readers stay frozen. |
 | 2026-11-15 | Target Qwen four native H800 constructors independently pass; completed rank2 same-CMD diagnosis runs on CPU. |
 | 2026-11-15 | Target native initializer/pipeline replay passes CPU qualification; full actual native/reduction/fake-state remains pending while both GPU consumers run. |
 | 2026-11-15 | Corrected native operand successor is submitted; failed four-checkpoint cleanup and source release are independently verified. |
@@ -112,6 +113,8 @@ P5b current frontier1115fh/fk, November15,2026: native original-operand audit111
 ## Dependencies
 
 The target group bootstrap and native input/work audit depend on P5a and the qualified target runtime, so they can advance while Dense P3/P4 captures run. It changes no source read by that GPU job. The final capture port still incorporates verified P4 timer and communication corrections before P6B acceptance. The implementation dependency is therefore {P3/P4 correction, P5b group bootstrap} -> P5b capture/communication integration -> P6B -> separately scoped P6A -> P7. This scheduling refinement changes no user decision or acceptance criterion.
+
+The port worktree is fast-forwarded to979490c for the target replay correction. No unreleased receipt reads its paths. Its shared replay now passes22 retained native Gloo boundaries and49 affected regressions; original Dense/native source paths remain frozen. Full fake submission still depends on complete native publication and CPU input qualification; consolidate port code/task records after original readers end.
 
 Worktree trace-fidelity-core020-port owns the target bootstrap and native callback adapters, their CPU/GPU prerequisite checks, then target communication/capture integration and corresponding task records. The original diagnostic launcher and its frozen sources remain owned by trace-fidelity-native-mp-analysis. Merge the verified port code and records back into that branch before final delivery.
 

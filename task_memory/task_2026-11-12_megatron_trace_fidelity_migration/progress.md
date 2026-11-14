@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Fast-forwarded existing port worktree for isolated target replay corrections while the original Dense reader remains frozen. |
 | 2026-11-15 | Narrow migration draft skill update validated against actual constructor/observer/same-CMD evidence; native publication and rank3 remain active. |
 | 2026-11-15 | Verified four target Qwen H800 constructors and source release; began in-place rank2 same-CMD diagnosis. |
 | 2026-11-15 | Verified actual group/ordinal CPU correction, native fake backend API prerequisite and refreshed qualification preflight; GPU consumers remain running. |
@@ -5669,3 +5670,9 @@ P5b final fake-entry source1115hj: inspected native fake defaultgroup get_rank r
 
 
 P7 incremental draft1115hm: skill-creator/writing-for-agents mechanics applied to existing repository skill only. Add measured native BF16/FP16 NaNcheck restoration, actual AlltoAll CUDA constructor limit, removed dispatcher observer seam and rank2 same-CMD raw/active/zero-grad distinction with existing reports. quick_validate passes; all reference targets and2185 unique live frozen hashes pass. No global install/newGPU/forward behavioral claim; skill remains draft and P7 acceptance unfinished. Stop extending this completed narrow documentation change. Native/Dense owners26016/4294 remain Running in1115hl; complete native publication and rank3 controls are the mainline.
+
+
+P5b isolated replay preparation1115hn: no unreleased receipt reads trace-fidelity-core020-port; clean branch is ancestor979490c and fast-forwarded with all committed task records. Current original worktree remains frozen for366/1822-source readers. This port owns target replay/audit correction and its local records until final consolidation. Existing native metadata shows asymmetric singleton loss calls, same-members peer calls with different global ordinals, actual MIN and four-member int32 SUM. Before fix, consume retained actual Gloo4 operands through DenseReductionReplay: predict singleton MAX rejects, peer lookup wrongly selects global ordinal, and int32 SUM incorrectly requests FP32 scalar schedule. If retained local send mismatch rather than these boundaries appears, no replay change is justified until diagnosed. Regression must retain old FP32 ring/scalar evidence and local mismatch refusal; no new floating tree or copied result.
+
+
+P5b isolated replay1115hp: retained actual Gloo4 sends original8exact/14refusals; new regression21PASS/4FAIL. Shared same-members call selector retains each peer globalordinal; SUM/MAX/MIN registry reused by qualifier and replay; singleton lossMAX/SUM and actualint32worldSUM now supported. All22 actual sends/output identities exact, complete4ranks consumed4/4/7/7; affectedDense/QwenFP32scalar-ring/embedding49PASS. All2185originallivehashes unchanged. No floatingtree/nativeoutputcopy/GPU/state/timingclaim. Report test_report_2026-11-15_target_dense_reduction_replay.md; commit this complete CPUcode step, then consume native publication/CPUqualification and run actualtargetstrictfake.
