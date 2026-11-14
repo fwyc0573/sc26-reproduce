@@ -1,0 +1,52 @@
+{
+  "started_at": "2026-11-14T15:44:18.687820+00:00",
+  "scope": "Completed native input window only; existing fixed arithmetic; not default GPU timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "gpu": 0,
+  "native_work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+  "native_work_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+  "commands": [
+    {
+      "name": "pipeline",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py",
+        "--native-work-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd/pipeline",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd/pipeline_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd/pipeline.log"
+    },
+    {
+      "name": "reductions",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_qwen_reduction_replay.py",
+        "--native-work-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+        "--ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd/reductions_ready.json",
+        "--qualified-ring-schedule",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd/ring_schedule.json",
+        "--threads",
+        "8"
+      ],
+      "returncode": 1,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd/reductions.log"
+    }
+  ],
+  "execution_completed": false,
+  "passed": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "CPU input qualification failed: reductions"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "case": "expert_replicas",
+  "repetition": 0,
+  "native_work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+  "native_work_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "ring_schedule": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window0_inputs_1114fd",
+  "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_window0_inputs_1114fd.json",
+  "threads": 8,
+  "native_gpu_job": "exp-1114-232206-991894",
+  "excluded_node": "gpu-h800-0084.host.platform.shaipower.com",
+  "scope": "Completed native input window only; existing fixed arithmetic; not default GPU timing acceptance."
+}

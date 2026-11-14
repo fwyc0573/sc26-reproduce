@@ -1,0 +1,921 @@
+{
+  "observed_at": "2026-11-14T15:53:44.166488+00:00",
+  "scope": "Incident-bound platform evidence for the original numerical qualification failure; no physical NCCL arithmetic conclusion.",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-233957-034911",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "creationTimestamp": "2026-11-14T15:39:57Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-14T15:44:59Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-14T15:45:00Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-233957-034911-cfcd2084",
+        "uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8",
+        "creationTimestamp": "2026-11-14T15:40:00Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1114-233957-034911",
+            "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T15:40:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T15:44:57Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T15:44:57Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T15:40:00Z"
+          }
+        ],
+        "hostIP": "10.191.7.54",
+        "podIP": "10.191.7.54",
+        "podIPs": [
+          {
+            "ip": "10.191.7.54"
+          }
+        ],
+        "startTime": "2026-11-14T15:40:00Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-14T15:44:17Z",
+                "finishedAt": "2026-11-14T15:44:56Z",
+                "containerID": "containerd://11f12de7bf0913b051d288e2971f8dfd9a6fc06cd92fb0f7f72e0f86005dba76"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://11f12de7bf0913b051d288e2971f8dfd9a6fc06cd92fb0f7f72e0f86005dba76",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0304.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-14T15:44:59Z"
+      }
+    }
+  },
+  "index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-14T15:43:00+00:00",
+      "end": "2026-11-14T15:47:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": true
+      },
+      {
+        "query": "replica-audit",
+        "ok": true
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "queries": [
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.049125+00:00",
+      "finished_at": "2026-11-14T15:51:27.283751+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/rjob-live-events.json",
+      "sha256": "ab0baadf9ebc2418bd219a3da0513fb4b3396135510d604f28f8554c794e183a",
+      "count": 0,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.050738+00:00",
+      "finished_at": "2026-11-14T15:51:27.392279+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/replica-live-events.json",
+      "sha256": "45b18b2f55714160cedc76da8893b6c5d4909e56867c6a741cef86a6270fa5eb",
+      "count": 3,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.051460+00:00",
+      "finished_at": "2026-11-14T15:51:28.344494+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/incident-logs.json",
+      "sha256": "3f1b82ec307a4bd1dcd38be6d9663b65e85b56df4f88080bae7dcee18073d577",
+      "count": null,
+      "pagination_complete": null,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.056102+00:00",
+      "finished_at": "2026-11-14T15:51:28.709069+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/existing-deepscan.json",
+      "sha256": "1e03aef07ff3043b3935c889a78df2020deeaab0b2cd42729181e46c9e863950",
+      "count": 0,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.046143+00:00",
+      "finished_at": "2026-11-14T15:51:35.181713+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/rjob-historical-events.json",
+      "sha256": "a6b5e143410007ea59e48ea70fc16de20bad5ee4dfa3e7e0a6e82e12503fc094",
+      "count": 6,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.047631+00:00",
+      "finished_at": "2026-11-14T15:51:35.207914+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/replica-historical-events.json",
+      "sha256": "9c1fa0c2d45eab538b2abafe6cbf803861d47c3c1dd2da101e103a3955dc24ee",
+      "count": 5,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.054469+00:00",
+      "finished_at": "2026-11-14T15:51:58.542191+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/replica-audit.json",
+      "sha256": "ffae068ddf649260d513c2c101dfda93970844cee62e271eb21284f01a028717",
+      "count": 1,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "started_at": "2026-11-14T15:51:27.052664+00:00",
+      "finished_at": "2026-11-14T15:51:58.550547+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-window-reduction-rca-1114fh/rjob-audit.json",
+      "sha256": "6f400643bac1d5e2aa8632fa898184d91c9295b8d655df98e28e9f3824c4d0a5",
+      "count": 10,
+      "pagination_complete": true,
+      "job": "exp-1114-233957-034911",
+      "replica": "exp-1114-233957-034911-cfcd2084",
+      "rjob_uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+      "replica_uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8"
+    }
+  ],
+  "incident_logs": [
+    {
+      "timestamp": "1794671058020740000",
+      "line": "[2026-11-14T23:44:18+08:00] exp-1114-233957-034911-cfcd2084 >> {\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-14T15:44:18.020Z\"}",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-14T15:44:18.020Z\"}"
+    },
+    {
+      "timestamp": "1794671058056477000",
+      "line": "[2026-11-14T23:44:18+08:00] exp-1114-233957-034911-cfcd2084 >> 2026/11/14 15:44:18 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "2026/11/14 15:44:18 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server"
+    },
+    {
+      "timestamp": "1794671089856763000",
+      "line": "[2026-11-14T23:44:49+08:00] exp-1114-233957-034911-cfcd2084 >> QWEN_WINDOW_INPUT_COMMAND_COMPLETE pipeline",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "QWEN_WINDOW_INPUT_COMMAND_COMPLETE pipeline"
+    },
+    {
+      "timestamp": "1794671096055842000",
+      "line": "[2026-11-14T23:44:56+08:00] exp-1114-233957-034911-cfcd2084 >> Traceback (most recent call last):",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "Traceback (most recent call last):"
+    },
+    {
+      "timestamp": "1794671096055872000",
+      "line": "[2026-11-14T23:44:56+08:00] exp-1114-233957-034911-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-expert-window0-inputs-worker-1114fd.py\", line 66, in <module>",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "  File \"/data/ycfeng/tmp/megatron-qwen-expert-window0-inputs-worker-1114fd.py\", line 66, in <module>"
+    },
+    {
+      "timestamp": "1794671096056162000",
+      "line": "[2026-11-14T23:44:56+08:00] exp-1114-233957-034911-cfcd2084 >>     raise RuntimeError('CPU input qualification failed: ' + name)",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "    raise RuntimeError('CPU input qualification failed: ' + name)"
+    },
+    {
+      "timestamp": "1794671096056730000",
+      "line": "[2026-11-14T23:44:56+08:00] exp-1114-233957-034911-cfcd2084 >> RuntimeError: CPU input qualification failed: reductions",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "RuntimeError: CPU input qualification failed: reductions"
+    },
+    {
+      "timestamp": "1794671096066663000",
+      "line": "[2026-11-14T23:44:56+08:00] exp-1114-233957-034911-cfcd2084 >> ExitCode= 1",
+      "pod": "exp-1114-233957-034911-cfcd2084",
+      "node": "gpu-h800-0304.host.platform.shaipower.com",
+      "message": "ExitCode= 1"
+    }
+  ],
+  "historical_events": [
+    {
+      "query": "rjob-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911",
+        "kind": "RJob",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "Pulling",
+        "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:19Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "rjob-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911",
+        "kind": "RJob",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "Unable to attach or mount volumes: unmounted volumes=[kube-api-access-h6l69 juicefs-shaipower-codesign-exp auth-info], unattached volumes=[rjob-labels-vol dshm jobutil-config lxcfs-root-path kube-api-access-h6l69 lxcfs-proc-diskstats filestore jobutils lxcfs-proc-uptime tmp-0 lxcfs-proc-cpuinfo juicefs-shaipower-codesign-exp host-config lxcfs-proc-meminfo lxcfs-proc-swaps auth-info lxcfs-proc-stat basemind-events-log-path juicefs-shaipower-tenant client-tools lxcfs-sys-devices-system-cpu-online lxcfs-proc-loadavg]: error processing PVC shai-core/juicefs-shaipower-codesign-exp: failed to fetch PVC from API server: persistentvolumeclaims \"juicefs-shaipower-codesign-exp\" is forbidden: User \"system:node:gpu-h800-0304.host.platform.shaipower.com\" cannot get resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"shai-core\": no relationship found between node 'gpu-h800-0304.host.platform.shaipower.com' and this object",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:02Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "rjob-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911",
+        "kind": "RJob",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "MountVolume.SetUp failed for volume \"auth-info\" : secrets \"e7163316ad76ba7266a33f9787afd70a\" is forbidden: User \"system:node:gpu-h800-0304.host.platform.shaipower.com\" cannot get resource \"secrets\" in API group \"\" in the namespace \"shai-core\": no relationship found between node 'gpu-h800-0304.host.platform.shaipower.com' and this object",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:01Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "rjob-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911",
+        "kind": "RJob",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "MountVolume.SetUp failed for volume \"kube-api-access-h6l69\" : failed to fetch token: pod \"exp-1114-233957-034911-cfcd2084\" not found",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:01Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "rjob-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911",
+        "kind": "RJob",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "Unable to attach or mount volumes: unmounted volumes=[juicefs-shaipower-codesign-exp auth-info filestore kube-api-access-h6l69 juicefs-shaipower-tenant], unattached volumes=[lxcfs-sys-devices-system-cpu-online dshm lxcfs-proc-meminfo juicefs-shaipower-codesign-exp rjob-labels-vol basemind-events-log-path auth-info lxcfs-proc-cpuinfo host-config jobutils lxcfs-proc-swaps lxcfs-proc-diskstats lxcfs-proc-loadavg filestore lxcfs-root-path tmp-0 lxcfs-proc-stat lxcfs-proc-uptime client-tools kube-api-access-h6l69 juicefs-shaipower-tenant jobutil-config]: error processing PVC shai-core/juicefs-shaipower-codesign-exp: failed to fetch PVC from API server: persistentvolumeclaims \"juicefs-shaipower-codesign-exp\" is forbidden: User \"system:node:gpu-h800-0304.host.platform.shaipower.com\" cannot get resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"shai-core\": no relationship found between node 'gpu-h800-0304.host.platform.shaipower.com' and this object",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:01Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "rjob-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911",
+        "kind": "RJob",
+        "uid": "ad2409ba-3d29-4490-a9ef-54210e1e455c",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "Start replica",
+        "message": "Start replica/exp-1114-233957-034911-cfcd2084",
+        "source": {},
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:00Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "replica-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911-cfcd2084",
+        "kind": "Replica",
+        "uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "Pulling",
+        "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:19Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "replica-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911-cfcd2084",
+        "kind": "Replica",
+        "uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "Unable to attach or mount volumes: unmounted volumes=[kube-api-access-h6l69 juicefs-shaipower-codesign-exp auth-info], unattached volumes=[rjob-labels-vol dshm jobutil-config lxcfs-root-path kube-api-access-h6l69 lxcfs-proc-diskstats filestore jobutils lxcfs-proc-uptime tmp-0 lxcfs-proc-cpuinfo juicefs-shaipower-codesign-exp host-config lxcfs-proc-meminfo lxcfs-proc-swaps auth-info lxcfs-proc-stat basemind-events-log-path juicefs-shaipower-tenant client-tools lxcfs-sys-devices-system-cpu-online lxcfs-proc-loadavg]: error processing PVC shai-core/juicefs-shaipower-codesign-exp: failed to fetch PVC from API server: persistentvolumeclaims \"juicefs-shaipower-codesign-exp\" is forbidden: User \"system:node:gpu-h800-0304.host.platform.shaipower.com\" cannot get resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"shai-core\": no relationship found between node 'gpu-h800-0304.host.platform.shaipower.com' and this object",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:02Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "replica-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911-cfcd2084",
+        "kind": "Replica",
+        "uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "MountVolume.SetUp failed for volume \"auth-info\" : secrets \"e7163316ad76ba7266a33f9787afd70a\" is forbidden: User \"system:node:gpu-h800-0304.host.platform.shaipower.com\" cannot get resource \"secrets\" in API group \"\" in the namespace \"shai-core\": no relationship found between node 'gpu-h800-0304.host.platform.shaipower.com' and this object",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:01Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "replica-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911-cfcd2084",
+        "kind": "Replica",
+        "uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "Unable to attach or mount volumes: unmounted volumes=[juicefs-shaipower-codesign-exp auth-info filestore kube-api-access-h6l69 juicefs-shaipower-tenant], unattached volumes=[lxcfs-sys-devices-system-cpu-online dshm lxcfs-proc-meminfo juicefs-shaipower-codesign-exp rjob-labels-vol basemind-events-log-path auth-info lxcfs-proc-cpuinfo host-config jobutils lxcfs-proc-swaps lxcfs-proc-diskstats lxcfs-proc-loadavg filestore lxcfs-root-path tmp-0 lxcfs-proc-stat lxcfs-proc-uptime client-tools kube-api-access-h6l69 juicefs-shaipower-tenant jobutil-config]: error processing PVC shai-core/juicefs-shaipower-codesign-exp: failed to fetch PVC from API server: persistentvolumeclaims \"juicefs-shaipower-codesign-exp\" is forbidden: User \"system:node:gpu-h800-0304.host.platform.shaipower.com\" cannot get resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"shai-core\": no relationship found between node 'gpu-h800-0304.host.platform.shaipower.com' and this object",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:01Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    },
+    {
+      "query": "replica-historical-events",
+      "request_binding": {
+        "name": "exp-1114-233957-034911-cfcd2084",
+        "kind": "Replica",
+        "uid": "9428e18f-2e03-4d53-b5ce-6a721eabb1a8",
+        "sortBy": "lastTimestamp:desc",
+        "page": 1,
+        "pageSize": 100
+      },
+      "event": {
+        "metadata": {
+          "creationTimestamp": null
+        },
+        "involvedObject": {},
+        "reason": "FailedMount",
+        "message": "MountVolume.SetUp failed for volume \"kube-api-access-h6l69\" : failed to fetch token: pod \"exp-1114-233957-034911-cfcd2084\" not found",
+        "source": {
+          "host": "gpu-h800-0304.host.platform.shaipower.com"
+        },
+        "firstTimestamp": null,
+        "lastTimestamp": "2026-11-14T15:40:01Z",
+        "eventTime": null,
+        "reportingComponent": "",
+        "reportingInstance": ""
+      }
+    }
+  ],
+  "audits": [
+    {
+      "receipt": "01M7DBXXV2C3GW255NFD1ZEXFD",
+      "root": "01M7DBXXV2C3GW255NFD1ZEXFD",
+      "parent": "01M7DBXXV2C3GW255NFD1ZEXFD",
+      "timestamp": 1794671310,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:sys.maintain",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:sys.maintain",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBQGH8Z0JRY0DR185FFH4P",
+      "root": "01M7DBQGH8Z0JRY0DR185FFH4P",
+      "parent": "01M7DBQGH8Z0JRY0DR185FFH4P",
+      "timestamp": 1794671100,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBQG7FJXP26QDBM7YHGHY7",
+      "root": "01M7DBQG7FJXP26QDBM7YHGHY7",
+      "parent": "01M7DBQG7FJXP26QDBM7YHGHY7",
+      "timestamp": 1794671100,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBQFZQPC6X035FN1HBPN2W",
+      "root": "01M7DBQFZQPC6X035FN1HBPN2W",
+      "parent": "01M7DBQFZQPC6X035FN1HBPN2W",
+      "timestamp": 1794671099,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBP9JMZTV1AQP90EJHHNBY",
+      "root": "01M7DBP9JMZTV1AQP90EJHHNBY",
+      "parent": "01M7DBP9JMZTV1AQP90EJHHNBY",
+      "timestamp": 1794671060,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBP9JM87WBV0SJVCH1500M",
+      "root": "01M7DBP9JM87WBV0SJVCH1500M",
+      "parent": "01M7DBP9JM87WBV0SJVCH1500M",
+      "timestamp": 1794671060,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBECK9QN7CCFFM6P8Z2BC4",
+      "root": "01M7DBECK9QN7CCFFM6P8Z2BC4",
+      "parent": "01M7DBECK9QN7CCFFM6P8Z2BC4",
+      "timestamp": 1794670801,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBEBXCCXQ2V6E8843Z1JJT",
+      "root": "01M7DBEBXCCXQ2V6E8843Z1JJT",
+      "parent": "01M7DBEBXCCXQ2V6E8843Z1JJT",
+      "timestamp": 1794670800,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:sys.infra.add-on",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:sys.infra.add-on",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBEB3CJF6ZBRWZHHW6TPTP",
+      "root": "01M7DBEB3CJF6ZBRWZHHW6TPTP",
+      "parent": "01M7DBEB3CJF6ZBRWZHHW6TPTP",
+      "timestamp": 1794670799,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "update",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBE8E03M8C8JKNYK65BBNY",
+      "root": "01M7DBE8E03M8C8JKNYK65BBNY",
+      "parent": "01M7DBE8E03M8C8JKNYK65BBNY",
+      "timestamp": 1794670797,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "rjobs",
+      "resource_name": "exp-1114-233957-034911",
+      "operation": "create",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "e7163316ad76ba7266a33f9787afd70a",
+        "subject_type": "user",
+        "subject_name": "i-fengyicheng",
+        "tenant": "shai",
+        "scope": "/shai/",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    },
+    {
+      "receipt": "01M7DBEBJX9C0BJ7D9NJAQ71VG",
+      "root": "01M7DBEBJX9C0BJ7D9NJAQ71VG",
+      "parent": "01M7DBEBJX9C0BJ7D9NJAQ71VG",
+      "timestamp": 1794670800,
+      "service": "kubebrain-apiserver",
+      "project": "shai-core",
+      "resource": "replicas",
+      "resource_name": "exp-1114-233957-034911-cfcd2084",
+      "operation": "create",
+      "result": "succeeded",
+      "subject": {
+        "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+        "subject_type": "service",
+        "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+        "tenant": "shai",
+        "scope": "shai-core",
+        "groups": null
+      },
+      "topic": "",
+      "data": null
+    }
+  ],
+  "incident_log_count": 8,
+  "audit_counts": {
+    "rjob": 10,
+    "replica": 1
+  },
+  "existing_deepscan_count": 0,
+  "diagnosis": {
+    "initiating_workload_failure": "CPU fixed historical reduction replay rejected differing native output; original error log retained.",
+    "initiating_workload_time_utc": "2026-11-14T15:44:56Z",
+    "container_exit_code": 1,
+    "container_finish_utc": "2026-11-14T15:44:56Z",
+    "system_cleanup_stop_utc": "2026-11-14T15:44:59Z",
+    "job_finish_utc": "2026-11-14T15:45:00Z",
+    "manual_stop_actor": "UNKNOWN",
+    "manual_stop_reason": "UNKNOWN",
+    "manual_stop_request_time": "UNKNOWN",
+    "preemption": "No positive evidence in returned incident events/logs; coverage limited.",
+    "oom": "Container Error/exit1 with Python traceback; no OOMKilled, no node kernel/cgroup inspection.",
+    "eviction_or_reclaim": "No positive evidence in returned incident events/logs; coverage limited.",
+    "startup": "Transient FailedMount at15:40:00\u201302Z; business did run15:44:18Z, so these do not explain numerical rejection.",
+    "node": "0304 CPU worker;0084 native GPU source remains independent.",
+    "launcher_cleanup": "Owner exit1 followed native failure; cleanup stop annotation is not the initiating numerical cause.",
+    "unavailable_deeper_evidence": "No existing DeepScan; native Pod/node/Kubernetes audit not requested because application traceback establishes initiating failure."
+  }
+}
