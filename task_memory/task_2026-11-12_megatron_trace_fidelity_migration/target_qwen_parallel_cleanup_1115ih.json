@@ -1,0 +1,89 @@
+{
+  "file_count": 20,
+  "removed_bytes": 56808,
+  "files": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step0/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step0/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step0/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step0/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step0/collectives.json",
+      "bytes": 4262
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step1/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step1/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step1/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step1/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank0/step1/collectives.json",
+      "bytes": 4262
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step0/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step0/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step0/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step0/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step0/collectives.json",
+      "bytes": 4262
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step1/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step1/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step1/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step1/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115if/operands/rank1/step1/collectives.json",
+      "bytes": 4262
+    }
+  ],
+  "frozen_sources_before_after": 2025,
+  "unchanged": true,
+  "scope": "User-authorized cleanup of completed second CPU toy operands only; report/log/source retained."
+}

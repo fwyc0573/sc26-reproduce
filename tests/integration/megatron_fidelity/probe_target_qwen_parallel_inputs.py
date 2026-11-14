@@ -14,6 +14,7 @@ def rank_probe(rank, target, directory):
     import torch
     import torch.distributed as distributed
     import megatron.training.training as training
+    import megatron.core.pipeline_parallel.schedules as schedules
     from megatron.core import parallel_state
     import capture_target_qwen_parallel_inputs as capture
 
@@ -23,7 +24,20 @@ def rank_probe(rank, target, directory):
         originals = {name: getattr(distributed, name) for name in (
             "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "all_to_all_single")}
 
+        before_deterministic = torch.are_deterministic_algorithms_enabled()
+        assert not before_deterministic
+
+        def backward(value):
+            assert torch.are_deterministic_algorithms_enabled()
+            if value == "failure":
+                raise RuntimeError("Injected native backward failure")
+            return value
+
         def step(value):
+            assert not torch.are_deterministic_algorithms_enabled()
+            for microbatch in range(2):
+                assert schedules.backward_step(microbatch) == microbatch
+                assert not torch.are_deterministic_algorithms_enabled()
             send = torch.arange(4, dtype=torch.float32).reshape(2, 2) + rank + value
             reduced = send.clone()
             distributed.all_reduce(reduced, group=world)
@@ -39,23 +53,27 @@ def rank_probe(rank, target, directory):
             assert torch.equal(exchanged, torch.cat([(send - rank).chunk(2)[rank], (send - rank + 1).chunk(2)[rank]]))
             return (value, rank)
 
-        with patch.object(training, "train_step", step), \
+        with patch.object(training, "train_step", step), patch.object(schedules, "backward_step", backward), \
                 patch("megatron.training.get_args", return_value=SimpleNamespace(rank=rank)), \
                 patch.object(parallel_state, "get_tensor_model_parallel_group", return_value=world), \
                 patch.object(parallel_state, "get_expert_model_parallel_group", return_value=world):
-            with capture.observe_target_parallel_inputs(directory / "operands"):
+            with capture.observe_target_parallel_inputs(directory / "operands", True):
                 for value in range(2):
                     assert training.train_step(value) == (value, rank)
             assert training.train_step is step
+            assert schedules.backward_step is backward
+            assert torch.are_deterministic_algorithms_enabled() == before_deterministic
             assert all(getattr(distributed, name) is original for name, original in originals.items())
             try:
-                with capture.observe_target_parallel_inputs(directory / "failed"):
-                    raise RuntimeError("Injected native failure")
+                with capture.observe_target_parallel_inputs(directory / "failed", True):
+                    schedules.backward_step("failure")
             except RuntimeError as error:
-                assert str(error) == "Injected native failure"
+                assert str(error) == "Injected native backward failure"
             else:
                 raise AssertionError("Native failure did not propagate")
             assert training.train_step is step
+            assert schedules.backward_step is backward
+            assert torch.are_deterministic_algorithms_enabled() == before_deterministic
             assert all(getattr(distributed, name) is original for name, original in originals.items())
     finally:
         distributed.destroy_process_group()
@@ -73,9 +91,14 @@ def main():
     torch.multiprocessing.spawn(rank_probe, args=(options.target_source, options.output_directory), nprocs=2, join=True)
     qualification = qualify_parallel_collectives(options.output_directory / "operands", range(2), 2)
     assert qualification["passed"] and len(qualification["checks"]) == 16
+    for rank in range(2):
+        for step in range(2):
+            manifest = options.output_directory / "operands" / f"rank{rank}" / f"step{step}" / "collectives.json"
+            assert json.loads(manifest.read_text())["backward_deterministic_modes"] == [True, True]
     report = {"passed": True, "execution_completed": True, "python": sys.version, "torch": torch.__version__,
         "ranks": 2, "steps_per_rank": 2, "original_gloo_collectives_exact": 16,
-        "normal_and_exception_restoration": True,
+        "normal_and_exception_restoration": True, "deterministic_backward_only": True,
+        "backward_modes_recorded_exact": 8,
         "scope": "Actual CPU Gloo2 and target training wrapper orchestration; no CUDA/native Qwen/state/timing acceptance.",
         "source_sha256": {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
             Path(__file__), Path(__file__).with_name("capture_target_qwen_parallel_inputs.py"),
