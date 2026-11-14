@@ -1,0 +1,134 @@
+"""Qualify target coarse seams with native CPU forward/loss/backward execution."""
+
+import argparse
+from contextlib import ExitStack
+import importlib.util
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target-source", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    options = parser.parse_args()
+    sys.path.insert(0, str(options.target_source.resolve()))
+    import torch
+    import megatron.core.pipeline_parallel.schedules as schedules
+    import megatron.training.training as training
+    from megatron.core import parallel_state
+    from megatron.core.transformer.transformer_config import TransformerConfig
+    root = Path(__file__).resolve().parents[3]
+    capture = load("target_capture_probe", root / "megatron/profiler/core020_capture.py")
+    cmd = load("target_capture_cmd_probe", root / "megatron/profiler/cmd.py")
+
+    class Clock:
+        tick = 0
+        def __init__(self, enable_timing):
+            self.value = None
+        def record(self):
+            Clock.tick += 1
+            self.value = Clock.tick
+        def synchronize(self):
+            pass
+        def elapsed_time(self, stop):
+            return float(stop.value - self.value)
+
+    class Model(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.linear = torch.nn.Linear(4, 1, bias=False)
+        def set_input_tensor(self, tensors):
+            pass
+        def forward(self, inputs):
+            return self.linear(inputs)
+
+    class Optimizer:
+        def __init__(self, model):
+            self.child = torch.optim.SGD(model.parameters(), lr=0.1)
+            self.root_calls = 0
+        def step(self):
+            self.root_calls += 1
+            self.child.step()
+            return True, 1.0, None
+
+    original = {"step": training.train_step, "forward": schedules.forward_step,
+                "backward": schedules.backward_step, "loss": schedules.forward_step_calc_loss}
+    cases = []
+    for mode in ("off", "on"):
+        for rank, stage in ((0, 0), (2, 1)):
+            model = Model()
+            optimizer = Optimizer(model)
+            config = TransformerConfig(num_layers=2, hidden_size=4, num_attention_heads=1,
+                gradient_accumulation_fusion=False, deallocate_pipeline_outputs=False)
+            finalized = []
+            def finalize(models, *args, **kwargs):
+                finalized.append(1)
+            config.finalize_model_grads_func = finalize
+            args = SimpleNamespace(rank=rank)
+            def forward_func(iterator, model):
+                output = model(torch.ones(1, 4))
+                return output, lambda tensor: (tensor.sum(), {"lm loss": tensor.sum().detach()})
+
+            def native_step(forward_step_func, data_iterator, model, optimizer, opt_param_scheduler,
+                    config, forward_backward_func, iteration=None, pg_collection=None, p2p_communicator=None):
+                optimizer.child.zero_grad()
+                for microbatch in range(4):
+                    store = []
+                    output, tokens = schedules.forward_step(forward_step_func, None, model[0], 4,
+                        None, store, config, 1, current_microbatch=microbatch, is_last_stage=stage == 1)
+                    schedules.backward_step(None, output, None, config)
+                config.finalize_model_grads_func(model)
+                optimizer.step()
+                return "native_step_result"
+
+            meter = capture.CoarseCapture(cmd.CMD, 0, mode)
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(training, "train_step", native_step))
+                stack.enter_context(patch.object(capture, "get_args", lambda: args))
+                stack.enter_context(patch.object(capture, "get_num_microbatches", lambda: 4))
+                stack.enter_context(patch.object(parallel_state, "get_pipeline_model_parallel_rank", lambda: stage))
+                stack.enter_context(patch.object(parallel_state, "get_pipeline_model_parallel_world_size", lambda: 2))
+                stack.enter_context(patch.object(torch.cuda, "Event", Clock))
+                stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
+                with meter.installed():
+                    result = training.train_step(forward_func, None, [model], optimizer, None, config, None, iteration=7)
+                    assert result == "native_step_result"
+                assert training.train_step is native_step and config.finalize_model_grads_func is finalize
+            assert optimizer.root_calls == 1 and finalized == [1]
+            sample = meter.samples[0]
+            assert (sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) == (4, 4, 1)
+            names = [row["name"] for row in sample["commands"]]
+            if mode == "on":
+                assert names.count("forward_step") == names.count("backward_step") == 4
+                assert names.count("loss_func") == (4 if stage == 1 else 0)
+                assert names.count("dp_allreduce") == names.count("optimizer_step") == 1
+                assert len(meter.traces[rank]) == len(names)
+            else:
+                assert not names and not meter.traces
+            cases.append({"timing_mode": mode, "rank": rank, "stage": stage,
+                "forward": sample["forward_count"], "backward": sample["backward_count"],
+                "optimizer": sample["optimizer_count"], "trace_operations": len(names)})
+    assert training.train_step is original["step"] and schedules.forward_step is original["forward"]
+    assert schedules.backward_step is original["backward"] and schedules.forward_step_calc_loss is original["loss"]
+    report = {"execution_completed": True, "passed": True, "cases": cases,
+        "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. "
+                 "CUDA events are synthetic; GPU timing, communication and distributed schedules are unqualified."}
+    with options.output.open("x") as stream:
+        json.dump(report, stream, indent=2)
+    print("TARGET_CAPTURE_CPU_PASS", len(cases), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

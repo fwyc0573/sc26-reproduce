@@ -1,0 +1,160 @@
+"""Attach existing coarse CMD operations to the pinned native training seams."""
+
+from contextlib import ExitStack, contextmanager
+from functools import wraps
+import inspect
+import math
+import time
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import torch
+from megatron.core import parallel_state
+import megatron.core.pipeline_parallel.schedules as schedules
+import megatron.training.training as training
+from megatron.core.num_microbatches_calculator import get_num_microbatches
+from megatron.training import get_args
+
+
+class CoarseCapture:
+    """Record native model, loss, backward, finalization and root optimizer work.
+
+    The supplied CMD implementation owns timing and its existing trace format.
+    Native training owns tensor values, schedules, groups and communication.
+    Communication attribution must be completed before compute acceptance.
+    """
+
+    def __init__(self, cmd_type, warmup_steps, timing_mode):
+        if timing_mode not in ("off", "on", "nvtx", "on_nvtx"):
+            raise ValueError(f"Unsupported timing mode: {timing_mode}")
+        self.cmd_type = cmd_type
+        self.warmup_steps = warmup_steps
+        self.timing_mode = timing_mode
+        self.samples = []
+        self.traces = {}
+        self.batch_ids = dict.fromkeys(
+            ("forward_step", "backward_step", "loss_func", "dp_allreduce", "optimizer_step"), -1)
+        self.current = None
+        self.state = None
+        self.cmd_args = SimpleNamespace(
+            do_trace=timing_mode in ("on", "on_nvtx"), is_scaling_mode=False,
+            trace_kernel_ground_truth=timing_mode in ("nvtx", "on_nvtx"),
+            trace_kernel_ground_truth_phase=timing_mode in ("nvtx", "on_nvtx"),
+            trace_kernel_boundary_sync_mode="none", trace_subop_sync_mode="event",
+            trace_cmd_sync_mode="global")
+
+    @contextmanager
+    def operation(self, name, state=None):
+        if self.current is None:
+            yield
+            return
+        cmd = self.cmd_type(
+            rank_id=self.rank, mg_state=self.state if state is None else state,
+            name_cmd=name, stage_operations_trace_dict=self.traces,
+            micro_batch_ids_dict=self.batch_ids, stage_id=self.stage,
+            simu_start=True, trace_start=self.warmup_steps + 1,
+            current_iter=self.current["ordinal"], args=self.cmd_args)
+        self.cmd_type.set_current_cmd(cmd)
+        with cmd, cmd.phase_range("compute"):
+            yield cmd
+        if cmd._is_timing_enabled():
+            if cmd.duration is None or not math.isfinite(cmd.duration) or cmd.duration < 0:
+                raise ValueError(f"Missing or invalid native CMD duration for {name}")
+            self.current["commands"].append({
+                "name": name, "duration_ms": cmd.duration,
+                "sub_operations": list(cmd.sub_operations), "trace": str(cmd)})
+
+    def timed(self, function, name, state=None):
+        @wraps(function)
+        def measured(*args, **kwargs):
+            with self.operation(name, state):
+                return function(*args, **kwargs)
+        return measured
+
+    @contextmanager
+    def installed(self):
+        original_step = training.train_step
+        signature = inspect.signature(original_step)
+        original_forward = schedules.forward_step
+        original_backward = schedules.backward_step
+        backward_signature = inspect.signature(original_backward)
+        original_loss = schedules.forward_step_calc_loss
+        loss_signature = inspect.signature(original_loss)
+
+        @wraps(original_forward)
+        def forward(*args, **kwargs):
+            if self.current is not None:
+                self.state = "warmup" if self.current["forward_count"] < self.warmup_microbatches else "steady"
+                self.current["forward_count"] += 1
+            return original_forward(*args, **kwargs)
+
+        @wraps(original_backward)
+        def backward(*args, **kwargs):
+            if self.current is None:
+                return original_backward(*args, **kwargs)
+            self.state = "cooldown" if self.current["backward_count"] >= self.microbatches - self.warmup_microbatches else "steady"
+            self.current["backward_count"] += 1
+            output = backward_signature.bind(*args, **kwargs).arguments["output_tensor"]
+            with self.operation("backward_step") as command, command.autograd_provenance(output):
+                return original_backward(*args, **kwargs)
+
+        @wraps(original_loss)
+        def loss(*args, **kwargs):
+            bound = loss_signature.bind(*args, **kwargs)
+            if not bound.arguments.get("is_last_stage"):
+                return original_loss(*args, **kwargs)
+            with self.operation("loss_func"):
+                return original_loss(*args, **kwargs)
+
+        @wraps(original_step)
+        def step(*args, **kwargs):
+            bound = signature.bind(*args, **kwargs)
+            resolved = get_args()
+            self.rank = resolved.rank
+            self.stage = parallel_state.get_pipeline_model_parallel_rank()
+            self.microbatches = get_num_microbatches()
+            self.warmup_microbatches = min(
+                parallel_state.get_pipeline_model_parallel_world_size() - self.stage - 1,
+                self.microbatches)
+            ordinal = len(self.samples)
+            self.current = {"ordinal": ordinal, "iteration": bound.arguments["iteration"],
+                "measured": ordinal >= self.warmup_steps, "forward_count": 0,
+                "backward_count": 0, "optimizer_count": 0, "commands": []}
+            self.samples.append(self.current)
+            config = bound.arguments["config"]
+            optimizer = bound.arguments["optimizer"]
+            original_optimizer = optimizer.step
+
+            @wraps(original_optimizer)
+            def optimizer_step(*opt_args, **opt_kwargs):
+                with self.operation("optimizer_step", "finalize"):
+                    result = original_optimizer(*opt_args, **opt_kwargs)
+                success, norm, zeros = result
+                self.current["optimizer_count"] += 1
+                self.current["optimizer"] = {
+                    "update_successful": bool(success),
+                    "grad_norm": None if norm is None else float(norm),
+                    "grad_norm_finite": norm is not None and math.isfinite(float(norm)),
+                    "num_zeros": zeros}
+                return result
+
+            try:
+                with ExitStack() as stack:
+                    for model in bound.arguments["model"]:
+                        stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
+                    stack.enter_context(patch.object(optimizer, "step", optimizer_step))
+                    stack.enter_context(patch.object(config, "finalize_model_grads_func",
+                        self.timed(config.finalize_model_grads_func, "dp_allreduce", "finalize")))
+                    torch.cuda.synchronize()
+                    started = time.perf_counter()
+                    result = original_step(*bound.args, **bound.kwargs)
+                    torch.cuda.synchronize()
+                    self.current["wall_ms"] = (time.perf_counter() - started) * 1000
+                    return result
+            finally:
+                self.current = None
+                self.state = None
+
+        with patch.object(training, "train_step", step), patch.object(schedules, "forward_step", forward), \
+                patch.object(schedules, "backward_step", backward), patch.object(schedules, "forward_step_calc_loss", loss):
+            yield self

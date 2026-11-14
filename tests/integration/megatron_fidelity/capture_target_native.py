@@ -1,0 +1,125 @@
+"""Run the pinned native GPT entry with the existing coarse trace representation."""
+
+import argparse
+from contextlib import redirect_stdout
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target-source", type=Path, required=True)
+    parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--warmup-steps", type=int, required=True)
+    parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"), required=True)
+    parser.add_argument("--prepare-only", action="store_true")
+    options, training_args = parser.parse_known_args()
+    target = options.target_source.resolve()
+    root = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(target))
+    sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
+    import torch
+    import pretrain_gpt as entry
+    from megatron.core import parallel_state
+    from megatron.core.enums import ModelType
+    from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
+    from megatron.training.argument_utils import gpt_config_from_args, pretrain_cfg_container_from_args, resolve_tokenizer_vocab_size
+    if not Path(entry.__file__).resolve().is_relative_to(target):
+        raise ValueError("Training entry must come from the supplied pinned target source")
+    args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
+    model_cfg = gpt_config_from_args(args, vocab_size_from_tokenizer=True)
+    full_cfg = pretrain_cfg_container_from_args(args, model_cfg)
+    set_run_config(full_cfg)
+    initialize_runtime_services(args, training=True)
+    resolve_tokenizer_vocab_size(full_cfg, args.padded_vocab_size)
+    full_cfg.validate()
+    options.output_directory.mkdir(parents=True, exist_ok=True)
+    report = {"scope": "Native coarse training capture; communication attribution and fake/real accuracy remain unqualified.",
+        "python": sys.version, "torch": torch.__version__, "target_source": str(target),
+        "arguments": training_args, "rank": args.rank, "timing_mode": options.timing_mode,
+        "warmup_steps": options.warmup_steps, "execution_completed": False}
+    identity_paths = [Path(__file__), root / "megatron/profiler/cmd.py", root / "megatron/profiler/core020_capture.py",
+        root / "megatron/profiler/core020_process_groups.py", target / "pretrain_gpt.py",
+        target / "megatron/training/training.py", target / "megatron/core/pipeline_parallel/schedules.py"]
+    if options.prepare_only:
+        import numpy as np
+        from megatron.core.datasets import helpers_cpp
+        from megatron.core.models.backends import LocalSpecProvider
+        from megatron.core.num_microbatches_calculator import get_num_microbatches
+        groups = load_module("target_logical_groups", root / "megatron/profiler/core020_process_groups.py")
+        report["scope"] = "CPU arguments/config/runtime services, native dataset helper calls and prepared mock dataset contents. GPU training is unqualified."
+        sizes = np.array([10, 10], dtype=np.int32)
+        docs = np.array([0, 1], dtype=np.int32)
+        expected = np.array([[0, 0], [0, 4], [0, 8], [1, 2], [1, 6]], dtype=np.int32)
+        for suffix in ("int32", "int64"):
+            actual = getattr(helpers_cpp, "build_sample_idx_" + suffix)(sizes, docs, 4, 1, 20, True, 1)
+            assert np.array_equal(actual, expected), actual
+        report["helper_calls_exact"] = 2
+        report["layer_norm"] = LocalSpecProvider().layer_norm().__name__
+        report["microbatches"] = get_num_microbatches()
+        import torch.distributed as distributed
+        with tempfile.TemporaryDirectory(prefix="target-dataset-", dir=os.environ["TMPDIR"]) as scratch:
+            distributed.init_process_group("gloo", init_method=Path(scratch, "rendezvous").as_uri(), rank=0, world_size=1)
+            try:
+                with groups.logical_model_parallel(args.rank, args.world_size, args.tensor_model_parallel_size,
+                        args.pipeline_model_parallel_size, args.expert_model_parallel_size,
+                        get_embedding_ranks=entry.get_embedding_ranks), redirect_stdout(io.StringIO()):
+                    counts = [args.global_batch_size * args.train_iters, args.global_batch_size * args.eval_iters,
+                              args.global_batch_size * args.eval_iters]
+                    datasets = entry.train_valid_test_datasets_provider(counts)
+                    report["datasets"] = []
+                    for split, dataset, count in zip(("train", "valid", "test"), datasets, counts):
+                        assert len(dataset) >= count
+                        for index in range(count):
+                            sample = dataset[index]
+                            for key in ("tokens", "labels", "loss_mask", "position_ids"):
+                                assert tuple(sample[key].shape) == (args.seq_length,), (split, index, key)
+                            assert sample["tokens"].min() >= 0 and sample["tokens"].max() < args.padded_vocab_size
+                            assert torch.isfinite(sample["loss_mask"]).all()
+                        report["datasets"].append({"split": split, "samples_checked": count, "available_samples": len(dataset)})
+            finally:
+                distributed.destroy_process_group()
+        identity_paths.append(Path(helpers_cpp.__file__))
+        report["execution_completed"] = True
+        unset_global_variables()
+        destination = options.output_directory / "prepared.json"
+        with destination.open("x") as stream:
+            json.dump(report | {"source_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in identity_paths}}, stream, indent=2)
+        print("TARGET_NATIVE_CPU_READY", destination, flush=True)
+        return 0
+    options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    cmd_module = load_module("target_coarse_cmd", root / "megatron/profiler/cmd.py")
+    capture_module = load_module("target_coarse_capture", root / "megatron/profiler/core020_capture.py")
+    capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
+    entry.train_valid_test_datasets_provider.is_distributed = True
+    try:
+        with capture.installed():
+            entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
+                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
+        report["execution_completed"] = True
+    finally:
+        report["samples"] = capture.samples
+        report["source_sha256"] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in identity_paths}
+        with (options.output_directory / f"rank{args.rank}.json").open("x") as stream:
+            json.dump(report, stream, indent=2)
+        with (options.output_directory / f"rank{args.rank}.txt").open("x") as stream:
+            stream.write("\n".join(capture.traces.get(args.rank, [])) + "\n")
+        print("TARGET_NATIVE_CAPTURE", options.output_directory, args.rank, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,49 @@
+# Target Native Entry Preparation
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-15 | Recorded native CPU dataset, coarse seam checks, required fusion build and cleanup; GPU training remains pending. |
+
+Target: `core_v0.20.0`, commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`. Branch: `trace-fidelity-native-mp-analysis`, baseline `85b72fd`. Python: `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, Python3.12.13, Torch2.11.0+cu130, TE2.20.2. Temporary files, logs and caches are under `/data/ycfeng/tmp`; GPU artifacts will remain in the personal cloud volume.
+
+## CPU input preparation — PASS
+
+Exact command:
+
+```bash
+RANK=0 WORLD_SIZE=4 TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python -u tests/integration/megatron_fidelity/capture_target_native.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output-directory /data/ycfeng/tmp/megatron-core020-dense-ready-1115bw --warmup-steps 5 --timing-mode on --prepare-only --num-layers 32 --hidden-size 4096 --ffn-hidden-size 16384 --num-attention-heads 32 --seq-length 256 --max-position-embeddings 2048 --micro-batch-size 1 --global-batch-size 8 --train-iters 15 --lr 0.00015 --min-lr 0.00001 --lr-decay-iters 320000 --lr-decay-style cosine --weight-decay 0.01 --lr-warmup-fraction 0.01 --clip-grad 1.0 --fp16 --mock-data --dataloader-type cyclic --tokenizer-type NullTokenizer --vocab-size 51200 --make-vocab-size-divisible-by 128 --log-interval 1 --eval-iters 1 --eval-interval 100000 --tensor-model-parallel-size 1 --pipeline-model-parallel-size 2 --transformer-impl local --data-cache-path /data/ycfeng/tmp/megatron-core020-dense-cache-1115bs
+```
+
+Expected: unchanged native parser/config/runtime services pass; 4 microbatches; two exact C++ helper outputs; every required input has sequence shape256, vocabulary range[0,51200), and finite masks. Actual: PASS for120train/8valid/8test samples. Native full-epoch capacities are266368/266248/266746; requested sample count is a lower bound on available capacity. Cache files were built on CPU and subsequently loaded by the same native provider. LocalSpecProvider selected `WrappedTorchNorm` through its native availability rule. Evidence: `target_native_cpu_ready_1115bw.json`; raw log `/data/ycfeng/tmp/megatron-core020-dense-ready-1115bw.log`.
+
+The native helper was compiled using `compile_helpers()` and the unchanged Makefile with PATH selecting the qualified Python3.12 interpreter and `python3-config`. Binary: `/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/datasets/helpers_cpp.cpython-312-x86_64-linux-gnu.so`. Build log: `/data/ycfeng/tmp/megatron-target-helpers-build-1115br.log`.
+
+Preserved preliminary errors: interactive import selected the original repository from cwd and failed on six; corrected source selection avoided an unrelated package install. The first complete entry command lacked WORLD_SIZE4 and failed native world/PP divisibility. Native pybind helper requires seven explicit arguments; C++ defaults are not exposed. The first dataset assertion incorrectly equated requested samples with full-epoch capacity. These are CPU preparation errors; no GPU was allocated for them.
+
+## Native coarse seams — PASS within CPU limits
+
+```bash
+TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python -u tests/integration/megatron_fidelity/probe_target_capture.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output /data/ycfeng/tmp/megatron-target-capture-cpu-1115ca.json
+```
+
+Actual: all four off/on × first/last-stage cases pass. Each executes native CPU forward/loss/backward with4F/4B/1root optimizer and one finalization. Trace-off emits zero operations; trace-on emits10first-stage or14last-stage operations, including4last-stage loss records. Native function and instance methods are restored. Serialization uses the existing CMD representation; global parent/event subop modes are explicit. Backward reuses CMD autograd provenance.
+
+Evidence: `target_capture_cpu_1115ca.json`; raw log `/data/ycfeng/tmp/megatron-target-capture-cpu-1115ca.log`. CUDA events are synthetic, and the step body is a CPU fixture. This does not verify GPU timing, distributed schedule execution, communication attribution, or remote operand correctness. The incomplete synthetic Clock initially caused a missing-duration failure; the failure was preserved and its required synchronize interface was corrected.
+
+## Required native weight-gradient extension — CPU build/import PASS
+
+Actual Dense config has `gradient_accumulation_fusion=True`, and target ColumnParallelLinear refuses that configuration when `fused_weight_gradient_mlp_cuda` is unavailable. Apex source is fixed at `575968bc1f9127ccd61003a681472a83af4ff1a1`. Only the native CUDAExtension declaration and its unmodified sources are built; Apex LayerNorm is not installed or substituted.
+
+```bash
+TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python -u tests/integration/megatron_fidelity/prepare_target_weight_gradient.py --apex-source /data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1 --build-directory /data/ycfeng/tmp/megatron-weight-gradient-build-1115bx --cuda-arch 9.0 --build-jobs 2 --output /data/ycfeng/tmp/megatron-weight-gradient-build-1115cc.json
+```
+
+All three objects compiled unchanged. Initial link failed `cannot find -lcudart`: the CUDA13 wheel supplies `libcudart.so.13`, without the unversioned development name. A build-local `libcudart.so` link and library directory allowed linking the existing objects; Ninja reported `no work to do`. Final import and both native wgrad entry points pass. Logs: `/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx.log` and `/data/ycfeng/tmp/megatron-weight-gradient-build-1115cc.log`. GPU arithmetic and full model training remain pending.
+
+## Cleanup and current Dense reader
+
+Removed457task-created target bytecode files,9,218,386bytes,76empty bytecode directories and2empty failed readiness directories. Preserved source, compiled helper, runtime and required inputs. Evidence: `target_bytecode_cleanup_1115cb.json`.
+
+After merge, all366 Dense frozen source hashes matched. Personal API1115br confirms Running, pinned image, local NFS and restart0. Independent cloud1115bt confirms rank2 repetition0off/on/nvtx captures and nvtx export returned0; on_nvtx was still running. Launcher4294 remains alive. Full24captures, same-CMD activity/CPU scheduling, formal timing and source release are pending. Historical forward7.121255760% and default step15.589188276% failures are retained.

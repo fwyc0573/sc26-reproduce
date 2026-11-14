@@ -1,0 +1,43 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "cases": [
+    {
+      "timing_mode": "off",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0
+    },
+    {
+      "timing_mode": "off",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0
+    },
+    {
+      "timing_mode": "on",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 10
+    },
+    {
+      "timing_mode": "on",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 14
+    }
+  ],
+  "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. CUDA events are synthetic; GPU timing, communication and distributed schedules are unqualified."
+}

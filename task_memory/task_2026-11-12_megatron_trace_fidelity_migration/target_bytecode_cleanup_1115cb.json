@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-11-14T19:13:07.758737+00:00",
+  "removed_regenerable_bytecode_files": 457,
+  "removed_bytes": 9218386,
+  "empty_bytecode_directories": 76,
+  "source": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "protected_dense_source_hashes_verified": 366,
+  "preserved": "Pinned target Python source, compiled dataset helper, qualified runtime, prepared dataset caches, current formal inputs and selected original evidence."
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "CPU build and runtime import of the unchanged native weight-gradient extension. GPU arithmetic is unqualified.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "runtime": "/data/ycfeng/envs/megatron-core020-cu130",
+  "apex_source": "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1",
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/setup.py",
+    "build_ext",
+    "--build-temp",
+    "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/objects",
+    "--build-lib",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages"
+  ],
+  "cuda_arch": "9.0",
+  "extension": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/fused_weight_gradient_mlp_cuda.cpython-312-x86_64-linux-gnu.so",
+  "extension_bytes": 10578496,
+  "extension_sha256": "cc62fc70cfa64926a3f5f5baa1ce5b9b6c99028b89a23f95d9f6cb7f0699aa1f",
+  "execution_completed": true,
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1/setup.py": "113994d9aa6b03b270724398b0c041d6403c5b07a8f873530b69d640c676dc7d",
+    "/data/ycfeng/tmp/megatron-weight-gradient-build-1115bx/setup.py": "185123579047c13334d9011f6fe9c6080c991307bf6d9a82b06b27a987de91ac",
+    "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1/csrc/type_shim.h": "fb7da5e7d24fe3f5583b59bf88598f5f5d37037d655a5f19fd71cb91d0c381fe",
+    "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1/csrc/megatron/fused_weight_gradient_dense.cpp": "bafe90bbd1b7fd6db988ffaf85cbec7547326439734a31db5d8dc48abbd15d63",
+    "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1/csrc/megatron/fused_weight_gradient_dense_cuda.cu": "dbc1e5e3dca1105ea0e89bb3d159459c1f85ac7ae98a7e3bc357b58f3d68344c",
+    "/data/ycfeng/tmp/megatron-apex-575968b/apex-575968bc1f9127ccd61003a681472a83af4ff1a1/csrc/megatron/fused_weight_gradient_dense_16bit_prec_cuda.cu": "c04cf20f83d3dcb5b086dc5cdfee664a23c6fe61f768be3a6cef6a2ff5dae33d"
+  }
+}
