@@ -83,3 +83,21 @@ def test_mode_errors_cannot_cancel_and_zero_reference_remains_undefined():
     assert results["active_on_nvtx"]["within_step_tolerance"]
     assert not results["zero"]["within_step_tolerance"]
     assert results["zero"]["comparison"]["relative_difference_percent"] is None
+
+
+def test_requested_cmd_mode_keeps_complete_native_matching(tmp_path):
+    inputs, native = controls(tmp_path)
+    inputs["samples"] = [row for row in inputs["samples"] if row["mode"] == "on"]
+    steps = comparison.matched_steps(inputs, native, tmp_path, ("on",))
+    assert len(steps) == 1
+    assert steps[0]["mode"] == "event_on" and steps[0]["actual_ms"] == 103.0
+    inputs["samples"].pop()
+    with pytest.raises(ValueError, match="missing, duplicate or unexpected"):
+        comparison.matched_steps(inputs, native, tmp_path, ("on",))
+
+
+@pytest.mark.parametrize("modes", [(), ("on", "on"), ("off",)])
+def test_requested_modes_reject_empty_duplicate_or_untimed_inputs(tmp_path, modes):
+    inputs, native = controls(tmp_path)
+    with pytest.raises(ValueError, match="unique supported timed"):
+        comparison.matched_steps(inputs, native, tmp_path, modes)

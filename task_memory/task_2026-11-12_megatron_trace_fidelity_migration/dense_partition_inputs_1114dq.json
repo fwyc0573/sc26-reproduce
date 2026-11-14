@@ -1,0 +1,2776 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "scope": "CPU qualification of native-exact initial shared weights and independent replay caches; GPU timing remains pending.",
+  "prepared": {
+    "scope": "Complete fake controls; formal work requires strict native reductions and matched windows.",
+    "warmup_steps": 5,
+    "measured_steps": 10,
+    "repetitions": 3,
+    "strict_reductions": true,
+    "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+    "commands": [
+      {
+        "tag": "repetition0_rank0_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "0",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_0_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank0_on/samples.json"
+        ],
+        "rank": 0,
+        "mode": "on",
+        "repetition": 0
+      },
+      {
+        "tag": "repetition0_rank1_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "1",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_0_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank1_on/samples.json"
+        ],
+        "rank": 1,
+        "mode": "on",
+        "repetition": 0
+      },
+      {
+        "tag": "repetition0_rank2_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "2",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_0_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank2_on/samples.json"
+        ],
+        "rank": 2,
+        "mode": "on",
+        "repetition": 0
+      },
+      {
+        "tag": "repetition0_rank3_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "3",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_0_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank3_on/samples.json"
+        ],
+        "rank": 3,
+        "mode": "on",
+        "repetition": 0
+      },
+      {
+        "tag": "repetition1_rank0_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "0",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_1_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank0_on/samples.json"
+        ],
+        "rank": 0,
+        "mode": "on",
+        "repetition": 1
+      },
+      {
+        "tag": "repetition1_rank1_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "1",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_1_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank1_on/samples.json"
+        ],
+        "rank": 1,
+        "mode": "on",
+        "repetition": 1
+      },
+      {
+        "tag": "repetition1_rank2_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "2",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_1_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank2_on/samples.json"
+        ],
+        "rank": 2,
+        "mode": "on",
+        "repetition": 1
+      },
+      {
+        "tag": "repetition1_rank3_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "3",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_1_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank3_on/samples.json"
+        ],
+        "rank": 3,
+        "mode": "on",
+        "repetition": 1
+      },
+      {
+        "tag": "repetition2_rank0_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "0",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_2_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank0_on/samples.json"
+        ],
+        "rank": 0,
+        "mode": "on",
+        "repetition": 2
+      },
+      {
+        "tag": "repetition2_rank1_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "1",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_2_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank1_on/samples.json"
+        ],
+        "rank": 1,
+        "mode": "on",
+        "repetition": 2
+      },
+      {
+        "tag": "repetition2_rank2_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "2",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_2_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank2_on/samples.json"
+        ],
+        "rank": 2,
+        "mode": "on",
+        "repetition": 2
+      },
+      {
+        "tag": "repetition2_rank3_on",
+        "command": [
+          "/opt/conda/envs/megatron_env/bin/python",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "local",
+          "--num-layers",
+          "32",
+          "--hidden-size",
+          "4096",
+          "--ffn-hidden-size",
+          "16384",
+          "--num-attention-heads",
+          "32",
+          "--seq-length",
+          "256",
+          "--max-position-embeddings",
+          "2048",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "8",
+          "--train-iters",
+          "15",
+          "--lr",
+          "0.00015",
+          "--min-lr",
+          "0.00001",
+          "--lr-decay-iters",
+          "320000",
+          "--lr-decay-style",
+          "cosine",
+          "--weight-decay",
+          "0.01",
+          "--lr-warmup-fraction",
+          "0.01",
+          "--clip-grad",
+          "1.0",
+          "--fp16",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--main-tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "51200",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--log-interval",
+          "1",
+          "--eval-iters",
+          "1",
+          "--eval-interval",
+          "100000",
+          "--do-trace",
+          "True",
+          "--trace-start",
+          "6",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "1",
+          "--is-scaling-mode",
+          "--fake-world-size",
+          "4",
+          "--fake-pp",
+          "2",
+          "--fake-tp",
+          "1",
+          "--fake-dp",
+          "2",
+          "--fake-exp",
+          "1",
+          "--fake-gpus-per-node",
+          "4",
+          "--fake-local-rank",
+          "0",
+          "--fake-current-rank-id",
+          "3",
+          "--scaling-min-warmup-iters",
+          "5",
+          "--scaling-profile-iters",
+          "10",
+          "--scaling-replay-cache-tag",
+          "dense_subop_formal_1114da_2_on",
+          "--timing-controls",
+          "--native-reduction-input-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_reduction_inputs",
+          "--initial-loss-scale",
+          "128.0",
+          "--native-replay-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay",
+          "--scaling-strict-grad-replay",
+          "--output",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank3_on/samples.json"
+        ],
+        "rank": 3,
+        "mode": "on",
+        "repetition": 2
+      }
+    ],
+    "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da",
+    "native_replay_source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a",
+    "fake_distributed_environment": {
+      "MASTER_ADDR": "127.0.0.1",
+      "MASTER_PORT": "0",
+      "RANK": "0",
+      "WORLD_SIZE": "1",
+      "LOCAL_RANK": "0",
+      "TORCHELASTIC_USE_AGENT_STORE": "False"
+    },
+    "shared_initial_weights_qualified": true,
+    "pipeline_replay_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay"
+  },
+  "shared_initial_weights": [
+    {
+      "first_pipeline_rank": 0,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_fake_mp_cmd_1114bn/profiler_log/scaling_replay_cache/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_sl256_hs4096_dense_fake_mp_cmd_1114bn_0_on/shared_embedding_from_rank0.pt",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/shared_embedding_from_rank0.pt",
+      "bytes": 420480156,
+      "mtime_ns": 1794654827070832677,
+      "file_sha256": "0b4bff55eac46f941c6a8cbecd1e0261caf4108c77d43db2b8ee688f7b18d4ae",
+      "tensor_identity": {
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109"
+      },
+      "source_file_sha256": "19cc82a855ed5c39eb8976f8cfb966cc19996c5329a5b89c15c79556c322dc66",
+      "source_tensor_identity": {
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "1ca19fb1cf5181dff2342d47829dd94ffd424af133c1651fed5ec61cf453eff1"
+      },
+      "negative_zeros_normalized": 126
+    },
+    {
+      "first_pipeline_rank": 1,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_fake_mp_cmd_1114bn/profiler_log/scaling_replay_cache/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_sl256_hs4096_dense_fake_mp_cmd_1114bn_0_on/shared_embedding_from_rank1.pt",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/shared_embedding_from_rank1.pt",
+      "bytes": 420480156,
+      "mtime_ns": 1794654833064414361,
+      "file_sha256": "0b4bff55eac46f941c6a8cbecd1e0261caf4108c77d43db2b8ee688f7b18d4ae",
+      "tensor_identity": {
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109"
+      },
+      "source_file_sha256": "7060c9c5a6c1b38abf961d72970cb8613aad961e3b79149591a74142df3b1885",
+      "source_tensor_identity": {
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "1ca19fb1cf5181dff2342d47829dd94ffd424af133c1651fed5ec61cf453eff1"
+      },
+      "negative_zeros_normalized": 126
+    }
+  ],
+  "pipeline_links": [
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter0_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter0_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter0_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter0_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter0_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter1_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter1_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter1_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter1_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter1_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter2_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter2_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter2_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter2_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter2_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter3_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter3_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter3_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter3_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter3_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter4_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter4_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter4_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter4_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter4_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter5_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter5_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter5_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter5_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter5_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter6_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter6_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter6_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter6_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter6_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter7_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter7_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter7_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter7_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter7_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter8_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter8_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter8_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter8_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter8_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter9_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter9_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter9_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter9_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter9_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter10_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter10_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter10_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter10_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter10_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter11_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter11_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter11_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter11_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter11_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter12_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter12_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter12_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter12_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter12_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter13_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter13_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter13_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter13_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter13_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter14_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter14_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter14_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank0_iter14_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank0_iter14_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter0_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter0_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter0_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter0_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter0_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter1_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter1_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter1_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter1_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter1_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter2_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter2_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter2_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter2_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter2_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter3_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter3_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter3_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter3_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter3_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter4_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter4_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter4_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter4_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter4_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter5_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter5_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter5_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter5_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter5_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter6_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter6_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter6_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter6_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter6_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter7_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter7_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter7_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter7_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter7_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter8_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter8_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter8_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter8_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter8_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter9_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb0.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter9_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb1.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter9_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb2.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter9_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb3.pt",
+      "bytes": 2098476,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter9_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter10_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter10_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter10_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter10_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter10_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter11_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter11_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter11_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter11_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter11_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter12_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter12_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter12_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter12_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter12_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter13_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter13_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter13_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter13_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter13_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter14_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb0.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter14_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb1.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter14_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb2.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/grad_to_rank1_iter14_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb3.pt",
+      "bytes": 2098481,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/grad_to_rank1_iter14_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter0_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter0_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter0_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter0_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter0_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter1_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter1_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter1_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter1_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter1_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter2_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter2_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter2_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter2_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter2_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter3_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter3_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter3_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter3_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter3_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter4_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter4_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter4_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter4_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter4_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter5_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter5_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter5_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter5_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter5_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter6_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter6_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter6_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter6_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter6_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter7_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter7_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter7_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter7_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter7_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter8_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter8_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter8_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter8_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter8_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter9_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter9_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter9_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter9_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter9_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter10_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter10_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter10_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter10_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter10_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter11_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter11_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter11_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter11_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter11_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter12_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter12_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter12_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter12_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter12_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter13_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter13_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter13_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter13_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter13_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter14_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter14_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter14_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank2_iter14_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank2_iter14_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter0_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter0_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter0_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter0_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter0_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter1_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter1_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter1_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter1_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter1_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter2_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter2_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter2_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter2_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter2_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter3_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter3_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter3_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter3_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter3_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter4_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter4_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter4_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter4_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter4_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter5_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter5_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter5_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter5_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter5_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter6_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter6_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter6_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter6_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter6_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter7_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter7_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter7_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter7_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter7_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter8_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter8_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter8_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter8_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter8_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter9_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb0.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter9_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb1.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter9_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb2.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter9_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb3.pt",
+      "bytes": 2098506,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter9_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter10_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter10_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter10_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter10_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter10_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter11_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter11_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter11_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter11_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter11_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter12_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter12_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter12_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter12_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter12_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter13_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter13_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter13_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter13_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter13_mb3.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter14_mb0.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb0.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb0.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter14_mb1.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb1.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb1.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter14_mb2.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb2.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb2.pt"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq/native_pipeline_replay/activation_to_rank3_iter14_mb3.pt",
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb3.pt",
+      "bytes": 2098511,
+      "link": "../../old_dense_matched_inputs_1113a/native_pipeline_replay/activation_to_rank3_iter14_mb3.pt"
+    }
+  ]
+}

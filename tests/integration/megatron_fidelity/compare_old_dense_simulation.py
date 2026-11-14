@@ -14,18 +14,21 @@ from run_old_dense_native_controls import summarize_ranks
 TRACE_MODES = {"on": ("event_on",), "on_nvtx": ("event_on_nvtx", "active_on_nvtx")}
 
 
-def matched_steps(inputs, native, trace_root):
+def matched_steps(inputs, native, trace_root, required_modes=tuple(TRACE_MODES)):
     """Require the complete input matrix and select only native trace-off samples."""
     if not inputs.get("execution_completed") or not native.get("execution_completed"):
         raise ValueError("Complete prepared traces and native controls are required")
     for field in ("warmup_steps", "measured_steps", "repetitions"):
         if inputs[field] != native[field]:
             raise ValueError("Prepared traces and native windows differ: " + field)
+    if (not required_modes or len(set(required_modes)) != len(required_modes)
+            or not set(required_modes).issubset(TRACE_MODES)):
+        raise ValueError("Simulation modes must be unique supported timed captures")
     warmup, measured, repetitions = (inputs[field] for field in
         ("warmup_steps", "measured_steps", "repetitions"))
     expected = {(rep, ordinal, rank, mode) for rep in range(repetitions)
                 for ordinal in range(warmup, warmup + measured)
-                for rank in range(4) for mode in TRACE_MODES}
+                for rank in range(4) for mode in required_modes}
     identities = [(row["repetition"], row["ordinal"], row["rank"], row["mode"])
                   for row in inputs["samples"]]
     if len(identities) != len(expected) or set(identities) != expected:
@@ -108,12 +111,13 @@ def main():
     parser.add_argument("--schedule-directory", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
+    parser.add_argument("--modes", nargs="+", choices=tuple(TRACE_MODES), default=tuple(TRACE_MODES))
     parser.add_argument("--step-relative-tolerance", type=float, default=0.10)
     parser.add_argument("--allreduce-measurements", type=Path)
     options = parser.parse_args()
     inputs = json.loads(options.simulation_inputs.read_text())
     native = json.loads(options.native_controls.read_text())
-    steps = matched_steps(inputs, native, options.trace_root.resolve())
+    steps = matched_steps(inputs, native, options.trace_root.resolve(), options.modes)
     output_directory = options.output_directory.resolve()
     output_directory.mkdir(parents=True, exist_ok=False)
     report = {"scope": "Step comparisons only; compute qualification and observer/replay RCA remain separate.",

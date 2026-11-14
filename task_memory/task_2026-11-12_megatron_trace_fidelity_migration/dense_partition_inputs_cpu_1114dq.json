@@ -1,0 +1,109 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "preparation_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_dense_partition_inputs.py",
+    "--prepared-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_subop_formal_prepared_1114da.json",
+    "--native-publication",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_existing_inputs_ready_1113ab.json",
+    "--embedding-cache-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_fake_mp_cmd_1114bn/profiler_log/scaling_replay_cache/wd4_tp1_pp2_exp1_expNumNone_numl32_bs1_sl256_hs4096_dense_fake_mp_cmd_1114bn_0_on",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_partition_inputs_1114dq",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_partition_inputs_1114dq.json",
+    "--prepared-output",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_subop_formal_prepared_1114dq.json"
+  ],
+  "preparation_stdout": "DENSE_PARTITION_INPUTS_READY 2 240\n",
+  "prepared_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_subop_formal_prepared_1114dq.json",
+  "worker_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_dense_capture_partition.py",
+    "--prepared-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_subop_formal_prepared_1114dq.json",
+    "--worker-count",
+    "6",
+    "--local-report-directory",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_subop_formal_partitions_1114da",
+    "--scratch-directory",
+    "/workspace/tmp/dense_subop_formal_1114da"
+  ],
+  "shared_inputs_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_partition_inputs_1114dq.json",
+  "simulation_selector_pytest": {
+    "command": [
+      "/opt/conda/envs/megatron_env/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/unit_tests/performance/test_dense_step_comparison.py",
+      "tests/unit_tests/performance/test_dense_step_preparation.py",
+      "tests/unit_tests/performance/test_dense_simulation_modes.py"
+    ],
+    "stdout": "..................                                                       [100%]\n18 passed in 0.22s\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  "initialization": [
+    {
+      "first_pipeline_rank": 0,
+      "actual_initializer": "megatron.training.training",
+      "weight_exact": true,
+      "optimizer_reload_calls": 1,
+      "tensor_identity": {
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109"
+      }
+    },
+    {
+      "first_pipeline_rank": 1,
+      "actual_initializer": "megatron.training.training",
+      "weight_exact": true,
+      "optimizer_reload_calls": 1,
+      "tensor_identity": {
+        "shape": [
+          51328,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109",
+        "raw_sha256": "89453583e6cd2ea8129fa0cf39d8000dc8c0859c7cb33b66ac0d905637b6a109"
+      }
+    }
+  ],
+  "partition_commands": [
+    [
+      "repetition0_rank0_on",
+      "repetition1_rank2_on"
+    ],
+    [
+      "repetition0_rank1_on",
+      "repetition1_rank3_on"
+    ],
+    [
+      "repetition0_rank2_on",
+      "repetition2_rank0_on"
+    ],
+    [
+      "repetition0_rank3_on",
+      "repetition2_rank1_on"
+    ],
+    [
+      "repetition1_rank0_on",
+      "repetition2_rank2_on"
+    ],
+    [
+      "repetition1_rank1_on",
+      "repetition2_rank3_on"
+    ]
+  ],
+  "scope": "CPU publication of native-exact initial shared weights, all original pipeline links and actual Megatron posterior initializers. Independent worker CUDA and full timing remain pending."
+}

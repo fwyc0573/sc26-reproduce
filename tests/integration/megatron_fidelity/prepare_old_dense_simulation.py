@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 
 from build_active_compute_trace import convert_trace, oracle, replace_fields, trace_utils
+from compare_old_dense_simulation import TRACE_MODES
 
 
 def rebase_step_trace(lines):
@@ -32,21 +33,24 @@ def rebase_step_trace(lines):
     return rebased, offsets
 
 
-def prepare(fake_controls, output_directory):
+def prepare(fake_controls, output_directory, required_modes=tuple(TRACE_MODES)):
     """Preserve each repetition, sample and rank instead of averaging trace operations."""
     if not (fake_controls.get("execution_completed")
             and fake_controls.get("strict_work_qualified")):
         raise ValueError("Simulation requires completed strict native-matched fake captures")
+    if (not required_modes or len(set(required_modes)) != len(required_modes)
+            or not set(required_modes).issubset(TRACE_MODES)):
+        raise ValueError("Simulation modes must be unique supported timed captures")
     warmup = fake_controls["warmup_steps"]
     measured = fake_controls["measured_steps"]
     repetitions = fake_controls["repetitions"]
     captures = [item for item in fake_controls["commands"]
-                if "rank" in item and item["mode"] in ("on", "on_nvtx")]
+                if "rank" in item and item["mode"] in required_modes]
     expected = {(repetition, rank, mode) for repetition in range(repetitions)
-                for rank in range(4) for mode in ("on", "on_nvtx")}
+                for rank in range(4) for mode in required_modes}
     identities = [(item["repetition"], item["rank"], item["mode"]) for item in captures]
     if len(identities) != len(expected) or set(identities) != expected:
-        raise ValueError("Dense simulation requires both timed modes for every repetition and rank")
+        raise ValueError("Dense simulation requires every requested timed mode, repetition and rank")
     output_directory.mkdir(parents=True, exist_ok=False)
     samples = []
     for item in captures:
@@ -100,10 +104,11 @@ def main():
     parser.add_argument("--fake-controls", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
+    parser.add_argument("--modes", nargs="+", choices=tuple(TRACE_MODES), default=tuple(TRACE_MODES))
     options = parser.parse_args()
     directory = options.output_directory.resolve()
     directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    report = prepare(json.loads(options.fake_controls.read_text()), directory)
+    report = prepare(json.loads(options.fake_controls.read_text()), directory, options.modes)
     for destination in (directory / "simulation_inputs.json", options.local_report):
         with destination.open("x") as output:
             output.write(json.dumps(report, indent=2) + "\n")

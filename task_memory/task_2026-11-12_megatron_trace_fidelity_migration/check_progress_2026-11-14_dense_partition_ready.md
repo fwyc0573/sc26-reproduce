@@ -1,0 +1,56 @@
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-14 | Checked company CPU publication and six-worker submission readiness. |
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | baseline/source identities 与隔离 worktrees 已保留。 |
+| P2 | PASS | 固定 target、5/10/3、5%/10%、B≤8H800 已接受。 |
+| P3 | TODO | 实际 CUDA 10 个 optimizer 的 compute conservation 通过；完整 coarse/native/simulation 尚未通过。 |
+| P4 | TODO | Qwen TP2 八 ranks 两步 state exact；Dense 六 worker 的 initial weights/实际initializer/六CLIpartitions已CPU通过。 |
+| P5a | PASS | 已记录 pinned target runtime 资格；不等于迁移完成。 |
+| P5b | TODO | 必要旧版资格后迁移。 |
+| P6B | TODO | formal/default/overlap/full fake 待完成。 |
+| P6A | TODO | B 后 full-model matched real/fake。 |
+| P7 | TODO | final skill/archive/branch consolidation 待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 42b12b4 至1114dr｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 六 partitions 仅用于既定120samples；initial weights 是实际 posterior initializer 必需输入。 |
+| D2 细节反复重试 | CLEAR | DK 是目录冲突；DN 是新 raw hash 拒绝。真实缓存读取定位126negativezeros，未盲目调阈值。 |
+| D3 支线问题修补 | CLEAR | 实际 conservation 与独立 cache 准备直接服务P3/P4。 |
+| D4 可并行任务停滞 | CLEAR | 原 fake 继续；CMD-only selector 在独立 analysis worktree 推进。共享源码 freeze 使提交先后有实际依赖。 |
+| D5 超范围镀金 | CLEAR | 无新模型/schema/任意scaling/接受阈值变更。 |
+| D6 分析空转 | CLEAR | CUDA10PASS 与 raw hash 原因产生明确下一步；准备通过即提交六worker。 |
+| D7 路线违背 | CLEAR | coarse ops、strict equality、fixedtarget、B-before-A保持；临时fixture修改已记录，不能称连续immutable。 |
+
+**文档检查：** S1–S6 均未发现新缺陷；plan 当前frontier已更新1114dr。
+**归因：** 无执行偏离；更新frontier与新的真实输入依赖。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3/P4：提交六singletonH800正式capture，与原fake合计7≤8 → 完成标志：120measuredsamples/strictnorms/conservation、完整终态及source release。
+2. 并行P3：准备消费完整CMD-onlycapture的原有coarse/simulator分析，不修改冻结capture输入 → 完成标志：所有rank/sample/duration保留。
+3. 完整coarse/native/simulation/default/overlap → pinnedmigration/B → A → finalskill/archive/consolidation。
+
+## 4. 最值得关注的 3 点
+
+1. 一rank CUDA回归10PASS，仅证明compute splitting修复，不能替代fullformal acceptance。
+2. 初始化缓存两份各126negativezeros，零值规范化后整张native raw hash精确相等，CPU实际publication与initializer现已通过，并完成独立source release。
+3. formal/native阈值、migration、B/A和finaldelivery均未完成。
