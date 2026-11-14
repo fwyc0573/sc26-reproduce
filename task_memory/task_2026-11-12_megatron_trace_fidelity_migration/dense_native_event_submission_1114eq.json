@@ -373,7 +373,86 @@
   "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
   "task_gpu_commitment_before_submission": 0,
   "task_gpu_commitment_after_submission": 4,
-  "phase": "native_event_running",
-  "freeze_released": false,
-  "name": "exp-1114-230013-718212"
+  "phase": "native_event_ended",
+  "freeze_released": true,
+  "name": "exp-1114-230013-718212",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1114-230013-718212-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T15:09:54Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T15:14:12Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T15:14:12Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T15:09:54Z"
+            }
+          ],
+          "hostIP": "10.191.4.13",
+          "podIP": "10.191.4.13",
+          "podIPs": [
+            {
+              "ip": "10.191.4.13"
+            }
+          ],
+          "startTime": "2026-11-14T15:09:54Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T15:09:58Z",
+                  "finishedAt": "2026-11-14T15:14:11Z",
+                  "containerID": "containerd://a85b0c71ce89a2a848038d200871d558abfee051b40649c89f2fe0dc0e919501"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://a85b0c71ce89a2a848038d200871d558abfee051b40649c89f2fe0dc0e919501",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0399.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-14T15:14:13Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "independent_terminal_verification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/ended_owner_verification_1114ex.json",
+  "owner_exit_code": 0
 }

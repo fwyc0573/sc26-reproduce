@@ -1,0 +1,206 @@
+{
+  "execution_completed": true,
+  "scope": "Independent full command, complete-step count, timing-mode and exact-gradient-norm qualification. Raw event scalars are descriptive; activity and timing acceptance remain pending.",
+  "source_sha256": {
+    "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_event_1114eq.json": "ce88fbd4e85ecf6616dbb810dde0ebde3881eea06a9f84ebab0ed8614bcb730f",
+    "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_mp_cmd_1114bm.json": "3176c78dc657fa3e6d648642012b340047e7bd52ecdff2f058336a356fd1bbda"
+  },
+  "exact_native_norms": 360,
+  "commands": 6,
+  "measured_rank_steps": 240,
+  "summaries": [
+    {
+      "mode": "on",
+      "repetition": 0,
+      "rank": 0,
+      "optimizer_parent_median_ms": 86.97,
+      "optimizer_scalars_median_ms": 0.060000000000000005,
+      "step_wall_median_ms": 310.0330326706171
+    },
+    {
+      "mode": "on",
+      "repetition": 0,
+      "rank": 1,
+      "optimizer_parent_median_ms": 87.045,
+      "optimizer_scalars_median_ms": 0.20500000000000002,
+      "step_wall_median_ms": 309.87064680084586
+    },
+    {
+      "mode": "on",
+      "repetition": 0,
+      "rank": 2,
+      "optimizer_parent_median_ms": 86.87,
+      "optimizer_scalars_median_ms": 0.41500000000000004,
+      "step_wall_median_ms": 309.7575753927231
+    },
+    {
+      "mode": "on",
+      "repetition": 0,
+      "rank": 3,
+      "optimizer_parent_median_ms": 86.91,
+      "optimizer_scalars_median_ms": 0.445,
+      "step_wall_median_ms": 309.6189652569592
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 0,
+      "rank": 0,
+      "optimizer_parent_median_ms": 89.69,
+      "optimizer_scalars_median_ms": 1.36,
+      "step_wall_median_ms": 500.98097743466496
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 0,
+      "rank": 1,
+      "optimizer_parent_median_ms": 89.8,
+      "optimizer_scalars_median_ms": 1.48,
+      "step_wall_median_ms": 502.030486240983
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 0,
+      "rank": 2,
+      "optimizer_parent_median_ms": 89.845,
+      "optimizer_scalars_median_ms": 0.34,
+      "step_wall_median_ms": 501.1219633743167
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 0,
+      "rank": 3,
+      "optimizer_parent_median_ms": 89.905,
+      "optimizer_scalars_median_ms": 0.365,
+      "step_wall_median_ms": 503.36010195314884
+    },
+    {
+      "mode": "on",
+      "repetition": 1,
+      "rank": 0,
+      "optimizer_parent_median_ms": 87.13,
+      "optimizer_scalars_median_ms": 0.125,
+      "step_wall_median_ms": 307.61378165334463
+    },
+    {
+      "mode": "on",
+      "repetition": 1,
+      "rank": 1,
+      "optimizer_parent_median_ms": 86.96000000000001,
+      "optimizer_scalars_median_ms": 0.13,
+      "step_wall_median_ms": 307.32621205970645
+    },
+    {
+      "mode": "on",
+      "repetition": 1,
+      "rank": 2,
+      "optimizer_parent_median_ms": 87.06,
+      "optimizer_scalars_median_ms": 0.435,
+      "step_wall_median_ms": 307.29067930951715
+    },
+    {
+      "mode": "on",
+      "repetition": 1,
+      "rank": 3,
+      "optimizer_parent_median_ms": 86.845,
+      "optimizer_scalars_median_ms": 0.475,
+      "step_wall_median_ms": 307.14218644425273
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 1,
+      "rank": 0,
+      "optimizer_parent_median_ms": 89.785,
+      "optimizer_scalars_median_ms": 1.54,
+      "step_wall_median_ms": 531.797562725842
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 1,
+      "rank": 1,
+      "optimizer_parent_median_ms": 89.71000000000001,
+      "optimizer_scalars_median_ms": 1.4849999999999999,
+      "step_wall_median_ms": 531.835017260164
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 1,
+      "rank": 2,
+      "optimizer_parent_median_ms": 89.975,
+      "optimizer_scalars_median_ms": 0.36,
+      "step_wall_median_ms": 532.1940537542105
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 1,
+      "rank": 3,
+      "optimizer_parent_median_ms": 89.93,
+      "optimizer_scalars_median_ms": 0.405,
+      "step_wall_median_ms": 532.1243912912905
+    },
+    {
+      "mode": "on",
+      "repetition": 2,
+      "rank": 0,
+      "optimizer_parent_median_ms": 87.09,
+      "optimizer_scalars_median_ms": 0.09999999999999999,
+      "step_wall_median_ms": 308.36962815374136
+    },
+    {
+      "mode": "on",
+      "repetition": 2,
+      "rank": 1,
+      "optimizer_parent_median_ms": 86.93,
+      "optimizer_scalars_median_ms": 0.16500000000000004,
+      "step_wall_median_ms": 308.14285995438695
+    },
+    {
+      "mode": "on",
+      "repetition": 2,
+      "rank": 2,
+      "optimizer_parent_median_ms": 86.89,
+      "optimizer_scalars_median_ms": 0.42500000000000004,
+      "step_wall_median_ms": 308.091776445508
+    },
+    {
+      "mode": "on",
+      "repetition": 2,
+      "rank": 3,
+      "optimizer_parent_median_ms": 86.895,
+      "optimizer_scalars_median_ms": 0.385,
+      "step_wall_median_ms": 307.9551341943443
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 2,
+      "rank": 0,
+      "optimizer_parent_median_ms": 89.66,
+      "optimizer_scalars_median_ms": 1.435,
+      "step_wall_median_ms": 486.6302669979632
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 2,
+      "rank": 1,
+      "optimizer_parent_median_ms": 89.715,
+      "optimizer_scalars_median_ms": 1.49,
+      "step_wall_median_ms": 486.61418817937374
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 2,
+      "rank": 2,
+      "optimizer_parent_median_ms": 89.86500000000001,
+      "optimizer_scalars_median_ms": 0.335,
+      "step_wall_median_ms": 486.93950148299336
+    },
+    {
+      "mode": "on_nvtx",
+      "repetition": 2,
+      "rank": 3,
+      "optimizer_parent_median_ms": 89.93,
+      "optimizer_scalars_median_ms": 0.39,
+      "step_wall_median_ms": 487.0149176567793
+    }
+  ],
+  "formal_acceptance_passed": false
+}
