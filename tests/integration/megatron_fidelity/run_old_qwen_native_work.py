@@ -115,8 +115,8 @@ def main():
             return result.returncode
         ranks = []
         for rank in range(item["world_size"]):
-            path = cloud / item["case"] / "audit" / ("rank" + str(rank) + ".json")
-            audit = json.loads(path.read_text())
+            audit_path = cloud / item["case"] / "audit" / ("rank" + str(rank) + ".json")
+            audit = json.loads(audit_path.read_text())
             complete = (audit.get("execution_completed") and audit["logical_rank"] == rank
                         and audit["deterministic_backward"] == options.deterministic_backward)
             complete = complete and len(audit["steps"]) == steps
@@ -148,12 +148,12 @@ def main():
             parallel_collectives = []
             if options.parallel_input_directory is not None:
                 for ordinal in range(steps):
-                    path = options.parallel_input_directory / item["case"] / f"rank{rank}" / f"step{ordinal}" / "collectives.json"
-                    manifest = json.loads(path.read_text())
+                    manifest_path = options.parallel_input_directory / item["case"] / f"rank{rank}" / f"step{ordinal}" / "collectives.json"
+                    manifest = json.loads(manifest_path.read_text())
                     if not manifest["completed"] or manifest["rank"] != rank or manifest["step"] != ordinal or not manifest["records"]:
-                        raise ValueError("Native TP/EP collective capture is incomplete: " + str(path))
-                    parallel_collectives.append({"step": ordinal, "manifest": str(path), "collective_count": len(manifest["records"])})
-            ranks.append({"rank": rank, "parallel_collectives": parallel_collectives, "reduction_collectives": reductions, "raw_audit": str(path), "source_sha256": audit["source_sha256"],
+                        raise ValueError("Native TP/EP collective capture is incomplete: " + str(manifest_path))
+                    parallel_collectives.append({"step": ordinal, "manifest": str(manifest_path), "collective_count": len(manifest["records"])})
+            ranks.append({"rank": rank, "parallel_collectives": parallel_collectives, "reduction_collectives": reductions, "raw_audit": str(audit_path), "source_sha256": audit["source_sha256"],
                           "complete_steps": len(audit["steps"]), "steps": [{
                               "ordinal": ordinal, "measured": ordinal >= options.warmup_steps,
                               "forward_count": row["forward_count"], "backward_count": row["backward_count"],

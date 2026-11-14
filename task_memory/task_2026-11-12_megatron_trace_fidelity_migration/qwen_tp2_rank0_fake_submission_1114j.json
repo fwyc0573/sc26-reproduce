@@ -1,7 +1,7 @@
 {
   "created_at": "2026-11-14T05:10:43.284613+00:00",
   "scope": "One H800, actual TP2 rank0, two complete strict fake steps and state comparison; no formal timing claim.",
-  "phase": "waiting_for_actual_native_and_cpu_qualification",
+  "phase": "actual_tp2_rank0_fake_failed",
   "gpu": 1,
   "cpu": 8,
   "mem_gb": 64,
@@ -310,7 +310,12 @@
   "cpu_submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_qualification_submission_1114i.json",
   "native_submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_submission_1114c.json",
   "qualification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_qualification_1114i.json",
-  "freeze_released": false,
+  "freeze_released": true,
   "prediction": "Qualified native sends must support complete TP2 rank0 forward/backward, exact gradients, optimizer/model state, and full communication consumption at both steps. Preserve the first strict refusal.",
-  "owner_session": 8864
+  "error": {
+    "type": "RuntimeError",
+    "message": "Existing dependency failed; retain its evidence before fake submission"
+  },
+  "owner_exit_code": 1,
+  "freeze_release_evidence": "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/ended_owner_verification_1114m.json"
 }

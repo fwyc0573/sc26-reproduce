@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-11-14T06:08:27.711256+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "scope": "Actual native TP2 input qualification and rank0 fake command preparation; no GPU or timing claim.",
+  "native_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_1114c.json",
+  "native_work_sha256": "651160de5f8c150cad6a498817e7996d583b91a80dba4ae6961890969dff6cf2",
+  "commands": [
+    {
+      "name": "parallel",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_parallel_inputs.py",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_1114c.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114i/parallel_ready.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "pipeline",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_1114c.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114i/pipeline",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114i/pipeline_ready.json"
+      ],
+      "returncode": 1
+    }
+  ],
+  "execution_completed": false,
+  "passed": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "Native TP2 input qualification failed: pipeline"
+  }
+}

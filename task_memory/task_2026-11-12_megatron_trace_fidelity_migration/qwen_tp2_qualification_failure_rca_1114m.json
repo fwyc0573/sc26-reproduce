@@ -1,0 +1,800 @@
+{
+  "scope": "Incident-bound CPU qualification failure; no new native capture is required.",
+  "job": "exp-1114-140803-541498",
+  "replica": "exp-1114-140803-541498-cfcd2084",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-140803-541498",
+        "uid": "acd3b413-c489-4531-8088-9fc59345a892",
+        "creationTimestamp": "2026-11-14T06:08:04Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-14T06:11:58Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-14T06:11:58Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-140803-541498-cfcd2084",
+        "uid": "46a4fe5b-d8eb-48fc-9641-6075aba22378",
+        "creationTimestamp": "2026-11-14T06:08:05Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1114-140803-541498",
+            "uid": "acd3b413-c489-4531-8088-9fc59345a892",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T06:08:22Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T06:11:57Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T06:11:57Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T06:08:22Z"
+          }
+        ],
+        "hostIP": "10.191.8.52",
+        "podIP": "10.191.8.52",
+        "podIPs": [
+          {
+            "ip": "10.191.8.52"
+          }
+        ],
+        "startTime": "2026-11-14T06:08:22Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-14T06:08:27Z",
+                "finishedAt": "2026-11-14T06:11:56Z",
+                "containerID": "containerd://a5a4b6acd52cb1d8fcd507e4b86a115d8d5c084b0a48109522d7c8574cf92cb4"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://a5a4b6acd52cb1d8fcd507e4b86a115d8d5c084b0a48109522d7c8574cf92cb4",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0174.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-14T06:11:58Z"
+      }
+    }
+  },
+  "query_index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-14T06:10:00+00:00",
+      "end": "2026-11-14T06:13:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": true
+      },
+      {
+        "query": "replica-audit",
+        "ok": true
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "incident_logs": {
+    "query": "incident-logs",
+    "job": "exp-1114-140803-541498",
+    "replica": "exp-1114-140803-541498-cfcd2084",
+    "rjob_uid": "acd3b413-c489-4531-8088-9fc59345a892",
+    "replica_uid": "46a4fe5b-d8eb-48fc-9641-6075aba22378",
+    "started_at": "2026-11-14T07:22:56.667026+00:00",
+    "ok": true,
+    "response": {
+      "method": "GET",
+      "path": "/kapis/rjob.brainpp.cn/v1alpha1/tenants/shai/projects/shai-core/rjobs/exp-1114-140803-541498/logs/query_range",
+      "parameters": {
+        "replicas": "exp-1114-140803-541498-cfcd2084",
+        "start": "1794636600000000000",
+        "end": "1794636780000000000",
+        "direction": "forward",
+        "limit": 3000
+      },
+      "timeout_seconds": 40.0,
+      "scope": "/shai/shai-core",
+      "http_status": 200,
+      "body": {
+        "status": "Success",
+        "code": 200,
+        "data": [
+          {
+            "timestamp": "1794636714711064000",
+            "line": "[2026-11-14T14:11:54+08:00] exp-1114-140803-541498-cfcd2084 >> QWEN_TP2_INPUT_QUALIFIED parallel",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "QWEN_TP2_INPUT_QUALIFIED parallel"
+          },
+          {
+            "timestamp": "1794636716087864000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >> Traceback (most recent call last):",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "Traceback (most recent call last):"
+          },
+          {
+            "timestamp": "1794636716087896000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114i.py\", line 109, in <module>",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114i.py\", line 109, in <module>"
+          },
+          {
+            "timestamp": "1794636716087900000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >>     main()",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "    main()"
+          },
+          {
+            "timestamp": "1794636716087903000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114i.py\", line 66, in main",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114i.py\", line 66, in main"
+          },
+          {
+            "timestamp": "1794636716087907000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >>     raise RuntimeError('Native TP2 input qualification failed: ' + name)",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "    raise RuntimeError('Native TP2 input qualification failed: ' + name)"
+          },
+          {
+            "timestamp": "1794636716087911000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >> RuntimeError: Native TP2 input qualification failed: pipeline",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "RuntimeError: Native TP2 input qualification failed: pipeline"
+          },
+          {
+            "timestamp": "1794636716091994000",
+            "line": "[2026-11-14T14:11:56+08:00] exp-1114-140803-541498-cfcd2084 >> ExitCode= 1",
+            "pod": "exp-1114-140803-541498-cfcd2084",
+            "node": "gpu-h800-0174.host.platform.shaipower.com",
+            "message": "ExitCode= 1"
+          }
+        ],
+        "has_more": false,
+        "next_cursor": "",
+        "cursor_paging": true
+      }
+    },
+    "finished_at": "2026-11-14T07:22:57.976184+00:00"
+  },
+  "queries": [
+    {
+      "name": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.665287+00:00",
+      "finished_at": "2026-11-14T07:22:57.008906+00:00",
+      "response": {
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/namespaces/shai-core/events",
+          "field_selector": "involvedObject.name=exp-1114-140803-541498"
+        },
+        "pages": [
+          {
+            "api_version": "v1",
+            "items": [],
+            "kind": "EventList",
+            "metadata": {
+              "_continue": null,
+              "remaining_item_count": null,
+              "resource_version": "45813627314",
+              "self_link": null,
+              "shard_info": null
+            }
+          }
+        ],
+        "count": 0,
+        "pagination_complete": true
+      }
+    },
+    {
+      "name": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.666317+00:00",
+      "finished_at": "2026-11-14T07:22:57.106026+00:00",
+      "response": {
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/namespaces/shai-core/events",
+          "field_selector": "involvedObject.name=exp-1114-140803-541498-cfcd2084"
+        },
+        "pages": [
+          {
+            "api_version": "v1",
+            "items": [],
+            "kind": "EventList",
+            "metadata": {
+              "_continue": null,
+              "remaining_item_count": null,
+              "resource_version": "45813627388",
+              "self_link": null,
+              "shard_info": null
+            }
+          }
+        ],
+        "count": 0,
+        "pagination_complete": true
+      }
+    },
+    {
+      "name": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.663117+00:00",
+      "finished_at": "2026-11-14T07:22:58.300440+00:00",
+      "response": {
+        "pages": [
+          {
+            "parameters": {
+              "name": "exp-1114-140803-541498",
+              "kind": "RJob",
+              "uid": "acd3b413-c489-4531-8088-9fc59345a892",
+              "sortBy": "lastTimestamp:desc",
+              "page": 1,
+              "pageSize": 100
+            },
+            "response": {
+              "method": "GET",
+              "path": "/kapis/v1/tenants/shai/projects/shai-core/events",
+              "parameters": {
+                "name": "exp-1114-140803-541498",
+                "kind": "RJob",
+                "uid": "acd3b413-c489-4531-8088-9fc59345a892",
+                "sortBy": "lastTimestamp:desc",
+                "page": 1,
+                "pageSize": 100
+              },
+              "timeout_seconds": 40.0,
+              "scope": "/shai/shai-core",
+              "http_status": 200,
+              "body": {
+                "status": "Success",
+                "code": 200,
+                "data": {
+                  "total": 1,
+                  "data": [
+                    {
+                      "metadata": {
+                        "creationTimestamp": null
+                      },
+                      "involvedObject": {},
+                      "reason": "Start replica",
+                      "message": "Start replica/exp-1114-140803-541498-cfcd2084",
+                      "source": {},
+                      "firstTimestamp": null,
+                      "lastTimestamp": "2026-11-14T06:08:05Z",
+                      "eventTime": null,
+                      "reportingComponent": "",
+                      "reportingInstance": ""
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "count": 1,
+        "pagination_complete": true
+      }
+    },
+    {
+      "name": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.664471+00:00",
+      "finished_at": "2026-11-14T07:22:58.302423+00:00",
+      "response": {
+        "pages": [
+          {
+            "parameters": {
+              "name": "exp-1114-140803-541498-cfcd2084",
+              "kind": "Replica",
+              "uid": "46a4fe5b-d8eb-48fc-9641-6075aba22378",
+              "sortBy": "lastTimestamp:desc",
+              "page": 1,
+              "pageSize": 100
+            },
+            "response": {
+              "method": "GET",
+              "path": "/kapis/v1/tenants/shai/projects/shai-core/events",
+              "parameters": {
+                "name": "exp-1114-140803-541498-cfcd2084",
+                "kind": "Replica",
+                "uid": "46a4fe5b-d8eb-48fc-9641-6075aba22378",
+                "sortBy": "lastTimestamp:desc",
+                "page": 1,
+                "pageSize": 100
+              },
+              "timeout_seconds": 40.0,
+              "scope": "/shai/shai-core",
+              "http_status": 200,
+              "body": {
+                "status": "Success",
+                "code": 200,
+                "data": {
+                  "total": 0,
+                  "data": null
+                }
+              }
+            }
+          }
+        ],
+        "count": 0,
+        "pagination_complete": true
+      }
+    },
+    {
+      "name": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.671673+00:00",
+      "finished_at": "2026-11-14T07:22:58.443729+00:00",
+      "response": {
+        "pages": [
+          {
+            "parameters": {
+              "RjobID": "exp-1114-140803-541498",
+              "page": {
+                "orderBy": [
+                  {
+                    "field": "_id",
+                    "order": -1
+                  }
+                ],
+                "page": 1,
+                "perPage": 100
+              }
+            },
+            "response": {
+              "method": "POST",
+              "path": "/kapi/atlasflow.kubebrain.io/v0/flow/deepscan/flow/list",
+              "parameters": {
+                "RjobID": "exp-1114-140803-541498",
+                "page": {
+                  "orderBy": [
+                    {
+                      "field": "_id",
+                      "order": -1
+                    }
+                  ],
+                  "page": 1,
+                  "perPage": 100
+                }
+              },
+              "timeout_seconds": 40.0,
+              "scope": "/shai/shai-core",
+              "http_status": 200,
+              "body": {
+                "code": 0,
+                "data": {
+                  "total": 0,
+                  "result": null
+                }
+              }
+            }
+          }
+        ],
+        "count": 0,
+        "pagination_complete": true
+      }
+    },
+    {
+      "name": "replica-audit",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.669567+00:00",
+      "finished_at": "2026-11-14T07:23:29.783179+00:00",
+      "response": {
+        "pages": [
+          {
+            "method": "GET",
+            "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+            "parameters": {
+              "resourceType": "replicas",
+              "resourceName": "exp-1114-140803-541498-cfcd2084",
+              "projectName": "shai-core",
+              "pageType": "shai-core",
+              "page": 1,
+              "pageSize": 100
+            },
+            "http_status": 200,
+            "total": 1,
+            "records": [
+              {
+                "receipt": "01M7CAQ4SMTX86J6SDD5E6N5Y6",
+                "root": "01M7CAQ4SMTX86J6SDD5E6N5Y6",
+                "parent": "01M7CAQ4SMTX86J6SDD5E6N5Y6",
+                "timestamp": 1794636485,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "replicas",
+                "resource_name": "exp-1114-140803-541498-cfcd2084",
+                "operation": "create",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              }
+            ]
+          }
+        ],
+        "count": 1,
+        "pagination_complete": true
+      }
+    },
+    {
+      "name": "rjob-audit",
+      "ok": true,
+      "started_at": "2026-11-14T07:22:56.668557+00:00",
+      "finished_at": "2026-11-14T07:23:29.804343+00:00",
+      "response": {
+        "pages": [
+          {
+            "method": "GET",
+            "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+            "parameters": {
+              "resourceType": "rjobs",
+              "resourceName": "exp-1114-140803-541498",
+              "projectName": "shai-core",
+              "pageType": "shai-core",
+              "page": 1,
+              "pageSize": 100
+            },
+            "http_status": 200,
+            "total": 10,
+            "records": [
+              {
+                "receipt": "01M7CB426FEA1D8W4EQ6B3B357",
+                "root": "01M7CB426FEA1D8W4EQ6B3B357",
+                "parent": "01M7CB426FEA1D8W4EQ6B3B357",
+                "timestamp": 1794636908,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:sys.maintain",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:sys.maintain",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAY8EBY6EBTDRRA9ZPPB7H",
+                "root": "01M7CAY8EBY6EBTDRRA9ZPPB7H",
+                "parent": "01M7CAY8EBY6EBTDRRA9ZPPB7H",
+                "timestamp": 1794636718,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAY8BKR0XM46JJAHH5VVV8",
+                "root": "01M7CAY8BKR0XM46JJAHH5VVV8",
+                "parent": "01M7CAY8BKR0XM46JJAHH5VVV8",
+                "timestamp": 1794636718,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAY8BVPXB1BHEYAHZFWBF8",
+                "root": "01M7CAY8BVPXB1BHEYAHZFWBF8",
+                "parent": "01M7CAY8BVPXB1BHEYAHZFWBF8",
+                "timestamp": 1794636718,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CASK260SKA44FA1MQJB4PA",
+                "root": "01M7CASK260SKA44FA1MQJB4PA",
+                "parent": "01M7CASK260SKA44FA1MQJB4PA",
+                "timestamp": 1794636565,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CARHB15MSKB0EX1ZMZ6RY0",
+                "root": "01M7CARHB15MSKB0EX1ZMZ6RY0",
+                "parent": "01M7CARHB15MSKB0EX1ZMZ6RY0",
+                "timestamp": 1794636531,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAQQH8NWQVW2K7Q5F82ZDA",
+                "root": "01M7CAQQH8NWQVW2K7Q5F82ZDA",
+                "parent": "01M7CAQQH8NWQVW2K7Q5F82ZDA",
+                "timestamp": 1794636504,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:rjob-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:rjob-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAQNMB9W3922EGQHN9ZZQN",
+                "root": "01M7CAQNMB9W3922EGQHN9ZZQN",
+                "parent": "01M7CAQNMB9W3922EGQHN9ZZQN",
+                "timestamp": 1794636502,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:sys.infra.add-on",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:sys.infra.add-on",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAQ4QQ2MM62R45EEQH6WBZ",
+                "root": "01M7CAQ4QQ2MM62R45EEQH6WBZ",
+                "parent": "01M7CAQ4QQ2MM62R45EEQH6WBZ",
+                "timestamp": 1794636485,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "update",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "system:serviceaccount:kubebrain:queue-controller",
+                  "subject_type": "service",
+                  "subject_name": "system:serviceaccount:kubebrain:queue-controller",
+                  "tenant": "shai",
+                  "scope": "shai-core",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              },
+              {
+                "receipt": "01M7CAQ3H9V6DFMZKXYBGY8RJ2",
+                "root": "01M7CAQ3H9V6DFMZKXYBGY8RJ2",
+                "parent": "01M7CAQ3H9V6DFMZKXYBGY8RJ2",
+                "timestamp": 1794636484,
+                "service": "kubebrain-apiserver",
+                "project": "shai-core",
+                "resource": "rjobs",
+                "resource_name": "exp-1114-140803-541498",
+                "operation": "create",
+                "result": "succeeded",
+                "subject": {
+                  "subject_id": "e7163316ad76ba7266a33f9787afd70a",
+                  "subject_type": "user",
+                  "subject_name": "i-fengyicheng",
+                  "tenant": "shai",
+                  "scope": "/shai/",
+                  "groups": null
+                },
+                "topic": "",
+                "data": null
+              }
+            ]
+          }
+        ],
+        "count": 10,
+        "pagination_complete": true
+      }
+    }
+  ],
+  "initiating_cause": "The native runner overwrites its audit path variable with the last TP collective manifest before publishing raw_audit.",
+  "business_failure": "prepare_qwen_pipeline_replay.py:56 raises KeyError: execution_completed because raw_audit names step1/collectives.json.",
+  "observed_parallel_collectives": 15952,
+  "parallel_qualification_passed": true,
+  "manual_stop_actor": "UNKNOWN",
+  "manual_stop_reason": "UNKNOWN",
+  "manual_stop_request_time": "UNKNOWN",
+  "platform_interpretation": "User command exited1 at06:11:56Z; RJob failed06:11:58Z and its system stop reason is subsequent critical-task cleanup.",
+  "coverage_limit": "Successful empty event/deepscan responses do not exclude unsampled incidents; the command traceback establishes this failure."
+}
