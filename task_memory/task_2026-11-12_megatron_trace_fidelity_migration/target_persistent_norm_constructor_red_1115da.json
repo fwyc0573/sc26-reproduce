@@ -1,0 +1,15 @@
+{
+  "execution_completed": true,
+  "passed": false,
+  "returncode": 1,
+  "python": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "script": "/data/ycfeng/tmp/megatron-target-layer-norm-constructor-1115da.py",
+  "script_sha256": "8b05fb998fb2c96116a6af6f373d2d208c28ab2cad2060d811d299b22701b972",
+  "log": "/data/ycfeng/tmp/megatron-target-layer-norm-constructor-red-1115da.log",
+  "log_sha256": "5548259dd0e9bbbc5bc4d763303dcf1a403c7b06d80e2a40b9c5c56608b97816",
+  "native_norm_selection": "WrappedTorchNorm",
+  "persist_layer_norm": true,
+  "hidden_size": 4096,
+  "original_error": "AssertionError: persist_layer_norm not supported by torch LayerNorm",
+  "scope": "Actual parsed Dense LayerNorm constructor on CPU; GPU runtime execution and complete model construction unqualified."
+}
