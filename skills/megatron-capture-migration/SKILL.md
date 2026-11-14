@@ -27,7 +27,7 @@ Completion: the first differing boundary is identified with a reproducible check
 
 Use the existing logical topology and communication classifications. Preserve local slicing, scaling, permutation and gradient work when suppressing physical communication. Validate the actual native send operands before reconstructing peer contributions. Use actual results only to check the reconstruction; a native output substituted for changed local work cannot establish fidelity.
 
-For required exact state, test native arithmetic repeatability. Keep a matched deterministic diagnostic separate from acceptance of default algorithms. Bind any qualified multi-rank reduction schedule to its measured native inputs; numerical agreement does not identify the physical protocol.
+For required exact state, test native arithmetic repeatability. Keep a matched deterministic diagnostic separate from acceptance of default algorithms. When reusing a qualified reduction schedule in a new native window, read the independent-window case in [verified findings](references/verified-findings.md) and verify that entire window. Bind the schedule to its measured inputs; numerical agreement does not identify the physical protocol.
 
 Completion: the original check passes, affected native/singleton behavior remains verified, and the correction has actual GPU evidence at the affected boundary.
 

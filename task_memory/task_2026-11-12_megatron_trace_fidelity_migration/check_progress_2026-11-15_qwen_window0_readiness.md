@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-15 | Checked complete480-payload readiness and retained full fake/formal dependencies. |
+| 2026-11-15 | Rechecked the small independent-window skill update after15reference/packaging checks; mainline remainsP3/P4. |
 
 **汇总：** PASS3｜BLOCKED/FAILED/SKIPPED0｜TODO6
 
@@ -23,16 +24,16 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** c5a33eb之后至1115i独立释放｜**当前前沿：** P3/P4完整窗口qualification与fake验证。
+**检测窗口：** c5a33eb之后至1115j经验补充｜**当前前沿：** P3/P4完整窗口qualification与fake验证。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 消费已有480资格结果，未扩展已通过工具。 |
+| D1 工具打磨 | CLEAR | 消费已有480资格结果并记录一个已验证skillcase；未扩展已通过工具。 |
 | D2 细节反复重试 | CLEAR | 固定step0假设经448held-out payloads验证；不重跑passednative/state。 |
 | D3 支线问题修补 | CLEAR | 输入资格及已授权storage属于P3/P4。 |
 | D4 可并行任务停滞 | CLEAR | native8GPU与其他窗口CPU并行；fake等待真实GPU资源释放。 |
 | D5 超范围镀金 | CLEAR | 未改变core/schema/阈值。 |
-| D6 分析空转 | CLEAR | 480资格和12hash释放有明确结果，下一步是fullfake执行。 |
+| D6 分析空转 | CLEAR | 480资格/12hash释放/skill证据补充有明确结果；继续fullfake而非再写skill。 |
 | D7 路线违背 | CLEAR | fixedtarget、strict/coarse、B-before-A及8GPU上限保持。 |
 
 **文档检查：** S5：plan前沿仍将480资格列为运行中；已写入实际PASS和其他窗口状态。S1–S4/S6未发现明显缺陷。
@@ -55,6 +56,6 @@
 
 ## 4. 最值得关注的 3 点
 
-1. window0输入资格已完整；仍不能声称fakecompute或端到端timingPASS。
+1. window0输入资格和skill的15个引用检查已完成；仍不能声称fakecompute或端到端timingPASS。
 2. 跨窗口cycle适用性必须逐窗口验证；CPU55775正在测试已有固定假设。
 3. native8GPU未释放；保持launcher存活并让新大产物留在个人云卷。
