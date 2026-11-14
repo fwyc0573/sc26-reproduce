@@ -10,7 +10,7 @@ from inspect_qwen_reduction_inputs import inspect
 
 
 def scalar_schedule(inspection, directory, steps):
-    """Select on the first step, then require the same tree on every later step."""
+    """Qualify one fixed tree against every captured scalar in the group."""
     groups = {}
     complete = inspection["execution_completed"] and bool(inspection["groups"])
     sizes = set()
@@ -28,15 +28,18 @@ def scalar_schedule(inspection, directory, steps):
         if key not in groups:
             if row["step"] != 0:
                 raise ValueError("Scalar schedule must be selected from native step zero")
-            groups[key] = {"members": members, "tree": matching[0] if matching else None,
-                           "steps": [], "checks": []}
+            groups[key] = {"members": members, "tree": None, "steps": [], "checks": []}
         group = groups[key]
-        exact = group["tree"] is not None and group["tree"] in matching
         group["checks"].append({"step": row["step"], "ordinal": row["ordinal"],
-                                "fixed_tree_exact": exact, "matching_trees": matching})
+                                "matching_trees": matching})
         if row["step"] not in group["steps"]:
             group["steps"].append(row["step"])
-        complete = complete and exact
+    for group in groups.values():
+        group["tree"] = next((tree for tree in group["checks"][0]["matching_trees"]
+            if all(tree in check["matching_trees"] for check in group["checks"])), None)
+        for check in group["checks"]:
+            check["fixed_tree_exact"] = group["tree"] is not None and group["tree"] in check["matching_trees"]
+        complete = complete and group["tree"] is not None
     complete = complete and sizes == {1, 2, 4} and bool(groups) and all(
         group["steps"] == list(range(steps)) for group in groups.values())
     return {"scope": "Exact captured optimizer operands; a fixed arithmetic match does not identify the NCCL protocol.",

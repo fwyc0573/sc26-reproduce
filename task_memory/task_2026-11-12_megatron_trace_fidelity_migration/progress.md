@@ -5016,3 +5016,55 @@ P3 complete Dense formal diagnostics, November14,2026: all72capture/export comma
 3. active-only每轮都低估13.55–15.58%；下一步需要完整通信/调度证据，不能任意补偿。
 
 P3 rank DP metadata correction, November14,2026: the real parser/schedule/rank-expansion regression fails on rank2 before the fix (stage1 resolves profile rank1; overlay fills only absent metadata). The overlay now uses the matching rank trace's nonempty shape/dtype.36related checks PASS0.69s; all90actual retained simulations completed. Independent verification retains4680coarse durations/360rank-steps and checks4320communication records;180rank2/3DP shapes correct3440705536→3432325120 and65.47→65.31ms. Native manifests confirmFP16for both stages. All distributed predictions and compute totals are unchanged; this defect cannot explain the remaining CMD-only14.937550%repetition0error. Initial CPU execution omittedSIMULATOR_HARDWARE_TYPEand failed before trace loading;1114r uses the existing verified environment and a new output path. Report:test_report_2026-11-14_dense_rank_metadata.md. Next complete native collective count/dependencies and measured-versus-backend latency; do not revisit the finished forward-gap query.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原baseline和隔离分支保留。 |
+| P2 | PASS | Scope、target、资源、正式窗口和阈值固定。 |
+| P3 | TODO | f0e9dc0修正rankDPshape；90simulation和4680duration通过，剩余step偏差待通信和critical-path证据。 |
+| P4 | TODO | native完整；CPUparallel/pipeline通过，optimizer候选选择修正本地44PASS，实际重新发布与GPUstate待完成。 |
+| P5a | PASS | 固定target兼容性和runtime证据保留。 |
+| P5b | TODO | P3/P4必要验证后迁移。 |
+| P6B | TODO | formal、overlap、fullfake待完成。 |
+| P6A | TODO | B之后full-model实测，资源待确定。 |
+| P7 | TODO | finalskill、archive及分支合并待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 4a588b1至f0e9dc0及实际CPU1114n终态消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 回归驱动实际shape缺陷；复用全部原trace和CPUinspection，没有重新capture或扩展synthetic覆盖。 |
+| D2 细节反复重试 | CLEAR | shape只改一个因果点；CPU新失败是独立scalar候选选择，8类RCA和实际候选已收窄原因。 |
+| D3 支线问题修补 | CLEAR | 两处缺陷分别直接影响P3metadata和P4实际输入资格。 |
+| D4 可并行任务停滞 | CLEAR | Dense90simulation和CPU终态/RCA同时推进；暂无GPUallocation。 |
+| D5 超范围镀金 | CLEAR | 无新模型、接口、schema或阈值；只修既有overlay和资格选择。 |
+| D6 分析空转 | CLEAR | 180实际shape修正和4320通信检查形成commit；下一步发布CPU资格并执行state。 |
+| D7 路线违背 | CLEAR | 保留所有失败、strict equality及独立formal验收；候选匹配明确只覆盖已捕获输入。 |
+
+**文档检查：** S1–S6未发现未处理缺陷；plan当前checkpoint已记录CPU新失败、source释放和实际重新发布路线。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：复用真实CPUinspection并做cheap input/source checks，发布固定scalar资格后执行唯一1H800rank0state → 完成标志：CPU/company通过，完整两stepF/B/state与通信消费exact。
+2. 并行P3：比较完整native通信count/size/dependencies和实际latency → 完成标志：残余step原因由证据支持或明确UNKNOWN；不重复forward-gap分析。
+3. 完整default/formal/overlap → fixedtarget迁移/B → A → finalskill/archive/合并。
+
+## 4. 最值得关注的 3 点
+
+1. 真实DPmetadata修正不改变step预测，不能宣称解决了14.937550%的第一轮失败。
+2. optimizerpayload完整，错误是过早选择歧义候选；固定tree全输入qualification不等于独立formal或NCCLprotocol验证。
+3. CPU和rank0owner都结束；304hash释放，未申请GPU，后续仍受总8H800上限约束。
+
+P4 scalar qualification correction,2026-11-14: consumedCPU66847Failed/exit1andrank0continuation7141exit1withnoGPUjob;verified304hashesand8RCAquerycategories. Audit recovery preserved8saved native summaries;15952parallelcollectives/pipelinePASS. Original64optimizerpayloadsqualifyand32groupsindividuallyreconstruct;firstambiguousstep0scalarcandidatefailsstep1ordinal3for[0,1,4,5]. Existingqualifier now selects one common tree against everycapturedscalar;actualsavedinspectionhasfixedmatchesforbothMPgroups.2newregressionsfailbeforechange;44checksPASS5.18safterchange,includingdisjoint-candidate refusalandstrictfullentry. No copiedresult or runtime tree reselection. Bothcapturedstepsarequalificationinputs,notheld-outacceptance;NCCLprotocolremainsunidentified. NextcompanyCPUpublicationreusealreadycompletedinspectionandparallel/pipelineinputswithcheapchangechecks,thenunique1H800rank0state. Report:test_report_2026-11-14_qwen_scalar_qualification.md.

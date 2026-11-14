@@ -1,0 +1,989 @@
+{
+  "scope": "Native module/routing/state observation and pipeline operands; not timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding",
+  "commands": [
+    {
+      "case": "tensor_parallel",
+      "world_size": 8,
+      "microbatches": 8,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "8",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/capture_qwen_parallel_inputs.py",
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "2",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--train-iters",
+        "2",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "2",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16",
+        "--do-trace",
+        "False",
+        "--trace-start",
+        "2",
+        "--trace-subop-sync-mode",
+        "event",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit",
+        "--native-replay-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay",
+        "--optimizer-state-fingerprints",
+        "--deterministic-backward",
+        "--reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel",
+        "--reduction-output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel",
+        "--parallel-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step0/collectives.json",
+              "collective_count": 977
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step1/collectives.json",
+              "collective_count": 977
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank0.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.60140887323524,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2103.71826171875
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank0/step0.pt",
+                "bytes": 442735602,
+                "rank": 0,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 327.1508449538285,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2247.75341796875
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank0/step1.pt",
+                "bytes": 442735602,
+                "rank": 0,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank1/step0/collectives.json",
+              "collective_count": 977
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank1/step1/collectives.json",
+              "collective_count": 977
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank1.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.60140887323524,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2103.71826171875
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank1/step0.pt",
+                "bytes": 442735602,
+                "rank": 1,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 327.1508449538285,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2247.75341796875
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank1/step1.pt",
+                "bytes": 442735602,
+                "rank": 1,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank2/step0/collectives.json",
+              "collective_count": 977
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank2/step1/collectives.json",
+              "collective_count": 977
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank2.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.4200915420858,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2103.72412109375
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank2/step0.pt",
+                "bytes": 464755698,
+                "rank": 2,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 326.9675049107757,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2258.220703125
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank2/step1.pt",
+                "bytes": 464755698,
+                "rank": 2,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank3/step0/collectives.json",
+              "collective_count": 977
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank3/step1/collectives.json",
+              "collective_count": 977
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank3.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.4200915420858,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2103.72412109375
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank3/step0.pt",
+                "bytes": 464755698,
+                "rank": 3,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 326.9675049107757,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2257.412109375
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank3/step1.pt",
+                "bytes": 464755698,
+                "rank": 3,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank4/step0/collectives.json",
+              "collective_count": 1017
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank4/step1/collectives.json",
+              "collective_count": 1017
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank4.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.60140887323524,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2104.73583984375
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank4/step0.pt",
+                "bytes": 442735602,
+                "rank": 4,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 327.1508449538285,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2226.73828125
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank4/step1.pt",
+                "bytes": 442735602,
+                "rank": 4,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank5/step0/collectives.json",
+              "collective_count": 1017
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank5/step1/collectives.json",
+              "collective_count": 1017
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank5.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.60140887323524,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2104.73583984375
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank5/step0.pt",
+                "bytes": 442735602,
+                "rank": 5,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 327.1508449538285,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2226.73828125
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank5/step1.pt",
+                "bytes": 442735602,
+                "rank": 5,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank6/step0/collectives.json",
+              "collective_count": 1017
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank6/step1/collectives.json",
+              "collective_count": 1017
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank6.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.4200915420858,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2104.74169921875
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank6/step0.pt",
+                "bytes": 464755698,
+                "rank": 6,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 326.9675049107757,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2233.9541015625
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank6/step1.pt",
+                "bytes": 464755698,
+                "rank": 6,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "parallel_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank7/step0/collectives.json",
+              "collective_count": 1017
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank7/step1/collectives.json",
+              "collective_count": 1017
+            }
+          ],
+          "reduction_collectives": [
+            {
+              "step": 0,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step0/collectives.json",
+              "collective_count": 4
+            },
+            {
+              "step": 1,
+              "manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step1/collectives.json",
+              "collective_count": 4
+            }
+          ],
+          "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank7.json",
+          "source_sha256": {
+            "megatron/training/training.py": "4ddac5c61cd6b027686d1933adfef28749298d25fceef1b5947eba27559a2f39",
+            "megatron/core/optimizer/clip_grads.py": "5b1406e0c7d3670af325669467d0c3086661de1f9674391e1505a9ff75c89c84",
+            "tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+          },
+          "complete_steps": 2,
+          "steps": [
+            {
+              "ordinal": 0,
+              "measured": false,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 337.4200915420858,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2104.74169921875
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank7/step0.pt",
+                "bytes": 464755698,
+                "rank": 7,
+                "step": 0,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            },
+            {
+              "ordinal": 1,
+              "measured": true,
+              "forward_count": 8,
+              "backward_count": 8,
+              "finalization_count": 1,
+              "optimizer_count": 1,
+              "optimizer": {
+                "unscale_calls_total": 0,
+                "scaler_updates": [],
+                "update_successful": true,
+                "grad_norm": 326.9675049107757,
+                "grad_norm_finite": true,
+                "num_zeros": 0.0,
+                "grad_scale_func_set": true,
+                "loss_scale": 1.0,
+                "peak_allocated_mb": 2233.9541015625
+              },
+              "module_calls": 552,
+              "moe_records": 48,
+              "native_moe_snapshot": {
+                "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/pipeline_replay/moe/rank7/step1.pt",
+                "bytes": 464755698,
+                "rank": 7,
+                "step": 1,
+                "record_count": 48,
+                "backward_record_count": 48
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "warmup_steps": 1,
+  "measured_steps": 1,
+  "deterministic_backward": true,
+  "parallel_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel",
+  "reduction_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives",
+  "reduction_output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-c0c4ae5b-ceba-fe04-1136-f2a61d7c5352)\nGPU 1: NVIDIA H800 (UUID: GPU-893957a5-245c-ead2-58b3-d137d008f7f1)\nGPU 2: NVIDIA H800 (UUID: GPU-ea42aca3-e3ed-48fa-02ef-fc2609035e18)\nGPU 3: NVIDIA H800 (UUID: GPU-ca249ee1-f54e-ec70-f97e-f982853c5384)\nGPU 4: NVIDIA H800 (UUID: GPU-94a49fd0-53b5-53b2-f9f4-280c10b3b441)\nGPU 5: NVIDIA H800 (UUID: GPU-36f3ecdb-7f14-2dd1-097a-3344d4c6f294)\nGPU 6: NVIDIA H800 (UUID: GPU-d6ef1fce-f1a2-370c-7380-354640be3941)\nGPU 7: NVIDIA H800 (UUID: GPU-ef6ddce8-cdca-dba7-a1b8-83287da61797)\n",
+  "reduction_runtime": {
+    "torch": "2.1.2",
+    "cuda": "12.1",
+    "nccl": [
+      2,
+      18,
+      6
+    ],
+    "environment": {
+      "NCCL_ALGO": null,
+      "NCCL_PROTO": null,
+      "NCCL_BUFFSIZE": null,
+      "NCCL_LL_BUFFSIZE": null,
+      "NCCL_NTHREADS": null,
+      "NCCL_MIN_NCHANNELS": null,
+      "NCCL_MAX_NCHANNELS": null,
+      "NCCL_DEBUG": null
+    }
+  },
+  "execution_completed": true,
+  "audit_path_recovery": {
+    "recovered_at": "2026-11-14T07:33:50.202822+00:00",
+    "original_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_1114c.json",
+    "original_work_sha256": "651160de5f8c150cad6a498817e7996d583b91a80dba4ae6961890969dff6cf2",
+    "scope": "Only eight raw_audit paths are corrected; original captured values and all saved rank summaries are unchanged.",
+    "ranks": [
+      {
+        "rank": 0,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank0.json",
+        "raw_audit_sha256": "ca4a22a60acd02afda5ac855659298c70fde40de1485601787e3e20270e29da9",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 1,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank1/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank1.json",
+        "raw_audit_sha256": "afc678e328247c4e3e174107aed6649708e5e427e0ee6bf007899c03c6ca42bb",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 2,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank2/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank2.json",
+        "raw_audit_sha256": "988b53a9905640fdddad68a1bac966ba47c2cf6ec1a1975845b159621d3027e6",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 3,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank3/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank3.json",
+        "raw_audit_sha256": "ec2ac96728873716ce6a92345c311a400816d9e25d7182f46d271c918f78c39c",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 4,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank4/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank4.json",
+        "raw_audit_sha256": "a391d91731e6bee6a61826749c8fa1decff7d0baa0b3c288e92972b5525ccaaa",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 5,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank5/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank5.json",
+        "raw_audit_sha256": "b832a35b0bbff6bdc210c9fcc1d579011d45f16df733c8096633ba6f9266281d",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 6,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank6/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank6.json",
+        "raw_audit_sha256": "a5c3aee4e458b62150964ba1a1773154128817911f52b2d6975550d6e7dceab2",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      },
+      {
+        "rank": 7,
+        "incorrect_raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank7/step1/collectives.json",
+        "raw_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit/rank7.json",
+        "raw_audit_sha256": "3c0d5688ff59d8938edcaf016352fef0160ee4313243b92d5b0972431980dada",
+        "complete_steps": 2,
+        "saved_summary_exact": true
+      }
+    ]
+  }
+}

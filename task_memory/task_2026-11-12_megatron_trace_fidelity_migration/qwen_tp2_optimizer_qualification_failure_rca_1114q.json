@@ -1,0 +1,196 @@
+{
+  "scope": "Actual optimizer CPU qualification failure; no GPU rank0 job was submitted.",
+  "job": "exp-1114-153027-713363",
+  "creator": "i-fengyicheng",
+  "replica": "exp-1114-153027-713363-cfcd2084",
+  "business_error_at": "2026-11-14T07:39:37Z",
+  "business_error": "RuntimeError: Native TP2 input qualification failed: optimizer",
+  "container_exit_code": 1,
+  "container_finished_at": "2026-11-14T07:39:37Z",
+  "cause": "The qualifier selects the first ambiguous step0 addition tree before checking all captured scalars; that candidate fails step1 ordinal3 for group[0,1,4,5]. Other fixed candidates match every recorded scalar.",
+  "native_payload_integrity_passed": true,
+  "native_optimizer_payloads": 64,
+  "parallel_qualification_passed": true,
+  "pipeline_qualification_passed": true,
+  "initiating_manual_stop_actor": "UNKNOWN",
+  "initiating_manual_stop_reason": "UNKNOWN",
+  "initiating_manual_stop_time": "UNKNOWN",
+  "query_coverage": [
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.170855+00:00",
+      "finished_at": "2026-11-14T07:41:58.528998+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.171842+00:00",
+      "finished_at": "2026-11-14T07:41:58.625943+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.172981+00:00",
+      "finished_at": "2026-11-14T07:41:59.646685+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.177458+00:00",
+      "finished_at": "2026-11-14T07:41:59.904176+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.167323+00:00",
+      "finished_at": "2026-11-14T07:42:00.859961+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.169131+00:00",
+      "finished_at": "2026-11-14T07:42:00.922412+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.175944+00:00",
+      "finished_at": "2026-11-14T07:42:27.919747+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "started_at": "2026-11-14T07:41:58.174514+00:00",
+      "finished_at": "2026-11-14T07:42:27.926835+00:00",
+      "job": "exp-1114-153027-713363",
+      "replica": "exp-1114-153027-713363-cfcd2084",
+      "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+      "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3"
+    }
+  ],
+  "incident_logs": {
+    "query": "incident-logs",
+    "job": "exp-1114-153027-713363",
+    "replica": "exp-1114-153027-713363-cfcd2084",
+    "rjob_uid": "14578ab9-f9f5-43e3-adb2-12a15af2cb59",
+    "replica_uid": "c6c53148-1b1a-4cc5-9c50-710ded5266d3",
+    "started_at": "2026-11-14T07:41:58.172981+00:00",
+    "ok": true,
+    "response": {
+      "method": "GET",
+      "path": "/kapis/rjob.brainpp.cn/v1alpha1/tenants/shai/projects/shai-core/rjobs/exp-1114-153027-713363/logs/query_range",
+      "parameters": {
+        "replicas": "exp-1114-153027-713363-cfcd2084",
+        "start": "1794641880000000000",
+        "end": "1794642120000000000",
+        "direction": "forward",
+        "limit": 3000
+      },
+      "timeout_seconds": 45.0,
+      "scope": "/shai/shai-core",
+      "http_status": 200,
+      "body": {
+        "status": "Success",
+        "code": 200,
+        "data": [
+          {
+            "timestamp": "1794641977815204000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >> Traceback (most recent call last):",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "Traceback (most recent call last):"
+          },
+          {
+            "timestamp": "1794641977815249000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114n.py\", line 112, in <module>",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114n.py\", line 112, in <module>"
+          },
+          {
+            "timestamp": "1794641977815892000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >>     main()",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "    main()"
+          },
+          {
+            "timestamp": "1794641977815899000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114n.py\", line 69, in main",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114n.py\", line 69, in main"
+          },
+          {
+            "timestamp": "1794641977815937000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >>     raise RuntimeError('Native TP2 input qualification failed: ' + name)",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "    raise RuntimeError('Native TP2 input qualification failed: ' + name)"
+          },
+          {
+            "timestamp": "1794641977815948000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >> RuntimeError: Native TP2 input qualification failed: optimizer",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "RuntimeError: Native TP2 input qualification failed: optimizer"
+          },
+          {
+            "timestamp": "1794641977827911000",
+            "line": "[2026-11-14T15:39:37+08:00] exp-1114-153027-713363-cfcd2084 >> ExitCode= 1",
+            "pod": "exp-1114-153027-713363-cfcd2084",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "message": "ExitCode= 1"
+          }
+        ],
+        "has_more": false,
+        "next_cursor": "",
+        "cursor_paging": true
+      }
+    },
+    "finished_at": "2026-11-14T07:41:59.646685+00:00"
+  },
+  "raw_evidence_directory": "/data/ycfeng/tmp/megatron-qwen-tp2-failure-rca-1114q",
+  "raw_evidence_sha256": {
+    "objects.json": "b1299fd9aa1fe57000260f2e99c6c0e820270764bd2e74b0c423e5139f24cca0",
+    "rjob-live-events.json": "21bc88b87504121155a4fae66293b3147e78205055b140de29aeb7fd209155bb",
+    "replica-live-events.json": "b19c58732f3a55f94a4d77fad3a9170668f7378841f1f76bee7be64c86eb416b",
+    "incident-logs.json": "6bd1e34b06cc9602d0cbf2c798cc8eb93fe67eafa7ec6e70419f7b4a48e1de6b",
+    "existing-deepscan.json": "bfab3bbcf24554efd8249d4f6429711a7adf1640fafe947b14de8d61e30319ee",
+    "rjob-historical-events.json": "5bab7502367ea2bc5838e27ad73088e59a87698efa1491973f8b4b58cf3fcdcd",
+    "replica-historical-events.json": "3300d051e5838f9ee54a196300b98078e476e70f6da932de53657f9091cbbcc2",
+    "replica-audit.json": "fa187d2bacdc232d1614fc2790aa550d1cc824d776a11d4ae6de0922d9d2b7da",
+    "rjob-audit.json": "dc1685bf8d0becdf121c65261e60024b4118753290f7d6b14399ab7105d9c65a",
+    "index.json": "c4cc6cc59443d176b8cc7b0d82486440f2fc78b770dc452908b0edc9aa38bbde"
+  },
+  "limits": "Missing manual stop fields remain UNKNOWN; later platform cleanup does not explain the earlier optimizer verdict. The shared candidate arithmetic does not identify the physical NCCL protocol or establish held-out accuracy."
+}

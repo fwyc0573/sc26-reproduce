@@ -89,14 +89,22 @@ def inspection():
         {"members": [0, 2], "exact_reconstruction": True}, scalar, later]}
 
 
-def test_qualification_keeps_the_first_step_tree_and_reports_later_failure(tmp_path):
+def test_qualification_selects_one_tree_matching_all_captured_scalars(tmp_path):
     observed = inspection()
-    assert scalar_schedule(observed, tmp_path, 2)["passed"]
+    observed["groups"][-1]["candidates"][0]["output_exact"] = False
+    report = scalar_schedule(observed, tmp_path, 2)
+    assert report["passed"]
+    assert report["groups"][0]["tree"] == "((0+1)+(2+3))"
+    assert all(check["fixed_tree_exact"] for check in report["groups"][0]["checks"])
+
+
+def test_qualification_refuses_scalars_with_no_common_tree(tmp_path):
+    observed = inspection()
+    observed["groups"][2]["candidates"][1]["output_exact"] = False
     observed["groups"][-1]["candidates"][0]["output_exact"] = False
     report = scalar_schedule(observed, tmp_path, 2)
     assert not report["passed"]
-    assert report["groups"][0]["tree"] == "(((0+1)+2)+3)"
-    assert report["groups"][0]["checks"][-1]["matching_trees"] == ["((0+1)+(2+3))"]
+    assert report["groups"][0]["tree"] is None
 
 
 def test_qualification_rejects_missing_steps_or_failed_dp_reductions(tmp_path):

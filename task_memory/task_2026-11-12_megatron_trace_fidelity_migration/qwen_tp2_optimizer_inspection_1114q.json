@@ -1,0 +1,5038 @@
+{
+  "scope": "Exact captured optimizer operands; a fixed arithmetic match does not identify the NCCL protocol.",
+  "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel",
+  "steps": 2,
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "tree": "(((0+1)+2)+3)",
+      "steps": [
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "step": 0,
+          "ordinal": 2,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        },
+        {
+          "step": 0,
+          "ordinal": 3,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((0+2)+3)+1)",
+            "(((0+3)+1)+2)",
+            "(((0+3)+2)+1)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+1)+(2+3))",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        },
+        {
+          "step": 1,
+          "ordinal": 2,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        },
+        {
+          "step": 1,
+          "ordinal": 3,
+          "fixed_tree_exact": false,
+          "matching_trees": [
+            "(((0+2)+1)+3)",
+            "(((0+2)+3)+1)",
+            "(((0+3)+2)+1)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        }
+      ]
+    },
+    {
+      "members": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "tree": "(((0+1)+2)+3)",
+      "steps": [
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "step": 0,
+          "ordinal": 2,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        },
+        {
+          "step": 0,
+          "ordinal": 3,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+1)+0)",
+            "((0+1)+(2+3))",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        },
+        {
+          "step": 1,
+          "ordinal": 2,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        },
+        {
+          "step": 1,
+          "ordinal": 3,
+          "fixed_tree_exact": true,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+3)+1)",
+            "(((0+3)+1)+2)",
+            "(((0+3)+2)+1)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+1)+(2+3))",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "execution_completed": true,
+  "inspection": {
+    "scope": "CPU operand qualification and arithmetic hypotheses; no fake-state or timing acceptance.",
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2",
+    "threads": 8,
+    "created_at": "2026-11-14T07:37:49.401185+00:00",
+    "payloads": [
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          0,
+          2
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step0/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "af5727413864df04b02a4acbd6612483a422259ba0cbd42c8ae301b338ae28bc",
+        "mtime_ns": 1794636363012597905,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "fabd59b950d13fdbdf1da46e0934b7e7301e5e64e2038cfffa5f496ceead4bcc",
+          "raw_sha256": "fabd59b950d13fdbdf1da46e0934b7e7301e5e64e2038cfffa5f496ceead4bcc"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "65ae0cd3e9717815fc615c66eb049d36f2823952deb0351376a386ab5a660768",
+          "raw_sha256": "65ae0cd3e9717815fc615c66eb049d36f2823952deb0351376a386ab5a660768"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          0,
+          2
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step0/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "92836430700552ff317b36d24439a4fa0ff0d77f4f5e0f4a0ec2d652c2d664f4",
+        "mtime_ns": 1794636362771845385,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ad46e53ad89f86fef0112ba1db6c7e2dd92c6288cd29e556f0cadf3991fcf111",
+          "raw_sha256": "ad46e53ad89f86fef0112ba1db6c7e2dd92c6288cd29e556f0cadf3991fcf111"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "65ae0cd3e9717815fc615c66eb049d36f2823952deb0351376a386ab5a660768",
+          "raw_sha256": "65ae0cd3e9717815fc615c66eb049d36f2823952deb0351376a386ab5a660768"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          1,
+          3
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step0/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "4e7ca7a4d792e93f95cc99b0de3c862bfec4a2d42177433f1af9edbbc3aa465e",
+        "mtime_ns": 1794636363083489011,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "19acfe1ad497f239cc092b7a34d14a2481cf6b8e2f13c1240e23253cc0768f4c",
+          "raw_sha256": "19acfe1ad497f239cc092b7a34d14a2481cf6b8e2f13c1240e23253cc0768f4c"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0ad0ac3aea77b62502202884dbaac61c77d2f95b526514d194e2fbfac323d8a0",
+          "raw_sha256": "0ad0ac3aea77b62502202884dbaac61c77d2f95b526514d194e2fbfac323d8a0"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          1,
+          3
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step0/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "6d50ae632fe85edc891aab9fbaf5d6cd0a04064ac28c03ae6bbb74de016c4165",
+        "mtime_ns": 1794636362948079910,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "206cbed281e122574c92daa29405556e25b1103c73702cde771dfa76f7025e11",
+          "raw_sha256": "206cbed281e122574c92daa29405556e25b1103c73702cde771dfa76f7025e11"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0ad0ac3aea77b62502202884dbaac61c77d2f95b526514d194e2fbfac323d8a0",
+          "raw_sha256": "0ad0ac3aea77b62502202884dbaac61c77d2f95b526514d194e2fbfac323d8a0"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          4,
+          6
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step0/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "e503a18d9eaa92d1c7e47500095f85f1278af07ab9c555c8f2b593075c32ff73",
+        "mtime_ns": 1794636360225846477,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d49c378d9c52edfc77313e0a2089cf1c854e66d353034c9cbf3ecefaa3f540cc",
+          "raw_sha256": "d49c378d9c52edfc77313e0a2089cf1c854e66d353034c9cbf3ecefaa3f540cc"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5340db90a7c9d7d7513fbdac35a28e124b4212666f00cda74f1ba7f00ae38906",
+          "raw_sha256": "5340db90a7c9d7d7513fbdac35a28e124b4212666f00cda74f1ba7f00ae38906"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          4,
+          6
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step0/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "390e053cb918b971d6ce4627fc57bc937b0aea8cc404d6b63937b336cf29512c",
+        "mtime_ns": 1794636360350033465,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1e35f83ba141963d49bcc252546411a65cc3ad430613cbdbcb1ba8cef8a11e94",
+          "raw_sha256": "1e35f83ba141963d49bcc252546411a65cc3ad430613cbdbcb1ba8cef8a11e94"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5340db90a7c9d7d7513fbdac35a28e124b4212666f00cda74f1ba7f00ae38906",
+          "raw_sha256": "5340db90a7c9d7d7513fbdac35a28e124b4212666f00cda74f1ba7f00ae38906"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          5,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step0/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "a009c13e875053662587dbadecabdd497e0308a951b56eacfc72fbc41d23da77",
+        "mtime_ns": 1794636360348234320,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ce9933e3e486f05281c39b707a9cc1eb96d0137477d4070274be5bfbb98732de",
+          "raw_sha256": "ce9933e3e486f05281c39b707a9cc1eb96d0137477d4070274be5bfbb98732de"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1ae8d73e82ad2e4f940ba1eeb7d0fda0192e06ea2f618083ed7bb0359123a49d",
+          "raw_sha256": "1ae8d73e82ad2e4f940ba1eeb7d0fda0192e06ea2f618083ed7bb0359123a49d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          5,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step0/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "0e4756cf7e14d0ad112d550ed75a795fc9c2e55d08c2e1a9bc997f485d60c6e1",
+        "mtime_ns": 1794636360359829485,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4c3ab1d5dedac0acd309627309f0b44ae3bcb7d5341ae2291f9a6305b6398a72",
+          "raw_sha256": "4c3ab1d5dedac0acd309627309f0b44ae3bcb7d5341ae2291f9a6305b6398a72"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1ae8d73e82ad2e4f940ba1eeb7d0fda0192e06ea2f618083ed7bb0359123a49d",
+          "raw_sha256": "1ae8d73e82ad2e4f940ba1eeb7d0fda0192e06ea2f618083ed7bb0359123a49d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step0/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          0
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "af5727413864df04b02a4acbd6612483a422259ba0cbd42c8ae301b338ae28bc",
+        "mtime_ns": 1794636366836464487,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "028c9f7e11bf600c3f7baa60bfdefe164118c09807136f538a99c5a1e0972923",
+          "raw_sha256": "028c9f7e11bf600c3f7baa60bfdefe164118c09807136f538a99c5a1e0972923"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "028c9f7e11bf600c3f7baa60bfdefe164118c09807136f538a99c5a1e0972923",
+          "raw_sha256": "028c9f7e11bf600c3f7baa60bfdefe164118c09807136f538a99c5a1e0972923"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          1
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "4e7ca7a4d792e93f95cc99b0de3c862bfec4a2d42177433f1af9edbbc3aa465e",
+        "mtime_ns": 1794636366314312376,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "18ac656eafde0b908374867fefc40a6e5860a2950a08572e01a77e267ea51735",
+          "raw_sha256": "18ac656eafde0b908374867fefc40a6e5860a2950a08572e01a77e267ea51735"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "18ac656eafde0b908374867fefc40a6e5860a2950a08572e01a77e267ea51735",
+          "raw_sha256": "18ac656eafde0b908374867fefc40a6e5860a2950a08572e01a77e267ea51735"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          2
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "92836430700552ff317b36d24439a4fa0ff0d77f4f5e0f4a0ec2d652c2d664f4",
+        "mtime_ns": 1794636366345109112,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cd7c8fdd413249e20c6d4373da50bd249d0cfd9b0491f9058cdede183bc4c16c",
+          "raw_sha256": "cd7c8fdd413249e20c6d4373da50bd249d0cfd9b0491f9058cdede183bc4c16c"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cd7c8fdd413249e20c6d4373da50bd249d0cfd9b0491f9058cdede183bc4c16c",
+          "raw_sha256": "cd7c8fdd413249e20c6d4373da50bd249d0cfd9b0491f9058cdede183bc4c16c"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          3
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "6d50ae632fe85edc891aab9fbaf5d6cd0a04064ac28c03ae6bbb74de016c4165",
+        "mtime_ns": 1794636366290658967,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "14f8c29ae6769334dbc2a7cb73a08432243c01c47447b8c3fe69650e3bc695fe",
+          "raw_sha256": "14f8c29ae6769334dbc2a7cb73a08432243c01c47447b8c3fe69650e3bc695fe"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "14f8c29ae6769334dbc2a7cb73a08432243c01c47447b8c3fe69650e3bc695fe",
+          "raw_sha256": "14f8c29ae6769334dbc2a7cb73a08432243c01c47447b8c3fe69650e3bc695fe"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          4
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "e503a18d9eaa92d1c7e47500095f85f1278af07ab9c555c8f2b593075c32ff73",
+        "mtime_ns": 1794636363812394483,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "7c4350f5fde8d570721df3d4ba7d1ca158a4708d40939e08db6ff3fbff819e31",
+          "raw_sha256": "7c4350f5fde8d570721df3d4ba7d1ca158a4708d40939e08db6ff3fbff819e31"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "7c4350f5fde8d570721df3d4ba7d1ca158a4708d40939e08db6ff3fbff819e31",
+          "raw_sha256": "7c4350f5fde8d570721df3d4ba7d1ca158a4708d40939e08db6ff3fbff819e31"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "a009c13e875053662587dbadecabdd497e0308a951b56eacfc72fbc41d23da77",
+        "mtime_ns": 1794636363394378588,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "eb4025785c433bc7426f956887757020251e6fd209b1d58a1177213762379bf4",
+          "raw_sha256": "eb4025785c433bc7426f956887757020251e6fd209b1d58a1177213762379bf4"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "eb4025785c433bc7426f956887757020251e6fd209b1d58a1177213762379bf4",
+          "raw_sha256": "eb4025785c433bc7426f956887757020251e6fd209b1d58a1177213762379bf4"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          6
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "390e053cb918b971d6ce4627fc57bc937b0aea8cc404d6b63937b336cf29512c",
+        "mtime_ns": 1794636364331868294,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bf7310d778128431604e85aee88390ca2cba529eee5fd44a92e0aa2a10777b5e",
+          "raw_sha256": "bf7310d778128431604e85aee88390ca2cba529eee5fd44a92e0aa2a10777b5e"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bf7310d778128431604e85aee88390ca2cba529eee5fd44a92e0aa2a10777b5e",
+          "raw_sha256": "bf7310d778128431604e85aee88390ca2cba529eee5fd44a92e0aa2a10777b5e"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step0/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "0e4756cf7e14d0ad112d550ed75a795fc9c2e55d08c2e1a9bc997f485d60c6e1",
+        "mtime_ns": 1794636363603755666,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d4e7817f81978ad845a18ee27b839e7b389c724ff74090f8d700adcbaa1940e4",
+          "raw_sha256": "d4e7817f81978ad845a18ee27b839e7b389c724ff74090f8d700adcbaa1940e4"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d4e7817f81978ad845a18ee27b839e7b389c724ff74090f8d700adcbaa1940e4",
+          "raw_sha256": "d4e7817f81978ad845a18ee27b839e7b389c724ff74090f8d700adcbaa1940e4"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step0/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "af5727413864df04b02a4acbd6612483a422259ba0cbd42c8ae301b338ae28bc",
+        "mtime_ns": 1794636372277453254,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "3e08da35ab0b8572c1a155e3b66eac55dd91e9af0fa1ff79669ded663e0dc2f1",
+          "raw_sha256": "3e08da35ab0b8572c1a155e3b66eac55dd91e9af0fa1ff79669ded663e0dc2f1"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "4e7ca7a4d792e93f95cc99b0de3c862bfec4a2d42177433f1af9edbbc3aa465e",
+        "mtime_ns": 1794636372104983933,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4af0b8dd4bc6eb76f24bb8bd73c124ceda26efd8b0f4d540aaffc96a9a706c6b",
+          "raw_sha256": "4af0b8dd4bc6eb76f24bb8bd73c124ceda26efd8b0f4d540aaffc96a9a706c6b"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "e503a18d9eaa92d1c7e47500095f85f1278af07ab9c555c8f2b593075c32ff73",
+        "mtime_ns": 1794636369710940659,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "67f700d4a472945942171d7aa2608998f3afeee7a7da30488d44a0e677ffdc8a",
+          "raw_sha256": "67f700d4a472945942171d7aa2608998f3afeee7a7da30488d44a0e677ffdc8a"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "a009c13e875053662587dbadecabdd497e0308a951b56eacfc72fbc41d23da77",
+        "mtime_ns": 1794636369768273088,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6dc8cbaf1c5c65c55d76c0c8ef0ac428efc980e96daa635f7db8f4cb31ea397c",
+          "raw_sha256": "6dc8cbaf1c5c65c55d76c0c8ef0ac428efc980e96daa635f7db8f4cb31ea397c"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "92836430700552ff317b36d24439a4fa0ff0d77f4f5e0f4a0ec2d652c2d664f4",
+        "mtime_ns": 1794636371984876349,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "3e08da35ab0b8572c1a155e3b66eac55dd91e9af0fa1ff79669ded663e0dc2f1",
+          "raw_sha256": "3e08da35ab0b8572c1a155e3b66eac55dd91e9af0fa1ff79669ded663e0dc2f1"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "6d50ae632fe85edc891aab9fbaf5d6cd0a04064ac28c03ae6bbb74de016c4165",
+        "mtime_ns": 1794636372215779282,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4af0b8dd4bc6eb76f24bb8bd73c124ceda26efd8b0f4d540aaffc96a9a706c6b",
+          "raw_sha256": "4af0b8dd4bc6eb76f24bb8bd73c124ceda26efd8b0f4d540aaffc96a9a706c6b"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "390e053cb918b971d6ce4627fc57bc937b0aea8cc404d6b63937b336cf29512c",
+        "mtime_ns": 1794636369851870236,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "67f700d4a472945942171d7aa2608998f3afeee7a7da30488d44a0e677ffdc8a",
+          "raw_sha256": "67f700d4a472945942171d7aa2608998f3afeee7a7da30488d44a0e677ffdc8a"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step0/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "0e4756cf7e14d0ad112d550ed75a795fc9c2e55d08c2e1a9bc997f485d60c6e1",
+        "mtime_ns": 1794636370031430998,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6dc8cbaf1c5c65c55d76c0c8ef0ac428efc980e96daa635f7db8f4cb31ea397c",
+          "raw_sha256": "6dc8cbaf1c5c65c55d76c0c8ef0ac428efc980e96daa635f7db8f4cb31ea397c"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step0/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "af5727413864df04b02a4acbd6612483a422259ba0cbd42c8ae301b338ae28bc",
+        "mtime_ns": 1794636373199840303,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ac370ec8b1f0bdcb3c17bb40d348b928361d8ec6a058e05eb991d679f927810c",
+          "raw_sha256": "ac370ec8b1f0bdcb3c17bb40d348b928361d8ec6a058e05eb991d679f927810c"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+          "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "4e7ca7a4d792e93f95cc99b0de3c862bfec4a2d42177433f1af9edbbc3aa465e",
+        "mtime_ns": 1794636373210096471,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "085dc1d802f3f1d27e11333e18f3c1a9e47bc4015ff4a9a2a00b965cf89ce5a3",
+          "raw_sha256": "085dc1d802f3f1d27e11333e18f3c1a9e47bc4015ff4a9a2a00b965cf89ce5a3"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+          "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "e503a18d9eaa92d1c7e47500095f85f1278af07ab9c555c8f2b593075c32ff73",
+        "mtime_ns": 1794636373203535914,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bd30372dd9afbe7720268552c8862608ce95a121df584cb52196b517e2347d41",
+          "raw_sha256": "bd30372dd9afbe7720268552c8862608ce95a121df584cb52196b517e2347d41"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+          "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "a009c13e875053662587dbadecabdd497e0308a951b56eacfc72fbc41d23da77",
+        "mtime_ns": 1794636373204774250,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bcda968ea3623040680bdeea4e8d89ff8c81e7034dfda7ef06e4f9f3ce22f650",
+          "raw_sha256": "bcda968ea3623040680bdeea4e8d89ff8c81e7034dfda7ef06e4f9f3ce22f650"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+          "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "92836430700552ff317b36d24439a4fa0ff0d77f4f5e0f4a0ec2d652c2d664f4",
+        "mtime_ns": 1794636373286563046,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "dab7810a6dab4fe6f58cc5b9f6d6ffc437b6ac4c8ae3b66225e6a687cca1dacd",
+          "raw_sha256": "dab7810a6dab4fe6f58cc5b9f6d6ffc437b6ac4c8ae3b66225e6a687cca1dacd"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+          "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "6d50ae632fe85edc891aab9fbaf5d6cd0a04064ac28c03ae6bbb74de016c4165",
+        "mtime_ns": 1794636373193990777,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9c9857326192b4e1a463c05c4c0d044182de4fb111eb39891a3becaee96968b6",
+          "raw_sha256": "9c9857326192b4e1a463c05c4c0d044182de4fb111eb39891a3becaee96968b6"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+          "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "390e053cb918b971d6ce4627fc57bc937b0aea8cc404d6b63937b336cf29512c",
+        "mtime_ns": 1794636373186638424,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "453c185bc1213c61f8f9a0e2bc37327b564e6b4dec79db22f7ef10fae024edf6",
+          "raw_sha256": "453c185bc1213c61f8f9a0e2bc37327b564e6b4dec79db22f7ef10fae024edf6"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+          "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step0/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "0e4756cf7e14d0ad112d550ed75a795fc9c2e55d08c2e1a9bc997f485d60c6e1",
+        "mtime_ns": 1794636373291023719,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a80b70244f9333e0d53a79b54b9d60fe423c7c5c657ba6552c3ec5c1bd6f6395",
+          "raw_sha256": "a80b70244f9333e0d53a79b54b9d60fe423c7c5c657ba6552c3ec5c1bd6f6395"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+          "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step0/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          0,
+          2
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step1/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "152d8cb9ba063e353e2b440b0c2906794e65dccef3e24a74addebc7ff188bf2d",
+        "mtime_ns": 1794636428453793245,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9e759289d426b7553aaea9b4e5afba923cd5d4f279f03ca22cef2d2afd6aa972",
+          "raw_sha256": "9e759289d426b7553aaea9b4e5afba923cd5d4f279f03ca22cef2d2afd6aa972"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "57ba05fc511c0e88c1d27a3cd625fbee2664c38e496bf4c7931d18bf7c47a096",
+          "raw_sha256": "57ba05fc511c0e88c1d27a3cd625fbee2664c38e496bf4c7931d18bf7c47a096"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          0,
+          2
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step1/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "3aa3806245f99b54da1ac47d1f6022b51dee31a14e7dae16b890c33185f24579",
+        "mtime_ns": 1794636428740502840,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bb8f99ec0cc136dda162f02d4763d99d780e666c202baa9a6a5c434298024aeb",
+          "raw_sha256": "bb8f99ec0cc136dda162f02d4763d99d780e666c202baa9a6a5c434298024aeb"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "57ba05fc511c0e88c1d27a3cd625fbee2664c38e496bf4c7931d18bf7c47a096",
+          "raw_sha256": "57ba05fc511c0e88c1d27a3cd625fbee2664c38e496bf4c7931d18bf7c47a096"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          1,
+          3
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step1/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "76b8a4e61b41f96f88c3cc9ee5df527fdc9e0a808113f574681754a62e1e8c7f",
+        "mtime_ns": 1794636428629220720,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "e80dd3b69545d531e91b5c3f9217fe52d86b7e31072f1a42fd452a83d043f1bb",
+          "raw_sha256": "e80dd3b69545d531e91b5c3f9217fe52d86b7e31072f1a42fd452a83d043f1bb"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "dd9d8d534440d93183141fb1c2153b70d07e806701af181c5cb8ff18aa350024",
+          "raw_sha256": "dd9d8d534440d93183141fb1c2153b70d07e806701af181c5cb8ff18aa350024"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          1,
+          3
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step1/collective0.pt",
+        "bytes": 164945372,
+        "manifest_sha256": "6047c89122a9a525fb90eeadcd6f094ab1cc15af3a86c36f368dbfb93b915d76",
+        "mtime_ns": 1794636428279211077,
+        "input_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9c7d75904e33098a871aa9cb19746da2f767e6c018526ea6f585e6e4a126cd7f",
+          "raw_sha256": "9c7d75904e33098a871aa9cb19746da2f767e6c018526ea6f585e6e4a126cd7f"
+        },
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "dd9d8d534440d93183141fb1c2153b70d07e806701af181c5cb8ff18aa350024",
+          "raw_sha256": "dd9d8d534440d93183141fb1c2153b70d07e806701af181c5cb8ff18aa350024"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          4,
+          6
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step1/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "c62214dd6e9d4591d562447a2f856310b0424e02c5b28df3aac53c7a261616bb",
+        "mtime_ns": 1794636426525913291,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5d9024a1b0a3a6c8770dffdbb5dd0e354fc6f624dd8813565efc70e7c3066b9f",
+          "raw_sha256": "5d9024a1b0a3a6c8770dffdbb5dd0e354fc6f624dd8813565efc70e7c3066b9f"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "973a795a95848e753ef6029debb75f81c1608427dd034362ba10dd6594032091",
+          "raw_sha256": "973a795a95848e753ef6029debb75f81c1608427dd034362ba10dd6594032091"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          4,
+          6
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step1/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "c271b6cc1d4fd17146faf1ea632e35a04be0cfbc5e5be66e7cc5cd9cdc6d682a",
+        "mtime_ns": 1794636426430133204,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4eba5c5d66c8df58e7e1682861d9a3808467d67403f11295f34ebaaec76acd6c",
+          "raw_sha256": "4eba5c5d66c8df58e7e1682861d9a3808467d67403f11295f34ebaaec76acd6c"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "973a795a95848e753ef6029debb75f81c1608427dd034362ba10dd6594032091",
+          "raw_sha256": "973a795a95848e753ef6029debb75f81c1608427dd034362ba10dd6594032091"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          5,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step1/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "e7e4cf2f9af1c15cea5d374d03269eeeb7e9c983f268f0d37d2e7ab1ab19641d",
+        "mtime_ns": 1794636426334705606,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f8413b4d408b32fe81fada00d977d72d845b0e7c90d5ecd09a608cf10a9a73e2",
+          "raw_sha256": "f8413b4d408b32fe81fada00d977d72d845b0e7c90d5ecd09a608cf10a9a73e2"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "01482a1ae60f0b9c8b01b29d1bd1497c4e9518597200bd90f1de4f9e764cc017",
+          "raw_sha256": "01482a1ae60f0b9c8b01b29d1bd1497c4e9518597200bd90f1de4f9e764cc017"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          5,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step1/collective0.pt",
+        "bytes": 164949468,
+        "manifest_sha256": "826ab23e21f4b48d889b5c0232d47d54bfba6001c048056215676a7e539a1d2a",
+        "mtime_ns": 1794636426529196161,
+        "input_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "2fdd58e349a82b4d3d9c87faaead122042e54b4ee72de4a46ebef2c2773b42e0",
+          "raw_sha256": "2fdd58e349a82b4d3d9c87faaead122042e54b4ee72de4a46ebef2c2773b42e0"
+        },
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "01482a1ae60f0b9c8b01b29d1bd1497c4e9518597200bd90f1de4f9e764cc017",
+          "raw_sha256": "01482a1ae60f0b9c8b01b29d1bd1497c4e9518597200bd90f1de4f9e764cc017"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step1/collective0.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          0
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "152d8cb9ba063e353e2b440b0c2906794e65dccef3e24a74addebc7ff188bf2d",
+        "mtime_ns": 1794636432245879718,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d87c0b99fa2548d64d98397a9bfe9ec6ac4e16d24c7751a109bc7cd0e27f372f",
+          "raw_sha256": "d87c0b99fa2548d64d98397a9bfe9ec6ac4e16d24c7751a109bc7cd0e27f372f"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d87c0b99fa2548d64d98397a9bfe9ec6ac4e16d24c7751a109bc7cd0e27f372f",
+          "raw_sha256": "d87c0b99fa2548d64d98397a9bfe9ec6ac4e16d24c7751a109bc7cd0e27f372f"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          1
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "76b8a4e61b41f96f88c3cc9ee5df527fdc9e0a808113f574681754a62e1e8c7f",
+        "mtime_ns": 1794636431637263330,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0fd318e7ff75a454c77aefd335256aefdb2b1b4be3f0f35d165bacf943c2f6bc",
+          "raw_sha256": "0fd318e7ff75a454c77aefd335256aefdb2b1b4be3f0f35d165bacf943c2f6bc"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0fd318e7ff75a454c77aefd335256aefdb2b1b4be3f0f35d165bacf943c2f6bc",
+          "raw_sha256": "0fd318e7ff75a454c77aefd335256aefdb2b1b4be3f0f35d165bacf943c2f6bc"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          2
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "3aa3806245f99b54da1ac47d1f6022b51dee31a14e7dae16b890c33185f24579",
+        "mtime_ns": 1794636432222550804,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "38caf24140b0b010e9422547c9eb8324eff4946c61214a930e44a5b16e50cf7e",
+          "raw_sha256": "38caf24140b0b010e9422547c9eb8324eff4946c61214a930e44a5b16e50cf7e"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "38caf24140b0b010e9422547c9eb8324eff4946c61214a930e44a5b16e50cf7e",
+          "raw_sha256": "38caf24140b0b010e9422547c9eb8324eff4946c61214a930e44a5b16e50cf7e"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          3
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "6047c89122a9a525fb90eeadcd6f094ab1cc15af3a86c36f368dbfb93b915d76",
+        "mtime_ns": 1794636431557171723,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0c170aadc632e97957192888bed4bba52492e5e2aaf1ebe8d38cd5a1119c393a",
+          "raw_sha256": "0c170aadc632e97957192888bed4bba52492e5e2aaf1ebe8d38cd5a1119c393a"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0c170aadc632e97957192888bed4bba52492e5e2aaf1ebe8d38cd5a1119c393a",
+          "raw_sha256": "0c170aadc632e97957192888bed4bba52492e5e2aaf1ebe8d38cd5a1119c393a"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          4
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "c62214dd6e9d4591d562447a2f856310b0424e02c5b28df3aac53c7a261616bb",
+        "mtime_ns": 1794636429529533617,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c70a252affcf04fb042a30e2da079613b5118b327afcd0bf98e0056b76383068",
+          "raw_sha256": "c70a252affcf04fb042a30e2da079613b5118b327afcd0bf98e0056b76383068"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c70a252affcf04fb042a30e2da079613b5118b327afcd0bf98e0056b76383068",
+          "raw_sha256": "c70a252affcf04fb042a30e2da079613b5118b327afcd0bf98e0056b76383068"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "e7e4cf2f9af1c15cea5d374d03269eeeb7e9c983f268f0d37d2e7ab1ab19641d",
+        "mtime_ns": 1794636429482893927,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "49257d681c2b49389f7ceb9a5ba9ac908712874e170362f30f5f7a09a2e14592",
+          "raw_sha256": "49257d681c2b49389f7ceb9a5ba9ac908712874e170362f30f5f7a09a2e14592"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "49257d681c2b49389f7ceb9a5ba9ac908712874e170362f30f5f7a09a2e14592",
+          "raw_sha256": "49257d681c2b49389f7ceb9a5ba9ac908712874e170362f30f5f7a09a2e14592"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          6
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "c271b6cc1d4fd17146faf1ea632e35a04be0cfbc5e5be66e7cc5cd9cdc6d682a",
+        "mtime_ns": 1794636429485533687,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0bb89a2b6f6f2a91bec959ffd5dbf458a27b3077b8241e15b599c04fff200c7d",
+          "raw_sha256": "0bb89a2b6f6f2a91bec959ffd5dbf458a27b3077b8241e15b599c04fff200c7d"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0bb89a2b6f6f2a91bec959ffd5dbf458a27b3077b8241e15b599c04fff200c7d",
+          "raw_sha256": "0bb89a2b6f6f2a91bec959ffd5dbf458a27b3077b8241e15b599c04fff200c7d"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step1/collective1.pt",
+        "bytes": 301991388,
+        "manifest_sha256": "826ab23e21f4b48d889b5c0232d47d54bfba6001c048056215676a7e539a1d2a",
+        "mtime_ns": 1794636429558312732,
+        "input_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bc5a39c95859de77afce4633155f2f52febbf5a02f7dcb12b31b93c7ae865816",
+          "raw_sha256": "bc5a39c95859de77afce4633155f2f52febbf5a02f7dcb12b31b93c7ae865816"
+        },
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bc5a39c95859de77afce4633155f2f52febbf5a02f7dcb12b31b93c7ae865816",
+          "raw_sha256": "bc5a39c95859de77afce4633155f2f52febbf5a02f7dcb12b31b93c7ae865816"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step1/collective1.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "152d8cb9ba063e353e2b440b0c2906794e65dccef3e24a74addebc7ff188bf2d",
+        "mtime_ns": 1794636437988952993,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d9b20fe3968a7e47944743000e690e57678b8fad63246760bd48fd98a1de4e60",
+          "raw_sha256": "d9b20fe3968a7e47944743000e690e57678b8fad63246760bd48fd98a1de4e60"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "76b8a4e61b41f96f88c3cc9ee5df527fdc9e0a808113f574681754a62e1e8c7f",
+        "mtime_ns": 1794636438268437351,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "af8707bbf54abafd46a6f0de52c95851e1514d18fd6d87b79b23198f6ed58ba4",
+          "raw_sha256": "af8707bbf54abafd46a6f0de52c95851e1514d18fd6d87b79b23198f6ed58ba4"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "c62214dd6e9d4591d562447a2f856310b0424e02c5b28df3aac53c7a261616bb",
+        "mtime_ns": 1794636435528068897,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "33a7f0197e3101db9845d035b428bb2a80585c0319d4583cc5187c719bf9d7c2",
+          "raw_sha256": "33a7f0197e3101db9845d035b428bb2a80585c0319d4583cc5187c719bf9d7c2"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "e7e4cf2f9af1c15cea5d374d03269eeeb7e9c983f268f0d37d2e7ab1ab19641d",
+        "mtime_ns": 1794636435368333085,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "479457885c87e50316173a36ebe82925e98d096aa70481f00659374d4bb87e4e",
+          "raw_sha256": "479457885c87e50316173a36ebe82925e98d096aa70481f00659374d4bb87e4e"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "3aa3806245f99b54da1ac47d1f6022b51dee31a14e7dae16b890c33185f24579",
+        "mtime_ns": 1794636437479996830,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d9b20fe3968a7e47944743000e690e57678b8fad63246760bd48fd98a1de4e60",
+          "raw_sha256": "d9b20fe3968a7e47944743000e690e57678b8fad63246760bd48fd98a1de4e60"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "6047c89122a9a525fb90eeadcd6f094ab1cc15af3a86c36f368dbfb93b915d76",
+        "mtime_ns": 1794636437437076694,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "af8707bbf54abafd46a6f0de52c95851e1514d18fd6d87b79b23198f6ed58ba4",
+          "raw_sha256": "af8707bbf54abafd46a6f0de52c95851e1514d18fd6d87b79b23198f6ed58ba4"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "c271b6cc1d4fd17146faf1ea632e35a04be0cfbc5e5be66e7cc5cd9cdc6d682a",
+        "mtime_ns": 1794636435204127549,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "33a7f0197e3101db9845d035b428bb2a80585c0319d4583cc5187c719bf9d7c2",
+          "raw_sha256": "33a7f0197e3101db9845d035b428bb2a80585c0319d4583cc5187c719bf9d7c2"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step1/collective2.pt",
+        "bytes": 1500,
+        "manifest_sha256": "826ab23e21f4b48d889b5c0232d47d54bfba6001c048056215676a7e539a1d2a",
+        "mtime_ns": 1794636434865000590,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "479457885c87e50316173a36ebe82925e98d096aa70481f00659374d4bb87e4e",
+          "raw_sha256": "479457885c87e50316173a36ebe82925e98d096aa70481f00659374d4bb87e4e"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step1/collective2.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 0,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank0/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "152d8cb9ba063e353e2b440b0c2906794e65dccef3e24a74addebc7ff188bf2d",
+        "mtime_ns": 1794636438296336944,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "719d7493f3c5cf52cdee8ec714b592eecd0212f24079429e490267edc3620f10",
+          "raw_sha256": "719d7493f3c5cf52cdee8ec714b592eecd0212f24079429e490267edc3620f10"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+          "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank0/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 1,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank1/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "76b8a4e61b41f96f88c3cc9ee5df527fdc9e0a808113f574681754a62e1e8c7f",
+        "mtime_ns": 1794636438296669289,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "61e590ee571bf04f5c6d4926fba25db466caeaf3ed114e8c5d9f463cd4f1c04f",
+          "raw_sha256": "61e590ee571bf04f5c6d4926fba25db466caeaf3ed114e8c5d9f463cd4f1c04f"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+          "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank1/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank4/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "c62214dd6e9d4591d562447a2f856310b0424e02c5b28df3aac53c7a261616bb",
+        "mtime_ns": 1794636438296804528,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d95cc3ac11b9cfc13b7c8ce619909719b95626af8bb70fd9cf0be5313d559bd1",
+          "raw_sha256": "d95cc3ac11b9cfc13b7c8ce619909719b95626af8bb70fd9cf0be5313d559bd1"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+          "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank4/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 5,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank5/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "e7e4cf2f9af1c15cea5d374d03269eeeb7e9c983f268f0d37d2e7ab1ab19641d",
+        "mtime_ns": 1794636438296819046,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1f43c90ecb56227915c58499029c73f5e3c25761cfd4d9850761c186206971d7",
+          "raw_sha256": "1f43c90ecb56227915c58499029c73f5e3c25761cfd4d9850761c186206971d7"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+          "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank5/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 2,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank2/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "3aa3806245f99b54da1ac47d1f6022b51dee31a14e7dae16b890c33185f24579",
+        "mtime_ns": 1794636437525982462,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "faf328ef21e284eecce393737d1065e484c967656f74c47acd2c0bffa1227fa3",
+          "raw_sha256": "faf328ef21e284eecce393737d1065e484c967656f74c47acd2c0bffa1227fa3"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+          "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank2/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 3,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank3/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "6047c89122a9a525fb90eeadcd6f094ab1cc15af3a86c36f368dbfb93b915d76",
+        "mtime_ns": 1794636437518068845,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a67faf7de99a9da664b767f80f5d8eec215ca09f3863dad686f1c3fae2e1202b",
+          "raw_sha256": "a67faf7de99a9da664b767f80f5d8eec215ca09f3863dad686f1c3fae2e1202b"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+          "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank3/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 6,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank6/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "c271b6cc1d4fd17146faf1ea632e35a04be0cfbc5e5be66e7cc5cd9cdc6d682a",
+        "mtime_ns": 1794636437523289962,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "28ffb9fc3ac76f0aaaf80e86d49b77e21e74a31811ee8e487ff50f933f957a58",
+          "raw_sha256": "28ffb9fc3ac76f0aaaf80e86d49b77e21e74a31811ee8e487ff50f933f957a58"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+          "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank6/step1/collective3.pt",
+        "output_payload_exact": true
+      },
+      {
+        "case": "tensor_parallel",
+        "rank": 7,
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel/rank7/step1/collective3.pt",
+        "bytes": 1500,
+        "manifest_sha256": "826ab23e21f4b48d889b5c0232d47d54bfba6001c048056215676a7e539a1d2a",
+        "mtime_ns": 1794636437525420515,
+        "input_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "93b022f1ea5042a27d125a0e9b019a83897c5ec1a3e9ef575638d2095ecc22d7",
+          "raw_sha256": "93b022f1ea5042a27d125a0e9b019a83897c5ec1a3e9ef575638d2095ecc22d7"
+        },
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+          "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+        },
+        "payload_exact": true,
+        "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/reduced/tensor_parallel/rank7/step1/collective3.pt",
+        "output_payload_exact": true
+      }
+    ],
+    "groups": [
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          0,
+          2
+        ],
+        "op": "SUM",
+        "shape": [
+          41235968
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "65ae0cd3e9717815fc615c66eb049d36f2823952deb0351376a386ab5a660768",
+          "raw_sha256": "65ae0cd3e9717815fc615c66eb049d36f2823952deb0351376a386ab5a660768"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 0,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              0,
+              2
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 2,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              0,
+              2
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          1,
+          3
+        ],
+        "op": "SUM",
+        "shape": [
+          41235968
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0ad0ac3aea77b62502202884dbaac61c77d2f95b526514d194e2fbfac323d8a0",
+          "raw_sha256": "0ad0ac3aea77b62502202884dbaac61c77d2f95b526514d194e2fbfac323d8a0"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              1,
+              3
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 3,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              1,
+              3
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          4,
+          6
+        ],
+        "op": "SUM",
+        "shape": [
+          41236992
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5340db90a7c9d7d7513fbdac35a28e124b4212666f00cda74f1ba7f00ae38906",
+          "raw_sha256": "5340db90a7c9d7d7513fbdac35a28e124b4212666f00cda74f1ba7f00ae38906"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 4,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              4,
+              6
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 6,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              4,
+              6
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 0,
+        "members": [
+          5,
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          41236992
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "1ae8d73e82ad2e4f940ba1eeb7d0fda0192e06ea2f618083ed7bb0359123a49d",
+          "raw_sha256": "1ae8d73e82ad2e4f940ba1eeb7d0fda0192e06ea2f618083ed7bb0359123a49d"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 5,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              5,
+              7
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 7,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              5,
+              7
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          0
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "028c9f7e11bf600c3f7baa60bfdefe164118c09807136f538a99c5a1e0972923",
+          "raw_sha256": "028c9f7e11bf600c3f7baa60bfdefe164118c09807136f538a99c5a1e0972923"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 0,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              0
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          1
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "18ac656eafde0b908374867fefc40a6e5860a2950a08572e01a77e267ea51735",
+          "raw_sha256": "18ac656eafde0b908374867fefc40a6e5860a2950a08572e01a77e267ea51735"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 1,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              1
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          2
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cd7c8fdd413249e20c6d4373da50bd249d0cfd9b0491f9058cdede183bc4c16c",
+          "raw_sha256": "cd7c8fdd413249e20c6d4373da50bd249d0cfd9b0491f9058cdede183bc4c16c"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 2,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              2
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          3
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "14f8c29ae6769334dbc2a7cb73a08432243c01c47447b8c3fe69650e3bc695fe",
+          "raw_sha256": "14f8c29ae6769334dbc2a7cb73a08432243c01c47447b8c3fe69650e3bc695fe"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 3,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              3
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          4
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "7c4350f5fde8d570721df3d4ba7d1ca158a4708d40939e08db6ff3fbff819e31",
+          "raw_sha256": "7c4350f5fde8d570721df3d4ba7d1ca158a4708d40939e08db6ff3fbff819e31"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 4,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              4
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          5
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "eb4025785c433bc7426f956887757020251e6fd209b1d58a1177213762379bf4",
+          "raw_sha256": "eb4025785c433bc7426f956887757020251e6fd209b1d58a1177213762379bf4"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 5,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              5
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          6
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bf7310d778128431604e85aee88390ca2cba529eee5fd44a92e0aa2a10777b5e",
+          "raw_sha256": "bf7310d778128431604e85aee88390ca2cba529eee5fd44a92e0aa2a10777b5e"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              6
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 1,
+        "members": [
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d4e7817f81978ad845a18ee27b839e7b389c724ff74090f8d700adcbaa1940e4",
+          "raw_sha256": "d4e7817f81978ad845a18ee27b839e7b389c724ff74090f8d700adcbaa1940e4"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 7,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              7
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e",
+              "raw_sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264",
+              "raw_sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264",
+              "raw_sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e",
+              "raw_sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+          "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e",
+              "raw_sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264",
+              "raw_sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264",
+              "raw_sha256": "7f5bc87a8b55a1653b5b4538c79c6853d0e08e38440c4d52cf1239757c981264"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e",
+              "raw_sha256": "df22f95663f95a0cde0c67c04f5adfdeef2ec9a72c765e51393c0c87e79b203e"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980",
+              "raw_sha256": "6eb8f441974e6b5115fd2a2beaf1e575a9ff3fe3dd9de3fe0d220464e5c65980"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+          "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d",
+              "raw_sha256": "5da0d8b1f90770e9c4349adbec298fa508c519a0ac75d25f5c32b25028c5a45d"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 0,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+          "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932",
+              "raw_sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932",
+              "raw_sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932",
+              "raw_sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932",
+              "raw_sha256": "ae9ef75ebfe16d5cf3529879be98f3a4ae10a37a6de6b42a2aa89ac849e6b932"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55",
+              "raw_sha256": "a482504934ac39cbe7e5618938e9851ff5d73e21e03985d708d6983104353a55"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          0,
+          2
+        ],
+        "op": "SUM",
+        "shape": [
+          41235968
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "57ba05fc511c0e88c1d27a3cd625fbee2664c38e496bf4c7931d18bf7c47a096",
+          "raw_sha256": "57ba05fc511c0e88c1d27a3cd625fbee2664c38e496bf4c7931d18bf7c47a096"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 0,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              0,
+              2
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 2,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              0,
+              2
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          1,
+          3
+        ],
+        "op": "SUM",
+        "shape": [
+          41235968
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41235968
+          ],
+          "dtype": "torch.float32",
+          "sha256": "dd9d8d534440d93183141fb1c2153b70d07e806701af181c5cb8ff18aa350024",
+          "raw_sha256": "dd9d8d534440d93183141fb1c2153b70d07e806701af181c5cb8ff18aa350024"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 1,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              1,
+              3
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 3,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              1,
+              3
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          4,
+          6
+        ],
+        "op": "SUM",
+        "shape": [
+          41236992
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "973a795a95848e753ef6029debb75f81c1608427dd034362ba10dd6594032091",
+          "raw_sha256": "973a795a95848e753ef6029debb75f81c1608427dd034362ba10dd6594032091"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 4,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              4,
+              6
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 6,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              4,
+              6
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 0,
+        "members": [
+          5,
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          41236992
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            41236992
+          ],
+          "dtype": "torch.float32",
+          "sha256": "01482a1ae60f0b9c8b01b29d1bd1497c4e9518597200bd90f1de4f9e764cc017",
+          "raw_sha256": "01482a1ae60f0b9c8b01b29d1bd1497c4e9518597200bd90f1de4f9e764cc017"
+        },
+        "candidates": [],
+        "two_member_replay": [
+          {
+            "rank": 5,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              5,
+              7
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          },
+          {
+            "rank": 7,
+            "ordinal": 0,
+            "op": "SUM",
+            "members": [
+              5,
+              7
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          0
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "d87c0b99fa2548d64d98397a9bfe9ec6ac4e16d24c7751a109bc7cd0e27f372f",
+          "raw_sha256": "d87c0b99fa2548d64d98397a9bfe9ec6ac4e16d24c7751a109bc7cd0e27f372f"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 0,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              0
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          1
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0fd318e7ff75a454c77aefd335256aefdb2b1b4be3f0f35d165bacf943c2f6bc",
+          "raw_sha256": "0fd318e7ff75a454c77aefd335256aefdb2b1b4be3f0f35d165bacf943c2f6bc"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 1,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              1
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          2
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "38caf24140b0b010e9422547c9eb8324eff4946c61214a930e44a5b16e50cf7e",
+          "raw_sha256": "38caf24140b0b010e9422547c9eb8324eff4946c61214a930e44a5b16e50cf7e"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 2,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              2
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          3
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0c170aadc632e97957192888bed4bba52492e5e2aaf1ebe8d38cd5a1119c393a",
+          "raw_sha256": "0c170aadc632e97957192888bed4bba52492e5e2aaf1ebe8d38cd5a1119c393a"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 3,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              3
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          4
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c70a252affcf04fb042a30e2da079613b5118b327afcd0bf98e0056b76383068",
+          "raw_sha256": "c70a252affcf04fb042a30e2da079613b5118b327afcd0bf98e0056b76383068"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 4,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              4
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          5
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "49257d681c2b49389f7ceb9a5ba9ac908712874e170362f30f5f7a09a2e14592",
+          "raw_sha256": "49257d681c2b49389f7ceb9a5ba9ac908712874e170362f30f5f7a09a2e14592"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 5,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              5
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          6
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0bb89a2b6f6f2a91bec959ffd5dbf458a27b3077b8241e15b599c04fff200c7d",
+          "raw_sha256": "0bb89a2b6f6f2a91bec959ffd5dbf458a27b3077b8241e15b599c04fff200c7d"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 6,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              6
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 1,
+        "members": [
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          75497472
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            75497472
+          ],
+          "dtype": "torch.float32",
+          "sha256": "bc5a39c95859de77afce4633155f2f52febbf5a02f7dcb12b31b93c7ae865816",
+          "raw_sha256": "bc5a39c95859de77afce4633155f2f52febbf5a02f7dcb12b31b93c7ae865816"
+        },
+        "candidates": [],
+        "singleton_replay": [
+          {
+            "rank": 7,
+            "ordinal": 1,
+            "op": "SUM",
+            "members": [
+              7
+            ],
+            "local_input_exact": true,
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd",
+              "raw_sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd",
+              "raw_sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd",
+              "raw_sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "d9688e52bd2cb6e9ece0a48151fac9734f7a5723b4c3cafd137f062e132ddef4",
+              "raw_sha256": "d9688e52bd2cb6e9ece0a48151fac9734f7a5723b4c3cafd137f062e132ddef4"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 2,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+          "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd",
+              "raw_sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd",
+              "raw_sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd",
+              "raw_sha256": "aad7d8cd5ba85cfb41abdb3b28105bc107cfdc9c3aa8e1e24e571cbdb2ca73bd"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "d9688e52bd2cb6e9ece0a48151fac9734f7a5723b4c3cafd137f062e132ddef4",
+              "raw_sha256": "d9688e52bd2cb6e9ece0a48151fac9734f7a5723b4c3cafd137f062e132ddef4"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205",
+              "raw_sha256": "c68886b57d3ce91f1a6d01c4771fd738ea7a89dda986f5051574a18ee452f205"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+          "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99",
+              "raw_sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99",
+              "raw_sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99",
+              "raw_sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99",
+              "raw_sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99",
+              "raw_sha256": "db6a7204da86c3732048535abe655f6248bb61901af3b427a3c000d3bd093c99"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72",
+              "raw_sha256": "320d62a7e646a238c3c0fc6738262e7cc8f15d41d79b2561a65e616fded41c72"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      },
+      {
+        "case": "tensor_parallel",
+        "step": 1,
+        "ordinal": 3,
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "op": "SUM",
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "output_identity": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+          "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+        },
+        "candidates": [
+          {
+            "tree": "(((0+1)+2)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+1)+3)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+2)+1)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "f085de659eb03ef8c6acb55586d9eefa86517de7219ba8998a2af0743653bd04",
+              "raw_sha256": "f085de659eb03ef8c6acb55586d9eefa86517de7219ba8998a2af0743653bd04"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((0+2)+3)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+1)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((0+3)+2)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+2)+0)+3)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "f085de659eb03ef8c6acb55586d9eefa86517de7219ba8998a2af0743653bd04",
+              "raw_sha256": "f085de659eb03ef8c6acb55586d9eefa86517de7219ba8998a2af0743653bd04"
+            },
+            "output_exact": false
+          },
+          {
+            "tree": "(((1+2)+3)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+0)+2)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((1+3)+2)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+0)+1)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "(((2+3)+1)+0)",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+1)+(2+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+2)+(1+3))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          },
+          {
+            "tree": "((0+3)+(1+2))",
+            "identity": {
+              "shape": [
+                1
+              ],
+              "dtype": "torch.float32",
+              "sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675",
+              "raw_sha256": "4466a0e20b2ad338b29bc2661b48be7b4e0443ac12eca9122874316b94460675"
+            },
+            "output_exact": true
+          }
+        ],
+        "exact_reconstruction": true
+      }
+    ],
+    "output_payload_count": 64,
+    "payload_count": 64,
+    "bytes": 7471068928,
+    "group_count": 32,
+    "two_member_groups_exact": true,
+    "four_member_groups_exact": true,
+    "execution_completed": true,
+    "finished_at": "2026-11-14T07:39:37.453305+00:00"
+  },
+  "native_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+  "native_work_sha256": "790d97f034ae3af65e77827cfdc002ae7051daae60cf50a1d3419f3fb1a08ae2",
+  "source_sha256": {
+    "qualify_qwen_optimizer_inputs.py": "47975f87336c501edcefb0a80cabd7ca6a5e69568464cd9bd78789f4f8639051",
+    "inspect_qwen_reduction_inputs.py": "b393836fab069780abcd765b79947668c12fd09c57315d292d9fc328b041622f",
+    "dense_reduction_replay.py": "3a5a51f34c0a81ad5f189c4c1dca217f3c3861dd6b412417a70172ee6ac4d9b2"
+  }
+}

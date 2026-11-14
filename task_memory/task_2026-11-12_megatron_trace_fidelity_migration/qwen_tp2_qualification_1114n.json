@@ -1,0 +1,58 @@
+{
+  "started_at": "2026-11-14T07:33:50.228151+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "scope": "Actual native TP2 input qualification and rank0 fake command preparation; no GPU or timing claim.",
+  "native_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+  "native_work_sha256": "790d97f034ae3af65e77827cfdc002ae7051daae60cf50a1d3419f3fb1a08ae2",
+  "commands": [
+    {
+      "name": "parallel",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_parallel_inputs.py",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/parallel_ready.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "pipeline",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/pipeline",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/pipeline_ready.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "optimizer",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_optimizer_inputs.py",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/optimizer_ready.json",
+        "--threads",
+        "8"
+      ],
+      "returncode": 1
+    }
+  ],
+  "execution_completed": false,
+  "passed": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "Native TP2 input qualification failed: optimizer"
+  }
+}
