@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified all TP2 window2 comparisons/source release; all three complete input windows are ready. |
 | 2026-11-15 | Verified all TP2 window1 input comparisons, fixed scalar trees, commands and independent19-source release. |
 | 2026-11-15 | Submitted the two remaining expert windows after verified GPU release; prepared the three TP2 windows without allocating GPUs. |
 | 2026-11-15 | Recorded complete TP2window0 qualification, four cloud report identities and independent19source release. |
@@ -106,3 +107,17 @@ timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/
 Both commands exit0. The independent cloud read limits address space to30GiB and checks existing published results without rereading/reconstructing operand tensors. Pipeline960, parallel119640/119640 exact comparisons across120 unique rank-steps, optimizer480 and8/8 published commands all PASS. Parallel operation counts are2520 all_reduce,41760 all_gather,29280 reduce_scatter,46080 all_to_all. Both MP groups[0,1,4,5] and[2,3,6,7] use a fixed exact tree `(((1+2)+3)+0)` for all15steps. This establishes arithmetic equality for captured inputs; physical NCCL identification and timing remain unqualified.
 
 All four report hashes match the CPU publication. Full28,980,379-byte parallel report remains `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_ready_1115k/parallel_ready.json`. Selected identity is `qwen_tp2_window1_identity_1115ai.json`; independent terminal/source evidence is `ended_owner_verification_1115ai_window1.json`. Only the window1 reader is released; TP2window2 optimizer is still active. Current TP2 work/state and all5%/10% timing acceptance remain pending.
+
+
+## Complete TP2 window2 readiness
+
+Owner33982 returned0. Native work SHA256 is `ed0fe33871b80c343629361458f1d85c03b78144cc230c0441418a856932787a`. Unchanged CPU entry/worker Python3.9.18 complete all three qualifiers and8rank/15step command publication.
+
+```bash
+timeout 60s ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng python3 - 2 < /data/ycfeng/tmp/megatron-qwen-tp2-identity-1115ai.py > /data/ycfeng/tmp/megatron-qwen-tp2-window2-identity-1115ai.json
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-tp2-terminal-1115ai.py 2
+```
+
+Both independent commands exit0. Pipeline960, parallel119640/119640 exact comparisons across120 rank-steps, optimizer480 and8/8 commands all PASS. Counts are2520 all_reduce,41760 all_gather,29280 reduce_scatter and46080 all_to_all. Both MP groups' fixed `(((1+2)+3)+0)` tree is exact across15steps. All four cloud hashes match. Actual job/replica Succeeded/containerexit0/restart0, pinnedimage/localNFS/creator and19unchanged sources pass; only this reader is released. Full reports remain `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/`. Local selected evidence: `qwen_tp2_window2_identity_1115ai.json`, `ended_owner_verification_1115ai_window2.json`.
+
+All three windows now pass input qualification:2880 pipeline tensors,358920 parallel comparisons and1440 optimizer payloads. Current GPU work/state remains separate, recorded in `test_report_2026-11-15_qwen_tp2_full_fake_state.md`. No formal5%/10% timing or physical NCCL identification is claimed from CPU arithmetic.

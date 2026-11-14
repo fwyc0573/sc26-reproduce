@@ -1,0 +1,93 @@
+{
+  "scope": "Independent complete TP2 report and command identities/counts; no current fake work/state or timing acceptance.",
+  "repetition": 2,
+  "native_work_sha256": "ed0fe33871b80c343629361458f1d85c03b78144cc230c0441418a856932787a",
+  "identities": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/pipeline_ready.json": {
+      "sha256": "e87752ed87b5dd5c36abffe4b557eebec9d548cf7e940a8679c7819033a47c71",
+      "bytes": 566903
+    },
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/parallel_ready.json": {
+      "sha256": "694d82e13f89003367141b2f4fbccc127d044e97989ba526505bb266e231d1fd",
+      "bytes": 28980379
+    },
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/optimizer_ready.json": {
+      "sha256": "4dcd5f106d46ac0a3e089de18901881539f5b56848826cd8d12600be64dbd94a",
+      "bytes": 1322537
+    },
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/fake_commands.json": {
+      "sha256": "e28f8692dacdd1bccab46ef90d6fdc3760650deb090e193e7e6d93282afd6ba6",
+      "bytes": 39799
+    }
+  },
+  "pipeline_tensors": 960,
+  "parallel_collectives": 119640,
+  "operation_counts": {
+    "all_reduce": 2520,
+    "all_gather": 41760,
+    "reduce_scatter": 29280,
+    "all_to_all": 46080
+  },
+  "optimizer_payloads": 480,
+  "rank_steps": 120,
+  "commands": 8,
+  "steps": 15,
+  "passed": true,
+  "execution_completed": true,
+  "scalar_groups": [
+    {
+      "members": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "tree": "(((1+2)+3)+0)",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "all_fixed_tree_exact": true
+    },
+    {
+      "members": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "tree": "(((1+2)+3)+0)",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "all_fixed_tree_exact": true
+    }
+  ]
+}

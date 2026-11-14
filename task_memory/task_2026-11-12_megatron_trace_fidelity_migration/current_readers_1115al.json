@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-11-14T17:35:40.517754+00:00",
+  "scope": "Read-only current job/source inspection; no job control or source release.",
+  "readers": [
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_original_simulation_submission_1114dy.json",
+      "name": "exp-1114-192446-136320",
+      "uid": "97a4f339-7b88-42e6-bb12-32c772c604d1",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "gpu": 0,
+      "source_hash_count": 443,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [],
+      "freeze_released": false
+    },
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_full_fake_submission_1115ag.json",
+      "name": "exp-1115-013520-877131",
+      "uid": "854b2240-cb01-46b3-b4e6-e28195c6b132",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "gpu": 8,
+      "source_hash_count": 291,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [],
+      "freeze_released": false
+    }
+  ]
+}

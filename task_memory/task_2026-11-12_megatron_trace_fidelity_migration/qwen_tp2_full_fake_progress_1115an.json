@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-11-14T17:37:45.532168+00:00",
+  "windows": [
+    {
+      "repetition": 0,
+      "started": true,
+      "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-b902f197-2ccd-701a-4f1a-d581be75529d)\nGPU 1: NVIDIA H800 (UUID: GPU-a48cb960-0402-a650-0a49-49208438c615)\nGPU 2: NVIDIA H800 (UUID: GPU-603bdf0d-2490-e511-d8a6-2d971ece0b17)\nGPU 3: NVIDIA H800 (UUID: GPU-e1a2a9a6-9444-47b1-8b07-acbf25f06cc4)\nGPU 4: NVIDIA H800 (UUID: GPU-5e74348c-17b5-acd3-5a4e-c58dfdae6055)\nGPU 5: NVIDIA H800 (UUID: GPU-84cded78-b702-2c6c-2f82-c0a2e2b599f5)\nGPU 6: NVIDIA H800 (UUID: GPU-417c2980-3396-120e-d41d-3da1f9c7ef59)\nGPU 7: NVIDIA H800 (UUID: GPU-d6f3bd0d-5818-801a-cd3a-34989ed656f9)\n",
+      "completed_ranks": 0,
+      "execution_completed": false,
+      "logs": [
+        {
+          "rank": 0,
+          "bytes": 34350,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:0, finish optimizer.step profile iter 1/15 ...",
+            "rank:0, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 1,
+          "bytes": 34350,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:1, finish optimizer.step profile iter 1/15 ...",
+            "rank:1, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 2,
+          "bytes": 34356,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:2, finish optimizer.step profile iter 1/15 ...",
+            "rank:2, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 3,
+          "bytes": 34356,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:3, finish optimizer.step profile iter 1/15 ...",
+            "rank:3, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 4,
+          "bytes": 34432,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:4, finish optimizer.step profile iter 1/15 ...",
+            "rank:4, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 5,
+          "bytes": 34432,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:5, finish optimizer.step profile iter 1/15 ...",
+            "rank:5, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 6,
+          "bytes": 34438,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:6, finish optimizer.step profile iter 1/15 ...",
+            "rank:6, finish optimizer.step profile iter 2/15 ..."
+          ]
+        },
+        {
+          "rank": 7,
+          "bytes": 34438,
+          "last_step": null,
+          "tail": [
+            "  return self.fget.__get__(instance, owner)()",
+            "rank:7, finish optimizer.step profile iter 1/15 ...",
+            "rank:7, finish optimizer.step profile iter 2/15 ..."
+          ]
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "started": false
+    },
+    {
+      "repetition": 2,
+      "started": false
+    }
+  ]
+}
