@@ -1,0 +1,27 @@
+# Dense Same-CMD Diagnostic Readiness
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-15 | Recorded actual company CPU command/input qualification, source release and one-GPU sequential preparation. |
+
+The retained Dense raw-forward comparison fails its5% bound: rank3/repetition0 group median64.495ms fake vs69.440ms native, absolute4.945ms,7.121255760%. The separate default simulator failure is repetition1/sample5,357.310ms predicted vs309.120606631ms actual,48.189393369ms/15.589188276%. These raw/event and step results remain separate from GPU-active compute. The exact first-forward spike has no simultaneous activity in that original capture.
+
+`tests/integration/megatron_fidelity/run_dense_cmd_diagnostics.py` supplies that missing capability using the already qualified formal command plan and existing strict reduction/conservation checks. Rank2andrank3 each retain off/on/nvtx/on_nvtx for three repetitions of5warmup+10measured steps. Nsight uses existingcuda/nvtx observation plus its installedprocess-tree CPU scheduling option. One physical H800 executes both logical ranks sequentially. No timer/arithmetic/schema/tolerance or ordinary launch-gap deduction changes. This is a focused diagnosis and cannot establish full all-rank formal acceptance.
+
+```bash
+python3 tests/integration/megatron_fidelity/run_dense_cmd_diagnostics.py --prepared-report task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_subop_formal_prepared_1114dq.json --rank 2 --cloud-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2 --scratch-directory /workspace/tmp/dense_cmd_diagnostic_1115as/rank2 --local-report /data/ycfeng/tmp/megatron-dense-cmd-diagnostic-rank2-1115as.json --dry-run
+bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-dense-cmd-launch-1115as.py cpu
+timeout 60s ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng python3 - < /data/ycfeng/tmp/megatron-dense-cmd-cpu-identity-1115aw.py
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-dense-cmd-cpu-terminal-1115aw.py
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-dense-cmd-launch-1115as.py gpu --dry-run
+```
+
+Local launcher Python3.10.6/brainpp2.8.6; workerPython3.9.18/Torch2.1.2, qualified company image digestb7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4. Actual CPUjobexp-1115-015852-142502 requested0GPU/8CPU/32000Mi/codesign. Expected24actual argument parses and cheap immutable input checks. ActualPASS:24parses,60manifest hashes,240collective payload sizes,240pipeline sizes/links and2published initial-weight identities. Installed Nsight help verifiesprocess-tree support. No GPU was allocated for preparation.
+
+Owner36818consumedexit0. Independent cloud reportSHA equals localbusiness; personalAPI verifiesSucceeded/container0/restart0/image/localNFS/creator, different node from current TP2, and363unchanged source hashes. CPU reader released. Evidence: `dense_cmd_cpu_1115as.json`, `dense_cmd_cpu_identity_1115aw.json`, `dense_cmd_cpu_terminal_1115aw.json`, `dense_cmd_cpu_submission_1115as.json`. Supplemental unchanged imported analyzer Git identities: `dense_cmd_import_identity_1115ax.json`. No new persistent synthetic tests were added.
+
+GPU SDKdry-run expects1GPU/32CPU/256000Mi, one replica, sequential ranks2/3. CPU-qualified child argv remains identical; only physical execution order changed after source release. Actual GPU measurement is pending and requires independently completed TP2/state/source/container release, already verified in1115au. Its full outputs will stay at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/`; worker-local scratch holds temporary caches.
+
+Before measurement, distinguish three falsifiable causes: event/record initialization predicts a first-command event gap without proportional active-work growth; extra host/replay wait predicts a corresponding CPU/scheduling or explicit replay gap; GPU execution/contention predicts longer active execution or foreign activity. The new captured CMD must supply the evidence. No historical sample is removed or replaced and no pure-compute, overlap, migration, B/A or completion PASS is claimed.

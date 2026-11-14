@@ -1,0 +1,10 @@
+{
+  "scope": "Supplement next GPU source manifest with unchanged imported analyzers; no runtime or measurement change.",
+  "cpu_source_commit": "f8b55a39643887f6f2f61b2d5a5e92e861d3cf39",
+  "files": {
+    "analyze_nsys_launches.py": "6a27d455c15d175755c7f0f7f19ca7bf55f0a050a52b5417642d9fa515cf46cd",
+    "build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a"
+  },
+  "matches_cpu_source_commit": true,
+  "cpu_reader_released_before_launcher_edit": true
+}

@@ -1,0 +1,1 @@
+{"passed": true, "business_sha256": "252ec7cf40648df7050412c1116e4f769eeb3a5a85b696db9f9e07d8534748e3", "parsed_commands": 24, "input_structure_checks": {"manifests": 60, "collective_sizes": 240, "pipeline_sizes": 240, "initial_weight_checks": 2}}

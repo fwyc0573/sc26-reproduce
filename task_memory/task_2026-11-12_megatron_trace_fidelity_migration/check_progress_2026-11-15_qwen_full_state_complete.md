@@ -24,7 +24,7 @@
 | D1 工具打磨 | CLEAR | 精确stop/443hash释放解除timing源码阻塞；未泛化工具。 |
 | D2 细节反复重试 | CLEAR | 当前窗口无GPU重跑；一次只读输出名冲突仅修正输出路径。 |
 | D3 支线问题修补 | CLEAR | Stop和cleanup均为用户明确要求。 |
-| D4 可并行任务停滞 | CLEAR | 窗口前段TP2占8GPU，DenseCPU准备并行完成；释放后可立即提交Dense2GPU。 |
+| D4 可并行任务停滞 | CLEAR | 窗口前段TP2占8GPU，DenseCPU准备并行完成；释放后可立即提交Dense1GPU。 |
 | D5 超范围镀金 | CLEAR | 未增加core/schema/criteria。 |
 | D6 分析空转 | CLEAR | TP2三窗口实际通过，291sources/GPU释放；DenseCPU准备通过。 |
 | D7 路线违背 | CLEAR | 固定target、B≤8、coarseops、strict equality和阈值均保持。 |
@@ -42,7 +42,7 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. Dense同CMD测量：CPU24commands已独立通过；提交2H800 rank2/rank3四种control modes → 完成标志：所有3×5/10窗口strict work、activity和终态身份通过。
+1. Dense同CMD测量：CPU24commands已独立通过；提交1H800 sequential rank2/rank3四种control modes → 完成标志：所有3×5/10窗口strict work、activity和终态身份通过。
 2. 用同一CMD的event/active/span和CPU scheduling证据解释误差；保持全部失败样本和独立step reference。
 3. 完成coarsecompute/default/overlap后进入固定target port与B；A和最终archive保持未完成。
 

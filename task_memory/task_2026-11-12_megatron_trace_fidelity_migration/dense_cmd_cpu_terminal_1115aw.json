@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-11-14T18:03:36.852779+00:00",
+  "scope": "Independent CPU readiness/terminal/source release, no GPU measurement result.",
+  "name": "exp-1115-015852-142502",
+  "uid": "140b2398-59e7-48b0-911c-71e59de31d70",
+  "creator": "i-fengyicheng",
+  "phase": "Succeeded",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "replicas": [
+    {
+      "name": "exp-1115-015852-142502-cfcd2084",
+      "phase": "Succeeded",
+      "node": "gpu-h800-0108.host.platform.shaipower.com",
+      "containers": [
+        {
+          "exit_code": 0,
+          "restart_count": 0,
+          "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "finished_at": "2026-11-14T18:02:27Z"
+        }
+      ]
+    }
+  ],
+  "owner_session": 36818,
+  "owner_exit_code": 0,
+  "business_sha256": "252ec7cf40648df7050412c1116e4f769eeb3a5a85b696db9f9e07d8534748e3",
+  "source_hash_count": 363,
+  "hash_mismatches": [],
+  "source_freeze_released": true,
+  "parsed_commands": 24
+}

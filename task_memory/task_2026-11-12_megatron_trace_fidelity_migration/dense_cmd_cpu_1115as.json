@@ -1,0 +1,163 @@
+{
+  "scope": "CPU readiness for exact Dense rank2/rank3 observation controls; no GPU timing result.",
+  "execution_completed": true,
+  "passed": true,
+  "observed_at": "2026-11-14T18:02:26.007293+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "parsed_commands": [
+    {
+      "rank": 2,
+      "mode": "off",
+      "repetition": 0,
+      "tag": "repetition0_rank2_off"
+    },
+    {
+      "rank": 2,
+      "mode": "on",
+      "repetition": 0,
+      "tag": "repetition0_rank2_on"
+    },
+    {
+      "rank": 2,
+      "mode": "nvtx",
+      "repetition": 0,
+      "tag": "repetition0_rank2_nvtx"
+    },
+    {
+      "rank": 2,
+      "mode": "on_nvtx",
+      "repetition": 0,
+      "tag": "repetition0_rank2_on_nvtx"
+    },
+    {
+      "rank": 2,
+      "mode": "off",
+      "repetition": 1,
+      "tag": "repetition1_rank2_off"
+    },
+    {
+      "rank": 2,
+      "mode": "on",
+      "repetition": 1,
+      "tag": "repetition1_rank2_on"
+    },
+    {
+      "rank": 2,
+      "mode": "nvtx",
+      "repetition": 1,
+      "tag": "repetition1_rank2_nvtx"
+    },
+    {
+      "rank": 2,
+      "mode": "on_nvtx",
+      "repetition": 1,
+      "tag": "repetition1_rank2_on_nvtx"
+    },
+    {
+      "rank": 2,
+      "mode": "off",
+      "repetition": 2,
+      "tag": "repetition2_rank2_off"
+    },
+    {
+      "rank": 2,
+      "mode": "on",
+      "repetition": 2,
+      "tag": "repetition2_rank2_on"
+    },
+    {
+      "rank": 2,
+      "mode": "nvtx",
+      "repetition": 2,
+      "tag": "repetition2_rank2_nvtx"
+    },
+    {
+      "rank": 2,
+      "mode": "on_nvtx",
+      "repetition": 2,
+      "tag": "repetition2_rank2_on_nvtx"
+    },
+    {
+      "rank": 3,
+      "mode": "off",
+      "repetition": 0,
+      "tag": "repetition0_rank3_off"
+    },
+    {
+      "rank": 3,
+      "mode": "on",
+      "repetition": 0,
+      "tag": "repetition0_rank3_on"
+    },
+    {
+      "rank": 3,
+      "mode": "nvtx",
+      "repetition": 0,
+      "tag": "repetition0_rank3_nvtx"
+    },
+    {
+      "rank": 3,
+      "mode": "on_nvtx",
+      "repetition": 0,
+      "tag": "repetition0_rank3_on_nvtx"
+    },
+    {
+      "rank": 3,
+      "mode": "off",
+      "repetition": 1,
+      "tag": "repetition1_rank3_off"
+    },
+    {
+      "rank": 3,
+      "mode": "on",
+      "repetition": 1,
+      "tag": "repetition1_rank3_on"
+    },
+    {
+      "rank": 3,
+      "mode": "nvtx",
+      "repetition": 1,
+      "tag": "repetition1_rank3_nvtx"
+    },
+    {
+      "rank": 3,
+      "mode": "on_nvtx",
+      "repetition": 1,
+      "tag": "repetition1_rank3_on_nvtx"
+    },
+    {
+      "rank": 3,
+      "mode": "off",
+      "repetition": 2,
+      "tag": "repetition2_rank3_off"
+    },
+    {
+      "rank": 3,
+      "mode": "on",
+      "repetition": 2,
+      "tag": "repetition2_rank3_on"
+    },
+    {
+      "rank": 3,
+      "mode": "nvtx",
+      "repetition": 2,
+      "tag": "repetition2_rank3_nvtx"
+    },
+    {
+      "rank": 3,
+      "mode": "on_nvtx",
+      "repetition": 2,
+      "tag": "repetition2_rank3_on_nvtx"
+    }
+  ],
+  "input_structure_checks": {
+    "manifests": 60,
+    "collective_sizes": 240,
+    "pipeline_sizes": 240,
+    "initial_weight_checks": 2
+  },
+  "nsys_process_tree_supported": true,
+  "nsys_help_sha256": "8f14218a6d6f655155c71f6ced9a355455dec9001745dd79270c4e3a2ca7621e",
+  "prepared_sha256": "9a3afa5d5401cd56dba19a41f0791211cdf186d66f66eca17d3cf91640162851"
+}
