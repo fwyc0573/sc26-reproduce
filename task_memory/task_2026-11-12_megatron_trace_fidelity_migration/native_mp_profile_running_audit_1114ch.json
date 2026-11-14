@@ -1,0 +1,75 @@
+{
+  "observed_at": "2026-11-14T09:50:35.306925+00:00",
+  "task_gpu_commitment": 1,
+  "ceiling": 8,
+  "source_freezes_released": false,
+  "jobs": [
+    {
+      "name": "exp-1114-174909-370653",
+      "creator": "i-fengyicheng",
+      "uid": "3a269465-a4d4-4a51-aa5a-c252a35c1e29",
+      "phase": "Starting",
+      "receipt": "native_mp_profile_analysis_submission_1114cf.json",
+      "mount": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "gpu": 0,
+      "cpu": 8,
+      "mem_gb": 32,
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "affinity": {
+        "nodeAffinity": {
+          "requiredDuringSchedulingIgnoredDuringExecution": {
+            "nodeSelectorTerms": [
+              {
+                "matchFields": [
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0162.host.platform.shaipower.com"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "preferredDuringSchedulingIgnoredDuringExecution": [
+            {
+              "weight": 100,
+              "preference": {
+                "matchExpressions": [
+                  {
+                    "key": "MachineType",
+                    "operator": "NotIn",
+                    "values": [
+                      "GPU"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "source_hash_count": 94,
+      "source_mismatches": [],
+      "replicas": [
+        {
+          "name": "exp-1114-174909-370653-cfcd2084",
+          "phase": "Starting",
+          "node": "gpu-h800-0180.host.platform.shaipower.com",
+          "containers": [
+            {
+              "state": {
+                "waiting": {
+                  "reason": "ContainerCreating"
+                }
+              },
+              "restartCount": 0,
+              "imageID": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

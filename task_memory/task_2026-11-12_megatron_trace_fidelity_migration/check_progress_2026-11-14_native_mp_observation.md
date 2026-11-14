@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | P1 | PASS | baseline、source identity 和 worktrees 已保留。 |
 | P2 | PASS | target、B≤8H800、5/10/3 和5%/10%固定。 |
-| P3 | TODO | native CMD/Nsight完整120samples；导出/activity与fake比较待完成。 |
+| P3 | TODO | native CMD/Nsight和CPU attribution完整120samples；scalar等待与全fake比较待完成。 |
 | P4 | TODO | Qwen全部TP2ranks两step state exact；default/formal仍待完成。 |
 | P5a | PASS | pinned target兼容性与runtime证据保留。 |
 | P5b | TODO | 旧版必要验证后实际迁移。 |
@@ -23,7 +23,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** d8ecfea至1114cd/ce消费｜**当前前沿：** P3/P4。
+**检测窗口：** d8ecfea至1114cf/cg/cl消费｜**当前前沿：** P3/P4。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -32,7 +32,7 @@
 | D3 支线问题修补 | CLEAR | 当前profile用于Densebackward/MP等待RCA。 |
 | D4 可并行任务停滞 | CLEAR | fake1GPU与native4GPU隔离节点运行；导出修正在独立worktree保留freeze。 |
 | D5 超范围镀金 | CLEAR | 支持runner已采用的mode，不扩展model/schema或验收。 |
-| D6 分析空转 | CLEAR | 120samples/240scalars/180norms/345hashes形成可消费产物。 |
+| D6 分析空转 | CLEAR | 120samples/零unknown归属和94hashes释放；当前新分析检验scalar同步中的prequeuedcompute。 |
 | D7 路线违背 | CLEAR | coarse ops、strict equality、全样本、fixedtarget、B-before-A保留。 |
 
 **文档检查：** S1–S6均未发现明显缺陷；当前frontier已按实际作业状态更新。
@@ -44,7 +44,7 @@
 **需停止的偏离行为：无**
 
 **接下去的路线：**
-1. P3：CPU导出三份nativeprofile，复用现有launch分析 → 完成标志：120measuredsamples完整归属，unknown与perturbation显式报告。
+1. P3：用已导出的三份profile检验scalar同步 → 完成标志：240scalar边界/queuedcompute/comm activity逐样本报告。
 2. 并行P3/P4：消费原fake12commands → 完成标志：120measuredsamples/strict work/MPmetadata及owner/source释放完整；随后coarse/activity与step比较。
 3. 旧版必要default/formal/overlap → fixedtarget迁移/B → A → finalskill/archive/consolidation。
 
