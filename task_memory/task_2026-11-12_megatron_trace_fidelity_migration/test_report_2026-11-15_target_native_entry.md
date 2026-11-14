@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Native Dense completes60rank-steps/480measured coarse operations; independent GPU/source release passes after softmax repair. |
 | 2026-11-15 | Verified the same-image native Triton link cause/fix and prepared the unchanged four-H800 training successor. |
 | 2026-11-15 | Recorded actual four-H800 native arithmetic PASS, training initialization FAIL, independent source release and zero-GPU link diagnosis. |
 | 2026-11-15 | Added exact full-size fusion constructor identity and four-H800 serialized submission checks. |
@@ -76,3 +77,21 @@ Both subprocesses use Python3.12.13/Torch2.11.0+cu130/Triton3.6.0, `/usr/bin/gcc
 The existing `tests/integration/megatron_fidelity/target_runtime_probe.py` now exposes the same native driver-import check. The actual Dense worker reuses it. Local directCPUinvocation with configuredcompatibilitypath andexistingCPUcache returns `native_extension_import_passed=True`; noGPUbootstrap, dataset orfusionconstructor rerun. This check closes a demonstrated omission in runtime qualification ratherthan adding another kernel substitute.
 
 Prepared successor `megatron-target-dense-launch-1115cv.py` retains4H800/32CPU/256000Mi/one replica/node0195exclusion and the same native Densearguments/model/timer. It binds the verifiedTritonpath and putsTriton/Inductorcaches inworker-localtmp. Launcher/workerAST andchangedSDKserializationpass. CPUprerequisite/source release passed beforeGPUsubmission. Native GPUsteps,coarserecords and matchedfake/formal/communication acceptance remain pending.
+
+
+## Actual target Dense qualification1115ei — PASS for complete native work
+
+Exact launch: `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-dense-launch-1115ei.py`. Job `exp-1115-040441-059169` uses4H800/32CPU/256000Mi/one replica/codesign, company image and current-machine NFS `100.96.128.195:/data/ycfeng:/data/ycfeng`. It runs onH800node0535, excluding live Dense0195. Runtime is Python3.12.13/Torch2.11.0+cu130/TE2.20.2/Triton3.6.0, unchanged native target685fb8b and Apex575968bc. CPU prerequisites were completed before submission; no worker package installation or repeated bootstrap/input qualification was added.
+
+Expected:5warmup+10measured steps on each of4ranks,4F/4B/1successful optimizer/finite grad norm each step, correct10first-stage or14last-stage coarse operations per measured step, independent actual business/source/terminal confirmation. Actual: native launch return0, owner45416 exit0, platform/replicaSucceeded, containerexit0/restart0;60complete rank-steps,40measured rank-steps,480measured coarse operations. All measured durations are finite/nonnegative and last-stage loss counts are4 per step. Independent cloud verifier1115er reads all four original rank reports, matches their business SHA bindings and recomputes the distributed step maxima before the median. Business SHA is `c896261484a27b93583308ac1834dcbb53df6f0ce5bad7e872f6a7f6cf8b0038` and matches the local selected business. Independent personal read86547/1115eq confirms creator/image/NFS/admitted node exclusion/all1815unchanged source identities/terminal containers; the receipt then releases only this reader. The initialStarting device-plugin wait for spot GPUs resolved without another submission.
+
+| Rank | Complete/measured steps | Measured coarse ops | F elapsed median(ms) | B elapsed median(ms) | Finalization elapsed median(ms) | Root optimizer elapsed median(ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 15/10 | 100 | 95.265 | 69.840 | 50.210 | 82.825 |
+| 1 | 15/10 | 100 | 90.025 | 68.015 | 50.405 | 82.885 |
+| 2 | 15/10 | 140 | 93.595 | 69.285 | 67.595 | 82.780 |
+| 3 | 15/10 | 140 | 96.225 | 69.420 | 67.910 | 82.800 |
+
+Last-stage loss elapsed medians are0.885/0.895ms forranks2/3. These are individual medians, not additive median totals. CMD-on distributed step median is351.03607550263405ms. There is no matched fake prediction for this current target qualification, so absolute/relative simulation errors are not yet available. Finalization includes native communication, and optimizer communication has not been attributed. This single repetition establishes complete native work and valid coarse records; it does not establish pure-compute, unperturbed-step, formal5%/10%, migrated fake/state or complete B/A acceptance.
+
+Selected evidence: `target_dense_native_submission_1115ei.json`, `target_dense_native_business_1115ei.json`, `target_dense_native_identity_1115el.json`, `target_dense_native_identity_1115eq.json`, `target_dense_native_verification_1115er.json`. Canonical raw logs and rank JSON/text remain `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_1115ei/`. No large trace/operand file is copied to the local host.

@@ -1,0 +1,196 @@
+{
+  "execution_completed": true,
+  "passed": false,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "command": [
+    "tests/integration/megatron_fidelity/probe_target_coalesced_reductions.py",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--temporary-directory",
+    "/data/ycfeng/tmp/megatron-target-coalesced-red-1115eo",
+    "--output",
+    "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_coalesced_reduction_red_1115eo.json"
+  ],
+  "observations": [
+    {
+      "rank": 0,
+      "records": 2,
+      "queued_counts": [
+        1,
+        2
+      ],
+      "before": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+          "raw_sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "986c627ee6ef1bcc3d746256a7045624ceeb44c4ed557ca055b2d43933de3489",
+          "raw_sha256": "986c627ee6ef1bcc3d746256a7045624ceeb44c4ed557ca055b2d43933de3489"
+        }
+      ],
+      "inside_native_context": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+          "raw_sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "986c627ee6ef1bcc3d746256a7045624ceeb44c4ed557ca055b2d43933de3489",
+          "raw_sha256": "986c627ee6ef1bcc3d746256a7045624ceeb44c4ed557ca055b2d43933de3489"
+        }
+      ],
+      "completed_native_outputs": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "b37e0fb27cc0ec8f81787bfee7e5159945432f81dd7182cab3ece073f4cf1b24",
+          "raw_sha256": "b37e0fb27cc0ec8f81787bfee7e5159945432f81dd7182cab3ece073f4cf1b24"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "810eee009bc78a019345ff49cdbf31fb9cf391efdc131938f3558777811880e4",
+          "raw_sha256": "810eee009bc78a019345ff49cdbf31fb9cf391efdc131938f3558777811880e4"
+        }
+      ],
+      "recorded_outputs": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37",
+          "raw_sha256": "b9c80b5adeca450753a16950c3cc655d271f7bef7a485bc83f112b72fef21d37"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "986c627ee6ef1bcc3d746256a7045624ceeb44c4ed557ca055b2d43933de3489",
+          "raw_sha256": "986c627ee6ef1bcc3d746256a7045624ceeb44c4ed557ca055b2d43933de3489"
+        }
+      ],
+      "completed_native_arithmetic_exact": true,
+      "captured_outputs_exact": [
+        false,
+        false
+      ],
+      "passed": false
+    },
+    {
+      "rank": 1,
+      "records": 2,
+      "queued_counts": [
+        1,
+        2
+      ],
+      "before": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9",
+          "raw_sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "84c4426d4f7c3fb46daf2e28151e2adbdb53091cd52dfbc76c7edf418b1ff65d",
+          "raw_sha256": "84c4426d4f7c3fb46daf2e28151e2adbdb53091cd52dfbc76c7edf418b1ff65d"
+        }
+      ],
+      "inside_native_context": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9",
+          "raw_sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "84c4426d4f7c3fb46daf2e28151e2adbdb53091cd52dfbc76c7edf418b1ff65d",
+          "raw_sha256": "84c4426d4f7c3fb46daf2e28151e2adbdb53091cd52dfbc76c7edf418b1ff65d"
+        }
+      ],
+      "completed_native_outputs": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "b37e0fb27cc0ec8f81787bfee7e5159945432f81dd7182cab3ece073f4cf1b24",
+          "raw_sha256": "b37e0fb27cc0ec8f81787bfee7e5159945432f81dd7182cab3ece073f4cf1b24"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "810eee009bc78a019345ff49cdbf31fb9cf391efdc131938f3558777811880e4",
+          "raw_sha256": "810eee009bc78a019345ff49cdbf31fb9cf391efdc131938f3558777811880e4"
+        }
+      ],
+      "recorded_outputs": [
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9",
+          "raw_sha256": "2fd848aa90e817e10e20985de4e8ac6a09b0fe70623d6b952e46800be6b025b9"
+        },
+        {
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32",
+          "sha256": "84c4426d4f7c3fb46daf2e28151e2adbdb53091cd52dfbc76c7edf418b1ff65d",
+          "raw_sha256": "84c4426d4f7c3fb46daf2e28151e2adbdb53091cd52dfbc76c7edf418b1ff65d"
+        }
+      ],
+      "completed_native_arithmetic_exact": true,
+      "captured_outputs_exact": [
+        false,
+        false
+      ],
+      "passed": false
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_target_coalesced_reductions.py": "49a2f05dcbba8c98fc26866432aa08a89f48466ad0a1b656e579338aa62799e1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3a5a51f34c0a81ad5f189c4c1dca217f3c3861dd6b412417a70172ee6ac4d9b2",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/distributed/param_and_grad_buffer.py": "ac2b7c8a3ae6bfc307886ca0d84f72b06e47874aa0c9170c8a11662912c48ff3",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803"
+  },
+  "scope": "Actual target-imported native coalescing manager, original recorder and Gloo2 SUM. GPU NCCL, target training operands and timing are unqualified."
+}

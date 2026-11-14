@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-11-14T20:05:07.680400+00:00",
+  "scope": "Read-only current job/source inspection; no job control or source release.",
+  "readers": [
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_submission_1115ei.json",
+      "name": "exp-1115-040441-059169",
+      "uid": "924b149a-4201-4cfd-b96d-4b5b0eab5ade",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "gpu": 4,
+      "source_hash_count": 1815,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [
+        {
+          "replica": "exp-1115-040441-059169-cfcd2084",
+          "phase": "Starting",
+          "node": "gpu-h800-0535.host.platform.shaipower.com",
+          "state": {
+            "waiting": {
+              "reason": "CreateContainerConfigError",
+              "message": "device plugin PreStartContainer rpc failed with err: rpc error: code = ResourceExhausted desc = spot GPUs map[GPU-17e5b10e-70b7-6c48-72af-5a7916d8de61:shai-inference/stepcast-131499-deployment-7ff7f5d64-htv55 GPU-249d42dd-7cdb-61b0-3e96-b1d56371934b:shai-inference/stepcast-131499-deployment-7ff7f5d64-htv55 GPU-3149af11-8557-8d23-d678-78cb827a3493:shai-inference/stepcast-131499-deployment-7ff7f5d64-htv55 GPU-e96699aa-c7e3-1ab3-70f3-855156029b3d:shai-inference/stepcast-131499-deployment-7ff7f5d64-htv55] not released within wait timeout"
+            }
+          },
+          "restart_count": 0,
+          "image_id": "",
+          "runtime_image_verified": false
+        }
+      ],
+      "admitted_node_affinity": {
+        "default": {
+          "requiredDuringSchedulingIgnoredDuringExecution": {
+            "nodeSelectorTerms": [
+              {
+                "matchFields": [
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0195.host.platform.shaipower.com"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "freeze_released": false
+    }
+  ]
+}
