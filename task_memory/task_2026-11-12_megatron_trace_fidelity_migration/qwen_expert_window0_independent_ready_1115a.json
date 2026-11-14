@@ -1,0 +1,115 @@
+{
+  "observed_at": "2026-11-14T16:02:07.530329+00:00",
+  "scope": "Independent CPU re-read of all15 native TP1 expert exchange reports; no fake full-state or timing acceptance.",
+  "steps": [
+    {
+      "step": 0,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step0_ready.json",
+      "sha256": "93f7ecd45f2bf5ef3d19984ba50d63ef176136df7f2dc66deff81ee7879a5bcf",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step1_ready.json",
+      "sha256": "117225eb91938438b605faeb3118ad528e963c19e852cbb36ea7854f57089208",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 2,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step2_ready.json",
+      "sha256": "bdc1c78b57e196ae5e4fc39ca55814759c259b9ca3c078d070b3409894a42588",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 3,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step3_ready.json",
+      "sha256": "caa800f33d6357aec23d919b858f9d1f01044fd89eccd523148a969522d7f96c",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step4_ready.json",
+      "sha256": "6e8d2046117ea899846894f3656287695f0a5fe0bd3e56ac37aadb1fe2657669",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 5,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step5_ready.json",
+      "sha256": "5804109dfd7a93e36725c5a7e2f25a287781f02322f0b3645e70ccd772deb17e",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step6_ready.json",
+      "sha256": "8ce8496d9be6212adf17d940684e940cf27f8bee9674d64019438d5b5f03f23e",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 7,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step7_ready.json",
+      "sha256": "d0625e0a65f287bf79f5f1054376d563ca1c629925c8aa46a99e0458b16d6735",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step8_ready.json",
+      "sha256": "def92c60bda3ad5c9f412dc745f50678cad5b2e2ebe8129a0acaf74cafbde396",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 9,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step9_ready.json",
+      "sha256": "e10fa7f401a6a529ae3e68e8976171c1f450bb9de169b28ba0a4e1232d238db5",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step10_ready.json",
+      "sha256": "dff661cdd3d0cb50f661a3b374ecfb4a9a0fcbf9006cee3ce64b805130cd93d8",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 11,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step11_ready.json",
+      "sha256": "c4cd4fa609a5328c01ef7a0fdcd8f36cdeca28eef49eedb72f9b65c80d0b3c46",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step12_ready.json",
+      "sha256": "bbec103b2f4b111c2791d7fada5117ba9f098977f238d3ec54ebf6d4e408378b",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 13,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step13_ready.json",
+      "sha256": "46ba8360abf13672b02e6bbb3caff2f0b1c1b058997a9821f9fa850dd3f4ecfb",
+      "boundaries": 384,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step14_ready.json",
+      "sha256": "faf750cdd97acd3eb43bc901639c0881c26b5a8d9fab168f7f7c86edee59e85a",
+      "boundaries": 384,
+      "passed": true
+    }
+  ],
+  "boundary_count": 5760,
+  "passed": true,
+  "business_sha256": "76bf2dde7a5e06f9d6a321e8d1efc6154ea11d33a1b8424d25980d8d574b1ae6",
+  "mismatch_report_sha256": "81dc78d57fb432c6d2ddf7b1c14de8782f309d72a0a9eb9451e6bcbc34b7ca2b"
+}

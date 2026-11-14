@@ -1,0 +1,356 @@
+{
+  "scope": "Historical fixed chunk layout versus one captured full buffer; diagnostic candidates only, no arithmetic selection or readiness publication.",
+  "created_at": "2026-11-14T16:01:30.745570+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024
+  },
+  "groups": [
+    {
+      "case": "expert_replicas",
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elements": 82130432,
+      "segments": 192,
+      "zero_candidate_elements": 0,
+      "channels": [
+        {
+          "channel": 0,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 2,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 3,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 4,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 5,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 6,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 7,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 8,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 9,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 10,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 11,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 12,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 13,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 14,
+          "allowed_tree_masks": [
+            128,
+            1024,
+            16,
+            1
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "channel": 15,
+          "allowed_tree_masks": [
+            128,
+            32767,
+            32767,
+            32767
+          ],
+          "supported_ring_cycles": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "schedule_matches": true,
+      "schedule_unique": false
+    }
+  ],
+  "held_out_steps": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_step": 0,
+      "reference_unique": false,
+      "comparisons": []
+    }
+  ],
+  "all_schedules_match": true,
+  "all_schedules_unique": false,
+  "held_out_cycles_equal": false,
+  "execution_completed": true,
+  "native_work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+  "native_work_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+  "schedule_sha256": "f104a613e566d404185b02937acbe234589408a6b11addd01460d7422a2463fe",
+  "provenance": [
+    {
+      "rank": 0,
+      "source_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank0/step0/collectives.json",
+      "source_manifest_sha256": "49d40ccb89e19eaf242f98c9a16e030da5784283a8dcbaaeda4b3200109acac3",
+      "diagnostic_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_channel_diagnosis_1114fk/collective/rank0/step0/collectives.json"
+    },
+    {
+      "rank": 1,
+      "source_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank1/step0/collectives.json",
+      "source_manifest_sha256": "ec38ef2d81a943537d71da083b20cdbff3f4906aa80c83d41cdf4d6e14ee30e9",
+      "diagnostic_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_channel_diagnosis_1114fk/collective/rank1/step0/collectives.json"
+    },
+    {
+      "rank": 2,
+      "source_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank2/step0/collectives.json",
+      "source_manifest_sha256": "2335720dcbad44f69c40dddb23c408cfb2f11f8ac1483a46e78fef85a0733bf7",
+      "diagnostic_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_channel_diagnosis_1114fk/collective/rank2/step0/collectives.json"
+    },
+    {
+      "rank": 3,
+      "source_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank3/step0/collectives.json",
+      "source_manifest_sha256": "4fb2438bcf6834690bb685137066927c5663fc1faf5b87ffdc13a7043d9ecd05",
+      "diagnostic_manifest": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_channel_diagnosis_1114fk/collective/rank3/step0/collectives.json"
+    }
+  ],
+  "source_sha256": "1f597258be66a95bcdf3cf8dbff2af69f0d6f6745749eb1f8e257a7aef4b7c26"
+}

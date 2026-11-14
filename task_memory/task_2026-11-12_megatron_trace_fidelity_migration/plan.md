@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Advanced to evidenced fixed-ring qualification across15 native steps; reused960pipeline/5760expert boundaries. |
 | 2026-11-14 | Established scalar queued-compute cause; eventCPU14hashesreleased, Qwen8H800windows active and Dense residuals retained. |
 | 2026-11-14 | Verified native event/CPU completion and706hashrelease; reused completed Qwen references and advanced independent input windows. |
 | 2026-11-14 | Recorded complete corrected comparison and simulations, retained residual failures, and advanced the native event timing experiment. |
@@ -265,3 +266,6 @@ P3/P4 continuation1114eb–ed, November14,2026: original CPU simulation exp-1114
 
 
 Current frontier1114fi, November14,2026: Qwen complete15-step expert_replicas window0 qualifies960 pipeline tensors; historical fixedring failsbeforefirstcomplete reductionstep. FailedCPUexp-1114-233957-034911 hasindependent13hash/owner/containerreleaseandincidentRCA. NativeGPU92247/exp-1114-232206-991894 continues8H800; expert_replicas repetitions0/1complete,2inprogress; TP2windows pending. NewCPU23846/exp-1114-235309-5993710GPU8CPU64GB runsone-collective fixedarithmeticdiagnosis and15expertsteps independently. Reusepassedpipeline andhistoricaltwo-stepstate; donotrecapturepassednativewindowsorreselect arithmetictohideFAIL. NextfinishactualindependentCPUresults andconsume eachcomplete native window, thenstrictfullfake5/10/3 inputs/state/timing, Dense existingresidual/default/overlap, P5b/P6B/A/P7. MalformedCPU87247 remains itsownunapprovedstop/443inputfreeze; itdoesnotblocknewindependentfiles. No acceptance/scope change.
+
+
+Current frontier1115c, November15,2026: native expert window0pipeline960/expert5760qualify. Oldfixedringrejects6355476/82130432elements; onefullbufferunchangedchunklayoutsupportsuniquecommoncycle[0,1,2,3] ratherthanold[0,1,3,2]. BothCPUreadersended/22hashesreleased. UniqueCPUowner21287 qualifiesothergroupstep0, formsonefixedcyclepergrouponlywhenallchannelsuniquelyagree, thenverifies480nativepayloads/all15stepswithsteps1–14heldout. Originalrejectedringretained, no core/schema/thresholdchange. Native92247 continuesTP2windows8H800/355sourcefreeze. AfterreadinessPASSprepareactualCPUCLI/initializer/nativesourceprerequisites forfirstfull15stepfake/window0; allocatedGPUwaitsfornative8release. PreserveoriginalDenseforward/defaultfailuresandcontinueexistingresidualdiagnosis; finalP3/P4/P5b/B/A/P7remainunfinished.

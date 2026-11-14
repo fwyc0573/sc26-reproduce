@@ -1,0 +1,311 @@
+{
+  "scope": "Independent expert checks and fixed historical reduction diagnosis; no timing or readiness acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "gpu": 0,
+  "started_at": "2026-11-14T15:57:10.991966+00:00",
+  "native_work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+  "native_work_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+  "commands": [
+    {
+      "name": "reduction_diagnosis",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_reduction_mismatch.py",
+        "--native-work-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+        "--ring-schedule",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+        "--rank",
+        "0",
+        "--step",
+        "0",
+        "--ordinal",
+        "0",
+        "--threads",
+        "4",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/reduction_mismatch.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/reduction_diagnosis.log"
+    },
+    {
+      "name": "expert_step0",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "0",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step0_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step0.log"
+    },
+    {
+      "name": "expert_step1",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "1",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step1_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step1.log"
+    },
+    {
+      "name": "expert_step2",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "2",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step2_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step2.log"
+    },
+    {
+      "name": "expert_step3",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "3",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step3_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step3.log"
+    },
+    {
+      "name": "expert_step4",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "4",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step4_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step4.log"
+    },
+    {
+      "name": "expert_step5",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "5",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step5_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step5.log"
+    },
+    {
+      "name": "expert_step6",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "6",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step6_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step6.log"
+    },
+    {
+      "name": "expert_step7",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "7",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step7_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step7.log"
+    },
+    {
+      "name": "expert_step8",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "8",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step8_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step8.log"
+    },
+    {
+      "name": "expert_step9",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "9",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step9_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step9.log"
+    },
+    {
+      "name": "expert_step10",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "10",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step10_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step10.log"
+    },
+    {
+      "name": "expert_step11",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "11",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step11_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step11.log"
+    },
+    {
+      "name": "expert_step12",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "12",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step12_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step12.log"
+    },
+    {
+      "name": "expert_step13",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "13",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step13_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step13.log"
+    },
+    {
+      "name": "expert_step14",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py",
+        "--native-source",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis",
+        "--native-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/capture/expert_replicas/audit",
+        "--step",
+        "14",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step14_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/expert_step14.log"
+    }
+  ],
+  "execution_completed": true,
+  "finished_at": "2026-11-14T16:01:11.490957+00:00",
+  "experts_passed": true,
+  "expert_boundaries": 5760,
+  "reduction_output_exact": false,
+  "reduction_mismatched_elements": 6355476,
+  "reduction_diagnosis": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_window_independent_1114fi/reduction_mismatch.json"
+}

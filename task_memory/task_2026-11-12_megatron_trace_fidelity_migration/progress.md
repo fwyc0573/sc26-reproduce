@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Recorded exact one-buffer mismatch, unique common cycle and15-step expert PASS; independently released22CPUhashes and prepared480-payload held-out qualification. |
 | 2026-11-14 | Established scalar queued-compute RCA with120qualified event steps/240scalars; released14CPUhashes and retained timing failures. |
 | 2026-11-14 | Verified completed native event/CPU inputs, released706hashes and advanced Qwen windows without repeating completed references. |
 | 2026-11-14 | Retained full coarse/default/measured results and CPU RCA; native event4H800 remains Starting with354 unchanged hashes. |
@@ -5393,3 +5394,6 @@ P4 independentrelease1114fh andCPUpreparation1114fi: originalFailedCPU13hashes i
 
 
 P4 onecollective1114fi, November15,2026: actualcompanyCPU isolatesrank0/step0/ordinal0group[0,1,2,3],82,130,432FP32elements. Fixedhistoricalringrejects6,355,476elements(7.738271729%); maximumabs1.1920928955078125e-7, maximumrelative(nonzeroactual)4.672897234559059%. Allfouroriginalpeerpayloadidentitiesandrank0nativeoutputidentityqualify. Old/newshapes/dtypes/runtime versionsmatch, butallfourinputidentitiesdiffer. Thisdoesnotestablish physicalalgorithmchange; no tolerance/outputcopy/schedule selection. Expertstep0 independently384exactboundaries; remainingstepscontinueowner23846. Nextowner98847CPU0GPU8CPU64GB reusesexistingfull-buffer masks/chunkinspectorforonegroup atoldfixedparameters; diagnosticcandidatesonly. Native92247 completesallthreeexpert_replicaswindows,TP2windowsnext8H800/355frozen. Report:test_report_2026-11-15_qwen_fixed_ring_diagnosis.md.
+
+
+P4 channel/expert1115a–c, November15,2026: independent15step expert re-read passes5760boundaries; owner23846exit0/Succeeded/container0/restart0/13hashesreleased. CPUchannel98847 actual44.689750s preserves4originalinput/outputpairs/all82130432elements. Oldchunkparameters admituniquecommoncycle[0,1,2,3]; channel15alonehassecondambiguous[0,2,1,3], everychannelrejectsold[0,1,3,2]. Allzero-candidatecounts0. Owner98847exit0/Succeeded/container0/restart0/9hashesreleased. NativephysicalNCCLalgorithmremainsunidentified; thisisfixedsource-compatible arithmetic evidence. Prepared/submittedowner21287CPU0GPU8CPU64GB derivesgroup4step0commoncycle onlyifunique, thenunchangedqualifierchecksall480payloads/15stepswithsteps1–14heldout. No productionreplay/schema/thresholdchange; no inputreadinessbeforeallcomparisonsPASS. Reuse960pipeline/5760experts; originalRejectedring retained. Local/data95%/57GiBfree; newmasks/operandsremaincloudonly.
