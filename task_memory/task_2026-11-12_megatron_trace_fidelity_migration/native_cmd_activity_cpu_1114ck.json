@@ -1,0 +1,404 @@
+{
+  "execution_completed": true,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "test_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_native_cmd_activity.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_native_compute_manifest.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_dense_cmd_comparison.py"
+  ],
+  "test_stdout": "...................................                                      [100%]\n35 passed in 1.21s\n",
+  "analysis_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_native_cmd_activity.py",
+    "--native-controls",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_mp_cmd_nsight_1114bx.json",
+    "--native-compute",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_mp_cmd_compute_1114cg.json",
+    "--output",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_cmd_activity_1114ck/comparison.json"
+  ],
+  "measured_rank_steps": 120,
+  "scalar_observations": 240,
+  "qualified_activity": true,
+  "summaries": [
+    {
+      "repetition": 0,
+      "rank": 0,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.16,
+        "comm_phase_host_ms": 0.29860600000000004,
+        "phase_start_to_sync_end_ms": 24.118631999999998,
+        "global_sync_host_ms": 23.7797335,
+        "prequeued_compute_active_ms": 21.9137855,
+        "communication_active_ms": 1.3726115
+      },
+      "elapsed_median_ms": 396.28,
+      "compute_active_median_ms": 167.7352085,
+      "elapsed_minus_active_median_ms": 228.5438835,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 92.495,
+          "compute_active_median_ms": 20.663852
+        },
+        "backward": {
+          "elapsed_median_ms": 212.01,
+          "compute_active_median_ms": 58.206037
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.84,
+          "compute_active_median_ms": 88.864871
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.175,
+        "comm_phase_host_ms": 0.29315899999999995,
+        "phase_start_to_sync_end_ms": 24.130853,
+        "global_sync_host_ms": 23.7842785,
+        "prequeued_compute_active_ms": 21.8533625,
+        "communication_active_ms": 1.4796779999999998
+      },
+      "elapsed_median_ms": 391.80999999999995,
+      "compute_active_median_ms": 167.864408,
+      "elapsed_minus_active_median_ms": 223.97588449999998,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 92.34,
+          "compute_active_median_ms": 20.6929955
+        },
+        "backward": {
+          "elapsed_median_ms": 209.69,
+          "compute_active_median_ms": 58.429973000000004
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.805,
+          "compute_active_median_ms": 88.7457475
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 23.924999999999997,
+        "comm_phase_host_ms": 0.2971165,
+        "phase_start_to_sync_end_ms": 23.883963,
+        "global_sync_host_ms": 23.539828,
+        "prequeued_compute_active_ms": 22.884157000000002,
+        "communication_active_ms": 0.337151
+      },
+      "elapsed_median_ms": 459.725,
+      "compute_active_median_ms": 168.2031825,
+      "elapsed_minus_active_median_ms": 291.4314705,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 110.56,
+          "compute_active_median_ms": 22.4071275
+        },
+        "backward": {
+          "elapsed_median_ms": 252.775,
+          "compute_active_median_ms": 57.725387
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.85499999999999,
+          "compute_active_median_ms": 88.079227
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.095,
+        "comm_phase_host_ms": 0.296914,
+        "phase_start_to_sync_end_ms": 24.055024500000002,
+        "global_sync_host_ms": 23.70763,
+        "prequeued_compute_active_ms": 22.931148,
+        "communication_active_ms": 0.3943325
+      },
+      "elapsed_median_ms": 461.0400000000001,
+      "compute_active_median_ms": 168.00402250000002,
+      "elapsed_minus_active_median_ms": 292.96582050000006,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 107.755,
+          "compute_active_median_ms": 22.3360805
+        },
+        "backward": {
+          "elapsed_median_ms": 256.97,
+          "compute_active_median_ms": 57.599810500000004
+        },
+        "optimizer": {
+          "elapsed_median_ms": 90.28999999999999,
+          "compute_active_median_ms": 88.0919485
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.235,
+        "comm_phase_host_ms": 0.2843835,
+        "phase_start_to_sync_end_ms": 24.1987955,
+        "global_sync_host_ms": 23.865853,
+        "prequeued_compute_active_ms": 21.961129,
+        "communication_active_ms": 1.391588
+      },
+      "elapsed_median_ms": 391.57000000000005,
+      "compute_active_median_ms": 167.77998,
+      "elapsed_minus_active_median_ms": 223.9505115,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 91.58500000000001,
+          "compute_active_median_ms": 20.661561499999998
+        },
+        "backward": {
+          "elapsed_median_ms": 209.45499999999998,
+          "compute_active_median_ms": 58.1866105
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.845,
+          "compute_active_median_ms": 88.90491850000001
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.339999999999996,
+        "comm_phase_host_ms": 0.282634,
+        "phase_start_to_sync_end_ms": 24.304872500000002,
+        "global_sync_host_ms": 23.9769595,
+        "prequeued_compute_active_ms": 21.929927,
+        "communication_active_ms": 1.4425585
+      },
+      "elapsed_median_ms": 394.41,
+      "compute_active_median_ms": 167.9728735,
+      "elapsed_minus_active_median_ms": 226.30654250000003,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 91.59,
+          "compute_active_median_ms": 20.7106745
+        },
+        "backward": {
+          "elapsed_median_ms": 211.32,
+          "compute_active_median_ms": 58.4844195
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.915,
+          "compute_active_median_ms": 88.777052
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.044999999999998,
+        "comm_phase_host_ms": 0.288541,
+        "phase_start_to_sync_end_ms": 24.001362,
+        "global_sync_host_ms": 23.659809,
+        "prequeued_compute_active_ms": 22.901091,
+        "communication_active_ms": 0.353615
+      },
+      "elapsed_median_ms": 446.025,
+      "compute_active_median_ms": 168.28749349999998,
+      "elapsed_minus_active_median_ms": 277.6736,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 102.18,
+          "compute_active_median_ms": 22.4372265
+        },
+        "backward": {
+          "elapsed_median_ms": 251.865,
+          "compute_active_median_ms": 57.7509825
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.91,
+          "compute_active_median_ms": 88.07280399999999
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.020000000000003,
+        "comm_phase_host_ms": 0.3029115,
+        "phase_start_to_sync_end_ms": 23.975268,
+        "global_sync_host_ms": 23.6132475,
+        "prequeued_compute_active_ms": 22.892502999999998,
+        "communication_active_ms": 0.42018900000000003
+      },
+      "elapsed_median_ms": 445.40999999999997,
+      "compute_active_median_ms": 168.02045500000003,
+      "elapsed_minus_active_median_ms": 277.38180450000004,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 102.72,
+          "compute_active_median_ms": 22.330388
+        },
+        "backward": {
+          "elapsed_median_ms": 251.44,
+          "compute_active_median_ms": 57.605297
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.955,
+          "compute_active_median_ms": 88.096398
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.240000000000002,
+        "comm_phase_host_ms": 0.2809425,
+        "phase_start_to_sync_end_ms": 24.198080499999996,
+        "global_sync_host_ms": 23.8651175,
+        "prequeued_compute_active_ms": 21.9513115,
+        "communication_active_ms": 1.3958125
+      },
+      "elapsed_median_ms": 391.52,
+      "compute_active_median_ms": 167.7554705,
+      "elapsed_minus_active_median_ms": 223.755496,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 90.565,
+          "compute_active_median_ms": 20.6632165
+        },
+        "backward": {
+          "elapsed_median_ms": 210.98499999999999,
+          "compute_active_median_ms": 58.198162499999995
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.83500000000001,
+          "compute_active_median_ms": 88.907631
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.295,
+        "comm_phase_host_ms": 0.28075999999999995,
+        "phase_start_to_sync_end_ms": 24.256691500000002,
+        "global_sync_host_ms": 23.9196855,
+        "prequeued_compute_active_ms": 21.907946,
+        "communication_active_ms": 1.423694
+      },
+      "elapsed_median_ms": 397.135,
+      "compute_active_median_ms": 167.98886499999998,
+      "elapsed_minus_active_median_ms": 229.11212850000004,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 94.31500000000001,
+          "compute_active_median_ms": 20.712849
+        },
+        "backward": {
+          "elapsed_median_ms": 210.07,
+          "compute_active_median_ms": 58.493041
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.945,
+          "compute_active_median_ms": 88.7688685
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 23.93,
+        "comm_phase_host_ms": 0.2990295,
+        "phase_start_to_sync_end_ms": 23.891646,
+        "global_sync_host_ms": 23.526237,
+        "prequeued_compute_active_ms": 22.882087000000002,
+        "communication_active_ms": 0.33806349999999996
+      },
+      "elapsed_median_ms": 462.69500000000005,
+      "compute_active_median_ms": 168.31388950000002,
+      "elapsed_minus_active_median_ms": 294.3326585,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 101.58,
+          "compute_active_median_ms": 22.45037
+        },
+        "backward": {
+          "elapsed_median_ms": 250.8,
+          "compute_active_median_ms": 57.7561685
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.91,
+          "compute_active_median_ms": 88.09938349999999
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "qualified_samples": 10,
+      "sample_count": 10,
+      "optimizer_scalars": {
+        "reported_scalar_span_ms": 24.045,
+        "comm_phase_host_ms": 0.293536,
+        "phase_start_to_sync_end_ms": 24.010431500000003,
+        "global_sync_host_ms": 23.664714500000002,
+        "prequeued_compute_active_ms": 22.884647,
+        "communication_active_ms": 0.4471965
+      },
+      "elapsed_median_ms": 459.905,
+      "compute_active_median_ms": 168.02502700000002,
+      "elapsed_minus_active_median_ms": 291.78479749999997,
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 100.14000000000001,
+          "compute_active_median_ms": 22.3369375
+        },
+        "backward": {
+          "elapsed_median_ms": 256.28499999999997,
+          "compute_active_median_ms": 57.628607
+        },
+        "optimizer": {
+          "elapsed_median_ms": 90.08,
+          "compute_active_median_ms": 88.07894350000001
+        }
+      }
+    }
+  ],
+  "scope": "Same-capture native CMD elapsed, GPU active unions and execution spans. Differences include communication and gaps; they are not capture bias or a correction factor. No fake/unperturbed timing acceptance is established.",
+  "formal_acceptance_passed": false
+}

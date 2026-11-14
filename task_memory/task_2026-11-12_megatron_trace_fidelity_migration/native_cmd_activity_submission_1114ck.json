@@ -1,0 +1,201 @@
+{
+  "created_at": "2026-11-14T09:59:03.888050+00:00",
+  "scope": "CPU same-capture native CMD/activity/scalar-wait RCA after original profile export completes; no new GPU capture.",
+  "gpu": 0,
+  "cpu": 8,
+  "mem_gb": 32,
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-native-cmd-activity-worker-1114ck.py"
+  ],
+  "source_commit": "5404801977b3222699bccb7252f2e66591aae617",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "6a27d455c15d175755c7f0f7f19ca7bf55f0a050a52b5417642d9fa515cf46cd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_old_dense_controls.py": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "5051656cf3a5922d3d0613ff8a7ec909f417243257e5509a6ae30ee907f3da76",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_old_dense_controls.py": "2e2723e730f873b2abe08c55ce16430f463e7114a5d2c15df4d75ef095d4b09f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_old_dense_matched_inputs.py": "22e028080b422520fae1324e756be2356d6496bc710e4e9ade96263f910b462f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_old_dense_native_controls.py": "1c64a7a6fa840dd6b5fc76f049c39ab39aea604cae451cac2d108d042f0f1831",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_old_dense_reduction_inputs.py": "6e1a99fb0ac18748544c47538aa9975071d68df8bc1ced116807b244e8e09552",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_qwen_parallel_inputs.py": "b5f32d39a19cc59548c5dc1ae380c6ad4f52f9f4233bdf53bac2b8807b02d738",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_dense_native_cmd.py": "2e72cf1d9db5e8cf28032c2007a8c3da3928cc4dbe189da558ce585eddb89b8c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_dense_state.py": "c11840ff733aa17607866433f627ae5108f2bb45de1e8fb7ddefbbb12c5d8cd4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_old_dense_simulation.py": "71c6e4c1f2a3baf25533b9d5e7a858dd0d757905b9b5fc483040662e691d761a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_qwen_work_audits.py": "8a69052afd8bb5c23148e4311095ad6c223301f77ac900d3646294e60b097d76",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3a5a51f34c0a81ad5f189c4c1dca217f3c3861dd6b412417a70172ee6ac4d9b2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_dense_completed_repetition.py": "a8b2847dbf1815a37db24487b5c7c9caf69c9f03843e6ccd9959554671085b2a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_dense_forward_gaps.py": "4c6d4b53a1a35574aaed747a3570ef95e75b36b0262aff507c98563feae345b3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_dense_native_communication.py": "23ee82166960860e9675ca2712928c62157bb3c697339bd47999316ff23b7e70",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_exchanges.py": "3c44016c7d461a3cd0f3de244ca927ca185e92c38857a1b754a8e665ee7edab7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_expert_peer_values.py": "9120d6246d66c3db93919f25b136822f04205371ab1c053c04fb05f5ebbc227f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_reduction_chunks.py": "15b7227d8d556ed14dc99e72de5f018e039a76076013b66ef666c4936f18fbdd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_reduction_inputs.py": "b393836fab069780abcd765b79947668c12fd09c57315d292d9fc328b041622f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/inspect_qwen_work_values.py": "8551967312492a92f98ade542267d34243935bab52f33981f466fc8cd4a435fc",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/measure_dense_allreduce.py": "ab580c56e567c7350c7e231cb3a0609a1275a71c8d7b9d0300d0ab81395e307f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/native_gdb_rank.py": "6dc7acb3eb263112bdabb481f73622449365423fa55316c323c09cf7d7def5b3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/nsys_autograd_probe.py": "b0f29ff1a00bb22d60e911dd1f48e01e666ca15d63e6d9a5b3c5777e780f30de",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/nsys_oracle_probe.py": "356a68685f219416edc8c681bcfea94847db411bcaa5230681a4178d151c7d6e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/observe_qwen_expert_backward.py": "7146802122e9cf436e85f38d08d41a120ec85c328555dbe01e2d047b9e318b30",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/old_dense_fit.py": "6cb5abff96a71cb8199b854157a17e7f52b8167468d869986a4d791648377fb4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/parallel_collective_replay.py": "f9b67773099fba965cd21fea87b4d9f5cdf7bd075e42ad6f84b7bf014d60cc94",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py": "9cd212e2241a63cd7b5459a3cfdcba2fe727bc97028e41d36e3ad73b67d0c812",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py": "4baa629602d5491591e58abd7daaeac934b4a830b543e8b9a64c856d78981e18",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_cmd_replay_timing.py": "067357b52acff24ccfd27551be9ef3755e51db9a41586359cf0f3988a797e8c5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_global_grad_norm.py": "896abef3320d91e836f30c351792e382a27228fb5b1817c4e7db51795d9c10da",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_native_gdb.py": "2f2ba9b7143ec78234168df6f0b8704d70892bdf6fef81cb0aa15cf7fa9f1d05",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_native_gdb_distributed.py": "dd673ae3c0893191c921e71080a7efc06cdce3f824a3dfa9ee2434e43ac29cc9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_autograd_nan.py": "b54b720b13e9dd0edcd8bf3e75a67cc850d2bd5c4f381f64afba0c9ff7cbfef1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_backward_branches.py": "a3ca99af9c03173b289bc40dd0ad9c26e1b71e21fb0285669ba2abeb0e67f529",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_fixed_routing.py": "2b57fee14332d3433c106f2d3ebeefeda1d2c140e26577e3e77995afc576155a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_permutation_backward.py": "1aaf988abe8ede11d92a0da81ec4546c8b7875e3197b57cdba8f635c9c7714f6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_te_sequence_parallel.py": "4ad0b2285e4c8da3645fad78d2b46096a2dca8214ba1873d1d5884fbcc9aa569",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_tp_embedding.py": "09c23554aa78d3465af21720d39707652f9045accbe0b386a01d9922287adba9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_qwen_tp_grad_norm.py": "c16d178a9b85a352fd8f9c674ee5286e82446170acf58bd567a485711b2dabcd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_tp_gradient_finalization.py": "27c3cabe2e65cc675696f12861d0279e224845af556865ad572ef8a279490f39",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_baseline.py": "23f8da94deb977126ec7e4164e773a4720e5fca3fad844529f9ac8513e13a69c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_qwen_optimizer_inputs.py": "8e21e5660ad191ec93f3dd93503b73e4e33612814fd226d0dcaa9f5a33738c40",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_qwen_parallel_inputs.py": "7e5d4193f0321cbb40d2a4789419190ef0361e945ee430cf6232c8f5160f2811",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_qwen_tp_embedding_operands.py": "0caa21d1e4d18ae4604810d2364687fbd10c5c012dba15ffe32226093142ad0a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qwen_expert_replay.py": "be8a6cddb82f3b95d0b058618128fc1c008181e68638cf67edf94a28266c1bb1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "c11b6a106c519c1a92a4259e781b8ccb33154476240bc1ab01af3d0323f4dfbb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qwen_pipeline_replay.py": "2a7a3c3485b541d05aeb2e373bfee1c3a1f6767a78eb27280479a4e1b825ae19",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_old_dense_reductions.py": "abe8623a8c7421a4ddba20ff90111abf4142065baff9b7090291558257fae717",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/replay_qwen_expert_receives.py": "f6294bd3deeaf7f704f1580757fb0e6d7e362c9293b87dd930c54d33f127fd89",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_dense_controls.py": "0d791e6ce1e46195626b30790327f983bdcbd1c280f38705b67a1898d0db5fd3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_dense_native_controls.py": "7a3b307bd5770ed360480465c3aa0ebbf76f3807ed0b9201eb3b75398f65710e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_dense_reduction_replay.py": "a2d7dc0d8df91215a1b5a2bff78ec03f460b0faec12e596267a93cbd5898aed2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_dense_state.py": "2f425b3efba6c8998a1945032a20f8f17bcf9fc5dca6c3badaead5da2d7abff7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_qwen_fake_work.py": "6e415a6abc293cdf0e119b0938962908f93935cd5e857e41a5d9fb13f3388e8c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_qwen_fit.py": "76f479627c5084967e94f66963cee619518f8f97ab94c66f8a1d71558a7f3a49",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_qwen_native_controls.py": "ebd75e1dd1c4be0b88d3da4e47d61b774c47a4a26c18b63e474b25e4179ecbfd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_old_qwen_native_work.py": "33f6c10a3e257d859b79ab7a88da9892298c1fb370fcd513bf12347543d32287",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py": "86bf9b5001d4955bd2fc1b1f887694784ad69e52e6b039e673b200d97adaf6b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_qwen_native_exit_diagnostic.py": "896858653fcf48461c3702d99949d94e70d488e6864f451c29b0c67c9bb2927c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/runtime_probe.py": "7a4c61b11bc1e96708deff4807b188f92c6bcfb9b9b12402379d34bf1007ac15",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/simulate_dense_measured_allreduce.py": "055e5527921a77034edd6ff642c3dd74fab89f9953b483ab4321412cf96180a5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/simulate_trace_step.py": "1f8756eb6081b8131edc9d1db2ea405e0a427c0eed1bf839093d4cff7b36e8db",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/submit_baseline_qualification.py": "1a204823df7fe037b25ef2155dda73bce1de8b8e6a733ca541f87e3242a2efe9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/submit_qwen_parallel_capture.py": "4cbd34125b745fbb5372fd5802fd932fe97268baa78eec2df0c701eefac2819b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/submit_runtime_probe.py": "7e6adbecc1a5a2f0c595b1b9810e57c5470348d8a7c2e4c4b1c2216f9a4fa33b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/target_rank_groups.py": "d787f91fc0e94ba02958921b22488fae1c9720f7fab85fe888518e55036bba03",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/target_runtime_probe.py": "9fe68f897d251d32026134aec20ad44aa071a2b634eb11df3f64348c5c2eb588",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/verify_qwen_reduction_schedule.py": "136d81bb84d555d5a7ae698443851fb3d94570402f6d851472182a2e27769189",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_native_cmd_activity.py": "6c33be52766f65736a972b460a64e8632608007e766e5ba3bf6cc5c9660ceb30",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/analyze_nsys_attention_family_delta.py": "848eec985bb3db37ded3edc85d5c2e310cc11438a5eba8993b1e072fa8139e46",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/analyze_nsys_cmd_kernel_breakdown.py": "eeaf69c0e78c58c0b1fa53b4793dda03e78516a86c2e0bf04c7151b253e062de",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/analyze_qwen_forward_optimizer_breakdown.py": "2a7b770e9b7c631216d3a6be670e77bcd925c940f8e040e20865b56739caa124",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/check_nsys_nvtx_structural_health.py": "9b8332fab55b83e90ff00bdd9d6af1d04382acab669d21f0d069920daed7b431",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/compare_deepseek_v3_comp.py": "8d011b435aa9d61aa42897998539538f6cb153bcca445117e732340ee51a1789",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/compare_qwen3_moe_comp.py": "bd11b78bc87fe94279cb385e1b453f48e4a98e5100013643fde71173b13ec9e6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/compare_qwen_nsys_compute_only.py": "f7e96f03f073ab601646e58007e3547660081588c7f4f649d6392f33c258dbbf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/compare_qwen_trace_comp.py": "6726cca0ffc5d634c5ba57309a623b95cb5ddc31b21dfcf6c0a4118cb0efb3aa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/compute_overlap_decomposition.py": "5437312531d9ea79242a959040ba2ad75648447804e6b58dbd5adc87cfe453ed",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/reconstruct_ws256_groundtruth_profile.py": "38ddc51eb245b370455f3975dc244ddc884961b42fe830e84f0388eeae8bfee1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/report_deepseek_routing_skew.py": "6a89d4d74abb82d7776369211aff225ce206c72e7554515255d85c60c7e60ec2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/run_qwen3_deepseek_6case_e2e_sim.py": "3205ca1571318b215564a7279b5c3323ed83d6c832615978d29909c4a75a56b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/run_simu_with_collective_cache.py": "886422f605087347b488b3afdbd927d4ee190fe36d47a33f8bdeaa018e3f8ca0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/simulate_ws256_comp_comm_bubble_scaled.py": "e305be5579d03f0a66c8179d52c2dd11e1f248fcc081fc007e79363b19722ff4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/verify_reverse_groundtruth_profile.py": "0f2d6538ee6cbdd01e3497aca738de50472758a4ec6456daef6b935c6919b89f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_native_compute_manifest.py": "2f41c31d8921f86a30d0fa1ca90dd007d4c58d1bccfcd0a0b2628cad941ffa7f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_dense_cmd_comparison.py": "d3b15b098b237111f856d40e8049ecace5de3745e9c806ad16fa2cc7f3658e3d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_native_cmd_activity.py": "5cf988d75d4c99ddcbfc2b5772d6ef601f33360821a92862e885c6a486c6c2d6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_mp_cmd_nsight_submission_1114bx.json": "f2e39357403e81fb1844b764c5899df2406732e1fc6857d59db2bfa38985733c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_mp_cmd_nsight_1114bx.json": "979a5442eb4f21d26cede252f9f6aa901b85202f95e29bbdb9c203c631eb6817",
+    "/data/ycfeng/tmp/megatron-native-cmd-activity-worker-1114ck.py": "9ced611390bd7b33afd5dce2eabfa26ec62c347820c1b69489f730c01e9e8bb4",
+    "/data/ycfeng/tmp/megatron-native-cmd-activity-launch-1114ck.py": "0e36f7976f8f96948bcc57c91c0fd4152226a74866f3b54d75faab7357c4b791",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_mp_profile_analysis_submission_1114cf.json": "39d7c5794d8bced04ab770cdb59d15eb59487c9ac733d075abe4ad1370aa3a92",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_mp_cmd_compute_1114cg.json": "629e403276c21d36a8825686901c23306f86ab5b9b845710667b684193fa6767"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "measurement_isolation": {
+    "excluded_node": "gpu-h800-0162.host.platform.shaipower.com"
+  },
+  "phase": "cpu_ended",
+  "freeze_released": true,
+  "name": "exp-1114-175903-909329",
+  "terminal": {
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1114-175903-909329-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T09:59:09Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T09:59:28Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T09:59:28Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T09:59:09Z"
+            }
+          ],
+          "hostIP": "10.191.8.63",
+          "podIP": "10.191.8.63",
+          "podIPs": [
+            {
+              "ip": "10.191.8.63"
+            }
+          ],
+          "startTime": "2026-11-14T09:59:09Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T09:59:10Z",
+                  "finishedAt": "2026-11-14T09:59:27Z",
+                  "containerID": "containerd://930053fa0544f3c298c769e4dd64b1f3df470284f5673f094b9489033fba7dfc"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://930053fa0544f3c298c769e4dd64b1f3df470284f5673f094b9489033fba7dfc",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0180.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-14T09:59:29Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "independent_terminal_verification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/ended_owner_verification_1114cm.json",
+  "owner_exit_code": 0
+}
