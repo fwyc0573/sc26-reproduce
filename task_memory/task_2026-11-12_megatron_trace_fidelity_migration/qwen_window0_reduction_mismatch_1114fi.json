@@ -1,0 +1,259 @@
+{
+  "scope": "One native collective under unchanged historical arithmetic; diagnostic only, no schedule selection or readiness publication.",
+  "observed_at": "2026-11-14T15:57:23.662820+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "torch": "2.1.2",
+  "threads": 4,
+  "rank": 0,
+  "step": 0,
+  "ordinal": 0,
+  "op": "SUM",
+  "members": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "native_work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/native_work.json",
+  "native_work_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+  "schedule": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_reduction_ring_schedule_1113ag.json",
+  "schedule_sha256": "f104a613e566d404185b02937acbe234589408a6b11addd01460d7422a2463fe",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024
+  },
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cycle": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cycle": [
+        0,
+        1,
+        3,
+        2
+      ]
+    }
+  ],
+  "runtime": {
+    "torch": "2.1.2",
+    "cuda": "12.1",
+    "nccl": [
+      2,
+      18,
+      6
+    ],
+    "environment": {
+      "NCCL_ALGO": null,
+      "NCCL_PROTO": null,
+      "NCCL_BUFFSIZE": null,
+      "NCCL_LL_BUFFSIZE": null,
+      "NCCL_NTHREADS": null,
+      "NCCL_MIN_NCHANNELS": null,
+      "NCCL_MAX_NCHANNELS": null,
+      "NCCL_DEBUG": null
+    }
+  },
+  "peer_operands": [
+    {
+      "rank": 0,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank0/step0/collective0.pt",
+      "bytes": 328523292,
+      "identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "913dbe5aa9fa15b5f009b5f318fd341ca8952948b86ad308dd2bae53bbaa18a5",
+        "raw_sha256": "913dbe5aa9fa15b5f009b5f318fd341ca8952948b86ad308dd2bae53bbaa18a5"
+      },
+      "historical_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "79ed141624617b2d6501a3f0904bc540adae5b8631ee51ef4d622cb4a731f954",
+        "raw_sha256": "79ed141624617b2d6501a3f0904bc540adae5b8631ee51ef4d622cb4a731f954"
+      },
+      "historical_input_exact": false
+    },
+    {
+      "rank": 1,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank1/step0/collective0.pt",
+      "bytes": 328523292,
+      "identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "761e3b804e198abb84f490b2c318e06ee683a4b269dda4a5e0f62b0e911dd528",
+        "raw_sha256": "761e3b804e198abb84f490b2c318e06ee683a4b269dda4a5e0f62b0e911dd528"
+      },
+      "historical_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "10827720a48608fbb1ebe0c629cda92f4e34e1311b7207feef8eb3f3edb9013a",
+        "raw_sha256": "10827720a48608fbb1ebe0c629cda92f4e34e1311b7207feef8eb3f3edb9013a"
+      },
+      "historical_input_exact": false
+    },
+    {
+      "rank": 2,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank2/step0/collective0.pt",
+      "bytes": 328523292,
+      "identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "41c7c94b0d6350436ba64732dead32e9a290074acc717e1a05494bd055531a9b",
+        "raw_sha256": "41c7c94b0d6350436ba64732dead32e9a290074acc717e1a05494bd055531a9b"
+      },
+      "historical_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "6ea5226d04c6e88ea605f79c26ac7f797cd905e9c1646fdec54012d93508f17b",
+        "raw_sha256": "6ea5226d04c6e88ea605f79c26ac7f797cd905e9c1646fdec54012d93508f17b"
+      },
+      "historical_input_exact": false
+    },
+    {
+      "rank": 3,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas/rank3/step0/collective0.pt",
+      "bytes": 328523292,
+      "identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "75a9e40ff1c4ac7e3b6fb5399b29b8ed80ceda511b4f774cb17cbfa3fac7e6aa",
+        "raw_sha256": "75a9e40ff1c4ac7e3b6fb5399b29b8ed80ceda511b4f774cb17cbfa3fac7e6aa"
+      },
+      "historical_identity": {
+        "shape": [
+          82130432
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1d1a6c57638150b914bab25cf59dcd01c7a867c147969c839dfeb492772189ac",
+        "raw_sha256": "1d1a6c57638150b914bab25cf59dcd01c7a867c147969c839dfeb492772189ac"
+      },
+      "historical_input_exact": false
+    }
+  ],
+  "predicted_identity": {
+    "shape": [
+      82130432
+    ],
+    "dtype": "torch.float32",
+    "sha256": "549bd504217885acaa8683326bf19ae0fa9777a8b2937c6def40439fc54427dc",
+    "raw_sha256": "549bd504217885acaa8683326bf19ae0fa9777a8b2937c6def40439fc54427dc"
+  },
+  "native_output_identity": {
+    "shape": [
+      82130432
+    ],
+    "dtype": "torch.float32",
+    "sha256": "7d4f540ea7837a6ed9bfb800821b77d21f207d7ebda738088ff087cbd8fd50a5",
+    "raw_sha256": "7d4f540ea7837a6ed9bfb800821b77d21f207d7ebda738088ff087cbd8fd50a5"
+  },
+  "historical_output_identity": {
+    "shape": [
+      82130432
+    ],
+    "dtype": "torch.float32",
+    "sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608",
+    "raw_sha256": "35ddb4c38c8b69ea9fd82300e431b1ae55e379b19fddeb2987bcd85cfe11a608"
+  },
+  "native_output_matches_historical": false,
+  "output_exact": false,
+  "error": "Replayed local-plus-remote reduction differs from native",
+  "elements": 82130432,
+  "mismatched_elements": 6355476,
+  "maximum_absolute_error": 1.1920928955078125e-07,
+  "maximum_relative_error_nonzero_actual": 0.04672897234559059,
+  "zero_actual_mismatches": 0,
+  "examples": [
+    {
+      "index": 1853,
+      "predicted": -1.1793138583016116e-05,
+      "actual": -1.1793139492510818e-05,
+      "absolute_error": 9.094947017729282e-13,
+      "relative_error": 7.712066005413561e-08
+    },
+    {
+      "index": 12444,
+      "predicted": 9.524129563942552e-05,
+      "actual": 9.524130291538313e-05,
+      "absolute_error": 7.275957614183426e-12,
+      "relative_error": 7.639498191921765e-08
+    },
+    {
+      "index": 34048,
+      "predicted": 1.4782014659431297e-05,
+      "actual": 1.4782012840441894e-05,
+      "absolute_error": 1.8189894035458565e-12,
+      "relative_error": 1.2305424323332409e-07
+    },
+    {
+      "index": 34051,
+      "predicted": -2.0687057258328423e-06,
+      "actual": -2.0687048163381405e-06,
+      "absolute_error": 9.094947017729282e-13,
+      "relative_error": 4.3964450345450667e-07
+    },
+    {
+      "index": 34054,
+      "predicted": 1.5054391042212956e-05,
+      "actual": 1.5054389223223552e-05,
+      "absolute_error": 1.8189894035458565e-12,
+      "relative_error": 1.2082784472848655e-07
+    },
+    {
+      "index": 34062,
+      "predicted": 1.8245329556521028e-05,
+      "actual": 1.8245331375510432e-05,
+      "absolute_error": 1.8189894035458565e-12,
+      "relative_error": 9.969615602528175e-08
+    },
+    {
+      "index": 34063,
+      "predicted": 5.1697901653824374e-05,
+      "actual": 5.169790529180318e-05,
+      "absolute_error": 3.637978807091713e-12,
+      "relative_error": 7.036994606565854e-08
+    },
+    {
+      "index": 34069,
+      "predicted": -1.4845682017039508e-08,
+      "actual": -1.484659151174128e-08,
+      "absolute_error": 9.094947017729282e-13,
+      "relative_error": 6.125949522175937e-05
+    }
+  ],
+  "relative_error_at_zero_actual": "undefined",
+  "execution_completed": true,
+  "source_sha256": "e18e77e551fabd77da7018bc6d701484f39455c5ecb3e70260f396e111be9b70"
+}

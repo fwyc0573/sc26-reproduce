@@ -1,6 +1,8 @@
 ## 1. 规划完成情况
 
-| Modification date | Change |
+**Modification History**
+
+| Date | Change |
 | --- | --- |
 | 2026-11-14 | Checked continuation after full-window reduction rejection and independent source release. |
 
