@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified actual one-H800 diagnostic submission and live 366-source identity; capture is still in progress. |
 | 2026-11-15 | Recorded actual company CPU command/input qualification, source release and one-GPU sequential preparation. |
 
 The retained Dense raw-forward comparison fails its5% bound: rank3/repetition0 group median64.495ms fake vs69.440ms native, absolute4.945ms,7.121255760%. The separate default simulator failure is repetition1/sample5,357.310ms predicted vs309.120606631ms actual,48.189393369ms/15.589188276%. These raw/event and step results remain separate from GPU-active compute. The exact first-forward spike has no simultaneous activity in that original capture.
@@ -25,3 +26,8 @@ Owner36818consumedexit0. Independent cloud reportSHA equals localbusiness; perso
 GPU SDKdry-run expects1GPU/32CPU/256000Mi, one replica, sequential ranks2/3. CPU-qualified child argv remains identical; only physical execution order changed after source release. Actual GPU measurement is pending and requires independently completed TP2/state/source/container release, already verified in1115au. Its full outputs will stay at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/`; worker-local scratch holds temporary caches.
 
 Before measurement, distinguish three falsifiable causes: event/record initialization predicts a first-command event gap without proportional active-work growth; extra host/replay wait predicts a corresponding CPU/scheduling or explicit replay gap; GPU execution/contention predicts longer active execution or foreign activity. The new captured CMD must supply the evidence. No historical sample is removed or replaced and no pure-compute, overlap, migration, B/A or completion PASS is claimed.
+
+
+## Actual GPU execution in progress
+
+`bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-current-readers-1115bb.py` exits0. Independent personal API reports exp-1115-020941-715401 Running, pinned image, correct local NFS, restart0 and366 source hashes unchanged. Allocation is1H800/32CPU/256000Mi with sequential rank2/rank3. The live rank2 report records Python3.9.18 and NVIDIA H800 UUID GPU-7d515f08-bba9-1778-d8d5-05ac64eb6c37. Submission/live identity: PASS. Capture/work/activity/terminal and compute/step accuracy: PENDING. Launcher owner4294 must remain alive. Evidence: dense_cmd_gpu_submission_1115as.json and current_readers_1115bb.json.

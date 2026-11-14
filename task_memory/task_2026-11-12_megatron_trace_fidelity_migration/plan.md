@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified actual one-H800 diagnostic submission and live 366-source identity; capture is still in progress. |
 | 2026-11-15 | All TP2 windows pass 360 exact state-steps; independently released GPU/sources and cleared the verified redundant local report. |
 | 2026-11-15 | Applied user-approved malformed CPU stop and verified 443-source release; current TP2 GPU reader remains active. |
 | 2026-11-15 | All three TP2 CPU windows pass and release; prepared8GPU complete-state job is Running. |
@@ -93,7 +94,7 @@ P3/P4 current frontier, November 15, 2026: native six-window qualification is co
 
 TP2 input readiness remains qualified: per window960pipeline tensors,119640parallel comparisons and480optimizer payloads; all three CPU readers independently ended and released19source hashes each. The user-approved malformed CPU exp-1114-192446-136320 is Stopped, with no running containers and443 unchanged hashes released in1115aq; no replacement is needed. The redundant local TP2window0 full report was removed after its canonical cloud SHA and all consumers were verified:47,491,723bytes, cleanup1115ay. Required inputs, runtime, target source and selected evidence remain retained.
 
-Dense residuals remain: raw forward-phase maximum group median difference7.121256%, default simulator sample15.589188%. Scalar clock RCA is complete; raw event elapsed, GPU-active union and step wall remain distinct. New targeted rank2/rank3 controls use the existing qualified strict inputs and3×(5warmup+10measured), with all four observation modes and same-CMD Nsight activity. Company CPU exp-1115-015852-142502 completes24actual argument parses and cheap60manifest/240collective/240pipeline/2initial-weight checks; owner36818exit0 and363-source release independently verified in1115aw. Prepared1H800 sequential diagnostics can now run after this readiness and actual TP2 GPU release. No arbitrary scaling, ordinary launch-gap deduction, core/schema/tolerance change, formal timing PASS or fixed-target port has occurred. P3/P4 -> P5b -> P6B -> separately scoped P6A -> P7 remains unfinished.
+Dense residuals remain: raw forward-phase maximum group median difference7.121256%, default simulator sample15.589188%. Scalar clock RCA is complete; raw event elapsed, GPU-active union and step wall remain distinct. New targeted rank2/rank3 controls use the existing qualified strict inputs and3×(5warmup+10measured), with all four observation modes and same-CMD Nsight activity. Company CPU exp-1115-015852-142502 completes24actual argument parses and cheap60manifest/240collective/240pipeline/2initial-weight checks; owner36818exit0 and363-source release independently verified in1115aw. One-H800 sequential diagnostics are Running as exp-1115-020941-715401 after this readiness and actual TP2 GPU release. Live personal API1115bb verifies image/localNFS/creator/restart0 and366 unchanged hashes; launcher4294 remains alive. Both logical ranks execute sequentially, so no task capture competes for host resources. Strict current work, same-CMD activity analysis and terminal/source release remain pending. No arbitrary scaling, ordinary launch-gap deduction, core/schema/tolerance change, formal timing PASS or fixed-target port has occurred. P3/P4 -> P5b -> P6B -> separately scoped P6A -> P7 remains unfinished.
 
 ## Dependencies
 
