@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Removed redundant local simulation copies after retaining selected original/rebased reports and the first complete failure sample. |
 | 2026-11-14 | Diagnosed per-step counter mismatch, corrected input preparation and verified20 complete simulations against80 rank-step source records. |
 
 ## Outcome and scope
@@ -51,6 +52,6 @@ Original rows are unqualified predictions because they do not preserve the measu
 
 ## Evidence and remaining work
 
-Selected evidence: `dense_completed_event_simulation_original_1114k.json`, `dense_completed_event_simulation_rebased_1114l.json`, `dense_step_batch_alignment_1114l.json`, `dense_step_input_integrity_1114l.json`. Raw recovered records,20 timelines/logs for each version and exact query source remain under `/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/` and `...1114l/`; their source captures remain in the personal cloud directory above.
+Selected evidence: `dense_completed_event_simulation_original_1114k.json`, `dense_completed_event_simulation_rebased_1114l.json`, `dense_step_batch_alignment_1114l.json`, `dense_step_input_integrity_1114l.json`. Cleanup1115ja removes superseded recovered copies and nineteen later timelines per version; the first complete failure sample inputs/timeline/log, exact query source and selected original/rebased reports remain under `/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/` and `...1114l/`; their source captures remain in the personal cloud directory above.
 
 Complete-input alignment:PASS. Complete-step duration preservation:PASS with the explicitly measured pre-existing split precision. Two-repetition raw-step numerical diagnostic:above10%. Formal three-repetition compute, observer and simulator acceptance:pending. Rebase the full event/active matrix before using the90 comparisons for acceptance. Preserve the source freezes and all existing owners; do not merge code into the original Dense worktree until its capture and analysis readers end. TP2 state, default/overlap, fixed-target migration, B/A and final skills remain unfinished.

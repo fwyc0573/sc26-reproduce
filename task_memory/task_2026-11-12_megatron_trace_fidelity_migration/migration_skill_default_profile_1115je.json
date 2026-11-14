@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "scope": "Narrow repository draft skill evidence update; no completed migration/B/A claim.",
+  "validator": "skill-creator quick_validate.py: PASS",
+  "reference_targets_checked": 31,
+  "active_source_hashes_unchanged": 2029,
+  "changes": [
+    "Measured physical-placement/profile default-step case",
+    "Completed input qualification and peer member-list occurrence matching"
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/skills/megatron-capture-migration/SKILL.md": "4178680f29ab0a1ebf6cf32ec43d663bc8f73b4501d2879b52530eeaeec3ca0a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/skills/megatron-capture-migration/references/verified-findings.md": "0bf8a37c3c2b1f0cf59fe6d2c5873c1a0853541a1db39ea9996494bc7d65cc50"
+  }
+}

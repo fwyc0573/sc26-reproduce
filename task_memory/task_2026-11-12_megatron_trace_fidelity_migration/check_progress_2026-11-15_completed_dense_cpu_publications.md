@@ -23,11 +23,11 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** analytical profile checkpoint1115ip至1115ix｜**当前前沿：** prepared target Dense strictfake；消费旧Dense rank3。
+**检测窗口：** analytical profile checkpoint1115ip至1115je｜**当前前沿：** Running target Dense strictfake57413；消费旧Dense rank3。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只完成CPU出版核验；IU失败被IV逐项证据定位，IW通过后停止扩展。 |
+| D1 工具打磨 | CLEAR | CPU出版核验完成后停止扩展；P7仅记录本次已测profile/default/input经验，31引用与quick_validate通过。 |
 | D2 细节反复重试 | CLEAR | IU唯一问题为派生浮点和逐位相等，IV证明逐项值不变，IW通过。 |
 | D3 支线问题修补 | CLEAR | 原始trace身份、metadata和源冻结属于验收路径。 |
 | D4 可并行任务停滞 | CLEAR | 两CPU作业并行完成；Qwen8GPU与旧Dense1GPU冲突已记录。 |
@@ -50,7 +50,7 @@
 
 **接下去的路线：**
 
-1. target Dense rank0 strictfake：使用已资格输入和当前九源码preflight提交1H800 → 完成标志：15完整CUDA初始化/算术/状态steps严格一致、业务/终态/source独立验证。
+1. target Dense rank0 strictfake：已用资格输入和九源码preflight提交1H800，保活57413并消费结果 → 完成标志：15完整CUDA初始化/算术/状态steps严格一致、业务/终态/source独立验证。
 2. 并行：保活旧Dense4294并消费剩余rank3结果 → 完成标志：完整controls/exports/同CMD诊断与reader释放；随后允许Qwen8GPU。
 3. P6B compute/default/overlap/fullfake → 达到各case/rank5%/10%后再推进P6A与最终skills。
 

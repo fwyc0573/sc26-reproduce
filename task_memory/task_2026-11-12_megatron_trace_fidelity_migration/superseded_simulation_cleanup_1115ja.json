@@ -1,0 +1,1239 @@
+{
+  "observed_at": "2026-11-14T23:31:27.555146+00:00",
+  "scope": "Authorized current-task redundant/superseded local simulation cleanup only; no cloud changes or GPU control.",
+  "active_source_hash_count": 2029,
+  "removed": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/captures.json",
+      "bytes": 407119,
+      "sha256": "e76c5d1281c88898fb01c6f616d3c243d7891fedfa8a2226ae2f1e3a7b9b6985"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/comparison.json",
+      "bytes": 58753,
+      "sha256": "f04f897b28bcbbd729e03e69358564de83353cd06c35366e8f9495d88ab231e8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample6/rank0.txt",
+      "bytes": 3989,
+      "sha256": "8f476cdb1f32afcefd854cbc857b4e8cb5da3fabc613ac0a3168572001ba2dbc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample6/rank1.txt",
+      "bytes": 3989,
+      "sha256": "be5d05b48b35add484574ef58b904c7acd983609e294c253d9d755069d7b6894"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample6/rank2.txt",
+      "bytes": 5897,
+      "sha256": "566f071e30be85fb7cba8f6b04a0a8987858c667d6e8737a75e557c061537408"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample6/rank3.txt",
+      "bytes": 5896,
+      "sha256": "8c857a0ae937d6541d612f202e70dfadd692e2ff9398fabfaabbce406351b22b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample7/rank0.txt",
+      "bytes": 3997,
+      "sha256": "b6cdeceba949c8d2320a0d53280bee966c6475214c6ab1392c110feacb921cdc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample7/rank1.txt",
+      "bytes": 3995,
+      "sha256": "060c69e4d01f0451194083bf7c02c73a7bdc7665c289dfeaf9b8a419cfb693b3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample7/rank2.txt",
+      "bytes": 5902,
+      "sha256": "67e0326fb1cae82b633602b7ec892ceb8a44fd831c7dab00d8768f42d99ab83d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample7/rank3.txt",
+      "bytes": 5902,
+      "sha256": "f9399775bc05389c741992fd8e936ef6df5f4e16fc738a93661bb9efb993c4a7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample8/rank0.txt",
+      "bytes": 4004,
+      "sha256": "d73a0ec8126d86530014117b4cd98190e3a5647e387674206910b791ede52c16"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample8/rank1.txt",
+      "bytes": 4004,
+      "sha256": "82f5b4d8eaddb06dff0503a47eb393a99a9585b50eeb5b0dbf5b1db6f413d6de"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample8/rank2.txt",
+      "bytes": 5910,
+      "sha256": "48a75dee22e908aa8a67dd8414cf6676c46dd849565b00939f53c40804a9780d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample8/rank3.txt",
+      "bytes": 5913,
+      "sha256": "fb47e3540e428ed43b8c3cbc1070598e5ade3c88bcb42368aadae01cfc2694cb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample9/rank0.txt",
+      "bytes": 4004,
+      "sha256": "3cd96d1cdb215d8e58b357e62356fe31338bc2ac54c333323005e915b9ae8a7a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample9/rank1.txt",
+      "bytes": 4002,
+      "sha256": "67acfe0c1111e365448444e18a34c5802453e64d4b118943ddb4832f765863a0"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample9/rank2.txt",
+      "bytes": 5912,
+      "sha256": "8e7ae43d67e70fb12f3c69f7079e0b85b0d47b47e1c3dfa8d47d5139b5dcb7df"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample9/rank3.txt",
+      "bytes": 5912,
+      "sha256": "72f2062f2e471dc1b17be5a636d75e5858835c790665f1f56b52dc6d6de63775"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample10/rank0.txt",
+      "bytes": 4004,
+      "sha256": "f14c5d8ef075f39fa667ec802404fbea96d91b0cc1eeffdbaeb70a32b1d2a824"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample10/rank1.txt",
+      "bytes": 4002,
+      "sha256": "c9c658456fef4fe90ce941bfc6ddaceaaee8af1a06b593f75b3f132731b2f35f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample10/rank2.txt",
+      "bytes": 5911,
+      "sha256": "2283f6e72e2dd13e870e5d5d2a9db7d96ee2901fd1d4a1537b7a10608bd63ee5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample10/rank3.txt",
+      "bytes": 5911,
+      "sha256": "491ff5a26867fba6c9f7f826b41022631ceaf28578f4d07ec85b67a10ba002a6"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample11/rank0.txt",
+      "bytes": 4004,
+      "sha256": "1e4ad0aa52a4b0d10fa863bbdb5a408a26aa3dfb5070b910988ce838b5e5d242"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample11/rank1.txt",
+      "bytes": 4003,
+      "sha256": "0a87586f72c7dd519c5eccd6516c1ca206b56778a3681f345fa2bd9f67e60a8f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample11/rank2.txt",
+      "bytes": 5913,
+      "sha256": "b2b6f885200b1a8e0ee709330e4e60ed659cdb9e936ec4dc4befc4163f518650"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample11/rank3.txt",
+      "bytes": 5910,
+      "sha256": "58bbdec5dbc0a7fcf10575314643b93e0990044a205fcb7b2bc0de5049f23b81"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample12/rank0.txt",
+      "bytes": 4001,
+      "sha256": "d4debc5b5833e5f796377ec530ad9ecfc93cfc5d56aaf13cabaaf34d052a3ce7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample12/rank1.txt",
+      "bytes": 4004,
+      "sha256": "aec2c4474361d3f4e8bd21c1f207cdffe7e0decc8e99e44e2e78a80061c231c8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample12/rank2.txt",
+      "bytes": 5912,
+      "sha256": "ed9f50b5b26add8adc0ba09b98fce0d64a8d5eac3c868d1240d4d6036fe75b32"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample12/rank3.txt",
+      "bytes": 5911,
+      "sha256": "4e92fe466b883e29e739e20630c16537e3cc3f6a0852176bbf3a0c1533d512c0"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample13/rank0.txt",
+      "bytes": 4000,
+      "sha256": "81acd5ac6d16366c7226794f7cd90c49a9800e9d500a7b23b524cacb79276602"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample13/rank1.txt",
+      "bytes": 4003,
+      "sha256": "083e6b31b8541aae85c6552745306b5af395f5641dfb20bc2d817a3771992eb2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample13/rank2.txt",
+      "bytes": 5913,
+      "sha256": "ad195c3db40fc3e89bf8a61c59e166c1b61ea96e89afd58e1ebe5afac75a5113"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample13/rank3.txt",
+      "bytes": 5910,
+      "sha256": "524ee45dee6963e6ad77581ab72ac995ff9ce82cdf6bb22894a7a4523a38d05e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample14/rank0.txt",
+      "bytes": 3999,
+      "sha256": "ed3ae8756037c8a562d55d9e84e4d8e1dce182f50f9c4adba0771b4c5d561369"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample14/rank1.txt",
+      "bytes": 3998,
+      "sha256": "7715a16a732ac51e3a7604ffa783dcb86c131d9af339c4cd9d9ba4f4a6446ecb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample14/rank2.txt",
+      "bytes": 5909,
+      "sha256": "c7afee94c2b943d3ff71e17336989ec63c5bacf16aa9ee7003a0761bb9dfc3d3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample14/rank3.txt",
+      "bytes": 5913,
+      "sha256": "b374efe7902c62ab415241fc654cae38aba5361fc016852a64d5c4d9884e4ba3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample5/rank0.txt",
+      "bytes": 3993,
+      "sha256": "06bb0abd632e0af5495ed9db86204080c839fc5a809fa9760840ebbdd3122904"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample5/rank1.txt",
+      "bytes": 3989,
+      "sha256": "76e7b986ffb1b555521206e63402e7050b2a7dfdfff261302b4e881f9af1e444"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample5/rank2.txt",
+      "bytes": 5896,
+      "sha256": "58054920dfa22c0dee8c6d25fb305c4896a7ceef6be9f171b82ca44fd7796611"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample5/rank3.txt",
+      "bytes": 5895,
+      "sha256": "6dd463f60db6feedb6c741bb1825fef5eec3e828c2b39063c85e2a7866c9e382"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample6/rank0.txt",
+      "bytes": 3990,
+      "sha256": "26d4cd95fa119da023e34baa89d7bf6fc8039d3720514a978502ab4f5fdef524"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample6/rank1.txt",
+      "bytes": 3989,
+      "sha256": "7a78c7698479e0ce298b3e2f1be9bb013154e8a98e81ffaa3567f6dffd57df84"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample6/rank2.txt",
+      "bytes": 5894,
+      "sha256": "6250f870edd2ff42a5cabc48397207cdbd3f457070a5e779a24eec3bcbf58e49"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample6/rank3.txt",
+      "bytes": 5895,
+      "sha256": "dc053373d8fd9e98b4278a6b4ea3fdfb2120605a54edd1843c9bc9ac183884f5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample7/rank0.txt",
+      "bytes": 3997,
+      "sha256": "d8cfac325ee180bb73d4148e3a4cf1c9b754d821b28edd2a9c2780947cbaeeac"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample7/rank1.txt",
+      "bytes": 3995,
+      "sha256": "f455cb63df7f02f10bcd6d5bc2c3368f431e358d984b04dfb8e1334cd8ef4364"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample7/rank2.txt",
+      "bytes": 5906,
+      "sha256": "f9c9bea069b6b68ed5d34f4f918db9e42bc7f1756d9c9002f9c5c060906ffc72"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample7/rank3.txt",
+      "bytes": 5902,
+      "sha256": "340fbb39da60444603d6abbb90f0278301923c8f759be47a196216d51d59dc2f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample8/rank0.txt",
+      "bytes": 4004,
+      "sha256": "69a56ee0d26aa432e6be5526b73563f29430e0717d79e394df3e1bce0501bba2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample8/rank1.txt",
+      "bytes": 4003,
+      "sha256": "7f098278c5d42db149fc8a44c82162b0d5aa7d87b980d601bcf0e29a01221168"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample8/rank2.txt",
+      "bytes": 5911,
+      "sha256": "7cc19738549a8a232fc54208a861fc8bedb78c156025795a384d0e18eb21cc42"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample8/rank3.txt",
+      "bytes": 5905,
+      "sha256": "da1828c46617abc82d95043613765cbf38d943cde6200ccd8e8e5dfbb803e6a2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample9/rank0.txt",
+      "bytes": 4001,
+      "sha256": "c35f0bf3f9418d2ff2f24174c8afccb4e41518f3deb0021ea5e1b66a0d368077"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample9/rank1.txt",
+      "bytes": 4003,
+      "sha256": "5873bbc7c4e889eaf1f1d9e86712405af4d44ff1f1e8c2e0d29c7e1972ca7040"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample9/rank2.txt",
+      "bytes": 5909,
+      "sha256": "fa3753ed1fc8200ab81a098c84152f2db107187d09d2d9bc4d5876a50df57752"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample9/rank3.txt",
+      "bytes": 5913,
+      "sha256": "4e20fb9d5d4406e8462b9841663fefafe60c1421d3de3da94f86b695dcc13e0b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample10/rank0.txt",
+      "bytes": 4003,
+      "sha256": "dbd9c67a257e064e763420171b9571f4874fc97c208777901851fbb3788e8df9"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample10/rank1.txt",
+      "bytes": 4002,
+      "sha256": "fd10399c9848d744b965dc2b0bd9b17ab4de5e4177e8ff4c730e24b5cef5b74e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample10/rank2.txt",
+      "bytes": 5911,
+      "sha256": "c4031ac458efee28eb5a6328e5d45ff18a3c0fb19a2e725ec48d1c926ed4b7bb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample10/rank3.txt",
+      "bytes": 5909,
+      "sha256": "44e7711831fa11e61c4efaeb91ab0594f8b891235b2bf891db33e34528694999"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample11/rank0.txt",
+      "bytes": 3997,
+      "sha256": "754b18039ebf3ac79591a8f7791bf1a68f2b3bb398cba73c706b67b921b5bd23"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample11/rank1.txt",
+      "bytes": 4004,
+      "sha256": "1efda04c8e3dacbccb54f5deca9dae31de44144c1d3a70d07200f03d27ab5b0b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample11/rank2.txt",
+      "bytes": 5909,
+      "sha256": "792288a3b31f4f7be443f361243f85eef8965946a8188c3a75876861065d8bf5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample11/rank3.txt",
+      "bytes": 5911,
+      "sha256": "410eacd5d0c1fb3b0dea3a8c391b4ce1e214c4274f355179dfa6e9f4b8c3b477"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample12/rank0.txt",
+      "bytes": 4000,
+      "sha256": "56866fd258396913ecab20cb114a2630ab2a62f205d8db476bc5a60d14caed0a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample12/rank1.txt",
+      "bytes": 4001,
+      "sha256": "cbce8ee3e95f851688b57b43841d088ea2a0a06d2be787f919934afa69e527da"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample12/rank2.txt",
+      "bytes": 5909,
+      "sha256": "f00ba116b2a2af78f4007c77ae038d6c13cfd61b618a0bf5bc45b814d1c425e1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample12/rank3.txt",
+      "bytes": 5906,
+      "sha256": "d0a78ddd1723091927c22cecfbc0719092f0f85a458abf129eacf98de9d3bdb0"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample13/rank0.txt",
+      "bytes": 4000,
+      "sha256": "3f9418a0a8e57702b971d70f4b8df9e9795a29252af3db8f68f10086b81ce694"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample13/rank1.txt",
+      "bytes": 4004,
+      "sha256": "8aebb997db8439e6ac27c79289d03dc6c73359be96bb1cca195b5d6d2898fd7b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample13/rank2.txt",
+      "bytes": 5912,
+      "sha256": "7e85f4d1579ad8f9ff3b94a40a9f6cc2cc89259767a7ba988a780a7ea6864162"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample13/rank3.txt",
+      "bytes": 5915,
+      "sha256": "c71c7111545acdcb3d3dfef99f00633b1f8d177486685c0716a3f1dc1dfd201b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample14/rank0.txt",
+      "bytes": 4003,
+      "sha256": "fff8d2a7a1dfc2a854f489ababe2367bbb4b612d108ce4916e77cf8ac3b54f7f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample14/rank1.txt",
+      "bytes": 4003,
+      "sha256": "1a1b4426a27213a3a0e8b0d5c42020f57a1c16ee6072f8bec4bcb963a866b28f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample14/rank2.txt",
+      "bytes": 5912,
+      "sha256": "9435a022b0bf40172e5ba876c92a0abf6575a231817a05dedf3ad776856a0257"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample14/rank3.txt",
+      "bytes": 5912,
+      "sha256": "cbe2584aa9121c7573794d4615293af265ba8964793be1ab9f48c909ae04d4fa"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample6/simulation.log",
+      "bytes": 100505,
+      "sha256": "59308adf0066d6e378bbc939086e5bd184ea13d8c2d39ad0742500b41364b72b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample6/simulation.json",
+      "bytes": 58345,
+      "sha256": "24049eb52a43c511f8dce8a524a13148c830b5230e98b73eb81b375366abd389"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample7/simulation.log",
+      "bytes": 100416,
+      "sha256": "8e332d1d78bc7dae68f530212b243d2feb5c8ed01b4fd042442d583df82dabb8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample7/simulation.json",
+      "bytes": 58353,
+      "sha256": "2876a5ddc48db64c4d3418aa293c4f3823be27621a31316504d901c8659da6e9"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample8/simulation.log",
+      "bytes": 100669,
+      "sha256": "af0d7ad5487f17cfde11899f6c86d292c0b9aac061659077a36fe9efee28615d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample8/simulation.json",
+      "bytes": 58359,
+      "sha256": "adceeac4b18140e670a16ef8f4ecdcb7b37f897757ed413cc377bf1cbb8c508d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample9/simulation.log",
+      "bytes": 100361,
+      "sha256": "66a8038bf254da1c5e3f7cfb97920e36268162b047312e749b041dfcf3499251"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample9/simulation.json",
+      "bytes": 58388,
+      "sha256": "3cd1a9c8dc75655c5951d92bb4123e5b14befe41cd0523359daeff2de7101978"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample10/simulation.log",
+      "bytes": 100385,
+      "sha256": "6c3041b6d370a63e2bed0fb443ec3bac063dd5fb7f3eefd4086dac37a464eb22"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample10/simulation.json",
+      "bytes": 58340,
+      "sha256": "3c03069223b03a23969cd48fa55469d1fb363517073399a7455ed56346f89393"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample11/simulation.log",
+      "bytes": 100400,
+      "sha256": "a5b101e4a4659273d140f99cbaf6913de0025dfeae196024b9dd7e2ea64f3104"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample11/simulation.json",
+      "bytes": 58346,
+      "sha256": "7d93c08a764c88415c331a48aeefbca8fe284855fee6e168a1dd1b4fa9545b9b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample12/simulation.log",
+      "bytes": 100588,
+      "sha256": "cfc657e9d48ad1f39081bf8f58cf06b73b4308ae3ad004c6a5f497cf470cebc4"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample12/simulation.json",
+      "bytes": 58392,
+      "sha256": "d1234e8df22829c61517e5cbc3e50ecdcaf4b7b93b7006349cce9c0bf52ae9be"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample13/simulation.log",
+      "bytes": 100555,
+      "sha256": "e8ff19ed5a5c41961af64c79d284c32cbb1418c1452063478e0ae2704c3ee7d7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample13/simulation.json",
+      "bytes": 58357,
+      "sha256": "1a44f90fae988fd6864a6b0c8ab751a6fa3f830f2be67e1b91513fab4eeca0fd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample14/simulation.log",
+      "bytes": 100360,
+      "sha256": "f3506bb6d37fc8d6da2109630d6f066235eb5b0500c017c540cbdd0023280e2d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample14/simulation.json",
+      "bytes": 58338,
+      "sha256": "776c7efed09524a2327f706e6b9c219bb8ee53b64505812a0a50a250d6094bf8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample5/simulation.log",
+      "bytes": 100121,
+      "sha256": "efbbff192b0bf3847751a018cc3c5b702f1a305a61bcce09b82e2b74a8fdb8c7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample5/simulation.json",
+      "bytes": 59256,
+      "sha256": "11b03ae12af52fcfaa046d577b1bbe88f93ca73ac1ebb0881e41c7c1631577e8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample6/simulation.log",
+      "bytes": 100308,
+      "sha256": "b4b1eddd6a32c1ec997e1e6f346f3850f485ec8af5ca67a5c5f012912da96387"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample6/simulation.json",
+      "bytes": 58316,
+      "sha256": "f72b5a6cf05a882d5f007b1209af0c2a97f2bb757d6187e3c13bed280367e952"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample7/simulation.log",
+      "bytes": 100353,
+      "sha256": "25bab20d7d51b72f3b7742de4926b1e332b0108e2bb744873d8feb974cbb297b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample7/simulation.json",
+      "bytes": 58375,
+      "sha256": "c5b85ea698e2b6afe6e357b914a3760b2b43c5ff544e529e4ca407f753aebc4b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample8/simulation.log",
+      "bytes": 100507,
+      "sha256": "50af132d049bbddb884636eda9950b7557fbda35a9db10609e6f2b877a45445c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample8/simulation.json",
+      "bytes": 58325,
+      "sha256": "319b74cb3b597c3495e3cc95480ddd2da57a921238e4443f64a3bf54d1642a32"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample9/simulation.log",
+      "bytes": 100406,
+      "sha256": "d1a23da3e3b0898ec91b16d3a7a913d0baf24d0425bfaf44bdeb7edbfa60f586"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample9/simulation.json",
+      "bytes": 58349,
+      "sha256": "3b4785b9dd8959cd10508ab0f6cd9be000fb6aec2454fa682a3e03a0d55a5f89"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample10/simulation.log",
+      "bytes": 100515,
+      "sha256": "f37ff5a8b1d95ef0f225bba7525899673bce2bb69251e5dacbc87afb97d9c97f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample10/simulation.json",
+      "bytes": 58353,
+      "sha256": "e23857a9cef78b565f0479adea5e04058292bb609441b44fce3ed7ba166a4cbb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample11/simulation.log",
+      "bytes": 100514,
+      "sha256": "736f738446f39ecbbecd0b48b23511c8d6f390d3d25602d09df49a762c1edef5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample11/simulation.json",
+      "bytes": 58327,
+      "sha256": "79de1153ac00fee77848c7de26350608091e9a63183ba7d6abca991c70570fd2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample12/simulation.log",
+      "bytes": 100504,
+      "sha256": "c4ab0f75fed366425b69deb20638d2974674bf2348a185e617a5644b1701bdb2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample12/simulation.json",
+      "bytes": 58322,
+      "sha256": "41ee8e219ae89b65a6a36fd83c10f5ef4b4177874092da9ca392b78fb6c557e1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample13/simulation.log",
+      "bytes": 100445,
+      "sha256": "fa3a64602fc17afd24e2f59db52375f281990869f7230f2328c24427a8a4b0bf"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample13/simulation.json",
+      "bytes": 58380,
+      "sha256": "a6d81606365c1ae4fbb7a371f3a9b18f3506c7287ceff2fcfd45e749f6f6e1a1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample14/simulation.log",
+      "bytes": 100362,
+      "sha256": "cf0db0f07e88569b0dab7736ce07caeed24fd2f292030d67077254735e85d701"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample14/simulation.json",
+      "bytes": 58321,
+      "sha256": "d6a190722bb87a72561268da7ba150b0792b2b056175bdd0993e633d91838acf"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/comparison.json",
+      "bytes": 58562,
+      "sha256": "2cbbe245d35e78faa0143ce06e1edcf0656a6eb9d9a6b43ed42c6f1a2dab4c96"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank0.txt",
+      "bytes": 3989,
+      "sha256": "28a736fa1e51b7a68865721430dd51671c22df0b2a5795c5dc3b1bf3a440b940"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank1.txt",
+      "bytes": 3989,
+      "sha256": "0eb4fd1781260480913da3b7880d408effe9a2756d1d784127dc9e314020a96a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank2.txt",
+      "bytes": 5897,
+      "sha256": "c0d41023e53607eb3570ca2fba8d47b63c1580bcaef4c3685075aa9e7848b3df"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank3.txt",
+      "bytes": 5896,
+      "sha256": "c86805ba3b62c813cf32968329a23f067d750de4f24a4e644e09146715164510"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank0.txt",
+      "bytes": 3991,
+      "sha256": "1ae2287e5b055f12e8cc59b0ece0215fe01b50e10aacf93177fcc2e48f2ee5ff"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank1.txt",
+      "bytes": 3989,
+      "sha256": "4ff496069ebc909166a2b4c0b0fdbfcf0305a5c0d7ce622d9a3776b402e86ff8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank2.txt",
+      "bytes": 5894,
+      "sha256": "8408c9320c64796060be7a20f3c2b22199313f4eac59c731280f867b682df1b8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank3.txt",
+      "bytes": 5894,
+      "sha256": "ce458fbdacf3a0a94ccee1aae736b9087211f264af2dbd3b147e5479c0cb6a14"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank0.txt",
+      "bytes": 3992,
+      "sha256": "9b9692e111a0ac40ab08957f18adbca5983ec88c2995ad4b5fa3a803385cf8f1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank1.txt",
+      "bytes": 3992,
+      "sha256": "6e007617b0db4347c15745318861df8a199516c92b89a953e4a1036da04b5950"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank2.txt",
+      "bytes": 5894,
+      "sha256": "d8782743e0715f4a824a0d1c1d85015c6b5f9167fd09587308ddfa3461bf2e95"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank3.txt",
+      "bytes": 5897,
+      "sha256": "040e4a972e7822a91b5a1c39d7bb430ecec6ee79e630006ee4bf37fc513f3a11"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank0.txt",
+      "bytes": 3992,
+      "sha256": "9252e908aeee4a24820ff2cd7f80fccc84e93694a280f7129f9984e8442b4cab"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank1.txt",
+      "bytes": 3990,
+      "sha256": "2a92a3f21c5133d10685526c3f0562dba05c9ebe39c7fcee7d11d89ccfad836a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank2.txt",
+      "bytes": 5896,
+      "sha256": "c0e483527a93f125df4409dafa8e5e04f17b9146eda6e3e8ea180a6e5edb605e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank3.txt",
+      "bytes": 5896,
+      "sha256": "75e403876af973d3a5bd6fefaca84ae7fc8d0e88043b05e5fc75f8d23605e129"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank0.txt",
+      "bytes": 3992,
+      "sha256": "cf9a6274c8c55e7dbceca20b476dd43816b5dc9966cdc9961a736549036b64ad"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank1.txt",
+      "bytes": 3990,
+      "sha256": "04a083f804686b32c67b1d034e8a9e5b78f5fe4eaa1fe2d578a35fa288ea3d7c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank2.txt",
+      "bytes": 5895,
+      "sha256": "5c3ade46a8561114834e290d3439bff93f3a74dffe413e76cefa7042511a263a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank3.txt",
+      "bytes": 5895,
+      "sha256": "352dd33f5cfdcee5fb32253dc4b45b9f00cf18d9d65b369efd6956b0e1757988"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank0.txt",
+      "bytes": 3992,
+      "sha256": "c9152ac958d3678f8dededdaa8dc02d37e53b646913725e519b919f45816663f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank1.txt",
+      "bytes": 3991,
+      "sha256": "9a72378e3d08ed92f6bd5a30c3240f081930fb7213d914b88632e46f962341a8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank2.txt",
+      "bytes": 5897,
+      "sha256": "048c1155ab16f6e663cc2240d91f4ba560f99a8792f2c20d2f92011510c0bbe6"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank3.txt",
+      "bytes": 5894,
+      "sha256": "57909485df974bf61d5fa5a0b1904e44507f27ef75f2bf3c55c7600451888322"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank0.txt",
+      "bytes": 3989,
+      "sha256": "0cd87984081b119db676da7455766ca59c8a15d291f46d0cac4fea9d2c6c4ff6"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank1.txt",
+      "bytes": 3992,
+      "sha256": "8e7fdc1dd11f9510d92e325db2d2b2994a161bac965820fb50eae054f663a233"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank2.txt",
+      "bytes": 5896,
+      "sha256": "f2de3816afb100f59a7d4249808d7abf6da22619609eaa5455c208c73215a9f8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank3.txt",
+      "bytes": 5895,
+      "sha256": "b2284ad6b9b1594c69f4d3882f96cbed94681e38cb09097e5e6b16afe69822f8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank0.txt",
+      "bytes": 3988,
+      "sha256": "b073ff9e93803c10ac9214b13648be8dc97e0e6d6712f6dc145dab63f349ac1e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank1.txt",
+      "bytes": 3991,
+      "sha256": "b5ce2bb97b24419b5a4ccc1fa24bcf83b02d29e874191eac2b4c72f575271a08"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank2.txt",
+      "bytes": 5897,
+      "sha256": "85abcc9d3b70b717799b9c9726877d175d9d067544d1754582ba525867158989"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank3.txt",
+      "bytes": 5894,
+      "sha256": "552359b870c897b0f0f715688415bc7b4407d7e5e9374ec62d495bcc5665ab51"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank0.txt",
+      "bytes": 3987,
+      "sha256": "db4d667bbc2ef179ead1267e89ce2dd212b006b4ac62ccfa514fa4a6db51bd65"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank1.txt",
+      "bytes": 3986,
+      "sha256": "69db8fe7ae29f02f10972a3f3063f498392b0184fdc998f90fda019c8fb17fd7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank2.txt",
+      "bytes": 5893,
+      "sha256": "261fdd411e63d7a1287f9ff47435c9d7dacb08306731e9ed9795b354fca2c07f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank3.txt",
+      "bytes": 5897,
+      "sha256": "c5c22f562e69326863b56ab3cfc29749b0dd4ddc39d4cb7816d305458b122852"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank0.txt",
+      "bytes": 3993,
+      "sha256": "06bb0abd632e0af5495ed9db86204080c839fc5a809fa9760840ebbdd3122904"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank1.txt",
+      "bytes": 3989,
+      "sha256": "76e7b986ffb1b555521206e63402e7050b2a7dfdfff261302b4e881f9af1e444"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank2.txt",
+      "bytes": 5896,
+      "sha256": "58054920dfa22c0dee8c6d25fb305c4896a7ceef6be9f171b82ca44fd7796611"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank3.txt",
+      "bytes": 5895,
+      "sha256": "6dd463f60db6feedb6c741bb1825fef5eec3e828c2b39063c85e2a7866c9e382"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank0.txt",
+      "bytes": 3990,
+      "sha256": "1818f5fe2bb7e1186cc36c8e2afff90f59467d7223c96f0ef08b7955a896d199"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank1.txt",
+      "bytes": 3989,
+      "sha256": "abb33107a3059c527395c0f0c4cc8187b902f93703342b747c3ebb2f9e054ccc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank2.txt",
+      "bytes": 5894,
+      "sha256": "f5250f51bd8e68fd79d906f0942dc08a07e1be33e8102b832b3e3319371aa742"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank3.txt",
+      "bytes": 5895,
+      "sha256": "16a8f93cb8d8497f92cd8ea1cbf4397bddd7aa688e53ed2e4f9e5b4315c0074b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank0.txt",
+      "bytes": 3991,
+      "sha256": "d3e80f4cbc1cab42d21178c0be322055b806044db47d59796cb2ca51036ad519"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank1.txt",
+      "bytes": 3989,
+      "sha256": "c703c1d3a80e035a04f14a6a9339e3f4239e1bd29d21b37a83b789b75927a761"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank2.txt",
+      "bytes": 5898,
+      "sha256": "d1bd9419b755a6d4d877d8003ef25b3f60211cbe196c3cd9eaaadafb3d0ab427"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank3.txt",
+      "bytes": 5894,
+      "sha256": "e41bcbbca2c45b24bc132969dd8360a42abd3a3e4fe9c04c8c8e73a621f1acdc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank0.txt",
+      "bytes": 3992,
+      "sha256": "8294d37ad5233621c7e00d0b91dc1da8d06d3906661e91a9d4069ff4bb15bdaa"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank1.txt",
+      "bytes": 3991,
+      "sha256": "3ad7f2c1339dff3489a15f3d5c6537cdaa54260b9a9cbb3abff1e7de53461b8b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank2.txt",
+      "bytes": 5895,
+      "sha256": "b0cb7cfb50a719260944118a8e36988409393f19261f9b01de01d59381e8fdad"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank3.txt",
+      "bytes": 5889,
+      "sha256": "fc3fb6a1396fa286f6ccdeadf57f131879c7f6337111dda46864a553268ed9c1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank0.txt",
+      "bytes": 3989,
+      "sha256": "993fb41dd2e220836448975e97a816ce7e3be41dab59d7c6571ba3a2174bffb8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank1.txt",
+      "bytes": 3991,
+      "sha256": "f2b3755c1f787867efc68ef315bdd42144c5c73837db70a7a44d38a9570e8f8c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank2.txt",
+      "bytes": 5893,
+      "sha256": "885dd73ffb605054261092f07eb14a9e3c8784a1185334d434752181494249e4"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank3.txt",
+      "bytes": 5897,
+      "sha256": "5e45b676de2ee6fa10b87c478d52dd4b65607b04d67effdbdf3da984800f7d41"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank0.txt",
+      "bytes": 3991,
+      "sha256": "ad3997314ba5de04ce6556e61917f84e5b3540988257d7b5845373d417141eb3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank1.txt",
+      "bytes": 3990,
+      "sha256": "a658b042773a7f4a61b34beff2369187f1bf0440ee430e7ff5b896fcab609134"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank2.txt",
+      "bytes": 5895,
+      "sha256": "9d0bd60e1c70880fdc0eddab5fb7bfdf75787797d5fa9caf501c734ca6353e68"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank3.txt",
+      "bytes": 5893,
+      "sha256": "1c7b0585cdc1e1f027a6267319f4d826df2747194bcf9631770b7c80a8f919f0"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank0.txt",
+      "bytes": 3985,
+      "sha256": "27acc50836fcfed332c39cd2aa071183b678a108ed80a8188f1fa7b536f3db4f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank1.txt",
+      "bytes": 3992,
+      "sha256": "3890563f040544fec1f3faf0d3df18b8fc85855eb6dfcc5fec0e376cad8cf8f2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank2.txt",
+      "bytes": 5893,
+      "sha256": "d0556ae81f1baecb14cf2d9d4fc955dc1bba43f677bc61b066fba1d3bca7413d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank3.txt",
+      "bytes": 5895,
+      "sha256": "7e35b1325686a3ed5059ed14844c9d682135a600c3d1e849142ed96e1843f033"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank0.txt",
+      "bytes": 3988,
+      "sha256": "d40409184f53e8bead0f465c697f8deb232a79c9bdf7449f51166501c4456b5b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank1.txt",
+      "bytes": 3989,
+      "sha256": "ca37f0ca3cf83f6758ff5e77b14b8b302c758a8365eba2c07b99e40c0500a85c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank2.txt",
+      "bytes": 5893,
+      "sha256": "0e70bbbdc21561c26a3b3df9944f36b40d9550d2af73da2910c225a0788c6bc7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank3.txt",
+      "bytes": 5890,
+      "sha256": "9f491e97f481d5209a2f8d7c615b4a004dfeb30fa1e4312226aacb02e0e47918"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank0.txt",
+      "bytes": 3988,
+      "sha256": "c131bdc397a788402f72977fa594ddf1183faac34fbea18366711b06f8f69c9f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank1.txt",
+      "bytes": 3992,
+      "sha256": "52b2f302e6a3023840aa4a451a75edfdf5c6cc2508737c642fcdb772f971760e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank2.txt",
+      "bytes": 5896,
+      "sha256": "a9010a21cfac06c7bb725679f95c03abf05c2fe44899e6ca148257e784f894de"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank3.txt",
+      "bytes": 5899,
+      "sha256": "7e6c5ea4bd70634d51f5529e37a3ffa42edd7a46398bcf3379f040ed179ba51a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank0.txt",
+      "bytes": 3991,
+      "sha256": "66b76b08c9287bc3262e4fe3c1362e4fdebfe8da19213cccb0f0f4e2e45e9c7d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank1.txt",
+      "bytes": 3991,
+      "sha256": "b485e33f5e47c7c72d69e0066572e91d42cb4cd234783727215dab4fc66e2b1d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank2.txt",
+      "bytes": 5896,
+      "sha256": "1ae9e744635ee280fb8972d365525f19debf04f19930a529845f4d658ced1552"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank3.txt",
+      "bytes": 5896,
+      "sha256": "0ccb62850a91941ae4b4d6e64b12418a0e0444c957091d88145e70681a25b515"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample6/simulation.log",
+      "bytes": 100206,
+      "sha256": "47fc133c8d5157a777d410ab60a893476c022d916e9a7fb20e8d12796d5e94f0"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample6/simulation.json",
+      "bytes": 59264,
+      "sha256": "7450378ada13501abdca4f553530f2fc848d3cca4cb090bdf326b43565f57475"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample7/simulation.log",
+      "bytes": 100114,
+      "sha256": "4e19ef4542cf19dc38844b6494c9c820020cabfef173fbe5fba576b0c708c977"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample7/simulation.json",
+      "bytes": 59268,
+      "sha256": "b31e165dc68fd5ce8eb967293a8ef67dc4f0edf6708cbf2c8252580986109b6c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample8/simulation.log",
+      "bytes": 100262,
+      "sha256": "ec7b307539cd8f74219706d0e431ac2643b70f3cab398e9a593d4605167379e9"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample8/simulation.json",
+      "bytes": 59299,
+      "sha256": "7696a5ca85f2abd9ba7a450e2912f2896736d26c8319ca55fbfb09899acbbc9a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample9/simulation.log",
+      "bytes": 100254,
+      "sha256": "0985a590d1d749fc761b8fcfbaefd6e48c7596409b0a6f1fd2c0720327209cff"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample9/simulation.json",
+      "bytes": 59261,
+      "sha256": "71c081c80f0af29b4ae5cc13b6c4caf648a27f3222dca4d6e399bec6f6203eb3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample10/simulation.log",
+      "bytes": 100210,
+      "sha256": "f136c43f632552312dbf7d23109301115cc70c4a88c5076b84e2186d469f010d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample10/simulation.json",
+      "bytes": 59273,
+      "sha256": "1bb9eaaab333f3d7d3b1fdf4118c404c5c2c6c0467a1f990e30e772abe088f3b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample11/simulation.log",
+      "bytes": 100210,
+      "sha256": "e6180f4f886f51318f50dbfcce579664db2fa0bb44e98b9d4be5d44ad4dcad6d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample11/simulation.json",
+      "bytes": 59286,
+      "sha256": "32dc96244e95d965520dfcbe645a444cb69514c6d09e0ec918e4529ec029157e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample12/simulation.log",
+      "bytes": 100254,
+      "sha256": "d5d0de04902dc22eafbe675cb67d2145f59c0037942338a2f77d2e69f225d980"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample12/simulation.json",
+      "bytes": 59285,
+      "sha256": "91d973ecf48dfadc8a3d90ff4132d72a1f9118bacea2d9b0d07b4bd221bb19d3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample13/simulation.log",
+      "bytes": 100311,
+      "sha256": "577d253093c36c91019de179c9e62acef3492a228e061700ae8f9b5655ac3c78"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample13/simulation.json",
+      "bytes": 59313,
+      "sha256": "df90fde1d3fdef8cd8774d715dad3a7824e6a7dc0a6a413b94e37283977c0f3f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample14/simulation.log",
+      "bytes": 100144,
+      "sha256": "921ba4db1db8483d3d9bcfd9f762cf9d9b2687bbc222dacb865925c0704d55d8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample14/simulation.json",
+      "bytes": 59271,
+      "sha256": "8f1718504aa6557eb79c58611c1f9aa4a079983890ac309abc815cb5de103acd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample5/simulation.log",
+      "bytes": 100121,
+      "sha256": "bcc089f0552f2eaee7b3cb2711d7441e19eb54d3d145e7fccf8dd77d4aff90d1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample5/simulation.json",
+      "bytes": 59256,
+      "sha256": "a2b56ca745328951fa9d0916b38533b9a39ce80a0a7209ad87826c4d77b45174"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample6/simulation.log",
+      "bytes": 100172,
+      "sha256": "97ded14ef79e43c5b0dea830f343579efd9930530e17c9e1f2f417f4e12320fd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample6/simulation.json",
+      "bytes": 59244,
+      "sha256": "8961ea260c43c39611549d794bec9fcc42b6af52d9a37f47edf543deb58019bc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample7/simulation.log",
+      "bytes": 100122,
+      "sha256": "ac038bad6a758b50f0803968f66ce9ba0db280cfd23c00cf8d24d41e329cd354"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample7/simulation.json",
+      "bytes": 59248,
+      "sha256": "38abe87738ae4c24f5251338b8ce50c463372f912753b1ba4cb52b49891d7b30"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample8/simulation.log",
+      "bytes": 100264,
+      "sha256": "7f9af73253e44e8524d20da3f8f012efa91d417cfdfc918662975003cc0499d1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample8/simulation.json",
+      "bytes": 59263,
+      "sha256": "736f18aa10cde6f2b923824872253f8057dfd0fd5c5b6242fd0d4b37150ef0d1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample9/simulation.log",
+      "bytes": 100141,
+      "sha256": "267579d5744c514addca62dd3223cb86274e216dbac75fada2914c6f559034e9"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample9/simulation.json",
+      "bytes": 59252,
+      "sha256": "05e0251b2455ac455232aba1501318f318c034aa52866c93f6b39551b59b6dcc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample10/simulation.log",
+      "bytes": 100220,
+      "sha256": "ad4be46c682f9b98ba2edaec9086a7b2183c588406f0e9d00df573483e644fb8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample10/simulation.json",
+      "bytes": 59266,
+      "sha256": "a03819b9710dfd242076f837ddf076f20f4124eb8f058e3c26b9df1d2cf9ebcd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample11/simulation.log",
+      "bytes": 100184,
+      "sha256": "8df8ddca75e3f9decb675c1ddcde561eb9a02956fb1e34aa283a14b6ea4b57ad"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample11/simulation.json",
+      "bytes": 59269,
+      "sha256": "4ff16b1f4f1e1e55f1ab5615ab7a76657ae4a1cab9b15b0d3c290d6c729832e2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample12/simulation.log",
+      "bytes": 100149,
+      "sha256": "7a08b12be8c34221e1af2ddb3ee624829513cbb15f2967254944ca9e2a720e41"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample12/simulation.json",
+      "bytes": 59263,
+      "sha256": "845a25c57e090cdfa5d1b3db6748ac8b1e1f1891a28bb7274f1356bb048bb9ab"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample13/simulation.log",
+      "bytes": 100088,
+      "sha256": "8ab6cb0e24203cbbd99ca62273804f0b6d4d3fc3634166ec1169c7c4e97b57ca"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample13/simulation.json",
+      "bytes": 59259,
+      "sha256": "c09570894a5439e5c17a81e3469796fdf950ec6d8de88b6ca8cdac773e8870ce"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample14/simulation.log",
+      "bytes": 100253,
+      "sha256": "acbe2ec16dbaab642ab20dafbbec64899d529f4e3b6c6e318abf718feeb86383"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition1_sample14/simulation.json",
+      "bytes": 59274,
+      "sha256": "210f75227efd22d54a299e8a80650e717fe9ce16c19affb7f1251d5fc198a840"
+    }
+  ],
+  "retained": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/remote_query.py",
+      "bytes": 3379
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/recover.log",
+      "bytes": 110
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/compare.log",
+      "bytes": 52
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/compare-execution.log",
+      "bytes": 1780
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample5/rank0.txt",
+      "bytes": 3991
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample5/rank1.txt",
+      "bytes": 3992
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample5/rank2.txt",
+      "bytes": 5892
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample5/rank3.txt",
+      "bytes": 5894
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample5/simulation.log",
+      "bytes": 100301
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample5/simulation.json",
+      "bytes": 59244
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/input_alignment.json",
+      "bytes": 39466
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/compare-execution.log",
+      "bytes": 1787
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank0.txt",
+      "bytes": 3991
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank1.txt",
+      "bytes": 3992
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank2.txt",
+      "bytes": 5892
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank3.txt",
+      "bytes": 5894
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample5/simulation.log",
+      "bytes": 100295
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/results/event_on/repetition0_sample5/simulation.json",
+      "bytes": 59244
+    }
+  ],
+  "removed_files": 231,
+  "removed_bytes": 7324147,
+  "active_hashes_unchanged": true
+}

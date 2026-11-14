@@ -1,0 +1,220 @@
+{
+  "scope": "Current task readers only; historical unreleased flags do not prove an active reader. Inventory excludes pinned target source/runtime/other tasks.",
+  "current_receipts": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_cmd_gpu_submission_1115as.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_strict_fake_submission_1115hr.json"
+  ],
+  "active_frozen_source_count": 2029,
+  "largest": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-initial-shared-1112e.pt",
+      "bytes": 420480320,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-core020-dense-cache-1115bs",
+      "bytes": 9995414,
+      "files": 12,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-two-audits-1113b.json",
+      "bytes": 9545745,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-complete-controls-1112c-analysis.json",
+      "bytes": 6286039,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-tp-embedding-native-1114b",
+      "bytes": 4230574,
+      "files": 9,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k",
+      "bytes": 4044795,
+      "files": 126,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-apex-575968b",
+      "bytes": 4032027,
+      "files": 475,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l",
+      "bytes": 3684548,
+      "files": 123,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-next-fake-state-inputs.json",
+      "bytes": 3001307,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-fidelity-cpu-venv",
+      "bytes": 2559306,
+      "files": 240,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep",
+      "bytes": 2547563,
+      "files": 13,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-output-shapes-full-comparison-1113b.json",
+      "bytes": 1529958,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-first-fake-state-inputs.json",
+      "bytes": 1497580,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-cuda_cccl-12.3.2.tar.xz",
+      "bytes": 1148952,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-replay-1112a-evidence.json",
+      "bytes": 1124204,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-cuda_cudart-12.3.2.tar.xz",
+      "bytes": 1088388,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-native-manifest-1114w.json",
+      "bytes": 1078646,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-routing-capacity-1113b.json",
+      "bytes": 923122,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-routing-capacity-1113a.json",
+      "bytes": 922957,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-routing-capacity-1113c.json",
+      "bytes": 922783,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-routing-fit-capacity-1113c.json",
+      "bytes": 922781,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-completed-analysis-1114h",
+      "bytes": 881494,
+      "files": 3,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-coarse-rerun-1114et.json",
+      "bytes": 839937,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-replay-1112b-evidence.json",
+      "bytes": 734314,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-complete-assembled-1114eo.json",
+      "bytes": 669066,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-first-step-1113a.json",
+      "bytes": 664497,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-apex-575968b.tar.gz",
+      "bytes": 507871,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-te-torch-2.20.2.tar.gz",
+      "bytes": 498055,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-original-repetition0-raw-1113a.json",
+      "bytes": 439829,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-exit-samples-1113d.jsonl",
+      "bytes": 405673,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-work-1112b-evidence",
+      "bytes": 402883,
+      "files": 8,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-incomplete_reference.json",
+      "bytes": 399649,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-wrong_window.json",
+      "bytes": 399648,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-different_repetition_norms.json",
+      "bytes": 399648,
+      "files": 1,
+      "frozen": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-work-1112a-evidence",
+      "bytes": 397055,
+      "files": 8,
+      "frozen": false
+    }
+  ]
+}
