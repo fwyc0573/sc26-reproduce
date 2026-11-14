@@ -1,0 +1,57 @@
+{
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "nvidia.com/gpu": "0",
+      "memory": "64000Mi"
+    },
+    "requests": {
+      "cpu": "8",
+      "nvidia.com/gpu": "0",
+      "memory": "64000Mi"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "source_hash_count": 19,
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-qwen-tp2-window1-worker-1115k.py"
+  ],
+  "work_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_qwen_parallel_window.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--native-work-report",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition1/native_work.json",
+    "--native-work-sha256",
+    "09cdb8e2ab0bc654f87ba89c5728ab53f79ea00c33ed88aec8dd473c1c587ea0",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_ready_1115k",
+    "--fake-cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_window1_ready_1115k.json",
+    "--threads",
+    "8"
+  ],
+  "affinity": {
+    "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+        {
+          "matchFields": [
+            {
+              "key": "metadata.name",
+              "operator": "NotIn",
+              "values": [
+                "gpu-h800-0084.host.platform.shaipower.com"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

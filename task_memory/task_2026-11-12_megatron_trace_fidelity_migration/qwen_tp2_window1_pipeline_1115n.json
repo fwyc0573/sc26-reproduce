@@ -1,0 +1,8 @@
+{
+  "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_ready_1115k/pipeline_ready.json",
+  "sha256": "d73e3d2d7b4c4fbc76932b116ac974da32460192b543a32f2404d7014852b156",
+  "bytes": 566903,
+  "execution_completed": true,
+  "tensor_count": 960,
+  "native_work_sha256": "09cdb8e2ab0bc654f87ba89c5728ab53f79ea00c33ed88aec8dd473c1c587ea0"
+}
