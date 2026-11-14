@@ -17,6 +17,7 @@ def observe_target_parallel_inputs(directory, deterministic_backward_enabled=Fal
     """Preserve native step execution and retain each completed TP/EP boundary."""
     import torch
     from megatron.core import parallel_state
+    from megatron.core.tensor_parallel import mappings
     from megatron.training import get_args
     import megatron.training.training as training
     import megatron.core.pipeline_parallel.schedules as schedules
@@ -58,7 +59,9 @@ def observe_target_parallel_inputs(directory, deterministic_backward_enabled=Fal
     with patch.object(training, "train_step", train_step), \
             patch.object(schedules, "backward_step", backward_step), \
             capture_parallel_collectives(torch.distributed, lambda: active, groups):
-        yield
+        with patch.object(mappings, "dist_all_gather_func", torch.distributed.all_gather_into_tensor), \
+                patch.object(mappings, "dist_reduce_scatter_func", torch.distributed.reduce_scatter_tensor):
+            yield
 
 
 def main():

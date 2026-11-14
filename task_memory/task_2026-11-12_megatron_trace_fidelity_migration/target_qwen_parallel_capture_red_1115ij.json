@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "expected_collective_boundaries": 24,
+  "recorded_collective_boundaries": 16,
+  "error": "AssertionError: 16",
+  "owner_exit_code": 1,
+  "owner_session": 83452,
+  "native_mapping_outputs_exact": true,
+  "missing_native_mapping_boundaries": 8,
+  "log": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115ij.log",
+  "scope": "Actual Gloo2 with native target cached mappings; CPU device-allocation fixture, no CUDA claim.",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "f3feaef9b09bb1e734c3fd352dea865d00fcdb6b33eb04f4421bb1f08320546c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_qwen_parallel_inputs.py": "1814f0b9ec32c8dcd5c49c1d40c3cc49ae373ad04eaebb749990f937e99b4623",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/mappings.py": "4c9510443311f5dbb35b2ff50bbd9e434225e65ee5ffe5bebbfafcfc356af20b"
+  }
+}

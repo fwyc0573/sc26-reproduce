@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "ranks": 2,
+  "steps_per_rank": 2,
+  "original_gloo_collectives_exact": 24,
+  "actual_native_mapping_boundaries_exact": 8,
+  "native_mapping_cuda_allocation_fixture": "CPU",
+  "normal_and_exception_restoration": true,
+  "deterministic_backward_only": true,
+  "backward_modes_recorded_exact": 8,
+  "scope": "Actual CPU Gloo2 and target training wrapper orchestration; no CUDA/native Qwen/state/timing acceptance.",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_qwen_parallel_inputs.py": "b19016ee0280a7a253069660a2248a037d5e6b091b31f4305ef18655949cd197",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "adb1739dc39e6d9fb402a803007848612566c0cf91a70e98e45a93d2716895af",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/parallel_collective_replay.py": "f9b67773099fba965cd21fea87b4d9f5cdf7bd075e42ad6f84b7bf014d60cc94",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/mappings.py": "4c9510443311f5dbb35b2ff50bbd9e434225e65ee5ffe5bebbfafcfc356af20b"
+  }
+}

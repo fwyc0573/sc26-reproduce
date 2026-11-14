@@ -259,14 +259,17 @@
   "cpu_per_worker": 64,
   "mem_gb_per_worker": 256,
   "rdma_defaults_preserved": true,
-  "sdk_report": "/data/ycfeng/tmp/megatron-target-qwen-native-work-sdk-1115ig.json",
+  "sdk_report": "/data/ycfeng/tmp/megatron-target-qwen-native-work-sdk-1115il.json",
   "sdk_sha256": "7b72c3e4560bd6e95fe4231eb5bce6a9cb4751c07383e5fea8a2951d9c0be6e2",
   "command_report": "/data/ycfeng/tmp/megatron-target-qwen-native-work-commands-1115ig.json",
   "command_report_sha256": "d83778d8542828cc7a5b6bef26fd3838f3a2fb3148d396ec86646d66073684fa",
   "source_sha256": {
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/run_target_qwen_native_work.py": "445c918bb471367ad725fb6a3b56214ce6bbf628325bb384d6338ca059e78d27",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/submit_target_qwen_native_work.py": "14a7df5cc4541a95556cd09d8591851f249c516dab14c8ecf380bf3950ab0a33",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "f3feaef9b09bb1e734c3fd352dea865d00fcdb6b33eb04f4421bb1f08320546c"
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/submit_target_qwen_native_work.py": "bcecd8af555ccf31540cbc2afdbcfc75f96082083d6dc6db144258b9fb51aa97",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "adb1739dc39e6d9fb402a803007848612566c0cf91a70e98e45a93d2716895af"
   },
-  "resource_dependency": "Existing old Dense1H800 and target strictfake1H800 must finish before Qwen8H800; aggregate B ceiling8."
+  "resource_dependency": "Existing old Dense1H800 and target strictfake1H800 must finish before Qwen8H800; aggregate B ceiling8.",
+  "native_mapping_cpu_report": "target_qwen_parallel_capture_cpu_1115ik.json",
+  "native_mapping_boundaries_exact": 8,
+  "original_gloo_collectives_exact": 24
 }

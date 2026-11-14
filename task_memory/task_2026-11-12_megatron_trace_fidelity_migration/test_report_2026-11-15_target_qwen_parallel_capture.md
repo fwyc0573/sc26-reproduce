@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Reproduced eight missed native cached mapping boundaries and verified the two-alias correction; refreshed SDK readiness. |
 | 2026-11-15 | Added backward-context and two-case native SDK preparation; no GPU submission. |
 | 2026-11-15 | Verified the target step wrapper against actual CPU Gloo2 original sends; retained the CUDA and complete-state limits. |
 
@@ -55,3 +56,5 @@ tests/integration/megatron_fidelity/submit_target_qwen_native_work.py \
 ```
 
 The business runner uses Python3.12.13; the SDK launcher uses the existing personal Python3.10.6/brainpp2.8.6 environment. SDK owner63358 exit0 was consumed. Independent `bash -n` and AST checks pass. Both commands preserve every previously qualified training argument: two8-rank cases,15 steps,8 microbatches, ordinary topk4/BF16 routing. Actual SDK serialization passes8GPU/64CPU/256000Mi/one replica, with both default RDMA resource requests preserved. Preflight: `target_qwen_native_work_preflight_1115ig.json`; no submission receipt exists. Native work/state, input reconstruction, timing and auxiliary-loss CUDA behavior remain unverified. The launcher rejects submission while either current task GPU allocation is active, so Qwen8 plus another task GPU never exceeds the accepted ceiling.
+
+The native mappings cache their two Torch collective aliases at import. Before the correction, the native `_gather_along_first_dim` and `_reduce_scatter_along_first_dim` return correct actual Gloo values but bypass the public-function recorder: expected24 boundaries, observed16; owner83452 exit1. Preserve `target_qwen_parallel_capture_red_1115ij.json`, the original IJ log/manifests and commit2eb3830. The minimal wrapper correction binds those two native aliases to the already installed recorder and restores both afterwards. The same probe, suffix1115ik, passes24/24 boundaries including eight actual native mapping calls, with only device allocation set toCPU for this check; owner28557 exit0. All backward modes and normal/exception restoration remain exact. Independent five-source verification and refreshed SDK owner83437 exit0 pass; readiness now uses IK. `target_qwen_native_work_preflight_1115ig.json` is refreshed in place, and `target_qwen_parallel_cleanup_1115il.json` records28 completed green toy files/84440bytes removed while keeping the first failure evidence. Native CUDA dispatch/backward, TE collectives and complete Qwen state/timing remain unverified.
