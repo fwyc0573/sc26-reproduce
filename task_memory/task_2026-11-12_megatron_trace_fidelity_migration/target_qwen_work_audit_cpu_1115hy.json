@@ -1,0 +1,39 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "old_observer_error": "'types.SimpleNamespace' object has no attribute 'token_permutation'",
+  "actual_native_forward_and_route": true,
+  "integrated_qwen_audit_cases": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "integrated_snapshot_records": 4,
+  "dense_and_qwen_admission_preserved": true,
+  "integrated_snapshot_and_exception_lifetime_exact": true,
+  "layers": 2,
+  "microbatches": 2,
+  "snapshots": 4,
+  "native_topk": 4,
+  "experts": 32,
+  "outputs_input_and_parameter_gradients_equal_to_unobserved": true,
+  "boundary_values_and_gradients_exact": true,
+  "success_and_exception_hooks_removed": true,
+  "cpu_fixture": "CPU parameters/arithmetic, singleton group metadata and dispatcher phase methods; eight tokens/hidden8. Native MoELayer.forward/route and native top-k function unchanged.",
+  "scope": "CPU observer/API qualification only. No actual CUDA dispatcher/TEGroupedMLP, aux-loss training, remote operands, strict fake state or timing acceptance.",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_moe_work_audit.py": "14204a827981161e05cf631a3cfd3728b8d1fca9f64b8abfc2a1219b4a4300f1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_moe_work_audit.py": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_qwen_work_audit.py": "66050ad0a20f298ce25afd113bf5a273ff65046cb5d4fbadb0f946a0309d8935",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_work_audit.py": "97bfcdb72908ad98f579eaf73cb2eac307742cd4c7c2096b358a51c82a38d7d0",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/moe_layer.py": "99d18814749a6ba9ecca2cca1875e0c723eff1c06d328768ac6570f1641c0e2e",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/moe_utils.py": "d1aff14179353c469d891aa367ca7dc8ff756add1999eb9b5e897a19ca234295"
+  }
+}

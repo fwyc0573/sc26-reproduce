@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "CPU CLI/AST/SDK resource preparation only; submission requires completed source-bound native/input qualification.",
+  "rank": 0,
+  "gpu": 1,
+  "cpu": 8,
+  "memory": "128000Mi",
+  "worker_replicas": 1,
+  "shell_syntax_exact": true,
+  "entry_cli_exact": true,
+  "affected_regressions": "49 PASS in target_dense_replay_verified_1115hp.json",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_dense_fake_work.py": "698cd441f298d8c5b414ec02ab822d8c75e51c6497888184b2bb4c102747d2d9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_work_audit.py": "00f6955b51d20f0dc103991e5a86806254d55f406a72dd90d91b3fd10cfa2f0c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_dense_replay.py": "19ceb02b2f4cbc589a78790e03d1ac80288ecc7a97c376e0a0dcd36a0e7819d9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/dense_reduction_replay.py": "1875d826cab13a9e85da961f0da446442cfd0b0ee4bcee2100a551222b1c2a77",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/tmp/megatron-target-dense-strict-fake-launch-1115hr.py": "cc7f98ea03c7ecd3d3e0e8686f3ef0d89c543ea24d4a61bcab43b2ba11e3a8e2",
+    "/data/ycfeng/tmp/megatron-target-dense-strict-fake-worker-1115hr.py": "d6b37f905f63a79b44630600dcd0c2bebcf5975a3eab0f4c14fb64efdd80f285"
+  }
+}

@@ -107,11 +107,14 @@ def main():
     cmd_module = load_module("target_coarse_cmd", root / "megatron/profiler/cmd.py")
     capture_module = load_module("target_coarse_capture", root / "megatron/profiler/core020_capture.py")
     if options.audit_work:
-        from target_work_audit import NativeWorkAudit
-        capture = NativeWorkAudit(entry, options.output_directory / "audit")
+        from target_qwen_work_audit import NATIVE_WORK_AUDITS
+        if args.num_experts not in NATIVE_WORK_AUDITS:
+            raise ValueError("Native work audit has no qualified model configuration for this expert count")
+        capture = NATIVE_WORK_AUDITS[args.num_experts](entry, options.output_directory / "audit")
         report["scope"] = "Native work/state and operand audit; not timing acceptance."
         identity_paths.extend(root / "tests/integration/megatron_fidelity" / name for name in
-            ("target_work_audit.py", "target_reduction_capture.py", "dense_reduction_replay.py", "audit_old_dense_work.py"))
+            ("target_work_audit.py", "target_qwen_work_audit.py", "target_moe_work_audit.py",
+             "target_reduction_capture.py", "dense_reduction_replay.py", "audit_old_dense_work.py"))
     else:
         capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
     entry.train_valid_test_datasets_provider.is_distributed = True

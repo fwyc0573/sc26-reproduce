@@ -157,11 +157,76 @@ def main():
     else:
         raise AssertionError("Injected expert exception did not propagate")
     assert hooks_removed()
+    import tempfile
+    from target_work_audit import NativeWorkAudit
+    from target_qwen_work_audit import NativeQwenWorkAudit, QWEN_AUDIT_CONFIGS, NATIVE_WORK_AUDITS
+    expert_count, configuration = next(iter(QWEN_AUDIT_CONFIGS.items()))
+    qualified = SimpleNamespace(**configuration["fields"], num_experts=expert_count,
+        tensor_model_parallel_size=1, expert_model_parallel_size=2)
+    audit_cases = []
+    for tensor_parallel, expert_parallel in configuration["parallelism"]:
+        qualified.tensor_model_parallel_size = tensor_parallel
+        qualified.expert_model_parallel_size = expert_parallel
+        NativeQwenWorkAudit(None, "unused").validate_configuration(qualified)
+        try:
+            NativeWorkAudit(None, "unused").validate_configuration(qualified)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Dense admission accepted the Qwen topology")
+        audit_cases.append([tensor_parallel, expert_parallel])
+    invalid = SimpleNamespace(**vars(qualified))
+    invalid.moe_router_topk += 1
+    try:
+        NativeQwenWorkAudit(None, "unused").validate_configuration(invalid)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Unsupported Qwen routing was admitted")
+    assert NATIVE_WORK_AUDITS[None] is NativeWorkAudit and NATIVE_WORK_AUDITS[qualified.num_experts] is NativeQwenWorkAudit
+    with tempfile.TemporaryDirectory(prefix="target-qwen-audit-", dir="/data/ycfeng/tmp") as scratch:
+        audited_model = CpuModel()
+        audited_model.load_state_dict(model.state_dict())
+        audit = NativeQwenWorkAudit(None, scratch)
+        audit.model = [audited_model]
+        audit.rank = audit.ordinal = 0
+        audit.current = {"forward_count": 0}
+        with audit.observe_work():
+            observed = []
+            for value in inputs:
+                audit.current["forward_count"] += 1
+                observed.append(audited_model(value.detach().clone().requires_grad_()))
+            sum(value.square().mean() for value in observed).backward()
+        receipt = audit.current["native_moe_snapshot"]
+        payload = torch.load(receipt["path"], map_location="cpu", weights_only=True)
+        assert payload["rank"] == payload["step"] == 0
+        assert len(payload["records"]) == receipt["record_count"] == receipt["backward_record_count"] == 4
+        assert len(audit.current["moe"]) == 4
+        for record, snapshot in zip(audit.current["moe"], payload["records"], strict=True):
+            assert (record["layer"], record["microbatch"]) == (snapshot["layer"], snapshot["microbatch"])
+            for name in ("input", "routing_scores", "routing_indices", "dispatched_input", "expert_output", "output"):
+                assert identity(record[name]) == identity(tensor_identity(snapshot[name])), name
+            assert all(name + "_gradient" in snapshot for name in
+                ("input", "routing_scores", "dispatched_input", "expert_output", "output"))
+        assert all(not module._forward_hooks and not module._forward_pre_hooks for module in audited_model.modules())
+        audited_model.layers[0].experts.fail = True
+        try:
+            with audit.observe_work():
+                audited_model(torch.randn(8, 1, 8, requires_grad=True))
+        except RuntimeError as error:
+            assert str(error) == "injected expert failure"
+        else:
+            raise AssertionError("Integrated audit suppressed the native expert error")
+        assert all(not module._forward_hooks and not module._forward_pre_hooks for module in audited_model.modules())
     sources = [Path(__file__), Path(__file__).with_name("target_moe_work_audit.py"),
+        Path(__file__).with_name("target_qwen_work_audit.py"),
+        Path(__file__).with_name("target_work_audit.py"),
         options.target_source / "megatron/core/transformer/moe/moe_layer.py",
         options.target_source / "megatron/core/transformer/moe/moe_utils.py"]
     report = {"execution_completed": True, "passed": True, "python": sys.version, "torch": torch.__version__,
         "old_observer_error": red_error, "actual_native_forward_and_route": True,
+        "integrated_qwen_audit_cases": audit_cases, "integrated_snapshot_records": 4,
+        "dense_and_qwen_admission_preserved": True, "integrated_snapshot_and_exception_lifetime_exact": True,
         "layers": 2, "microbatches": 2, "snapshots": 4, "native_topk": 4, "experts": 32,
         "outputs_input_and_parameter_gradients_equal_to_unobserved": True,
         "boundary_values_and_gradients_exact": True, "success_and_exception_hooks_removed": True,

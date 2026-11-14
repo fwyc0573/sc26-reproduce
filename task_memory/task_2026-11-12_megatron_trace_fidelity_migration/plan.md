@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Native Qwen audit entry integration passes CPU snapshots/admission and8Dense regressionsteps; complete GPU state/timing pending. |
 | 2026-11-15 | Isolated target reduction replay passes22 retained native Gloo boundaries/49 regressions in the existing port worktree; original runtime readers stay frozen. |
 | 2026-11-15 | Target Qwen four native H800 constructors independently pass; completed rank2 same-CMD diagnosis runs on CPU. |
 | 2026-11-15 | Target native initializer/pipeline replay passes CPU qualification; full actual native/reduction/fake-state remains pending while both GPU consumers run. |
@@ -309,3 +310,6 @@ Current frontier1114fi, November14,2026: Qwen complete15-step expert_replicas wi
 
 
 Current frontier1115c, November15,2026: native expert window0pipeline960/expert5760qualify. Oldfixedringrejects6355476/82130432elements; onefullbufferunchangedchunklayoutsupportsuniquecommoncycle[0,1,2,3] ratherthanold[0,1,3,2]. BothCPUreadersended/22hashesreleased. UniqueCPUowner21287 qualifiesothergroupstep0, formsonefixedcyclepergrouponlywhenallchannelsuniquelyagree, thenverifies480nativepayloads/all15stepswithsteps1–14heldout. Originalrejectedringretained, no core/schema/thresholdchange. Native92247 continuesTP2windows8H800/355sourcefreeze. AfterreadinessPASSprepareactualCPUCLI/initializer/nativesourceprerequisites forfirstfull15stepfake/window0; allocatedGPUwaitsfornative8release. PreserveoriginalDenseforward/defaultfailuresandcontinueexistingresidualdiagnosis; finalP3/P4/P5b/B/A/P7remainunfinished.
+
+
+Port frontier1115hy: Native Dense completepublication60/240/814/1822source release is verified on originalbranch89ab8c8;0GPU qualificationexp-1115-063459-437062/owner87935 continues and3/4initialstates pass sofar. NewQwen auditregistry andper-stepnativeMoE contextpass4originalsnapshots/fivegradientfields plus8DenseCPUregressionsteps/8sends/32pipelineoperands; noDense guard bypass. Strictfake1115hr currentWorkAudit hashrefreshedafterthesechecks, actualsubmissionwaitscompleteinputqualification. Qwen8GPU nativeaudit awaitsresourcewindow: oldDense1GPU+Qwen8wouldexceedaccepted8. Preserveowner4294. CommitCPUentryintegration thenstop extending itsfixture; continueactualqualifier/strictfake/nativeQwen andfinalcode/documentconsolidation.

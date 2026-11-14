@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Final case registry and integrated CPU Qwen snapshot qualification. Earlier Dense eight-step native/Gloo checks are reused because their WorkAudit source is unchanged. No full Qwen GPU/fake/timing acceptance.",
+  "qwen_report": "target_qwen_work_audit_cpu_1115ib.json",
+  "qwen_report_sha256": "79eb9db1fb346a7d20d1886baee2348066f3052fe8d4866f113dd8eb9b307d01",
+  "qwen_snapshots": 4,
+  "qwen_topologies": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "retained_dense_reports": [
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage0/rank0.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage0_rank0_1115hy.json",
+      "sha256": "52880748475dc61f4cb986bd11596312e4b1c4fba0bc1bc24ed88c70e5040cc3"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage0/rank1.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage0_rank1_1115hy.json",
+      "sha256": "e7686a783bca5210a3a28af0251dd733fc6f4cc597463986f404995fc3a47d7d"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage1/rank0.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage1_rank0_1115hy.json",
+      "sha256": "cb8068d927cff919194af740910a0e033ca7d70381d0583164e98281df42d478"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage1/rank1.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage1_rank1_1115hy.json",
+      "sha256": "fb6100d2346153408eb7639ddfdbd874783e767bad8641548c9bfac339534c2d"
+    }
+  ],
+  "dense_work_audit_source_unchanged": true,
+  "dense_regression_steps": 8,
+  "case_registry_selects_audit_class_and_checks_configuration": true,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_work_audit.py": "97bfcdb72908ad98f579eaf73cb2eac307742cd4c7c2096b358a51c82a38d7d0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_qwen_work_audit.py": "c39a7ed347945102cc96ab45baff037a8fcb6b6e0abc3cce9cbeb45a9c81c236",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_moe_work_audit.py": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_native.py": "28e9a0667004365572d2436733f0c8ca47c70189fcb857799897f036ac7e36f6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_moe_work_audit.py": "17063abaaa37d297bc6626320c5326075f7f9d632e86f1a2acbe2e426866edd0"
+  }
+}

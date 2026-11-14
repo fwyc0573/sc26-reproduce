@@ -1,0 +1,29 @@
+{
+  "scope": "Authorized completed CPU toy fixture cleanup after retaining exact actual reports; no original native input/runtime/cache/source removal.",
+  "removed_path": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy",
+  "removed_files": 58,
+  "removed_bytes": 592938,
+  "retained_reports": [
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage0/rank0.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage0_rank0_1115hy.json",
+      "sha256": "52880748475dc61f4cb986bd11596312e4b1c4fba0bc1bc24ed88c70e5040cc3"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage0/rank1.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage0_rank1_1115hy.json",
+      "sha256": "e7686a783bca5210a3a28af0251dd733fc6f4cc597463986f404995fc3a47d7d"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage1/rank0.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage1_rank0_1115hy.json",
+      "sha256": "cb8068d927cff919194af740910a0e033ca7d70381d0583164e98281df42d478"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-dense-audit-regression-1115hy/stage1/rank1.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_regression_stage1_rank1_1115hy.json",
+      "sha256": "fb6100d2346153408eb7639ddfdbd874783e767bad8641548c9bfac339534c2d"
+    }
+  ],
+  "live_source_hashes_unchanged": 2025
+}

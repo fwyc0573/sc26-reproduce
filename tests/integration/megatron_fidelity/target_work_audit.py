@@ -1,6 +1,6 @@
 """Observe actual native Dense work using the existing strict audit representation."""
 
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from functools import wraps
 import inspect
 import json
@@ -104,6 +104,15 @@ class NativeWorkAudit:
                         "rng_state": rng}, output)
         self.report["initial_state"] = {"path": str(destination), "bytes": destination.stat().st_size}
 
+    def validate_configuration(self, resolved):
+        if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != 2
+                or resolved.expert_model_parallel_size != 1 or resolved.context_parallel_size != 1
+                or resolved.overlap_grad_reduce or resolved.use_distributed_optimizer):
+            raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 without overlap or distributed optimizer")
+
+    def observe_work(self):
+        return nullcontext()
+
     @contextmanager
     def installed(self):
         original_step = training.train_step
@@ -162,10 +171,7 @@ class NativeWorkAudit:
         def step(*args, **kwargs):
             bound = step_signature.bind(*args, **kwargs)
             resolved = get_args()
-            if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != 2
-                    or resolved.expert_model_parallel_size != 1 or resolved.context_parallel_size != 1
-                    or resolved.overlap_grad_reduce or resolved.use_distributed_optimizer):
-                raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 without overlap or distributed optimizer")
+            self.validate_configuration(resolved)
             self.rank = resolved.rank
             self.model = bound.arguments["model"]
             optimizer = bound.arguments["optimizer"]
@@ -233,6 +239,7 @@ class NativeWorkAudit:
                                 count_unscale(child._unscale_main_grads_and_check_for_nan)))
                             stack.enter_context(patch.object(child.grad_scaler, "update",
                                 record_scaler_update(child.grad_scaler.update)))
+                    stack.enter_context(self.observe_work())
                     result = original_step(*args, **kwargs)
                     manifest = self.reductions.finish()
                     self.current["native_reduction_inputs"] = str(manifest)
