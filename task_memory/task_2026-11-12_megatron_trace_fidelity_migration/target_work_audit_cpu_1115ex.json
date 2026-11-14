@@ -1,0 +1,74 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "scope": "Native CPU F/B/loss, coalesced Gloo2, batch/pipeline operands, initialization and state identities. Training orchestration/optimizer facade and CUDA RNG substitute are CPU seam fixtures; GPU/native optimizer/timing remain unqualified.",
+  "command": "/data/ycfeng/envs/megatron-core020-cu130/bin/python -m torch.distributed.run --standalone --nproc-per-node 2 tests/integration/megatron_fidelity/probe_target_work_audit.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output-directory /data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "target_source": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "cases": [
+    {
+      "stage": 0,
+      "steps": 2,
+      "rank": 0,
+      "passed": true,
+      "original_sends": 2,
+      "completed_outputs": 2,
+      "saved_pipeline_operands": 8,
+      "initial_state_bytes": 20641
+    },
+    {
+      "stage": 1,
+      "steps": 2,
+      "rank": 0,
+      "passed": true,
+      "original_sends": 2,
+      "completed_outputs": 2,
+      "saved_pipeline_operands": 8,
+      "initial_state_bytes": 20641
+    },
+    {
+      "stage": 0,
+      "steps": 2,
+      "rank": 1,
+      "passed": true,
+      "original_sends": 2,
+      "completed_outputs": 2,
+      "saved_pipeline_operands": 8,
+      "initial_state_bytes": 20641
+    },
+    {
+      "stage": 1,
+      "steps": 2,
+      "rank": 1,
+      "passed": true,
+      "original_sends": 2,
+      "completed_outputs": 2,
+      "saved_pipeline_operands": 8,
+      "initial_state_bytes": 20641
+    }
+  ],
+  "complete_rank_stage_steps": 8,
+  "original_sends": 8,
+  "completed_outputs": 8,
+  "saved_pipeline_operands": 32,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/target_work_audit.py": "61ec15e7cde4399aba9a53c5a890db1717d49c4ac94d7409eac0b06b4659eef3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_target_work_audit.py": "a1741152844efd84d41c5e04880eee28bdf5fb2a110b0b887107228e62c98974",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_target_native.py": "8e7b45944f9ce2ae435c3c202fe8f1fd76fc3d52f54cc6cb407ab9049065ff42",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3a5a51f34c0a81ad5f189c4c1dca217f3c3861dd6b412417a70172ee6ac4d9b2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9"
+  },
+  "original_failure_logs": [
+    "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115eu.log",
+    "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev.log"
+  ],
+  "lazy_optimizer_state_observation": {
+    "old_fingerprint_inserted_empty_state": {
+      "0": {}
+    },
+    "corrected_initial_native_state": {},
+    "native_state_dict_used": true
+  }
+}

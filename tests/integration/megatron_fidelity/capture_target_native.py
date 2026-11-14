@@ -26,7 +26,10 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"), required=True)
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--audit-work", action="store_true")
     options, training_args = parser.parse_known_args()
+    if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
+        parser.error("Work audit requires timing-mode off and actual native execution")
     target = options.target_source.resolve()
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(target))
@@ -103,7 +106,14 @@ def main():
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     cmd_module = load_module("target_coarse_cmd", root / "megatron/profiler/cmd.py")
     capture_module = load_module("target_coarse_capture", root / "megatron/profiler/core020_capture.py")
-    capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
+    if options.audit_work:
+        from target_work_audit import NativeWorkAudit
+        capture = NativeWorkAudit(entry, options.output_directory / "audit")
+        report["scope"] = "Native work/state and operand audit; not timing acceptance."
+        identity_paths.extend(root / "tests/integration/megatron_fidelity" / name for name in
+            ("target_work_audit.py", "target_reduction_capture.py", "dense_reduction_replay.py", "audit_old_dense_work.py"))
+    else:
+        capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
     entry.train_valid_test_datasets_provider.is_distributed = True
     try:
         with capture.installed():
@@ -111,12 +121,16 @@ def main():
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
         report["execution_completed"] = True
     finally:
-        report["samples"] = capture.samples
+        if options.audit_work:
+            report["audit"] = str(options.output_directory / "audit" / f"rank{args.rank}.json")
+        else:
+            report["samples"] = capture.samples
         report["source_sha256"] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in identity_paths}
         with (options.output_directory / f"rank{args.rank}.json").open("x") as stream:
             json.dump(report, stream, indent=2)
-        with (options.output_directory / f"rank{args.rank}.txt").open("x") as stream:
-            stream.write("\n".join(capture.traces.get(args.rank, [])) + "\n")
+        if not options.audit_work:
+            with (options.output_directory / f"rank{args.rank}.txt").open("x") as stream:
+                stream.write("\n".join(capture.traces.get(args.rank, [])) + "\n")
         print("TARGET_NATIVE_CAPTURE", options.output_directory, args.rank, flush=True)
     return 0
 

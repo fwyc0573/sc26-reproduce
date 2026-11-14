@@ -1,0 +1,55 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "scope": "CPU audit/package and resource submission preparation only; actual native GPU operands remain unqualified.",
+  "dry_run_command": "bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-dense-operands-launch-1115ez.py --dry-run",
+  "dry_run": {
+    "resources": {
+      "limits": {
+        "cpu": "32",
+        "nvidia.com/gpu": "4",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "32",
+        "nvidia.com/gpu": "4",
+        "memory": "256000Mi"
+      }
+    },
+    "replicas": 1,
+    "node_affinity": {
+      "requiredDuringSchedulingIgnoredDuringExecution": {
+        "nodeSelectorTerms": [
+          {
+            "matchFields": [
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0195.host.platform.shaipower.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "command": [
+      "/bin/bash",
+      "-c",
+      "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_dense_operands_1115ez\nexport TMPDIR=/workspace/tmp/target_dense_operands_1115ez\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_dense_operands_1115ez/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_dense_operands_1115ez/inductor\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/megatron-target-dense-operands-worker-1115ez.py"
+    ]
+  },
+  "gpu": 4,
+  "existing_dense_gpu": 1,
+  "total_task_gpu": 5,
+  "ceiling": 8,
+  "worker": "/data/ycfeng/tmp/megatron-target-dense-operands-worker-1115ez.py",
+  "launcher": "/data/ycfeng/tmp/megatron-target-dense-operands-launch-1115ez.py",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-dense-operands-worker-1115ez.py": "ea6ad73fd31488561fe7ca683bd2ea646c911bdef92862ab1290179783c0f1b9",
+    "/data/ycfeng/tmp/megatron-target-dense-operands-launch-1115ez.py": "a41cb473e6893eb6739db2b8a38771e7f13e7b8edcabf4686c5dbb3631fe7667"
+  },
+  "reused_native_work": "target_dense_native_business_1115ei.json",
+  "new_cpu_work_audit": "target_work_audit_cpu_1115ex.json"
+}

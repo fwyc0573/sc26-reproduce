@@ -1,0 +1,582 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "removed": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/rank1.json",
+      "bytes": 108506
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/initial/rank1.pt",
+      "bytes": 20705
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank1_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/pipeline/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank1/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank1/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank1/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank1/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank0/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank0/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank0/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/reductions/rank0/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/probe_rank0.json",
+      "bytes": 1574
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/probe_rank1.json",
+      "bytes": 1574
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/rank0.json",
+      "bytes": 107238
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/rank1.json",
+      "bytes": 107303
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/initial/rank1.pt",
+      "bytes": 20705
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/initial/rank0.pt",
+      "bytes": 20705
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank1_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/pipeline/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank1/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank1/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank1/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank1/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank0/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank0/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank0/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage0/reductions/rank0/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/rank0.json",
+      "bytes": 109276
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/rank1.json",
+      "bytes": 109341
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/initial/rank0.pt",
+      "bytes": 20705
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/initial/rank1.pt",
+      "bytes": 20705
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank0_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/pipeline/activation_to_rank1_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank0/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank0/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank0/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank0/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank1/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank1/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank1/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ew/stage1/reductions/rank1/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/probe_rank0.json",
+      "bytes": 1574
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/probe_rank1.json",
+      "bytes": 1574
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/rank1.json",
+      "bytes": 107218
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/rank0.json",
+      "bytes": 107253
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/initial/rank1.pt",
+      "bytes": 20641
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/initial/rank0.pt",
+      "bytes": 20641
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank1_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/pipeline/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank0/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank0/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank0/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank0/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank1/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank1/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank1/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage0/reductions/rank1/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/rank0.json",
+      "bytes": 109291
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/rank1.json",
+      "bytes": 109256
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/initial/rank1.pt",
+      "bytes": 20641
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/initial/rank0.pt",
+      "bytes": 20641
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter0_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter0_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter0_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter0_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter1_mb0.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter1_mb1.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter1_mb2.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank0_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/pipeline/activation_to_rank1_iter1_mb3.pt",
+      "bytes": 1577
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank1/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank1/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank1/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank1/step1/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank0/step0/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank0/step0/collectives.json",
+      "bytes": 940
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank0/step1/collective0.pt",
+      "bytes": 1961
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ex/stage1/reductions/rank0/step1/collectives.json",
+      "bytes": 940
+    }
+  ],
+  "removed_bytes": 1351247,
+  "preserved_red_evidence": [
+    "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/rank0.json",
+    "/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115ev/stage0/initial/rank0.pt"
+  ],
+  "live_dense_frozen_hashes_unchanged": 366,
+  "audit_source_hashes_unchanged": 6,
+  "scope": "Remove task-created redundant CPU toy checkpoints/pipeline/reduction files; preserve original failure evidence, current source/runtime/native inputs."
+}
