@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-11-14T15:32:16.496896+00:00",
+  "owners": [
+    {
+      "owner_session": 91912,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_activity_submission_1114ez.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_activity_cpu_1114ez.json",
+      "business_sha256": "7be053d74519c53645011a8f898196f0c5d8f7963213f61f40e103bba0fbf644",
+      "source_hash_count": 14,
+      "hash_mismatches": [],
+      "source_freeze_released": true,
+      "job": {
+        "name": "exp-1114-232422-600368",
+        "uid": "51574f33-7288-41a2-8105-c157fdb402f7",
+        "creator": "i-fengyicheng",
+        "phase": "Succeeded",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1114-232422-600368-cfcd2084",
+            "phase": "Succeeded",
+            "node": "gpu-h800-0058.host.platform.shaipower.com",
+            "containers": [
+              {
+                "exit_code": 0,
+                "reason": "Completed",
+                "finished_at": "2026-11-14T15:30:54Z",
+                "restart_count": 0,
+                "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Independent terminal and source qualification; neither native event observation nor CPU preparation establishes formal timing acceptance."
+}

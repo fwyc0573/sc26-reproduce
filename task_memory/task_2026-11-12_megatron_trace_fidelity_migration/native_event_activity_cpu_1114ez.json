@@ -1,0 +1,391 @@
+{
+  "execution_completed": true,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "commands": [
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_native_event_activity.py",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_native_cmd_activity.py"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_event_activity_1114ez/tests.log"
+    },
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_native_event_1114ec",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_compute_1114ez.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_event_activity_1114ez/export_analysis.log"
+    },
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_native_event_activity.py",
+        "--native-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_native_event_1114eq.json",
+        "--native-compute",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_compute_1114ez.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_event_activity_1114ez/comparison.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/native_event_activity_1114ez/comparison.log"
+    }
+  ],
+  "gpu": 0,
+  "scope": "Same-capture native event queued-compute RCA; no production changes or formal accuracy claim.",
+  "measured_rank_steps": 120,
+  "scalar_observations": 240,
+  "qualified_activity": true,
+  "summaries": [
+    {
+      "repetition": 0,
+      "rank": 0,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 1.36,
+        "comm_phase_host_ms": 0.282004,
+        "phase_start_to_sync_end_ms": 24.0419245,
+        "event_sync_host_ms": 23.711593,
+        "prequeued_compute_active_ms": 21.790119,
+        "communication_active_ms": 1.3518080000000001
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 91.715,
+          "compute_active_median_ms": 20.6410755
+        },
+        "backward": {
+          "elapsed_median_ms": 230.925,
+          "compute_active_median_ms": 58.2247625
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.69,
+          "compute_active_median_ms": 88.6238295
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 1.48,
+        "comm_phase_host_ms": 0.2759145,
+        "phase_start_to_sync_end_ms": 24.0151635,
+        "event_sync_host_ms": 23.684647,
+        "prequeued_compute_active_ms": 21.616083500000002,
+        "communication_active_ms": 1.473061
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 92.28,
+          "compute_active_median_ms": 20.813927999999997
+        },
+        "backward": {
+          "elapsed_median_ms": 215.515,
+          "compute_active_median_ms": 58.4240585
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.8,
+          "compute_active_median_ms": 88.574
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 0.34,
+        "comm_phase_host_ms": 0.27657299999999996,
+        "phase_start_to_sync_end_ms": 23.906095999999998,
+        "event_sync_host_ms": 23.5845105,
+        "prequeued_compute_active_ms": 22.892971999999997,
+        "communication_active_ms": 0.330129
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 97.34,
+          "compute_active_median_ms": 22.4610665
+        },
+        "backward": {
+          "elapsed_median_ms": 274.745,
+          "compute_active_median_ms": 57.725365999999994
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.845,
+          "compute_active_median_ms": 88.1107775
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 0.365,
+        "comm_phase_host_ms": 0.2790685,
+        "phase_start_to_sync_end_ms": 23.971624,
+        "event_sync_host_ms": 23.6435715,
+        "prequeued_compute_active_ms": 22.858044999999997,
+        "communication_active_ms": 0.35558449999999997
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 110.095,
+          "compute_active_median_ms": 22.4946165
+        },
+        "backward": {
+          "elapsed_median_ms": 256.53999999999996,
+          "compute_active_median_ms": 57.854376
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.905,
+          "compute_active_median_ms": 88.063661
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 1.54,
+        "comm_phase_host_ms": 0.278235,
+        "phase_start_to_sync_end_ms": 24.224518500000002,
+        "event_sync_host_ms": 23.8922265,
+        "prequeued_compute_active_ms": 21.815716000000002,
+        "communication_active_ms": 1.5329765
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 90.36000000000001,
+          "compute_active_median_ms": 20.6622815
+        },
+        "backward": {
+          "elapsed_median_ms": 208.35,
+          "compute_active_median_ms": 58.326725499999995
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.785,
+          "compute_active_median_ms": 88.62589299999999
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 1.4849999999999999,
+        "comm_phase_host_ms": 0.284459,
+        "phase_start_to_sync_end_ms": 24.0924605,
+        "event_sync_host_ms": 23.763638999999998,
+        "prequeued_compute_active_ms": 21.80577,
+        "communication_active_ms": 1.4747735
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 92.57499999999999,
+          "compute_active_median_ms": 20.803485000000002
+        },
+        "backward": {
+          "elapsed_median_ms": 210.565,
+          "compute_active_median_ms": 58.4106115
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.71000000000001,
+          "compute_active_median_ms": 88.64877200000001
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 0.36,
+        "comm_phase_host_ms": 0.2927555,
+        "phase_start_to_sync_end_ms": 23.891893000000003,
+        "event_sync_host_ms": 23.5422755,
+        "prequeued_compute_active_ms": 22.785298,
+        "communication_active_ms": 0.3461775
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 102.97000000000001,
+          "compute_active_median_ms": 22.4119215
+        },
+        "backward": {
+          "elapsed_median_ms": 303.19,
+          "compute_active_median_ms": 57.654630499999996
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.975,
+          "compute_active_median_ms": 88.055586
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 0.405,
+        "comm_phase_host_ms": 0.2912135,
+        "phase_start_to_sync_end_ms": 23.912523,
+        "event_sync_host_ms": 23.5749615,
+        "prequeued_compute_active_ms": 22.827987999999998,
+        "communication_active_ms": 0.393856
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 99.89999999999999,
+          "compute_active_median_ms": 22.5132315
+        },
+        "backward": {
+          "elapsed_median_ms": 305.66999999999996,
+          "compute_active_median_ms": 57.8217005
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.93,
+          "compute_active_median_ms": 88.070701
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 1.435,
+        "comm_phase_host_ms": 0.2758795,
+        "phase_start_to_sync_end_ms": 24.044843,
+        "event_sync_host_ms": 23.724169500000002,
+        "prequeued_compute_active_ms": 21.785922499999998,
+        "communication_active_ms": 1.426017
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 91.525,
+          "compute_active_median_ms": 20.646263
+        },
+        "backward": {
+          "elapsed_median_ms": 208.35500000000002,
+          "compute_active_median_ms": 58.323076
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.66,
+          "compute_active_median_ms": 88.628735
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 1.49,
+        "comm_phase_host_ms": 0.267197,
+        "phase_start_to_sync_end_ms": 24.1977655,
+        "event_sync_host_ms": 23.885309,
+        "prequeued_compute_active_ms": 21.867782499999997,
+        "communication_active_ms": 1.4839419999999999
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 91.33,
+          "compute_active_median_ms": 20.793628
+        },
+        "backward": {
+          "elapsed_median_ms": 212.745,
+          "compute_active_median_ms": 58.366400999999996
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.715,
+          "compute_active_median_ms": 88.6412375
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 0.335,
+        "comm_phase_host_ms": 0.27973800000000004,
+        "phase_start_to_sync_end_ms": 23.807032999999997,
+        "event_sync_host_ms": 23.475837499999997,
+        "prequeued_compute_active_ms": 22.7992515,
+        "communication_active_ms": 0.322178
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 98.185,
+          "compute_active_median_ms": 22.423836
+        },
+        "backward": {
+          "elapsed_median_ms": 256.155,
+          "compute_active_median_ms": 57.761687
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.86500000000001,
+          "compute_active_median_ms": 88.05711500000001
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "sample_count": 10,
+      "qualified_samples": 10,
+      "optimizer_scalars": {
+        "reported_scalar_event_ms": 0.39,
+        "comm_phase_host_ms": 0.28718699999999997,
+        "phase_start_to_sync_end_ms": 23.977044999999997,
+        "event_sync_host_ms": 23.64084,
+        "prequeued_compute_active_ms": 22.858479,
+        "communication_active_ms": 0.376384
+      },
+      "phases": {
+        "forward": {
+          "elapsed_median_ms": 99.75,
+          "compute_active_median_ms": 22.5090115
+        },
+        "backward": {
+          "elapsed_median_ms": 251.22,
+          "compute_active_median_ms": 57.8607155
+        },
+        "optimizer": {
+          "elapsed_median_ms": 89.93,
+          "compute_active_median_ms": 88.0521305
+        }
+      }
+    }
+  ],
+  "formal_acceptance_passed": false,
+  "test_stdout": "........                                                                 [100%]\n8 passed in 0.15s\n"
+}

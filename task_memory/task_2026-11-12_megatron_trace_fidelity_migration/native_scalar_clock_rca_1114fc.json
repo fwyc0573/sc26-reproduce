@@ -1,0 +1,767 @@
+{
+  "execution_completed": true,
+  "scope": "Observed native optimizer clock attribution. Separate captures retain complete matching work; no arbitrary scaling, launch-gap deduction or production timer change.",
+  "same_capture_event_samples": 120,
+  "event_scalars": 240,
+  "group_comparisons": [
+    {
+      "repetition": 0,
+      "rank": 0,
+      "global": {
+        "repetition": 0,
+        "rank": 0,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.16,
+          "comm_phase_host_ms": 0.29860600000000004,
+          "phase_start_to_sync_end_ms": 24.118631999999998,
+          "global_sync_host_ms": 23.7797335,
+          "prequeued_compute_active_ms": 21.9137855,
+          "communication_active_ms": 1.3726115
+        },
+        "elapsed_median_ms": 396.28,
+        "compute_active_median_ms": 167.7352085,
+        "elapsed_minus_active_median_ms": 228.5438835,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 92.495,
+            "compute_active_median_ms": 20.663852
+          },
+          "backward": {
+            "elapsed_median_ms": 212.01,
+            "compute_active_median_ms": 58.206037
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.84,
+            "compute_active_median_ms": 88.864871
+          }
+        }
+      },
+      "event": {
+        "repetition": 0,
+        "rank": 0,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 1.36,
+          "comm_phase_host_ms": 0.282004,
+          "phase_start_to_sync_end_ms": 24.0419245,
+          "event_sync_host_ms": 23.711593,
+          "prequeued_compute_active_ms": 21.790119,
+          "communication_active_ms": 1.3518080000000001
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 91.715,
+            "compute_active_median_ms": 20.6410755
+          },
+          "backward": {
+            "elapsed_median_ms": 230.925,
+            "compute_active_median_ms": 58.2247625
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.69,
+            "compute_active_median_ms": 88.6238295
+          }
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "global": {
+        "repetition": 0,
+        "rank": 1,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.175,
+          "comm_phase_host_ms": 0.29315899999999995,
+          "phase_start_to_sync_end_ms": 24.130853,
+          "global_sync_host_ms": 23.7842785,
+          "prequeued_compute_active_ms": 21.8533625,
+          "communication_active_ms": 1.4796779999999998
+        },
+        "elapsed_median_ms": 391.80999999999995,
+        "compute_active_median_ms": 167.864408,
+        "elapsed_minus_active_median_ms": 223.97588449999998,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 92.34,
+            "compute_active_median_ms": 20.6929955
+          },
+          "backward": {
+            "elapsed_median_ms": 209.69,
+            "compute_active_median_ms": 58.429973000000004
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.805,
+            "compute_active_median_ms": 88.7457475
+          }
+        }
+      },
+      "event": {
+        "repetition": 0,
+        "rank": 1,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 1.48,
+          "comm_phase_host_ms": 0.2759145,
+          "phase_start_to_sync_end_ms": 24.0151635,
+          "event_sync_host_ms": 23.684647,
+          "prequeued_compute_active_ms": 21.616083500000002,
+          "communication_active_ms": 1.473061
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 92.28,
+            "compute_active_median_ms": 20.813927999999997
+          },
+          "backward": {
+            "elapsed_median_ms": 215.515,
+            "compute_active_median_ms": 58.4240585
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.8,
+            "compute_active_median_ms": 88.574
+          }
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "global": {
+        "repetition": 0,
+        "rank": 2,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 23.924999999999997,
+          "comm_phase_host_ms": 0.2971165,
+          "phase_start_to_sync_end_ms": 23.883963,
+          "global_sync_host_ms": 23.539828,
+          "prequeued_compute_active_ms": 22.884157000000002,
+          "communication_active_ms": 0.337151
+        },
+        "elapsed_median_ms": 459.725,
+        "compute_active_median_ms": 168.2031825,
+        "elapsed_minus_active_median_ms": 291.4314705,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 110.56,
+            "compute_active_median_ms": 22.4071275
+          },
+          "backward": {
+            "elapsed_median_ms": 252.775,
+            "compute_active_median_ms": 57.725387
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.85499999999999,
+            "compute_active_median_ms": 88.079227
+          }
+        }
+      },
+      "event": {
+        "repetition": 0,
+        "rank": 2,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 0.34,
+          "comm_phase_host_ms": 0.27657299999999996,
+          "phase_start_to_sync_end_ms": 23.906095999999998,
+          "event_sync_host_ms": 23.5845105,
+          "prequeued_compute_active_ms": 22.892971999999997,
+          "communication_active_ms": 0.330129
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 97.34,
+            "compute_active_median_ms": 22.4610665
+          },
+          "backward": {
+            "elapsed_median_ms": 274.745,
+            "compute_active_median_ms": 57.725365999999994
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.845,
+            "compute_active_median_ms": 88.1107775
+          }
+        }
+      }
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "global": {
+        "repetition": 0,
+        "rank": 3,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.095,
+          "comm_phase_host_ms": 0.296914,
+          "phase_start_to_sync_end_ms": 24.055024500000002,
+          "global_sync_host_ms": 23.70763,
+          "prequeued_compute_active_ms": 22.931148,
+          "communication_active_ms": 0.3943325
+        },
+        "elapsed_median_ms": 461.0400000000001,
+        "compute_active_median_ms": 168.00402250000002,
+        "elapsed_minus_active_median_ms": 292.96582050000006,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 107.755,
+            "compute_active_median_ms": 22.3360805
+          },
+          "backward": {
+            "elapsed_median_ms": 256.97,
+            "compute_active_median_ms": 57.599810500000004
+          },
+          "optimizer": {
+            "elapsed_median_ms": 90.28999999999999,
+            "compute_active_median_ms": 88.0919485
+          }
+        }
+      },
+      "event": {
+        "repetition": 0,
+        "rank": 3,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 0.365,
+          "comm_phase_host_ms": 0.2790685,
+          "phase_start_to_sync_end_ms": 23.971624,
+          "event_sync_host_ms": 23.6435715,
+          "prequeued_compute_active_ms": 22.858044999999997,
+          "communication_active_ms": 0.35558449999999997
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 110.095,
+            "compute_active_median_ms": 22.4946165
+          },
+          "backward": {
+            "elapsed_median_ms": 256.53999999999996,
+            "compute_active_median_ms": 57.854376
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.905,
+            "compute_active_median_ms": 88.063661
+          }
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "global": {
+        "repetition": 1,
+        "rank": 0,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.235,
+          "comm_phase_host_ms": 0.2843835,
+          "phase_start_to_sync_end_ms": 24.1987955,
+          "global_sync_host_ms": 23.865853,
+          "prequeued_compute_active_ms": 21.961129,
+          "communication_active_ms": 1.391588
+        },
+        "elapsed_median_ms": 391.57000000000005,
+        "compute_active_median_ms": 167.77998,
+        "elapsed_minus_active_median_ms": 223.9505115,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 91.58500000000001,
+            "compute_active_median_ms": 20.661561499999998
+          },
+          "backward": {
+            "elapsed_median_ms": 209.45499999999998,
+            "compute_active_median_ms": 58.1866105
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.845,
+            "compute_active_median_ms": 88.90491850000001
+          }
+        }
+      },
+      "event": {
+        "repetition": 1,
+        "rank": 0,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 1.54,
+          "comm_phase_host_ms": 0.278235,
+          "phase_start_to_sync_end_ms": 24.224518500000002,
+          "event_sync_host_ms": 23.8922265,
+          "prequeued_compute_active_ms": 21.815716000000002,
+          "communication_active_ms": 1.5329765
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 90.36000000000001,
+            "compute_active_median_ms": 20.6622815
+          },
+          "backward": {
+            "elapsed_median_ms": 208.35,
+            "compute_active_median_ms": 58.326725499999995
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.785,
+            "compute_active_median_ms": 88.62589299999999
+          }
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "global": {
+        "repetition": 1,
+        "rank": 1,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.339999999999996,
+          "comm_phase_host_ms": 0.282634,
+          "phase_start_to_sync_end_ms": 24.304872500000002,
+          "global_sync_host_ms": 23.9769595,
+          "prequeued_compute_active_ms": 21.929927,
+          "communication_active_ms": 1.4425585
+        },
+        "elapsed_median_ms": 394.41,
+        "compute_active_median_ms": 167.9728735,
+        "elapsed_minus_active_median_ms": 226.30654250000003,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 91.59,
+            "compute_active_median_ms": 20.7106745
+          },
+          "backward": {
+            "elapsed_median_ms": 211.32,
+            "compute_active_median_ms": 58.4844195
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.915,
+            "compute_active_median_ms": 88.777052
+          }
+        }
+      },
+      "event": {
+        "repetition": 1,
+        "rank": 1,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 1.4849999999999999,
+          "comm_phase_host_ms": 0.284459,
+          "phase_start_to_sync_end_ms": 24.0924605,
+          "event_sync_host_ms": 23.763638999999998,
+          "prequeued_compute_active_ms": 21.80577,
+          "communication_active_ms": 1.4747735
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 92.57499999999999,
+            "compute_active_median_ms": 20.803485000000002
+          },
+          "backward": {
+            "elapsed_median_ms": 210.565,
+            "compute_active_median_ms": 58.4106115
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.71000000000001,
+            "compute_active_median_ms": 88.64877200000001
+          }
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "global": {
+        "repetition": 1,
+        "rank": 2,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.044999999999998,
+          "comm_phase_host_ms": 0.288541,
+          "phase_start_to_sync_end_ms": 24.001362,
+          "global_sync_host_ms": 23.659809,
+          "prequeued_compute_active_ms": 22.901091,
+          "communication_active_ms": 0.353615
+        },
+        "elapsed_median_ms": 446.025,
+        "compute_active_median_ms": 168.28749349999998,
+        "elapsed_minus_active_median_ms": 277.6736,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 102.18,
+            "compute_active_median_ms": 22.4372265
+          },
+          "backward": {
+            "elapsed_median_ms": 251.865,
+            "compute_active_median_ms": 57.7509825
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.91,
+            "compute_active_median_ms": 88.07280399999999
+          }
+        }
+      },
+      "event": {
+        "repetition": 1,
+        "rank": 2,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 0.36,
+          "comm_phase_host_ms": 0.2927555,
+          "phase_start_to_sync_end_ms": 23.891893000000003,
+          "event_sync_host_ms": 23.5422755,
+          "prequeued_compute_active_ms": 22.785298,
+          "communication_active_ms": 0.3461775
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 102.97000000000001,
+            "compute_active_median_ms": 22.4119215
+          },
+          "backward": {
+            "elapsed_median_ms": 303.19,
+            "compute_active_median_ms": 57.654630499999996
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.975,
+            "compute_active_median_ms": 88.055586
+          }
+        }
+      }
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "global": {
+        "repetition": 1,
+        "rank": 3,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.020000000000003,
+          "comm_phase_host_ms": 0.3029115,
+          "phase_start_to_sync_end_ms": 23.975268,
+          "global_sync_host_ms": 23.6132475,
+          "prequeued_compute_active_ms": 22.892502999999998,
+          "communication_active_ms": 0.42018900000000003
+        },
+        "elapsed_median_ms": 445.40999999999997,
+        "compute_active_median_ms": 168.02045500000003,
+        "elapsed_minus_active_median_ms": 277.38180450000004,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 102.72,
+            "compute_active_median_ms": 22.330388
+          },
+          "backward": {
+            "elapsed_median_ms": 251.44,
+            "compute_active_median_ms": 57.605297
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.955,
+            "compute_active_median_ms": 88.096398
+          }
+        }
+      },
+      "event": {
+        "repetition": 1,
+        "rank": 3,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 0.405,
+          "comm_phase_host_ms": 0.2912135,
+          "phase_start_to_sync_end_ms": 23.912523,
+          "event_sync_host_ms": 23.5749615,
+          "prequeued_compute_active_ms": 22.827987999999998,
+          "communication_active_ms": 0.393856
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 99.89999999999999,
+            "compute_active_median_ms": 22.5132315
+          },
+          "backward": {
+            "elapsed_median_ms": 305.66999999999996,
+            "compute_active_median_ms": 57.8217005
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.93,
+            "compute_active_median_ms": 88.070701
+          }
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "global": {
+        "repetition": 2,
+        "rank": 0,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.240000000000002,
+          "comm_phase_host_ms": 0.2809425,
+          "phase_start_to_sync_end_ms": 24.198080499999996,
+          "global_sync_host_ms": 23.8651175,
+          "prequeued_compute_active_ms": 21.9513115,
+          "communication_active_ms": 1.3958125
+        },
+        "elapsed_median_ms": 391.52,
+        "compute_active_median_ms": 167.7554705,
+        "elapsed_minus_active_median_ms": 223.755496,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 90.565,
+            "compute_active_median_ms": 20.6632165
+          },
+          "backward": {
+            "elapsed_median_ms": 210.98499999999999,
+            "compute_active_median_ms": 58.198162499999995
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.83500000000001,
+            "compute_active_median_ms": 88.907631
+          }
+        }
+      },
+      "event": {
+        "repetition": 2,
+        "rank": 0,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 1.435,
+          "comm_phase_host_ms": 0.2758795,
+          "phase_start_to_sync_end_ms": 24.044843,
+          "event_sync_host_ms": 23.724169500000002,
+          "prequeued_compute_active_ms": 21.785922499999998,
+          "communication_active_ms": 1.426017
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 91.525,
+            "compute_active_median_ms": 20.646263
+          },
+          "backward": {
+            "elapsed_median_ms": 208.35500000000002,
+            "compute_active_median_ms": 58.323076
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.66,
+            "compute_active_median_ms": 88.628735
+          }
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "global": {
+        "repetition": 2,
+        "rank": 1,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.295,
+          "comm_phase_host_ms": 0.28075999999999995,
+          "phase_start_to_sync_end_ms": 24.256691500000002,
+          "global_sync_host_ms": 23.9196855,
+          "prequeued_compute_active_ms": 21.907946,
+          "communication_active_ms": 1.423694
+        },
+        "elapsed_median_ms": 397.135,
+        "compute_active_median_ms": 167.98886499999998,
+        "elapsed_minus_active_median_ms": 229.11212850000004,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 94.31500000000001,
+            "compute_active_median_ms": 20.712849
+          },
+          "backward": {
+            "elapsed_median_ms": 210.07,
+            "compute_active_median_ms": 58.493041
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.945,
+            "compute_active_median_ms": 88.7688685
+          }
+        }
+      },
+      "event": {
+        "repetition": 2,
+        "rank": 1,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 1.49,
+          "comm_phase_host_ms": 0.267197,
+          "phase_start_to_sync_end_ms": 24.1977655,
+          "event_sync_host_ms": 23.885309,
+          "prequeued_compute_active_ms": 21.867782499999997,
+          "communication_active_ms": 1.4839419999999999
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 91.33,
+            "compute_active_median_ms": 20.793628
+          },
+          "backward": {
+            "elapsed_median_ms": 212.745,
+            "compute_active_median_ms": 58.366400999999996
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.715,
+            "compute_active_median_ms": 88.6412375
+          }
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "global": {
+        "repetition": 2,
+        "rank": 2,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 23.93,
+          "comm_phase_host_ms": 0.2990295,
+          "phase_start_to_sync_end_ms": 23.891646,
+          "global_sync_host_ms": 23.526237,
+          "prequeued_compute_active_ms": 22.882087000000002,
+          "communication_active_ms": 0.33806349999999996
+        },
+        "elapsed_median_ms": 462.69500000000005,
+        "compute_active_median_ms": 168.31388950000002,
+        "elapsed_minus_active_median_ms": 294.3326585,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 101.58,
+            "compute_active_median_ms": 22.45037
+          },
+          "backward": {
+            "elapsed_median_ms": 250.8,
+            "compute_active_median_ms": 57.7561685
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.91,
+            "compute_active_median_ms": 88.09938349999999
+          }
+        }
+      },
+      "event": {
+        "repetition": 2,
+        "rank": 2,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 0.335,
+          "comm_phase_host_ms": 0.27973800000000004,
+          "phase_start_to_sync_end_ms": 23.807032999999997,
+          "event_sync_host_ms": 23.475837499999997,
+          "prequeued_compute_active_ms": 22.7992515,
+          "communication_active_ms": 0.322178
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 98.185,
+            "compute_active_median_ms": 22.423836
+          },
+          "backward": {
+            "elapsed_median_ms": 256.155,
+            "compute_active_median_ms": 57.761687
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.86500000000001,
+            "compute_active_median_ms": 88.05711500000001
+          }
+        }
+      }
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "global": {
+        "repetition": 2,
+        "rank": 3,
+        "qualified_samples": 10,
+        "sample_count": 10,
+        "optimizer_scalars": {
+          "reported_scalar_span_ms": 24.045,
+          "comm_phase_host_ms": 0.293536,
+          "phase_start_to_sync_end_ms": 24.010431500000003,
+          "global_sync_host_ms": 23.664714500000002,
+          "prequeued_compute_active_ms": 22.884647,
+          "communication_active_ms": 0.4471965
+        },
+        "elapsed_median_ms": 459.905,
+        "compute_active_median_ms": 168.02502700000002,
+        "elapsed_minus_active_median_ms": 291.78479749999997,
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 100.14000000000001,
+            "compute_active_median_ms": 22.3369375
+          },
+          "backward": {
+            "elapsed_median_ms": 256.28499999999997,
+            "compute_active_median_ms": 57.628607
+          },
+          "optimizer": {
+            "elapsed_median_ms": 90.08,
+            "compute_active_median_ms": 88.07894350000001
+          }
+        }
+      },
+      "event": {
+        "repetition": 2,
+        "rank": 3,
+        "sample_count": 10,
+        "qualified_samples": 10,
+        "optimizer_scalars": {
+          "reported_scalar_event_ms": 0.39,
+          "comm_phase_host_ms": 0.28718699999999997,
+          "phase_start_to_sync_end_ms": 23.977044999999997,
+          "event_sync_host_ms": 23.64084,
+          "prequeued_compute_active_ms": 22.858479,
+          "communication_active_ms": 0.376384
+        },
+        "phases": {
+          "forward": {
+            "elapsed_median_ms": 99.75,
+            "compute_active_median_ms": 22.5090115
+          },
+          "backward": {
+            "elapsed_median_ms": 251.22,
+            "compute_active_median_ms": 57.8607155
+          },
+          "optimizer": {
+            "elapsed_median_ms": 89.93,
+            "compute_active_median_ms": 88.0521305
+          }
+        }
+      }
+    }
+  ],
+  "cause_established": true,
+  "finding": "Global scalar wall spans wait for previously queued optimizer computation. CUDA event scalar spans and host event waits differ; the host wait still includes preceding computation. Subtracting the entire global scalar wall span from the parent misattributes computation.",
+  "formal_acceptance_passed": false
+}
