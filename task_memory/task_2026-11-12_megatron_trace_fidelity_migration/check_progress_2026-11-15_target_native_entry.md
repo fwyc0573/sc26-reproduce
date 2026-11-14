@@ -4,7 +4,7 @@ Modification History
 
 | Date | Change |
 | --- | --- |
-| 2026-11-15 | Both Qwen CPU cases independently pass; stop the configuration probe and advance native dataset/constructor preparation. |
+| 2026-11-15 | Both Qwen CPU configuration and native dataset prerequisites pass; advance the changed native MoE observation boundaries. |
 
 **汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
 
@@ -15,7 +15,7 @@ Modification History
 | P3 old measurement/RCA | TODO | Dense4294运行；历史forward/default失败保留。 |
 | P4 justified corrections | TODO | 旧Qwen720 exact fake rank-steps完成；formal未通过。 |
 | P5a target mapping | PASS | 原生API/runtime映射完成。 |
-| P5b target port | TODO | native training60rank-steps及CPU初始化/pipeline能力完成；当前native operands运行；QwenCPU全部16rank配置独立通过；实际dataset/constructor准备待完成。 |
+| P5b target port | TODO | native training60rank-steps及CPU初始化/pipeline能力完成；当前native operands运行；QwenCPU全部16rank配置独立通过；实际dataset10,320samples已通过；MoE observer/API迁移和GPU构造待完成。 |
 | P6B validation | TODO | migrated compute/default/overlap/fullfake待验证。 |
 | P6A full-model accuracy | TODO | B之后确定资源和实际精度。 |
 | P7 skills/archive | TODO | 最终skills/archive/branch整合待完成。 |
@@ -23,7 +23,7 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 6d9cc16至1115gk/gl/gm/gp｜**当前前沿：** Dense同CMD RCA ‖ target Dense完整native publication ‖ target QwenCPU配置。
+**检测窗口：** a2bc365至1115gq｜**当前前沿：** Dense同CMD RCA ‖ target Dense完整native publication ‖ target QwenCPU配置。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Modification History
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 提交已通过的16rank配置与独立验证；推进native dataset/constructor CPU依赖 → 完成标志：实际原生数据构建所需资产与构造依赖已核实，不提前分配GPU。
+1. 提交原生dataset资格；迁移已移除的MoE token方法观察点到实际router/experts模块边界 → 完成标志：原生方法执行不变、输入/输出/梯度保留、恢复所有observer hooks，GPU数据资格另行验证。
 2. 并行：Dense完整same-CMD RCA ‖ native operand publication消费 ‖ Qwen实际构造依赖检查；等待完整native输入通过CPUqualification并释放reader后推进Dense strict fake。
 3. P6B formal/default/overlap/fullfake → P6A资源/精度 → P7 skill/archive/branch整合。
 

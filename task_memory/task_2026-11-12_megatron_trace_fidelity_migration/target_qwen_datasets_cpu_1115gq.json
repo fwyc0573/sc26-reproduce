@@ -1,0 +1,71 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "command": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_target_qwen_datasets.py",
+    "--configuration-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+    "--output-directory",
+    "/data/ycfeng/tmp/megatron-target-qwen-datasets-cpu-1115gq",
+    "--output",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_datasets_cpu_1115gq.json"
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "prepared": "/data/ycfeng/tmp/megatron-target-qwen-datasets-cpu-1115gq/expert_replicas/prepared.json",
+      "prepared_sha256": "366039224f62010db1050c78718e807f1daa8e2b8949439b4e02d979df92128c",
+      "datasets": [
+        {
+          "split": "train",
+          "samples_checked": 480,
+          "available_samples": 266368
+        },
+        {
+          "split": "valid",
+          "samples_checked": 3200,
+          "available_samples": 266248
+        },
+        {
+          "split": "test",
+          "samples_checked": 3200,
+          "available_samples": 266746
+        }
+      ],
+      "helper_calls_exact": 2,
+      "microbatches": 8
+    },
+    {
+      "case": "tensor_parallel",
+      "prepared": "/data/ycfeng/tmp/megatron-target-qwen-datasets-cpu-1115gq/tensor_parallel/prepared.json",
+      "prepared_sha256": "211f2ca63fd3392a3b77c22902fc03ebf23c80118cc7e6c51972fe70fca57588",
+      "datasets": [
+        {
+          "split": "train",
+          "samples_checked": 240,
+          "available_samples": 266368
+        },
+        {
+          "split": "valid",
+          "samples_checked": 1600,
+          "available_samples": 266248
+        },
+        {
+          "split": "test",
+          "samples_checked": 1600,
+          "available_samples": 266746
+        }
+      ],
+      "helper_calls_exact": 2,
+      "microbatches": 8
+    }
+  ],
+  "configuration_report_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_target_qwen_datasets.py": "a4fe32ad6570ac54353b91f1acc11f54d243eef86329f3a48530a91380869d4a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/capture_target_native.py": "8e7b45944f9ce2ae435c3c202fe8f1fd76fc3d52f54cc6cb407ab9049065ff42"
+  },
+  "scope": "Actual native CPU dataset/helper preparation at the qualified Qwen dimensions. Device properties are CPU metadata fixtures; no model, CUDA, routing, state or timing acceptance."
+}
