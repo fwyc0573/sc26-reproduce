@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Recorded actual training callbacks, exact TP1 CPU results and the GPU architecture boundary. |
 | 2026-11-15 | Recorded actual native bootstrap, explicit group consumers, CPU shard initialization and physical API restoration. |
 
 The fixed target group bootstrap is now exercised through an adapter in `megatron/profiler/core020_process_groups.py`. It calls the unchanged target `initialize_model_parallel` and `ProcessGroupCollection.use_mpu_process_groups`. The adapter replaces communicator creation and rank metadata over one physical process. Target code owns every group partition, embedding-stage membership and collection alias. No communication backend or measured-time adjustment is implemented by this step.
@@ -36,6 +37,18 @@ Actual: all30 logical rank checks pass, all90 weight-partition comparisons are e
 
 ## Limits and next dependency
 
-`target_process_groups_1115be.json` is the final CPU evidence. It establishes one migration prerequisite. Communication launch capture, matched remote operands, GPU kernels, optimizer updates, coarse F/B/optimizer timing, overlap, simulation and full-model execution are still unqualified. Default collectives cannot execute through these groups because they contain no communicator; the subsequent communication adapter must cover the actual target call sites and qualify their operands. P5b remains in progress.
+`target_process_groups_1115be.json` retains the generic Core bootstrap qualification. The native training callback qualification is recorded separately below. It establishes one migration prerequisite. Communication launch capture, matched remote operands, GPU kernels, optimizer updates, coarse F/B/optimizer timing, overlap, simulation and full-model execution are still unqualified. Default collectives cannot execute through these groups because they contain no communicator; the subsequent communication adapter must cover the actual target call sites and qualify their operands. P5b remains in progress.
 
 The active Dense GPU diagnostic remains on its original branch with366 frozen files. The new target files do not alter that job. Independent bootstrap preparation can proceed while it runs; final capture integration and P6B acceptance still depend on the verified P4 corrections.
+
+## Actual training callback CPU qualification
+
+The accepted Qwen command has `--untie-embeddings-and-output-weights`. Target `pretrain_gpt.get_embedding_ranks` therefore chooses only the first PP stage, unlike the generic Core default first/last group. The adapter forwards that unchanged callback; the probe uses target `parse_and_validate_args`, then the existing `unset_global_variables` between independent cases. Position callbacks are also forwarded when supplied. No native membership calculation is replaced.
+
+The completed CPU invocation (owner session83124, exit0) used `tests/integration/megatron_fidelity/probe_target_process_groups.py`, target `/data/ycfeng/tmp/megatron-target-685fb8b`, `--hidden-size 16 --ffn-hidden-size 32 --vocab-size 128 --cases gpt67b qwen_replicas`, and output `target_process_groups_cpu_1115bg.json`. Python3.12.13/Torch2.11.0+cu130. The historical shell wrapper and scratch argument are not present in the retained result; no new run was performed to reconstruct them. Each case retains all exact native argument vectors in its JSON.
+
+Expected: all12 logical ranks/36 embedding-column-row CPU weight partitions exact; Dense tied embeddings use first/last PP membership; Qwen untied embeddings use first only; native optimizer/DDP collection consumers and rank/world/MPU restoration pass. Actual: PASS, 4 Dense+8 Qwen ranks, all36 partitions exact. On continuation, every retained embedding membership and all7 recorded source hashes were independently checked against current files.
+
+The complete TP2 native parser reaches `arguments.py:1380` and `get_device_arch_version()`, which calls CUDA device properties. The CPU host has no NVIDIA driver and correctly fails there. Its raw failure is recorded in progress.md. No architecture mock, parser bypass or production fallback was added. The full30-rank callback check therefore requires one H800; it remains pending until actual GPU business/terminal/source checks pass.
+
+Cleanup: removed the untracked433,562-byte preliminary `target_process_groups_1115bc.json` after checking no current source manifest or task consumer references it. The generic final1115be and actual-entry1115bg evidence remain. Required input/runtime/target source and Dense frozen files are preserved.

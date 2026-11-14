@@ -1,6 +1,9 @@
 """Qualify native target process-group bootstrap and CPU shard construction."""
 
 import argparse
+from contextlib import redirect_stdout
+import io
+import os
 from dataclasses import fields
 import hashlib
 import importlib.util
@@ -9,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from target_rank_groups import CASES
 
@@ -21,9 +25,11 @@ def main():
     parser.add_argument("--ffn-hidden-size", type=int, required=True)
     parser.add_argument("--vocab-size", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cases", nargs="+", choices=[case[0] for case in CASES])
     options = parser.parse_args()
     target = options.target_source.resolve()
     sys.path.insert(0, str(target))
+    import pretrain_gpt as entry
     import torch
     import torch.distributed as distributed
     from megatron.core import parallel_state
@@ -31,6 +37,7 @@ def main():
     from megatron.core.model_parallel_config import ModelParallelConfig
     from megatron.core.process_groups_config import ProcessGroupCollection
     from megatron.core.tensor_parallel.layers import ColumnParallelLinear, RowParallelLinear, VocabParallelEmbedding
+    from megatron.training.global_vars import unset_global_variables
 
     source = Path(__file__).resolve().parents[3] / "megatron/profiler/core020_process_groups.py"
     spec = importlib.util.spec_from_file_location("target_logical_groups", source)
@@ -55,15 +62,33 @@ def main():
                                        rank=0, world_size=1)
         try:
             for name, world, tp, pp, ep in CASES:
+                if options.cases is not None and name not in options.cases:
+                    continue
                 ranks = (range(world) if world <= 8 else sorted({0, tp - 1, world // 2, world - tp, world - 1}))
-                case = {"name": name, "world": world, "tp": tp, "pp": pp, "ep": ep, "ranks": []}
+                arguments = [str(target / "pretrain_gpt.py"), "--num-layers", str(pp),
+                    "--hidden-size", str(hidden), "--ffn-hidden-size", str(ffn),
+                    "--num-attention-heads", str(max(tp, 1)), "--seq-length", "16",
+                    "--max-position-embeddings", "16", "--micro-batch-size", "1",
+                    "--global-batch-size", str(world // tp // pp),
+                    "--tensor-model-parallel-size", str(tp), "--pipeline-model-parallel-size", str(pp),
+                    "--expert-model-parallel-size", str(ep), "--expert-tensor-parallel-size", str(tp),
+                    "--vocab-size", str(vocab), "--tokenizer-type", "NullTokenizer", "--mock-data"]
+                if ep > 1:
+                    arguments.extend(["--num-experts", str(ep), "--untie-embeddings-and-output-weights"])
+                    if tp > 1:
+                        arguments.append("--sequence-parallel")
+                with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"RANK": "0", "WORLD_SIZE": str(world)}), redirect_stdout(io.StringIO()):
+                    native_args = entry.parse_and_validate_args()
+                case = {"name": name, "world": world, "tp": tp, "pp": pp, "ep": ep,
+                        "native_arguments": arguments, "untied_embeddings": ep > 1, "ranks": []}
                 for rank in ranks:
                     config = ModelParallelConfig(tensor_model_parallel_size=tp,
                         pipeline_model_parallel_size=pp, expert_model_parallel_size=ep,
                         expert_tensor_parallel_size=tp, use_cpu_initialization=True,
                         perform_initialization=True, params_dtype=torch.float32, pipeline_dtype=torch.float32,
                         gradient_accumulation_fusion=False, sequence_parallel=tp > 1 and ep > 1)
-                    with adapter.logical_model_parallel(rank, world, tp, pp, ep) as collection:
+                    with adapter.logical_model_parallel(
+                            rank, world, tp, pp, ep, get_embedding_ranks=entry.get_embedding_ranks) as collection:
                         assert isinstance(collection, ProcessGroupCollection)
                         assert distributed.get_rank() == rank and distributed.get_world_size() == world
                         groups = {}
@@ -83,6 +108,12 @@ def main():
                         assert collection.ep.size() == ep and collection.expt_tp.size() == tp
                         assert collection.expt_dp.size() == world // tp // pp // ep
                         assert parallel_state.get_pipeline_model_parallel_rank() == collection.pp.rank()
+                        pp_members = list(collection.pp.members)
+                        expected_embedding_members = ([pp_members[0]] if ep > 1 else sorted({pp_members[0], pp_members[-1]}))
+                        if rank in expected_embedding_members:
+                            assert list(collection.embd.members) == expected_embedding_members
+                        else:
+                            assert collection.embd is None
                         ddp = DistributedDataParallelConfig(use_distributed_optimizer=False,
                                                            num_distributed_optimizer_instances=1)
                         model = SimpleNamespace(ddp_config=ddp)
@@ -112,12 +143,14 @@ def main():
                             "column_weight_shape": list(column.weight.shape), "row_weight_shape": list(row.weight.shape)})
                     assert not parallel_state.model_parallel_is_initialized()
                     assert distributed.get_rank() == 0 and distributed.get_world_size() == 1
+                unset_global_variables()
                 report["cases"].append(case)
                 print("TARGET_PROCESS_GROUPS_CASE_PASS", name, len(case["ranks"]), flush=True)
         finally:
             distributed.destroy_process_group()
     identities = [source, Path(__file__), target / "megatron/core/parallel_state.py",
-                  target / "megatron/core/process_groups_config.py", target / "megatron/core/tensor_parallel/layers.py"]
+                  target / "megatron/core/process_groups_config.py", target / "megatron/core/tensor_parallel/layers.py", target / "pretrain_gpt.py",
+                  target / "megatron/training/arguments.py"]
     report.update(execution_completed=True, passed=True,
                   source_sha256={str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in identities})
     with options.output.open("x") as output:
