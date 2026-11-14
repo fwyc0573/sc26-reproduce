@@ -1,0 +1,327 @@
+{
+  "observed_at": "2026-11-14T11:32:26.058460+00:00",
+  "jobs": [
+    {
+      "name": "exp-1114-192446-136320",
+      "uid": "97a4f339-7b88-42e6-bb12-32c772c604d1",
+      "phase": "Starting",
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "source_hash_count": 443,
+      "hash_mismatches": [],
+      "replicas": [
+        {
+          "name": "exp-1114-192446-136320-cfcd2084",
+          "phase": "Pending",
+          "node": null,
+          "containers": []
+        }
+      ]
+    },
+    {
+      "name": "exp-1114-191644-597407",
+      "uid": "38e85416-4d82-4569-9734-8d750161afc0",
+      "phase": "Running",
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "source_hash_count": 411,
+      "hash_mismatches": [],
+      "replicas": [
+        {
+          "name": "exp-1114-191644-597407-cfcd2084",
+          "phase": "Running",
+          "node": "gpu-h800-0240.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T11:17:05Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://c84a400efe154968222621c1a9d40d5984151d76868adfae03eca086dc04621f",
+              "started": true
+            }
+          ]
+        },
+        {
+          "name": "exp-1114-191644-597407-eccbc87e",
+          "phase": "Running",
+          "node": "gpu-h800-0002.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T11:17:02Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://9bcd069218031b479608af774d3257c7cda413c301b714dc850ca52d071a8ae3",
+              "started": true
+            }
+          ]
+        },
+        {
+          "name": "exp-1114-191644-597407-c81e728d",
+          "phase": "Running",
+          "node": "gpu-h800-0042.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T11:17:12Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://7a29d854c9e683ab05ac7ea8ea822ed20a6070516b79217d82351ba46e7dc322",
+              "started": true
+            }
+          ]
+        },
+        {
+          "name": "exp-1114-191644-597407-e4da3b7f",
+          "phase": "Running",
+          "node": "gpu-h800-0042.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T11:17:04Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://5d1e8b608646bff5029490405b493a0fb8afc609077146e22a3e0a5669f3363f",
+              "started": true
+            }
+          ]
+        },
+        {
+          "name": "exp-1114-191644-597407-c4ca4238",
+          "phase": "Running",
+          "node": "gpu-h800-0256.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T11:17:04Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://6f4fdb409189d0459a28dd280334942075c843c281301fec8d38d23352afe4a6",
+              "started": true
+            }
+          ]
+        },
+        {
+          "name": "exp-1114-191644-597407-a87ff679",
+          "phase": "Running",
+          "node": "gpu-h800-0301.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T11:17:04Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://32cf9ef6f4dd2c58f175ca5343bbf57dcecf0695ae033330dfa621518858b531",
+              "started": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exp-1114-173019-582059",
+      "uid": "65db4480-3c8e-454b-87e7-674a592f9163",
+      "phase": "Running",
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "source_hash_count": 343,
+      "hash_mismatches": [],
+      "replicas": [
+        {
+          "name": "exp-1114-173019-582059-cfcd2084",
+          "phase": "Running",
+          "node": "gpu-h800-0162.host.platform.shaipower.com",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-11-14T09:30:35Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://5bd585a311a7af5aca3d09eba8514ad23488cc757f567a802f8838a99761a866",
+              "started": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "replica": "exp-1114-192446-136320-cfcd2084",
+      "selected_lines": []
+    },
+    {
+      "replica": "exp-1114-191644-597407-cfcd2084",
+      "selected_lines": [
+        "2026-11-14 11:17:05: Ready to go.",
+        "2026/11/14 11:17:05 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "Traceback (most recent call last):",
+        "  File \"/jobutils/python/p2p_ping.py\", line 21, in <module>",
+        "    from utils import createLogger",
+        "  File \"/jobutils/python/utils.py\", line 9, in <module>",
+        "    from loguru import logger",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "failed to run background check script /jobutils/scripts/run_background_check.sh: exit status 1",
+        "DENSE_FORMAL_PLATFORM_INDEX 0 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 0 GPU 0: NVIDIA H800 (UUID: GPU-765e9826-0127-cf86-ff3b-04e5f79356a9)",
+        ""
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-eccbc87e",
+      "selected_lines": [
+        "2026-11-14 11:17:03: Ready to go.",
+        "2026/11/14 11:17:03 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "Traceback (most recent call last):",
+        "  File \"/jobutils/python/p2p_ping.py\", line 21, in <module>",
+        "    from utils import createLogger",
+        "  File \"/jobutils/python/utils.py\", line 9, in <module>",
+        "    from loguru import logger",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "failed to run background check script /jobutils/scripts/run_background_check.sh: exit status 1",
+        "DENSE_FORMAL_PLATFORM_INDEX 3 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 3 GPU 0: NVIDIA H800 (UUID: GPU-cf1f1711-063a-7ffb-b467-67f53f7b5cac)",
+        ""
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-c81e728d",
+      "selected_lines": [
+        "2026-11-14 11:17:12: Ready to go.",
+        "2026/11/14 11:17:12 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "Traceback (most recent call last):",
+        "  File \"/jobutils/python/p2p_ping.py\", line 21, in <module>",
+        "    from utils import createLogger",
+        "  File \"/jobutils/python/utils.py\", line 9, in <module>",
+        "    from loguru import logger",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "failed to run background check script /jobutils/scripts/run_background_check.sh: exit status 1",
+        "DENSE_FORMAL_PLATFORM_INDEX 2 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 2 GPU 0: NVIDIA H800 (UUID: GPU-f5384125-1045-e140-478a-787c49c30db3)",
+        ""
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-e4da3b7f",
+      "selected_lines": [
+        "2026-11-14 11:17:05: Ready to go.",
+        "2026/11/14 11:17:05 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "Traceback (most recent call last):",
+        "  File \"/jobutils/python/p2p_ping.py\", line 21, in <module>",
+        "    from utils import createLogger",
+        "  File \"/jobutils/python/utils.py\", line 9, in <module>",
+        "    from loguru import logger",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "failed to run background check script /jobutils/scripts/run_background_check.sh: exit status 1",
+        "DENSE_FORMAL_PLATFORM_INDEX 5 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 5 GPU 0: NVIDIA H800 (UUID: GPU-bda81049-e851-d392-64e0-6fd0c577accf)",
+        ""
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-c4ca4238",
+      "selected_lines": [
+        "2026-11-14 11:17:05: Ready to go.",
+        "2026/11/14 11:17:05 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "Traceback (most recent call last):",
+        "  File \"/jobutils/python/p2p_ping.py\", line 21, in <module>",
+        "    from utils import createLogger",
+        "  File \"/jobutils/python/utils.py\", line 9, in <module>",
+        "    from loguru import logger",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "failed to run background check script /jobutils/scripts/run_background_check.sh: exit status 1",
+        "DENSE_FORMAL_PLATFORM_INDEX 1 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 1 GPU 0: NVIDIA H800 (UUID: GPU-857ba1a7-971c-43d9-d57d-9f5802f1a04d)",
+        ""
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-a87ff679",
+      "selected_lines": [
+        "2026-11-14 11:17:05: Ready to go.",
+        "2026/11/14 11:17:05 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "Traceback (most recent call last):",
+        "  File \"/jobutils/python/p2p_ping.py\", line 21, in <module>",
+        "    from utils import createLogger",
+        "  File \"/jobutils/python/utils.py\", line 9, in <module>",
+        "    from loguru import logger",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "failed to run background check script /jobutils/scripts/run_background_check.sh: exit status 1",
+        "DENSE_FORMAL_PLATFORM_INDEX 4 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 4 GPU 0: NVIDIA H800 (UUID: GPU-4a698cd4-187c-91cd-c011-ef2e400594a5)",
+        ""
+      ]
+    },
+    {
+      "replica": "exp-1114-173019-582059-cfcd2084",
+      "selected_lines": [
+        "\u001b[33mWarning: Not a full machine job, skipped IB HCA auto detection\u001b[0m",
+        "NCCL_SOCKET_IFNAME=ens22np0",
+        "NVSHMEM_BOOTSTRAP_UID_SOCK_IFNAME=ens22np0",
+        "NCCL_IB_HCA=",
+        "NCCL_IB_GID_INDEX=",
+        "NVSHMEM_HCA_PE_MAPPING=",
+        "2026-11-14 09:30:35: Ready to go.",
+        "2026/11/14 09:30:35 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "DENSE_FAKE_MP_RUNTIME 3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) ",
+        "[GCC 12.3.0]",
+        "GPU 0: NVIDIA H800 (UUID: GPU-ee3da8d4-ff7e-1d07-2fd8-b5bf988f7aa4)",
+        ""
+      ]
+    }
+  ],
+  "scope": "Read-only live inspection; no source release or acceptance claim."
+}

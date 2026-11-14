@@ -1,0 +1,65 @@
+{
+  "scope": "Worker startup log excerpts; full business acceptance remains pending.",
+  "replicas": [
+    {
+      "replica": "exp-1114-191644-597407-cfcd2084",
+      "log_rows": 35,
+      "selected_lines": [
+        "Traceback (most recent call last):",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "DENSE_FORMAL_PLATFORM_INDEX 0 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 0 GPU 0: NVIDIA H800 (UUID: GPU-765e9826-0127-cf86-ff3b-04e5f79356a9)"
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-eccbc87e",
+      "log_rows": 35,
+      "selected_lines": [
+        "Traceback (most recent call last):",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "DENSE_FORMAL_PLATFORM_INDEX 3 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 3 GPU 0: NVIDIA H800 (UUID: GPU-cf1f1711-063a-7ffb-b467-67f53f7b5cac)"
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-c81e728d",
+      "log_rows": 35,
+      "selected_lines": [
+        "Traceback (most recent call last):",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "DENSE_FORMAL_PLATFORM_INDEX 2 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 2 GPU 0: NVIDIA H800 (UUID: GPU-f5384125-1045-e140-478a-787c49c30db3)"
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-e4da3b7f",
+      "log_rows": 35,
+      "selected_lines": [
+        "Traceback (most recent call last):",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "DENSE_FORMAL_PLATFORM_INDEX 5 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 5 GPU 0: NVIDIA H800 (UUID: GPU-bda81049-e851-d392-64e0-6fd0c577accf)"
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-c4ca4238",
+      "log_rows": 35,
+      "selected_lines": [
+        "Traceback (most recent call last):",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "DENSE_FORMAL_PLATFORM_INDEX 1 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 1 GPU 0: NVIDIA H800 (UUID: GPU-857ba1a7-971c-43d9-d57d-9f5802f1a04d)"
+      ]
+    },
+    {
+      "replica": "exp-1114-191644-597407-a87ff679",
+      "log_rows": 35,
+      "selected_lines": [
+        "Traceback (most recent call last):",
+        "ModuleNotFoundError: No module named 'loguru'",
+        "DENSE_FORMAL_PLATFORM_INDEX 4 6",
+        "DENSE_CAPTURE_PARTITION_STARTED 4 GPU 0: NVIDIA H800 (UUID: GPU-4a698cd4-187c-91cd-c011-ef2e400594a5)"
+      ]
+    }
+  ]
+}

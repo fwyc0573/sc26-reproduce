@@ -1,0 +1,82 @@
+{
+  "observed_at": "2026-11-14T11:33:11.068972+00:00",
+  "name": "exp-1114-192446-136320",
+  "job_status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "replicas": [
+    {
+      "name": "exp-1114-192446-136320-cfcd2084",
+      "status": {
+        "phase": "Pending"
+      }
+    }
+  ],
+  "events": [
+    {
+      "resource": "exp-1114-192446-136320",
+      "type": "RJob",
+      "query_completed": true,
+      "events": [
+        {
+          "metadata": {
+            "creationTimestamp": null
+          },
+          "involvedObject": {},
+          "reason": "StartReplicaActionFailed",
+          "message": "Pod \"exp-1114-192446-136320-cfcd2084\" is invalid: spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchFields[0].values: Required value: must be only one value when `operator` is 'In' or 'NotIn' for node field selector",
+          "source": {},
+          "firstTimestamp": null,
+          "lastTimestamp": "2026-11-14T11:33:04Z",
+          "eventTime": null,
+          "reportingComponent": "",
+          "reportingInstance": ""
+        },
+        {
+          "metadata": {
+            "creationTimestamp": null
+          },
+          "involvedObject": {},
+          "reason": "Start replica",
+          "message": "Start replica/exp-1114-192446-136320-cfcd2084",
+          "source": {},
+          "firstTimestamp": null,
+          "lastTimestamp": "2026-11-14T11:24:47Z",
+          "eventTime": null,
+          "reportingComponent": "",
+          "reportingInstance": ""
+        }
+      ]
+    },
+    {
+      "resource": "exp-1114-192446-136320-cfcd2084",
+      "type": "Replica",
+      "query_completed": true,
+      "events": [
+        {
+          "metadata": {
+            "creationTimestamp": null
+          },
+          "involvedObject": {},
+          "reason": "StartReplicaActionFailed",
+          "message": "Pod \"exp-1114-192446-136320-cfcd2084\" is invalid: spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchFields[0].values: Required value: must be only one value when `operator` is 'In' or 'NotIn' for node field selector",
+          "source": {},
+          "firstTimestamp": null,
+          "lastTimestamp": "2026-11-14T11:33:04Z",
+          "eventTime": null,
+          "reportingComponent": "",
+          "reportingInstance": ""
+        }
+      ]
+    }
+  ]
+}

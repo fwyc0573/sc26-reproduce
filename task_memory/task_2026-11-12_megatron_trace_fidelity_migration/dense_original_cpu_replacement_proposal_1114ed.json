@@ -1,0 +1,79 @@
+{
+  "created_at": "2026-11-14T11:35:24.452500+00:00",
+  "affected_job": "exp-1114-192446-136320",
+  "observed_platform_phase": "Starting",
+  "replica_phase": "Pending",
+  "business_execution_observed": false,
+  "initiating_failure": "StartReplicaActionFailed: metadata.name NotIn matchFields requires one value per field selector.",
+  "evidence": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_original_cpu_queue_1114eb.json",
+  "proposed_action": "Stop only the invalid zero-GPU CPU job through the prescribed rjob_stop.sh, verify terminal state and original443hashes, release its freeze, then submit one corrected zero-GPU replacement. Preserve both GPU launchers.",
+  "stop_authorized": false,
+  "replacement_submitted": false,
+  "resources": {
+    "gpu": 0,
+    "cpu": 8,
+    "mem_gb": 32,
+    "charged_group": "codesign"
+  },
+  "corrected_affinity": {
+    "nodeAffinity": {
+      "requiredDuringSchedulingIgnoredDuringExecution": {
+        "nodeSelectorTerms": [
+          {
+            "matchFields": [
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0162.host.platform.shaipower.com"
+                ]
+              },
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0240.host.platform.shaipower.com"
+                ]
+              },
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0002.host.platform.shaipower.com"
+                ]
+              },
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0042.host.platform.shaipower.com"
+                ]
+              },
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0256.host.platform.shaipower.com"
+                ]
+              },
+              {
+                "key": "metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "gpu-h800-0301.host.platform.shaipower.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "dry_run_passed": true,
+  "source_hash_count": 443,
+  "prepared_files_sha256": {
+    "/data/ycfeng/tmp/megatron-dense-original-simulation-launch-1114ed.py": "435569acadb07772526f7ef11b729048360b28aa9261c78515cfb97f42f2769f",
+    "/data/ycfeng/tmp/megatron-dense-original-simulation-worker-1114ed.py": "c9c937425e79474a77463c0e8571abcc438727af675b87ad886252017e5e3234"
+  },
+  "approval_basis": "User-supplied AGENTS.md Approval: external system changes require explicit authorization; current run authorization covers submission/monitoring/new artifacts, and no explicit stop authority is recorded for this CPU job."
+}
