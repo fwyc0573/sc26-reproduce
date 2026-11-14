@@ -1,0 +1,44 @@
+{
+  "replica": "exp-1114-183355-530264-cfcd2084",
+  "top_keys": [
+    "kind",
+    "apiVersion",
+    "metadata",
+    "spec",
+    "status"
+  ],
+  "spec_keys": [
+    "volumes",
+    "containers",
+    "restartPolicy",
+    "terminationGracePeriodSeconds",
+    "dnsPolicy",
+    "hostNetwork",
+    "securityContext",
+    "imagePullSecrets",
+    "hostname",
+    "subdomain",
+    "affinity",
+    "dnsConfig",
+    "enableServiceLinks",
+    "type",
+    "selector"
+  ],
+  "index_environment": [
+    {
+      "path": "replica/spec/containers/0/env/18",
+      "env": {
+        "name": "KUBEBRAIN_REPLICA",
+        "value": "0"
+      }
+    },
+    {
+      "path": "replica/spec/containers/0/env/19",
+      "env": {
+        "name": "KUBEBRAIN_REPLICA_TOTAL",
+        "value": "1"
+      }
+    }
+  ],
+  "scope": "Actual admitted CPU replica exposes platform index/count variables. Six-replica values and GPU identities must still be checked in the formal workload."
+}

@@ -1,0 +1,16 @@
+{
+  "execution_completed": true,
+  "scope": "Actual posterior pipeline rank2 has additional loss_func communication suboperations. This only qualifies command counts and baseline conservation failures, not corrected CUDA timing.",
+  "capture": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_fake_mp_cmd_1114bn/repetition0_rank2_on/samples.json",
+  "capture_sha256": "284a747baa295f4524913775ac4e98e9baa4be26ddad95b0430dab56b0b619eb",
+  "observations": 50,
+  "command_counts": {
+    "loss_func": 40,
+    "optimizer_step": 10
+  },
+  "failed_conservation_counts": {
+    "optimizer_step": 10
+  },
+  "baseline_inspection_path": "/data/ycfeng/tmp/dense-fake-rank2-subop-conservation-1114dc.json",
+  "baseline_inspection_sha256": "602c8b4f4d7c47f69a9e81451a3a73bcfaf8adf835722bc686bbe5681c3a7fa2"
+}
