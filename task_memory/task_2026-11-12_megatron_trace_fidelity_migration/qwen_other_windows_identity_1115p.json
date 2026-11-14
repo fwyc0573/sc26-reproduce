@@ -1,0 +1,252 @@
+{
+  "qwen_other_windows_ready_1115f/repetition1": {
+    "passed": true,
+    "execution_completed": true,
+    "identities": {
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/pipeline_ready.json": {
+        "sha256": "c0e0ef1e7e61f16a285f3008b9a7a71f508f981e96551e6ef68dae8a883c8492",
+        "bytes": 567010
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step0_ready.json": {
+        "sha256": "93f7ecd45f2bf5ef3d19984ba50d63ef176136df7f2dc66deff81ee7879a5bcf",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step1_ready.json": {
+        "sha256": "117225eb91938438b605faeb3118ad528e963c19e852cbb36ea7854f57089208",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step2_ready.json": {
+        "sha256": "bdc1c78b57e196ae5e4fc39ca55814759c259b9ca3c078d070b3409894a42588",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step3_ready.json": {
+        "sha256": "caa800f33d6357aec23d919b858f9d1f01044fd89eccd523148a969522d7f96c",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step4_ready.json": {
+        "sha256": "6e8d2046117ea899846894f3656287695f0a5fe0bd3e56ac37aadb1fe2657669",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step5_ready.json": {
+        "sha256": "5804109dfd7a93e36725c5a7e2f25a287781f02322f0b3645e70ccd772deb17e",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step6_ready.json": {
+        "sha256": "8ce8496d9be6212adf17d940684e940cf27f8bee9674d64019438d5b5f03f23e",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step7_ready.json": {
+        "sha256": "d0625e0a65f287bf79f5f1054376d563ca1c629925c8aa46a99e0458b16d6735",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step8_ready.json": {
+        "sha256": "def92c60bda3ad5c9f412dc745f50678cad5b2e2ebe8129a0acaf74cafbde396",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step9_ready.json": {
+        "sha256": "e10fa7f401a6a529ae3e68e8976171c1f450bb9de169b28ba0a4e1232d238db5",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step10_ready.json": {
+        "sha256": "dff661cdd3d0cb50f661a3b374ecfb4a9a0fcbf9006cee3ce64b805130cd93d8",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step11_ready.json": {
+        "sha256": "c4cd4fa609a5328c01ef7a0fdcd8f36cdeca28eef49eedb72f9b65c80d0b3c46",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step12_ready.json": {
+        "sha256": "bbec103b2f4b111c2791d7fada5117ba9f098977f238d3ec54ebf6d4e408378b",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step13_ready.json": {
+        "sha256": "46ba8360abf13672b02e6bbb3caff2f0b1c1b058997a9821f9fa850dd3f4ecfb",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step14_ready.json": {
+        "sha256": "faf750cdd97acd3eb43bc901639c0881c26b5a8d9fab168f7f7c86edee59e85a",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/reductions_ready.json": {
+        "sha256": "96d8db9cfe6445f5297b4a42c76a6787ff6e5b585e07ac65afa3dc6df4317033",
+        "bytes": 292700
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/ring_schedule.json": {
+        "sha256": "536362c7af5ecca93746e93d4ca359e17fc06387d258875e9c897860f53cb3cd",
+        "bytes": 886
+      }
+    },
+    "reduction_summary": {
+      "passed": true,
+      "execution_completed": true,
+      "payload_count": 480,
+      "steps": 15
+    },
+    "qualified_ring": {
+      "scope": "Exact new native operands under the previously verified fixed schedule; no tree selection, copied outputs, GPU state or timing acceptance.",
+      "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition1/collectives/expert_replicas",
+      "ready_sha256": "96d8db9cfe6445f5297b4a42c76a6787ff6e5b585e07ac65afa3dc6df4317033",
+      "parameters": {
+        "protocol": "SIMPLE",
+        "channels": 16,
+        "chunk_elements": 524288,
+        "minimum_chunk_elements": 1024
+      },
+      "groups": [
+        {
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "qwen_other_windows_ready_1115f/repetition2": {
+    "passed": true,
+    "execution_completed": true,
+    "identities": {
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/pipeline_ready.json": {
+        "sha256": "b824bbaa483e02833f5fe255f0290a1047ed660de0f24038eeb7dc569506e725",
+        "bytes": 567010
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step0_ready.json": {
+        "sha256": "93f7ecd45f2bf5ef3d19984ba50d63ef176136df7f2dc66deff81ee7879a5bcf",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step1_ready.json": {
+        "sha256": "117225eb91938438b605faeb3118ad528e963c19e852cbb36ea7854f57089208",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step2_ready.json": {
+        "sha256": "bdc1c78b57e196ae5e4fc39ca55814759c259b9ca3c078d070b3409894a42588",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step3_ready.json": {
+        "sha256": "caa800f33d6357aec23d919b858f9d1f01044fd89eccd523148a969522d7f96c",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step4_ready.json": {
+        "sha256": "6e8d2046117ea899846894f3656287695f0a5fe0bd3e56ac37aadb1fe2657669",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step5_ready.json": {
+        "sha256": "5804109dfd7a93e36725c5a7e2f25a287781f02322f0b3645e70ccd772deb17e",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step6_ready.json": {
+        "sha256": "8ce8496d9be6212adf17d940684e940cf27f8bee9674d64019438d5b5f03f23e",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step7_ready.json": {
+        "sha256": "d0625e0a65f287bf79f5f1054376d563ca1c629925c8aa46a99e0458b16d6735",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step8_ready.json": {
+        "sha256": "def92c60bda3ad5c9f412dc745f50678cad5b2e2ebe8129a0acaf74cafbde396",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step9_ready.json": {
+        "sha256": "e10fa7f401a6a529ae3e68e8976171c1f450bb9de169b28ba0a4e1232d238db5",
+        "bytes": 73909
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step10_ready.json": {
+        "sha256": "dff661cdd3d0cb50f661a3b374ecfb4a9a0fcbf9006cee3ce64b805130cd93d8",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step11_ready.json": {
+        "sha256": "c4cd4fa609a5328c01ef7a0fdcd8f36cdeca28eef49eedb72f9b65c80d0b3c46",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step12_ready.json": {
+        "sha256": "bbec103b2f4b111c2791d7fada5117ba9f098977f238d3ec54ebf6d4e408378b",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step13_ready.json": {
+        "sha256": "46ba8360abf13672b02e6bbb3caff2f0b1c1b058997a9821f9fa850dd3f4ecfb",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step14_ready.json": {
+        "sha256": "faf750cdd97acd3eb43bc901639c0881c26b5a8d9fab168f7f7c86edee59e85a",
+        "bytes": 73910
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/reductions_ready.json": {
+        "sha256": "71ac902f948c908dece54de13c736325fa13c51927c35f4a90b70f9f9583b0a0",
+        "bytes": 292700
+      },
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/ring_schedule.json": {
+        "sha256": "db1c59c435630393cd7d265db2cc540301e6c149f79b5d8e0c020fec6f21cf60",
+        "bytes": 886
+      }
+    },
+    "reduction_summary": {
+      "passed": true,
+      "execution_completed": true,
+      "payload_count": 480,
+      "steps": 15
+    },
+    "qualified_ring": {
+      "scope": "Exact new native operands under the previously verified fixed schedule; no tree selection, copied outputs, GPU state or timing acceptance.",
+      "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition2/collectives/expert_replicas",
+      "ready_sha256": "71ac902f948c908dece54de13c736325fa13c51927c35f4a90b70f9f9583b0a0",
+      "parameters": {
+        "protocol": "SIMPLE",
+        "channels": 16,
+        "chunk_elements": 524288,
+        "minimum_chunk_elements": 1024
+      },
+      "groups": [
+        {
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

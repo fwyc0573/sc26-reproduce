@@ -1,0 +1,101 @@
+{
+  "observed_at": "2026-11-14T16:47:24.216123+00:00",
+  "scope": "Independent completed-window readiness identities/counts and terminal/source checks; window0 fixed arithmetic applies to both new windows. No physical NCCL, current GPU-state or timing acceptance.",
+  "windows": [
+    {
+      "repetition": 1,
+      "rank_steps": 120,
+      "pipeline_tensors": 960,
+      "expert_boundaries": 5760,
+      "reduction_payloads": 480,
+      "native_work_sha256": "4e9bcd7212c9beb5f8207a24222e6efa90e0575bce0f7035d8b7c9d6a263303e",
+      "ready_reports_sha256": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/pipeline_ready.json": "c0e0ef1e7e61f16a285f3008b9a7a71f508f981e96551e6ef68dae8a883c8492",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step0_ready.json": "93f7ecd45f2bf5ef3d19984ba50d63ef176136df7f2dc66deff81ee7879a5bcf",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step1_ready.json": "117225eb91938438b605faeb3118ad528e963c19e852cbb36ea7854f57089208",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step2_ready.json": "bdc1c78b57e196ae5e4fc39ca55814759c259b9ca3c078d070b3409894a42588",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step3_ready.json": "caa800f33d6357aec23d919b858f9d1f01044fd89eccd523148a969522d7f96c",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step4_ready.json": "6e8d2046117ea899846894f3656287695f0a5fe0bd3e56ac37aadb1fe2657669",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step5_ready.json": "5804109dfd7a93e36725c5a7e2f25a287781f02322f0b3645e70ccd772deb17e",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step6_ready.json": "8ce8496d9be6212adf17d940684e940cf27f8bee9674d64019438d5b5f03f23e",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step7_ready.json": "d0625e0a65f287bf79f5f1054376d563ca1c629925c8aa46a99e0458b16d6735",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step8_ready.json": "def92c60bda3ad5c9f412dc745f50678cad5b2e2ebe8129a0acaf74cafbde396",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step9_ready.json": "e10fa7f401a6a529ae3e68e8976171c1f450bb9de169b28ba0a4e1232d238db5",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step10_ready.json": "dff661cdd3d0cb50f661a3b374ecfb4a9a0fcbf9006cee3ce64b805130cd93d8",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step11_ready.json": "c4cd4fa609a5328c01ef7a0fdcd8f36cdeca28eef49eedb72f9b65c80d0b3c46",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step12_ready.json": "bbec103b2f4b111c2791d7fada5117ba9f098977f238d3ec54ebf6d4e408378b",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step13_ready.json": "46ba8360abf13672b02e6bbb3caff2f0b1c1b058997a9821f9fa850dd3f4ecfb",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/expert_step14_ready.json": "faf750cdd97acd3eb43bc901639c0881c26b5a8d9fab168f7f7c86edee59e85a",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/reductions_ready.json": "96d8db9cfe6445f5297b4a42c76a6787ff6e5b585e07ac65afa3dc6df4317033",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition1/ring_schedule.json": "536362c7af5ecca93746e93d4ca359e17fc06387d258875e9c897860f53cb3cd"
+      }
+    },
+    {
+      "repetition": 2,
+      "rank_steps": 120,
+      "pipeline_tensors": 960,
+      "expert_boundaries": 5760,
+      "reduction_payloads": 480,
+      "native_work_sha256": "345f0db22091fb060434fd066ef4de39291d655f9347eca02b876a00031c2e4c",
+      "ready_reports_sha256": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/pipeline_ready.json": "b824bbaa483e02833f5fe255f0290a1047ed660de0f24038eeb7dc569506e725",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step0_ready.json": "93f7ecd45f2bf5ef3d19984ba50d63ef176136df7f2dc66deff81ee7879a5bcf",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step1_ready.json": "117225eb91938438b605faeb3118ad528e963c19e852cbb36ea7854f57089208",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step2_ready.json": "bdc1c78b57e196ae5e4fc39ca55814759c259b9ca3c078d070b3409894a42588",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step3_ready.json": "caa800f33d6357aec23d919b858f9d1f01044fd89eccd523148a969522d7f96c",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step4_ready.json": "6e8d2046117ea899846894f3656287695f0a5fe0bd3e56ac37aadb1fe2657669",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step5_ready.json": "5804109dfd7a93e36725c5a7e2f25a287781f02322f0b3645e70ccd772deb17e",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step6_ready.json": "8ce8496d9be6212adf17d940684e940cf27f8bee9674d64019438d5b5f03f23e",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step7_ready.json": "d0625e0a65f287bf79f5f1054376d563ca1c629925c8aa46a99e0458b16d6735",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step8_ready.json": "def92c60bda3ad5c9f412dc745f50678cad5b2e2ebe8129a0acaf74cafbde396",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step9_ready.json": "e10fa7f401a6a529ae3e68e8976171c1f450bb9de169b28ba0a4e1232d238db5",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step10_ready.json": "dff661cdd3d0cb50f661a3b374ecfb4a9a0fcbf9006cee3ce64b805130cd93d8",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step11_ready.json": "c4cd4fa609a5328c01ef7a0fdcd8f36cdeca28eef49eedb72f9b65c80d0b3c46",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step12_ready.json": "bbec103b2f4b111c2791d7fada5117ba9f098977f238d3ec54ebf6d4e408378b",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step13_ready.json": "46ba8360abf13672b02e6bbb3caff2f0b1c1b058997a9821f9fa850dd3f4ecfb",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/expert_step14_ready.json": "faf750cdd97acd3eb43bc901639c0881c26b5a8d9fab168f7f7c86edee59e85a",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/reductions_ready.json": "71ac902f948c908dece54de13c736325fa13c51927c35f4a90b70f9f9583b0a0",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_other_windows_ready_1115f/repetition2/ring_schedule.json": "db1c59c435630393cd7d265db2cc540301e6c149f79b5d8e0c020fec6f21cf60"
+      }
+    }
+  ],
+  "identity_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_other_windows_identity_1115p.json",
+  "identity_sha256": "f511ec5188d0d8af02e3a900b35da71ec81955d5bba6e71e162577e3b895f5b4",
+  "owners": [
+    {
+      "owner_session": 55775,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_other_windows_submission_1115f.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_other_windows_ready_1115f.json",
+      "business_sha256": "ba3f388a258083ff0036e21564e63c29c138d1acd73263e6d047204e8dcbfade",
+      "source_hash_count": 12,
+      "hash_mismatches": [],
+      "source_freeze_released": true,
+      "job": {
+        "name": "exp-1115-001806-132649",
+        "uid": "d79d3734-0c95-448c-a91a-2f6d0027b9cb",
+        "creator": "i-fengyicheng",
+        "phase": "Succeeded",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1115-001806-132649-cfcd2084",
+            "phase": "Succeeded",
+            "node": "gpu-h800-0040.host.platform.shaipower.com",
+            "containers": [
+              {
+                "exit_code": 0,
+                "reason": "Completed",
+                "finished_at": "2026-11-14T16:45:38Z",
+                "restart_count": 0,
+                "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
