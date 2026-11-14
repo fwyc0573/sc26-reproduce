@@ -1,0 +1,120 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "scope": "CPU input-only reduction streaming and original-send hashes match existing tensor identities over signed zeros/dtypes/chunk boundaries. Actual native publication/initializer/pipeline remain unqualified.",
+  "checks": [
+    {
+      "dtype": "torch.float32",
+      "op": "SUM",
+      "chunk_elements": 1,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float32",
+      "op": "SUM",
+      "chunk_elements": 3,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float32",
+      "op": "SUM",
+      "chunk_elements": 16,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float32",
+      "op": "MAX",
+      "chunk_elements": 1,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float32",
+      "op": "MAX",
+      "chunk_elements": 3,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float32",
+      "op": "MAX",
+      "chunk_elements": 16,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float16",
+      "op": "SUM",
+      "chunk_elements": 1,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float16",
+      "op": "SUM",
+      "chunk_elements": 3,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float16",
+      "op": "SUM",
+      "chunk_elements": 16,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float16",
+      "op": "MAX",
+      "chunk_elements": 1,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float16",
+      "op": "MAX",
+      "chunk_elements": 3,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.float16",
+      "op": "MAX",
+      "chunk_elements": 16,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "op": "SUM",
+      "chunk_elements": 1,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "op": "SUM",
+      "chunk_elements": 3,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "op": "SUM",
+      "chunk_elements": 16,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "op": "MAX",
+      "chunk_elements": 1,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "op": "MAX",
+      "chunk_elements": 3,
+      "result_and_original_input_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "op": "MAX",
+      "chunk_elements": 16,
+      "result_and_original_input_exact": true
+    }
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "cd682bf46faa89797d3e0022d5ff2a813c85697cf70885f563e986581e5ea006"
+  }
+}

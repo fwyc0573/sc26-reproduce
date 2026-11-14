@@ -1,0 +1,69 @@
+{
+  "execution_completed": true,
+  "queries_passed": true,
+  "job": "exp-1115-042633-979821",
+  "replica": "exp-1115-042633-979821-cfcd2084",
+  "creator": "i-fengyicheng",
+  "initiating_cause": "Native root ChainedOptimizer lacks the child _unscale_main_grads_and_check_for_nan method; audit reads root before actual step execution.",
+  "native_error_time_hkt": "2026-11-15T04:29:17+08:00",
+  "later_launcher_cleanup_hkt": "2026-11-15T04:29:23.023+08:00",
+  "manual_stop_actor": "UNKNOWN",
+  "manual_stop_reason": "UNKNOWN",
+  "manual_stop_request_time": "UNKNOWN",
+  "queries": [
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/rjob-live-events.json"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/replica-live-events.json"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/incident-logs.json"
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/existing-deepscan.json"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/rjob-historical-events.json"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/replica-historical-events.json"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/rjob-audit.json"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "evidence": "/data/ycfeng/tmp/megatron-target-dense-operands-rca-1115ff/replica-audit.json"
+    }
+  ],
+  "source_release": "current_readers_1115fe.json",
+  "frozen_sources_unchanged": 1822,
+  "owner_exit_code": 1,
+  "limitations": [
+    "Empty or failed queries do not establish absence of an incident.",
+    "A full log-limit response may be truncated; narrow the time window.",
+    "DeepScan findings are returned text, not original Kubernetes Event objects.",
+    "RJob finishTime is not an audited stop-request timestamp.",
+    "Stopped phase alone does not identify the actor or the initiating cause.",
+    "All-operation audit rows may lack changed fields or an initiating reason.",
+    "A controller update after SIGTERM is not an initiating stop request.",
+    "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+  ],
+  "scope": "Exact failed-job RCA; later SIGTERM/launcher cleanup is not the initiating AttributeError."
+}

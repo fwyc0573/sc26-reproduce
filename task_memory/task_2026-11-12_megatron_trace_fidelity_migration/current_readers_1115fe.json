@@ -1,0 +1,69 @@
+{
+  "observed_at": "2026-11-14T20:31:39.019461+00:00",
+  "scope": "Read-only current job/source inspection; no job control or source release.",
+  "readers": [
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_cmd_gpu_submission_1115as.json",
+      "name": "exp-1115-020941-715401",
+      "uid": "f1a2c5e9-8330-4caa-9256-449df272bfbe",
+      "creator": "i-fengyicheng",
+      "phase": "Running",
+      "gpu": 1,
+      "source_hash_count": 366,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [
+        {
+          "replica": "exp-1115-020941-715401-cfcd2084",
+          "phase": "Running",
+          "node": "gpu-h800-0195.host.platform.shaipower.com",
+          "state": {
+            "running": {
+              "startedAt": "2026-11-14T18:10:00Z"
+            }
+          },
+          "restart_count": 0,
+          "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "runtime_image_verified": true
+        }
+      ],
+      "freeze_released": false
+    },
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115ez.json",
+      "name": "exp-1115-042633-979821",
+      "uid": "77a68f2a-b749-4f9e-8a64-382aaa950a6a",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "gpu": 4,
+      "source_hash_count": 1822,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [
+        {
+          "replica": "exp-1115-042633-979821-cfcd2084",
+          "phase": "Failed",
+          "node": "gpu-h800-0535.host.platform.shaipower.com",
+          "state": {
+            "terminated": {
+              "exitCode": 1,
+              "reason": "Error",
+              "message": "user command: exit status 1",
+              "startedAt": "2026-11-14T20:26:49Z",
+              "finishedAt": "2026-11-14T20:29:19Z",
+              "containerID": "containerd://bedb532a8a85c1a45e257c72d9f888e62442fd9ba206e76e5693dcc85974fd01"
+            }
+          },
+          "restart_count": 0,
+          "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "runtime_image_verified": true
+        }
+      ],
+      "freeze_released": false
+    }
+  ]
+}

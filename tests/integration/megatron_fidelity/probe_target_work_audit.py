@@ -24,6 +24,8 @@ def main():
     import megatron.training.checkpointing as checkpointing
     from megatron.core import parallel_state
     from megatron.core.distributed import param_and_grad_buffer as buffers
+    from megatron.core.optimizer.optimizer import ChainedOptimizer
+    from megatron.core.optimizer.optimizer_config import OptimizerConfig
     from megatron.core.transformer.transformer_config import TransformerConfig
     import target_work_audit as audit_module
     from audit_old_dense_work import tensor_identity
@@ -54,6 +56,8 @@ def main():
     class Optimizer:
         def __init__(self, model):
             self.child = torch.optim.Adam(model.parameters(), lr=0.1)
+            self.optimizer = self.child
+            self.config = OptimizerConfig(fp16=True, clip_grad=0.0)
             self.grad_scaler = SimpleNamespace(update=lambda found_inf: None)
             self.unscale_count = 0
             self.root_count = 0
@@ -70,6 +74,20 @@ def main():
         def _unscale_main_grads_and_check_for_nan(self):
             self.unscale_count += 1
             return False
+        def get_parameters(self):
+            return [param for group_ in self.param_groups for param in group_["params"]]
+        def prepare_grads(self):
+            found_inf = self._unscale_main_grads_and_check_for_nan()
+            self.grad_scaler.update(found_inf)
+            for param in self.get_parameters():
+                param.grad = param.main_grad.clone()
+            return found_inf
+        def get_grad_norm(self):
+            return float(torch.linalg.vector_norm(torch.cat([param.grad.flatten() for param in self.get_parameters()])))
+        def step_with_ready_grads(self):
+            self.root_count += 1
+            self.child.step()
+            return True
         def step(self):
             self.root_count += 1
             found_inf = self._unscale_main_grads_and_check_for_nan()
@@ -85,8 +103,9 @@ def main():
     try:
         for stage in (0, 1):
             model = Model()
-            optimizer = Optimizer(model)
-            scheduler = torch.optim.lr_scheduler.StepLR(optimizer.child, step_size=1, gamma=0.9)
+            child_optimizer = Optimizer(model)
+            optimizer = ChainedOptimizer([child_optimizer])
+            scheduler = torch.optim.lr_scheduler.StepLR(child_optimizer.child, step_size=1, gamma=0.9)
             config = TransformerConfig(num_layers=2, hidden_size=4, num_attention_heads=1,
                 gradient_accumulation_fusion=False, deallocate_pipeline_outputs=False)
             config.grad_scale_func = lambda tensor: tensor
@@ -113,7 +132,7 @@ def main():
 
             def native_step(forward_step_func, data_iterator, model, optimizer, opt_param_scheduler,
                     config, forward_backward_func, iteration=None, pg_collection=None, p2p_communicator=None):
-                optimizer.child.zero_grad()
+                optimizer.optimizer.zero_grad()
                 model[0].linear.weight.main_grad.zero_()
                 for microbatch in range(4):
                     input_tensor = None if stage == 0 else torch.ones(1, 4, requires_grad=True) * (rank + 1)
@@ -142,8 +161,8 @@ def main():
                     stack.enter_context(patch.object(parallel_state, name, lambda *args, **kwargs: group))
                 stack.enter_context(patch.object(torch.cuda, "get_rng_state", torch.get_rng_state))
                 original_opt = optimizer.step
-                original_unscale = optimizer._unscale_main_grads_and_check_for_nan
-                original_update = optimizer.grad_scaler.update
+                original_unscale = child_optimizer._unscale_main_grads_and_check_for_nan
+                original_update = child_optimizer.grad_scaler.update
                 with audit.installed():
                     for iteration in range(2):
                         result = training.train_step(forward_func, None, [model], optimizer, scheduler,
@@ -151,15 +170,15 @@ def main():
                         assert result == "native_result"
                 assert training.train_step is native_step and entry.get_batch is get_batch
                 assert optimizer.step == original_opt and config.finalize_model_grads_func is finalize
-                assert optimizer._unscale_main_grads_and_check_for_nan == original_unscale
-                assert optimizer.grad_scaler.update is original_update
+                assert child_optimizer._unscale_main_grads_and_check_for_nan == original_unscale
+                assert child_optimizer.grad_scaler.update is original_update
             report = json.loads((destination / f"rank{rank}.json").read_text())
             assert report["execution_completed"] and report["optimizer_norms_finite"]
             initial = torch.load(report["initial_state"]["path"], map_location="cpu", weights_only=False)
             assert audit_module.state_identities(initial["rng_state"]) == report["initial_rng_state"]
             assert initial["rank"] == rank and len(initial["rng_state"]) == 1
             assert torch.equal(initial["model"][0]["linear.weight"], torch.full((1, 4), 0.25))
-            assert initial["optimizer"]["state"] == {} and optimizer.root_count == optimizer.unscale_count == 2
+            assert initial["optimizer"]["state"] == {} and child_optimizer.root_count == child_optimizer.unscale_count == 2
             for ordinal, row in enumerate(report["steps"]):
                 assert [row[key] for key in ("forward_count", "backward_count", "finalization_count", "optimizer_count")] == [4, 4, 1, 1]
                 assert len(row["batches"]) == len(row["pipeline"]) == 4
@@ -193,8 +212,8 @@ def main():
             entry.get_batch, torch.distributed.all_reduce, buffers._coalescing_manager)
         root = Path(__file__).resolve().parent
         report = {"execution_completed": True, "passed": True, "rank": rank, "cases": cases,
-            "scope": "Native CPU F/B/loss, coalesced Gloo2, batch/pipeline operands, initialization and state identities. "
-                     "Training orchestration/optimizer facade and CUDA RNG substitute are CPU seam fixtures; GPU/native optimizer/timing remain unqualified.",
+            "scope": "Native CPU F/B/loss/ChainedOptimizer, coalesced Gloo2, batch/pipeline operands, initialization and state identities. "
+                     "Training orchestration/child optimizer facade and CUDA RNG substitute are CPU seam fixtures; GPU/native optimizer/timing remain unqualified.",
             "python": sys.version, "torch": torch.__version__, "target_source": str(options.target_source),
             "source_sha256": {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in
                 (Path(__file__), root / "target_work_audit.py", root / "target_reduction_capture.py")}}

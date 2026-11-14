@@ -1,0 +1,11 @@
+{
+  "execution_completed": true,
+  "passed": false,
+  "expected_native_refusal_reproduced": true,
+  "python_runtime": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "native_wrapper": "megatron.core.optimizer.optimizer.ChainedOptimizer",
+  "error": "AttributeError: 'ChainedOptimizer' object has no attribute '_unscale_main_grads_and_check_for_nan'",
+  "original_log": "/data/ycfeng/tmp/megatron-target-work-audit-chain-red-1115fg.log",
+  "log_sha256": "1e4cf85aa17a3580e5e93796e566a84e82904015f9c4828ad922f21753b83246",
+  "scope": "CPU reproduction of actual native optimizer wrapping; no GPU/state/timing pass."
+}
