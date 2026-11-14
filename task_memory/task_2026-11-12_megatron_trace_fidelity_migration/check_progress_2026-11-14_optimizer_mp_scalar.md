@@ -24,11 +24,11 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 26e6549 至1114bt native结果/reader释放｜**当前前沿：** P3/P4。
+**检测窗口：** 26e6549 至1114by observationCPU结果/reader释放｜**当前前沿：** P3/P4。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | production scalar caller和parser-to-scheduler回归直接捕获当前遗漏；89PASS后进入实际GPU测量。 |
+| D1 工具打磨 | CLEAR | production scalar caller和parser-to-scheduler回归直接捕获当前遗漏；89PASS后完成native实际GPU；matched-observer58CPU支持下一次launch/stream证据，不扩展无关tooling。 |
 | D2 细节反复重试 | CLEAR | caller缺失和零backend调用分别有失败证据；修复后公司CPU通过。 |
 | D3 支线问题修补 | CLEAR | MP scalar缺失阻碍P3 compute归属和P4通信依赖，属于既定范围。 |
 | D4 可并行任务停滞 | CLEAR | CPU验证期间源码freeze，GPU native/fake计时避免同节点争用；其余backend可独立调查。 |
@@ -49,7 +49,7 @@
 **需停止的偏离行为：无**
 
 **接下去的路线：**
-1. P3/P4：native完整证据已核实，消费唯一fake1114bn → 完成标志：完整120fake样本与MP strict replay核实，逐样本重算；缺少匹配launch/stream证据时进行原生CMD-on/Nsight观察。
+1. P3/P4：native完整证据已核实，消费唯一fake1114bn → 完成标志：完整120fake样本与MP strict replay核实，逐样本重算；原生CMD-on/Nsight命令58公司CPU已通过，在不同node执行观察。
 2. P3/P4：MP profiling/global placement38项已通过，保留5项assets不可用限制 → 完成标志：后续实际simulator资格不借用mock timing。
 3. 剩余Dense backward/default/Qwen/formal/overlap → pinned-target迁移/P6B → A → final skill/archive/分支合并。
 

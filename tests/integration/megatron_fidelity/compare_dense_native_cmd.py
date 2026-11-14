@@ -55,16 +55,17 @@ def native_samples(controls):
     return result
 
 
-def compare(native, fake, tolerance):
+def compare(native, fake, tolerance, required_modes=("on", "on_nvtx")):
     """Keep every sample and each repetition/rank/phase comparison independently."""
-    if not fake.get("execution_completed") or not fake.get("qualified_fake_activity"):
-        raise ValueError("Fake controls lack completed work/activity qualification")
+    if not fake.get("execution_completed") or not (
+            fake.get("qualified_fake_activity") or fake.get("qualified_fake_work")):
+        raise ValueError("Fake controls lack completed work qualification")
     references = native_samples(native)
     samples = []
     runs = defaultdict(list)
     identities = set()
     for run in fake["runs"]:
-        if run["mode"] not in ("on", "on_nvtx"):
+        if run["mode"] not in required_modes:
             continue
         for sample in run["samples"]:
             key = (run["repetition"], run["rank"], sample["ordinal"])
@@ -85,7 +86,7 @@ def compare(native, fake, tolerance):
                 "phases": values, "operations": operations, "native": actual}
             samples.append(row)
             runs[run["mode"], key[0], key[1]].append(row)
-    expected = {(mode, *key) for mode in ("on", "on_nvtx") for key in references}
+    expected = {(mode, *key) for mode in required_modes for key in references}
     if identities != expected:
         raise ValueError("Fake/native CMD coverage is incomplete")
     summaries = []
@@ -112,15 +113,66 @@ def compare(native, fake, tolerance):
         "pure_compute_qualified": False, "formal_acceptance_passed": False}
 
 
+def fake_control_samples(controls, required_modes):
+    """Read complete strict CMD-only controls without claiming GPU activity qualification."""
+    if not controls.get("execution_completed") or not controls.get("strict_work_qualified"):
+        raise ValueError("Fake CMD controls lack completed strict work")
+    warmup, measured, repetitions = (controls[name] for name in
+        ("warmup_steps", "measured_steps", "repetitions"))
+    expected = {(mode, rep, rank) for mode in required_modes
+                for rep in range(repetitions) for rank in range(4)}
+    identities = set()
+    runs = []
+    for run in controls["commands"]:
+        if "rank" not in run:
+            continue
+        if run["mode"] not in required_modes:
+            continue
+        identity = (run["mode"], run["repetition"], run["rank"])
+        if identity in identities or identity not in expected:
+            raise ValueError("Fake CMD control identity is duplicate or unexpected")
+        identities.add(identity)
+        if run["returncode"] != 0 or not run["results"]["qualified_work"]:
+            raise ValueError("Fake CMD control work is incomplete")
+        command = run["command"]
+        capture = json.loads(Path(command[command.index("--output") + 1]).read_text())
+        samples = capture["samples"]
+        if len(samples) != warmup + measured:
+            raise ValueError("Fake CMD control sample window is incomplete")
+        selected = []
+        for ordinal, sample in enumerate(samples):
+            if sample["ordinal"] != ordinal or sample["measured"] != (ordinal >= warmup):
+                raise ValueError("Fake CMD control sample identity differs from its window")
+            if not sample["measured"]:
+                continue
+            counts = Counter(row["name"] for row in sample["commands"])
+            if (counts["forward_step"], counts["backward_step"], counts["optimizer_step"]) != (4, 4, 1):
+                raise ValueError("Fake CMD control has incomplete coarse operations")
+            selected.append({"ordinal": ordinal, "trace": trace_totals(sample["trace_records"])})
+        runs.append({"mode": run["mode"], "repetition": run["repetition"],
+                     "rank": run["rank"], "samples": selected})
+    if identities != expected:
+        raise ValueError("Fake CMD control rank/repetition/mode coverage is incomplete")
+    return {"execution_completed": True, "qualified_fake_work": True, "runs": runs}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-controls", type=Path, required=True)
-    parser.add_argument("--fake-compute", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--fake-compute", type=Path)
+    source.add_argument("--fake-controls", type=Path)
+    parser.add_argument("--modes", nargs="+", choices=("on", "on_nvtx"), default=("on", "on_nvtx"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--compute-relative-tolerance", type=float, required=True)
     options = parser.parse_args()
-    paths = (options.native_controls, options.fake_compute)
-    report = compare(*(json.loads(path.read_text()) for path in paths), options.compute_relative_tolerance)
+    if len(set(options.modes)) != len(options.modes):
+        parser.error("Comparison modes must not be duplicated")
+    paths = (options.native_controls, options.fake_controls or options.fake_compute)
+    native, fake = (json.loads(path.read_text()) for path in paths)
+    if options.fake_controls is not None:
+        fake = fake_control_samples(fake, options.modes)
+    report = compare(native, fake, options.compute_relative_tolerance, options.modes)
     report["inputs_sha256"] = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
     with options.output.open("x") as output:
         output.write(json.dumps(report, indent=2, default=str) + "\n")

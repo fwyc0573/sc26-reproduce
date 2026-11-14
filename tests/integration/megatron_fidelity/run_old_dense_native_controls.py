@@ -39,7 +39,7 @@ def main():
     parser.add_argument("--warmup-steps", type=int, default=5)
     parser.add_argument("--measured-steps", type=int, default=10)
     parser.add_argument("--repetitions", type=int, default=3)
-    parser.add_argument("--modes", nargs="+", choices=("off", "on", "nvtx"), default=("off", "nvtx"))
+    parser.add_argument("--modes", nargs="+", choices=("off", "on", "nvtx", "on_nvtx"), default=("off", "nvtx"))
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     if min(options.warmup_steps, options.measured_steps, options.repetitions) <= 0:
@@ -62,9 +62,9 @@ def main():
         for mode in options.modes:
             tag = f"repetition{repetition}_{mode}"
             command = [*common, "--output-directory", str(cloud / (tag + "_samples"))]
-            if mode == "on":
+            if mode in ("on", "on_nvtx"):
                 command[command.index("--do-trace") + 1] = "True"
-            if mode == "nvtx":
+            if mode in ("nvtx", "on_nvtx"):
                 command.extend(["--trace-kernel-ground-truth", "--trace-kernel-ground-truth-phase"])
                 command = ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none", "--cpuctxsw=none",
                            "--output=" + str(cloud / tag), *command]

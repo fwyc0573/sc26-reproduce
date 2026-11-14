@@ -7,6 +7,7 @@
 | 2026-11-14 | Optimizer MP scalar caller/scheduler passes89companyCPUchecks;375hashesreleased; matched GPU timing and other backend MP paths remain next. |
 | 2026-11-14 | MP profiling/global-placement adapters pass38localchecks; native4GPU1114bm owns345frozen core/capture files; external optional backend latency remains unqualified. |
 | 2026-11-14 | NativeMP full120steps/240scalars/180exactnorms and345source release complete; strict fake1GPU1114bn runs with343source freeze. |
+| 2026-11-14 | Complete rawCMD comparison/nativeon_nvtx supports same-windowRCA;58companyCPUchecks and379source release complete. |
 | 2026-11-14 | All eight Qwen TP2 ranks have deterministic two-step state qualification; MP scalar representation and formal timing remain the P3/P4 frontier. |
 | 2026-11-14 | Consumed actual scalar CPU PASS and rank0 pre-model TP1 helper failure; released readers and corrected TP2 entry using existing logical membership. |
 | 2026-11-14 | All original readers ended and855hashes released; TP2 CPU failure is an audit-path publishing defect; recover immutable inputs on CPU and verify complete Dense rebased simulations. |
