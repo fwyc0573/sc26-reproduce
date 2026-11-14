@@ -1,0 +1,23 @@
+{
+  "aggregate_sha256": "45ff88cbdeefe1564d34bbb157dfd730728a610d9b78cfe50f14d662839cceba",
+  "windows": [
+    {
+      "repetition": 1,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window1_fake_1115t/full_probe.json",
+      "full_report_sha256": "88e3ff6bd8e2f5b2ba61c904c8d61ff5a768d93d688bc9dbf2ca5314cf032c36",
+      "bytes": 12200359,
+      "ranks": 8,
+      "state_steps": 120
+    },
+    {
+      "repetition": 2,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_window2_fake_1115t/full_probe.json",
+      "full_report_sha256": "377d6199c9ec3953e89abdb48e2aa0146bd54f73178e3ff7b2472a8382920c08",
+      "bytes": 12200359,
+      "ranks": 8,
+      "state_steps": 120
+    }
+  ],
+  "state_steps": 240,
+  "passed": true
+}
