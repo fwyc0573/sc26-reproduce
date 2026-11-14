@@ -1,0 +1,1065 @@
+{
+  "observed_at": "2026-11-14T20:54:12.371993+00:00",
+  "scope": "Read-only completed original-send metadata from an incomplete native capture. No output/numeric/state/timing acceptance.",
+  "native_job": "exp-1115-043859-085707",
+  "ranks": [
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 0,
+      "op": "SUM",
+      "members": [
+        0,
+        1
+      ],
+      "input_identity": {
+        "shape": [
+          3440181248
+        ],
+        "dtype": "torch.float16",
+        "sha256": "ed6287249799f717f30022b255a9149b410b169302e918f2074fbe3fefd313fc",
+        "raw_sha256": "86ff06701a0be4ff8129d8ac0a3890a139869158153aba97c7fc20b6bbe64550"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 1,
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          51200,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "9b8cb957f54a2787cdbfa2a262bc0164f2b5c3e1d905e359173630cd7d60972e",
+        "raw_sha256": "9b8cb957f54a2787cdbfa2a262bc0164f2b5c3e1d905e359173630cd7d60972e"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 2,
+      "op": "SUM",
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 3,
+      "op": "MAX",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 4,
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "24775c435cb35762d7c23c7e2d1a1db3e48e765bed036f576181666c3e57be52",
+        "raw_sha256": "24775c435cb35762d7c23c7e2d1a1db3e48e765bed036f576181666c3e57be52"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 5,
+      "op": "MAX",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 6,
+      "op": "MIN",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+        "raw_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+      }
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 7,
+      "op": "MAX",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4",
+        "raw_sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 0,
+      "op": "SUM",
+      "members": [
+        0,
+        1
+      ],
+      "input_identity": {
+        "shape": [
+          3440181248
+        ],
+        "dtype": "torch.float16",
+        "sha256": "775741fe47958dedb4211ebe78b2f5bb411014404f03825acaa0c48c4151653c",
+        "raw_sha256": "86607f6c68b25491443063f6e44e0a514aee01dca238ad4e1c5685c94f1b054a"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 1,
+      "op": "SUM",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          51200,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "9b8cb957f54a2787cdbfa2a262bc0164f2b5c3e1d905e359173630cd7d60972e",
+        "raw_sha256": "9b8cb957f54a2787cdbfa2a262bc0164f2b5c3e1d905e359173630cd7d60972e"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 2,
+      "op": "SUM",
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 3,
+      "op": "MAX",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 4,
+      "op": "SUM",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "24775c435cb35762d7c23c7e2d1a1db3e48e765bed036f576181666c3e57be52",
+        "raw_sha256": "24775c435cb35762d7c23c7e2d1a1db3e48e765bed036f576181666c3e57be52"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 5,
+      "op": "MAX",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 6,
+      "op": "MIN",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+        "raw_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+      }
+    },
+    {
+      "rank": 1,
+      "step": 0,
+      "ordinal": 7,
+      "op": "MAX",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4",
+        "raw_sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 0,
+      "op": "MAX",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7c1735076cca793b49486d68b391c99492957151de2939c16cfa5d475de493eb",
+        "raw_sha256": "7c1735076cca793b49486d68b391c99492957151de2939c16cfa5d475de493eb"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 1,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "379c550a045a358cad79865a3e1f8b2992ab7496e06c6fb987fdba81afa8eb75",
+        "raw_sha256": "379c550a045a358cad79865a3e1f8b2992ab7496e06c6fb987fdba81afa8eb75"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 2,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7cfb55024f1e029523e1c73cf8491f0deb23cefda0cdc1145bf272d33e51023f",
+        "raw_sha256": "7cfb55024f1e029523e1c73cf8491f0deb23cefda0cdc1145bf272d33e51023f"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 3,
+      "op": "MAX",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1df54d0589d25c2f286ae5cb91c1ced80d2ab275875338b8b45f7a91e1ce111c",
+        "raw_sha256": "1df54d0589d25c2f286ae5cb91c1ced80d2ab275875338b8b45f7a91e1ce111c"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 4,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b2203ae194b25f7e6692415388fe16c1a9b9aa1a01df7c74cab6c7acad9cec99",
+        "raw_sha256": "b2203ae194b25f7e6692415388fe16c1a9b9aa1a01df7c74cab6c7acad9cec99"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 5,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "46405d1f430dbf0f6ed3081cdc43d5a15a1716683a4125b1fb37d197af8e6406",
+        "raw_sha256": "46405d1f430dbf0f6ed3081cdc43d5a15a1716683a4125b1fb37d197af8e6406"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 6,
+      "op": "MAX",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "21e8bc45555d9edf4e2cc1ee5f8737d54ced696633a12c8cbff8b8b14cc76296",
+        "raw_sha256": "21e8bc45555d9edf4e2cc1ee5f8737d54ced696633a12c8cbff8b8b14cc76296"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 7,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7de8ac2204148d915854f27ea4055c5d514e5ceab0bb0b463e75fe8bb7deee07",
+        "raw_sha256": "7de8ac2204148d915854f27ea4055c5d514e5ceab0bb0b463e75fe8bb7deee07"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 8,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "001a6eb6d89d26e14978e3f2b5eacbc1a74e285923d1f3d88a3f05439176b1cc",
+        "raw_sha256": "001a6eb6d89d26e14978e3f2b5eacbc1a74e285923d1f3d88a3f05439176b1cc"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 9,
+      "op": "MAX",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2c7dede418782628819c43a5ecc84eec691cc5dd1b98f78911bea33cdef7ea70",
+        "raw_sha256": "2c7dede418782628819c43a5ecc84eec691cc5dd1b98f78911bea33cdef7ea70"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 10,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "3a1c54ad267dbab451f0996eccac1e83d1ed0b35402ba5bf58cac40dbc3001ab",
+        "raw_sha256": "3a1c54ad267dbab451f0996eccac1e83d1ed0b35402ba5bf58cac40dbc3001ab"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 11,
+      "op": "SUM",
+      "members": [
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2ba4013ea0579482d82c1c0bf10c6dda703a962af8445b4b42ef7c93d329e3af",
+        "raw_sha256": "2ba4013ea0579482d82c1c0bf10c6dda703a962af8445b4b42ef7c93d329e3af"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 12,
+      "op": "SUM",
+      "members": [
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          3431800832
+        ],
+        "dtype": "torch.float16",
+        "sha256": "42abaa4e62947aa22c154ae37e65a434daab199a3922bf6ce162b4bfa378a6fe",
+        "raw_sha256": "1d572b0c84a2b8e9d91ee957cb7a0dae31cbcd2370fd28a5b0fd173a4d9ec333"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 13,
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          51200,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "065ba3a0f0b0efec6e55de0b3cf02f7c084cde28ab6218c3b757aa043f512562",
+        "raw_sha256": "7b089c2b9565002f83d17610c19e1ae9b7e7adc41d8087a4ade4447d47170816"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 14,
+      "op": "SUM",
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 15,
+      "op": "MAX",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 16,
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "93281aac2a1c60032a95a7740e7c88707b60f0f6e0deec4b97f4911782429f2e",
+        "raw_sha256": "93281aac2a1c60032a95a7740e7c88707b60f0f6e0deec4b97f4911782429f2e"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 17,
+      "op": "MAX",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 18,
+      "op": "MIN",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+        "raw_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 19,
+      "op": "MAX",
+      "members": [
+        0,
+        2
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4",
+        "raw_sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4"
+      }
+    },
+    {
+      "rank": 2,
+      "step": 0,
+      "ordinal": 20,
+      "op": "SUM",
+      "members": [
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          2
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2c3086d0372ee41f484593c5e249d527560fbcf5e289a6ff5c192b68bd264096",
+        "raw_sha256": "2c3086d0372ee41f484593c5e249d527560fbcf5e289a6ff5c192b68bd264096"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 0,
+      "op": "MAX",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "47331d1e3d7a8baf4d0a84341a06fe563f2c6cbc03e1c89739c940b423f528b1",
+        "raw_sha256": "47331d1e3d7a8baf4d0a84341a06fe563f2c6cbc03e1c89739c940b423f528b1"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 1,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1efe984f306e935c4be58ac1122a5dcd02d9e8c0be90fcb9add4ea47b76abdb2",
+        "raw_sha256": "1efe984f306e935c4be58ac1122a5dcd02d9e8c0be90fcb9add4ea47b76abdb2"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 2,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b861eeb8dedb92efaf91a4d5774b193049534ef2f20426f4631f93ead16edfee",
+        "raw_sha256": "b861eeb8dedb92efaf91a4d5774b193049534ef2f20426f4631f93ead16edfee"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 3,
+      "op": "MAX",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "39b69ee3724fd4da6c0c697e73f3661e7f0650dcfeaffdef7916e93a252625c6",
+        "raw_sha256": "39b69ee3724fd4da6c0c697e73f3661e7f0650dcfeaffdef7916e93a252625c6"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 4,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "2ee5281149600b3b858545faf773b2e9f7b72f71a1e8caf91bf4ede77c6bda90",
+        "raw_sha256": "2ee5281149600b3b858545faf773b2e9f7b72f71a1e8caf91bf4ede77c6bda90"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 5,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "1c8e251bbc6d287ce98fecc362c104408ee26fb217c4ca556ede340026c62c15",
+        "raw_sha256": "1c8e251bbc6d287ce98fecc362c104408ee26fb217c4ca556ede340026c62c15"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 6,
+      "op": "MAX",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "b693886562acdad6eaae99a362c14a35c676a823c2e5a35827fab697a61e866e",
+        "raw_sha256": "b693886562acdad6eaae99a362c14a35c676a823c2e5a35827fab697a61e866e"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 7,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f507986bc69d17875fbe8de2363eddb8a382217c38f5ebb0a0b176edeeb46deb",
+        "raw_sha256": "f507986bc69d17875fbe8de2363eddb8a382217c38f5ebb0a0b176edeeb46deb"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 8,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "52592e5eb7abb955550757e38523f004c9983f7fc1f49bd0669f578b41092feb",
+        "raw_sha256": "52592e5eb7abb955550757e38523f004c9983f7fc1f49bd0669f578b41092feb"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 9,
+      "op": "MAX",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f6aae5c0fe4791fa79035873edc16beb33da4af65df626d4a0153e12d4f0bb9d",
+        "raw_sha256": "f6aae5c0fe4791fa79035873edc16beb33da4af65df626d4a0153e12d4f0bb9d"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 10,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "4e9540496fba8562932f265b053e94075f5b789ad150d4de926a6b115879de09",
+        "raw_sha256": "4e9540496fba8562932f265b053e94075f5b789ad150d4de926a6b115879de09"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 11,
+      "op": "SUM",
+      "members": [
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          256,
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "cf4fc5d3a729d76b3e53259ecf3d6a8ace101305fd2cba9565ce9d4869872323",
+        "raw_sha256": "cf4fc5d3a729d76b3e53259ecf3d6a8ace101305fd2cba9565ce9d4869872323"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 12,
+      "op": "SUM",
+      "members": [
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          3431800832
+        ],
+        "dtype": "torch.float16",
+        "sha256": "4e3dca991886ab914671876a1d110758e12132c6c42d8b57c3a25b9d3b225fe6",
+        "raw_sha256": "56d9ee4a38add9079464ae5460b44e41d0a7a867217d8f802b1e7ccccae28af5"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 13,
+      "op": "SUM",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          51200,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "sha256": "065ba3a0f0b0efec6e55de0b3cf02f7c084cde28ab6218c3b757aa043f512562",
+        "raw_sha256": "7b089c2b9565002f83d17610c19e1ae9b7e7adc41d8087a4ade4447d47170816"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 14,
+      "op": "SUM",
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 15,
+      "op": "MAX",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 16,
+      "op": "SUM",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "93281aac2a1c60032a95a7740e7c88707b60f0f6e0deec4b97f4911782429f2e",
+        "raw_sha256": "93281aac2a1c60032a95a7740e7c88707b60f0f6e0deec4b97f4911782429f2e"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 17,
+      "op": "MAX",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "raw_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 18,
+      "op": "MIN",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.int32",
+        "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+        "raw_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 19,
+      "op": "MAX",
+      "members": [
+        1,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          1
+        ],
+        "dtype": "torch.float32",
+        "sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4",
+        "raw_sha256": "7a33760660623c076c0633defc1030dcc5ed845fc2b5e05d4a3339ca461cdee4"
+      }
+    },
+    {
+      "rank": 3,
+      "step": 0,
+      "ordinal": 20,
+      "op": "SUM",
+      "members": [
+        2,
+        3
+      ],
+      "input_identity": {
+        "shape": [
+          2
+        ],
+        "dtype": "torch.float32",
+        "sha256": "493784ccf2053c695c91a600ea0335bc6d1fda02aafbf4efd7fc3973bd094a98",
+        "raw_sha256": "493784ccf2053c695c91a600ea0335bc6d1fda02aafbf4efd7fc3973bd094a98"
+      }
+    }
+  ],
+  "metadata_only": true,
+  "all_bytes_and_mtimes_unchanged_during_read": true
+}

@@ -1,0 +1,11 @@
+{
+  "execution_completed": false,
+  "scope": "CPU native Torch fake backend group/coalescing/P2P API and preserving matched native NaN checking before config construction. No CUDA replay/arithmetic/state/timing acceptance.",
+  "native_nan_check": false,
+  "fake_admission_nan_check": false,
+  "restored_nan_check": false,
+  "ranks": [],
+  "passed": false,
+  "error_type": "AssertionError",
+  "error": "args is not initialized."
+}

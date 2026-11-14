@@ -1,0 +1,74 @@
+{
+  "execution_completed": true,
+  "scope": "CPU native Torch fake backend group/coalescing/P2P API and preserving matched native NaN checking before config construction. No CUDA replay/arithmetic/state/timing acceptance.",
+  "native_nan_check": false,
+  "fake_admission_nan_check": false,
+  "restored_nan_check": false,
+  "ranks": [
+    {
+      "rank": 0,
+      "backend": "fake",
+      "dp": [
+        0,
+        1
+      ],
+      "pp": [
+        0,
+        2
+      ],
+      "peer": 2,
+      "coalescing_calls": 2,
+      "p2p_calls": 2,
+      "data_remained_local": true
+    },
+    {
+      "rank": 1,
+      "backend": "fake",
+      "dp": [
+        0,
+        1
+      ],
+      "pp": [
+        1,
+        3
+      ],
+      "peer": 3,
+      "coalescing_calls": 2,
+      "p2p_calls": 2,
+      "data_remained_local": true
+    },
+    {
+      "rank": 2,
+      "backend": "fake",
+      "dp": [
+        2,
+        3
+      ],
+      "pp": [
+        0,
+        2
+      ],
+      "peer": 0,
+      "coalescing_calls": 2,
+      "p2p_calls": 2,
+      "data_remained_local": true
+    },
+    {
+      "rank": 3,
+      "backend": "fake",
+      "dp": [
+        2,
+        3
+      ],
+      "pp": [
+        1,
+        3
+      ],
+      "peer": 1,
+      "coalescing_calls": 2,
+      "p2p_calls": 2,
+      "data_remained_local": true
+    }
+  ],
+  "passed": true
+}

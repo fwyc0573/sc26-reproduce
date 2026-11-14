@@ -35,19 +35,38 @@ def input_identity(tensor, chunk_elements):
 
 def reduction_identity(inputs, op, chunk_elements):
     """Fingerprint an input-only reduction without retaining a full output buffer."""
-    if op not in REDUCTIONS or len(inputs) != 2:
-        raise ValueError("Target Dense qualification requires two-member SUM, MAX or MIN")
+    if op not in REDUCTIONS:
+        raise ValueError("Target Dense qualification requires SUM, MAX or MIN")
+    if len(inputs) not in (1, 2) and not (len(inputs) == 4 and op == "SUM"
+            and inputs[0].numel() == 1 and inputs[0].dtype == torch.int32):
+        raise ValueError("Target Dense qualification requires singleton/two-member reductions or four-member int32 scalar SUM")
     if any(tensor.shape != inputs[0].shape or tensor.dtype != inputs[0].dtype for tensor in inputs):
         raise ValueError("Native reduction operands have different shapes or dtypes")
     values = [tensor.reshape(-1) for tensor in inputs]
     digest = hashlib.sha256()
     for start in range(0, values[0].numel(), chunk_elements):
-        left, right = (tensor[start:start + chunk_elements] for tensor in values)
-        output = REDUCTIONS[op](left, right)
+        output = values[0][start:start + chunk_elements].clone()
+        for value in values[1:]:
+            output = REDUCTIONS[op](output, value[start:start + chunk_elements])
         if output.is_floating_point():
             output[output == 0] = 0
         digest.update(output.view(torch.uint8).numpy().tobytes())
     return {"shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype), "sha256": digest.hexdigest()}
+
+
+def peer_collective(reference_records, ordinal, peer_records):
+    """Match ordered calls within the same members, preserving each rank's ordinal."""
+    reference = reference_records[ordinal]
+    members = reference["members"]
+    group_ordinal = sum(row["members"] == members for row in reference_records[:ordinal])
+    candidates = [row for row in peer_records if row["members"] == members]
+    if group_ordinal >= len(candidates):
+        raise ValueError("Native peer has fewer collective calls for the same members")
+    peer = candidates[group_ordinal]
+    if any(peer[key] != reference[key] for key in ("step", "op")) or any(
+            peer["input_identity"][key] != reference["input_identity"][key] for key in ("shape", "dtype")):
+        raise ValueError("Native peer collective order/op/shape/dtype differs")
+    return peer
 
 
 def main():
@@ -126,7 +145,7 @@ def main():
                 raise ValueError("Target native reduction manifest is incomplete or mismatched")
             for index, row in enumerate(records["records"]):
                 members = row["members"]
-                if len(members) != 2 or rank not in members:
+                if len(members) not in (1, 2, 4) or rank not in members:
                     raise ValueError("Target Dense native reduction has an unqualified group size")
                 # Each group/ordinal is reconstructed once, then checked against both native outputs.
                 if rank != min(members):
@@ -136,8 +155,8 @@ def main():
                 for peer in members:
                     peer_step = audits[peer]["steps"][ordinal]
                     peer_manifest = json.loads(Path(peer_step["native_reduction_inputs"]).read_text())
-                    peer_record = peer_manifest["records"][index]
-                    if any(peer_record[key] != row[key] for key in ("step", "ordinal", "members", "op")):
+                    peer_record = peer_collective(records["records"], index, peer_manifest["records"])
+                    if any(peer_record[key] != row[key] for key in ("step", "members", "op")):
                         raise ValueError("Native peer collective order/group/op differs")
                     path = Path(peer_record["path"])
                     path.resolve().relative_to(native)
@@ -147,7 +166,7 @@ def main():
                     if payload["rank"] != peer or any(payload[key] != peer_record[key] for key in
                             ("step", "ordinal", "members", "op")):
                         raise ValueError("Native collective payload belongs to another boundary")
-                    if identity(input_identity(payload["input"], options.chunk_elements)) != identity(peer_record["input_identity"]):
+                    if input_identity(payload["input"], options.chunk_elements) != peer_record["input_identity"]:
                         raise ValueError("Native original collective input changed")
                     inputs.append(payload["input"])
                     peers.append(peer_record)
@@ -155,7 +174,8 @@ def main():
                 if any(any(reconstructed[key] != peer["output_identity"][key] for key in reconstructed) for peer in peers):
                     raise ValueError("Input-only native reduction differs from a completed native output")
                 report["reductions"].append({"step": ordinal, "ordinal": index, "members": members,
-                    "op": row["op"], "shape": reconstructed["shape"], "dtype": reconstructed["dtype"],
+                    "op": row["op"], "peer_ordinals": [peer["ordinal"] for peer in peers],
+                    "shape": reconstructed["shape"], "dtype": reconstructed["dtype"],
                     "original_inputs_exact": True, "completed_outputs_exact": True})
                 del inputs, peers, payload
             for microbatch, boundary in enumerate(step["pipeline"]):

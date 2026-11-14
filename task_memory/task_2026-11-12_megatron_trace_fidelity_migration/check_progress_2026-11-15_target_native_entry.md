@@ -23,37 +23,34 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 3d808a4至1115fl/fm｜**当前前沿：** Dense同CMD RCA ‖ target完整native operands。
+**检测窗口：** 11d5158至1115fv/fz/ga｜**当前前沿：** Dense同CMD RCA ‖ target完整native operands。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 实际原始输入审计已提交，四个unused失败checkpoint已清理；CPU qualifier仅核对下一步实际输入。 |
+| D1 工具打磨 | CLEAR | 真实Gloo4 red/green覆盖实际GPU group/ordinal缺口，停止扩展，消费GPU完整publication。 |
 | D2 细节反复重试 | CLEAR | actual nativeChain失败有同类CPUred和明确child归属修正，CPUgreen已闭环；未反复替换环境/参数。 |
-| D3 支线问题修补 | CLEAR | 原生optimizer root/child归属决定audit能否覆盖真实step，不是无关修补。 |
+| D3 支线问题修补 | CLEAR | 实际singleton/members/ordinal决定input-only reconstruction，CPUred/green已验证。 |
 | D4 可并行任务停滞 | CLEAR | Dense4294持续capture，targetCPU入口/四卡准备独立推进；总5≤8。 |
 | D5 超范围镀金 | CLEAR | 仅Dense实际路径、现有operand格式和native state接口；没有core schema/随机缩放变化。 |
-| D6 分析空转 | CLEAR | GPU successor已提交并核对1822source；清理作业云端删除、container和owner结果闭环。 |
+| D6 分析空转 | CLEAR | GPU successor已完成日志3/15iterations；Gloo4修正及fakeBackendCPU prerequisite通过，完整publication待完成。 |
 | D7 路线违背 | CLEAR | B资源、固定target、coarse语义和先CPU后GPU保持。 |
 
-**文档检查：** S5 plan.md当前前沿仍写unsubmitted/pending cleanup；已同步为实际Starting与verified cleanup。S1–S4/S6无明显缺陷；native原始输入审计是独立资格，formal capture仍依赖P3/P4结果。
+**文档检查：** S5此前plan.md前沿状态已同步实际submission/verified cleanup；当前规范无新缺陷。S1–S4/S6无明显缺陷；native原始输入审计是独立资格，formal capture仍依赖P3/P4结果。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** B：状态文档过期，先整合再继续。
-
-**文档更新（先执行）：**
-1. plan.md/P5b当前前沿、progress.md及test report：记录exp-1115-043859-085707/owner26016和cleanup82.46GB已验证（可直接执行，已应用）。
+**分支：** A：spec/plan合理，既有状态纠正已应用。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
 1. 保持已提交1115fk的owner26016，消费实际原始输入capture，再执行CPU原始输入qualification → 完成标志：全部60rank-steps及初始化/RNG/pipeline/collective/state/cloud证据，独立business/source/container确认。
 2. 并行：Dense完整same-CMD RCA ‖ target remote-operand reconstruction/strict fake-state，保持现有输入与source freeze。
-3. P6B formal/default/overlap/fullfake → P6A资源/精度 → P7最终skill/archive/branch整合。
+3. CPU完整qualification通过且frozen readers释放后，推进target strict fake/state；P6B formal/default/overlap/fullfake → P6A资源/精度 → P7最终skill/archive/branch整合。
 
 ## 4. 最值得关注的 3 点
 
 1. CPU audit通过不能代替GPU/NCCL/fake-state或timing验收。
-2. 实际root ChainedOptimizer是先前CPUfixture遗漏；修正后nativeChainCPU8step通过，GPU尚未验证。
-3. 82.46GB失败initial checkpoint已删除且独立核对；GPU successor在启动，Dense capture仍运行。
+2. 实际PP shared embedding在rank0 ordinal1/rank2 ordinal13；按members内顺序匹配已通过Gloo4，GPU数值待验证。
+3. 82.46GB失败initial checkpoint已删除且独立核对；GPU successor与Dense capture仍运行；本机207GiB available。
