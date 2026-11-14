@@ -1,0 +1,21 @@
+{
+  "execution_completed": true,
+  "returncode": 0,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_dense_cmd_rank.py",
+    "--controls",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/controls.json",
+    "--native-activity",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_activity_1114ez.json",
+    "--output",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2_rca_1115hb/analysis.json",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_rank2_rca_1115hb.json"
+  ],
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2_rca_1115hb",
+  "scope": "Completed rank2 diagnosis only; no formal acceptance.",
+  "analysis_sha256": "cde6b5aa6b6ef2c3cf01e9b268743104ab4447f716fa3307db4323a18e50f7c2"
+}

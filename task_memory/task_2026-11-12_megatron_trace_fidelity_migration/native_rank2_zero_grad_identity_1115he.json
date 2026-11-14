@@ -1,0 +1,35 @@
+{
+  "source": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_native_event_1114ec/repetition1_on_nvtx.sqlite",
+  "enclosing_nvtx": [
+    {
+      "start": 19189858064,
+      "end": 19793875528,
+      "text": "iteration:5"
+    },
+    {
+      "start": 19189884441,
+      "end": 19793872885,
+      "text": "dense_native_sample|rank=2|sample=5"
+    },
+    {
+      "start": 19189968462,
+      "end": 19190976629,
+      "text": "cmd_trace|rank=2|op=optimizer_step|state=None|stage=1|batch=None|iter=5|cmd_uid=cmd-0d3799668108|phase=compute|optimizer_phase=zero_grad"
+    },
+    {
+      "start": 19190629988,
+      "end": 19190673627,
+      "text": "aten::zero_, seq = 12366, op_id = 141485"
+    },
+    {
+      "start": 19190635394,
+      "end": 19190672174,
+      "text": "aten::fill_, op_id = 141486"
+    }
+  ],
+  "kernel": {
+    "start": 19190656965,
+    "end": 19191665961,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<c10::Half>, at::detail::Array<char *, (int)1>>(int, T2, T3)"
+  }
+}

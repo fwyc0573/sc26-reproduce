@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-11-14T21:59:51.514986+00:00",
+  "gpu": 0,
+  "workers": 1,
+  "cpu_per_worker": 8,
+  "mem_gb_per_worker": 32,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-dense-rank-rca-worker-1115hb.py"
+  ],
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-dense-rank-rca-worker-1115hb.py": "27dc3ea3171a073e6550eccc242edd36726788dd77e3f899a25ccf38afc98668",
+    "/data/ycfeng/tmp/megatron-dense-rank-rca-launch-1115hb.py": "744c4ac5d690ac3528be5099191d7f4e0bb6e06604116a3f00365a8af261cc40",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_cmd_rank2_1115as.json": "c6e4833c56b1c33e3022f574cd6a3dd31148456038b1aa7ab775473d132cdeb0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_activity_1114ez.json": "b30b4a159e6625f58032281c86f158521e6e88c8e0056aad749904d762c6c882",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_dense_cmd_rank.py": "64ef6640061944a0670bf1e219f960eacbc57fe603717e0da13b6381a722fcb1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "6a27d455c15d175755c7f0f7f19ca7bf55f0a050a52b5417642d9fa515cf46cd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_old_dense_controls.py": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "5051656cf3a5922d3d0613ff8a7ec909f417243257e5509a6ae30ee907f3da76",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/analyze_nsys_cmd_kernel_breakdown.py": "eeaf69c0e78c58c0b1fa53b4793dda03e78516a86c2e0bf04c7151b253e062de",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py": "4b949e6a0ae06506c1a0f6f1ea60001786db22f1a0b0989a5492848afc81ae2f"
+  },
+  "freeze_released": true,
+  "scope": "CPU completed-rank diagnosis; original GPU producer remains alive. No partial full-matrix acceptance.",
+  "name": "exp-1115-055951-521999",
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1115-055951-521999-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T22:00:14Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T22:00:36Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T22:00:36Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T22:00:14Z"
+            }
+          ],
+          "hostIP": "10.130.20.136",
+          "podIP": "10.130.20.136",
+          "podIPs": [
+            {
+              "ip": "10.130.20.136"
+            }
+          ],
+          "startTime": "2026-11-14T22:00:14Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T22:00:17Z",
+                  "finishedAt": "2026-11-14T22:00:35Z",
+                  "containerID": "containerd://7e798cff74c90fd96378911b234a5cec28e2a3412c611107a1f70a6ab6cdc1bb"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://7e798cff74c90fd96378911b234a5cec28e2a3412c611107a1f70a6ab6cdc1bb",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "cpu-0127.host.platform.basemind.com",
+          "finishTimestamp": "2026-11-14T22:00:50Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_session": 5863,
+  "owner_exit_code": 0,
+  "released_at": "2026-11-14T22:07:12.271244+00:00",
+  "independent_release_evidence": "current_readers_1115hc.json"
+}

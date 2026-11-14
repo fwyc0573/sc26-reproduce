@@ -1,0 +1,269 @@
+{
+  "observed_at": "2026-11-14T22:07:48.000187+00:00",
+  "authorization": "Repeated explicit task cleanup requests; regenerate unused task-created bytecode only.",
+  "removed_files": [
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_nsys_launches.cpython-310.pyc",
+      "bytes": 11191,
+      "sha256": "d75b862c58b05d4b2eccf2e1559c9f6dcf3cea7cf2ce5ab2a38dd5f74d6e3f00"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_old_dense_native_controls.cpython-312.pyc",
+      "bytes": 11696,
+      "sha256": "53153c1ffb56b51670bc882d204b4986d39b426ba600128b8d2499331e4a6212"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_dense_native_cmd.cpython-310.pyc",
+      "bytes": 10220,
+      "sha256": "d136650d914441a016453e1ced6f0483788197181189e3f5366a3d70438364b2"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_nsys_launches.cpython-312.pyc",
+      "bytes": 16798,
+      "sha256": "af483cacba5306bab406d359ab621ce847da7d639bde719e3da6a208c7088430"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_old_dense_native_controls.cpython-310.pyc",
+      "bytes": 6250,
+      "sha256": "090f812e7f78f9a9eb8a6705360a2e9ae4342bdfc2200ba0b94cf318ddd909bc"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_dense_native_cmd.cpython-312.pyc",
+      "bytes": 15760,
+      "sha256": "9821654717a789130bbea7aeea4daeb5f7e59cbefda48e9f225eda9a071e42f5"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/assemble_dense_capture_partitions.cpython-310.pyc",
+      "bytes": 4839,
+      "sha256": "11a8e10bef170ba0dafa169fac5f22f33c37e6952559ad8b15c75d0257d043c1"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_old_dense_controls.cpython-312.pyc",
+      "bytes": 18693,
+      "sha256": "e5ad984d63fce8f4444cbfd63cb06be90350ddd1e546ff7a1d2c1005fa3aae47"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_dense_capture_partition.cpython-310.pyc",
+      "bytes": 5898,
+      "sha256": "e0840a370e1c58a98f65a3920634d5102b3e4d47598b78cc566c030b9796a943"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/build_active_compute_trace.cpython-312.pyc",
+      "bytes": 11059,
+      "sha256": "bfedf79afd354516dde7399df684305a0b4b47f31bc72a547b3060cfb3c41b19"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_old_dense_native_controls.cpython-310.pyc",
+      "bytes": 8082,
+      "sha256": "52e12e0e316dbc7fdff4d83370af99795ea3fef76885994d8dd52dbc556961d0"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_old_dense_native_controls.cpython-312.pyc",
+      "bytes": 10355,
+      "sha256": "d9186cba5659ee59351a21a01fbb4c4f22ba5d9dee72c4390577035e098d4dec"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/inspect_cmd_subop_compute.cpython-310.pyc",
+      "bytes": 4242,
+      "sha256": "7e040d06127dbe39894ec7f9b5766013f782b13f30bde54064d6a088f3f2f32a"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_native_cmd_activity.cpython-312.pyc",
+      "bytes": 15280,
+      "sha256": "afbb435ccad8ce177351d91bf87dd53990664079c7fdd80867d6871195979955"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/build_active_compute_trace.cpython-310.pyc",
+      "bytes": 6842,
+      "sha256": "c2c0c20b8be7f6b4cb1873775917627bb953caec28cc1bf47d53258599699100"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_old_dense_native_controls.cpython-39.pyc",
+      "bytes": 8032,
+      "sha256": "2fa34d4b03f18e686972791b60c7faab57b40459fb142ae26038e6f793569bce"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_nsys_launches.cpython-39.pyc",
+      "bytes": 11269,
+      "sha256": "a494213262e48a5d16f86be019026e16c2f9bdecf7c8917e27a54c463a0a22c1"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_old_dense_controls.cpython-310.pyc",
+      "bytes": 7490,
+      "sha256": "86ea351e84ee72aaedd36a387446a97952095e815e8e432ffec9c318d2e0aa85"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_dense_native_cmd.cpython-39.pyc",
+      "bytes": 10397,
+      "sha256": "9efd10165e610a8ac8e224de9ea995dd4f24ccf28c6a5e40f24fd042e89bf00c"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_native_event_activity.cpython-312.pyc",
+      "bytes": 14831,
+      "sha256": "a0ca35c4f476fba3be416b885d9eabf27dd1431edbb1cc4177ce336a11218e47"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_old_dense_controls.cpython-39.pyc",
+      "bytes": 12916,
+      "sha256": "6f6edd48ac9b345b38becf614301a8cfa8df37d581cf653de43fc85cf7785ac3"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_native_event_activity.cpython-39.pyc",
+      "bytes": 10118,
+      "sha256": "c2c386ba698f403208cc3adbaf014f334fe3c7259a065c666fd4d203427cb82c"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/build_active_compute_trace.cpython-39.pyc",
+      "bytes": 6812,
+      "sha256": "27c0b2ebe9b8922a0bfc472161dd354308ba10e76aa98e2578cd750f0ac34508"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/capture_old_dense_reduction_inputs.cpython-39.pyc",
+      "bytes": 3214,
+      "sha256": "b9adc5c00407b75cefdeb0bb84f10074fd3b68e6a782340852a3b3506029ebff"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_old_dense_native_controls.cpython-39.pyc",
+      "bytes": 6218,
+      "sha256": "847e01fbf93b1c91e43692506e2856a522cad567edfd5aab2b6847676c37961c"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/parallel_collective_replay.cpython-39.pyc",
+      "bytes": 12212,
+      "sha256": "118f77a59e200db601540696c7085334ff53fc92679b1da6a116dc3331d7cb56"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_native_cmd_activity.cpython-39.pyc",
+      "bytes": 10458,
+      "sha256": "0f2d84156364bf7549e071d5ac9626b5558879eb82994f1081a2b14a790d2ffb"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_dense_work_audits.cpython-39.pyc",
+      "bytes": 4255,
+      "sha256": "1a98d93c513bf8735968222b6f324c6dfb6fc7439bc739d20d0a2ceae3c9e569"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/prepare_old_dense_simulation.cpython-312.pyc",
+      "bytes": 9031,
+      "sha256": "7287bd68982b1a8a140ffd3e3fc659eaf9509ec8096d50431600b434215f4f66"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/prepare_target_qwen.cpython-310.pyc",
+      "bytes": 6446,
+      "sha256": "b60b4533053f042baa81f0c0c7b40e0fd8fbfb705c1638119c204cbfbf888910"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/prepare_old_dense_simulation.cpython-39.pyc",
+      "bytes": 5756,
+      "sha256": "82bf898a835a9c792b31f3437a3ca48fe4e915e45dada2f4da3169fada86e352"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_dense_cmd_diagnostics.cpython-39.pyc",
+      "bytes": 5950,
+      "sha256": "ff17b4413c39e62d4822886e621d503c84c995cf7701107335e6464d02437422"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/dense_reduction_replay.cpython-39.pyc",
+      "bytes": 10219,
+      "sha256": "d6a8fadc2a8c5314e1455326d8eb00bf56e8e076cc88647a78f40f31b80d4d3d"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/audit_old_dense_work.cpython-39.pyc",
+      "bytes": 21325,
+      "sha256": "2cae4981730495882e6e32ce36c48b8f4eec381b9e9d80feb5d3b09a96d15746"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_dense_cmd_rank.cpython-310.pyc",
+      "bytes": 6761,
+      "sha256": "0272477f01b00e6a41cda0a614ba80b349e838403907c06e0b1a325f70967c51"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/capture_old_dense_controls.cpython-39.pyc",
+      "bytes": 6630,
+      "sha256": "aae9c2a5db6dab6ab777ad15567d0e09a7a4bf8a173870edb4ab748f681af3ad"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_dense_capture_partition.cpython-312.pyc",
+      "bytes": 9492,
+      "sha256": "184ee52a14940e1f0fb1589889757f8172805878672a022304d642d5157ecccd"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/inspect_cmd_subop_compute.cpython-312.pyc",
+      "bytes": 6639,
+      "sha256": "787383b85583c42874d2b98357da9d487b2440971e78682a4f31b9580d7ea97f"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_old_dense_controls.cpython-312.pyc",
+      "bytes": 14206,
+      "sha256": "ec266f872b66d85e1d8c13d1ea53735c67e24e84a442101965c3098997905d49"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_dense_capture_partition.cpython-39.pyc",
+      "bytes": 5870,
+      "sha256": "8e3be06322bca7767a6179bb46310e9b1e5b712046052b65f2b7460ee18f8a39"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/inspect_cmd_subop_compute.cpython-39.pyc",
+      "bytes": 4226,
+      "sha256": "13444b59f2f2ac8cd5d36681c6039a64bfc1fe7c37f11994f9e37bf7c0239307"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_old_dense_controls.cpython-39.pyc",
+      "bytes": 7514,
+      "sha256": "d047644249da28ff554089a40f16bf2ecde73eb35db3c8f092e47d9b587b7243"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_old_dense_simulation.cpython-312.pyc",
+      "bytes": 12355,
+      "sha256": "5775da3411c7abd57be8dfe710da5f327d69b925239dee372be928be1cb4c46e"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/compare_old_dense_simulation.cpython-39.pyc",
+      "bytes": 7745,
+      "sha256": "f6e9eff03c39ecbbfae6e3c0e4ac18bc7629edf385584d9d195592202b96cbc5"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/analyze_old_dense_controls.cpython-310.pyc",
+      "bytes": 12870,
+      "sha256": "4b6a1dc1b64cd798854ef46851097e56f3ae0d482cfa5c3994df8cf44b9384ae"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/run_qwen_native_work_repetitions.cpython-39.pyc",
+      "bytes": 4801,
+      "sha256": "472e340959e389bf87418cdd3cb5efc98703268bd8293f545d102edaad9d8456"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/assemble_dense_capture_partitions.cpython-312.pyc",
+      "bytes": 6583,
+      "sha256": "89a6baf6045f03c531817c86cec2b23bae96e6eb289e6adf3313ef6677c49e2c"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/simulate_trace_step.cpython-39.pyc",
+      "bytes": 5665,
+      "sha256": "a651b545773106bcb6476bbde3eafb504463919eec0a5a220cb496e9aa0f8208"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/__pycache__/qwen_pipeline_replay.cpython-39.pyc",
+      "bytes": 2311,
+      "sha256": "994d8e19262811d559f5af34c45dfc17b08abbe3d4e2773c7f6e1c9cb41e9cea"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/__pycache__/analyze_nsys_cmd_kernel_breakdown.cpython-312.pyc",
+      "bytes": 36448,
+      "sha256": "0ee0a59bdf91828acfbc9a8aedf8852112cf35e5b878ca831602497a8d72c6d7"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/__pycache__/analyze_nsys_cmd_kernel_breakdown.cpython-39.pyc",
+      "bytes": 22218,
+      "sha256": "006411efb7acb5f130e9cdd819d2c168ecae85eed77d4814a8a52109da357202"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/performance/__pycache__/analyze_nsys_cmd_kernel_breakdown.cpython-310.pyc",
+      "bytes": 21910,
+      "sha256": "79bc490446ddbeb648c5498d6620ee8ef89502392f1b7035e1ddc91f296f39cf"
+    }
+  ],
+  "removed_bytes": 528398,
+  "frozen_files_verified_before_after": 2185,
+  "retained": "Required runtime/source/input/native JIT caches and original evidence; no cloud deletion or job control."
+}

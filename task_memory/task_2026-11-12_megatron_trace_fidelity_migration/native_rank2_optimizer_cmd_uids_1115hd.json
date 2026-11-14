@@ -1,0 +1,47 @@
+{
+  "source": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_native_event_1114ec/repetition1_on_nvtx_launches.json",
+  "bytes": 345925095,
+  "label": "dense_native_sample|rank=2|sample=5",
+  "optimizer_activities_by_cmd_uid": [
+    {
+      "cmd_uid": "cmd-0d3799668108",
+      "activity_count": 4,
+      "gpu_activity_ms": 4.036784,
+      "first": {
+        "activity": "kernel",
+        "activity_id": 98158,
+        "correlation_id": 436500,
+        "launch_tid": 281550474187156,
+        "start_ns": 19190656965,
+        "end_ns": 19191665961,
+        "launch_ns": 19190646028,
+        "stream": 7,
+        "op": "optimizer_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-0d3799668108",
+        "outlives_cmd": false,
+        "kernel_id": 98158
+      }
+    },
+    {
+      "cmd_uid": "cmd-b348e3925a96",
+      "activity_count": 1056,
+      "gpu_activity_ms": 84.009734,
+      "first": {
+        "activity": "kernel",
+        "activity_id": 112811,
+        "correlation_id": 506949,
+        "launch_tid": 281550474187156,
+        "start_ns": 19703849718,
+        "end_ns": 19703853398,
+        "launch_ns": 19703832100,
+        "stream": 7,
+        "op": "optimizer_step",
+        "kind": "compute",
+        "cmd_uid": "cmd-b348e3925a96",
+        "outlives_cmd": false,
+        "kernel_id": 112811
+      }
+    }
+  ]
+}

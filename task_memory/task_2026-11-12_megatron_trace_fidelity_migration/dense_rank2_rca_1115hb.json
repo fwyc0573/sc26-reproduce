@@ -1,0 +1,347 @@
+{
+  "execution_completed": true,
+  "rank": 2,
+  "rank_complete": true,
+  "repetitions": 3,
+  "measured_samples": 30,
+  "summaries": [
+    {
+      "repetition": 0,
+      "phase": "total",
+      "coarse_elapsed": {
+        "predicted_ms": 360.35,
+        "actual_ms": 461.83000000000004,
+        "signed_difference_ms": -101.48000000000002,
+        "absolute_difference_ms": 101.48000000000002,
+        "relative_difference_percent": 21.973453435246736
+      },
+      "compute_active": {
+        "predicted_ms": 168.1332135,
+        "actual_ms": 168.305426,
+        "signed_difference_ms": -0.17221250000000055,
+        "absolute_difference_ms": 0.17221250000000055,
+        "relative_difference_percent": 0.10232141891848485
+      }
+    },
+    {
+      "repetition": 0,
+      "phase": "forward",
+      "coarse_elapsed": {
+        "predicted_ms": 97.795,
+        "actual_ms": 97.34,
+        "signed_difference_ms": 0.4549999999999983,
+        "absolute_difference_ms": 0.4549999999999983,
+        "relative_difference_percent": 0.4674337374152438
+      },
+      "compute_active": {
+        "predicted_ms": 22.4068625,
+        "actual_ms": 22.4610665,
+        "signed_difference_ms": -0.05420400000000214,
+        "absolute_difference_ms": 0.05420400000000214,
+        "relative_difference_percent": 0.24132424878401093
+      }
+    },
+    {
+      "repetition": 0,
+      "phase": "backward",
+      "coarse_elapsed": {
+        "predicted_ms": 169.84499999999997,
+        "actual_ms": 274.745,
+        "signed_difference_ms": -104.90000000000003,
+        "absolute_difference_ms": 104.90000000000003,
+        "relative_difference_percent": 38.18085861435151
+      },
+      "compute_active": {
+        "predicted_ms": 57.6630965,
+        "actual_ms": 57.725365999999994,
+        "signed_difference_ms": -0.062269499999992206,
+        "absolute_difference_ms": 0.062269499999992206,
+        "relative_difference_percent": 0.1078719882001133
+      }
+    },
+    {
+      "repetition": 0,
+      "phase": "optimizer",
+      "coarse_elapsed": {
+        "predicted_ms": 90.92,
+        "actual_ms": 89.845,
+        "signed_difference_ms": 1.0750000000000028,
+        "absolute_difference_ms": 1.0750000000000028,
+        "relative_difference_percent": 1.1965050921030695
+      },
+      "compute_active": {
+        "predicted_ms": 88.06273250000001,
+        "actual_ms": 88.1107775,
+        "signed_difference_ms": -0.04804499999998768,
+        "absolute_difference_ms": 0.04804499999998768,
+        "relative_difference_percent": 0.05452794920574578
+      }
+    },
+    {
+      "repetition": 1,
+      "phase": "total",
+      "coarse_elapsed": {
+        "predicted_ms": 355.88,
+        "actual_ms": 493.37,
+        "signed_difference_ms": -137.49,
+        "absolute_difference_ms": 137.49,
+        "relative_difference_percent": 27.86752335975029
+      },
+      "compute_active": {
+        "predicted_ms": 168.222311,
+        "actual_ms": 168.145979,
+        "signed_difference_ms": 0.07633199999997942,
+        "absolute_difference_ms": 0.07633199999997942,
+        "relative_difference_percent": 0.04539626844123309
+      }
+    },
+    {
+      "repetition": 1,
+      "phase": "forward",
+      "coarse_elapsed": {
+        "predicted_ms": 97.05500000000002,
+        "actual_ms": 102.97000000000001,
+        "signed_difference_ms": -5.914999999999992,
+        "absolute_difference_ms": 5.914999999999992,
+        "relative_difference_percent": 5.74439157036029
+      },
+      "compute_active": {
+        "predicted_ms": 22.411198,
+        "actual_ms": 22.4119215,
+        "signed_difference_ms": -0.0007234999999994329,
+        "absolute_difference_ms": 0.0007234999999994329,
+        "relative_difference_percent": 0.0032281926384555336
+      }
+    },
+    {
+      "repetition": 1,
+      "phase": "backward",
+      "coarse_elapsed": {
+        "predicted_ms": 167.535,
+        "actual_ms": 303.19,
+        "signed_difference_ms": -135.655,
+        "absolute_difference_ms": 135.655,
+        "relative_difference_percent": 44.74257066525941
+      },
+      "compute_active": {
+        "predicted_ms": 57.6576695,
+        "actual_ms": 57.654630499999996,
+        "signed_difference_ms": 0.003039000000001124,
+        "absolute_difference_ms": 0.003039000000001124,
+        "relative_difference_percent": 0.005271042366668405
+      }
+    },
+    {
+      "repetition": 1,
+      "phase": "optimizer",
+      "coarse_elapsed": {
+        "predicted_ms": 90.61500000000001,
+        "actual_ms": 89.975,
+        "signed_difference_ms": 0.6400000000000148,
+        "absolute_difference_ms": 0.6400000000000148,
+        "relative_difference_percent": 0.7113086968602554
+      },
+      "compute_active": {
+        "predicted_ms": 88.140613,
+        "actual_ms": 88.055586,
+        "signed_difference_ms": 0.08502699999999663,
+        "absolute_difference_ms": 0.08502699999999663,
+        "relative_difference_percent": 0.09656059752983374
+      }
+    },
+    {
+      "repetition": 2,
+      "phase": "total",
+      "coarse_elapsed": {
+        "predicted_ms": 353.18499999999995,
+        "actual_ms": 447.47,
+        "signed_difference_ms": -94.28500000000008,
+        "absolute_difference_ms": 94.28500000000008,
+        "relative_difference_percent": 21.070686302992396
+      },
+      "compute_active": {
+        "predicted_ms": 168.161743,
+        "actual_ms": 168.26223249999998,
+        "signed_difference_ms": -0.10048949999998058,
+        "absolute_difference_ms": 0.10048949999998058,
+        "relative_difference_percent": 0.05972195810487692
+      }
+    },
+    {
+      "repetition": 2,
+      "phase": "forward",
+      "coarse_elapsed": {
+        "predicted_ms": 96.55000000000001,
+        "actual_ms": 98.185,
+        "signed_difference_ms": -1.634999999999991,
+        "absolute_difference_ms": 1.634999999999991,
+        "relative_difference_percent": 1.6652238121912621
+      },
+      "compute_active": {
+        "predicted_ms": 22.402904499999998,
+        "actual_ms": 22.423836,
+        "signed_difference_ms": -0.02093150000000321,
+        "absolute_difference_ms": 0.02093150000000321,
+        "relative_difference_percent": 0.09334486748834236
+      }
+    },
+    {
+      "repetition": 2,
+      "phase": "backward",
+      "coarse_elapsed": {
+        "predicted_ms": 165.06,
+        "actual_ms": 256.155,
+        "signed_difference_ms": -91.09499999999997,
+        "absolute_difference_ms": 91.09499999999997,
+        "relative_difference_percent": 35.56245242138548
+      },
+      "compute_active": {
+        "predicted_ms": 57.621126000000004,
+        "actual_ms": 57.761687,
+        "signed_difference_ms": -0.14056099999999816,
+        "absolute_difference_ms": 0.14056099999999816,
+        "relative_difference_percent": 0.24334642442143034
+      }
+    },
+    {
+      "repetition": 2,
+      "phase": "optimizer",
+      "coarse_elapsed": {
+        "predicted_ms": 90.68,
+        "actual_ms": 89.86500000000001,
+        "signed_difference_ms": 0.8149999999999977,
+        "absolute_difference_ms": 0.8149999999999977,
+        "relative_difference_percent": 0.9069159294497275
+      },
+      "compute_active": {
+        "predicted_ms": 88.14395400000001,
+        "actual_ms": 88.05711500000001,
+        "signed_difference_ms": 0.08683899999999767,
+        "absolute_difference_ms": 0.08683899999999767,
+        "relative_difference_percent": 0.09861667623337156
+      }
+    }
+  ],
+  "aggregate": [
+    {
+      "phase": "total",
+      "coarse_elapsed": {
+        "predicted_ms": 355.88,
+        "actual_ms": 461.83000000000004,
+        "signed_difference_ms": -105.95000000000005,
+        "absolute_difference_ms": 105.95000000000005,
+        "relative_difference_percent": 22.941342052270326
+      },
+      "compute_active": {
+        "predicted_ms": 168.161743,
+        "actual_ms": 168.26223249999998,
+        "signed_difference_ms": -0.10048949999998058,
+        "absolute_difference_ms": 0.10048949999998058,
+        "relative_difference_percent": 0.05972195810487692
+      }
+    },
+    {
+      "phase": "forward",
+      "coarse_elapsed": {
+        "predicted_ms": 97.05500000000002,
+        "actual_ms": 98.185,
+        "signed_difference_ms": -1.1299999999999812,
+        "absolute_difference_ms": 1.1299999999999812,
+        "relative_difference_percent": 1.1508886286092388
+      },
+      "compute_active": {
+        "predicted_ms": 22.4068625,
+        "actual_ms": 22.423836,
+        "signed_difference_ms": -0.016973500000002417,
+        "absolute_difference_ms": 0.016973500000002417,
+        "relative_difference_percent": 0.07569400703787887
+      }
+    },
+    {
+      "phase": "backward",
+      "coarse_elapsed": {
+        "predicted_ms": 167.535,
+        "actual_ms": 274.745,
+        "signed_difference_ms": -107.21000000000001,
+        "absolute_difference_ms": 107.21000000000001,
+        "relative_difference_percent": 39.02163824637391
+      },
+      "compute_active": {
+        "predicted_ms": 57.6576695,
+        "actual_ms": 57.725365999999994,
+        "signed_difference_ms": -0.06769649999999672,
+        "absolute_difference_ms": 0.06769649999999672,
+        "relative_difference_percent": 0.11727340109025333
+      }
+    },
+    {
+      "phase": "optimizer",
+      "coarse_elapsed": {
+        "predicted_ms": 90.68,
+        "actual_ms": 89.86500000000001,
+        "signed_difference_ms": 0.8149999999999977,
+        "absolute_difference_ms": 0.8149999999999977,
+        "relative_difference_percent": 0.9069159294497275
+      },
+      "compute_active": {
+        "predicted_ms": 88.140613,
+        "actual_ms": 88.05711500000001,
+        "signed_difference_ms": 0.08349799999999163,
+        "absolute_difference_ms": 0.08349799999999163,
+        "relative_difference_percent": 0.09482254784294446
+      }
+    }
+  ],
+  "observer_wall": [
+    {
+      "repetition": 0,
+      "on_vs_off": {
+        "predicted_ms": 64017.316680401564,
+        "actual_ms": 72008.23200773448,
+        "signed_difference_ms": -7990.915327332914,
+        "absolute_difference_ms": 7990.915327332914,
+        "relative_difference_percent": 11.097224726298794
+      },
+      "scope": "Wall includes strict replay I/O; this alone cannot isolate compute observer overhead."
+    },
+    {
+      "repetition": 1,
+      "on_vs_off": {
+        "predicted_ms": 64722.077544312924,
+        "actual_ms": 64660.036793444306,
+        "signed_difference_ms": 62.04075086861849,
+        "absolute_difference_ms": 62.04075086861849,
+        "relative_difference_percent": 0.09594914253885581
+      },
+      "scope": "Wall includes strict replay I/O; this alone cannot isolate compute observer overhead."
+    },
+    {
+      "repetition": 2,
+      "on_vs_off": {
+        "predicted_ms": 64988.50075574592,
+        "actual_ms": 68133.85458197445,
+        "signed_difference_ms": -3145.353826228529,
+        "absolute_difference_ms": 3145.353826228529,
+        "relative_difference_percent": 4.616433116145269
+      },
+      "scope": "Wall includes strict replay I/O; this alone cannot isolate compute observer overhead."
+    }
+  ],
+  "inputs_sha256": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/controls.json": "c6e4833c56b1c33e3022f574cd6a3dd31148456038b1aa7ab775473d132cdeb0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/native_event_activity_1114ez.json": "b30b4a159e6625f58032281c86f158521e6e88c8e0056aad749904d762c6c882",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_dense_cmd_rank.py": "64ef6640061944a0670bf1e219f960eacbc57fe603717e0da13b6381a722fcb1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "6a27d455c15d175755c7f0f7f19ca7bf55f0a050a52b5417642d9fa515cf46cd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_old_dense_controls.py": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/repetition0_rank2_on_nvtx/samples.json": "545421d6d1427a3ee7b3d40262fc1dab8244ab9188f75d8d61b4f4a9396ec7cb",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/repetition0_rank2_on_nvtx.sqlite": "7b2d5e2d3c4f473a6adff9646f2c529e507e7377ba26bfd26731f0879fe6caad",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/repetition1_rank2_on_nvtx/samples.json": "8220aba9ad079234796db6832a6e6ecddc9056416a03e428727839f9a6ea7825",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/repetition1_rank2_on_nvtx.sqlite": "9a781fd9d4b26b96c9df126d2d1283f3a32371d06649a9d1fb8a61b296040c61",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/repetition2_rank2_on_nvtx/samples.json": "5072de761fe74092cf7c3109fa9ed4ad5d1ba1e8456e315a1a7ab95091587db8",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/repetition2_rank2_on_nvtx.sqlite": "a63754a86ccc1e2bf4830c8c1b997073c5c605741a904fb562d5a0c1b0576b3b"
+  },
+  "formal_acceptance_passed": false,
+  "scope": "One completed rank's same-CMD GPU activity and raw coarse elapsed comparisons. Other ranks, observer perturbation, communication/waits, unperturbed step and simulator acceptance remain separate. No scalar deduction or ordinary launch-gap removal.",
+  "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2_rca_1115hb/analysis.json",
+  "cloud_report_sha256": "cde6b5aa6b6ef2c3cf01e9b268743104ab4447f716fa3307db4323a18e50f7c2"
+}

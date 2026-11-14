@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "gpu": 0,
+  "cpu": 8,
+  "memory": "32000Mi",
+  "workers": 1,
+  "sdk": {
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "0",
+        "memory": "32000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "0",
+        "memory": "32000Mi"
+      }
+    },
+    "replicas": 1,
+    "command": [
+      "/opt/conda/envs/megatron_env/bin/python",
+      "-u",
+      "/data/ycfeng/tmp/megatron-dense-rank-rca-worker-1115hb.py"
+    ]
+  },
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-dense-rank-rca-launch-1115hb.py": "744c4ac5d690ac3528be5099191d7f4e0bb6e06604116a3f00365a8af261cc40",
+    "/data/ycfeng/tmp/megatron-dense-rank-rca-worker-1115hb.py": "27dc3ea3171a073e6550eccc242edd36726788dd77e3f899a25ccf38afc98668",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/analyze_dense_cmd_rank.py": "64ef6640061944a0670bf1e219f960eacbc57fe603717e0da13b6381a722fcb1"
+  }
+}
