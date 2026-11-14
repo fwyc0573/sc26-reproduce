@@ -4,10 +4,25 @@ import argparse
 import importlib
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import traceback
+
+
+def qualify_triton_driver():
+    """Load the native driver extension using the configured CUDA library."""
+    from triton.backends.nvidia.driver import CudaUtils, libcuda_dirs
+
+    library_path = os.environ.get("TRITON_LIBCUDA_PATH")
+    if not library_path:
+        raise ValueError("Set TRITON_LIBCUDA_PATH to the qualified CUDA driver library directory")
+    directories = libcuda_dirs()
+    if directories != [library_path]:
+        raise ValueError("Triton selected a different CUDA driver library directory")
+    CudaUtils()
+    return {"library_directories": directories, "native_extension_import_passed": True}
 
 
 def main():
@@ -37,6 +52,7 @@ def main():
                               ("torch", "transformer_engine", "transformer_engine_torch")}
         report["cuda_build"] = torch.version.cuda
         report["cudnn"] = torch.backends.cudnn.version()
+        report["triton_driver"] = qualify_triton_driver()
         for name in ("megatron.core", "megatron.core.models.gpt.gpt_model",
                      "megatron.core.transformer.moe.experts", "megatron.training.arguments",
                      "megatron.training.training"):

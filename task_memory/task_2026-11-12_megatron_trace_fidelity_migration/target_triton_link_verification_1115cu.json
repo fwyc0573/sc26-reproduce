@@ -1,0 +1,23 @@
+{
+  "execution_completed": true,
+  "same_image_native_error_reproduced": true,
+  "single_environment_change_fixes_native_import": true,
+  "compiler_equal": true,
+  "native_source_unchanged": true,
+  "cloud_sha256": "ef8017bb293c159c8efc50ac9cfe0782b3d6716102024d9dc53dcea4abb3e67a",
+  "cpu_reader_released": true,
+  "old_library": {
+    "path": "/lib/x86_64-linux-gnu/libcuda.so.1",
+    "resolved": "/usr/lib/x86_64-linux-gnu/libcuda.so.595.71.05",
+    "cuModuleGetFunction_symbols": []
+  },
+  "correct_library": {
+    "path": "/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat/libcuda.so.1",
+    "resolved": "/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat/libcuda.so.580.178.04",
+    "cuModuleGetFunction_symbols": [
+      "000000000032a450 T cuModuleGetFunction",
+      "000000000032a510 T cuModuleGetFunctionCount"
+    ]
+  },
+  "scope": "CPU native Triton driver-link qualification; native GPU training remains unverified."
+}

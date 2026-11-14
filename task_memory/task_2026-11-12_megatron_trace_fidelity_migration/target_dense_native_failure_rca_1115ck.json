@@ -8,7 +8,7 @@
   "business_sha256": "adfde773b72b4e7d36c942226e40cafdc38105214fb7abe25d98ce2c709c9982",
   "container_finished_at_utc": "2026-11-14T19:20:56Z",
   "launcher_cleanup_at_hkt": "2026-11-15T03:21:00.270+08:00",
-  "initiating_workload_cause": "Native Triton extension dynamic load failure. Exact compiler/library cause is unverified.",
+  "initiating_workload_cause": "Triton selected the image ldconfig libcuda directory, whose libcuda.so.1 exposes no cuModuleGetFunction. The generated extension lacks a libcuda.so.1 dependency. Same-image fresh-cache CPU reproduction and explicit native library selection resolve the import.",
   "initiating_manual_stop_actor": "UNKNOWN",
   "initiating_manual_stop_reason": "UNKNOWN",
   "queries": [
@@ -124,5 +124,9 @@
     }
   ],
   "local_cpu_native_extension_import_passed": true,
-  "scope": "Exact failed native training and independent source/platform release. CPU/link diagnosis remains in progress; no timing pass."
+  "scope": "Native dynamic-load failure reproduced and resolved on same-image CPU. GPU native training successor remains unverified.",
+  "resolution_evidence": [
+    "target_triton_link_business_1115cn.json",
+    "target_triton_link_verification_1115cu.json"
+  ]
 }

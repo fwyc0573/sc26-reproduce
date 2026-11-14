@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified the same-image native Triton link cause/fix and prepared the unchanged four-H800 training successor. |
 | 2026-11-15 | Recorded actual four-H800 native arithmetic PASS, training initialization FAIL, independent source release and zero-GPU link diagnosis. |
 | 2026-11-15 | Added exact full-size fusion constructor identity and four-H800 serialized submission checks. |
 | 2026-11-15 | Recorded native CPU dataset, coarse seam checks, required fusion build and cleanup; GPU training remains pending. |
@@ -65,3 +66,13 @@ Personal API independently verifies creator/image/localNFS/required exclusion/re
 CPU native extension loop `/data/ycfeng/tmp/megatron-triton-link-baseline-1115cl.py` using the same mountedPython3.12/Torch2.11/Triton3.6 and compatibility library passes compilation/import on localhost, with `/usr/bin/gcc` and compatibilitylibcuda. This narrows the issue to the worker environment but does not prove which difference caused it. Hypotheses recorded before the same-image CPU run: missing libcuda ELF dependency, a different driver library, or stale compiler cache. Next zeroGPU/8CPU/32000Mi job uses freshworker-local caches, retains actualcompiler/library/symbol/ELFmetadata, and compares inherited versus native`TRITON_LIBCUDA_PATH` selection. Its actual native entry script and training configuration stay unchanged.
 
 Cleanup:6completed task-owned fusion build files/16,908,192bytes removed after verifying all2042distinct current frozen files and finalextension identity. Source, buildsetup, originalsuccess/failurelogs, extension and inputs retained. Evidence: `target_fusion_objects_cleanup_1115ch.json`.
+
+## Same-image Triton link RCA — PASS on CPU
+
+Exact commands: `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-triton-launch-1115cn.py --dry-run`, followed by that command without `--dry-run`. Actualjob`exp-1115-032438-827443` uses0GPU/8CPU/32000Mi/single replica/codesign and the unchanged companyimage. Owner89442exit0; independent personalAPI1115ct verifiesSucceeded/containerexit0/restart0/creator/image/localNFS and6unchanged sources before release. Independent cloudbusinessSHA matches local`ef8017bb293c159c8efc50ac9cfe0782b3d6716102024d9dc53dcea4abb3e67a`.
+
+Both subprocesses use Python3.12.13/Torch2.11.0+cu130/Triton3.6.0, `/usr/bin/gcc`, unchangeddriver.c and freshworker-localcache. InheritednativeTritonlibrary selection prefers the image`/lib/x86_64-linux-gnu` fromldconfig; its`libcuda.so.1` resolves to595.71.05 and exposes no`cuModuleGetFunction`. The compiledextension has onlylibc inELFNEEDED and reproduces the exactundefinedsymbol. Changing only native`TRITON_LIBCUDA_PATH` to the already qualifiedcompatibilitydirectory selects580.178.04 withtheactualsymbol; the rebuiltextension hasELFNEEDEDlibcuda.so.1 andimports. Therefore anoldcache ordifferentcompiler is notnecessary for thisfailure. The library-selection hypothesis is verified. Full raw pairedresults are `target_triton_link_business_1115cn.json`; independentassertions are `target_triton_link_verification_1115cu.json`.
+
+The existing `tests/integration/megatron_fidelity/target_runtime_probe.py` now exposes the same native driver-import check. The actual Dense worker reuses it. Local directCPUinvocation with configuredcompatibilitypath andexistingCPUcache returns `native_extension_import_passed=True`; noGPUbootstrap, dataset orfusionconstructor rerun. This check closes a demonstrated omission in runtime qualification ratherthan adding another kernel substitute.
+
+Prepared successor `megatron-target-dense-launch-1115cv.py` retains4H800/32CPU/256000Mi/one replica/node0195exclusion and the same native Densearguments/model/timer. It binds the verifiedTritonpath and putsTriton/Inductorcaches inworker-localtmp. Launcher/workerAST andchangedSDKserializationpass. CPUprerequisite/source release passed beforeGPUsubmission. Native GPUsteps,coarserecords and matchedfake/formal/communication acceptance remain pending.

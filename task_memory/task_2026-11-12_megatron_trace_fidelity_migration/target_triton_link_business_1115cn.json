@@ -1,0 +1,76 @@
+{
+  "execution_completed": true,
+  "scope": "Same-image CPU native Triton extension/link metadata; no GPU arithmetic or training qualification.",
+  "results": [
+    {
+      "mode": "inherited",
+      "returncode": 0,
+      "stderr": "",
+      "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+      "torch": "2.11.0+cu130",
+      "triton": "3.6.0",
+      "compiler": "/usr/bin/gcc",
+      "library_dirs": [
+        "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/triton/backends/nvidia/lib",
+        "/lib/x86_64-linux-gnu"
+      ],
+      "libraries": [
+        "libcuda.so.1"
+      ],
+      "source": "native unchanged driver.c",
+      "build_impl": "None",
+      "native_import_passed": false,
+      "exception_type": "ImportError",
+      "error": "/workspace/tmp/target_triton_1115cn/inherited/77NNNEUZ3IJOQFHAPQOAH2TMPI6XDVGAVLSETB3SUTUUIDAWX3OA/cuda_utils.cpython-312-x86_64-linux-gnu.so: undefined symbol: cuModuleGetFunction",
+      "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/triton/backends/nvidia/driver.py\", line 62, in __init__\n    mod = compile_module_from_src(\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/triton/runtime/build.py\", line 97, in compile_module_from_src\n    return _load_module_from_path(name, cache_path)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/triton/runtime/build.py\", line 69, in _load_module_from_path\n    mod = importlib.util.module_from_spec(spec)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 813, in module_from_spec\n  File \"<frozen importlib._bootstrap_external>\", line 1293, in create_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\nImportError: /workspace/tmp/target_triton_1115cn/inherited/77NNNEUZ3IJOQFHAPQOAH2TMPI6XDVGAVLSETB3SUTUUIDAWX3OA/cuda_utils.cpython-312-x86_64-linux-gnu.so: undefined symbol: cuModuleGetFunction\n",
+      "compiled_extensions": [
+        {
+          "path": "/workspace/tmp/target_triton_1115cn/inherited/77NNNEUZ3IJOQFHAPQOAH2TMPI6XDVGAVLSETB3SUTUUIDAWX3OA/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+          "readelf": "\nDynamic section at offset 0x5df0 contains 24 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x40c0\n 0x0000000000000019 (INIT_ARRAY)         0x6de0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x6de8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x2f0\n 0x0000000000000005 (STRTAB)             0x870\n 0x0000000000000006 (SYMTAB)             0x318\n 0x000000000000000a (STRSZ)              963 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x7000\n 0x0000000000000002 (PLTRELSZ)           1056 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1058\n 0x0000000000000007 (RELA)               0xcf8\n 0x0000000000000008 (RELASZ)             864 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0xca8\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xc34\n 0x000000006ffffff9 (RELACOUNT)          25\n 0x0000000000000000 (NULL)               0x0\n"
+        }
+      ],
+      "driver_libraries": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libcuda.so.1",
+          "resolved": "/usr/lib/x86_64-linux-gnu/libcuda.so.595.71.05",
+          "cuModuleGetFunction_symbols": []
+        }
+      ]
+    },
+    {
+      "mode": "explicit_compat",
+      "returncode": 0,
+      "stderr": "",
+      "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+      "torch": "2.11.0+cu130",
+      "triton": "3.6.0",
+      "compiler": "/usr/bin/gcc",
+      "library_dirs": [
+        "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/triton/backends/nvidia/lib",
+        "/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat"
+      ],
+      "libraries": [
+        "libcuda.so.1"
+      ],
+      "source": "native unchanged driver.c",
+      "build_impl": "None",
+      "native_import_passed": true,
+      "compiled_extensions": [
+        {
+          "path": "/workspace/tmp/target_triton_1115cn/explicit_compat/77NNNEUZ3IJOQFHAPQOAH2TMPI6XDVGAVLSETB3SUTUUIDAWX3OA/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+          "readelf": "\nDynamic section at offset 0x5de0 contains 25 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libcuda.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x40c0\n 0x0000000000000019 (INIT_ARRAY)         0x6dd0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x6dd8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x2f0\n 0x0000000000000005 (STRTAB)             0x870\n 0x0000000000000006 (SYMTAB)             0x318\n 0x000000000000000a (STRSZ)              976 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x7000\n 0x0000000000000002 (PLTRELSZ)           1056 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1068\n 0x0000000000000007 (RELA)               0xd08\n 0x0000000000000008 (RELASZ)             864 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0xcb8\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xc40\n 0x000000006ffffff9 (RELACOUNT)          25\n 0x0000000000000000 (NULL)               0x0\n"
+        }
+      ],
+      "driver_libraries": [
+        {
+          "path": "/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat/libcuda.so.1",
+          "resolved": "/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat/libcuda.so.580.178.04",
+          "cuModuleGetFunction_symbols": [
+            "000000000032a450 T cuModuleGetFunction",
+            "000000000032a510 T cuModuleGetFunctionCount"
+          ]
+        }
+      ]
+    }
+  ]
+}
