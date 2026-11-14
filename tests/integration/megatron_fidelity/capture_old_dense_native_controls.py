@@ -26,6 +26,7 @@ def main():
     import megatron.training.training as training
     import megatron.core.pipeline_parallel.schedules as schedules
     from megatron.core.enums import ModelType
+    from megatron.profiler.cmd import CMD
 
     report = {"scope": "Native complete-step timing controls; matched fake compute remains separate.",
               "python": sys.version, "torch": torch.__version__, "source": str(root),
@@ -38,6 +39,17 @@ def main():
     engine_nvtx = None
     original_train_step = training.train_step
     original_setup = training.setup_model_and_optimizer
+    original_cmd_exit = CMD.__exit__
+
+    @wraps(original_cmd_exit)
+    def cmd_exit(cmd, *args):
+        result = original_cmd_exit(cmd, *args)
+        if current is not None and cmd._is_timing_enabled():
+            current["commands"].append({"name": cmd.name_cmd, "duration_ms": cmd.duration,
+                "sub_operations": list(cmd.sub_operations), "trace": str(cmd)})
+        return result
+
+    CMD.__exit__ = cmd_exit
 
     def count_work(function, kind):
         @wraps(function)
@@ -54,13 +66,14 @@ def main():
         nonlocal engine_nvtx
         model, optimizer, scheduler = original_setup(*args, **kwargs)
         resolved = get_args()
-        if resolved.is_scaling_mode or resolved.do_trace:
-            raise ValueError("Native timing controls require real execution with CMD timing disabled")
+        if resolved.is_scaling_mode:
+            raise ValueError("Native timing controls require real distributed execution")
         if resolved.trace_kernel_boundary_sync_mode != "none":
             raise ValueError("Native timing controls require no per-operation observation synchronization")
         if resolved.trace_kernel_ground_truth_phase:
             engine_nvtx = torch.autograd.profiler.emit_nvtx()
             engine_nvtx.__enter__()
+        report["cmd_timing_enabled"] = bool(resolved.do_trace)
         report["rank"] = resolved.rank
         report["arguments"] = {name: str(value) for name, value in vars(resolved).items()
             if name not in ("stage_operations_trace", "global_model_params_dict")}
@@ -86,7 +99,7 @@ def main():
         resolved = get_args()
         ordinal = len(report["samples"])
         current = {"ordinal": ordinal, "measured": ordinal >= options.warmup_steps,
-                   "forward_count": 0, "backward_count": 0, "optimizer_count": 0}
+                   "forward_count": 0, "backward_count": 0, "optimizer_count": 0, "commands": []}
         report["samples"].append(current)
         torch.cuda.synchronize()
         step_range = None
