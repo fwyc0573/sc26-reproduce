@@ -32,3 +32,22 @@ bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/m
 Python3.12.13, Torch2.11.0+cu130, pinned target685fb8bd970185e9ac3283fe32a5d6667bf4b268. Original stderr logs are `/data/ycfeng/tmp/megatron-target-work-audit-cpu-1115eu.log` and `...1115ev.log`; first failing initial checkpoint/report remain in `...1115ev/stage0/initial/rank0.pt` and `...1115ev/stage0/rank0.json`. Selected final records: `target_work_audit_cpu_1115ex.json`, `target_work_audit_cpu_rank{0,1}_1115ex.json`, `target_dense_operand_preflight_1115ez.json` and `target_work_audit_cleanup_1115fa.json`. Raw CPU toy outputs were removed after validation and selected evidence retention.
 
 CPU execution uses native F/B/loss, unwrap, RNG checkpoint structure and coalesced Gloo2. Training orchestration, optimizer facade and CUDA RNG substitution are explicit CPU fixtures. Actual NCCL, native GPU optimizer, target fake/state and formal timing remain unqualified. No simulated/predicted milliseconds are compared in this prerequisite; simulation error metrics do not apply.
+
+
+## Actual native optimizer chain failure and correction
+
+Actual4H800 audit1115ez (`exp-1115-042633-979821`) failed at04:29:17HKT, November15,2026. Native root `ChainedOptimizer` does not expose `_unscale_main_grads_and_check_for_nan`; the child `Float16OptimizerWithFloat16Params` owns unscale and scaler updates. The prior CPU facade missed the root chain. The four initial checkpoints were written, but no complete native step or reduction manifest exists. Result: FAIL, not a model/kernel/timing failure.
+
+Independent personal API1115fe confirms Failed/containerexit1/restart0/companyimage/current-machineNFS/node0535 and1822unchanged sources; owner51140exit1 is consumed and only that reader is released. Eight RCA source queries all pass (collector owner95811exit0). Native AttributeError precedes launcher cleanup at04:29:23.023HKT; later peerSIGTERM/cleanup does not initiate the failure. Original logs/business/partial rank audits remain in personal cloud `target_dense_operands_1115ez`. Selected evidence: `target_dense_operand_failed_business_1115ez.json`, `target_dense_operand_failure_rca_1115ff.json` and `current_readers_1115fe.json`.
+
+The exact native root chain reproduces the same CPU failure1115fg before correction. The adapter then moves only unscale/scaler observers to native `chained_optimizers`, retaining root `optimizer.step` observation. Final1115fh executes the native root `ChainedOptimizer` preparation/norm/step/state delegation. All8CPUsteps,8original sends/outputs,32pipeline operands, initial state/RNG and restoration checks pass. The child optimizer and CUDA RNG remain CPU fixtures; actual native GPU optimizer/state remains unqualified.
+
+```bash
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -m torch.distributed.run --standalone --nproc-per-node 2 tests/integration/megatron_fidelity/probe_target_work_audit.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output-directory /data/ycfeng/tmp/megatron-target-work-audit-chain-red-1115fg
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -m torch.distributed.run --standalone --nproc-per-node 2 tests/integration/megatron_fidelity/probe_target_work_audit.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output-directory /data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh
+bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-dense-operands-launch-1115fk.py --dry-run
+```
+
+Owner90559exit1 reproduces red; owner67898exit0 verifies green. Python3.12.13/Torch2.11.0+cu130/target685fb8b remain unchanged. `target_work_audit_chained_{red_1115fg,green_1115fh}.json` record the actual results. Successor1115fk SDK/AST passes4H800/32CPU/256000Mi/single-replica/codesign and excludes liveDense0195; no new GPU qualification is inferred.
+
+`qualify_target_dense_operands.py` will compare initial model/optimizer/RNG/scheduler, pipeline receiver versus original peer sender, and input-only two-member reduction outputs. Native large sends/output hashes use mmap and configurable chunks, preserving normalized signed-zero identity without retaining a complete reconstructed buffer. Eighteen CPU checks match the existing whole-tensor fingerprint over FP32/FP16/BF16, SUM/MAX and chunk boundaries (`target_dense_operand_streaming_cpu_1115fd.json`, owner53635exit0). This is PASS for streaming primitives only. Full native publication validation has not run.

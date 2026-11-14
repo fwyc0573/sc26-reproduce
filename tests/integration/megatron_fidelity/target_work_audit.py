@@ -214,21 +214,25 @@ class NativeWorkAudit:
                     stack.enter_context(patch.object(config, "finalize_model_grads_func", finalize))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))
                     if resolved.fp16:
-                        original_unscale = optimizer._unscale_main_grads_and_check_for_nan
-                        original_scaler_update = optimizer.grad_scaler.update
+                        def count_unscale(function):
+                            @wraps(function)
+                            def unscale():
+                                self.unscale_calls += 1
+                                return function()
+                            return unscale
 
-                        @wraps(original_unscale)
-                        def unscale():
-                            self.unscale_calls += 1
-                            return original_unscale()
+                        def record_scaler_update(function):
+                            @wraps(function)
+                            def scaler_update(found_inf):
+                                self.scaler_updates.append(bool(found_inf))
+                                return function(found_inf)
+                            return scaler_update
 
-                        @wraps(original_scaler_update)
-                        def scaler_update(found_inf):
-                            self.scaler_updates.append(bool(found_inf))
-                            return original_scaler_update(found_inf)
-
-                        stack.enter_context(patch.object(optimizer, "_unscale_main_grads_and_check_for_nan", unscale))
-                        stack.enter_context(patch.object(optimizer.grad_scaler, "update", scaler_update))
+                        for child in optimizer.chained_optimizers:
+                            stack.enter_context(patch.object(child, "_unscale_main_grads_and_check_for_nan",
+                                count_unscale(child._unscale_main_grads_and_check_for_nan)))
+                            stack.enter_context(patch.object(child.grad_scaler, "update",
+                                record_scaler_update(child.grad_scaler.update)))
                     result = original_step(*args, **kwargs)
                     manifest = self.reductions.finish()
                     self.current["native_reduction_inputs"] = str(manifest)
