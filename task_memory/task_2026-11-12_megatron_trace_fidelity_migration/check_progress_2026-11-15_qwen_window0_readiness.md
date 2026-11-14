@@ -14,7 +14,7 @@
 | P1 | PASS | Baseline/source/worktrees 已建立。 |
 | P2 | PASS | Fixed target、5/10/3、5%/10%、B≤8H800 已确认。 |
 | P3 | TODO | Scalar clock RCA 已完成；Dense forward/default 失败保留。 |
-| P4 | TODO | 三个 expert 窗口输入全部通过；native 六窗口完成；完整 fake Running；TP2window0全资格和19hash release通过，窗口1/2继续。 |
+| P4 | TODO | 三个 expert 窗口输入全部通过；native 六窗口完成；Expertwindow0完整fake120state-steps/291hash release通过；TP2window0全资格通过，其他窗口继续。 |
 | P5a | PASS | Pinned target compatibility/runtime 资格已记录。 |
 | P5b | TODO | Target port 未实施。 |
 | P6B | TODO | Formal/default/overlap/full fake 未全部通过。 |
@@ -24,7 +24,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 3afc395 至 1115ad TP2完整 readiness｜**当前前沿：** P3/P4 当前完整 fake state 和后两个 TP2 窗口 CPU qualification。
+**检测窗口：** 27a929b 至 1115ae 完整 fake state｜**当前前沿：** P3/P4 当前完整 fake state 和后两个 TP2 窗口 CPU qualification。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -49,13 +49,13 @@
 **需停止的偏离行为：无**
 
 **接下去的路线：**
-1. P4：消费 fullfake88885 → 完成标志：当前全部8rank初始化和15step work/state exact，独立容器终态和291hash release。
+1. P4：提交并消费已准备的剩余expert两窗口1115ab → 完成标志：每窗口全部8rank初始化/15step work/state exact，独立终态和source release。
 2. 并行 P3/P4：消费 TP2 CPU1160/33982 → 完成标志：每窗口全部15step输入 strict 资格、fake CLI 和独立终态/hash release。
-3. P4：利用已发布的后两个 expert 窗口命令继续完整 fake；下一GPU作业必须等待当前8GPU实际释放 → 完成标志：每个窗口全部 rank/work/state exact。
+3. P4：准备完整TP2 fake；GPU运行等待相应输入qualification和当前allocation实际释放 → 完成标志：每窗口全部rank/work/state exact。
 4. P3/P4 剩余 Dense/default/overlap/formal → P5b/P6B → P6A → P7；不得用 functional PASS 代替 timing/migration 验收。
 
 ## 4. 最值得关注的 3 点
 
-1. Native 六窗口和三个 expert 窗口输入 readiness 完成；当前完整 fake 仍未返回 state 结果。
-2. 新GPU已提交，Running 期间保留 live launcher；B 合计仍为8H800，不重复提交。
+1. Native 六窗口和三个 expert 窗口输入 readiness 完成；当前expertwindow0完整fake已返回120exact state-steps；其他窗口仍待执行。
+2. 当前8GPU已独立释放；立即推进已准备的剩余expert窗口，并保持B合计≤8H800。
 3. Dense forward7.121256% 和 default simulator15.589188% 失败仍未解决；migration/B/A/final skill 仍待完成。

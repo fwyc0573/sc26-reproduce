@@ -1,0 +1,615 @@
+{
+  "scope": "All8 logical expert-replicas ranks,15 complete deterministic-backward native-equivalent fake steps; functional/work/state only, not formal timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "finished_at": "2026-11-14T17:05:03.333200+00:00",
+  "returncode": 0,
+  "native_work_sha256": "cfa25049e497ef9f8cbcf2634b442fa63ad83c738f7de88223403fe9c8dfe055",
+  "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/full_probe.json",
+  "full_report_sha256": "fc25c8f39d81be9e24356e4b781e601d86fe2bb9702db0a2a2ff3807b09726ae",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-6aba37bb-415f-01ff-e0b7-581970d61c77)\nGPU 1: NVIDIA H800 (UUID: GPU-7e51ad0e-602d-3f0e-24b2-2db750cfef10)\nGPU 2: NVIDIA H800 (UUID: GPU-06fa2b0b-80bb-a6a7-b169-e9dd6c31a56e)\nGPU 3: NVIDIA H800 (UUID: GPU-25ad69e2-1941-c25f-1064-35fbea37884c)\nGPU 4: NVIDIA H800 (UUID: GPU-ab49172c-4ebd-63f5-3863-b16ad1b97f32)\nGPU 5: NVIDIA H800 (UUID: GPU-767a69ed-bd0e-6387-3a9b-c476f5079df4)\nGPU 6: NVIDIA H800 (UUID: GPU-f8869b04-75db-36e9-1d87-9b22429fb3af)\nGPU 7: NVIDIA H800 (UUID: GPU-f1b42a11-60a6-0259-2362-41cea26493ba)\n",
+  "ranks": [
+    {
+      "rank": 0,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank0/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank0/expert_receive_replay.json"
+    },
+    {
+      "rank": 1,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank1/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank1/expert_receive_replay.json"
+    },
+    {
+      "rank": 2,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank2/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank2/expert_receive_replay.json"
+    },
+    {
+      "rank": 3,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank3/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank3/expert_receive_replay.json"
+    },
+    {
+      "rank": 4,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank4/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank4/expert_receive_replay.json"
+    },
+    {
+      "rank": 5,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank5/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank5/expert_receive_replay.json"
+    },
+    {
+      "rank": 6,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank6/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank6/expert_receive_replay.json"
+    },
+    {
+      "rank": 7,
+      "returncode": 0,
+      "completed": true,
+      "successful_step": true,
+      "initial_parameters_exact": true,
+      "work_exact": true,
+      "state_exact": true,
+      "state_steps": [
+        {
+          "step": 0,
+          "exact": true
+        },
+        {
+          "step": 1,
+          "exact": true
+        },
+        {
+          "step": 2,
+          "exact": true
+        },
+        {
+          "step": 3,
+          "exact": true
+        },
+        {
+          "step": 4,
+          "exact": true
+        },
+        {
+          "step": 5,
+          "exact": true
+        },
+        {
+          "step": 6,
+          "exact": true
+        },
+        {
+          "step": 7,
+          "exact": true
+        },
+        {
+          "step": 8,
+          "exact": true
+        },
+        {
+          "step": 9,
+          "exact": true
+        },
+        {
+          "step": 10,
+          "exact": true
+        },
+        {
+          "step": 11,
+          "exact": true
+        },
+        {
+          "step": 12,
+          "exact": true
+        },
+        {
+          "step": 13,
+          "exact": true
+        },
+        {
+          "step": 14,
+          "exact": true
+        }
+      ],
+      "expert_exchanges": 2880,
+      "rejected": null,
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank7/rank0.json",
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/expert_replicas_rank7/expert_receive_replay.json"
+    }
+  ],
+  "execution_completed": true,
+  "exact_state": true,
+  "passed": true
+}

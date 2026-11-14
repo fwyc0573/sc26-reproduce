@@ -1,0 +1,8 @@
+{
+  "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/full_probe.json",
+  "full_report_sha256": "fc25c8f39d81be9e24356e4b781e601d86fe2bb9702db0a2a2ff3807b09726ae",
+  "bytes": 12198599,
+  "ranks": 8,
+  "state_steps": 120,
+  "passed": true
+}

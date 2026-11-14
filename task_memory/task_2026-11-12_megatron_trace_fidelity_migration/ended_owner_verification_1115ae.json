@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-11-14T17:07:37.887071+00:00",
+  "scope": "Complete current fake initialization/work/state and independent terminal/source release; no formal compute/step/default/overlap accuracy.",
+  "state_steps": 120,
+  "identity_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_full_fake_identity_1115ae.json",
+  "identity_sha256": "84ba900608b37c61092196210967d13d5d61328cbfdd0a9b93caf7fc84b071e2",
+  "gpu_containers_ended": true,
+  "owners": [
+    {
+      "owner_session": 88885,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_full_window_fake_submission_1115e.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_full_window_fake_1115e.json",
+      "business_sha256": "2bef1c072fdcf7492f4b505e56bb1c9d73890395d108f45df1a0aa0a70ffc3d2",
+      "source_hash_count": 291,
+      "hash_mismatches": [],
+      "source_freeze_released": true,
+      "job": {
+        "name": "exp-1115-005209-040803",
+        "uid": "18b6fba3-0ab4-42ff-8c52-1e3500266ac5",
+        "creator": "i-fengyicheng",
+        "phase": "Succeeded",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "phase": "Succeeded",
+            "node": "gpu-h800-0071.host.platform.shaipower.com",
+            "containers": [
+              {
+                "exit_code": 0,
+                "reason": "Completed",
+                "finished_at": "2026-11-14T17:05:03Z",
+                "restart_count": 0,
+                "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
