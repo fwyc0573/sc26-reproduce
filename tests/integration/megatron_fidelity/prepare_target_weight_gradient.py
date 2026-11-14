@@ -10,6 +10,15 @@ import subprocess
 import sys
 
 
+EXTENSION_SYMBOLS = {
+    "fused_weight_gradient_mlp_cuda": ("wgrad_gemm_accum_fp32", "wgrad_gemm_accum_fp16"),
+    "fused_layer_norm_cuda": ("forward_affine", "backward_affine"),
+    "fast_layer_norm": ("ln_fwd", "ln_bwd"),
+    "scaled_masked_softmax_cuda": ("forward", "backward", "get_batch_per_block"),
+    "scaled_upper_triang_masked_softmax_cuda": ("forward", "backward"),
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apex-source", type=Path, required=True)
@@ -18,7 +27,7 @@ def main():
     parser.add_argument("--build-jobs", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--extensions", nargs="+",
-        choices=("fused_weight_gradient_mlp_cuda", "fused_layer_norm_cuda", "fast_layer_norm"),
+        choices=tuple(EXTENSION_SYMBOLS),
         default=["fused_weight_gradient_mlp_cuda"])
     options = parser.parse_args()
     source = options.apex_source.resolve()
@@ -81,23 +90,18 @@ def main():
         str(options.build_directory / "objects"), "--build-lib", str(site)]
     print("TARGET_APEX_EXTENSIONS_BUILD", json.dumps(command), flush=True)
     subprocess.run(command, cwd=source, env=env, check=True)
-    symbols = {
-        "fused_weight_gradient_mlp_cuda": ("wgrad_gemm_accum_fp32", "wgrad_gemm_accum_fp16"),
-        "fused_layer_norm_cuda": ("forward_affine", "backward_affine"),
-        "fast_layer_norm": ("ln_fwd", "ln_bwd"),
-    }
     extensions = []
     sources = {setup, selected_setup}
     for name in declarations:
         verification = [sys.executable, "-c",
             "import importlib, torch; " + f"ext = importlib.import_module({name!r}); "
-            + f"assert all(hasattr(ext, name) for name in {symbols[name]!r}); print(ext.__file__)"]
+            + f"assert all(hasattr(ext, name) for name in {EXTENSION_SYMBOLS[name]!r}); print(ext.__file__)"]
         result = subprocess.check_output(verification, env=env, text=True)
         extension = Path(result.strip().splitlines()[-1])
         extensions.append({"name": name, "extension": str(extension),
             "extension_bytes": extension.stat().st_size,
             "extension_sha256": hashlib.sha256(extension.read_bytes()).hexdigest(),
-            "symbols": list(symbols[name])})
+            "symbols": list(EXTENSION_SYMBOLS[name])})
     for extension_source in (source / "csrc", source / "apex/contrib/csrc/layer_norm"):
         sources.update(path for path in extension_source.rglob("*") if path.is_file())
     report = {"scope": "CPU build and runtime import of unchanged native Apex extensions. GPU arithmetic is unqualified.",

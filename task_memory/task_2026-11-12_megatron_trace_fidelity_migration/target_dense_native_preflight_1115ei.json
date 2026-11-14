@@ -1,0 +1,56 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "command": [
+    "bash",
+    "/data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh",
+    "/data/ycfeng/tmp/megatron-target-dense-launch-1115ei.py",
+    "--dry-run"
+  ],
+  "initial_attempt": {
+    "exit_code": 1,
+    "failure": "FileNotFoundError: current_readers_1115eh.json",
+    "cause": "Dependent readiness read and writer were mistakenly executed concurrently; no RJob created.",
+    "correction": "Consumed successful personal status/source writer before executing the same SDK dry-run sequentially."
+  },
+  "local_analysis_initial_failure": "One-off analysis compared SDK string resource quantities with Python integers; corrected assertion to the actual documented payload strings, without changing submission.",
+  "dry_run_exit_code": 0,
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-dense-launch-1115ei.py": "b9d7cb69ca5ce2b50ba11435fac002781b64ca8ade35dc7a1887c1d106d133de",
+    "/data/ycfeng/tmp/megatron-target-dense-worker-1115ei.py": "b7b96436f34ccc7eb1cbdec953dd8c54c5e4a5cb6013dd14f033f08250f52f55",
+    "/data/ycfeng/tmp/megatron-target-dense-dry-run-1115ej.json": "9c5c732dc0876b991599d492293c83f3bc42e9af2c51bf1f78279b49b94a7a5e"
+  },
+  "resources": {
+    "limits": {
+      "cpu": "32",
+      "nvidia.com/gpu": "4",
+      "memory": "256000Mi"
+    },
+    "requests": {
+      "cpu": "32",
+      "nvidia.com/gpu": "4",
+      "memory": "256000Mi"
+    }
+  },
+  "replicas": 1,
+  "node_affinity": {
+    "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+        {
+          "matchFields": [
+            {
+              "key": "metadata.name",
+              "operator": "NotIn",
+              "values": [
+                "gpu-h800-0195.host.platform.shaipower.com"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "other_task_gpu": 1,
+  "combined_gpu": 5,
+  "scope": "AST and SDK resource/affinity serialization only. Native successor has not been submitted."
+}

@@ -1,0 +1,47 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "command": [
+    "tests/integration/megatron_fidelity/probe_target_fused_softmax.py",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--constructor-report",
+    "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_model_constructors_cpu_1115dp.json",
+    "--world-size",
+    "4",
+    "--output",
+    "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_fused_softmax_green_1115eg.json"
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "shape": [
+    1,
+    32,
+    256,
+    256
+  ],
+  "dtype": "torch.float16",
+  "masked_softmax_fusion": true,
+  "causal_kernel_available": true,
+  "batch_per_block": 4,
+  "extensions": [
+    {
+      "name": "scaled_masked_softmax_cuda",
+      "path": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/scaled_masked_softmax_cuda.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "6b400c2266b905e690ec91f7a282b1e82d6a662ef8f5b5d783a0534ae4feae82"
+    },
+    {
+      "name": "scaled_upper_triang_masked_softmax_cuda",
+      "path": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/scaled_upper_triang_masked_softmax_cuda.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "58583a5c1012c53f37bbed7a38598fa27c4b559a2824da6579ced7ae5fc63832"
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_target_fused_softmax.py": "aab8e06c0240cd76c6a6cc4dfb2cf0842bd35ce73cb8e508b69a2723f8f98813",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_model_constructors_cpu_1115dp.json": "60f55f289f2c50c9c043d09aac6a1d5c74f4ce73bfb6e721e693bf94bcba73ed",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/fusions/fused_softmax.py": "7122291e773d20869cec534b6cd35019c215d62acd75a406f904a96cd94cb5e3",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/scaled_masked_softmax_cuda.cpython-312-x86_64-linux-gnu.so": "6b400c2266b905e690ec91f7a282b1e82d6a662ef8f5b5d783a0534ae4feae82",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/scaled_upper_triang_masked_softmax_cuda.cpython-312-x86_64-linux-gnu.so": "58583a5c1012c53f37bbed7a38598fa27c4b559a2824da6579ced7ae5fc63832"
+  },
+  "scope": "Actual configured native CPU kernel-availability branch and extension imports. GPU softmax forward/backward arithmetic and native training are unqualified."
+}

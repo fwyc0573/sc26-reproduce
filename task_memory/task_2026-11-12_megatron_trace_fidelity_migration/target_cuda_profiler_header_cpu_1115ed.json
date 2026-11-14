@@ -1,0 +1,17 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "component": "cuda_profiler_api",
+  "version": "13.0.85",
+  "official_cuda_release": "13.0.2",
+  "manifest": "/data/ycfeng/tmp/megatron-cuda-redist-13.0.2-follow-1115ec.json",
+  "manifest_sha256": "fce66717a81c510ffeb89ecc3e79849ab34af3b80139f750876d9033e31d71c2",
+  "official_archive": "/data/ycfeng/tmp/megatron-cuda-profiler-api-13.0.85-1115ee.tar.xz",
+  "archive_sha256": "dc233d88a5cafa095b197e6246b4c468a4581c128da8f951d67e063cdd6bca4c",
+  "archive_bytes": 17044,
+  "installed_header": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/include/cuda_profiler_api.h",
+  "header_sha256": "bb8e03c217df1309ccfe3249c4fac1bcd577bdcff5c65944217548195204118e",
+  "header_matches_official_archive": true,
+  "installation_log": "/data/ycfeng/tmp/megatron-profiler-api-install-1115ed.log",
+  "scope": "Missing CPU compile-time CUDA13 profiler API header installed; no native CUDA source or kernel flag changed."
+}

@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-11-14T20:02:25.536562+00:00",
+  "execution_completed": true,
+  "passed": true,
+  "scope": "User-authorized task-only unused softmax build object/cache and zero-byte failed-download cleanup. Native runtime extensions, pinned source/setup, inputs and original logs retained.",
+  "protected_hash_count": 552,
+  "removed_bytes": 37176012,
+  "removed": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/build.ninja",
+      "bytes": 2803,
+      "sha256": "78095634be9d7217dcd9ad42d148d21e1a525c660d949fd99e27be1896eabdf2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/.ninja_log",
+      "bytes": 605,
+      "sha256": "cf369eeed95c2fe9c3534cb396248a8fa8d66c359f5c99b373cedb389c11adeb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/.ninja_deps",
+      "bytes": 782644,
+      "sha256": "cb902eb8852f1a33f19eea4a16ca5758a6f6a0c9fea8fb6df9123ec74901a760"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/csrc/megatron/scaled_masked_softmax.o",
+      "bytes": 16269424,
+      "sha256": "b405087cbf16a3461b47e0bbfb2b59d65833f77e17135453b570ceaac3a4ee64"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/csrc/megatron/scaled_masked_softmax_cuda.o",
+      "bytes": 1033176,
+      "sha256": "f46c8c6fdfc068f6bf3be7fac50603f47c84d3df8bf997622eb0bc73fa90cf84"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/csrc/megatron/scaled_upper_triang_masked_softmax.o",
+      "bytes": 16119608,
+      "sha256": "4efdb1f151980e40b8ea56e61b22402131ddb69cd321727ebd62a2a13d8e079c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-softmax-build-1115dv/objects/csrc/megatron/scaled_upper_triang_masked_softmax_cuda.o",
+      "bytes": 2967752,
+      "sha256": "baa3efaf51c21779ce94d8a77a0fc9aae44650ef8e7fe68c84b1a2d8236de672"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-cuda-redist-13.0.2-1115ea.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "disk_available_bytes_after": 239745269760
+}
