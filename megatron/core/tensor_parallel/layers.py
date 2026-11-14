@@ -34,6 +34,7 @@ from ..dist_checkpointing.mapping import ShardedStateDict
 from ..transformer.utils import make_sharded_tensors_for_checkpoint
 from ..utils import make_tp_sharded_tensor_for_checkpoint, prepare_input_tensors_for_wgrad_compute
 from .mappings import (
+    _get_tensor_parallel_world_size_and_rank,
     _gather_along_first_dim,
     _get_sequence_parallel_world_size_and_rank,
     _reduce_scatter_along_first_dim,
@@ -63,7 +64,7 @@ _MODEL_PARALLEL_ATTRIBUTE_DEFAULTS = {
 
 def param_is_not_tensor_parallel_duplicate(param):
     return (hasattr(param, 'tensor_model_parallel') and param.tensor_model_parallel) or (
-        get_tensor_model_parallel_rank() == 0
+        _get_tensor_parallel_world_size_and_rank()[1] == 0
     )
 
 
