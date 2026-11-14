@@ -1,0 +1,40 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "checks": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage0/rank0.json",
+      "sha256": "8ba72cb666383177a2b08e29eb7f7952780c346d8d4e5248aa518a7c8c322fb3",
+      "native_record_comparison_exact": true,
+      "changed_final_model_weight_refused": true,
+      "inherits_existing_guard_and_step_observer": true
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage0/rank1.json",
+      "sha256": "c370d617a65f8ddd3adecd2e02eb2c6fd166b294beb983fd3c0cc150c4f73252",
+      "native_record_comparison_exact": true,
+      "changed_final_model_weight_refused": true,
+      "inherits_existing_guard_and_step_observer": true
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage1/rank0.json",
+      "sha256": "1827108dce8ef3c73034026819986b1b8b918b3dd15778e4a8fbe4914280fa6a",
+      "native_record_comparison_exact": true,
+      "changed_final_model_weight_refused": true,
+      "inherits_existing_guard_and_step_observer": true
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage1/rank1.json",
+      "sha256": "532629367900e7724d817431c93399b81cdbeafdf18d09ca5958d40a80da8a7b",
+      "native_record_comparison_exact": true,
+      "changed_final_model_weight_refused": true,
+      "inherits_existing_guard_and_step_observer": true
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/target_dense_fake_work.py": "461d87721aa3f6eed60a20761795019bc239e1626f80a05058598f10873cbe50"
+  },
+  "scope": "CPU import/AST, retained native audit comparator/refusal and observer construction only. No initialized fake training, transport, arithmetic, restored GPU state or timing qualification."
+}

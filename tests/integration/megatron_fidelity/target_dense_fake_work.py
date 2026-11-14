@@ -1,0 +1,189 @@
+"""Audit target Dense fake training against qualified original native operands."""
+
+import argparse
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+
+
+def compare_work(reference, candidate):
+    """Compare all recorded arithmetic and state boundaries without copying results."""
+    from compare_dense_work_audits import identity
+
+    initial_fields = ("parameter_shapes", "optimizer_initial_state", "scheduler_initial_state",
+                      "gradient_scaling_factors", "shared_weights", "initial_rng_state")
+    step_fields = ("iteration", "forward_count", "backward_count", "finalization_count",
+                   "optimizer_count", "batches", "pipeline", "rng_before_step", "pre_dp_grads",
+                   "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
+                   "model_weights_after_optimizer", "scheduler_before_step", "collective_count",
+                   "rng_after_step")
+    initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
+    steps = []
+    for ordinal, (expected, actual) in enumerate(zip(reference["steps"], candidate["steps"], strict=True)):
+        fields = {field: identity(expected[field]) == identity(actual[field]) for field in step_fields}
+        steps.append({"ordinal": ordinal, "fields_equal": fields, "exact": all(fields.values())})
+    return {"initial_fields_equal": initial, "steps": steps,
+            "exact": reference["execution_completed"] and candidate["execution_completed"]
+                     and all(initial.values()) and bool(steps) and all(row["exact"] for row in steps)}
+
+
+def replay_audit(entry, directory, reference, native_directory):
+    """Reuse native work observers and retain identities without duplicate tensor dumps."""
+    import torch
+    import target_work_audit as audit_module
+    from megatron.core.utils import unwrap_model
+    from audit_old_dense_work import tensor_identity
+    from compare_dense_work_audits import identity
+    from dense_reduction_replay import DenseReductionReplay
+    from target_dense_replay import restore_initial_state, restore_rng_state
+
+    class OperandReplay:
+        def __init__(self, directory, rank, step):
+            self.replay = DenseReductionReplay(native_directory / "samples/audit/reductions", rank, step)
+            self.records = []
+
+        def all_reduce(self, tensor, op, members, original):
+            if torch.distributed.get_backend() != "fake":
+                raise ValueError("Strict fake operands require the native fake transport backend")
+            ordinal = self.replay.ordinal
+            self.replay.all_reduce(tensor, op, members)
+            # Native fake transport preserves work handles and coalescing metadata.
+            result = original()
+            self.records.append(dict(self.replay.records[ordinal], output_identity=tensor_identity(tensor)))
+            return result
+
+        def finish(self):
+            self.replay.finish()
+            return self.replay._report_path(self.replay.rank)
+
+    class WorkAudit(audit_module.NativeWorkAudit):
+        def initialize(self, optimizer, scheduler):
+            rng = restore_initial_state(self.model, optimizer, scheduler,
+                                        reference["initial_state"]["path"], reference)
+            restore_rng_state(rng)
+            shared = [{"pre_process": chunk.pre_process, "post_process": chunk.post_process,
+                       **tensor_identity(chunk.shared_embedding_or_output_weight())}
+                      for chunk in unwrap_model(self.model) if chunk.share_embeddings_and_output_weights]
+            self.report.update(scope="Target Dense fake work/state with original native operands; not timing acceptance.",
+                logical_rank=self.rank, physical_rank=0,
+                parameter_shapes=self.weights(), optimizer_initial_state=audit_module.state_identities(optimizer.state_dict()),
+                scheduler_initial_state=scheduler.state_dict(), shared_weights=shared,
+                initial_rng_state=audit_module.state_identities(self.rng_state()),
+                gradient_scaling_factors=[bucket.gradient_scaling_factor for chunk in self.model
+                    for buffer in chunk.buffers + chunk.expert_parallel_buffers for bucket in buffer.buckets])
+            if identity(self.report["initial_rng_state"]) != identity(reference["initial_rng_state"]):
+                raise ValueError("Restored fake initial RNG differs from native")
+
+        def save_tensor(self, name, tensor):
+            # The inherited observer retains the actual tensor identity. Original
+            # native receives are already retained; a second tensor dump is unused.
+            return
+
+        @contextmanager
+        def installed(self):
+            with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed():
+                yield self
+
+    return WorkAudit(entry, directory)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target-source", type=Path, required=True)
+    parser.add_argument("--native-directory", type=Path, required=True)
+    parser.add_argument("--qualification-report", type=Path, required=True)
+    parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    options = parser.parse_args()
+    native = options.native_directory.resolve()
+    native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    qualified = json.loads(options.qualification_report.read_text())
+    business_path = native / "business.json"
+    business = json.loads(business_path.read_text())
+    if not (qualified["passed"] and qualified["execution_completed"]
+            and business["qualified_native_operands"] and business["execution_completed"]
+            and qualified["native_directory"] == str(native)
+            and qualified["native_business_sha256"] == hashlib.sha256(business_path.read_bytes()).hexdigest()):
+        raise ValueError("Complete source-bound native operand qualification is required")
+    row = next(item for item in business["ranks"] if item["rank"] == options.rank)
+    audit_path = Path(row["report"])
+    audit_path.resolve().relative_to(native)
+    if hashlib.sha256(audit_path.read_bytes()).hexdigest() != row["report_sha256"]:
+        raise ValueError("Native rank audit changed after publication")
+    reference = json.loads(audit_path.read_text())
+    initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
+    initial_path = Path(initial["path"])
+    stat = initial_path.stat()
+    if stat.st_size != initial["bytes"] or stat.st_mtime_ns != initial["mtime_ns"]:
+        raise ValueError("Native initialization changed after CPU qualification")
+    target = options.target_source.resolve()
+    if target != Path(business["command"][business["command"].index("--target-source") + 1]).resolve():
+        raise ValueError("Fake target source differs from the native capture source")
+    sys.path.insert(0, str(target))
+    import torch
+    import pretrain_gpt as entry
+    from megatron.core.enums import ModelType
+    from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
+    from megatron.training.argument_utils import gpt_config_from_args, pretrain_cfg_container_from_args, resolve_tokenizer_vocab_size
+    from target_dense_replay import replay_pipeline_inputs
+    if not Path(entry.__file__).resolve().is_relative_to(target):
+        raise ValueError("Fake training must use the pinned target entry")
+    if torch.cuda.device_count() != 1:
+        raise ValueError("Target Dense strict fake work requires one physical GPU")
+    command = business["command"]
+    training_args = command[command.index("--audit-work") + 1:]
+    os.environ.update(RANK=str(options.rank), WORLD_SIZE=str(len(business["ranks"])), LOCAL_RANK="0")
+    sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
+    args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
+    native_nan_check = args.check_for_nan_in_loss_and_grad
+    unset_global_variables()
+    sys.argv.append("--fake-process-group")
+    args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
+    fake_nan_check = args.check_for_nan_in_loss_and_grad
+    args.check_for_nan_in_loss_and_grad = native_nan_check
+    model_cfg = gpt_config_from_args(args, vocab_size_from_tokenizer=True)
+    full_cfg = pretrain_cfg_container_from_args(args, model_cfg)
+    set_run_config(full_cfg)
+    initialize_runtime_services(args, training=True)
+    resolve_tokenizer_vocab_size(full_cfg, args.padded_vocab_size)
+    full_cfg.validate()
+    if args.train_iters != len(reference["steps"]):
+        raise ValueError("Fake and native step windows differ")
+    options.output_directory.mkdir(parents=True, exist_ok=False)
+    audit = replay_audit(entry, options.output_directory / "audit", reference, native)
+    entry.train_valid_test_datasets_provider.is_distributed = True
+    report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
+              "torch": torch.__version__, "native_nan_check": native_nan_check,
+              "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
+              "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
+    try:
+        with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received:
+            entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
+                           entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
+        candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
+        candidate = json.loads(candidate_path.read_text())
+        verdict = compare_work(reference, candidate)
+        report.update(comparison=verdict, pipeline_receives=len(received),
+                      recorded_state_steps=len(audit.report["steps"]))
+        if not verdict["exact"]:
+            raise ValueError("Target fake work or recorded state differs from native")
+        report.update(execution_completed=True, passed=True)
+    except Exception as error:
+        report.update(passed=False, error_type=type(error).__name__, error=str(error))
+        raise
+    finally:
+        paths = (Path(__file__), audit_path, options.qualification_report)
+        report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+        with (options.output_directory / "business.json").open("x") as output:
+            json.dump(report, output, indent=2)
+    print("TARGET_DENSE_STRICT_FAKE_PASS", options.rank, len(audit.report["steps"]), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
