@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-11-14T23:22:30.389632+00:00",
+  "scope": "Authorized completed CPU toy checkpoint/pipeline cleanup after preserving exact four native CPU audit reports; no runtime/input/failure evidence or job control.",
+  "removed_path": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh",
+  "removed_files": 58,
+  "removed_bytes": 592938,
+  "retained_reports": [
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage0/rank0.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_stage0_rank0_1115fh.json",
+      "sha256": "8ba72cb666383177a2b08e29eb7f7952780c346d8d4e5248aa518a7c8c322fb3"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage0/rank1.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_stage0_rank1_1115fh.json",
+      "sha256": "c370d617a65f8ddd3adecd2e02eb2c6fd166b294beb983fd3c0cc150c4f73252"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage1/rank0.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_stage1_rank0_1115fh.json",
+      "sha256": "1827108dce8ef3c73034026819986b1b8b918b3dd15778e4a8fbe4914280fa6a"
+    },
+    {
+      "raw": "/data/ycfeng/tmp/megatron-target-work-audit-chain-green-1115fh/stage1/rank1.json",
+      "retained": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_audit_stage1_rank1_1115fh.json",
+      "sha256": "532629367900e7724d817431c93399b81cdbeafdf18d09ca5958d40a80da8a7b"
+    }
+  ],
+  "live_source_hashes_unchanged": 2098
+}

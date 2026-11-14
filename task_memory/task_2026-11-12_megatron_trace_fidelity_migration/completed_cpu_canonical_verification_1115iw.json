@@ -1,0 +1,227 @@
+{
+  "scope": "Independent canonical metadata, identity and completeness checks; reuses completed full numeric input qualification.",
+  "canonical_sha256": {
+    "comparison": "83ed96292646e5fa9769dc16f8bc6d5d66fa605fd8486d19e200d63eab5c4433",
+    "simulation_business": "ea99a8b6135f9fd0a6ded58866560b46b51b42adb32ad6e97f7f32d27e371022",
+    "qualification": "a03f4db6da88a5817c45a8d4e2c21cec0d7438298b7d2853e28f207f857b8dff",
+    "qualification_business": "affbf4b58e59c3cb77bf3fcee6f3308351917d60f23986dd2d1b90fcb846f01a",
+    "native_business": "7a5b35f74f7d5fd016b55cad1af09f6bb35b757638e381b260f58a5cf16cff17"
+  },
+  "simulation": {
+    "passed": true,
+    "steps": 30,
+    "rank_steps": 120,
+    "original_capture_rank_steps": 120,
+    "compute_operations": 2760,
+    "communication_operations": 1680,
+    "trace_sha256": {
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample5/rank0.txt": "39902cbb27e5c9d20bd534f27206be501320a13acb27dc5e13eff29c38894414",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample6/rank0.txt": "5799b13756b17f39aaac9dac59cbe1e75bbe6f84b7cbd055489d2bad2dfc2760",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample7/rank0.txt": "02b8d1eb680631e878bc517ca8ddb3f6292ecd941f5766998815802f6d7c1727",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample8/rank0.txt": "691a7abf8b65a7f9b0417de4bbc34bf1fe7a20006868af6f929922938d892f48",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample9/rank0.txt": "d48ae564e5a87dfe02da39d6798fe1f99b81228f29d3d4060740f834f1e75bed",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample10/rank0.txt": "471359a8d901a9890df0e3804254f94e701b9a4e652e9877aad6e3e038aaf46c",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample11/rank0.txt": "ad67650fb3a5b99c3f6c2707fd36d35c7780655cd49e128d50a1a9470d2c0214",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample12/rank0.txt": "db34330c664f04e7c74cdfcdd5cda6c03d3f83e78e94ef697ed25f05536a969e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample13/rank0.txt": "79d93df906b21c725bb6082eecaa4156f9cb70a9650d169b7daed0148af0f8a7",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample14/rank0.txt": "692f2a0fdcd5f26ff8f6a6b536c28aea33f9c11e1fa882cc84652b5e17b36e2f",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample5/rank1.txt": "0773da4997a860ecffc404cc982588f2fd622ccc8073a676e7cb83f89a521d84",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample6/rank1.txt": "3bf781381045cbf969ed2b7aceed37fe6afec9c5331ab911fba7d2cb862526e9",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample7/rank1.txt": "37991046f1a87aac53936cf1712e4974b3f2d045d3f3b76ec18d40c92f780eeb",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample8/rank1.txt": "114d7e1b7a35e91d7ba4b9d129f4de4d59a7cb4c1a90691bdd9dd21af54faa04",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample9/rank1.txt": "2808a3cd0e658270be7f79123b06d06303ebf1dfea05c7501f51706377c1d94a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample10/rank1.txt": "21d83ed756bfaa424f47273d8eb471f5ad9ea4a709474cded15e0b040d2e82b9",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample11/rank1.txt": "b006f41297cc8ca415bb0b9dc2d3c206713854c2b044f11fe4d961192f110813",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample12/rank1.txt": "c55992602e376ddc79f05a28cffae0b20a94a0c585db2a846788cb7ccad326b4",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample13/rank1.txt": "e3daf9f251e726c7529429f5adedcc8cfeee131dd7ca17bd39ee71440d46646e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample14/rank1.txt": "df000edc7aa5e5257b589af04b7f58872dfcc28362919d9b8a097bd8e3575a94",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample5/rank2.txt": "e15c76e67e2801ba03737135ea09edcac922fcba114a523676707f7dc20cd488",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample6/rank2.txt": "8fd0663354e14c9b51f253afd2b86a94b86dccd17d29dcfc4529cafa0a0bf719",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample7/rank2.txt": "c4f39d66afd88cea3b8a09f032d6ed3a47534995a1141e432e4b1a2afd3c3cd8",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample8/rank2.txt": "e2f220d22fdf4e076f0aeffdfd3072689c0d0aa10d9a8ebf7a236828ffed9967",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample9/rank2.txt": "8161f6757a21f47978572a7efaddc623e7221441193cc1a6eaf2076284b860ba",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample10/rank2.txt": "26c124ad23bdb6bd581cdb827ce7f2216ed7a6123d69376c0e20ffc0e6f3f1d8",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample11/rank2.txt": "f4413f445ef2836f4d9b79624221c298af0255c85425e0d72e23f3043151de8e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample12/rank2.txt": "bc86ef4177257f436a5e128dd569042f5ee183eda2fe3d999ca5a39de0eb60fc",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample13/rank2.txt": "3e7f159eda124db9ff4703c0569d68756d61208a7ee55286bd3d202241f2f902",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample14/rank2.txt": "a948bc861fac72d85ce56d59851d7d6e8248a36e20fe65327cbfcb97275c81f7",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample5/rank3.txt": "1f36c135badb3f2a6337ac5c64d909b9f4103ba8a1e693466936cc9af795635c",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample6/rank3.txt": "213cb4bdb34c17b14aa6b9369607fb2e6ece688cd14cf82c2290d9a1f0f7f693",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample7/rank3.txt": "9002c8e1c0ab64787bba6986cec7975265fcba6e59850539e976aba9fe7a07c1",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample8/rank3.txt": "97484aa0c4e68d77479ea7e94e302be0cd455194f1d6ab3bd9874047529af748",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample9/rank3.txt": "5dc52b97ddc8726f05871e28893e8c1ecfd6b763fcf9c29a15cd51147a53f010",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample10/rank3.txt": "b7836df12b8cd73de1cb067367cb594bd3e61f223ab232eb28a83ca2b50f46c5",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample11/rank3.txt": "29af2d524cf73520cb10d052cddeacb491e0494ac505189ea42a77ea1f4431cb",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample12/rank3.txt": "f493b8c48be81c3557cd2e17d82b2248423887cd126dfaf6be879a828d50641b",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample13/rank3.txt": "f8b4f8266a5e88d0e16a21343356a7670aa036a6f52e2b33e5ad54b22f2c49da",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition0_sample14/rank3.txt": "3535afd39a459b725163eaedd2e8b8143fae670775e37094ee0ad54a3151da25",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample5/rank0.txt": "0cf465ec39663747ed871e7cbb2844522857860540443eb6d30e77bb039b9ac7",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample6/rank0.txt": "1a9dbc442381e34db8fd569f1f57f03fe541371590a9a041a5523e2a23de6226",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample7/rank0.txt": "06da5c75545dcd8b7b40253a56a356a3cdf2e4dda02c6fa1e2d1bed114d8e1ac",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample8/rank0.txt": "ec5d6d91181282ef49adbe9f2fc9a9d6055ade4396b981f55a1343c3e48e5214",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample9/rank0.txt": "75428f6f882a2f0f87bd5b016a11bafeae02807ecd523986e4b69014567ac2d6",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample10/rank0.txt": "09e08d48488e01617b647f9eaa3e8c6e3347943aad0eadcdf8a6d60e91500708",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample11/rank0.txt": "83996ba6107747192230785b400becaf7708837c9765a81cc87673d6c7f0249d",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample12/rank0.txt": "477fde01f1a8e9eb2a2e1bb0543e7aa6953ff85d0eef19045173a7ed67469636",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample13/rank0.txt": "1a6596bb0046493ad1f074757d1bfb0a0459f60db92084e6ed805459645b2117",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample14/rank0.txt": "a3a67d04054e457d167e79bddfabba3a91dcdde957f7d49743a63b2891d6426a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample5/rank1.txt": "1af4f472d11392030f16417f020b25d40c81235b603d0995e014d42c379a3fee",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample6/rank1.txt": "eeb84334aaaf0c3dad4d42ed8ffa880a3d8dc1d5ae08a5fb3ed0e8be1a55967c",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample7/rank1.txt": "608a13d6a23c3daa4a5522db89b199361b7207ea5905b5180abf3d82c2a8e8bc",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample8/rank1.txt": "a61ecb4a85c3f9a7929565c0ac1b50fa6d13a1f902602dd5122ba6171a96b9e9",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample9/rank1.txt": "d5d368d7c50012ec3a99eccb7132aa749df9995b2cf9002b363331a9c829172e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample10/rank1.txt": "4f686771a6d7e6c7fdef9792dd3c522c5ababf3b2b9acc0487ca2c0174c8379e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample11/rank1.txt": "e4eee2df1518148cec4c73a6817b3f5d719fc4cb8b9df6aa8ec194acdb3d039f",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample12/rank1.txt": "10b8f9f79b5cfb4ef6f6f5b4235c4694ba963851ee103197982b80fde0fc6dba",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample13/rank1.txt": "7d50146c316d79c05c199aa6cf9cc148dedaf52c87526fba898cc34a7c1afcec",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample14/rank1.txt": "55607cde44ecfeef157617b5a13ec28979bbb759d9e1e6678b7f79dde06b83e8",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample5/rank2.txt": "9465cb58522a933b06fc000255e3a1ee82a4a0c67016848149e44ebb852bc582",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample6/rank2.txt": "692a3a8f416902fee82fcc3b5c48f8f3b5dfac62aad010e9f82e3967f15dd8ee",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample7/rank2.txt": "642454a391c56bf155e7c1ed78983d3e527686bf6ea0ee4e8876828601a1d985",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample8/rank2.txt": "cb39ad9a37e52c3d0fd09f8a4b97046c3a9f4b5621b7dcbe87d2d5f1d4ad37db",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample9/rank2.txt": "7e8ad5943364e16e7e078e9442dadf371c53d69624ebf091f69444f547f45418",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample10/rank2.txt": "d3faf5e6abcdf035a3e59877aa68c1c96f511570040d94b93f837613d3be177a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample11/rank2.txt": "79b892faa2171e9bac591cada0e888e2bfc75a059be24dd2acb643c4f436dee9",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample12/rank2.txt": "cfbf5477a1c70d2e6f0aef3a2ebf5cb7e66ef2aa7e62b74a8d8a22a67cdc461f",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample13/rank2.txt": "99c93af26c47ed2f689aa6ec87a43d51fe571c0c939a194120856d76d92faca6",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample14/rank2.txt": "2f62aefbede7fd4646f41a3296451928e8e108396e5c45388f8bcf61c8bc90f4",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample5/rank3.txt": "226aff880441ac509d199fdc9652b8e674c140bb7694f37cdc333fab6b8ea84e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample6/rank3.txt": "9da98683bb3aea4a3ed6407262b9f075de55d284836a52c6364d9fc9f00d8bed",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample7/rank3.txt": "b26e451abfd1c63c7d2a76612120214d2bf938673556ef41a7dcfbb242458a6b",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample8/rank3.txt": "b54f8ed270bc8cd6302ce6b08cbc5be2c2cdd1e4a3b3fadc8930acfd7cd4e9df",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample9/rank3.txt": "1d061be48111e02f24afe2e088c1c7af46e4f79d54d9ecdf804b0c5efe565d20",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample10/rank3.txt": "6777ae05ae7ba4700ab6b90968c4f748910d2b7d0edb2d201244049c6ad8aafb",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample11/rank3.txt": "60e02b214eaf7257e6440c39a251fab0978aeb54af13f84d5ec5518ae2343e6e",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample12/rank3.txt": "f5d0328afccac97f1f9cc34e12235b69c7dddf693375974410714423b74d1ba2",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample13/rank3.txt": "58df5eb332c963bb5c5a7ddcca6ec2946070ac9768e2871ac537fee110a8d68a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition1_sample14/rank3.txt": "7b7d80758991628c57bfd3bed2fcde54daaecc5c146b506411e56f0e3b8007b3",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample5/rank0.txt": "324360e5737062ea281a4e035c977e3b52e9f66e860cc0498d4f2cfaca4a3999",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample6/rank0.txt": "f2c4a56eeaea7bb5f503360a255dde3d9fc1622245c769b4cd820e951db824e0",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample7/rank0.txt": "95b9a1fbf2fed978935fa2cacb05d4dba2db4e1d361ef3e3e879f968136fc4d0",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample8/rank0.txt": "2cac9f1611dd719cdf8e66e7b84d79b890668b8c741986d7a417c71f2c053d1b",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample9/rank0.txt": "044092762adbaa06ff8b9c2209fd6542d74975a7322f826abeeb319a7810c3a6",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample10/rank0.txt": "3a5b4f3c43bacd6e04772306e8e99e33667cc2dd9465d6160a6eae4452cff9db",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample11/rank0.txt": "247129151756fe1049827b3f7de1b582d4c90ca95a2a9ed517a8bcc9c4a538c8",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample12/rank0.txt": "398278db6c8b19a007c31c61571dfb8069539965352e07700f722620ab15b98a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample13/rank0.txt": "9708532162ce081bbc460dd396cb94069ec725e1e34a14ad231d2df2a97ab966",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample14/rank0.txt": "f2d89ef873210022501ffcde19f448953c3369d912870bd00346dca11a57d99d",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample5/rank1.txt": "88a2328364b4a566def04dfd06882da800a27c98cb395012de0200587558ae72",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample6/rank1.txt": "7e06541d3555950dda191fc30dbaafc6b7bbf99a8bb1962aa6b97dbb021ef4ae",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample7/rank1.txt": "877fdbdc17c50fe9eb3ac1c4d678db50f2362b21e2ec772a4aa12d0d7d9d5be5",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample8/rank1.txt": "b8d41c6b0a204606d9abb8b89fabf27fe3ece8931f11c28530e9a1805a17e364",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample9/rank1.txt": "631743cecc9c3ef3317d267a2c2ac69434cb67b1c6952ffd902b3920ff1a41ee",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample10/rank1.txt": "c0e3d604867515f688d781976909083bd24afae81b4ab8486cd9f50008d84dc9",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample11/rank1.txt": "3dc5e003d6ed1826ea9211653b0be51ea9485d63ff09f1a7037e4fd9dbea2d2f",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample12/rank1.txt": "fbb74d9f220eb2a06087ee94e57c607a7a22041bcbd007311f0a732a8bef1b57",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample13/rank1.txt": "8477de48d31de449393ae435ba794f859607c617f7e5a558746e6f590e084543",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample14/rank1.txt": "d756d5f4cce46ac4359b9e0351aaccabd6e5e5e8b32df29fed63a6b267168110",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample5/rank2.txt": "14a01413bf2a08ecb00682ac2833a011248a1b08fdce2995fbb3d007e9e7e2ad",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample6/rank2.txt": "245e2d9b3f956ff5226c165b405a32aadfa850ece94ee959ade5fa4286f9b7d0",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample7/rank2.txt": "fb9628b7fa350b016e5286bd7ec53ed106d0a0e8f7824a2432ddf172bad86b2a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample8/rank2.txt": "88b161fbbd8146e5648e60fcdbe152613c148789b506967aa1eddce257b05e82",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample9/rank2.txt": "63be722f747227e553e9f62676d9a433f5fead509acd9dfff5c65d0b17952be0",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample10/rank2.txt": "7399138fd3167d3e66042807f1efd1710f231ea4c94344a6c0a02066b044b7c8",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample11/rank2.txt": "6474e20ae3d418e3839bdf8a1ef707b6512902f79646bb1585abcc0c91b4cf04",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample12/rank2.txt": "b5ef8ff982333fe5d67dce771c469a4584b7513053ce2eab4000700d0a652058",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample13/rank2.txt": "e33fe3e5a349378f888f3be4a5d6620b2a60fa8bbe8abe9eda8efffc13a5a346",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample14/rank2.txt": "794f13eeb64c92553ab5c7c57ce0dc5b5af7d16d98a0ef1b0450b8929ac0479a",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample5/rank3.txt": "ca33b9c9fafc861cdcc518bdf57546dbb24429376515f7b4a301ecd65b4c8aeb",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample6/rank3.txt": "b49d28bb9204063160d069f4627c642369ee7b0c37627d12ec3fb0955968fefc",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample7/rank3.txt": "b49b65694d6b339d8511b2d5eca5e266c8fb4f81b046e95712548a2a2cb6188c",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample8/rank3.txt": "f3af40adcecf6fb60b6d7db812a8e0acd06d68ac16f3415e58aa5ad1b4ae61f7",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample9/rank3.txt": "f57428d5d4b17394cf1b02ba76e56b8fbc3c8ebdbc41178e7a5be32074520823",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample10/rank3.txt": "69732b3916f50dcafbc81c8e11500e88353d842ded52acaec744dc86ca51c42f",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample11/rank3.txt": "0106ecdb9ce6ff24c486a723f8e88850e7e313d22373da627003fb0948871dbb",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample12/rank3.txt": "8b0d47c0824565b040f386b973df084590a697af71d8761ba7e03e9c6d40665c",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample13/rank3.txt": "3608e7af9c81a6226cef9e0a4d5c9e989d28a6567b64b411f8a694b48c85d7c0",
+      "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs/event_on/repetition2_sample14/rank3.txt": "5a91484aea9e9f59f5478978ef99d4e712045722f604a5b51e7bdcef0b754ee6"
+    },
+    "aggregate_sum_differences_count": 45,
+    "max_aggregate_sum_difference_ms": 5.684341886080802e-14,
+    "all_compute_and_communication_metadata_exact_to_prior": true,
+    "all_predictions_equal_prior_measured_backend": true,
+    "worst_sample": {
+      "repetition": 1,
+      "ordinal": 5,
+      "predicted_ms": 333.01,
+      "actual_ms": 309.1206066310406,
+      "absolute_difference_ms": 23.889393368959418,
+      "relative_difference_percent": 7.7281788585104785
+    },
+    "aggregate": {
+      "event_on": {
+        "predicted": {
+          "median_ms": 298.31,
+          "run_medians_ms": [
+            298.31,
+            299.635,
+            297.97
+          ],
+          "run_ranges_ms": [
+            [
+              296.42,
+              301.14
+            ],
+            [
+              293.73,
+              333.01
+            ],
+            [
+              292.41,
+              303.03
+            ]
+          ]
+        },
+        "actual": {
+          "median_ms": 302.4729508906603,
+          "run_medians_ms": [
+            302.4729508906603,
+            304.56749722361565,
+            297.40543104708195
+          ],
+          "run_ranges_ms": [
+            [
+              299.01034384965897,
+              305.55615574121475
+            ],
+            [
+              297.45348170399666,
+              309.1206066310406
+            ],
+            [
+              290.6084768474102,
+              301.4916442334652
+            ]
+          ]
+        },
+        "comparison": {
+          "predicted_ms": 298.31,
+          "actual_ms": 302.4729508906603,
+          "signed_difference_ms": -4.162950890660284,
+          "absolute_difference_ms": 4.162950890660284,
+          "relative_difference_percent": 1.3763051798192467
+        },
+        "within_step_tolerance": true
+      }
+    }
+  },
+  "qualification": {
+    "passed": true,
+    "initial_states": 4,
+    "rank_steps": 60,
+    "manifests": 60,
+    "raw_collective_records": 814,
+    "input_only_reductions": 572,
+    "pipeline_operands": 240,
+    "reductions_by_group_size": {
+      "2": 197,
+      "4": 15,
+      "1": 360
+    },
+    "reductions_by_op": {
+      "SUM": 360,
+      "MAX": 182,
+      "MIN": 30
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-11-14T23:28:33.699095+00:00",
+  "scope": "Only completed, independently verified CPU readers are released. Old Dense GPU remains live.",
+  "readers": [
+    {
+      "name": "exp-1115-063459-437062",
+      "owner_session": 87935,
+      "owner_exit_code": 0,
+      "phase": "Succeeded",
+      "source_hash_count": 1661,
+      "source_hashes_unchanged": true,
+      "freeze_released": true
+    },
+    {
+      "name": "exp-1115-072010-106407",
+      "owner_session": 19972,
+      "owner_exit_code": 0,
+      "phase": "Succeeded",
+      "source_hash_count": 73,
+      "source_hashes_unchanged": true,
+      "freeze_released": true
+    }
+  ]
+}
