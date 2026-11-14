@@ -5,7 +5,31 @@ import json
 from pathlib import Path
 import sqlite3
 
-from build_active_compute_trace import convert_trace, oracle
+from build_active_compute_trace import convert_trace, oracle, replace_fields, trace_utils
+
+
+def rebase_step_trace(lines):
+    """Align capture counters with the single-step schedule without changing timings."""
+    parsed = [trace_utils.parse_trace_line(line) for line in lines]
+    batches = {}
+    for _, name, fields in parsed:
+        if fields["batch_id"] is not None:
+            batches.setdefault(name, []).append(fields["batch_id"])
+    offsets = {}
+    for name, values in batches.items():
+        first = min(values)
+        if sorted(values) != list(range(first, first + len(values))):
+            raise ValueError("A complete step has duplicate or missing batch IDs: " + name)
+        offsets[name] = first
+    rebased = []
+    for line, (_, name, fields) in zip(lines, parsed):
+        if fields["batch_id"] is None:
+            rebased.append(line)
+            continue
+        prefix, payload = line.split("(", 1)
+        rebased.append(prefix + "(" + replace_fields(payload[:-1], {
+            "batch_id": fields["batch_id"] - offsets[name]}) + ")")
+    return rebased, offsets
 
 
 def prepare(fake_controls, output_directory):
@@ -43,7 +67,7 @@ def prepare(fake_controls, output_directory):
         for ordinal, sample in enumerate(selected, start=warmup):
             if sample["ordinal"] != ordinal or not sample["measured"]:
                 raise ValueError("Capture has a different sample identity or measurement window")
-            lines = sample["trace_records"]
+            lines, batch_offsets = rebase_step_trace(sample["trace_records"])
             if not lines:
                 raise ValueError("Timed capture has no complete profiler trace")
             identity = f"repetition{item['repetition']}_sample{ordinal}"
@@ -54,7 +78,8 @@ def prepare(fake_controls, output_directory):
                 output.write("\n".join(lines) + "\n")
             record = {"repetition": item["repetition"], "rank": item["rank"],
                       "ordinal": ordinal, "mode": item["mode"],
-                      "capture": str(capture_path), "event_directory": str(event_directory)}
+                      "capture": str(capture_path), "event_directory": str(event_directory),
+                      "source_batch_offsets": batch_offsets}
             if item["mode"] == "on_nvtx":
                 label = f"dense_fake_sample|rank={item['rank']}|sample={ordinal}"
                 corrected, projection = convert_trace(lines, observed[label])

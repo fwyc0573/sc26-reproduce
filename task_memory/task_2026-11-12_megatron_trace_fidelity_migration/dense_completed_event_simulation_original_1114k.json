@@ -1,0 +1,1907 @@
+{
+  "scope": "Two completed repetitions of raw CMD-only simulation, preserving every measured sample; not full formal acceptance.",
+  "started_at": "2026-11-14T05:13:00.234220+00:00",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "native_controls": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113b.json",
+  "native_sha256": "fde185c969b4bdd8698b0e3c3d2d49eb4dbc603d07705da61ee3c69a35e5a2dc",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "selected_repetitions": [
+    0,
+    1
+  ],
+  "planned_repetitions": 3,
+  "trace_mode": "event_on",
+  "step_relative_tolerance": 0.1,
+  "formal_acceptance_complete": false,
+  "samples": [
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 5,
+      "actual_ms": 305.5227920413017,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample5",
+      "predicted_ms": 342.31,
+      "signed_difference_ms": 36.787207958698275,
+      "absolute_difference_ms": 36.787207958698275,
+      "relative_difference_percent": 12.04074095844386,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample5",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample5/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample5/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 342.11,
+          "compute_ms": 219.68
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 341.97,
+          "compute_ms": 217.27
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 342.31,
+          "compute_ms": 238.59000045776367
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 342.14,
+          "compute_ms": 219.48
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 6,
+      "actual_ms": 305.55615574121475,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample6",
+      "predicted_ms": 330.92,
+      "signed_difference_ms": 25.363844258785264,
+      "absolute_difference_ms": 25.363844258785264,
+      "relative_difference_percent": 8.300878179743403,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample6",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample6/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample6/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 330.72,
+          "compute_ms": 211.52
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 330.72,
+          "compute_ms": 212.95
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 330.77,
+          "compute_ms": 233.7599969482422
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 330.92,
+          "compute_ms": 217.63000366210937
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 7,
+      "actual_ms": 301.58182978630066,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample7",
+      "predicted_ms": 363.33,
+      "signed_difference_ms": 61.748170213699325,
+      "absolute_difference_ms": 61.748170213699325,
+      "relative_difference_percent": 20.474764762006306,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample7",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample7/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample7/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 363.16,
+          "compute_ms": 212.19
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 362.99,
+          "compute_ms": 210.75
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 363.28,
+          "compute_ms": 266.7800036621094
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 363.33,
+          "compute_ms": 223.19000549316405
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 8,
+      "actual_ms": 299.4519844651222,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample8",
+      "predicted_ms": 334.35,
+      "signed_difference_ms": 34.8980155348778,
+      "absolute_difference_ms": 34.8980155348778,
+      "relative_difference_percent": 11.653960349340228,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample8",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample8/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample8/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 334.02,
+          "compute_ms": 212.58
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 333.85,
+          "compute_ms": 212.41
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 334.12,
+          "compute_ms": 236.0500036621094
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 334.35,
+          "compute_ms": 223.2299951171875
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 9,
+      "actual_ms": 303.3640719950199,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample9",
+      "predicted_ms": 349.17,
+      "signed_difference_ms": 45.8059280049801,
+      "absolute_difference_ms": 45.8059280049801,
+      "relative_difference_percent": 15.099325277296535,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample9",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample9/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample9/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 348.96,
+          "compute_ms": 211.54000000000002
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 348.96,
+          "compute_ms": 212.89000000000001
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 349.08,
+          "compute_ms": 231.74000183105468
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 349.17,
+          "compute_ms": 248.77000244140626
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 10,
+      "actual_ms": 299.33351278305054,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample10",
+      "predicted_ms": 329.0,
+      "signed_difference_ms": 29.666487216949463,
+      "absolute_difference_ms": 29.666487216949463,
+      "relative_difference_percent": 9.910847248985112,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample10",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample10/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample10/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 328.82,
+          "compute_ms": 214.94
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 328.74,
+          "compute_ms": 215.21
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 328.94,
+          "compute_ms": 231.6700018310547
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 329.0,
+          "compute_ms": 212.6300018310547
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 11,
+      "actual_ms": 300.6172254681587,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample11",
+      "predicted_ms": 333.68,
+      "signed_difference_ms": 33.062774531841285,
+      "absolute_difference_ms": 33.062774531841285,
+      "relative_difference_percent": 10.998296747750166,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample11",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample11/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample11/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 333.52,
+          "compute_ms": 214.72
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 333.36,
+          "compute_ms": 209.44
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 333.49,
+          "compute_ms": 236.3699951171875
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 333.68,
+          "compute_ms": 221.73000549316407
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 12,
+      "actual_ms": 304.11336943507195,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample12",
+      "predicted_ms": 359.95,
+      "signed_difference_ms": 55.83663056492804,
+      "absolute_difference_ms": 55.83663056492804,
+      "relative_difference_percent": 18.36046559500211,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample12",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample12/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample12/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 359.86,
+          "compute_ms": 215.67000000000002
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 359.7,
+          "compute_ms": 211.02
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 359.86,
+          "compute_ms": 262.1299951171875
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 359.95,
+          "compute_ms": 217.19000366210938
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 13,
+      "actual_ms": 304.5772798359394,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample13",
+      "predicted_ms": 341.5,
+      "signed_difference_ms": 36.92272016406059,
+      "absolute_difference_ms": 36.92272016406059,
+      "relative_difference_percent": 12.122611438367635,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample13",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample13/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample13/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 341.32,
+          "compute_ms": 212.06
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 341.44,
+          "compute_ms": 215.26
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 341.49,
+          "compute_ms": 244.62000183105468
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 341.5,
+          "compute_ms": 212.82000183105467
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "ordinal": 14,
+      "actual_ms": 299.01034384965897,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample14",
+      "predicted_ms": 326.89,
+      "signed_difference_ms": 27.87965615034102,
+      "absolute_difference_ms": 27.87965615034102,
+      "relative_difference_percent": 9.323977154569201,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition0_sample14",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample14/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition0_sample14/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.72,
+          "compute_ms": 208.75
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.55,
+          "compute_ms": 219.88
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.67,
+          "compute_ms": 229.4099951171875
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.89,
+          "compute_ms": 213.61999694824217
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 5,
+      "actual_ms": 309.1206066310406,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample5",
+      "predicted_ms": 327.44,
+      "signed_difference_ms": 18.319393368959425,
+      "absolute_difference_ms": 18.319393368959425,
+      "relative_difference_percent": 5.9262931606578535,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample5",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample5/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample5/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 327.28,
+          "compute_ms": 217.75
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 327.21,
+          "compute_ms": 219.98
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 327.44,
+          "compute_ms": 220.98000091552734
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 327.33,
+          "compute_ms": 223.71000061035156
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 6,
+      "actual_ms": 307.2517029941082,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample6",
+      "predicted_ms": 314.96,
+      "signed_difference_ms": 7.7082970058917795,
+      "absolute_difference_ms": 7.7082970058917795,
+      "relative_difference_percent": 2.508789025667204,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample6",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample6/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample6/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.64,
+          "compute_ms": 219.67000000000002
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.96,
+          "compute_ms": 214.91
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.85,
+          "compute_ms": 212.91000183105467
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.84,
+          "compute_ms": 215.37000366210938
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 7,
+      "actual_ms": 305.4254949092865,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample7",
+      "predicted_ms": 325.8,
+      "signed_difference_ms": 20.374505090713512,
+      "absolute_difference_ms": 20.374505090713512,
+      "relative_difference_percent": 6.670859319312843,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample7",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample7/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample7/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 325.67,
+          "compute_ms": 212.74
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 325.39,
+          "compute_ms": 234.67000000000002
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 325.8,
+          "compute_ms": 216.17000366210937
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 325.56,
+          "compute_ms": 211.9999969482422
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 8,
+      "actual_ms": 304.4753856956959,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample8",
+      "predicted_ms": 315.02,
+      "signed_difference_ms": 10.544614304304105,
+      "absolute_difference_ms": 10.544614304304105,
+      "relative_difference_percent": 3.4632074708471796,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample8",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample8/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample8/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.97,
+          "compute_ms": 217.0
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.77,
+          "compute_ms": 213.62
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 315.02,
+          "compute_ms": 217.19000549316405
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 314.99,
+          "compute_ms": 217.36000366210936
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 9,
+      "actual_ms": 306.61769211292267,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample9",
+      "predicted_ms": 311.03,
+      "signed_difference_ms": 4.412307887077304,
+      "absolute_difference_ms": 4.412307887077304,
+      "relative_difference_percent": 1.4390258620341834,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample9",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample9/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample9/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.77,
+          "compute_ms": 213.60000000000002
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.64,
+          "compute_ms": 213.48
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 311.03,
+          "compute_ms": 214.18000183105468
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.83,
+          "compute_ms": 213.21000366210936
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 10,
+      "actual_ms": 303.2391332089901,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample10",
+      "predicted_ms": 317.09,
+      "signed_difference_ms": 13.850866791009878,
+      "absolute_difference_ms": 13.850866791009878,
+      "relative_difference_percent": 4.567638300649001,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample10",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample10/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample10/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 316.99,
+          "compute_ms": 219.59
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 316.76,
+          "compute_ms": 213.45000000000002
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 317.09,
+          "compute_ms": 217.84000366210938
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 316.96,
+          "compute_ms": 212.01999694824218
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 11,
+      "actual_ms": 304.43448200821877,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample11",
+      "predicted_ms": 310.42,
+      "signed_difference_ms": 5.985517991781251,
+      "absolute_difference_ms": 5.985517991781251,
+      "relative_difference_percent": 1.966110393375104,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample11",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample11/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample11/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.22,
+          "compute_ms": 213.6
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.15,
+          "compute_ms": 213.78
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.42,
+          "compute_ms": 213.2099951171875
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 310.31,
+          "compute_ms": 211.3400018310547
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 12,
+      "actual_ms": 304.6596087515354,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample12",
+      "predicted_ms": 324.9,
+      "signed_difference_ms": 20.24039124846456,
+      "absolute_difference_ms": 20.24039124846456,
+      "relative_difference_percent": 6.643608363907398,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample12",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample12/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample12/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 324.45,
+          "compute_ms": 224.94
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 324.32,
+          "compute_ms": 217.96
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 324.9,
+          "compute_ms": 225.06000549316406
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 324.54,
+          "compute_ms": 211.44999511718748
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 13,
+      "actual_ms": 303.9414957165718,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample13",
+      "predicted_ms": 327.31,
+      "signed_difference_ms": 23.368504283428194,
+      "absolute_difference_ms": 23.368504283428194,
+      "relative_difference_percent": 7.688487624348449,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample13",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample13/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample13/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.97,
+          "compute_ms": 213.63
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.82,
+          "compute_ms": 214.61
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 327.31,
+          "compute_ms": 230.22999389648436
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 326.98,
+          "compute_ms": 210.60000183105467
+        }
+      ]
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "ordinal": 14,
+      "actual_ms": 297.45348170399666,
+      "trace_directory": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample14",
+      "predicted_ms": 320.08,
+      "signed_difference_ms": 22.626518296003326,
+      "absolute_difference_ms": 22.626518296003326,
+      "relative_difference_percent": 7.606741789131094,
+      "command": [
+        "/data/ycfeng/envs/miles-agent-opd-cpu/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-output-shapes/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/inputs/event_on/repetition1_sample14",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--report",
+        "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample14/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "simulation_report": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/results/event_on/repetition1_sample14/simulation.json",
+      "ranks": [
+        {
+          "rank": 0,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 319.69,
+          "compute_ms": 207.78
+        },
+        {
+          "rank": 1,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 319.57,
+          "compute_ms": 209.54
+        },
+        {
+          "rank": 2,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 320.08,
+          "compute_ms": 224.71000427246094
+        },
+        {
+          "rank": 3,
+          "counts": {
+            "get_batch": 4,
+            "forward_step": 4,
+            "loss_func": 4,
+            "sub_comp": 8,
+            "backward_step": 4,
+            "finalize_model_grads": 1,
+            "optimizer_step": 1
+          },
+          "start_ms": 0,
+          "finish_ms": 319.8,
+          "compute_ms": 208.10000366210937
+        }
+      ]
+    }
+  ],
+  "diagnostic_completed": true,
+  "modes": {
+    "event_on": {
+      "predicted": {
+        "median_ms": 328.255,
+        "run_medians_ms": [
+          337.925,
+          318.585
+        ],
+        "run_ranges_ms": [
+          [
+            326.89,
+            363.33
+          ],
+          [
+            310.42,
+            327.44
+          ]
+        ]
+      },
+      "actual": {
+        "median_ms": 303.52022405713797,
+        "run_medians_ms": [
+          302.4729508906603,
+          304.56749722361565
+        ],
+        "run_ranges_ms": [
+          [
+            299.01034384965897,
+            305.55615574121475
+          ],
+          [
+            297.45348170399666,
+            309.1206066310406
+          ]
+        ]
+      },
+      "comparison": {
+        "predicted_ms": 328.255,
+        "actual_ms": 303.52022405713797,
+        "signed_difference_ms": 24.73477594286203,
+        "absolute_difference_ms": 24.73477594286203,
+        "relative_difference_percent": 8.149300765607528
+      },
+      "within_step_tolerance": true
+    }
+  },
+  "finished_at": "2026-11-14T05:13:05.220477+00:00"
+}

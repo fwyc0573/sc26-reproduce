@@ -1,0 +1,1246 @@
+{
+  "source_captures": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114k/captures.json",
+  "samples": [
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank0.txt",
+      "sha256": "79fcb796c5f1daabf3a416eb8610e14fdb458c2962e272fb0df6754cd2d7fae5"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank0.txt",
+      "sha256": "28a736fa1e51b7a68865721430dd51671c22df0b2a5795c5dc3b1bf3a440b940"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank0.txt",
+      "sha256": "1ae2287e5b055f12e8cc59b0ece0215fe01b50e10aacf93177fcc2e48f2ee5ff"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank0.txt",
+      "sha256": "9b9692e111a0ac40ab08957f18adbca5983ec88c2995ad4b5fa3a803385cf8f1"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank0.txt",
+      "sha256": "9252e908aeee4a24820ff2cd7f80fccc84e93694a280f7129f9984e8442b4cab"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank0.txt",
+      "sha256": "cf9a6274c8c55e7dbceca20b476dd43816b5dc9966cdc9961a736549036b64ad"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank0.txt",
+      "sha256": "c9152ac958d3678f8dededdaa8dc02d37e53b646913725e519b919f45816663f"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank0.txt",
+      "sha256": "0cd87984081b119db676da7455766ca59c8a15d291f46d0cac4fea9d2c6c4ff6"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank0.txt",
+      "sha256": "b073ff9e93803c10ac9214b13648be8dc97e0e6d6712f6dc145dab63f349ac1e"
+    },
+    {
+      "rank": 0,
+      "repetition": 0,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank0.txt",
+      "sha256": "db4d667bbc2ef179ead1267e89ce2dd212b006b4ac62ccfa514fa4a6db51bd65"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank1.txt",
+      "sha256": "c9b1587f6d72c5c31bc0d211b26cee7d7d580401a25bd60fb699b2d6ab0e9803"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank1.txt",
+      "sha256": "0eb4fd1781260480913da3b7880d408effe9a2756d1d784127dc9e314020a96a"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank1.txt",
+      "sha256": "4ff496069ebc909166a2b4c0b0fdbfcf0305a5c0d7ce622d9a3776b402e86ff8"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank1.txt",
+      "sha256": "6e007617b0db4347c15745318861df8a199516c92b89a953e4a1036da04b5950"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank1.txt",
+      "sha256": "2a92a3f21c5133d10685526c3f0562dba05c9ebe39c7fcee7d11d89ccfad836a"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank1.txt",
+      "sha256": "04a083f804686b32c67b1d034e8a9e5b78f5fe4eaa1fe2d578a35fa288ea3d7c"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank1.txt",
+      "sha256": "9a72378e3d08ed92f6bd5a30c3240f081930fb7213d914b88632e46f962341a8"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank1.txt",
+      "sha256": "8e7fdc1dd11f9510d92e325db2d2b2994a161bac965820fb50eae054f663a233"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank1.txt",
+      "sha256": "b5ce2bb97b24419b5a4ccc1fa24bcf83b02d29e874191eac2b4c72f575271a08"
+    },
+    {
+      "rank": 1,
+      "repetition": 0,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank1.txt",
+      "sha256": "69db8fe7ae29f02f10972a3f3063f498392b0184fdc998f90fda019c8fb17fd7"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "loss_func": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank2.txt",
+      "sha256": "af20d35d34d0fbc5f130e678664ad5b92a2e73b785c5dade4fd6c6b9458b3778"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "loss_func": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank2.txt",
+      "sha256": "c0d41023e53607eb3570ca2fba8d47b63c1580bcaef4c3685075aa9e7848b3df"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "loss_func": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank2.txt",
+      "sha256": "8408c9320c64796060be7a20f3c2b22199313f4eac59c731280f867b682df1b8"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "loss_func": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank2.txt",
+      "sha256": "d8782743e0715f4a824a0d1c1d85015c6b5f9167fd09587308ddfa3461bf2e95"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "loss_func": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank2.txt",
+      "sha256": "c0e483527a93f125df4409dafa8e5e04f17b9146eda6e3e8ea180a6e5edb605e"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "loss_func": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank2.txt",
+      "sha256": "5c3ade46a8561114834e290d3439bff93f3a74dffe413e76cefa7042511a263a"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "loss_func": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank2.txt",
+      "sha256": "048c1155ab16f6e663cc2240d91f4ba560f99a8792f2c20d2f92011510c0bbe6"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "loss_func": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank2.txt",
+      "sha256": "f2de3816afb100f59a7d4249808d7abf6da22619609eaa5455c208c73215a9f8"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "loss_func": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank2.txt",
+      "sha256": "85abcc9d3b70b717799b9c9726877d175d9d067544d1754582ba525867158989"
+    },
+    {
+      "rank": 2,
+      "repetition": 0,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "loss_func": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank2.txt",
+      "sha256": "261fdd411e63d7a1287f9ff47435c9d7dacb08306731e9ed9795b354fca2c07f"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "loss_func": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample5/rank3.txt",
+      "sha256": "1d63edac4a5c482b32c9e8d01aeecfcea9c256235dc510ef36e6dd2cb1af14f0"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "loss_func": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample6/rank3.txt",
+      "sha256": "c86805ba3b62c813cf32968329a23f067d750de4f24a4e644e09146715164510"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "loss_func": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample7/rank3.txt",
+      "sha256": "ce458fbdacf3a0a94ccee1aae736b9087211f264af2dbd3b147e5479c0cb6a14"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "loss_func": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample8/rank3.txt",
+      "sha256": "040e4a972e7822a91b5a1c39d7bb430ecec6ee79e630006ee4bf37fc513f3a11"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "loss_func": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample9/rank3.txt",
+      "sha256": "75e403876af973d3a5bd6fefaca84ae7fc8d0e88043b05e5fc75f8d23605e129"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "loss_func": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample10/rank3.txt",
+      "sha256": "352dd33f5cfdcee5fb32253dc4b45b9f00cf18d9d65b369efd6956b0e1757988"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "loss_func": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample11/rank3.txt",
+      "sha256": "57909485df974bf61d5fa5a0b1904e44507f27ef75f2bf3c55c7600451888322"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "loss_func": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample12/rank3.txt",
+      "sha256": "b2284ad6b9b1594c69f4d3882f96cbed94681e38cb09097e5e6b16afe69822f8"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "loss_func": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample13/rank3.txt",
+      "sha256": "552359b870c897b0f0f715688415bc7b4407d7e5e9374ec62d495bcc5665ab51"
+    },
+    {
+      "rank": 3,
+      "repetition": 0,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "loss_func": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition0_sample14/rank3.txt",
+      "sha256": "c5c22f562e69326863b56ab3cfc29749b0dd4ddc39d4cb7816d305458b122852"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank0.txt",
+      "sha256": "06bb0abd632e0af5495ed9db86204080c839fc5a809fa9760840ebbdd3122904"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank0.txt",
+      "sha256": "1818f5fe2bb7e1186cc36c8e2afff90f59467d7223c96f0ef08b7955a896d199"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank0.txt",
+      "sha256": "d3e80f4cbc1cab42d21178c0be322055b806044db47d59796cb2ca51036ad519"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank0.txt",
+      "sha256": "8294d37ad5233621c7e00d0b91dc1da8d06d3906661e91a9d4069ff4bb15bdaa"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank0.txt",
+      "sha256": "993fb41dd2e220836448975e97a816ce7e3be41dab59d7c6571ba3a2174bffb8"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank0.txt",
+      "sha256": "ad3997314ba5de04ce6556e61917f84e5b3540988257d7b5845373d417141eb3"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank0.txt",
+      "sha256": "27acc50836fcfed332c39cd2aa071183b678a108ed80a8188f1fa7b536f3db4f"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank0.txt",
+      "sha256": "d40409184f53e8bead0f465c697f8deb232a79c9bdf7449f51166501c4456b5b"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank0.txt",
+      "sha256": "c131bdc397a788402f72977fa594ddf1183faac34fbea18366711b06f8f69c9f"
+    },
+    {
+      "rank": 0,
+      "repetition": 1,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank0.txt",
+      "sha256": "66b76b08c9287bc3262e4fe3c1362e4fdebfe8da19213cccb0f0f4e2e45e9c7d"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank1.txt",
+      "sha256": "76e7b986ffb1b555521206e63402e7050b2a7dfdfff261302b4e881f9af1e444"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank1.txt",
+      "sha256": "abb33107a3059c527395c0f0c4cc8187b902f93703342b747c3ebb2f9e054ccc"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank1.txt",
+      "sha256": "c703c1d3a80e035a04f14a6a9339e3f4239e1bd29d21b37a83b789b75927a761"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank1.txt",
+      "sha256": "3ad7f2c1339dff3489a15f3d5c6537cdaa54260b9a9cbb3abff1e7de53461b8b"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank1.txt",
+      "sha256": "f2b3755c1f787867efc68ef315bdd42144c5c73837db70a7a44d38a9570e8f8c"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank1.txt",
+      "sha256": "a658b042773a7f4a61b34beff2369187f1bf0440ee430e7ff5b896fcab609134"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank1.txt",
+      "sha256": "3890563f040544fec1f3faf0d3df18b8fc85855eb6dfcc5fec0e376cad8cf8f2"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank1.txt",
+      "sha256": "ca37f0ca3cf83f6758ff5e77b14b8b302c758a8365eba2c07b99e40c0500a85c"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank1.txt",
+      "sha256": "52b2f302e6a3023840aa4a451a75edfdf5c6cc2508737c642fcdb772f971760e"
+    },
+    {
+      "rank": 1,
+      "repetition": 1,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank1.txt",
+      "sha256": "b485e33f5e47c7c72d69e0066572e91d42cb4cd234783727215dab4fc66e2b1d"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "loss_func": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank2.txt",
+      "sha256": "58054920dfa22c0dee8c6d25fb305c4896a7ceef6be9f171b82ca44fd7796611"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "loss_func": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank2.txt",
+      "sha256": "f5250f51bd8e68fd79d906f0942dc08a07e1be33e8102b832b3e3319371aa742"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "loss_func": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank2.txt",
+      "sha256": "d1bd9419b755a6d4d877d8003ef25b3f60211cbe196c3cd9eaaadafb3d0ab427"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "loss_func": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank2.txt",
+      "sha256": "b0cb7cfb50a719260944118a8e36988409393f19261f9b01de01d59381e8fdad"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "loss_func": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank2.txt",
+      "sha256": "885dd73ffb605054261092f07eb14a9e3c8784a1185334d434752181494249e4"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "loss_func": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank2.txt",
+      "sha256": "9d0bd60e1c70880fdc0eddab5fb7bfdf75787797d5fa9caf501c734ca6353e68"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "loss_func": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank2.txt",
+      "sha256": "d0556ae81f1baecb14cf2d9d4fc955dc1bba43f677bc61b066fba1d3bca7413d"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "loss_func": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank2.txt",
+      "sha256": "0e70bbbdc21561c26a3b3df9944f36b40d9550d2af73da2910c225a0788c6bc7"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "loss_func": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank2.txt",
+      "sha256": "a9010a21cfac06c7bb725679f95c03abf05c2fe44899e6ca148257e784f894de"
+    },
+    {
+      "rank": 2,
+      "repetition": 1,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "loss_func": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank2.txt",
+      "sha256": "1ae9e744635ee280fb8972d365525f19debf04f19930a529845f4d658ced1552"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 5,
+      "source_batch_offsets": {
+        "get_batch": 0,
+        "forward_step": 0,
+        "loss_func": 0,
+        "backward_step": 0,
+        "dp_allreduce": 0,
+        "ep_allreduce": 0,
+        "optimizer_step": 0
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample5/rank3.txt",
+      "sha256": "6dd463f60db6feedb6c741bb1825fef5eec3e828c2b39063c85e2a7866c9e382"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 6,
+      "source_batch_offsets": {
+        "get_batch": 4,
+        "forward_step": 4,
+        "loss_func": 4,
+        "backward_step": 4,
+        "dp_allreduce": 1,
+        "ep_allreduce": 1,
+        "optimizer_step": 1
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample6/rank3.txt",
+      "sha256": "16a8f93cb8d8497f92cd8ea1cbf4397bddd7aa688e53ed2e4f9e5b4315c0074b"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 7,
+      "source_batch_offsets": {
+        "get_batch": 8,
+        "forward_step": 8,
+        "loss_func": 8,
+        "backward_step": 8,
+        "dp_allreduce": 2,
+        "ep_allreduce": 2,
+        "optimizer_step": 2
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample7/rank3.txt",
+      "sha256": "e41bcbbca2c45b24bc132969dd8360a42abd3a3e4fe9c04c8c8e73a621f1acdc"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 8,
+      "source_batch_offsets": {
+        "get_batch": 12,
+        "forward_step": 12,
+        "loss_func": 12,
+        "backward_step": 12,
+        "dp_allreduce": 3,
+        "ep_allreduce": 3,
+        "optimizer_step": 3
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample8/rank3.txt",
+      "sha256": "fc3fb6a1396fa286f6ccdeadf57f131879c7f6337111dda46864a553268ed9c1"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 9,
+      "source_batch_offsets": {
+        "get_batch": 16,
+        "forward_step": 16,
+        "loss_func": 16,
+        "backward_step": 16,
+        "dp_allreduce": 4,
+        "ep_allreduce": 4,
+        "optimizer_step": 4
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample9/rank3.txt",
+      "sha256": "5e45b676de2ee6fa10b87c478d52dd4b65607b04d67effdbdf3da984800f7d41"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 10,
+      "source_batch_offsets": {
+        "get_batch": 20,
+        "forward_step": 20,
+        "loss_func": 20,
+        "backward_step": 20,
+        "dp_allreduce": 5,
+        "ep_allreduce": 5,
+        "optimizer_step": 5
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample10/rank3.txt",
+      "sha256": "1c7b0585cdc1e1f027a6267319f4d826df2747194bcf9631770b7c80a8f919f0"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 11,
+      "source_batch_offsets": {
+        "get_batch": 24,
+        "forward_step": 24,
+        "loss_func": 24,
+        "backward_step": 24,
+        "dp_allreduce": 6,
+        "ep_allreduce": 6,
+        "optimizer_step": 6
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample11/rank3.txt",
+      "sha256": "7e35b1325686a3ed5059ed14844c9d682135a600c3d1e849142ed96e1843f033"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 12,
+      "source_batch_offsets": {
+        "get_batch": 28,
+        "forward_step": 28,
+        "loss_func": 28,
+        "backward_step": 28,
+        "dp_allreduce": 7,
+        "ep_allreduce": 7,
+        "optimizer_step": 7
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample12/rank3.txt",
+      "sha256": "9f491e97f481d5209a2f8d7c615b4a004dfeb30fa1e4312226aacb02e0e47918"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 13,
+      "source_batch_offsets": {
+        "get_batch": 32,
+        "forward_step": 32,
+        "loss_func": 32,
+        "backward_step": 32,
+        "dp_allreduce": 8,
+        "ep_allreduce": 8,
+        "optimizer_step": 8
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample13/rank3.txt",
+      "sha256": "7e6c5ea4bd70634d51f5529e37a3ffa42edd7a46398bcf3379f040ed179ba51a"
+    },
+    {
+      "rank": 3,
+      "repetition": 1,
+      "ordinal": 14,
+      "source_batch_offsets": {
+        "get_batch": 36,
+        "forward_step": 36,
+        "loss_func": 36,
+        "backward_step": 36,
+        "dp_allreduce": 9,
+        "ep_allreduce": 9,
+        "optimizer_step": 9
+      },
+      "path": "/data/ycfeng/tmp/megatron-dense-event-simulation-1114l/inputs/event_on/repetition1_sample14/rank3.txt",
+      "sha256": "0ccb62850a91941ae4b4d6e64b12418a0e0444c957091d88145e70681a25b515"
+    }
+  ],
+  "unchanged_record_fields": 1360
+}
