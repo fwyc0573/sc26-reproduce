@@ -1,0 +1,35 @@
+{
+  "scope": "Existing table predictions before target-runtime measurements; no accuracy verdict.",
+  "predictions": [
+    {
+      "case": "dp_stage0",
+      "bytes": 6880362496,
+      "members": [
+        0,
+        1
+      ],
+      "predicted_ms": 42.23,
+      "table_kind": "intra_comm"
+    },
+    {
+      "case": "dp_stage1",
+      "bytes": 6863601664,
+      "members": [
+        2,
+        3
+      ],
+      "predicted_ms": 42.1,
+      "table_kind": "intra_comm"
+    },
+    {
+      "case": "embedding",
+      "bytes": 419430400,
+      "members": [
+        0,
+        2
+      ],
+      "predicted_ms": 2.7,
+      "table_kind": "intra_comm"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "scope": "Independent all-reduce profile verification only; no compute, overlap or migration acceptance.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "measurements": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_allreduce_measurements_1115jf.json",
+  "local_size": 4,
+  "relative_tolerance": 0.05,
+  "checks": [
+    {
+      "case": "dp_stage0",
+      "members": [
+        0,
+        1
+      ],
+      "data_size_bytes": 6880362496,
+      "predicted_ms": 42.23,
+      "actual_ms": 42.32321548461914,
+      "absolute_error_ms": 0.09321548461914375,
+      "relative_error_percent": 0.22024669806342947,
+      "table_kind": "intra_comm",
+      "per_repetition_actual_ms": [
+        42.47478485107422,
+        42.32321548461914,
+        42.26963233947754
+      ],
+      "passed": true
+    },
+    {
+      "case": "dp_stage1",
+      "members": [
+        2,
+        3
+      ],
+      "data_size_bytes": 6863601664,
+      "predicted_ms": 42.1,
+      "actual_ms": 42.01713562011719,
+      "absolute_error_ms": 0.08286437988281392,
+      "relative_error_percent": 0.1972156803643218,
+      "table_kind": "intra_comm",
+      "per_repetition_actual_ms": [
+        42.01713562011719,
+        41.99108695983887,
+        42.19550323486328
+      ],
+      "passed": true
+    },
+    {
+      "case": "embedding",
+      "members": [
+        0,
+        2
+      ],
+      "data_size_bytes": 419430400,
+      "predicted_ms": 2.7,
+      "actual_ms": 2.7205599546432495,
+      "absolute_error_ms": 0.020559954643249334,
+      "relative_error_percent": 0.7557251075521836,
+      "table_kind": "intra_comm",
+      "per_repetition_actual_ms": [
+        2.7347519397735596,
+        2.7205599546432495,
+        2.7200160026550293
+      ],
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_allreduce_measurements_1115jf.json": "a60aa3d68079f499aa662c3d5020f60f1b4439d81a06333af6a878ecdcd81db2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/validate_dense_allreduce_profile.py": "dd87d611dd495c72f1786a5f23f15eed8c9e938622fc09b98afdc29b89e6f7b8",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron-sim-engine/src/core/comm_sim/nccl_comm.py": "c029c41a1bc2f582b783b4b8bd4605dd1035f53c55c9b3a5ea2258440b7d7fbc"
+  }
+}

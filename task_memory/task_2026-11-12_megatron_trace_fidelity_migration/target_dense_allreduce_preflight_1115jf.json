@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "CPU exact input/runtime/CLI/AST/SDK/shell readiness; no GPU submission or numerical profile PASS.",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "python": "3.12.13",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "nccl": [
+    2,
+    28,
+    9
+  ],
+  "gpu": 2,
+  "cpu": 8,
+  "memory": "64000Mi",
+  "worker_replicas": 1,
+  "qualified_actual_payloads": [
+    6880362496,
+    6863601664,
+    419430400
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/measure_dense_allreduce.py": "ab580c56e567c7350c7e231cb3a0609a1275a71c8d7b9d0300d0ab81395e307f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_allreduce_cases_1115jf.json": "84a23e1e8404df8e27821e4579e46b4076124e5ab0b3cce0dadfe4b804cb78b2",
+    "/data/ycfeng/tmp/megatron-target-allreduce-worker-1115jf.py": "4658840f2d147a47cec1df344bd0cb5f6f5c13951ae90cc1567aec93cdc9e0e6",
+    "/data/ycfeng/tmp/megatron-target-allreduce-launch-1115jf.py": "ab7869a024cab7591b5e7d05135ea15d7d9649fd38c083bf4a9e53aa821b5f1a"
+  },
+  "qualification_sha256": "a03f4db6da88a5817c45a8d4e2c21cec0d7438298b7d2853e28f207f857b8dff"
+}

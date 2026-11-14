@@ -1,0 +1,241 @@
+{
+  "observed_at": "2026-11-14T23:48:26.547202+00:00",
+  "scope": "Authorized removal of superseded successful CPU toy outputs; original failed fixtures, source and reports retained.",
+  "active_source_hash_count": 2029,
+  "removed": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/initial_rank0.pt",
+      "bytes": 26911,
+      "sha256": "8e92770bc705d9740f7fd2b3be616cbc76fa4543d0f7d623c97fd80a2c1de701"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/initial_rank1.pt",
+      "bytes": 26911,
+      "sha256": "ea8eaa43bb4c942392f4880b900f75a5c66d2402b0455dd2944c503513c8c1e2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 1753,
+      "sha256": "d98df0fe890615c19220ea3c2e45dc550e30577da06ab0426c58df8612db0c15"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 1753,
+      "sha256": "cac68d3312369311f68ff32980cca6716d34aee249c4fb8c3b0994df1b1b7e58"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 1753,
+      "sha256": "964079c36d440297a90f55238600d3e66a85d0afba8497877a49cc2852cbe6e4"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 1753,
+      "sha256": "23a5a1e0b09cd69e6140cdbb155d86d741db91d7c6399810a04945e9d51ecc2f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 1753,
+      "sha256": "c46a479cc6610afef84be15c5e488a14d9c874c04b429128a783e0ab9f19fe86"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 1753,
+      "sha256": "839d5a34d3ccaa22cd94250feff9c6160d8e46dd6e57ce1f3995e14f235124c1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 1753,
+      "sha256": "ffa9d4c9805eb0d954525b1bab728b80b5f2c5261d78bf35af236aea9ae369be"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage0/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 1753,
+      "sha256": "b638272c2c6f67b305c1c1fe9907e1c0ef9f605e959968a59b3343ada933db6f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter0_mb0.pt",
+      "bytes": 1795,
+      "sha256": "1e566a5653d4dd2cfa70258afa909cca925fa1d2364040dd03202465c5fba5be"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter0_mb1.pt",
+      "bytes": 1795,
+      "sha256": "ac09d969930f2273ff30357cc32a3301b14f1c98d846de4abdef5b1136e4ab5c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter0_mb2.pt",
+      "bytes": 1795,
+      "sha256": "0a77e0b7eee4026b3ceafc4562f6bc33a69516d148cf40259f78b42f92b0436c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter0_mb3.pt",
+      "bytes": 1795,
+      "sha256": "23bb9980315a9389365c82e5f731500e36ce54241a76ceac040adff5fd18f97a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter1_mb0.pt",
+      "bytes": 1795,
+      "sha256": "c5798268c7bfd162e0556342c9a2a7d76d88006b012e5ee9c1ffdee128359dfb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter1_mb1.pt",
+      "bytes": 1795,
+      "sha256": "e551bf3417c44de77e1e185457572309719215e5ad17b90a706d18f81dc3cedd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter1_mb2.pt",
+      "bytes": 1795,
+      "sha256": "2e4b34f2c041fff803a607e180ff415b20fcb11e1fd7f6eb9b9c198016580471"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-dense-replay-cpu-1115ge/pipeline_stage1/activation_to_rank1_iter1_mb3.pt",
+      "bytes": 1795,
+      "sha256": "f9db3f94c2daf4fb08ff5f46fe763129a066f26bdcb66082c2344c36cfca4fc7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective0.pt",
+      "bytes": 1897,
+      "sha256": "024ceceb55be280d20ba141e3c609366b24865d5ee17dfd92f96c883ab3ef381"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective1.pt",
+      "bytes": 1897,
+      "sha256": "05cd655ee8b5bd0639f7e77718cf9749dbacfb3eafcaa140873d767cd88d218b"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective2.pt",
+      "bytes": 1897,
+      "sha256": "7d9606e63cc1d645a41a62553b43ed023b9c6f80b3184664259672997874ac80"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective3.pt",
+      "bytes": 1961,
+      "sha256": "b048a3320f72b6c993f4d38420d820b3b5c2eb3950828a1ae75fd3198e7a5ee6"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective4.pt",
+      "bytes": 1897,
+      "sha256": "1206e7e5208895ed61336ac12777158818101f6b364db688874e38bd9834a56c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective5.pt",
+      "bytes": 1897,
+      "sha256": "b834144eb4c04b0ee9812ceb434d155d731a3001d9269c1596bcf8e47380c70f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collective6.pt",
+      "bytes": 1897,
+      "sha256": "adf52ae40bc1a331a76300675f1b6c44e28ae508b2f26d858b4dc5a6e20abf78"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank2/step0/collectives.json",
+      "bytes": 5995,
+      "sha256": "a30411329cc0ad686c5cd3d62c6206089e3f690dfbf07f0af7b3e33d16cf4643"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective0.pt",
+      "bytes": 1897,
+      "sha256": "97cbba5536ffc635ba6efc0e5ee42ce6e2eb0e9fa749d52e23a202f880d9ac5f"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective1.pt",
+      "bytes": 1897,
+      "sha256": "08dfdd156a5b475540585ba98b03ca2cda24612758997657ba398bd66b18e1b3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective2.pt",
+      "bytes": 1897,
+      "sha256": "3beca7941c520bd218ab548d1bc795b4836e73c968bb6a525146706e658aff6d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective3.pt",
+      "bytes": 1961,
+      "sha256": "237b503ccaddb2ae50635d87c839450b7fdf91a273bea07218f0dbcd3683f243"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective4.pt",
+      "bytes": 1897,
+      "sha256": "0459724b3f33ef491507db20f1223978f5a5f4cec2435bb69de09f78cb1e6757"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective5.pt",
+      "bytes": 1897,
+      "sha256": "bdfb39b1c65cee61390171930450fc50cc2c1c975d825b4bb21f985e693a6db8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collective6.pt",
+      "bytes": 1897,
+      "sha256": "0b412ba54db2cc37a5b8869bc7c221bcea0d089688b0678e9219ba581ee58d4a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank3/step0/collectives.json",
+      "bytes": 5995,
+      "sha256": "d233fb6d3a0ee57ac74fdd37390aac410d9547206813c87b7e4a3df903b57da5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank1/step0/collective0.pt",
+      "bytes": 1897,
+      "sha256": "a73e9da7fa1d9539e4d966e8f20f38741cd47ae775432270fb085eabb0c71cd2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank1/step0/collective1.pt",
+      "bytes": 1961,
+      "sha256": "d515a6e09bda18dec1b562ad41679457d19388fc5a739c7ab7b8b3ad6a2dddcb"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank1/step0/collective2.pt",
+      "bytes": 1897,
+      "sha256": "a804014ea088dcca1dd70b542d43f8bfb4c0e61fd6af95ec777df9a1a458f1b2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank1/step0/collective3.pt",
+      "bytes": 1897,
+      "sha256": "89e00188b8d00ff9f03619a9c7ed47c661386e2db161c69a9ff94eeca2661021"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank1/step0/collectives.json",
+      "bytes": 3485,
+      "sha256": "b010b1bcf0908238cabc0ab4226e68815dd338ba5e75a4acb072a3d0d10e1176"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank0/step0/collective0.pt",
+      "bytes": 1897,
+      "sha256": "933d4cf019cd92083a3f6e2902d72d28e8ba01d2d33519fb379b091161ca17a2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank0/step0/collective1.pt",
+      "bytes": 1961,
+      "sha256": "d088d9c0a862b1a12590f1a2d16762325a2321f3bf0d5979652635b57379e9c3"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank0/step0/collective2.pt",
+      "bytes": 1897,
+      "sha256": "efd5b1d81cb8b8e2d706f51f7ea2ef0715743b21e09928d37f5b4dc62f4cd870"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank0/step0/collective3.pt",
+      "bytes": 1897,
+      "sha256": "87663349fbb228dd32129655078a3e10faa729a4716ebadbd6ef8d54fd28c414"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-reduction-groups-green-1115ft/operands/rank0/step0/collectives.json",
+      "bytes": 3485,
+      "sha256": "c2bc7fb2c71e49e1fe32eb05ed1a0f7d78b81bd4428f1f6247d02b6fb1b3bdef"
+    }
+  ],
+  "retained_reports": [
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_replay_cpu_1115ge.json",
+      "sha256": "86dbcf0c8806404682c2748e840c52fc43522cc936838c41fbec006e8b71fa3e"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_reduction_groups_green_1115ft.json",
+      "sha256": "ec1191264d954513141f8ce084f50654e94f15c86713ecaac33f766cbf58efaa"
+    }
+  ],
+  "removed_files": 44,
+  "removed_bytes": 143156,
+  "active_hashes_unchanged": true,
+  "local_free_bytes": 231729512448
+}

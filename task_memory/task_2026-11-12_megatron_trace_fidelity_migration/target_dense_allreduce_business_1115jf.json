@@ -1,0 +1,30 @@
+{
+  "execution_completed": true,
+  "returncode": 0,
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/measure_dense_allreduce.py",
+    "--cases",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_allreduce_cases_1115jf.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_allreduce_1115jf",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10",
+    "--repetitions",
+    "3"
+  ],
+  "scope": "Target-runtime independent two-rank large FP16 SUM measurements; not model/compute/overlap acceptance.",
+  "measurements_sha256": "a60aa3d68079f499aa662c3d5020f60f1b4439d81a06333af6a878ecdcd81db2",
+  "profile_table": {
+    "allreduce|DP|2|6880362496": 42.32321548461914,
+    "allreduce|DP|2|6863601664": 42.01713562011719,
+    "allreduce|EP|2|419430400": 2.7205599546432495
+  }
+}

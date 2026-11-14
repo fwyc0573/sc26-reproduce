@@ -1,0 +1,80 @@
+{
+  "group_size": 2,
+  "cases": [
+    {
+      "name": "dp_stage0",
+      "domain_dim": "DP",
+      "tensor_shape": [
+        3440181248
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 6880362496,
+      "native_members": [
+        0,
+        1
+      ],
+      "source_rank": 0,
+      "source_operation": "dp_allreduce",
+      "native_reduction_step": 0,
+      "native_reduction_ordinal": 0
+    },
+    {
+      "name": "dp_stage1",
+      "domain_dim": "DP",
+      "tensor_shape": [
+        3431800832
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 6863601664,
+      "native_members": [
+        2,
+        3
+      ],
+      "source_rank": 2,
+      "source_operation": "dp_allreduce",
+      "native_reduction_step": 0,
+      "native_reduction_ordinal": 12
+    },
+    {
+      "name": "embedding",
+      "domain_dim": "EP",
+      "tensor_shape": [
+        51200,
+        4096
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 419430400,
+      "native_members": [
+        0,
+        2
+      ],
+      "source_rank": 0,
+      "source_operation": "ep_allreduce",
+      "native_reduction_step": 0,
+      "native_reduction_ordinal": 1
+    }
+  ],
+  "scope": "Observed target Dense large two-member FP16 SUM payloads; independent NCCL timing only.",
+  "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_1115fo.json",
+  "qualification_sha256": "a03f4db6da88a5817c45a8d4e2c21cec0d7438298b7d2853e28f207f857b8dff",
+  "target_runtime": {
+    "python": "3.12.13",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "nccl": [
+      2,
+      28,
+      9
+    ]
+  },
+  "old_profile_runtime": {
+    "python": "3.9.18",
+    "torch": "2.1.2",
+    "cuda": "12.1",
+    "nccl": [
+      2,
+      18,
+      6
+    ]
+  }
+}

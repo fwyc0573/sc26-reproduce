@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "scope": "Measured target direct two-member SUM profile applicability only; no coalesced arrival/full-step/compute/overlap acceptance.",
+  "name": "exp-1115-073822-761782",
+  "creator": "i-fengyicheng",
+  "phase": "Succeeded",
+  "owner_session": 3457,
+  "owner_exit_code": 0,
+  "source_hash_count": 4,
+  "source_hashes_unchanged": true,
+  "freeze_released": true,
+  "canonical": {
+    "passed": true,
+    "canonical_sha256": {
+      "measurements": "a60aa3d68079f499aa662c3d5020f60f1b4439d81a06333af6a878ecdcd81db2",
+      "business": "98865e39c04f57be35c13481a32a07414a66afbaea6c3f34c9ecba92c7f38e92"
+    }
+  },
+  "total_rank_samples": 270,
+  "measured_rank_samples": 180,
+  "cases": [
+    {
+      "case": "dp_stage0",
+      "members": [
+        0,
+        1
+      ],
+      "data_size_bytes": 6880362496,
+      "predicted_ms": 42.23,
+      "actual_ms": 42.32321548461914,
+      "absolute_error_ms": 0.09321548461914375,
+      "relative_error_percent": 0.22024669806342947,
+      "table_kind": "intra_comm",
+      "per_repetition_actual_ms": [
+        42.47478485107422,
+        42.32321548461914,
+        42.26963233947754
+      ],
+      "passed": true
+    },
+    {
+      "case": "dp_stage1",
+      "members": [
+        2,
+        3
+      ],
+      "data_size_bytes": 6863601664,
+      "predicted_ms": 42.1,
+      "actual_ms": 42.01713562011719,
+      "absolute_error_ms": 0.08286437988281392,
+      "relative_error_percent": 0.1972156803643218,
+      "table_kind": "intra_comm",
+      "per_repetition_actual_ms": [
+        42.01713562011719,
+        41.99108695983887,
+        42.19550323486328
+      ],
+      "passed": true
+    },
+    {
+      "case": "embedding",
+      "members": [
+        0,
+        2
+      ],
+      "data_size_bytes": 419430400,
+      "predicted_ms": 2.7,
+      "actual_ms": 2.7205599546432495,
+      "absolute_error_ms": 0.020559954643249334,
+      "relative_error_percent": 0.7557251075521836,
+      "table_kind": "intra_comm",
+      "per_repetition_actual_ms": [
+        2.7347519397735596,
+        2.7205599546432495,
+        2.7200160026550293
+      ],
+      "passed": true
+    }
+  ],
+  "nccl": [
+    2,
+    28,
+    9
+  ],
+  "torch": "2.11.0+cu130",
+  "remaining_live_owners": [
+    4294,
+    57413
+  ],
+  "remaining_live_gpus": 2
+}

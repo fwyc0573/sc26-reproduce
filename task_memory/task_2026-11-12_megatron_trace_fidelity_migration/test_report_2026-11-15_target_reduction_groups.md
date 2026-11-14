@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Removed superseded successful GE/FT CPU fixtures after full native input qualification; original failures and reports retained. |
 | 2026-11-15 | Recorded native GPU metadata, actual Gloo4 red/green, retained-input verification and refreshed zero-GPU preflight. |
 
 Target: `core_v0.20.0` / `685fb8bd970185e9ac3283fe32a5d6667bf4b268`. CPU interpreter: `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, Python 3.12.13 / Torch 2.11.0+cu130. Runtime wrapper sets `TMPDIR=/data/ycfeng/tmp/megatron-target-min-runtime-1115fp` and the qualified CUDA library paths; bytecode writes disabled. Original native GPU diagnostic runs separately on four H800 and does not establish a timing result.
@@ -46,3 +47,5 @@ Owner 17044 exited 0. Actual SDK payload has one replica, zero GPU, eight CPU, 3
 ## Limits
 
 No complete GPU initialization/operand/state, target fake, CUDA arithmetic, instrumentation bias or formal timing PASS is claimed. Relative timing error is not applicable to these identity checks. Original Dense forward 7.121255760% and default step 15.589188276% failures remain open.
+
+Cleanup1115jn retains this report and original failed CPU fixtures. Superseded successful GE/FT generated tensors and manifests were removed after complete actual native qualification. Exact paths, sizes and retained report hashes are in successful_cpu_fixture_cleanup_1115jn.json.

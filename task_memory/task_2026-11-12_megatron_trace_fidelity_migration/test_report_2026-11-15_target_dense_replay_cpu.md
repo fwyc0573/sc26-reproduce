@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Removed superseded successful GE/FT CPU fixtures after full native input qualification; original failures and reports retained. |
 | 2026-11-15 | Qualified original checkpoint/native restore APIs, target F/B receive-object preservation and invalid-boundary refusal. |
 
 `target_dense_replay.py` restores model, optimizer and scheduler with native APIs and fills the existing target pipeline receive tensor in place. The schedule retains that same object for backward; swapping a wrapped forward argument would leave the surrounding queue with a different leaf. RNG restoration is separate and must occur immediately before step zero, after setup/dataloader work. Existing old-version replay does not cover the target's checkpoint/native ChainedOptimizer interfaces and forward return structure.
@@ -33,4 +34,6 @@ Corrected owner27398exit0 passes both pipeline stages. Final owner64421exit0 inc
 
 The CPU probe uses actual target schedule and native ChainedOptimizer/FP32 checkpoint APIs. Native FP32 CUDA scale allocation and CUDA RNG are CPU fixtures; inner arithmetic updates use Torch Adam. It does not qualify the actual target FP16/FusedAdam restore, CUDA RNG, CUDA arithmetic, distributed reductions, complete target fake/state or timing. Pipeline replay copies remain diagnostic work; formal timing must use existing replay exclusion. Complete native inputs and collective replay remain prerequisites before GPU fake execution.
 
-Final source hashes and every result/refusal are in `target_dense_replay_cpu_1115ge.json`. Earlier green tiny temporary tensors were superseded and removed under existing cleanup authorization; red evidence and current green operands remain. No live source was edited: all2185 unique Dense/native frozen source identities matched before and after cleanup.
+Final source hashes and every result/refusal are in `target_dense_replay_cpu_1115ge.json`. Earlier green tiny temporary tensors were superseded and removed under existing cleanup authorization; red evidence and final green report remain; superseded GE operands were removed in cleanup1115jn after full native input qualification. No live source was edited: all2185 unique Dense/native frozen source identities matched before and after cleanup.
+
+Cleanup1115jn retains this report and original failed CPU fixtures. Superseded successful GE/FT generated tensors and manifests were removed after complete actual native qualification. Exact paths, sizes and retained report hashes are in successful_cpu_fixture_cleanup_1115jn.json.

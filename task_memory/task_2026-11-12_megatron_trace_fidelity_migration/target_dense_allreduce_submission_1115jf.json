@@ -1,0 +1,104 @@
+{
+  "created_at": "2026-11-14T23:38:22.760532+00:00",
+  "gpu": 2,
+  "cpu_per_worker": 8,
+  "mem_gb_per_worker": 64,
+  "workers": 1,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "command": [
+    "/bin/bash",
+    "-c",
+    "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_dense_allreduce_1115jf\nexport TMPDIR=/workspace/tmp/target_dense_allreduce_1115jf\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_dense_allreduce_1115jf/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_dense_allreduce_1115jf/inductor\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/megatron-target-allreduce-worker-1115jf.py"
+  ],
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "aggregate_committed_gpus_including_this": 4,
+  "freeze_released": true,
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-allreduce-launch-1115jf.py": "ab7869a024cab7591b5e7d05135ea15d7d9649fd38c083bf4a9e53aa821b5f1a",
+    "/data/ycfeng/tmp/megatron-target-allreduce-worker-1115jf.py": "4658840f2d147a47cec1df344bd0cb5f6f5c13951ae90cc1567aec93cdc9e0e6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_allreduce_cases_1115jf.json": "84a23e1e8404df8e27821e4579e46b4076124e5ab0b3cce0dadfe4b804cb78b2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/measure_dense_allreduce.py": "ab580c56e567c7350c7e231cb3a0609a1275a71c8d7b9d0300d0ab81395e307f"
+  },
+  "scope": "Only target-runtime independent two-member SUM timings at qualified actual payload sizes; no model/compute/overlap PASS.",
+  "name": "exp-1115-073822-761782",
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1115-073822-761782-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T23:38:36Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T23:39:07Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T23:39:07Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T23:38:28Z"
+            }
+          ],
+          "hostIP": "10.191.1.46",
+          "podIP": "10.191.1.46",
+          "podIPs": [
+            {
+              "ip": "10.191.1.46"
+            }
+          ],
+          "startTime": "2026-11-14T23:38:36Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T23:38:52Z",
+                  "finishedAt": "2026-11-14T23:39:06Z",
+                  "containerID": "containerd://02dec78b5d3ea7dd11fc9880cc13438ffdd8b4a68ec7a20861130d48f9e96778"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://02dec78b5d3ea7dd11fc9880cc13438ffdd8b4a68ec7a20861130d48f9e96778",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0457.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-14T23:39:08Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_session": 3457,
+  "owner_exit_code": 0,
+  "owner_exit_evidence": "Unified exec owner consumed normal Succeeded terminal with no traceback; independent process inspection finds no launcher.",
+  "freeze_release_time": "2026-11-14T23:40:41.293398+00:00",
+  "independent_platform_evidence": "target_dense_allreduce_platform_1115jg.json",
+  "independent_canonical_evidence": "target_dense_allreduce_verified_1115jj.json"
+}
