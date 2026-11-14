@@ -1,0 +1,41 @@
+{
+  "scope": "Exact new native operands under the previously verified fixed schedule; no tree selection, copied outputs, GPU state or timing acceptance.",
+  "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/expert_replicas/repetition0/collectives/expert_replicas",
+  "ready_sha256": "66103021ea0c3dfc8b70223ee16acbe5909de60362cb6a1149f1fb52b0942c7a",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024
+  },
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cycle": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cycle": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

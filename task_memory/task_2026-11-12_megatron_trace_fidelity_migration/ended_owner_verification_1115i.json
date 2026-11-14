@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-11-14T16:26:09.152777+00:00",
+  "scope": "Independent full-window arithmetic counts, derivation/readiness identity and terminal/source checks; no physical NCCL, current GPU-state or timing acceptance.",
+  "reduction_payloads": 480,
+  "rank_steps": 120,
+  "held_out_payloads": 448,
+  "pipeline_tensors": 960,
+  "expert_boundaries": 5760,
+  "selected_evidence": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_window0_reductions_ready_1115i.json": "66103021ea0c3dfc8b70223ee16acbe5909de60362cb6a1149f1fb52b0942c7a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_window0_qualified_ring_1115i.json": "26043ea9f4d37a778995a1461de4569ec1b18113c3f984f88186e36c8a07630a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_window0_second_group_diagnosis_1115i.json": "34bdd66b961e5c4c501ff3c74eec22ab93ffc852fdb89bbe970a53ff53756c04"
+  },
+  "owners": [
+    {
+      "owner_session": 21287,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_window_ready_submission_1115c.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_window_ready_1115c.json",
+      "business_sha256": "83bf13a99988b09934bc02ee777dcec112c7284b9006d091b19358a5134df548",
+      "source_hash_count": 12,
+      "hash_mismatches": [],
+      "source_freeze_released": true,
+      "job": {
+        "name": "exp-1115-000512-831283",
+        "uid": "cf49a879-71bd-40ef-8076-6b7f64b03575",
+        "creator": "i-fengyicheng",
+        "phase": "Succeeded",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1115-000512-831283-cfcd2084",
+            "phase": "Succeeded",
+            "node": "gpu-h800-0587.host.platform.shaipower.com",
+            "containers": [
+              {
+                "exit_code": 0,
+                "reason": "Completed",
+                "finished_at": "2026-11-14T16:25:07Z",
+                "restart_count": 0,
+                "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
