@@ -19,6 +19,7 @@ _P2P_OPS = {
 
 _GROUP_KIND_TO_DOMAIN = {
     "tp": "TP",
+    "mp": "MP",
     "dp": "DP",
     "exp_dp": "DP",
     "ep": "EP",
@@ -54,7 +55,7 @@ def infer_collective_kind(op_name: str) -> str:
 def infer_domain_dims(group_kind: Optional[str], op_name: str) -> Tuple[str, ...]:
     """Infer domain dims for topology-aware backends.
 
-    Domain dims must align with collective-sim schema: TP/CP/DP/EP.
+    MP is a profile-table domain; topology backends expand it into TP and PP.
     """
 
     normalized_group = (group_kind or "").lower().strip()

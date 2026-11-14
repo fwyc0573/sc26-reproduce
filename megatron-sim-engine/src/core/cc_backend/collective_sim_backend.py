@@ -383,6 +383,18 @@ class CollectiveSimCCBackend(CCBackend):
                     "communication.backend_options.collective-sim.pp_domain_dim."
                 )
             domain_dims = (self.pp_domain_dim,)
+        elif str(request.group_kind or "").strip().lower() == "mp":
+            if request.mpu_info is None:
+                raise ValueError("Optimizer MP domain mapping requires request.mpu_info")
+            dims = []
+            if request.mpu_info.tp_size > 1:
+                dims.append("TP")
+            if request.mpu_info.pp_size > 1:
+                if self.pp_domain_dim is None:
+                    raise ValueError("Optimizer MP pipeline domain requires collective-sim.pp_domain_dim")
+                if self.pp_domain_dim not in dims:
+                    dims.append(self.pp_domain_dim)
+            domain_dims = tuple(dims)
         else:
             domain_dims = infer_domain_dims(request.group_kind, request.op_name)
 
@@ -536,6 +548,8 @@ class CollectiveSimCCBackend(CCBackend):
         group_kind: str,
     ) -> Tuple[Tuple[int, ...], ...]:
         kind = str(group_kind or "").strip().lower()
+        if kind == "mp":
+            return self._normalize_group_list(getattr(mpu_info, "mp_groups", None))
         if kind == "tp":
             return self._normalize_group_list(getattr(mpu_info, "tp_groups", None))
         if kind == "dp":

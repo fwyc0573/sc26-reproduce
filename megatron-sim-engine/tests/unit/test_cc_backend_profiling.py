@@ -53,3 +53,13 @@ def test_profiling_backend_missing_record_fails_fast() -> None:
 
     with pytest.raises(KeyError, match="No profiling record"):
         backend.predict(request)
+
+
+def test_profiling_optimizer_mp_scalar_uses_its_own_profile_record() -> None:
+    config = create_h800_sxm_ib_config()
+    config.communication.backend_options['profiling'] = {
+        'table': {'allreduce|MP|2|4': 0.015, 'allreduce|TP|2|4': 0.025}}
+    backend = create_cc_backend('profiling', config)
+    request = CommunicationPredictionRequest.from_raw(
+        comm_group=[0, 2], op_name='mp_allreduce', data_size_bytes=4, group_kind='mp')
+    assert backend.predict(request) == pytest.approx(0.015)

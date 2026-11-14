@@ -3,6 +3,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-14 | Checked the completed MP scalar CPU milestone and the next formal measurement route. |
+| 2026-11-14 | Checked38backendadapterPASS, retained optional-asset limits and active native resource/source ownership. |
 
 ## 1. 规划完成情况
 
@@ -12,7 +13,7 @@
 | --- | --- | --- |
 | P1 | PASS | baseline 和隔离 worktrees 已保留。 |
 | P2 | PASS | 固定 target、B/A、5/10/3、阈值与资源已记录。 |
-| P3 | TODO | native/fake coarse 对照已完成但失败；MP 实测尚待执行。 |
+| P3 | TODO | native/fake coarse 对照已完成但失败；MP native4GPU1114bm已提交，实际计时未完成。 |
 | P4 | TODO | Qwen 全8rank deterministic state exact；MP 修复公司CPU89PASS，实际计时待测。 |
 | P5a | PASS | pinned target 兼容性/runtime 资格保留。 |
 | P5b | TODO | 必要旧版验证后实际迁移。 |
@@ -23,7 +24,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 26e6549 至1114bl终态消费｜**当前前沿：** P3/P4。
+**检测窗口：** 26e6549 至1114bs backend资格｜**当前前沿：** P3/P4。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -49,11 +50,11 @@
 
 **接下去的路线：**
 1. P3/P4：提交已验证修复，执行匹配Dense native/fake 3×5/10 → 完成标志：全部样本、MP数量/payload/group/order与strict replay有直接证据。
-2. 并行P3/P4：只补足实际需要的MP backend路径 → 完成标志：participants和现有placement保留，affected checks通过。
+2. P3/P4：MP profiling/global placement38项已通过，保留5项assets不可用限制 → 完成标志：后续实际simulator资格不借用mock timing。
 3. 剩余Dense backward/default/Qwen/formal/overlap → pinned-target迁移/P6B → A → final skill/archive/分支合并。
 
 ## 4. 最值得关注的 3 点
 
 1. MP scalar记录和arrival waits通过CPU，尚未证明Dense backward误差因果。
-2. 375-file reader已独立释放；可继续源码改动。原生/fake计时依次执行，资源上限保留。
+2. 375-file CPU reader已释放；native345-file core/capture reader现保持冻结。native/fake计时依次执行，资源上限保留。
 3. migration、formal、overlap与B/A仍未完成，CPU/state结果不能替代。

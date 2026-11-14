@@ -6,6 +6,8 @@ import pathlib
 import sys
 from pathlib import Path
 
+import pytest
+
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -48,6 +50,7 @@ def _mocked_backend(monkeypatch):
         {
             "placement_mode": "global",
             "strict_mpu_alignment": True,
+            "p2p_profile_dir": None,
         }
     )
     return CollectiveSimCCBackend(config), captured
@@ -178,3 +181,58 @@ def test_collective_sim_global_mode_keeps_exact_pp_pair_for_p2p(monkeypatch) -> 
     assert duration == 5.0
     assert captured["scenario"]["collective"]["kind"] == "p2p"
     assert captured["scenario"]["collective"]["participant_ranks"] == list(pp_pair)
+
+
+def test_optimizer_mp_scalar_preserves_tp_and_pipeline_participants(monkeypatch) -> None:
+    backend, captured = _mocked_backend(monkeypatch)
+    manager = ParallelGroupManager(local_size=4, world_size=8, pp_size=2,
+                                   tp_size=2, exp_size=1)
+    mpu_info = manager.get_mpu_info()
+    participants = tuple(mpu_info.mp_groups[0])
+    assert participants == (0, 1, 4, 5)
+    request = CommunicationPredictionRequest.from_raw(
+        comm_group=participants, op_name='mp_allreduce', data_size_bytes=4,
+        group_kind='mp', mpu_info=mpu_info)
+    assert backend.predict(request) == 5.0
+    scenario = captured['scenario']
+    assert scenario['collective']['domain_dims'] == ['TP', 'DP']
+    assert scenario['collective']['participant_ranks'] == list(participants)
+    assert scenario['parallelism'] == {'tp': 2, 'cp': 1, 'dp': 4, 'ep': 1}
+
+
+def test_optimizer_mp_scalar_tp_one_retains_pipeline_domain(monkeypatch) -> None:
+    backend, captured = _mocked_backend(monkeypatch)
+    manager = ParallelGroupManager(local_size=4, world_size=4, pp_size=2,
+                                   tp_size=1, exp_size=1)
+    mpu_info = manager.get_mpu_info()
+    participants = tuple(mpu_info.mp_groups[0])
+    assert participants == (0, 2)
+    request = CommunicationPredictionRequest.from_raw(
+        comm_group=participants, op_name='mp_allreduce', data_size_bytes=4,
+        group_kind='mp', mpu_info=mpu_info)
+    assert backend.predict(request) == 5.0
+    assert captured['scenario']['collective']['domain_dims'] == ['DP']
+    assert captured['scenario']['collective']['participant_ranks'] == [0, 2]
+
+
+def test_optimizer_mp_scalar_rejects_wrong_global_participants(monkeypatch) -> None:
+    backend, _ = _mocked_backend(monkeypatch)
+    mpu_info = ParallelGroupManager(local_size=4, world_size=8, pp_size=2,
+                                   tp_size=2, exp_size=1).get_mpu_info()
+    request = CommunicationPredictionRequest.from_raw(
+        comm_group=[0, 2, 4, 6], op_name='mp_allreduce', data_size_bytes=4,
+        group_kind='mp', mpu_info=mpu_info)
+    with pytest.raises(ValueError, match='group partition'):
+        backend.predict(request)
+
+
+def test_optimizer_mp_scalar_requires_existing_pipeline_mapping(monkeypatch) -> None:
+    backend, _ = _mocked_backend(monkeypatch)
+    backend.pp_domain_dim = None
+    mpu_info = ParallelGroupManager(local_size=4, world_size=4, pp_size=2,
+                                   tp_size=1, exp_size=1).get_mpu_info()
+    request = CommunicationPredictionRequest.from_raw(
+        comm_group=[0, 2], op_name='mp_allreduce', data_size_bytes=4,
+        group_kind='mp', mpu_info=mpu_info)
+    with pytest.raises(ValueError, match='pp_domain_dim'):
+        backend.predict(request)
