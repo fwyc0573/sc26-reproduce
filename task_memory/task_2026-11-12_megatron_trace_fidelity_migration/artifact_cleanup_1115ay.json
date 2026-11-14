@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-11-14T18:05:48.156036+00:00",
+  "scope": "User-authorized redundant local full-report cleanup after all consumers and independent cloud/source/container verification.",
+  "deleted": [
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_window0_fake_1115h.json",
+      "bytes": 47491723,
+      "sha256": "239067ea5110ed0480a634d590098c0c2e6a35a4ecdc18f2553aeaee37f807d2",
+      "canonical_cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/expert_receive_probe.json"
+    }
+  ],
+  "deleted_bytes": 47491723,
+  "required_inputs_runtime_and_target_preserved": true,
+  "gpu_consumer_ended": true,
+  "identity_evidence": "qwen_tp2_full_identity_1115au.json",
+  "terminal_evidence": "ended_owner_verification_1115au.json",
+  "filesystem_free_before": 243618107392,
+  "filesystem_free_after": 243665600512
+}

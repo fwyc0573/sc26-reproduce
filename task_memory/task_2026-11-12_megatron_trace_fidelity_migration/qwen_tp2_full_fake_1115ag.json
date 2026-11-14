@@ -1,0 +1,1824 @@
+{
+  "scope": "Three complete TP2/PP2/EP2 windows with exact work and optimizer state; formal timing remains separate.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "windows": [
+    {
+      "repetition": 0,
+      "native_work_sha256": "9e68dc4871b14260b0d0c6d6f52cbd555dca2553b2e24ae583c0e4fde3714c64",
+      "returncode": 0,
+      "full_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_window0_fake_1115h.json",
+      "full_report_sha256": "239067ea5110ed0480a634d590098c0c2e6a35a4ecdc18f2553aeaee37f807d2",
+      "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-b902f197-2ccd-701a-4f1a-d581be75529d)\nGPU 1: NVIDIA H800 (UUID: GPU-a48cb960-0402-a650-0a49-49208438c615)\nGPU 2: NVIDIA H800 (UUID: GPU-603bdf0d-2490-e511-d8a6-2d971ece0b17)\nGPU 3: NVIDIA H800 (UUID: GPU-e1a2a9a6-9444-47b1-8b07-acbf25f06cc4)\nGPU 4: NVIDIA H800 (UUID: GPU-5e74348c-17b5-acd3-5a4e-c58dfdae6055)\nGPU 5: NVIDIA H800 (UUID: GPU-84cded78-b702-2c6c-2f82-c0a2e2b599f5)\nGPU 6: NVIDIA H800 (UUID: GPU-417c2980-3396-120e-d41d-3da1f9c7ef59)\nGPU 7: NVIDIA H800 (UUID: GPU-d6f3bd0d-5818-801a-cd3a-34989ed656f9)\n",
+      "ranks": [
+        {
+          "rank": 0,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank0/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank0/expert_receive_replay.json"
+        },
+        {
+          "rank": 1,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank1/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank1/expert_receive_replay.json"
+        },
+        {
+          "rank": 2,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank2/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank2/expert_receive_replay.json"
+        },
+        {
+          "rank": 3,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank3/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank3/expert_receive_replay.json"
+        },
+        {
+          "rank": 4,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank4/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank4/expert_receive_replay.json"
+        },
+        {
+          "rank": 5,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank5/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank5/expert_receive_replay.json"
+        },
+        {
+          "rank": 6,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank6/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank6/expert_receive_replay.json"
+        },
+        {
+          "rank": 7,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank7/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/tensor_parallel_rank7/expert_receive_replay.json"
+        }
+      ],
+      "execution_completed": true,
+      "exact_state": true,
+      "passed": true
+    },
+    {
+      "repetition": 1,
+      "native_work_sha256": "09cdb8e2ab0bc654f87ba89c5728ab53f79ea00c33ed88aec8dd473c1c587ea0",
+      "returncode": 0,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/full_probe.json",
+      "full_report_sha256": "31822c98bbfeb164ae9064df3a49a882256fc21d3cc7eaabd5f3fb93bc72cb01",
+      "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-b902f197-2ccd-701a-4f1a-d581be75529d)\nGPU 1: NVIDIA H800 (UUID: GPU-a48cb960-0402-a650-0a49-49208438c615)\nGPU 2: NVIDIA H800 (UUID: GPU-603bdf0d-2490-e511-d8a6-2d971ece0b17)\nGPU 3: NVIDIA H800 (UUID: GPU-e1a2a9a6-9444-47b1-8b07-acbf25f06cc4)\nGPU 4: NVIDIA H800 (UUID: GPU-5e74348c-17b5-acd3-5a4e-c58dfdae6055)\nGPU 5: NVIDIA H800 (UUID: GPU-84cded78-b702-2c6c-2f82-c0a2e2b599f5)\nGPU 6: NVIDIA H800 (UUID: GPU-417c2980-3396-120e-d41d-3da1f9c7ef59)\nGPU 7: NVIDIA H800 (UUID: GPU-d6f3bd0d-5818-801a-cd3a-34989ed656f9)\n",
+      "ranks": [
+        {
+          "rank": 0,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank0/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank0/expert_receive_replay.json"
+        },
+        {
+          "rank": 1,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank1/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank1/expert_receive_replay.json"
+        },
+        {
+          "rank": 2,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank2/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank2/expert_receive_replay.json"
+        },
+        {
+          "rank": 3,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank3/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank3/expert_receive_replay.json"
+        },
+        {
+          "rank": 4,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank4/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank4/expert_receive_replay.json"
+        },
+        {
+          "rank": 5,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank5/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank5/expert_receive_replay.json"
+        },
+        {
+          "rank": 6,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank6/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank6/expert_receive_replay.json"
+        },
+        {
+          "rank": 7,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank7/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/tensor_parallel_rank7/expert_receive_replay.json"
+        }
+      ],
+      "execution_completed": true,
+      "exact_state": true,
+      "passed": true
+    },
+    {
+      "repetition": 2,
+      "native_work_sha256": "ed0fe33871b80c343629361458f1d85c03b78144cc230c0441418a856932787a",
+      "returncode": 0,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/full_probe.json",
+      "full_report_sha256": "ceefb8d923de36d0253894a506c740d0ba6c3bab68780821ddc144b8c643f4fb",
+      "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-b902f197-2ccd-701a-4f1a-d581be75529d)\nGPU 1: NVIDIA H800 (UUID: GPU-a48cb960-0402-a650-0a49-49208438c615)\nGPU 2: NVIDIA H800 (UUID: GPU-603bdf0d-2490-e511-d8a6-2d971ece0b17)\nGPU 3: NVIDIA H800 (UUID: GPU-e1a2a9a6-9444-47b1-8b07-acbf25f06cc4)\nGPU 4: NVIDIA H800 (UUID: GPU-5e74348c-17b5-acd3-5a4e-c58dfdae6055)\nGPU 5: NVIDIA H800 (UUID: GPU-84cded78-b702-2c6c-2f82-c0a2e2b599f5)\nGPU 6: NVIDIA H800 (UUID: GPU-417c2980-3396-120e-d41d-3da1f9c7ef59)\nGPU 7: NVIDIA H800 (UUID: GPU-d6f3bd0d-5818-801a-cd3a-34989ed656f9)\n",
+      "ranks": [
+        {
+          "rank": 0,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank0/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank0/expert_receive_replay.json"
+        },
+        {
+          "rank": 1,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank1/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank1/expert_receive_replay.json"
+        },
+        {
+          "rank": 2,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank2/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank2/expert_receive_replay.json"
+        },
+        {
+          "rank": 3,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank3/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank3/expert_receive_replay.json"
+        },
+        {
+          "rank": 4,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank4/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank4/expert_receive_replay.json"
+        },
+        {
+          "rank": 5,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank5/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank5/expert_receive_replay.json"
+        },
+        {
+          "rank": 6,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank6/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank6/expert_receive_replay.json"
+        },
+        {
+          "rank": 7,
+          "returncode": 0,
+          "completed": true,
+          "successful_step": true,
+          "initial_parameters_exact": true,
+          "work_exact": true,
+          "state_exact": true,
+          "state_steps": [
+            {
+              "step": 0,
+              "exact": true
+            },
+            {
+              "step": 1,
+              "exact": true
+            },
+            {
+              "step": 2,
+              "exact": true
+            },
+            {
+              "step": 3,
+              "exact": true
+            },
+            {
+              "step": 4,
+              "exact": true
+            },
+            {
+              "step": 5,
+              "exact": true
+            },
+            {
+              "step": 6,
+              "exact": true
+            },
+            {
+              "step": 7,
+              "exact": true
+            },
+            {
+              "step": 8,
+              "exact": true
+            },
+            {
+              "step": 9,
+              "exact": true
+            },
+            {
+              "step": 10,
+              "exact": true
+            },
+            {
+              "step": 11,
+              "exact": true
+            },
+            {
+              "step": 12,
+              "exact": true
+            },
+            {
+              "step": 13,
+              "exact": true
+            },
+            {
+              "step": 14,
+              "exact": true
+            }
+          ],
+          "rejected": null,
+          "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank7/rank0.json",
+          "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/tensor_parallel_rank7/expert_receive_replay.json"
+        }
+      ],
+      "execution_completed": true,
+      "exact_state": true,
+      "passed": true
+    }
+  ],
+  "execution_completed": true,
+  "passed": true,
+  "finished_at": "2026-11-14T18:03:14.533725+00:00"
+}

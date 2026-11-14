@@ -1,0 +1,34 @@
+{
+  "aggregate_sha256": "bc52739010d24293f60f4cf23aebc7b874285e1254865fe7d08673a5d15c1e07",
+  "windows": [
+    {
+      "repetition": 0,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h/expert_receive_probe.json",
+      "original_full_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_window0_fake_1115h.json",
+      "full_report_sha256": "239067ea5110ed0480a634d590098c0c2e6a35a4ecdc18f2553aeaee37f807d2",
+      "bytes": 47491723,
+      "ranks": 8,
+      "state_steps": 120
+    },
+    {
+      "repetition": 1,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/full_probe.json",
+      "original_full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_fake_1115l/full_probe.json",
+      "full_report_sha256": "31822c98bbfeb164ae9064df3a49a882256fc21d3cc7eaabd5f3fb93bc72cb01",
+      "bytes": 47491723,
+      "ranks": 8,
+      "state_steps": 120
+    },
+    {
+      "repetition": 2,
+      "full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/full_probe.json",
+      "original_full_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_fake_1115r/full_probe.json",
+      "full_report_sha256": "ceefb8d923de36d0253894a506c740d0ba6c3bab68780821ddc144b8c643f4fb",
+      "bytes": 47491723,
+      "ranks": 8,
+      "state_steps": 120
+    }
+  ],
+  "state_steps": 360,
+  "passed": true
+}
