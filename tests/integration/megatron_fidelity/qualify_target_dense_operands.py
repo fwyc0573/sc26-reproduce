@@ -12,6 +12,9 @@ from audit_old_dense_work import tensor_identity
 from compare_dense_work_audits import identity
 
 
+REDUCTIONS = {"SUM": torch.add, "MAX": torch.maximum, "MIN": torch.minimum}
+
+
 def input_identity(tensor, chunk_elements):
     """Hash large contiguous native sends without copying the entire buffer."""
     if not tensor.is_contiguous():
@@ -32,15 +35,15 @@ def input_identity(tensor, chunk_elements):
 
 def reduction_identity(inputs, op, chunk_elements):
     """Fingerprint an input-only reduction without retaining a full output buffer."""
-    if op not in ("SUM", "MAX") or len(inputs) != 2:
-        raise ValueError("Target Dense qualification requires two-member SUM or MAX")
+    if op not in REDUCTIONS or len(inputs) != 2:
+        raise ValueError("Target Dense qualification requires two-member SUM, MAX or MIN")
     if any(tensor.shape != inputs[0].shape or tensor.dtype != inputs[0].dtype for tensor in inputs):
         raise ValueError("Native reduction operands have different shapes or dtypes")
     values = [tensor.reshape(-1) for tensor in inputs]
     digest = hashlib.sha256()
     for start in range(0, values[0].numel(), chunk_elements):
         left, right = (tensor[start:start + chunk_elements] for tensor in values)
-        output = left + right if op == "SUM" else torch.maximum(left, right)
+        output = REDUCTIONS[op](left, right)
         if output.is_floating_point():
             output[output == 0] = 0
         digest.update(output.view(torch.uint8).numpy().tobytes())
@@ -109,6 +112,7 @@ def main():
         report["initial_states"].append({"rank": rank, "path": str(initial_path),
             "bytes": after.st_size, "mtime_ns": after.st_mtime_ns, "model_optimizer_rng_scheduler_exact": True})
         del initial, actual
+        print("TARGET_DENSE_INITIAL_STATE_QUALIFIED", rank, after.st_size, flush=True)
     for rank, audit in audits.items():
         if not audit["execution_completed"] or not audit["optimizer_norms_finite"]:
             raise ValueError("Target native audit has incomplete work or a non-finite optimizer")
@@ -171,6 +175,8 @@ def main():
                         "microbatch": microbatch, "kind": prefix, "path": str(path),
                         "bytes": path.stat().st_size, "receive_and_peer_send_exact": True})
                     del tensor
+            print("TARGET_DENSE_NATIVE_STEP_QUALIFIED", rank, ordinal,
+                  len(report["reductions"]), len(report["pipeline"]), flush=True)
     if len(report["pipeline"]) != 4 * step_count * 4:
         raise ValueError("Target native pipeline publication has missing operands")
     report.update(execution_completed=True, passed=True, ranks=4, steps=step_count,

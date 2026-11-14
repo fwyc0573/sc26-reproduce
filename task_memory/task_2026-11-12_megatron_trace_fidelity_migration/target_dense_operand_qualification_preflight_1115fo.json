@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "scope": "AST and personal SDK zero-GPU CPU qualification preparation; real publication qualification remains pending.",
+  "command": "bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-dense-qualification-launch-1115fo.py --dry-run",
+  "dry_run": {
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "0",
+        "memory": "32000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "0",
+        "memory": "32000Mi"
+      }
+    },
+    "replicas": 1,
+    "command": [
+      "/bin/bash",
+      "-c",
+      "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_dense_qualification_1115fo\nexport TMPDIR=/workspace/tmp/target_dense_qualification_1115fo\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_dense_qualification_1115fo/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_dense_qualification_1115fo/inductor\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/megatron-target-dense-qualification-worker-1115fo.py"
+    ]
+  },
+  "required_native_publication": "target_dense_operand_business_1115fk.json",
+  "submission_requires": [
+    "native Succeeded",
+    "owner exit0",
+    "independent source release",
+    "all60rank-steps published"
+  ],
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-dense-qualification-launch-1115fo.py": "e85cb882a14b722553617534a5c5d3c5ea46ac35341408d378d5d677ac50e122",
+    "/data/ycfeng/tmp/megatron-target-dense-qualification-worker-1115fo.py": "4b5295da187c5104b360d9f65c54fb1edd30025b3abf2eff201e6477de48f61b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "962f1c94da4e28b95f1590900301ff0368594087650696626ee880eedbc9c677"
+  },
+  "actual_native_MIN_cpu_evidence": "target_min_qualification_green_1115fq.json",
+  "qualification_reduction_ops": [
+    "SUM",
+    "MAX",
+    "MIN"
+  ]
+}

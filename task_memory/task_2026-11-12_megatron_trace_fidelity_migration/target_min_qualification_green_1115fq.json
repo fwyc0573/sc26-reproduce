@@ -1,0 +1,33 @@
+{
+  "execution_completed": true,
+  "scope": "Actual target success-flag helper and native Gloo2 MIN; CUDA device allocation is replaced with CPU allocation only. GPU arithmetic/fake/timing remain unqualified.",
+  "native_helper": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+  "cpu_allocation_override": true,
+  "checks": [
+    {
+      "chunk_elements": 1,
+      "native_original_inputs_and_completed_outputs_exact": true
+    },
+    {
+      "chunk_elements": 3,
+      "native_original_inputs_and_completed_outputs_exact": true
+    },
+    {
+      "chunk_elements": 16,
+      "native_original_inputs_and_completed_outputs_exact": true
+    }
+  ],
+  "passed": true,
+  "ranks": 2,
+  "native_op": "MIN",
+  "dtype": "torch.int32",
+  "command": "bash /data/ycfeng/tmp/megatron-target-min-runtime-1115fq.sh /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_min_qualification_green_1115fq.json",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "962f1c94da4e28b95f1590900301ff0368594087650696626ee880eedbc9c677",
+    "/data/ycfeng/tmp/megatron-target-min-reduction-1115fq.py": "67b158b6e910a8a27d2df9c2504928f1c57a9dbdbe353db042fcefe7c83c5485",
+    "/data/ycfeng/tmp/megatron-target-min-runtime-1115fq.sh": "3b18c2dbacbed84b938994f1ed916f844fe3e9995653d1ec922617fc86ec9ef3",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505"
+  },
+  "red_evidence": "target_min_qualification_red_1115fp.json",
+  "owner_exit_code": 0
+}

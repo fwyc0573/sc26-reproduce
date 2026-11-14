@@ -1,0 +1,10 @@
+{
+  "execution_completed": false,
+  "scope": "Actual target success-flag helper and native Gloo2 MIN; CUDA device allocation is replaced with CPU allocation only. GPU arithmetic/fake/timing remain unqualified.",
+  "native_helper": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+  "cpu_allocation_override": true,
+  "checks": [],
+  "passed": false,
+  "error_type": "ValueError",
+  "error": "Target Dense qualification requires two-member SUM or MAX"
+}
