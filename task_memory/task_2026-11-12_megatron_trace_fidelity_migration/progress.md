@@ -5294,3 +5294,5 @@ P3/P4 continuation1114ay,2026-11-14: consumed rank1 diagnostic owner82175exit0 a
 1. 原physical scalar两step错误，corrected exact；batch字段差异仍使raw完整stateFAIL。
 2. 已补充native粗粒度直接测量，避免将GPUactive与fakeCMDelapsed混作同量。
 3. 仍保留4个Dense失败样本；migration、formal、B/A和finalskill尚未完成。
+
+P3/P4 continuation1114ba/bb,2026-11-14: nativeCMD1114av exp-1114-165227-862671/owner58586 completes3x5/10all4ranks/120measuredranksteps;runstepmedians326.858127/316.197865/313.752650ms. IndependentAPI verifiesSucceeded/containerexit0/restart0/creator/localNFS/image,275unchangedhashesreleasedbeforecoreedit. Native/fakecoarsecomparison120native/240fakecompleteswithrawcommunicativeCMDspansretained;nativeoptimizerhasscalarreductionsunrepresentedassubops,purecomputeunqualified. TPstagefieldregression6FAIL/12PASSbefore;minimumfake return-fieldfixyields34PASS3.78s/Python3.9grammarPASS. NextcompanyCPU18batchchecks/actualimport/nativepublicationreusebeforeonlyodd1/3/5/7GPUstate. Existing4Densefails,coarse/state thresholds andfixedtargetpreserved.

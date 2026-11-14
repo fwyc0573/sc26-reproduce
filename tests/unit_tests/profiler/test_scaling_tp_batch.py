@@ -69,14 +69,64 @@ def test_fake_tp_batch_uses_dataset_and_finite_loss(monkeypatch, tp_rank, stage,
         torch.testing.assert_close(loss, torch.tensor(2.0))
         torch.testing.assert_close(weight.grad, torch.tensor(1.0))
     assert consumed == [True]
-    torch.testing.assert_close(tokens, fields["tokens"])
-    torch.testing.assert_close(labels, fields["labels"])
-    torch.testing.assert_close(mask, fields["loss_mask"])
+    expected_tokens = None if tp_rank == 1 and stage == "last" else fields["tokens"]
+    expected_labels = None if tp_rank == 1 and stage == "first" else fields["labels"]
+    expected_mask = None if tp_rank == 1 and stage == "first" else fields["loss_mask"]
+    for actual, expected_value in [(tokens, expected_tokens), (labels, expected_labels), (mask, expected_mask)]:
+        if expected_value is None:
+            assert actual is None
+        else:
+            torch.testing.assert_close(actual, expected_value)
     torch.testing.assert_close(attention, fields["attention_mask"])
-    torch.testing.assert_close(positions, fields["position_ids"])
+    if tp_rank == 1 and stage == "last":
+        assert positions is None
+    else:
+        torch.testing.assert_close(positions, fields["position_ids"])
     expected = {
         "single": ["tokens", "labels", "loss_mask", "attention_mask", "position_ids"],
         "first": ["tokens", "attention_mask", "position_ids"],
         "last": ["labels", "loss_mask", "attention_mask"],
     }
     assert broadcasts == expected[stage]
+
+
+@pytest.mark.parametrize("tp_rank", [0, 1])
+@pytest.mark.parametrize("stage", ["first", "last", "single"])
+def test_fake_batch_matches_actual_native_tp_stage_fields(monkeypatch, tp_rank, stage):
+    """Inactive fields follow the actual native batch loader's stage selection."""
+    fields = {
+        "tokens": torch.arange(4).reshape(1, 4),
+        "labels": torch.arange(4).reshape(1, 4) + 1,
+        "loss_mask": torch.tensor([[1.0, 0.0, 1.0, 1.0]]),
+        "attention_mask": torch.zeros(1, 1, 4, 4, dtype=torch.bool),
+        "position_ids": torch.arange(4).reshape(1, 4),
+    }
+    profiler = ModuleType("megatron.profiler")
+    profiler.broadcast_wrapper = lambda tensor, **kwargs: tensor.copy_(fields[kwargs["func"]])
+    monkeypatch.setitem(sys.modules, "megatron.profiler", profiler)
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda tensor, **kwargs: tensor)
+    monkeypatch.setattr(torch.cuda, "current_device", lambda: "cpu")
+    args = SimpleNamespace(tp_rank=tp_rank, fake_tp=2, fake_pp=1 if stage == "single" else 2,
+        is_pre_process=stage != "last", is_post_process=stage != "first", micro_batch_size=1,
+        seq_length=4, create_attention_mask_in_dataloader=True, is_scaling_mode=False,
+        pipeline_model_parallel_size=1 if stage == "single" else 2)
+    path = ROOT / "megatron/training/utils.py"
+    native = next(node for node in ast.parse(path.read_text()).body
+        if isinstance(node, ast.FunctionDef) and node.name == "get_batch_on_this_tp_rank")
+    scope = {"torch": torch, "get_args": lambda: args, "mpu": SimpleNamespace(
+        get_tensor_model_parallel_world_size=lambda: 2,
+        get_tensor_model_parallel_rank=lambda: tp_rank,
+        get_tensor_model_parallel_group=lambda: None,
+        get_tensor_model_parallel_src_rank=lambda: 0,
+        is_pipeline_first_stage=lambda: stage != "last",
+        is_pipeline_last_stage=lambda: stage != "first"),
+        "nvtx": SimpleNamespace(range_push=lambda *args: None, range_pop=lambda: None)}
+    exec(compile(ast.Module(body=[native], type_ignores=[]), str(path), "exec"), scope)
+    expected = scope["get_batch_on_this_tp_rank"](iter([fields]))
+    args.is_scaling_mode = True
+    actual = load_functions()["get_batch_on_this_tp_rank"](iter([fields]), args)
+    for name, value in expected.items():
+        if value is None:
+            assert actual[name] is None, name
+        else:
+            torch.testing.assert_close(actual[name], value)

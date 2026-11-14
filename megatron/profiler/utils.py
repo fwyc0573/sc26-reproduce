@@ -344,10 +344,16 @@ def get_batch_on_this_tp_rank(data_iterator, args):
         _broadcast(batch['tokens'], func="tokens")
         _broadcast(batch['attention_mask'], func="attention_mask")
         _broadcast(batch['position_ids'], func="position_ids")
+        if args.tp_rank != 0:
+            batch['labels'] = None
+            batch['loss_mask'] = None
     elif args.is_post_process:
         _broadcast(batch['labels'], func="labels")
         _broadcast(batch['loss_mask'], func="loss_mask")
         _broadcast(batch['attention_mask'], func="attention_mask")
+        if args.tp_rank != 0:
+            batch['tokens'] = None
+            batch['position_ids'] = None
 
     return batch
 
