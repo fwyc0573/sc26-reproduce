@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "owner_session": 13654,
+  "owner_exit_code": 1,
+  "error": "CPU fixture SimpleNamespace has no cuda_graph_impl required by actual native route decorator",
+  "log": "/data/ycfeng/tmp/megatron-target-moe-work-audit-cpu-1115gr.log",
+  "log_sha256": "9096f63e6588f4df2c4eca19c0341d49db950b2e29352068ee693d2512b87672",
+  "original_source": "/data/ycfeng/tmp/megatron-target-moe-audit-original-source-1115gr.py",
+  "original_source_sha256": "a41bfb72740f013a497ac2a47f46d2b7ba3d93a7bd94c62493db20e83746f363",
+  "scope": "CPU fixture prerequisite failure before new observer execution; no native/CUDA/fake/timing result."
+}
