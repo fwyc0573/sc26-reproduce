@@ -116,7 +116,7 @@ def inspect(fake, native_compute, repetition):
                     for phase, reference in actual.items()}
             modes[mode] = values
         summaries.append({"rank": rank, "native_active_medians_ms": actual, "modes": modes})
-    return {"scope": "One completed original-baseline repetition; no formal acceptance or unperturbed fake wall-time claim.",
+    return {"scope": "One completed Dense repetition; no formal acceptance or unperturbed fake wall-time claim.",
             "observed_at": datetime.now(timezone.utc).isoformat(), "python": sys.version,
             "repetition": repetition, "planned_repetitions": fake["repetitions"],
             "warmup_steps": fake["warmup_steps"], "measured_steps": fake["measured_steps"],
