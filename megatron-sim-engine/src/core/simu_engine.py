@@ -5956,9 +5956,9 @@ class SimulatorEngine():
         schedule_operation.trace_metadata = dict(getattr(trace_operation, 'trace_metadata', {}) or {})
         schedule_operation.end_timestamp = getattr(trace_operation, 'end_timestamp', None)
 
-        if schedule_operation.tensor_shape is None and getattr(trace_operation, 'tensor_shape', None) is not None:
+        if getattr(trace_operation, 'tensor_shape', None) is not None:
             schedule_operation.tensor_shape = copy.deepcopy(trace_operation.tensor_shape)
-        if schedule_operation.tensor_dtype is None and getattr(trace_operation, 'tensor_dtype', None) is not None:
+        if getattr(trace_operation, 'tensor_dtype', None) is not None:
             schedule_operation.tensor_dtype = trace_operation.tensor_dtype
 
         if schedule_operation.name == 'dp_allreduce' and schedule_operation.op_semantics in {'wait_flush_only', 'metadata_placeholder'}:

@@ -4964,3 +4964,55 @@ P3/P4 ended owners and native report RCA, November14,2026: consumed owners65086/
 3. 两个GPUactivity observer输入仍不满足step阈值；coarse event、active与unperturbed step保持不同含义。
 
 P3 complete Dense formal diagnostics, November14,2026: all72capture/export commands succeeded,480measured samples/240qualified GPU samples retained. Rebased360traces preserve6120non-ID payloads;90simulations/360rank-steps and4680coarse durations independently verified. Total floating-point maximum error0.000005798340ms. All96rank/repetition/mode/phase active comparisons are within5%, max0.537940677%; CMD toggle active max0.150307212%. Raw elapsed remains distinct. CMD-only three-run predicted median327.230000ms vs302.472950891ms,24.757049109ms/8.184880%; individual repetitions14.937550%,7.440880%,9.540703%, so formalPASSisfalse. Active-only predicts257.105ms,14.999011% low, all30samples fail10%. Combined observed event predicts502.525ms,66.138823% high. No scaling/gap subtraction/sample deletion applied. Rank2sample8backward204.61ms remainsUNKNOWN. Report:test_report_2026-11-14_dense_formal_comparison.md. Next P3tests complete communication identities/size/dependencies and backend versus observed spans; do not repeat completed forward-gap query. CPU1114n/owner66847isStarting as exp-1114-153027-713363; retain owner and original failed inputs.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始baseline已保存。 |
+| P2 | PASS | Scope、target、资源和阈值已固定。 |
+| P3 | TODO | 完整三轮Dense结果和90项模拟已验证；残余step误差需communication/critical-path证据。 |
+| P4 | TODO | audit-path修复已提交；CPU恢复Starting，实际TP2state待执行。 |
+| P5a | PASS | 固定target兼容性和runtime证据已保留。 |
+| P5b | TODO | P3/P4必要验证之后迁移。 |
+| P6B | TODO | formal/overlap/full fake待完成。 |
+| P6A | TODO | B后full-model实测资源待确定。 |
+| P7 | TODO | 最终skill/archive/分支合并待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 58c4ffe至4a588b1｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 一次独立核验直接验证90项正式输出和4680duration；没有重复已通过测试。 |
+| D2 细节反复重试 | CLEAR | 复用原trace，只改batch IDs，一次重算全部90项；未为误差换参数。 |
+| D3 支线问题修补 | CLEAR | 所有新结果服务既定Dense比较与TP2输入恢复。 |
+| D4 可并行任务停滞 | CLEAR | Dense验证完成时CPU恢复job独立Starting；rank0入口在CPU前置成功后接续。 |
+| D5 超范围镀金 | CLEAR | 无新功能或接口，仅完整验收证据。 |
+| D6 分析空转 | CLEAR | 完整三轮使Dense观察数量从320/160增至480/240，明确第一轮FAIL和active-only低估。 |
+| D7 路线违背 | CLEAR | 全样本/逐rank-phase/每轮误差保留；无scaling或普通gap扣除。 |
+
+**文档检查：** S1–S6均未发现新缺陷；Dense正式PASS明确为false，next mainline由已测完整结果驱动。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P3：用实际完整native通信和simulatormetadata定位剩余critical-path差异 → 完成标志：每项原因有直接证据或明确UNKNOWN，下一修改由证据支持。
+2. 并行：P4保留CPU66847唯一job，恢复8rank audit并完成实际qualification；成功后唯一1H800rank0 state验证。
+3. 完整default/formal/overlap → 固定target迁移与B → A → final skill/archive/分支合并。
+
+## 4. 最值得关注的 3 点
+
+1. 三轮96项active比较最大误差0.537941%，但原coarse CMD spans和nativeactive是不同量。
+2. CMD-only第一轮14.937550%FAIL不能由总体8.184880%抵消，所有异常样本仍在。
+3. active-only每轮都低估13.55–15.58%；下一步需要完整通信/调度证据，不能任意补偿。
+
+P3 rank DP metadata correction, November14,2026: the real parser/schedule/rank-expansion regression fails on rank2 before the fix (stage1 resolves profile rank1; overlay fills only absent metadata). The overlay now uses the matching rank trace's nonempty shape/dtype.36related checks PASS0.69s; all90actual retained simulations completed. Independent verification retains4680coarse durations/360rank-steps and checks4320communication records;180rank2/3DP shapes correct3440705536→3432325120 and65.47→65.31ms. Native manifests confirmFP16for both stages. All distributed predictions and compute totals are unchanged; this defect cannot explain the remaining CMD-only14.937550%repetition0error. Initial CPU execution omittedSIMULATOR_HARDWARE_TYPEand failed before trace loading;1114r uses the existing verified environment and a new output path. Report:test_report_2026-11-14_dense_rank_metadata.md. Next complete native collective count/dependencies and measured-versus-backend latency; do not revisit the finished forward-gap query.

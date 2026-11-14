@@ -96,3 +96,44 @@ def test_actual_timeline_keeps_local_compute_when_dp_communication_is_filtered(w
             assert timeline.comm_timeline[0].duration == pytest.approx(3.25)
             assert timeline.comm_timeline[0].finish_time == pytest.approx(7.93)
     assert len(backend.requests) == (0 if world_size == 1 else 1)
+
+
+def test_rank_trace_preserves_dp_shape_after_stage_profile_fallback(tmp_path, monkeypatch):
+    import src.core.simu_engine as engine_module
+
+    shapes = {0: [3440705536], 1: [3440705536], 2: [3432325120], 3: [3432325120]}
+    ranks = {rank: SimpleNamespace(world_rank=rank,
+        _get_pp_local_rank=lambda rank=rank: rank // 2,
+        dp_groups=[rank // 2 * 2, rank // 2 * 2 + 1]) for rank in shapes}
+    mpu = SimpleNamespace(world_size=4, pp_size=2, tp_size=1, dp_size=2,
+                          exp_size=1, ep_size=1)
+    profile_directory = tmp_path / "profile"
+    schedule_directory = tmp_path / "schedule"
+    profile_directory.mkdir()
+    schedule_directory.mkdir()
+    for rank, shape in shapes.items():
+        (profile_directory / f"rank{rank}.txt").write_text(
+            f"rank:{rank}:dp_allreduce(batch_id=0,mg_state=finalize,duration=4.68,"
+            f"timestamp=100.0,group_kind=dp,input__shape={shape},"
+            f"input__dtype=torch.float16,cmd_uid=finalize-{rank})\n")
+    for stage in (0, 1):
+        (schedule_directory / f"stage{stage}.txt").write_text(
+            f"stage:{stage}:dp_allreduce(batch_id=0,mg_state=finalize,group_kind=dp)\n")
+    monkeypatch.setattr(engine_module, "get_comm_op_exc_time", lambda **kwargs: 3.25)
+    profiles = engine_module.process_mg_profile_files(str(profile_directory), mpu, ranks)
+    traces = engine_module.process_mg_files(str(profile_directory), ranks,
+        MODE_SIMULATE, profiles, True, mpu, 4)
+    schedules = engine_module.process_mg_files(str(schedule_directory), ranks,
+        MODE_SIMULATE, profiles, False, mpu, 2)
+    engine = SimulatorEngine.__new__(SimulatorEngine)
+    engine.running_mode = MODE_SIMULATE
+    engine.optimization_enabled = False
+    engine.moe_rank_selection = "all"
+    engine.mpu = mpu
+    engine.simulator_config = SimpleNamespace(slowdown=SimpleNamespace(enabled=False))
+    complete, _ = engine._init_3d_parallel_all_ranks(schedules, ranks, traces, profiles)
+    for stage in complete:
+        communication = next(op for op in stage.operations_list if op.op_kind == "comm")
+        assert communication.tensor_shape == shapes[stage.wrank_id]
+        assert communication.tensor_dtype == "torch.float16"
+        assert communication.cmd_uid == f"finalize-{stage.wrank_id}"
