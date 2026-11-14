@@ -15,7 +15,7 @@ Modification History
 | P3 old measurement/RCA | TODO | Dense 作业在运行；历史 forward/default 失败仍待解释和修正。 |
 | P4 justified corrections | TODO | 已有720 exact fake state-steps；formal timing尚未通过。 |
 | P5a target mapping | PASS | 固定源码、API/runtime资格已有记录。 |
-| P5b target port | TODO | 1115bm/bo完成30rank/90partition原生GPU参数/callback资格及source release；通信和执行待完成。 |
+| P5b target port | TODO | 1115bm/bo完成原生GPU参数/callback；1115bq完成4rank/16native P2POp metadata，实际训练待完成。 |
 | P6B validation | TODO | Migrated compute/default/overlap/fullfake待验证。 |
 | P6A full-model accuracy | TODO | B之后另行确定资源。 |
 | P7 skills/archive | TODO | 最终经验、archive和branch整合待完成。 |
@@ -23,7 +23,7 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** f385233 至 GPU completion1115bm/bo｜**当前前沿：** Dense同CMD诊断与target实际调用点迁移。
+**检测窗口：** 9411166 至 P2P metadata1115bp/bq｜**当前前沿：** Dense同CMD诊断与target实际调用点迁移。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Modification History
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 已完成target GPU prerequisite和独立source release；停止扩展该probe。推进已复现的PP2 backend metadata缺口，随后实际通信/capture。
+1. 已完成target GPU prerequisite和独立source release；停止扩展该probe。已修正configured batched P2P的C10d peer-query缺口；随后实际训练通信/capture。
 2. 并行：Dense完整captures与同CMD活动/CPU调度分析 ‖ target通信调用和coarse capture接入；完成标志为匹配操作/remote operands及可执行capture记录。
 3. 完成default/overlap及migrated B，随后A资源/精度和最终skills/archive。
 

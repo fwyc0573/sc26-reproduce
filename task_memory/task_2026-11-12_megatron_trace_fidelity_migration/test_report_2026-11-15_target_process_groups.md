@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Qualified actual batched P2POp peer conversion and native message order with physical transport intercepted. |
 | 2026-11-15 | Verified complete H800 native-entry checks, exact30-rank/90-partition results and independent source release. |
 | 2026-11-15 | Preserved the observed ETP/bias failure and verified the corrected actual Qwen flags on CPU. |
 | 2026-11-15 | Recorded actual training callbacks, exact TP1 CPU results and the GPU architecture boundary. |
@@ -81,3 +82,20 @@ Expected/actual: PASS, all5 native-entry cases/30ranks, all90 CPU weight partiti
 Independent local personal API verifies actualcreator/companyimage/localNFS/admittednodeconstraint, terminalcontainer and1658unchangedsourcehashes before release. Independent bounded cloud inspection checks all native callback memberships and CPU exactness verdicts; cloud and local full JSON hashes match, as do business JSON hashes. Evidence: `target_process_groups_gpu_1115bm.json`, `target_process_groups_business_1115bm.json`, `target_process_groups_identity_1115bo.json`, `target_process_groups_cloud_verification_1115bo.json`, and the updated receipt. Full canonical cloud report: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_process_groups_1115bm/probe.json`, SHA256 `6acb45b096e956aba0c033eec9d4dc6d87649ab86f2a15a8ff2273dbfbc97c73`.
 
 This completes the native GPU architecture/argument/callback prerequisite. Weight checks execute native CPU constructors at explicit small probe dimensions, so they do not establish model GPU execution, training communication, matched remote operands, timing, full-model fake or formalB/A acceptance. No rerun of this completed GPU prerequisite is needed.
+
+## Native batched P2P metadata regression
+
+The initial empty `_p2p_ops` call fails at `get_backend` for an unregistered logical handle. A further native configuration read changes the implementation decision: target validation disables P2P overlap for the accepted non-interleaved schedule, and config construction selects `batch_p2p_comm=True`. That alternative failure remains in progress.md; no unused backend wrapper was added.
+
+The configured `_batched_p2p_ops` constructs native Torch `P2POp` objects. Its first actual CPU call fails at `distributed_c10d.get_group_rank` with the original `Group ... is not registered` error; overriding only public `torch.distributed` aliases misses Torch's internal canonicalization. The correction exposes the same logical `get_group_rank` and `get_global_rank` functions at those internal module aliases, with restoration after the capture context. Native ordering, P2POp constructors and rank algorithms stay unchanged.
+
+Exact commands (same script; baseline1115bp exit1, corrected1115bq exit0):
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python tests/integration/megatron_fidelity/probe_target_p2p_metadata.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --temporary-directory /data/ycfeng/tmp/megatron-target-batched-p2p-1115bp --output task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_p2p_metadata_1115bp.json
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python tests/integration/megatron_fidelity/probe_target_p2p_metadata.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --temporary-directory /data/ycfeng/tmp/megatron-target-batched-p2p-1115bq --output task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_p2p_metadata_1115bq.json
+```
+
+Expected/actual: PASS for all4 Dense B ranks, 16native P2POp intents with exact peers, group-local peers, shapes/dtypes and forward-before-backward ordering; group-peer input canonicalization also passes. Physical world rank0/global/local queries and original internal functions are restored. The transport boundary alone is intercepted and returns identity objects to check native list propagation; these are test fixtures and no physical communication executes. This verifies metadata coverage, not actual remote operands or training timing. Python3.12.13/Torch2.11.0+cu130. Raw before/after logs are `/data/ycfeng/tmp/megatron-target-batched-p2p-before-1115bp.log` and `/data/ycfeng/tmp/megatron-target-batched-p2p-after-1115bq.log`; retained baseline/corrected JSONs preserve exact failure and results.
+
+The earlier H800 native-entry qualification remains evidence for architecture/callback semantics; this subsequent CPU correction touches only the two peer-query aliases. GPU model execution and formal communication/capture checks remain pending and must use the corrected adapter.

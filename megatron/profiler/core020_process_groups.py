@@ -88,6 +88,10 @@ def logical_model_parallel(rank, world_size, tensor_model_parallel_size,
                                ("get_global_rank", get_global_rank),
                                ("get_group_rank", get_group_rank)):
             stack.enter_context(patch.object(distributed, name, function))
+        # Torch P2POp canonicalizes peer ranks through C10d module aliases.
+        for name, function in (("get_global_rank", get_global_rank),
+                               ("get_group_rank", get_group_rank)):
+            stack.enter_context(patch.object(distributed.distributed_c10d, name, function))
         # Bootstrap removes this platform value before constructing groups.
         # Logical groups construct no NCCL communicator; restore the inherited environment.
         with patch.dict(os.environ), patch.object(parallel_state, "create_group", create_group):

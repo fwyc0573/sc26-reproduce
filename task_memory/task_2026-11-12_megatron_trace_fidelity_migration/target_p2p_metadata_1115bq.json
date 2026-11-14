@@ -1,0 +1,242 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "observations": [
+    {
+      "rank": 0,
+      "transfers": [
+        {
+          "direction": "send_next",
+          "peer": 2,
+          "group_peer": 1,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_prev",
+          "peer": 2,
+          "group_peer": 1,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "send_prev",
+          "peer": 2,
+          "group_peer": 1,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_next",
+          "peer": 2,
+          "group_peer": 1,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "transfers": [
+        {
+          "direction": "send_next",
+          "peer": 3,
+          "group_peer": 1,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_prev",
+          "peer": 3,
+          "group_peer": 1,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "send_prev",
+          "peer": 3,
+          "group_peer": 1,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_next",
+          "peer": 3,
+          "group_peer": 1,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "transfers": [
+        {
+          "direction": "send_next",
+          "peer": 0,
+          "group_peer": 0,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_prev",
+          "peer": 0,
+          "group_peer": 0,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "send_prev",
+          "peer": 0,
+          "group_peer": 0,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_next",
+          "peer": 0,
+          "group_peer": 0,
+          "group_members": [
+            0,
+            2
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "transfers": [
+        {
+          "direction": "send_next",
+          "peer": 1,
+          "group_peer": 0,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_prev",
+          "peer": 1,
+          "group_peer": 0,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "send_prev",
+          "peer": 1,
+          "group_peer": 0,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "direction": "recv_next",
+          "peer": 1,
+          "group_peer": 0,
+          "group_members": [
+            1,
+            3
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron/profiler/core020_process_groups.py": "503f3d24ec5e13a41b4e1fc766f144aeee6fa4ca5dd799351af8dc149c65abaa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_p2p_metadata.py": "12fa783edf9d82d7d09eabcbaf8b4b8cad57cab976a43a2549348869b679dbc3",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33"
+  },
+  "scope": "Native Torch P2POp construction, peer ranks and batched message ordering. Physical transport is intercepted; remote operands, GPU kernels and timing remain unqualified."
+}
