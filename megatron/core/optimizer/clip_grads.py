@@ -3,7 +3,6 @@
 """Gradient clipping."""
 
 import os
-from contextlib import nullcontext
 from typing import List, Optional, Union
 
 import amp_C
@@ -15,6 +14,12 @@ from megatron.profiler.cmd import CMD
 
 from ..tensor_parallel import param_is_not_tensor_parallel_duplicate
 from ..transformer.module import param_is_not_shared
+
+
+@CMD.get_trace_decorator(attrs={"input_": ["shape", "dtype"]}, group_type="mp", comm_func="allreduce")
+def _all_reduce_optimizer_scalar(input_, op, group):
+    """Record optimizer scalar communication without bypassing collective replay."""
+    return torch.distributed.all_reduce(input_, op=op, group=group)
 
 
 def clip_grad_norm_fp32(
@@ -68,7 +73,7 @@ def clip_grad_norm_fp32(
         total_norm = max(grad.abs().max() for grad in grads_for_norm)
         total_norm_cuda = torch.tensor([float(total_norm)], dtype=torch.float, device='cuda')
         # Take max across all model-parallel GPUs.
-        torch.distributed.all_reduce(
+        _all_reduce_optimizer_scalar(
             total_norm_cuda, op=torch.distributed.ReduceOp.MAX, group=model_parallel_group
         )
         total_norm = total_norm_cuda[0].item()
@@ -98,11 +103,9 @@ def clip_grad_norm_fp32(
                 total_norm += grad_norm ** norm_type
 
         # Sum across all model-parallel GPUs.
-        cmd = CMD.get_current_cmd()
-        with cmd.phase_range("comm") if cmd is not None else nullcontext():
-            torch.distributed.all_reduce(
-                total_norm, op=torch.distributed.ReduceOp.SUM, group=model_parallel_group
-            )
+        _all_reduce_optimizer_scalar(
+            total_norm, op=torch.distributed.ReduceOp.SUM, group=model_parallel_group
+        )
         total_norm = total_norm.item() ** (1.0 / norm_type)
 
     # Scale.
@@ -149,7 +152,7 @@ def count_zeros_fp32(
             total_num_zeros = num_zeros + total_num_zeros
 
     # Sum across all model-parallel GPUs.
-    torch.distributed.all_reduce(
+    _all_reduce_optimizer_scalar(
         total_num_zeros, op=torch.distributed.ReduceOp.SUM, group=model_parallel_group
     )
 

@@ -59,6 +59,7 @@ GLOBAL_CMD_HAVE_SUBOP_LIST = ['get_batch', 'forward_step', 'backward_step', 'los
 CMD_SUBOP_PARALLELISM = {
     "forward_step": ("tp", "exp"),
     "backward_step": ("tp", "exp"),
+    "optimizer_step": ("mp",),
     "loss_func": ("dp",),
     "tp_allreduce": ("tp",),
 }
@@ -1860,7 +1861,7 @@ class TimelinesManager:
 
                         print(f"通信操作: {comm_kind}_{parallel_kind} | {operation_format_name}注册并等待.")
 
-            elif parallel_kind == "dp" or parallel_kind == "ep" or parallel_kind == "tp" or parallel_kind == "exp" or parallel_kind == "exp_dp":
+            elif comm_kind in COLLECTIVE_COMM_KINDS:
                 # TODO：修正下这个写法，不太美观
                 if comm_kind in COLLECTIVE_COMM_KINDS: # if "allreduce" in operation.name:
                     # allreduce类型：结束时间是统一的;最后一个到达的没有等待时间直接duration，其他的分别是和最后一个到达的做差（注意，最后一个注册的不一定是最晚的join_time,还是要遍历）
@@ -2006,6 +2007,8 @@ class TimelinesManager:
                 if group is not None:
                     return group
                 return _resolve_rank_group(getattr(timeline.stage_rank, "dp_groups", None))
+            elif parallel_kind == "mp":
+                return _resolve_rank_group(getattr(timeline.stage_rank, "mp_groups", None))
             elif parallel_kind == "tp":
                 return _resolve_rank_group(getattr(timeline.stage_rank, "tp_groups", None))
             elif parallel_kind == "pp":
@@ -2389,6 +2392,15 @@ class TimelinesManager:
             # p2p类型返回的target_wrank_id是单一值
             return matching_operation_name, [target_wrank_id], stage_offset
         
+        elif parallel_kind == "mp":
+            if comm_kind == "allreduce":
+                mp_group_ranks = [rank_id for rank_id in timeline.stage_rank.mp_groups
+                                  if rank_id != timeline.wrank_id]
+                if self.optimization_enabled:
+                    mp_group_ranks = [rank_id for rank_id in mp_group_ranks
+                                      if rank_id in self.selected_ranks]
+                return matching_operation_name, mp_group_ranks, None
+
         elif parallel_kind == "tp":
             # 获取 tp group wrank_id list
             if comm_kind in {"allreduce", "allgather", "all_to_all", "reducescatter"}:
@@ -2500,6 +2512,8 @@ class TimelinesManager:
             "tp_allgather": ("allgather", "tp"),
             "tp_reduce_scatter": ("reducescatter", "tp"),
             "tp_reducescatter": ("reducescatter", "tp"),
+            # Optimizer scalar collectives across TP and PP
+            "mp_allreduce": ("allreduce", "mp"),
             # DP / EP / EXP
             "dp_allreduce": ("allreduce", "dp"),
             "dp_reducescatter": ("reducescatter", "dp"),
@@ -4998,7 +5012,9 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         else:
             sub_op_duration = 0
 
-            if sub_op_group == "tp":
+            if sub_op_group == "mp":
+                comm_group = rank_instance.mp_groups
+            elif sub_op_group == "tp":
                 comm_group = rank_instance.tp_groups
             elif sub_op_group == "dp":
                 comm_group = rank_instance.dp_groups
@@ -6140,6 +6156,7 @@ class SimulatorEngine():
         else:
             group_attr_mapping = {
                 "dp": "dp_groups",
+                "mp": "mp_groups",
                 "tp": "tp_groups",
                 "pp": "pp_groups",
                 "ep": "ep_groups",

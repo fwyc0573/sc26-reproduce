@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-11-14T09:20:28.881040+00:00",
+  "owners": [
+    {
+      "owner_session": 17412,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/optimizer_mp_cpu_submission_1114bk.json",
+      "source_hash_count": 375,
+      "hash_mismatches": [],
+      "jobs": [
+        {
+          "name": "exp-1114-171811-650431",
+          "uid": "59d0bfcf-e985-4215-a03d-faddb05557ee",
+          "creator": "i-fengyicheng",
+          "phase": "Succeeded",
+          "mounts": {
+            "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+          },
+          "replicas": [
+            {
+              "name": "exp-1114-171811-650431-cfcd2084",
+              "phase": "Succeeded",
+              "node": "gpu-h800-0406.host.platform.shaipower.com",
+              "containers": [
+                {
+                  "exit_code": 0,
+                  "reason": "Completed",
+                  "finished_at": "2026-11-14T09:18:35Z",
+                  "restart_count": 0,
+                  "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source_freeze_released": true
+    }
+  ]
+}

@@ -101,7 +101,12 @@ def test_native_nonfinite_reduce_is_communication(observed):
     function = ast.FunctionDef(name="unscale", args=ast.arguments(posonlyargs=[],
         args=[ast.arg(arg="self")], kwonlyargs=[], kw_defaults=[], defaults=[]),
         body=body, decorator_list=[])
-    namespace = {"CMD": command, "torch": torch, "nullcontext": nullcontext}
+    def scalar(input_, op, group):
+        with command().phase_range("comm"):
+            return torch.distributed.all_reduce(input_, op=op, group=group)
+
+    namespace = {"CMD": command, "torch": torch, "nullcontext": nullcontext,
+                 "_all_reduce_optimizer_scalar": scalar}
     exec(compile(ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[])),
                  "native_nonfinite", "exec"), namespace)
     assert namespace["unscale"](optimizer) is False

@@ -181,3 +181,88 @@ def test_get_comm_group_supports_flat_ep_and_exp_groups() -> None:
     assert manager._get_comm_group_for_operation(exp_op) == [0, 4, 8, 12]
     assert manager._get_comm_group_for_operation(exp_dp_op) == [0, 8]
     assert manager._get_comm_group_for_operation(pp_op) == [0, 8]
+
+
+@pytest.mark.parametrize("optimized", [False, True])
+def test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers(optimized):
+    backend = _CaptureBackend()
+    manager = _build_manager_for_unit_tests(backend)
+    manager.optimization_enabled = optimized
+    manager.selected_ranks = {0, 1, 4, 5}
+    timeline = SimpleNamespace(wrank_id=1,
+        stage_rank=SimpleNamespace(mp_groups=[0, 1, 4, 5]))
+    manager.stages_timeline_process_dict = {1: timeline}
+    operation = Operation(name="mp_allreduce", op_kind="comm", group_kind="mp",
+        wrank_id=1, mg_state=None, tensor_shape=[1], tensor_dtype="torch.float32")
+    assert manager._get_comm_operation_kind_and_parallel_dimension(operation) == ("allreduce", "mp")
+    assert manager._get_comm_group_for_operation(operation) == [0, 1, 4, 5]
+    assert manager._get_comm_matching_operation_name_and_wrank_id(
+        operation, "allreduce", "mp", timeline) == ("mp_allreduce", [0, 4, 5], None)
+    manager._calculate_comm_duration([operation])
+    assert backend.requests[-1].comm_group == (0, 1, 4, 5)
+    assert backend.requests[-1].data_size_bytes == 4
+
+
+def test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one(tmp_path, monkeypatch):
+    from src.core import simu_engine
+
+    calls = []
+    monkeypatch.setattr(simu_engine, "get_comm_op_exc_time",
+        lambda **kwargs: calls.append(kwargs) or 0.1)
+    mp = SimpleNamespace(tp_size=1, pp_size=2, mp_size=2)
+    rank = SimpleNamespace(mp_groups=[0, 2])
+    subops = [f"trace_src_func=scalar,duration=0.0,timestamp={timestamp},"
+              "input__shape=[1],input__dtype=torch.float32,group=mp,comm_func=allreduce"
+              for timestamp in (101.0, 102.0)]
+    line = simu_engine.CMD_SUBOP_PARALLELISM.get("optimizer_step")
+    assert line == ("mp",)
+    (tmp_path / "rank0.txt").write_text(
+        f"rank:0:optimizer_step(duration=3.0,timestamp=103.0,batch_id=0,sub_operations={subops!r})\n")
+    parsed = simu_engine.process_mg_profile_files(str(tmp_path), mp, {0: rank})
+    subops = parsed[0]["optimizer_step"]["sub_ops_list"]
+    assert [op.name for op in subops] == ["sub_comp", "mp_allreduce", "sub_comp", "mp_allreduce", "sub_comp"]
+    assert sum(op.duration for op in subops if op.op_kind == "comp") == 3.0
+    assert len(calls) == 2 and all(call["comm_group"] == [0, 2] and call["data_size"] == 4 for call in calls)
+
+
+def test_optimizer_scalar_timeline_waits_for_mp_arrivals_and_preserves_compute(tmp_path, monkeypatch):
+    from src.core import simu_engine
+
+    monkeypatch.setattr(simu_engine, "get_comm_op_exc_time", lambda **kwargs: 0.1)
+    ranks = {rank: SimpleNamespace(world_rank=rank, _get_pp_local_rank=lambda rank=rank: rank,
+        mp_groups=[0, 1], tp_groups=[rank], dp_groups=[rank]) for rank in (0, 1)}
+    mpu = SimpleNamespace(world_size=2, pp_size=2, tp_size=1, mp_size=2, dp_size=1, exp_size=1, pp_groups=[[0, 1]])
+    for rank in ranks:
+        start = 100.0
+        subops = [f"trace_src_func=scalar,duration=0.0,timestamp={start + offset},"
+                  "input__shape=[1],input__dtype=torch.float32,group=mp,comm_func=allreduce"
+                  for offset in (1.0 + rank, 2.0 + rank)]
+        (tmp_path / f"rank{rank}.txt").write_text(
+            f"rank:{rank}:optimizer_step(duration={3.0 + rank},timestamp={103.0 + rank},"
+            f"batch_id=0,mg_state=None,sub_operations={subops!r})\n")
+    profiles = simu_engine.process_mg_profile_files(str(tmp_path), mpu, ranks)
+    stages = []
+    for rank in ranks:
+        stage = simu_engine.Stage(rank, ranks[rank], rank, framework="megatron-lm")
+        operation = Operation(name="optimizer_step", op_kind="comp", batch_id=0,
+                              mg_state=None, wrank_id=rank)
+        stage.operations_list, _ = simu_engine.add_sub_ops_according_to_profile_dict(
+            profiles, operation, rank, simu_engine.MODE_SIMULATE, None)
+        stages.append(stage)
+    backend = _CaptureBackend()
+    manager = TimelinesManager(dependency_relationship={"FirstStage": {}, "LastStage": {}},
+        comm_matching_relationship={}, compelete_wranks_list=stages,
+        running_mode=simu_engine.MODE_SIMULATE, mpu_info=mpu,
+        global_waiting_pool={}, global_finished_operations={}, cc_backend=backend,
+        simulator_config=SimpleNamespace(slowdown=SimpleNamespace(enabled=False)),
+        optimization_enabled=False)
+    manager.start_pop_operators()
+    assert len(backend.requests) == 2
+    for rank, timeline in manager.stages_timeline_process_dict.items():
+        assert not timeline.waiting_queue and not timeline.is_comm_blocked
+        assert sum(op.duration for op in timeline.comp_timeline) == 3.0 + rank
+        assert [op.name for op in timeline.comm_timeline] == ["mp_allreduce", "mp_allreduce"]
+        assert timeline.comm_timeline[0].finish_time == pytest.approx(5.25)
+        assert timeline.comm_timeline[1].finish_time == pytest.approx(9.5)
+        assert timeline.comp_timeline[-1].join_time == pytest.approx(9.5)
+        assert timeline.comp_timeline[-1].finish_time == pytest.approx(10.5)
