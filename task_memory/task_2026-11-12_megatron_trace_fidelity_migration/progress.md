@@ -5070,3 +5070,59 @@ P3 rank DP metadata correction, November14,2026: the real parser/schedule/rank-e
 P4 scalar qualification correction,2026-11-14: consumedCPU66847Failed/exit1andrank0continuation7141exit1withnoGPUjob;verified304hashesand8RCAquerycategories. Audit recovery preserved8saved native summaries;15952parallelcollectives/pipelinePASS. Original64optimizerpayloadsqualifyand32groupsindividuallyreconstruct;firstambiguousstep0scalarcandidatefailsstep1ordinal3for[0,1,4,5]. Existingqualifier now selects one common tree against everycapturedscalar;actualsavedinspectionhasfixedmatchesforbothMPgroups.2newregressionsfailbeforechange;44checksPASS5.18safterchange,includingdisjoint-candidate refusalandstrictfullentry. No copiedresult or runtime tree reselection. Bothcapturedstepsarequalificationinputs,notheld-outacceptance;NCCLprotocolremainsunidentified. NextcompanyCPUpublicationreusealreadycompletedinspectionandparallel/pipelineinputswithcheapchangechecks,thenunique1H800rank0state. Report:test_report_2026-11-14_qwen_scalar_qualification.md.
 
 P4 TP2 entry correction,2026-11-14: companyCPU1114s endedSucceeded/owner71785exit0;24testsPASS2.57s,19hashesindependentlyverified/released,15,952parallel/128pipeline/64optimizercheapchecksPASS. Rank0GPU1114t exp-1114-155059-432192/owner96329 failedbeforemodel at the unconditionalTP1expert_groupscall. EightRCAquerycategories completed; independentcreator/NFS/image/container/ownerverification releases288unchangedhashes. ExistingcompleteentryregressionmockedtheTP1restriction; realhelpernow reproduces2FAIL. CorrectionkeepsTP1qualificationandusesexistinglogical_rank.exp_groupsforTP2;44localchecksPASS2.97s/Python3.9grammarPASS. NextcompanyCPUentrycheckandcheapqualificationreuse,thennewunique1H800rank0fullstate. Noformal/GPUstate/migrationPASS. Report:test_report_2026-11-14_qwen_tp2_entry.md.
+
+P4 companyCPUentrywrapper1114v endedFailed/owner39726exit1after24entrychecksPASS. Theadditionaldirectprofilerimportreproduces thepreviouslydocumentedcore-firstcircularimport; originaltracebackpreserved,27hashesindependentlyverified/releasedand8RCAqueriescompleted. Successor1114x uses existingcore-firstimport,originalnative/qualifiedinputsandnewoutput; noGPUhasbeensubmitted. P3actualnativecommunicationinspection1114y readsalreadyexported3profilesandretainsallmeasuredranksteps; onlyCPUallocated.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原始 baseline 和隔离 worktree 保留。 |
+| P2 | PASS | Scope、target、窗口、阈值与 B 资源固定。 |
+| P3 | TODO | Dense 90 次模拟已验证；完整 native 通信与依赖分析正在执行。 |
+| P4 | TODO | a48a7dc 修复真实 TP2 入口；CPU runtime 后才验证 GPU state。 |
+| P5a | PASS | 固定 target 兼容性与 runtime 证据保留。 |
+| P5b | TODO | P3/P4 必要验证之后迁移。 |
+| P6B | TODO | formal/default/overlap 与 full fake 待完成。 |
+| P6A | TODO | B 之后 full-model accuracy，资源待确定。 |
+| P7 | TODO | final skill、archive 和分支合并待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 01345ca 至 a48a7dc 和 CPU 入口失败消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 真实入口回归直接复现 GPU 前置失败；没有增加 synthetic arithmetic 资格检查。 |
+| D2 细节反复重试 | CLEAR | 先保留 TP1 helper 拒绝，再修唯一入口调用；CPU wrapper 新失败复用已验证 core-first 导入顺序。 |
+| D3 支线问题修补 | CLEAR | 入口和通信分析分别服务 P4 state 与 P3 residual step RCA。 |
+| D4 可并行任务停滞 | CLEAR | CPU entry1114x 与 native communication1114y 同时执行，均未分配 GPU。 |
+| D5 超范围镀金 | CLEAR | 未改模型、timer、core 接口、schema 或阈值；TP2 复用已有 logical membership。 |
+| D6 分析空转 | CLEAR | 2 个实际入口回归先 FAIL 后通过；44 PASS 与失败 RCA/source release 已形成 commit。 |
+| D7 路线违背 | CLEAR | 严格相等、coarse ops、全样本、固定 target、8GPU ceiling 和 B-before-A 保留。 |
+
+**文档检查：** S1–S6 未发现未处理缺陷；最新进度明确 CPU wrapper 失败与 GPU state 未完成。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan 合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费 CPU1114x 实际通过、terminal、owner 与 source hashes；执行新目录的唯一 1H800 rank0 → 完成标志：完整两 step F/B、state 与 native 通信消费 exact，再覆盖其他 ranks。
+2. 并行 P3：消费完整 native NCCL activity，对比次数、tensor metadata、依赖和 backend latency → 完成标志：每个残余差异有直接证据或明确 UNKNOWN，不重复已完成 forward-gap 查询。
+3. 完整 default/formal/overlap → 固定 target 迁移与 B → A → final skill/archive/分支合并。
+
+## 4. 最值得关注的 3 点
+
+1. 公司 CPU scalar qualification 通过，原 rank0 GPU 尚未进入模型；不能报告完整 TP2 state PASS。
+2. 原入口回归 mock 掉 TP1 限制；新回归现在经过真实 helper，保留 incomplete communication 拒绝。
+3. Dense raw CMD 第一轮误差14.937550%仍失败；DP shape 修正不改变预测，当前 MP scalar 通信覆盖只是待核实发现。
+
+P3/P4 continuation,2026-11-14: CPU1114x exp-1114-160309-632835 completed24testsPASS1.75s, original15952parallel/128pipeline/64optimizercheapchecksPASS;27hashesindependentlyverified/released. DenseCPU1114y exp-1114-160309-622034 inspected120measuredranksteps/1320NCCLkernels with0outsidecomm phases,3hashesreleased; report:test_report_2026-11-14_dense_native_communication.md. DP~42–51msnative spans vs65.31–65.47msbackend comes from existing table extrapolation,FP16bytescorrect. Spansincludearrivalwaits; do not substitute them directly. Explicitoptimizer scalarcomm remains absent.
+
+P4 rank0GPU1114w exp-1114-160511-289773 failedatfirstEPexchange,1forward/0backward/1MoEboundary; all8RCAcategories completed andowner55127/container exit1/restart0 verified.288sourcehashesunchangedandfreeze released. Actual[0,2]nativeEPprefix all_gather→all_to_all,whileadapter missed directcountsgatheralias. Realpreprocess/mappingregression2FAILbeforechange; strictadapterpatchesdefiningandimportedgatherplusforcespreprocessuseofreconstructedcounts.35localchecksPASS14.45s/Python3.9grammarPASS; sourcechecks/companyCPUbeforefresh1H800rank0state. Nativegroups/order/scalarqualification unchanged,fullstate/formal/migrationremainunverified. Report:test_report_2026-11-14_qwen_ep_counts_replay.md.

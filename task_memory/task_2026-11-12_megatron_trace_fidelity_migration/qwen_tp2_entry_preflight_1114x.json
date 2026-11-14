@@ -1,0 +1,332 @@
+{
+  "started_at": "2026-11-14T08:03:14.044495+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "scope": "Corrected TP2 entry regression and cheap qualification reuse; GPU state and formal timing remain unverified.",
+  "native_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+  "native_work_sha256": "790d97f034ae3af65e77827cfdc002ae7051daae60cf50a1d3419f3fb1a08ae2",
+  "commands": [
+    {
+      "name": "runtime_tests",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_optimizer_replay.py",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_complete_replay.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "rank0_command",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+        "--native-command-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+        "--native-work-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+        "--ranks",
+        "0",
+        "--native-pipeline-ready",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/pipeline_ready.json",
+        "--native-parallel-ready",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/parallel_ready.json",
+        "--native-optimizer-ready",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114s/optimizer_ready.json",
+        "--native-expert-audit-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit",
+        "--native-reduction-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_rank0_fake_1114w",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_rank0_fake_1114w.json",
+        "--dry-run"
+      ],
+      "returncode": 0
+    }
+  ],
+  "execution_completed": true,
+  "passed": true,
+  "logical_expert_groups": {
+    "0": [
+      0,
+      2
+    ],
+    "1": [
+      1,
+      3
+    ],
+    "2": [
+      0,
+      2
+    ],
+    "3": [
+      1,
+      3
+    ],
+    "4": [
+      4,
+      6
+    ],
+    "5": [
+      5,
+      7
+    ],
+    "6": [
+      4,
+      6
+    ],
+    "7": [
+      5,
+      7
+    ]
+  },
+  "rank0_command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--native-work-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+    "--ranks",
+    "0",
+    "--native-pipeline-ready",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/pipeline_ready.json",
+    "--native-parallel-ready",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/parallel_ready.json",
+    "--native-optimizer-ready",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114s/optimizer_ready.json",
+    "--native-expert-audit-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/tensor_parallel/audit",
+    "--native-reduction-input-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/collectives/tensor_parallel",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_rank0_fake_1114w",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_rank0_fake_1114w.json"
+  ],
+  "parallel_collectives": 15952,
+  "operation_counts": {
+    "all_reduce": 336,
+    "all_gather": 5568,
+    "reduce_scatter": 3904,
+    "all_to_all": 6144
+  },
+  "pipeline_tensors": 128,
+  "optimizer_payloads": 64,
+  "scalar_groups": [
+    {
+      "members": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "tree": "(((1+2)+0)+3)",
+      "steps": [
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "step": 0,
+          "ordinal": 2,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        },
+        {
+          "step": 0,
+          "ordinal": 3,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((0+2)+3)+1)",
+            "(((0+3)+1)+2)",
+            "(((0+3)+2)+1)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+1)+(2+3))",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        },
+        {
+          "step": 1,
+          "ordinal": 2,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        },
+        {
+          "step": 1,
+          "ordinal": 3,
+          "matching_trees": [
+            "(((0+2)+1)+3)",
+            "(((0+2)+3)+1)",
+            "(((0+3)+2)+1)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        }
+      ]
+    },
+    {
+      "members": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "tree": "(((0+1)+2)+3)",
+      "steps": [
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "step": 0,
+          "ordinal": 2,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        },
+        {
+          "step": 0,
+          "ordinal": 3,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+1)+3)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+1)+0)",
+            "((0+1)+(2+3))",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        },
+        {
+          "step": 1,
+          "ordinal": 2,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+3)+1)+2)",
+            "(((1+2)+0)+3)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        },
+        {
+          "step": 1,
+          "ordinal": 3,
+          "matching_trees": [
+            "(((0+1)+2)+3)",
+            "(((0+1)+3)+2)",
+            "(((0+2)+3)+1)",
+            "(((0+3)+1)+2)",
+            "(((0+3)+2)+1)",
+            "(((1+2)+3)+0)",
+            "(((1+3)+0)+2)",
+            "(((1+3)+2)+0)",
+            "(((2+3)+0)+1)",
+            "(((2+3)+1)+0)",
+            "((0+1)+(2+3))",
+            "((0+2)+(1+3))",
+            "((0+3)+(1+2))"
+          ],
+          "fixed_tree_exact": true
+        }
+      ]
+    }
+  ],
+  "ready_paths": {
+    "parallel": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/parallel_ready.json",
+    "pipeline": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/pipeline_ready.json",
+    "optimizer": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114s/optimizer_ready.json"
+  },
+  "reused_ready_sha256": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/parallel_ready.json": "68a5cdd302c446bd806f4b74f1054dc15bc279d20178765ecbf1314d7b2c4b42",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/pipeline_ready.json": "5e79aae4bb236bf6590c59b234039d95985469573fc73346c091369b1e85d24c",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_inputs_1114n/optimizer_ready.json": "ecb725deb1a208b8c00b0e5995b09da706a92a8a263d1df5810a0318ae6ba711"
+  },
+  "checked_parallel_manifest_sha256": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step0/collectives.json": "7df88838ea0a7dac0daaa261926b1e8688150890a18f3f4ffea5aebef0d71550",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step1/collectives.json": "0d3f7fec4252e877722cf329754bca6eddd013d4287de2239a30abf1602fdc64",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank1/step0/collectives.json": "4e2dfc5e1deea28dd4f64918252f2eee5beabed0b7495639babc1270dc056f5b",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank1/step1/collectives.json": "1721389c1cd58180d52555fbcd2bf3373cf4715b4c7d5fdda3af98d135658c7f",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank2/step0/collectives.json": "f945fbcb71bb09d8d3fe293657756eeee38d511630943e7e0eb97d68fb5e71a5",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank2/step1/collectives.json": "61f247a03a2554a00a15b7f588c423e0e34ca4b9a30a36eebfd0bb33d3428522",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank3/step0/collectives.json": "81acbfa71fddda30db052093d9b79c106ac35a59fe8daa03aad06d34cbdee558",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank3/step1/collectives.json": "53e67c21cfeb5809137436a91a6d02d6b3e982e2055d595111afb07f51567b5b",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank4/step0/collectives.json": "8fe1ab036fac5ee9926432eaa61b6b87acd17330912c4ac5701b3d3037f726b0",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank4/step1/collectives.json": "345cfb2d09dbc8820aa5a690da7cbe33bc031e4150bdc5f5618ff317af2ad863",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank5/step0/collectives.json": "819da4c887bac6c4b58236fdc37467762731628fd4ed678a1161277452e6e66d",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank5/step1/collectives.json": "6017448290b91e385e34698792934fe67b26f01d24685d689bd658a529239ec6",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank6/step0/collectives.json": "fd0b4fc73e1c8ce02e1f30551a879c5be47fe555d7b54732cc0c89f536b4ff0f",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank6/step1/collectives.json": "04fa98e53ec7d147af4e0d3676e12e773ab84961416540c0b24eef9a20bd2007",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank7/step0/collectives.json": "9a088c56221fe12df1ba75a62c12cf6ea3742b0d2534617c2bcfbeb587de8046",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank7/step1/collectives.json": "06b09e02a1331d07e124f89b50da6d8d74de918b3474599b185ac6cb3df26f83"
+  },
+  "full_validation_repeated": false,
+  "finished_at": "2026-11-14T08:03:30.972374+00:00"
+}

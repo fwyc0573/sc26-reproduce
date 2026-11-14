@@ -1,0 +1,376 @@
+{
+  "job": "exp-1114-155939-203926",
+  "scope": "CPU wrapper failed after 24 passing entry tests; no GPU allocation.",
+  "cause": "Additional direct profiler import precedes megatron.core and re-enters the package before trace_decorator is initialized.",
+  "correction": "Use the already verified core-first project import sequence before reading the existing logical group classes.",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-155939-203926",
+        "uid": "c5b919a7-c474-4ff7-87d3-46d8e4c75cb2",
+        "creationTimestamp": "2026-11-14T07:59:39Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-14T08:00:05Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-14T08:00:05Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-155939-203926-cfcd2084",
+        "uid": "e03fbd63-8f3e-4499-ad5c-5fc123d6e1e4",
+        "creationTimestamp": "2026-11-14T07:59:40Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1114-155939-203926",
+            "uid": "c5b919a7-c474-4ff7-87d3-46d8e4c75cb2",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T07:59:40Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T08:00:04Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T08:00:04Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T07:59:40Z"
+          }
+        ],
+        "hostIP": "10.191.6.31",
+        "podIP": "10.191.6.31",
+        "podIPs": [
+          {
+            "ip": "10.191.6.31"
+          }
+        ],
+        "startTime": "2026-11-14T07:59:40Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-14T07:59:42Z",
+                "finishedAt": "2026-11-14T08:00:03Z",
+                "containerID": "containerd://bd5d580dc3d9df16784897e93632d7a36924ce56aa5b43283f5922fdd8568b42"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://bd5d580dc3d9df16784897e93632d7a36924ce56aa5b43283f5922fdd8568b42",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0018.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-14T08:00:05Z"
+      }
+    }
+  },
+  "incident_logs": {
+    "query": "incident-logs",
+    "job": "exp-1114-155939-203926",
+    "replica": "exp-1114-155939-203926-cfcd2084",
+    "rjob_uid": "c5b919a7-c474-4ff7-87d3-46d8e4c75cb2",
+    "replica_uid": "e03fbd63-8f3e-4499-ad5c-5fc123d6e1e4",
+    "started_at": "2026-11-14T08:01:15.164243+00:00",
+    "ok": true,
+    "response": {
+      "method": "GET",
+      "path": "/kapis/rjob.brainpp.cn/v1alpha1/tenants/shai/projects/shai-core/rjobs/exp-1114-155939-203926/logs/query_range",
+      "parameters": {
+        "replicas": "exp-1114-155939-203926-cfcd2084",
+        "start": "1794643140000000000",
+        "end": "1794643320000000000",
+        "direction": "forward",
+        "limit": 3000
+      },
+      "timeout_seconds": 45.0,
+      "scope": "/shai/shai-core",
+      "http_status": 200,
+      "body": {
+        "status": "Success",
+        "code": 200,
+        "data": [
+          {
+            "timestamp": "1794643182980156000",
+            "line": "[2026-11-14T15:59:42+08:00] exp-1114-155939-203926-cfcd2084 >> {\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-14T07:59:42.980Z\"}",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-14T07:59:42.980Z\"}"
+          },
+          {
+            "timestamp": "1794643183011545000",
+            "line": "[2026-11-14T15:59:43+08:00] exp-1114-155939-203926-cfcd2084 >> 2026/11/14 07:59:43 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "2026/11/14 07:59:43 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server"
+          },
+          {
+            "timestamp": "1794643202111422000",
+            "line": "[2026-11-14T16:00:02+08:00] exp-1114-155939-203926-cfcd2084 >> /opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/attention.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "/opt/conda/envs/megatron_env/lib/python3.9/site-packages/transformer_engine/pytorch/attention.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81."
+          },
+          {
+            "timestamp": "1794643202111454000",
+            "line": "[2026-11-14T16:00:02+08:00] exp-1114-155939-203926-cfcd2084 >>   from pkg_resources import packaging",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  from pkg_resources import packaging"
+          },
+          {
+            "timestamp": "1794643203384999000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >> Traceback (most recent call last):",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "Traceback (most recent call last):"
+          },
+          {
+            "timestamp": "1794643203385775000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-tp2-entry-worker-1114v.py\", line 163, in <module>",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/tmp/megatron-qwen-tp2-entry-worker-1114v.py\", line 163, in <module>"
+          },
+          {
+            "timestamp": "1794643203385792000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     main()",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    main()"
+          },
+          {
+            "timestamp": "1794643203385796000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/tmp/megatron-qwen-tp2-entry-worker-1114v.py\", line 119, in main",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/tmp/megatron-qwen-tp2-entry-worker-1114v.py\", line 119, in main"
+          },
+          {
+            "timestamp": "1794643203385798000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     from megatron.profiler.parallel_group_manager import ParallelGroupManager",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    from megatron.profiler.parallel_group_manager import ParallelGroupManager"
+          },
+          {
+            "timestamp": "1794643203385801000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py\", line 7, in <module>",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py\", line 7, in <module>"
+          },
+          {
+            "timestamp": "1794643203385803000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     from .v1.communication_hooks import CommunicationHook, comm_hook  ",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    from .v1.communication_hooks import CommunicationHook, comm_hook  "
+          },
+          {
+            "timestamp": "1794643203385805000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/v1/communication_hooks.py\", line 9, in <module>",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/v1/communication_hooks.py\", line 9, in <module>"
+          },
+          {
+            "timestamp": "1794643203386601000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     from megatron.core import parallel_state",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    from megatron.core import parallel_state"
+          },
+          {
+            "timestamp": "1794643203386613000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/__init__.py\", line 1, in <module>",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/__init__.py\", line 1, in <module>"
+          },
+          {
+            "timestamp": "1794643203386615000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     import megatron.core.tensor_parallel",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    import megatron.core.tensor_parallel"
+          },
+          {
+            "timestamp": "1794643203386618000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/__init__.py\", line 3, in <module>",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/__init__.py\", line 3, in <module>"
+          },
+          {
+            "timestamp": "1794643203386621000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     from .layers import (",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    from .layers import ("
+          },
+          {
+            "timestamp": "1794643203386623000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/layers.py\", line 22, in <module>",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/core/tensor_parallel/layers.py\", line 22, in <module>"
+          },
+          {
+            "timestamp": "1794643203387094000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >>     from megatron.profiler import trace_decorator",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "    from megatron.profiler import trace_decorator"
+          },
+          {
+            "timestamp": "1794643203387102000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >> ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler' (most likely due to a circular import) (/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py)",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "ImportError: cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler' (most likely due to a circular import) (/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py)"
+          },
+          {
+            "timestamp": "1794643203757058000",
+            "line": "[2026-11-14T16:00:03+08:00] exp-1114-155939-203926-cfcd2084 >> ExitCode= 1",
+            "pod": "exp-1114-155939-203926-cfcd2084",
+            "node": "gpu-h800-0018.host.platform.shaipower.com",
+            "message": "ExitCode= 1"
+          }
+        ],
+        "has_more": false,
+        "next_cursor": "",
+        "cursor_paging": true
+      }
+    },
+    "finished_at": "2026-11-14T08:01:16.316573+00:00"
+  },
+  "query_coverage": [
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.161979+00:00",
+      "finished_at": "2026-11-14T08:01:15.385118+00:00"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.163364+00:00",
+      "finished_at": "2026-11-14T08:01:15.492780+00:00"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.164243+00:00",
+      "finished_at": "2026-11-14T08:01:16.316573+00:00"
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.168484+00:00",
+      "finished_at": "2026-11-14T08:01:16.660767+00:00"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.160529+00:00",
+      "finished_at": "2026-11-14T08:01:29.043317+00:00"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.158606+00:00",
+      "finished_at": "2026-11-14T08:01:29.046184+00:00"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.166851+00:00",
+      "finished_at": "2026-11-14T08:01:37.034118+00:00"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "started_at": "2026-11-14T08:01:15.165211+00:00",
+      "finished_at": "2026-11-14T08:01:37.043407+00:00"
+    }
+  ],
+  "raw_evidence_directory": "/data/ycfeng/tmp/megatron-qwen-tp2-entry-rca-1114v",
+  "raw_evidence_sha256": {
+    "objects.json": "2f20fa0a2269864b595a19c7ea22c2fdfe3065657c810035bee67f74f2554511",
+    "rjob-live-events.json": "95a01009d55f1e4f5521db53e5ee94aa354b95fb4d6fdb732ebe5e0511bb9f3d",
+    "replica-live-events.json": "89927e32b77f66e5005fe0507bde4762553fa6792457ff6e14984436c51e9558",
+    "incident-logs.json": "0547546866a7abb9beed58f24868182988f8c0a25bcac8b2fd26162eba818afe",
+    "existing-deepscan.json": "37ccf1eee4cc68ef4317818a33e73192042155ee8dbf5aa59db121743b6c517a",
+    "replica-historical-events.json": "ac7f49abdef3448e22a0d13316ab80c374b1fd6af8977904296c70875452d869",
+    "rjob-historical-events.json": "f91ce66c4ec864156bab78bd1503e2ce424a2d4601725074be49dd33f0c9a4b8",
+    "replica-audit.json": "52d3e45e07af96c2ab2cec56869d98329f917a9a4ece4fc5727f9b2e82d48823",
+    "rjob-audit.json": "f07f29de87abdc938387920ab4b1fd2b4ce8db9cbb59a05f122b8a4eaf6e4371",
+    "index.json": "43840923aa758a8b403263840ec583066a6e8e02ea1197dc80e9b7858d9a2363"
+  },
+  "initiating_manual_stop_actor": "UNKNOWN",
+  "initiating_manual_stop_reason": "UNKNOWN",
+  "initiating_manual_stop_time": "UNKNOWN"
+}

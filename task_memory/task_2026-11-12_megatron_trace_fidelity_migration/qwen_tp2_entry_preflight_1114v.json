@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-11-14T07:59:43.751452+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "scope": "Corrected TP2 entry regression and cheap qualification reuse; GPU state and formal timing remain unverified.",
+  "native_work_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_work_recovered_1114n.json",
+  "native_work_sha256": "790d97f034ae3af65e77827cfdc002ae7051daae60cf50a1d3419f3fb1a08ae2",
+  "commands": [
+    {
+      "name": "runtime_tests",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_optimizer_replay.py",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/unit_tests/profiler/test_qwen_complete_replay.py"
+      ],
+      "returncode": 0
+    }
+  ],
+  "execution_completed": false,
+  "passed": false,
+  "error": {
+    "type": "ImportError",
+    "message": "cannot import name 'trace_decorator' from partially initialized module 'megatron.profiler' (most likely due to a circular import) (/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/megatron/profiler/__init__.py)"
+  }
+}

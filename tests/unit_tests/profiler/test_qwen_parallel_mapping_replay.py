@@ -48,7 +48,8 @@ def production_mappings(monkeypatch, rank):
         nvtx=SimpleNamespace(range_push=lambda label: None, range_pop=lambda: None),
         get_tensor_model_parallel_world_size=lambda: 1,
         get_tensor_model_parallel_rank=lambda: 0,
-        get_tensor_model_parallel_group=lambda: None)
+        get_tensor_model_parallel_group=lambda: None,
+        get_expert_model_parallel_group=lambda: None)
     path = ROOT / "megatron/core/tensor_parallel/mappings.py"
     utils = ROOT / "megatron/core/tensor_parallel/utils.py"
     split = next(node for node in ast.parse(utils.read_text()).body
@@ -69,6 +70,20 @@ def production_mappings(monkeypatch, rank):
     package.mappings, package.layers = mappings, layers
     for module in (package, mappings, layers):
         monkeypatch.setitem(sys.modules, module.__name__, module)
+    dispatcher = ModuleType("megatron.core.transformer.moe.token_dispatcher")
+    dispatcher.torch = torch
+    dispatcher._gather_along_first_dim_expert_parallel = mappings._gather_along_first_dim_expert_parallel
+    dispatcher_path = ROOT / "megatron/core/transformer/moe/token_dispatcher.py"
+    dispatcher_class = next(node for node in ast.parse(dispatcher_path.read_text()).body
+                            if getattr(node, "name", None) == "MoEAlltoAllTokenDispatcher")
+    preprocess = next(node for node in dispatcher_class.body if getattr(node, "name", None) == "preprocess")
+    exec(compile(ast.Module(body=[preprocess], type_ignores=[]), str(dispatcher_path), "exec"),
+         dispatcher.__dict__)
+    dispatcher.MoEAlltoAllTokenDispatcher = type("MoEAlltoAllTokenDispatcher", (), {"preprocess": dispatcher.preprocess})
+    moe = ModuleType("megatron.core.transformer.moe")
+    moe.token_dispatcher = dispatcher
+    monkeypatch.setitem(sys.modules, moe.__name__, moe)
+    monkeypatch.setitem(sys.modules, dispatcher.__name__, dispatcher)
     monkeypatch.setattr(torch.distributed, "get_world_size", lambda group: 1)
     return mappings, layers, profiler, calls
 
@@ -236,3 +251,53 @@ def test_changed_local_send_is_refused_and_patches_restore_after_failure(tmp_pat
             mappings.gather_from_sequence_parallel_region(sends[0] + 1)
     assert (mappings._gather_along_first_dim, layers._gather_along_first_dim, profiler.reduce_wrapper) == originals
     assert not replay.results
+
+
+@pytest.mark.parametrize("rank", [0, 2])
+def test_dispatcher_ep_counts_gather_precedes_token_exchange(tmp_path, monkeypatch, rank):
+    mappings, _, _, _ = production_mappings(monkeypatch, rank // 2)
+    dispatcher_module = sys.modules["megatron.core.transformer.moe.token_dispatcher"]
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda self: self)
+    monkeypatch.setattr(torch.cuda, "current_device", lambda: "cpu")
+    members = [0, 2]
+    counts = [torch.tensor([1, 2, 3, 4]), torch.tensor([4, 3, 2, 1])]
+    global_counts = torch.cat(counts)
+    splits = [[3, 7], [7, 3]]
+    sends = [torch.arange(20.0).reshape(10, 2), torch.arange(20.0, 40.0).reshape(10, 2)]
+    outputs = [torch.cat([value.split(sizes)[position] for value, sizes in zip(sends, splits)])
+               for position in range(2)]
+    for position, peer in enumerate(members):
+        capture = ParallelCollectiveCapture(tmp_path, peer, 0)
+        capture.collective("all_gather", counts[position], global_counts, members, lambda: None)
+        capture.collective("all_to_all", sends[position], outputs[position], members, lambda: None,
+                           input_splits=splits[position], output_splits=splits[position])
+        capture.finish()
+    ready = write_readiness(tmp_path, members)
+    replay = ParallelCollectiveReplay(tmp_path, rank, 0, ready)
+    position = members.index(rank)
+    config = SimpleNamespace(is_scaling_mode=True, expert_model_parallel_size=2, exp_rank=position,
+        num_moe_experts=4, num_global_tokens_per_expert=torch.zeros_like(global_counts),
+        per_rank_dispatching_results={position: {"num_local_tokens_per_expert": counts[position]}})
+    dispatcher = SimpleNamespace(config=config, num_experts=4, num_local_experts=2,
+                                 local_expert_indices=list(range(position * 2, position * 2 + 2)))
+    original = dispatcher_module._gather_along_first_dim_expert_parallel
+    with replay_parallel_mappings(lambda: replay, lambda: {"exp": members}, io_range):
+        config.per_rank_dispatching_results[position]["num_local_tokens_per_expert"] = counts[position] + 1
+        with pytest.raises(ValueError, match="local parallel send differs"):
+            dispatcher_module.MoEAlltoAllTokenDispatcher.preprocess(dispatcher, torch.empty(0))
+        assert not replay.results
+        assert torch.equal(config.num_global_tokens_per_expert, torch.zeros_like(global_counts))
+        config.per_rank_dispatching_results[position]["num_local_tokens_per_expert"] = counts[position]
+        tokens = dispatcher_module.MoEAlltoAllTokenDispatcher.preprocess(dispatcher, torch.empty(0))
+        assert tokens.tolist() == [5, 5]
+        assert dispatcher.input_splits.tolist() == splits[position]
+        assert dispatcher.output_splits.tolist() == splits[position]
+        output = mappings.all_to_all(None, sends[position], dispatcher.output_splits,
+                                     dispatcher.input_splits, group_type="exp")
+        assert torch.equal(output, outputs[position])
+        assert [row["kind"] for row in replay.finish()] == ["all_gather", "all_to_all"]
+        # The alias must also check the live local counts before any token exchange.
+        with pytest.raises(ValueError, match="unqualified or repeated"):
+            dispatcher_module._gather_along_first_dim_expert_parallel(counts[position])
+    assert dispatcher_module._gather_along_first_dim_expert_parallel is original
+    assert torch.equal(config.num_global_tokens_per_expert, torch.zeros_like(global_counts))

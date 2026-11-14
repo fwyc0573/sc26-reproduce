@@ -1,0 +1,412 @@
+{
+  "job": "exp-1114-160511-289773",
+  "scope": "Strict TP2 rank0 diagnostic failed at first MoE EP exchange; formal timing and complete state remain unverified.",
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-160511-289773",
+        "uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+        "creationTimestamp": "2026-11-14T08:05:11Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-14T08:06:09Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-14T08:06:09Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-160511-289773-cfcd2084",
+        "uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+        "creationTimestamp": "2026-11-14T08:05:12Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1114-160511-289773",
+            "uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T08:05:21Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T08:06:08Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T08:06:08Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T08:05:13Z"
+          }
+        ],
+        "hostIP": "10.191.6.11",
+        "podIP": "10.191.6.11",
+        "podIPs": [
+          {
+            "ip": "10.191.6.11"
+          }
+        ],
+        "startTime": "2026-11-14T08:05:21Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-14T08:05:36Z",
+                "finishedAt": "2026-11-14T08:06:07Z",
+                "containerID": "containerd://08b6e0e2c0fa814ef0038207c32ab31d1517ed95752b85c8ecee7a5f57224c1d"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://08b6e0e2c0fa814ef0038207c32ab31d1517ed95752b85c8ecee7a5f57224c1d",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0002.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-14T08:06:09Z"
+      }
+    }
+  },
+  "collector_index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-11-14T08:05:00+00:00",
+      "end": "2026-11-14T08:08:00+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": true
+      },
+      {
+        "query": "replica-audit",
+        "ok": true
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "queries": {
+    "rjob-historical-events": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:08:57.513176+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/rjob-historical-events.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 1,
+      "pagination_complete": true
+    },
+    "replica-historical-events": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:08:57.516290+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/replica-historical-events.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 0,
+      "pagination_complete": true
+    },
+    "rjob-live-events": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:08:56.559543+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/rjob-live-events.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 1,
+      "pagination_complete": true
+    },
+    "replica-live-events": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:08:56.563084+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/replica-live-events.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 4,
+      "pagination_complete": true
+    },
+    "incident-logs": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:08:57.442766+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/incident-logs.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": null,
+      "pagination_complete": null
+    },
+    "rjob-audit": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:09:23.086313+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/rjob-audit.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 12,
+      "pagination_complete": true
+    },
+    "replica-audit": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:09:23.071586+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/replica-audit.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 1,
+      "pagination_complete": true
+    },
+    "existing-deepscan": {
+      "ok": true,
+      "collected_at": "2026-11-14T08:08:57.581245+00:00",
+      "original_file": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-rca-1114aa/existing-deepscan.json",
+      "rjob_uid": "04178bb2-f43d-45ab-bcd5-02363ccbf846",
+      "replica_uid": "d4166b3a-3f26-40ee-bcb9-4bd61965d73a",
+      "count": 0,
+      "pagination_complete": true
+    }
+  },
+  "audits": {
+    "rjob-audit": {
+      "count": 12,
+      "operations": [
+        "create",
+        "update"
+      ],
+      "non_null_data": 0,
+      "stop_rows": []
+    },
+    "replica-audit": {
+      "count": 1,
+      "operations": [
+        "create"
+      ],
+      "non_null_data": 0,
+      "stop_rows": []
+    }
+  },
+  "business_error": "ValueError: Fake parallel operation or per-group order differs from native",
+  "business_error_observed_at": "2026-11-14T08:06:06Z",
+  "partial_work": {
+    "forward_count": 1,
+    "backward_count": 0,
+    "moe_boundaries_started": 1
+  },
+  "native_manifest": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-native-manifest-1114w.json",
+  "native_manifest_sha256": "7df88838ea0a7dac0daaa261926b1e8688150890a18f3f4ffea5aebef0d71550",
+  "native_ep_prefix": [
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 4,
+      "group_ordinal": 0,
+      "kind": "all_gather",
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "async_op": false,
+      "input_identity": {
+        "shape": [
+          32
+        ],
+        "dtype": "torch.int64",
+        "sha256": "4ff06c0b8b05ebf31f2bf6caa311a52cabd453c146bec72452b97cf8488b84fd",
+        "raw_sha256": "4ff06c0b8b05ebf31f2bf6caa311a52cabd453c146bec72452b97cf8488b84fd"
+      },
+      "output_identity": {
+        "shape": [
+          64
+        ],
+        "dtype": "torch.int64",
+        "sha256": "ba4c4de880a6443a752d5366209f7ac704cbba5bb234a99734fa792f105935cd",
+        "raw_sha256": "ba4c4de880a6443a752d5366209f7ac704cbba5bb234a99734fa792f105935cd"
+      },
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step0/collective4.pt",
+      "bytes": 2712,
+      "mtime_ns": 1794636314876676890
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 6,
+      "group_ordinal": 1,
+      "kind": "all_to_all",
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "async_op": false,
+      "input_identity": {
+        "shape": [
+          1024,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "sha256": "ff1ca58cd2e87181e91c48e64d6d23fb9b5a242a14696f265ff19295e3b5dd03",
+        "raw_sha256": "ff1ca58cd2e87181e91c48e64d6d23fb9b5a242a14696f265ff19295e3b5dd03"
+      },
+      "input_splits": [
+        508,
+        516
+      ],
+      "output_splits": [
+        508,
+        488
+      ],
+      "output_identity": {
+        "shape": [
+          996,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "sha256": "d692c3ce75a8c6344fb220fe37e313b98c456e431d2f74d12274ed57468717fc",
+        "raw_sha256": "d692c3ce75a8c6344fb220fe37e313b98c456e431d2f74d12274ed57468717fc"
+      },
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step0/collective6.pt",
+      "bytes": 2070552,
+      "mtime_ns": 1794636314987671650
+    },
+    {
+      "rank": 0,
+      "step": 0,
+      "ordinal": 9,
+      "group_ordinal": 2,
+      "kind": "all_to_all",
+      "op": "SUM",
+      "members": [
+        0,
+        2
+      ],
+      "async_op": false,
+      "input_identity": {
+        "shape": [
+          996,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "sha256": "7969ce8f02944a0da960ffa5b08d2f0286cb08030ad69ea7527efce7fef07f35",
+        "raw_sha256": "7969ce8f02944a0da960ffa5b08d2f0286cb08030ad69ea7527efce7fef07f35"
+      },
+      "input_splits": [
+        508,
+        488
+      ],
+      "output_splits": [
+        508,
+        516
+      ],
+      "output_identity": {
+        "shape": [
+          1024,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "sha256": "f8eb8cf0ef0440439fe45392eec520fc408be06185cb3d0c55e6181360651296",
+        "raw_sha256": "f8eb8cf0ef0440439fe45392eec520fc408be06185cb3d0c55e6181360651296"
+      },
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_native_operands_1114c/parallel/tensor_parallel/rank0/step0/collective9.pt",
+      "bytes": 2070552,
+      "mtime_ns": 1794636315104918563
+    }
+  ],
+  "cause": "EP routing-count all_gather direct alias in token_dispatcher was absent from replay_parallel_mappings; the subsequent EP all_to_all tried to consume group ordinal0.",
+  "regression": "Actual production preprocess and mapping method bodies reproduce the same refusal for both group members before the correction.",
+  "negative_observations": "Returned objects show exit1/Error with restart0; no positive preemption/OOM/manual-stop record was returned. Empty query coverage does not exclude all platform incidents.",
+  "stop_actor": "UNKNOWN",
+  "initiating_stop_reason": "UNKNOWN",
+  "initiating_stop_request_time": "UNKNOWN",
+  "source_freeze_release": "ended_owner_verification_1114aa.json",
+  "raw_business_log": "/data/ycfeng/tmp/megatron-qwen-tp2-rank0-business-1114w.log"
+}

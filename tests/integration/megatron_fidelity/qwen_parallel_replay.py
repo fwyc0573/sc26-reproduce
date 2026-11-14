@@ -116,6 +116,7 @@ def replay_parallel_mappings(active, groups, replay_range):
 
     import torch
     from megatron.core.tensor_parallel import layers, mappings
+    from megatron.core.transformer.moe import token_dispatcher
     import megatron.profiler as profiler
 
     def replay_output(output, kind, input_, group_type="tp", last_dimension=False, in_place=False, **details):
@@ -137,6 +138,30 @@ def replay_parallel_mappings(active, groups, replay_range):
     original_reduce = profiler.reduce_wrapper
     original_allreduce = profiler.allreduce_wrapper
     original_exchange = mappings._profiled_all_to_all_single
+    original_expert_gather = mappings._gather_along_first_dim_expert_parallel
+    original_preprocess = token_dispatcher.MoEAlltoAllTokenDispatcher.preprocess
+
+    @wraps(original_expert_gather)
+    def expert_gather(input_, func=None):
+        output = original_expert_gather(input_, func=func)
+        replay = active()
+        if replay is None:
+            return output
+        with replay_range(), torch.no_grad():
+            return replay.reconstruct("all_gather", input_, groups()["exp"])
+
+    @wraps(original_preprocess)
+    def preprocess(self, indices):
+        if active() is None:
+            return original_preprocess(self, indices)
+        # Strict TP2 replay must use the reconstructed gather rather than the
+        # synthetic routing table normally supplied by fake MoE dispatch.
+        routing_counts = self.config.num_global_tokens_per_expert
+        del self.config.num_global_tokens_per_expert
+        try:
+            return original_preprocess(self, indices)
+        finally:
+            self.config.num_global_tokens_per_expert = routing_counts
 
     @wraps(original_reduce)
     def reduce(input_, func=None, op=torch.distributed.ReduceOp.SUM, async_op=False, tp_group=None):
@@ -177,6 +202,9 @@ def replay_parallel_mappings(active, groups, replay_range):
         patches.enter_context(patch.object(profiler, "allreduce_wrapper", allreduce))
         patches.enter_context(patch.object(layers, "allreduce_wrapper", allreduce))
         patches.enter_context(patch.object(mappings, "_profiled_all_to_all_single", exchange))
+        patches.enter_context(patch.object(mappings, "_gather_along_first_dim_expert_parallel", expert_gather))
+        patches.enter_context(patch.object(token_dispatcher, "_gather_along_first_dim_expert_parallel", expert_gather))
+        patches.enter_context(patch.object(token_dispatcher.MoEAlltoAllTokenDispatcher, "preprocess", preprocess))
         for name, (kind, last_dimension) in operations.items():
             replacement = mapping(getattr(mappings, name), kind, last_dimension)
             patches.enter_context(patch.object(mappings, name, replacement))
