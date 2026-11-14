@@ -1,0 +1,95 @@
+{
+  "observed_at": "2026-11-14T09:10:28.308039+00:00",
+  "scope": "Independent inspection of original odd-rank two-step work/state evidence; deterministic qualification only, not formal timing.",
+  "business_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_odd_fake_1114bc.json",
+  "business_sha256": "cdcc0b58f0cabc0e4c3b6bcb120648a4dffde4ddb9f4c03ab32d1dcfc4c549eb",
+  "state_check_count": 104,
+  "parallel_boundary_count": 7976,
+  "ranks": [
+    {
+      "rank": 1,
+      "state_checks": 26,
+      "state_exact": true,
+      "parallel_steps": [
+        {
+          "step": 0,
+          "boundary_count": 977,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        },
+        {
+          "step": 1,
+          "boundary_count": 977,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        }
+      ],
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank1/expert_receive_replay.json",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank1/rank0.json"
+    },
+    {
+      "rank": 3,
+      "state_checks": 26,
+      "state_exact": true,
+      "parallel_steps": [
+        {
+          "step": 0,
+          "boundary_count": 977,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        },
+        {
+          "step": 1,
+          "boundary_count": 977,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        }
+      ],
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank3/expert_receive_replay.json",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank3/rank0.json"
+    },
+    {
+      "rank": 5,
+      "state_checks": 26,
+      "state_exact": true,
+      "parallel_steps": [
+        {
+          "step": 0,
+          "boundary_count": 1017,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        },
+        {
+          "step": 1,
+          "boundary_count": 1017,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        }
+      ],
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank5/expert_receive_replay.json",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank5/rank0.json"
+    },
+    {
+      "rank": 7,
+      "state_checks": 26,
+      "state_exact": true,
+      "parallel_steps": [
+        {
+          "step": 0,
+          "boundary_count": 1017,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        },
+        {
+          "step": 1,
+          "boundary_count": 1017,
+          "all_local_inputs_exact": true,
+          "all_input_only_outputs_exact": true
+        }
+      ],
+      "receipt": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank7/expert_receive_replay.json",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_odd_fake_1114bc/tensor_parallel_rank7/rank0.json"
+    }
+  ],
+  "passed": true
+}

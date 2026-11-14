@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | All eight Qwen TP2 ranks have deterministic two-step state qualification; MP scalar representation and formal timing remain the P3/P4 frontier. |
 | 2026-11-14 | Consumed actual scalar CPU PASS and rank0 pre-model TP1 helper failure; released readers and corrected TP2 entry using existing logical membership. |
 | 2026-11-14 | All original readers ended and855hashes released; TP2 CPU failure is an audit-path publishing defect; recover immutable inputs on CPU and verify complete Dense rebased simulations. |
 | 2026-11-14 | Corrected single-step batch ID alignment; two raw repetitions now preserve timings and show11.176282% step error. Full formal preparation must use the correction. |
@@ -64,6 +65,8 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |
+
+P3/P4 current frontier,2026-11-14: Qwen1114bc odd1/3/5/7 now passes104statechecks and7976boundaries;independentAPI/source release1114be ends its288-file freeze. Retained even ranks complete all8 two-step deterministic state checks; do not rerun passed state cases solely for this milestone. Dense coarse timing still fails; native optimizer MP scalar communication is absent from suboperations. Reuse existing CMD decorators, MP rank groups and collective backend mechanisms to represent reachable scalar reductions, verify strict replay is still invoked, then qualify affected matched timing/default/overlap. This does not change schemas, tolerances, coarse ops or the dependency on necessary old-version qualification before migration.
 
 ## Dependencies
 
