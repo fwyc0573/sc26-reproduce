@@ -1,0 +1,10 @@
+{
+  "scope": "Narrow repository draft skill update; no new execution/timing qualification.",
+  "validator": "Skill is valid!",
+  "reference_links_checked": 26,
+  "live_unique_source_hashes_checked": 2185,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/skills/megatron-capture-migration/SKILL.md": "e98cd3d807271bea1183b3a71f3d5670ee0b7446de44b10f2e112f18cb1d0860",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/skills/megatron-capture-migration/references/verified-findings.md": "ab6d1595a8ed3d73c8462888554f58616f28b0fbdf822e9fed898e4f51f610bf"
+  }
+}

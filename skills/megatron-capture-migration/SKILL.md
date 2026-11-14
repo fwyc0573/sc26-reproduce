@@ -17,7 +17,7 @@ Completion: source/runtime identities and an executable matched case are recorde
 
 ## Qualify actual execution
 
-Start from the prescribed interpreter and offline inputs. A successful import or command exit establishes only that checked capability. Inspect complete F/B counts, gradient finalization, optimizer success and the resulting artifacts. For target runtime or constructor failures, read the target runtime cases in [verified findings](references/verified-findings.md); qualify the actual configured constructors and selected fused-kernel branches before allocating another GPU.
+Start from the prescribed interpreter and offline inputs. A successful import or command exit establishes only that checked capability. Inspect complete F/B counts, gradient finalization, optimizer success and the resulting artifacts. For target runtime or constructor failures, read the target runtime cases in [verified findings](references/verified-findings.md); qualify the actual configured constructors and selected fused-kernel branches before allocating another GPU. Fake admission can change native safety checks; restore the matched native configuration before construction, using its actual precision-specific values.
 
 When TP or EP is represented by physical singleton groups, read [verified findings](references/verified-findings.md). Check actual weight initialization, intermediate tensor dimensions, routes, local send values and receive values. Exercise the real autograd and third-party collective call paths. An embedding-body stub can miss an outer physical-world-size guard; a top-level Torch replacement can miss implementation-module bindings.
 
@@ -41,7 +41,7 @@ Completion: the required target capture, communication metadata and simulation p
 
 ## Verify and retain evidence
 
-Use paired instrumentation controls to separate recorder perturbation from changed computation. CUDA event elapsed, active GPU intervals and whole-step elapsed remain distinct measurements. Before subtracting a scalar collective interval from its coarse parent, read the scalar synchronization case in [verified findings](references/verified-findings.md) and identify queued computation inside the wait. Investigate their differences before changing capture behavior; exclude explicitly marked experimental replay I/O only under the defined measurement protocol.
+Use paired instrumentation controls to separate recorder perturbation from changed computation. For same-operation raw spans that include communication or standalone compute regions, read the Dense same-CMD case in [verified findings](references/verified-findings.md) before interpreting a phase sum. CUDA event elapsed, active GPU intervals and whole-step elapsed remain distinct measurements. Before subtracting a scalar collective interval from its coarse parent, read the scalar synchronization case in [verified findings](references/verified-findings.md) and identify queued computation inside the wait. Investigate their differences before changing capture behavior; exclude explicitly marked experimental replay I/O only under the defined measurement protocol.
 
 Apply the declared compute and simulated-step bounds per required case/rank and phase. An aggregate pass cannot compensate for a failed required component. Retain raw metrics, absolute/relative errors, work qualification, simulator inputs and limits. Reuse CPU-qualified immutable operands with identity and change checks rather than repeating GPU preparation.
 

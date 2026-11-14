@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Narrow migration draft skill update validated against actual constructor/observer/same-CMD evidence; native publication and rank3 remain active. |
 | 2026-11-15 | Verified four target Qwen H800 constructors and source release; began in-place rank2 same-CMD diagnosis. |
 | 2026-11-15 | Verified actual group/ordinal CPU correction, native fake backend API prerequisite and refreshed qualification preflight; GPU consumers remain running. |
 | 2026-11-15 | Verified failed checkpoint deletion and submitted corrected native operand successor. |
@@ -5665,3 +5666,6 @@ P5b target strict fake preparation CPU1115hh: owner76804exit0consumed. Newentry 
 
 
 P5b final fake-entry source1115hj: inspected native fake defaultgroup get_rank returns logical rank, so new audit explicitly records fake scope and the supported single physicalworker0 instead of mislabeling logicalrank3 asphysicalrank3. Retain original greenhh source/report/log; owner67437 exits0consumed and current-source CPUpreflight rechecks all4retained records/comparator/refusal/guardconstruction with currenthash PASS. No native guard/replay/arithmetic/sourcefreeze change and noGPU/state/timingqualification. Stop extending thisCPUpreflight and wait actualqualifiedinputs.
+
+
+P7 incremental draft1115hm: skill-creator/writing-for-agents mechanics applied to existing repository skill only. Add measured native BF16/FP16 NaNcheck restoration, actual AlltoAll CUDA constructor limit, removed dispatcher observer seam and rank2 same-CMD raw/active/zero-grad distinction with existing reports. quick_validate passes; all reference targets and2185 unique live frozen hashes pass. No global install/newGPU/forward behavioral claim; skill remains draft and P7 acceptance unfinished. Stop extending this completed narrow documentation change. Native/Dense owners26016/4294 remain Running in1115hl; complete native publication and rank3 controls are the mainline.
