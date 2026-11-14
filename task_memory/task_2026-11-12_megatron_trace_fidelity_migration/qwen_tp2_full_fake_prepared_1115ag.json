@@ -1,0 +1,17 @@
+{
+  "scope": "Prepared three-window TP2 exact-state GPU execution; no submission or state/timing acceptance.",
+  "grammar_python39": true,
+  "sdk_dry_run_passed": true,
+  "gpu": 8,
+  "cpu": 64,
+  "memory_mi": 256000,
+  "rdma_limits": {
+    "mellanox.com/mlnx_rdma": 1,
+    "rdma/mlnx_shared": 8
+  },
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-qwen-tp2-full-fake-worker-1115ag.py": "d369da255463d105a6ef8dcfa73359b118b72707b93618b46b27ae7733e3faf6",
+    "/data/ycfeng/tmp/megatron-qwen-tp2-full-fake-launch-1115ag.py": "4034e8f61f799ad3bb7081b3259456db6317a695a21e5dbd9e93d3f4b0f1c36b"
+  },
+  "submission_exists": false
+}

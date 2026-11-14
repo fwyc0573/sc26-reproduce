@@ -1,0 +1,98 @@
+{
+  "observed_at": "2026-11-14T17:16:48.891091+00:00",
+  "windows": [
+    {
+      "repetition": 1,
+      "started": true,
+      "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-6aba37bb-415f-01ff-e0b7-581970d61c77)\nGPU 1: NVIDIA H800 (UUID: GPU-7e51ad0e-602d-3f0e-24b2-2db750cfef10)\nGPU 2: NVIDIA H800 (UUID: GPU-06fa2b0b-80bb-a6a7-b169-e9dd6c31a56e)\nGPU 3: NVIDIA H800 (UUID: GPU-25ad69e2-1941-c25f-1064-35fbea37884c)\nGPU 4: NVIDIA H800 (UUID: GPU-ab49172c-4ebd-63f5-3863-b16ad1b97f32)\nGPU 5: NVIDIA H800 (UUID: GPU-767a69ed-bd0e-6387-3a9b-c476f5079df4)\nGPU 6: NVIDIA H800 (UUID: GPU-f8869b04-75db-36e9-1d87-9b22429fb3af)\nGPU 7: NVIDIA H800 (UUID: GPU-f1b42a11-60a6-0259-2362-41cea26493ba)\n",
+      "completed_ranks": 0,
+      "execution_completed": false,
+      "logs": [
+        {
+          "rank": 0,
+          "bytes": 34466,
+          "last_step": null,
+          "tail": [
+            "rank:0, finish optimizer.step profile iter 2/15 ...",
+            "rank:0, finish optimizer.step profile iter 3/15 ...",
+            "rank:0, finish optimizer.step profile iter 4/15 ..."
+          ]
+        },
+        {
+          "rank": 1,
+          "bytes": 34472,
+          "last_step": null,
+          "tail": [
+            "rank:1, finish optimizer.step profile iter 2/15 ...",
+            "rank:1, finish optimizer.step profile iter 3/15 ...",
+            "rank:1, finish optimizer.step profile iter 4/15 ..."
+          ]
+        },
+        {
+          "rank": 2,
+          "bytes": 34466,
+          "last_step": null,
+          "tail": [
+            "rank:2, finish optimizer.step profile iter 2/15 ...",
+            "rank:2, finish optimizer.step profile iter 3/15 ...",
+            "rank:2, finish optimizer.step profile iter 4/15 ..."
+          ]
+        },
+        {
+          "rank": 3,
+          "bytes": 34420,
+          "last_step": null,
+          "tail": [
+            "rank:3, finish optimizer.step profile iter 1/15 ...",
+            "rank:3, finish optimizer.step profile iter 2/15 ...",
+            "rank:3, finish optimizer.step profile iter 3/15 ..."
+          ]
+        },
+        {
+          "rank": 4,
+          "bytes": 34548,
+          "last_step": null,
+          "tail": [
+            "rank:4, finish optimizer.step profile iter 2/15 ...",
+            "rank:4, finish optimizer.step profile iter 3/15 ...",
+            "rank:4, finish optimizer.step profile iter 4/15 ..."
+          ]
+        },
+        {
+          "rank": 5,
+          "bytes": 34554,
+          "last_step": null,
+          "tail": [
+            "rank:5, finish optimizer.step profile iter 2/15 ...",
+            "rank:5, finish optimizer.step profile iter 3/15 ...",
+            "rank:5, finish optimizer.step profile iter 4/15 ..."
+          ]
+        },
+        {
+          "rank": 6,
+          "bytes": 34548,
+          "last_step": null,
+          "tail": [
+            "rank:6, finish optimizer.step profile iter 2/15 ...",
+            "rank:6, finish optimizer.step profile iter 3/15 ...",
+            "rank:6, finish optimizer.step profile iter 4/15 ..."
+          ]
+        },
+        {
+          "rank": 7,
+          "bytes": 34554,
+          "last_step": null,
+          "tail": [
+            "rank:7, finish optimizer.step profile iter 2/15 ...",
+            "rank:7, finish optimizer.step profile iter 3/15 ...",
+            "rank:7, finish optimizer.step profile iter 4/15 ..."
+          ]
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "started": false
+    }
+  ]
+}

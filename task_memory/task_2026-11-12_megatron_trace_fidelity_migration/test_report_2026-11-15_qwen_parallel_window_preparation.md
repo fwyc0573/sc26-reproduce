@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Submitted the two remaining expert windows after verified GPU release; prepared the three TP2 windows without allocating GPUs. |
 | 2026-11-15 | Recorded complete TP2window0 qualification, four cloud report identities and independent19source release. |
 | 2026-11-15 | Added completed-nativewindow2 CPUsubmission and actual pipeline960; laterqualification remains active. |
 | 2026-11-15 | Recorded reusable CPU entry, prepared source/resource checks and actual window1pipeline qualification; later stages remain active. |
@@ -78,3 +79,15 @@ Both commands exit0. The scoped remote read limits address space to30GiB and ver
 | Cloud/source/terminal | All published hashes match; actual terminal/container/image/NFS/creator/source |4/4 cloud identities;Succeeded/container0/restart0/19source hashes | PASS |
 
 Native work SHA256 `9e68dc4871b14260b0d0c6d6f52cbd555dca2553b2e24ae583c0e4fde3714c64` matches every qualifier. Only this19-source reader is released. Full qualification and commands remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/`; large119640-comparison report is referenced by hash and is not duplicated locally. Current TP2fake state and timing remain pending; windows1/2 continue CPU parallel qualification. A supported fixed scalar tree is arithmetic evidence, not identification of physical NCCL.
+
+
+## Three-window GPU execution preparation
+
+`/data/ycfeng/tmp/megatron-qwen-tp2-full-fake-worker-1115ag.py` will run the existing exact-state CLI for all three qualified TP2 windows sequentially. It verifies the frozen source and published report hashes and checks that the current generated commands exactly equal CPU-published commands. The launcher requires each CPU owner0/independent release and the remaining expert job's actual PASS/source/container release before submission. It has no submission receipt and has allocated no GPU.
+
+```bash
+python3 -c 'import ast; from pathlib import Path; [ast.parse(Path(p).read_text(), feature_version=(3,9)) for p in ["/data/ycfeng/tmp/megatron-qwen-tp2-full-fake-worker-1115ag.py", "/data/ycfeng/tmp/megatron-qwen-tp2-full-fake-launch-1115ag.py"]]'
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-tp2-full-fake-launch-1115ag.py --dry-run
+```
+
+Both grammar checks and actual SDK dry-run exit0. Serialized resources are8GPU/64CPU/256000Mi, `mellanox.com/mlnx_rdma:1`, `rdma/mlnx_shared:8`, with the pinned company image. This is command/resource preparation only. Actual TP2 GPU work/state and all timing criteria remain pending. Window1 parallel has completed; optimizer/CLI remain pending. Window2 parallel is active.
