@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-14 | Added actual optimizer scalar queued-compute clock ownership evidence. |
 | 2026-11-14 | Added actual autograd guard and Torch alias findings; updated completed TP1 two-step state evidence. |
 | 2026-11-13 | Recorded actual TP primitive requirements and the isolated backward repeatability evidence. |
 | 2026-11-13 | Added exact received-pipeline and native expert-send evidence, distinguishing peer reconstruction from local output substitution. |
@@ -72,4 +73,11 @@ Exact intermediate gradients can still lead to different input gradients when to
 
 An embedding-body substitution passed while the real embedding/autograd path skipped every logical TP2 reduction at an outer physical TP1 guard. The actual call-chain regression reproduced3FAIL/7PASS; removing only the redundant guard yielded10PASS and four exact native embedding outputs from both singleton fake ranks on H800. Reuse the existing logical _reduce decision instead of adding a second fake topology rule. Evidence: test_report_2026-11-14_qwen_tp_embedding.md, commits a01d42b/4d47b30. This is an embedding forward/value gate, not full TP2 backward/state or timing.
 
-Installed Torch private gather/scatter aliases resolve the distributed_c10d implementation module's globals. Replacing only torch.distributed exports can miss these actual calls. A real alias regression failed before the two-binding correction; company Python3.9/Torch2.1.2 then passed11 checks, including six actual Gloo send-based outputs. Preserve original native handles and record diagnostic waits separately from timing. Evidence: test_report_2026-11-14_qwen_parallel_capture.md. Full native TP2/NCCL and fake state remain pending.
+Installed Torch private gather/scatter aliases resolve the distributed_c10d implementation module's globals. Replacing only torch.distributed exports can miss these actual calls. A real alias regression failed before the two-binding correction; company Python3.9/Torch2.1.2 then passed11 checks, including six actual Gloo send-based outputs. Preserve original native handles and record diagnostic waits separately from timing. Evidence: test_report_2026-11-14_qwen_parallel_capture.md. Those CPU checks alone establish interception and send-based reconstruction. The later all-eight-rank TP2 gate verifies two complete deterministic native/fake state steps; see test_report_2026-11-14_qwen_tp2_odd_state.md. Default algorithms, formal timing and migration remain unqualified.
+
+
+## Account for queued computation inside a scalar synchronization
+
+The complete native event experiment preserves120measuredrank-steps and240scalarobservations. Global scalar wall sums23.925–24.340ms include21.853–22.931ms of compute launched before the collective phase. Event scalar sums0.335–1.540ms are much shorter, while phase-start to host synchronization-end remains23.807–24.225ms. The optimizer parent remainsapproximately90ms andcomputeactiveapproximately88ms. An entire global scalar wall subtraction would remove computation that belongs to the parent. Determine actual event synchronization boundaries and queued launch correlations before assigning a collective duration.
+
+Evidence: test_report_2026-11-14_native_scalar_clock_rca.md, native_scalar_clock_rca_1114fc.json, ended_owner_verification_1114fc.json. Scope: old Dense TP1/PP2/DP2 native executions and same-capture event activity; no productiontimer change, ordinary-gap removal, unperturbed-time qualification or core_v0.20.0 migration pass.

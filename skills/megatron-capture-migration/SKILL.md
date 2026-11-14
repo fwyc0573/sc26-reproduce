@@ -41,7 +41,7 @@ Completion: the required target capture, communication metadata and simulation p
 
 ## Verify and retain evidence
 
-Use paired instrumentation controls to separate recorder perturbation from changed computation. CUDA event elapsed, active GPU intervals and whole-step elapsed remain distinct measurements. Investigate their differences before changing capture behavior; exclude explicitly marked experimental replay I/O only under the defined measurement protocol.
+Use paired instrumentation controls to separate recorder perturbation from changed computation. CUDA event elapsed, active GPU intervals and whole-step elapsed remain distinct measurements. Before subtracting a scalar collective interval from its coarse parent, read the scalar synchronization case in [verified findings](references/verified-findings.md) and identify queued computation inside the wait. Investigate their differences before changing capture behavior; exclude explicitly marked experimental replay I/O only under the defined measurement protocol.
 
 Apply the declared compute and simulated-step bounds per required case/rank and phase. An aggregate pass cannot compensate for a failed required component. Retain raw metrics, absolute/relative errors, work qualification, simulator inputs and limits. Reuse CPU-qualified immutable operands with identity and change checks rather than repeating GPU preparation.
 
