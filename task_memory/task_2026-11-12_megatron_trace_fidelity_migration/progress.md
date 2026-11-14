@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Checked live strict fake progress, rank3 CPU waiter and task-owned local storage; retained required inputs. |
 | 2026-11-15 | Recorded target communication PASS/release and current two live readers; cleaned superseded successful CPU fixtures. |
 | 2026-11-15 | Independently verified thirty default simulations and all target Dense CPU inputs; released only two completed CPU readers. |
 | 2026-11-15 | Continued live Dense/native qualification; corrected analytical placement/profile with CPU red/green evidence and prepared thirty-step default verification. |
@@ -5746,3 +5747,6 @@ P5b/P6Btargetcommunicationprerequisite1115jf beforemeasurement: currentfixedtarg
 P5b/P6B target communication 1115jj/jn: unchanged measure_dense_allreduce.py completes 270 rank samples (180 measured) for the three qualified target payloads. Predicted/actual ms: 42.23/42.323215485, 42.10/42.017135620, 2.70/2.720559955; relative errors 0.220246698%, 0.197215680%, 0.755725108%. Independent canonical/runtime/NV8/endpoint/platform/owner/four-source checks PASS; exp-1115-073822-761782 Succeeded/container0, owner3457 exit0 and released. No profile edit or rerun justified. Read1115jl verifies Dense4294/strictfake57413 Running, two H800 and2029 unchanged sources. Read1115jm observes rank2 complete12commands/6exports, rank3 7/12commands/3/6exports; strictfake only iteration1 with finite norm27.578, skip0/NaN0 and no final business. Keep both launchers alive. Test report/check-progress1115jn synchronize stale P5b records; full state, compute/overlap/fullfake/B/A/P7 remain pending.
 
 Cleanup1115jn removes 44 superseded successful CPU fixture files/143156 bytes from GE/FT after retained PASS reports and complete native qualification. Original GC/FS failure fixtures, commands, reports and required inputs/runtime/source remain. All 2029 current frozen source hashes are unchanged. No large cloud output is duplicated locally; disk free bytes 231729512448.
+
+
+Continuation/storage1115jp: target strictfake log has 3 completed iterations of15, no final business or rank-business publication; no strict-state/timing PASS claimed. Rank3 local waiter43488 remains waiting_for_complete_controls with 8/12commands and 4/6exports; CPUanalysis not submitted. OldDense4294 andstrictfake57413 remain authoritative owners, total2H800. All2029activeGPU and5prepared-waiter source hashes unchanged. All78megatron-prefixed temporary directories total 112377856allocatedbytes; no newGiB-sizedtaskoutput found. Necessary420480320-byteinitializer preserved. Diskfree 217706586112bytes; this scoped inventory does not establish the cause of other filesystem growth. Keeplargeoutputs inclprofiling andweights incloud.

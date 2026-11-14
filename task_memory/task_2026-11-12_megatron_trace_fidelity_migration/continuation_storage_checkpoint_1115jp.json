@@ -1,0 +1,81 @@
+{
+  "observed_at": "2026-11-14T23:56:27.792668+00:00",
+  "scope": "Current continuation/storage checkpoint only. No state/timing verdict or job control.",
+  "fake": {
+    "iteration_lines": [
+      " [2026-11-14 23:39:29.235062] iteration        1/      15 | consumed samples:            8 | elapsed time per iteration (ms): 536123.2 | learning rate: 4.687500E-08 | global batch size:     8 | loss scale: 128.0 | grad norm: 27.578 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+      " [2026-11-14 23:45:38.506717] iteration        2/      15 | consumed samples:           16 | elapsed time per iteration (ms): 369271.6 | learning rate: 9.375000E-08 | global batch size:     8 | loss scale: 128.0 | grad norm: 32.452 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+      " [2026-11-14 23:51:44.641293] iteration        3/      15 | consumed samples:           24 | elapsed time per iteration (ms): 366134.5 | learning rate: 1.406250E-07 | global batch size:     8 | loss scale: 128.0 | grad norm: 28.540 | number of skipped iterations:   0 | number of nan iterations:   0 |"
+    ],
+    "business_exists": false,
+    "rank_business_exists": false
+  },
+  "dense_rank3_waiter": {
+    "phase": "waiting_for_complete_controls",
+    "producer_phase": "Running",
+    "completed_commands": 8,
+    "completed_exports": 4,
+    "observed_at": "2026-11-14T23:56:27.715755+00:00"
+  },
+  "owners": {
+    "old_dense": 4294,
+    "target_strict_fake": 57413,
+    "rank3_local_waiter": 43488
+  },
+  "allocated_task_gpus": 2,
+  "active_gpu_source_count": 2029,
+  "active_gpu_sources_unchanged": true,
+  "prepared_waiter_sources_unchanged": true,
+  "local_task_tmp_directory_count": 78,
+  "local_task_tmp_directories_allocated_bytes": 112377856,
+  "largest_task_tmp_directories": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-685fb8b",
+      "allocated_bytes": 78778368
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-core020-dense-cache-1115bs",
+      "allocated_bytes": 10035200
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-apex-575968b",
+      "allocated_bytes": 5214208
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-tp-embedding-native-1114b",
+      "allocated_bytes": 4251648
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-fidelity-cpu-venv",
+      "allocated_bytes": 3129344
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep",
+      "allocated_bytes": 2572288
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron_trace_fidelity_migration_20261112",
+      "allocated_bytes": 2428928
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-completed-analysis-1114h",
+      "allocated_bytes": 888832
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-work-1112b-evidence",
+      "allocated_bytes": 425984
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-dense-work-1112a-evidence",
+      "allocated_bytes": 417792
+    }
+  ],
+  "necessary_initializer_bytes": 420480320,
+  "local_free_bytes": 217706586112,
+  "cleanup_this_continuation": {
+    "superseded_cpu_files": 44,
+    "removed_bytes": 143156,
+    "progress_snapshot_before_bytes": 923249,
+    "progress_snapshot_after_bytes": 8475
+  }
+}
