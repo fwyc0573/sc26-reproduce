@@ -102,7 +102,7 @@ Dense residuals remain: raw forward-phase maximum group median difference7.12125
 
 The target group bootstrap depends on P5a and the qualified target CPU runtime, so it can advance while Dense P3/P4 captures run. It changes no source read by that GPU job. The final capture port still incorporates verified P4 timer and communication corrections before P6B acceptance. The implementation dependency is therefore {P3/P4 correction, P5b group bootstrap} -> P5b capture/communication integration -> P6B -> separately scoped P6A -> P7. This scheduling refinement changes no user decision or acceptance criterion.
 
-Worktree trace-fidelity-core020-port owns only the new target bootstrap adapter, its native CPU integration probe and corresponding task records. The original diagnostic launcher and its frozen sources remain owned by trace-fidelity-native-mp-analysis. Merge the verified port code and records back into that branch before final delivery.
+Worktree trace-fidelity-core020-port owns the target bootstrap and native callback adapters, their CPU/GPU prerequisite checks, then target communication/capture integration and corresponding task records. The original diagnostic launcher and its frozen sources remain owned by trace-fidelity-native-mp-analysis. Merge the verified port code and records back into that branch before final delivery.
 
 Completed integration, 2026-11-13: the Qwen audit and verified TE/RoPE correction are consolidated on `trace-fidelity-replay-timing`; their merged CPU checks passed. The original Dense source `5664818` is preserved on `trace-fidelity-megatron-upgrade`, and its job/owners have ended after the approved stop. Its first repetition and later partial artifacts remain diagnosis evidence.
 
@@ -117,11 +117,12 @@ P3/P4 current evidence,2026-11-13: matched backward-only deterministic native an
 ```text
 P1 -> P2 -> {P3, P5a}
 P3 (original evidence for each cause) -> P4 (correction for that cause)
-{P3 complete, P4 complete, P5a} -> P5b -> P6B
+{P5a, qualified target CPU runtime} -> P5b group/bootstrap qualification
+{P3 complete, P4 complete, P5b group/bootstrap qualification} -> P5b capture/communication integration -> P6B
 {P6B, feasible A-stage resources} -> P6A -> P7
 ```
 
-P3 and P4 form a diagnosis/correction loop per demonstrated cause: preserve original evidence before its correction; other baseline cases may remain in progress. Both must complete before source migration. This clarifies the dependency without changing acceptance or scope. P3 and P5a can advance independently after the relevant interview decisions. The B-before-A edge records the user's resource-driven sequence. No A-stage GPU allocation is assumed. Read-only target discovery already belongs to P1. No sub-agents are requested. Independent file reads and public metadata queries may run concurrently.
+P3 and P4 form a diagnosis/correction loop per demonstrated cause: preserve original evidence before its correction; other baseline cases may remain in progress. Both must complete before final capture integration and migrated acceptance; independent target group/bootstrap qualification can proceed from P5a and its qualified runtime. This clarifies the dependency without changing acceptance or scope. P3 and P5a can advance independently after the relevant interview decisions. The B-before-A edge records the user's resource-driven sequence. No A-stage GPU allocation is assumed. Read-only target discovery already belongs to P1. No sub-agents are requested. Independent file reads and public metadata queries may run concurrently.
 
 ## Verification Contract
 
