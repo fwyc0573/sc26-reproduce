@@ -1,0 +1,33 @@
+{
+  "scope": "User-approved exact malformed CPU stop; result recorded separately.",
+  "name": "exp-1114-192446-136320",
+  "observed_local_time": "2026-11-15T01:24:45+08:00",
+  "creator": "i-fengyicheng",
+  "charged_group": "codesign",
+  "phase": "Starting",
+  "gpu": 0,
+  "frozen_source_count": 443,
+  "known_cause": "Exact prior Events show invalid metadata.name NotIn selector containing multiple values.",
+  "business_inputs_reused_elsewhere": true,
+  "completed_dense_results_preserved": true,
+  "dry_run_passed": true,
+  "approval_recorded": true,
+  "stop_executed": false,
+  "command": [
+    "bash",
+    "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "--creator",
+    "i-fengyicheng",
+    "--reason",
+    "Release frozen task sources from invalid CPU affinity; preserve the already completed Dense comparison evidence.",
+    "exp-1114-192446-136320"
+  ],
+  "affected_files": [
+    "tests/integration/megatron_fidelity/replay_qwen_expert_receives.py",
+    "tests/integration/megatron_fidelity/capture_old_dense_controls.py",
+    "tests/integration/megatron_fidelity/capture_old_dense_native_controls.py",
+    "tests/integration/megatron_fidelity/run_old_qwen_native_controls.py"
+  ],
+  "approval_date": "2026-11-15",
+  "user_text": "\u786e\u8ba4\uff0c\u7ee7\u7eed\uff1b\u53ca\u65f6\u6e05\u7406\u8fd0\u884c\u4ea7\u7269\u548c\u6587\u4ef6"
+}

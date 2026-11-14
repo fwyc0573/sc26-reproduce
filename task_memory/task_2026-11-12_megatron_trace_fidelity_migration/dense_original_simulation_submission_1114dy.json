@@ -470,6 +470,13 @@
     ]
   },
   "phase": "cpu_running",
-  "freeze_released": false,
-  "name": "exp-1114-192446-136320"
+  "freeze_released": true,
+  "name": "exp-1114-192446-136320",
+  "owner_exit_code": 1,
+  "independent_terminal_verification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/malformed_cpu_stop_terminal_1115aq.json",
+  "terminal": {
+    "phase": "Stopped",
+    "creator": "i-fengyicheng"
+  },
+  "user_requested_stop": true
 }

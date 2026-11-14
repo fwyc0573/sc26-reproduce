@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-11-14T17:52:40.507816+00:00",
+  "scope": "User-requested stop of malformed 0GPU CPU job; no replacement or platform deletion.",
+  "stop": {
+    "time": "2026-11-15T01:51:43",
+    "job": "exp-1114-192446-136320",
+    "action": "stopped",
+    "reason": "Release frozen task sources from invalid CPU affinity; preserve the already completed Dense comparison evidence.",
+    "phase": "Starting",
+    "creator": "i-fengyicheng",
+    "quota_group": "codesign",
+    "created": "2026-11-14T11:24:46Z"
+  },
+  "owner_session": 87247,
+  "owner_exit_code": 1,
+  "owner_exit_expected_after_requested_stop": true,
+  "name": "exp-1114-192446-136320",
+  "uid": "97a4f339-7b88-42e6-bb12-32c772c604d1",
+  "creator": "i-fengyicheng",
+  "phase": "Stopped",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "replicas": [
+    {
+      "name": "exp-1114-192446-136320-cfcd2084",
+      "phase": "Stopped",
+      "node": null,
+      "containers": []
+    }
+  ],
+  "running_containers": 0,
+  "source_hash_count": 443,
+  "hash_mismatches": [],
+  "source_freeze_released": true,
+  "native_business_completed": false,
+  "independent_dense_comparison_retained": true,
+  "replacement_submitted": false
+}

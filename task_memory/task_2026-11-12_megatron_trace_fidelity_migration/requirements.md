@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Recorded explicit approval to stop the exact malformed CPU job and continue task artifact cleanup. |
 | 2026-11-14 | Recorded reminder to clean task-created large local outputs promptly; retained existing input/runtime/evidence boundaries. |
 | 2026-11-13 | Recorded explicit continuation approval for the concrete original Dense stop and prepared native Qwen audit route. |
 | 2026-11-13 | Recorded confirmation to continue after cleanup and recovery; prior scope and resources remain unchanged. |
@@ -232,3 +233,12 @@ The user approves the concrete proposal presented immediately before this respon
 ```
 
 The user repeats the existing authorization to remove task-created large and regenerable outputs promptly. Check current consumers and frozen manifests before removal. Preserve required formal inputs, the qualified CUDA13 runtime, target source and selected original evidence. Keep future large durable artifacts in the approved personal cloud directory and remove unused local copies after their evidence is retained. This reminder does not replace the migration/fidelity task or authorize control of the malformed CPU RJob.
+
+
+## [Original Request] Approved Malformed CPU Stop and Cleanup
+
+```text
+确认，继续；及时清理运行产物和文件
+```
+
+The user confirms the concrete `malformed_cpu_stop_proposal_1115ak.json`: stop only `exp-1114-192446-136320` through the prescribed `rjob_stop.sh`, verify its creator, terminal containers and 443 frozen source identities, then release that reader. Preserve its platform record and already completed independent Dense comparison evidence; do not submit the unnecessary replacement. This authorization carries forward and does not require another confirmation. Continue prompt cleanup of task-created unused large and redundant outputs after checking consumers and retained canonical evidence. Preserve required formal inputs, qualified runtime, target source and recovery scripts.
