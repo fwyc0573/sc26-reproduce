@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-11-14T18:41:22.784425+00:00",
+  "scope": "Read-only current job/source inspection; no job control or source release.",
+  "readers": [
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_process_groups_submission_1115bh.json",
+      "name": "exp-1115-023850-275460",
+      "uid": "555b33d0-c715-4f78-b555-0ab2b35c0bde",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "gpu": 1,
+      "source_hash_count": 1658,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [
+        {
+          "replica": "exp-1115-023850-275460-cfcd2084",
+          "phase": "Failed",
+          "node": "gpu-h800-0346.host.platform.shaipower.com",
+          "state": {
+            "terminated": {
+              "exitCode": 1,
+              "reason": "Error",
+              "message": "user command: exit status 1",
+              "startedAt": "2026-11-14T18:39:09Z",
+              "finishedAt": "2026-11-14T18:40:08Z",
+              "containerID": "containerd://5f6e4797f0048f6a5f2ca806f62ecb7c4a5774d29208d314948e809cc82667ef"
+            }
+          },
+          "restart_count": 0,
+          "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "runtime_image_verified": true
+        }
+      ],
+      "admitted_node_affinity": {
+        "default": {
+          "requiredDuringSchedulingIgnoredDuringExecution": {
+            "nodeSelectorTerms": [
+              {
+                "matchFields": [
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0195.host.platform.shaipower.com"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "freeze_released": false
+    }
+  ]
+}

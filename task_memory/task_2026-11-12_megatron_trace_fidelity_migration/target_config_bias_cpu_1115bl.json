@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "cases": [
+    {
+      "case": "gpt67b",
+      "world": 4,
+      "tp": 1,
+      "ep": 1,
+      "actual_qwen_bias_disabled": false,
+      "original_etp_bias_rejected": false,
+      "passed": true
+    },
+    {
+      "case": "qwen_replicas",
+      "world": 8,
+      "tp": 1,
+      "ep": 2,
+      "actual_qwen_bias_disabled": true,
+      "original_etp_bias_rejected": false,
+      "passed": true
+    },
+    {
+      "case": "qwen_tp",
+      "world": 8,
+      "tp": 2,
+      "ep": 2,
+      "actual_qwen_bias_disabled": true,
+      "original_etp_bias_rejected": true,
+      "passed": true
+    },
+    {
+      "case": "gpt175b_full_fake",
+      "world": 1024,
+      "tp": 8,
+      "ep": 1,
+      "actual_qwen_bias_disabled": false,
+      "original_etp_bias_rejected": false,
+      "passed": true
+    },
+    {
+      "case": "qwen_full_fake",
+      "world": 256,
+      "tp": 8,
+      "ep": 4,
+      "actual_qwen_bias_disabled": true,
+      "original_etp_bias_rejected": true,
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/transformer_config.py": "06f848e3abdf537d8c7c414644c6d1ce8d38b056fe847de9141ff8c995726636",
+    "/data/ycfeng/tmp/megatron-target-config-cpu-1115bl.py": "c986969734bfd206bdb541b240d26f4de02736272db1a93ef8600c2f636bfcdb"
+  },
+  "scope": "Direct native TransformerConfig constructor qualification for the observed MoE bias rejection. Native GPU argument validation and training callbacks remain separate."
+}

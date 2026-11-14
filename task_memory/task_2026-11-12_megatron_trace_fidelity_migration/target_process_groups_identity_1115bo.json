@@ -1,0 +1,58 @@
+{
+  "observed_at": "2026-11-14T18:46:41.045068+00:00",
+  "scope": "Read-only current job/source inspection; no job control or source release.",
+  "readers": [
+    {
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_process_groups_submission_1115bm.json",
+      "name": "exp-1115-024509-814711",
+      "uid": "cfb4692b-7f35-478f-bfe8-a7f3bac512ee",
+      "creator": "i-fengyicheng",
+      "phase": "Succeeded",
+      "gpu": 1,
+      "source_hash_count": 1658,
+      "hash_mismatches": [],
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "containers": [
+        {
+          "replica": "exp-1115-024509-814711-cfcd2084",
+          "phase": "Succeeded",
+          "node": "gpu-h800-0346.host.platform.shaipower.com",
+          "state": {
+            "terminated": {
+              "exitCode": 0,
+              "reason": "Completed",
+              "startedAt": "2026-11-14T18:45:27Z",
+              "finishedAt": "2026-11-14T18:45:43Z",
+              "containerID": "containerd://a82543a11450a6e5745ac883447513d9f042dac43ed6a58c1011d66bd00b37e9"
+            }
+          },
+          "restart_count": 0,
+          "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "runtime_image_verified": true
+        }
+      ],
+      "admitted_node_affinity": {
+        "default": {
+          "requiredDuringSchedulingIgnoredDuringExecution": {
+            "nodeSelectorTerms": [
+              {
+                "matchFields": [
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0195.host.platform.shaipower.com"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "freeze_released": false
+    }
+  ]
+}

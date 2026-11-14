@@ -26,7 +26,8 @@ class LogicalProcessGroup(distributed.ProcessGroup):
 
 @contextmanager
 def logical_model_parallel(rank, world_size, tensor_model_parallel_size,
-                           pipeline_model_parallel_size, expert_model_parallel_size):
+                           pipeline_model_parallel_size, expert_model_parallel_size,
+                           get_embedding_ranks=None, get_position_embedding_ranks=None):
     """Expose native logical groups over one initialized physical process.
 
     Native bootstrap owns membership, aliases, and embedding-stage selection.
@@ -87,6 +88,10 @@ def logical_model_parallel(rank, world_size, tensor_model_parallel_size,
                                ("get_global_rank", get_global_rank),
                                ("get_group_rank", get_group_rank)):
             stack.enter_context(patch.object(distributed, name, function))
+        # Torch P2POp canonicalizes peer ranks through C10d module aliases.
+        for name, function in (("get_global_rank", get_global_rank),
+                               ("get_group_rank", get_group_rank)):
+            stack.enter_context(patch.object(distributed.distributed_c10d, name, function))
         # Bootstrap removes this platform value before constructing groups.
         # Logical groups construct no NCCL communicator; restore the inherited environment.
         with patch.dict(os.environ), patch.object(parallel_state, "create_group", create_group):
@@ -98,6 +103,8 @@ def logical_model_parallel(rank, world_size, tensor_model_parallel_size,
                     expert_tensor_parallel_size=tensor_model_parallel_size,
                     context_parallel_size=1,
                     create_gloo_process_groups=False,
+                    get_embedding_ranks=get_embedding_ranks,
+                    get_position_embedding_ranks=get_position_embedding_ranks,
                 )
             except BaseException:
                 parallel_state.destroy_model_parallel()
