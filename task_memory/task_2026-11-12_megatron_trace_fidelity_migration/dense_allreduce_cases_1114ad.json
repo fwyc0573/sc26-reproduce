@@ -1,0 +1,53 @@
+{
+  "scope": "Independent matched two-rank H800 all-reduce payloads for Dense residual step RCA.",
+  "simulation_source": "/data/ycfeng/tmp/megatron-dense-independent-comm-source-1114ad.json",
+  "group_size": 2,
+  "cases": [
+    {
+      "name": "dp_stage0",
+      "domain_dim": "DP",
+      "tensor_shape": [
+        3440705536
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 6881411072,
+      "native_members": [
+        0,
+        1
+      ],
+      "source_rank": 0,
+      "source_operation": "dp_allreduce"
+    },
+    {
+      "name": "dp_stage1",
+      "domain_dim": "DP",
+      "tensor_shape": [
+        3432325120
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 6864650240,
+      "native_members": [
+        2,
+        3
+      ],
+      "source_rank": 2,
+      "source_operation": "dp_allreduce"
+    },
+    {
+      "name": "embedding",
+      "domain_dim": "EP",
+      "tensor_shape": [
+        51328,
+        4096
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 420478976,
+      "native_members": [
+        0,
+        2
+      ],
+      "source_rank": 0,
+      "source_operation": "ep_allreduce"
+    }
+  ]
+}

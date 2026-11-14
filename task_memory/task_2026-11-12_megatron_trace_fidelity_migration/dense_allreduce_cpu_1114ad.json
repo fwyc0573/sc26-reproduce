@@ -1,0 +1,82 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/measure_dense_allreduce.py",
+    "--cases",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_cases_1114ad.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_allreduce_1114ae",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10",
+    "--repetitions",
+    "3"
+  ],
+  "runtime": {
+    "cases": {
+      "scope": "Independent matched two-rank H800 all-reduce payloads for Dense residual step RCA.",
+      "simulation_source": "/data/ycfeng/tmp/megatron-dense-independent-comm-source-1114ad.json",
+      "group_size": 2,
+      "cases": [
+        {
+          "name": "dp_stage0",
+          "domain_dim": "DP",
+          "tensor_shape": [
+            3440705536
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 6881411072,
+          "native_members": [
+            0,
+            1
+          ],
+          "source_rank": 0,
+          "source_operation": "dp_allreduce"
+        },
+        {
+          "name": "dp_stage1",
+          "domain_dim": "DP",
+          "tensor_shape": [
+            3432325120
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 6864650240,
+          "native_members": [
+            2,
+            3
+          ],
+          "source_rank": 2,
+          "source_operation": "dp_allreduce"
+        },
+        {
+          "name": "embedding",
+          "domain_dim": "EP",
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 420478976,
+          "native_members": [
+            0,
+            2
+          ],
+          "source_rank": 0,
+          "source_operation": "ep_allreduce"
+        }
+      ]
+    },
+    "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+    "torch": "2.1.2"
+  },
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-dense-allreduce-cpu-launch-1114ad.py": "37d878309024a6fad978094057ed01075bcddaf7a82e5c03a5005ebff76c36c9",
+    "/data/ycfeng/tmp/megatron-dense-allreduce-cpu-worker-1114ad.py": "429a7fa228de2612213d85930e8bc672c792e71cb47290a4cf00b09f8c45707b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/measure_dense_allreduce.py": "ab580c56e567c7350c7e231cb3a0609a1275a71c8d7b9d0300d0ab81395e307f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_cases_1114ad.json": "c6d04817fe75909f9b9c962431ba80260844c8998e82f9e7e30a1f2e246fe962"
+  }
+}

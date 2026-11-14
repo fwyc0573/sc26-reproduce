@@ -77,7 +77,7 @@ def summarize_comparisons(samples, tolerance):
     return result
 
 
-def execute_step(sample, schedule_directory, output_directory):
+def execute_step(sample, schedule_directory, output_directory, allreduce_measurements=None):
     """Use a fresh simulator process for each step and retain its complete timeline."""
     destination = output_directory / sample["mode"] / (
         f"repetition{sample['repetition']}_sample{sample['ordinal']}")
@@ -88,6 +88,9 @@ def execute_step(sample, schedule_directory, output_directory):
                "--schedule-directory", str(schedule_directory), "--report", str(report_path),
                "--world-size", "4", "--local-size", "4", "--pp-size", "2", "--tp-size", "1",
                "--exp-size", "1", "--microbatches", "4"]
+    if allreduce_measurements is not None:
+        command[1] = str(Path(__file__).with_name("simulate_dense_measured_allreduce.py"))
+        command[2:2] = ["--allreduce-measurements", str(allreduce_measurements.resolve())]
     with (destination / "simulation.log").open("x") as output:
         subprocess.run(command, cwd=destination, stdout=output, stderr=subprocess.STDOUT, check=True)
     simulation = json.loads(report_path.read_text())
@@ -106,6 +109,7 @@ def main():
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--step-relative-tolerance", type=float, default=0.10)
+    parser.add_argument("--allreduce-measurements", type=Path)
     options = parser.parse_args()
     inputs = json.loads(options.simulation_inputs.read_text())
     native = json.loads(options.native_controls.read_text())
@@ -117,8 +121,11 @@ def main():
               "native_controls": str(options.native_controls.resolve()),
               "native_mode": "off", "step_relative_tolerance": options.step_relative_tolerance,
               "expected_steps": len(steps), "samples": []}
+    if options.allreduce_measurements is not None:
+        report["allreduce_measurements"] = str(options.allreduce_measurements.resolve())
     for sample in steps:
-        report["samples"].append(execute_step(sample, options.schedule_directory.resolve(), output_directory))
+        report["samples"].append(execute_step(sample, options.schedule_directory.resolve(), output_directory,
+                                              options.allreduce_measurements))
         (output_directory / "comparison.json").write_text(json.dumps(report, indent=2) + "\n")
         print("DENSE_STEP_COMPARED", sample["mode"], sample["repetition"], sample["ordinal"], flush=True)
     report["modes"] = summarize_comparisons(report["samples"], options.step_relative_tolerance)

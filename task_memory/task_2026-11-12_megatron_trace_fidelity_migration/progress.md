@@ -5126,3 +5126,109 @@ P4 companyCPUentrywrapper1114v endedFailed/owner39726exit1after24entrychecksPASS
 P3/P4 continuation,2026-11-14: CPU1114x exp-1114-160309-632835 completed24testsPASS1.75s, original15952parallel/128pipeline/64optimizercheapchecksPASS;27hashesindependentlyverified/released. DenseCPU1114y exp-1114-160309-622034 inspected120measuredranksteps/1320NCCLkernels with0outsidecomm phases,3hashesreleased; report:test_report_2026-11-14_dense_native_communication.md. DP~42–51msnative spans vs65.31–65.47msbackend comes from existing table extrapolation,FP16bytescorrect. Spansincludearrivalwaits; do not substitute them directly. Explicitoptimizer scalarcomm remains absent.
 
 P4 rank0GPU1114w exp-1114-160511-289773 failedatfirstEPexchange,1forward/0backward/1MoEboundary; all8RCAcategories completed andowner55127/container exit1/restart0 verified.288sourcehashesunchangedandfreeze released. Actual[0,2]nativeEPprefix all_gather→all_to_all,whileadapter missed directcountsgatheralias. Realpreprocess/mappingregression2FAILbeforechange; strictadapterpatchesdefiningandimportedgatherplusforcespreprocessuseofreconstructedcounts.35localchecksPASS14.45s/Python3.9grammarPASS; sourcechecks/companyCPUbeforefresh1H800rank0state. Nativegroups/order/scalarqualification unchanged,fullstate/formal/migrationremainunverified. Report:test_report_2026-11-14_qwen_ep_counts_replay.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | baseline 与隔离 worktrees 已保留。 |
+| P2 | PASS | scope、target、窗口、资源与阈值固定。 |
+| P3 | TODO | f1b5072 完整 native 通信报告；独立 latency 与 logical dependency 验证待完成。 |
+| P4 | TODO | EP gather 实际失败已复现并修复；公司 CPU 和完整 TP2 state 待验证。 |
+| P5a | PASS | pinned target 兼容性和 runtime 证据保留。 |
+| P5b | TODO | P3/P4 必要验证后迁移。 |
+| P6B | TODO | formal/default/overlap/full fake 待完成。 |
+| P6A | TODO | B 后实测，资源待确定。 |
+| P7 | TODO | final skill、archive 和分支合并待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** a48a7dc 至 f1b5072｜**当前前沿：** P3/P4
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 真实 dispatcher 回归捕获当前缺陷；CPU alias 前置服务下一次 state 检查，未扩展已通过 arithmetic qualification。 |
+| D2 细节反复重试 | CLEAR | 真实 native EP 前缀与相同拒绝的最小回归定位遗漏 gather；没有参数调节或重复 native capture。 |
+| D3 支线问题修补 | CLEAR | EP replay 和 Dense latency 都属于 P3/P4 既定验收路径。 |
+| D4 可并行任务停滞 | CLEAR | CPU state 前置执行时整理 Dense 完整通信并准备独立测量，资源最多 8 H800。 |
+| D5 超范围镀金 | CLEAR | 仅修复 adapter 遗漏并保留证据，未改 core timer/schema 或 threshold。 |
+| D6 分析空转 | CLEAR | 120step/1320kernel 报告和 EP 最小修复形成 f1b5072；下一步是实际执行。 |
+| D7 路线违背 | CLEAR | coarse ops、strict equality、全样本、fixed target 和 B-before-A 保留。 |
+
+**文档检查：** S1–S6 均未发现明显缺陷；当前失败由 P4 负责，Dense 残余误差由 P3 负责。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan 合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：消费 CPU1114ab 与 actual alias 验证，执行新目录的唯一1H800rank0 → 完成标志：完整两step F/B、state、通信消费exact，再覆盖其余ranks。
+2. 并行 P3：独立匹配 runtime/H800 的通信测量与 logical dependency 检查 → 完成标志：backend 成本与 arrival waits 分开，重新模拟受影响结果。
+3. P3/P4必要验证 → P5b/P6B → P6A → P7。
+
+## 4. 最值得关注的 3 点
+
+1. 当前实际 TP2 rank0 state 尚未通过；CPU 回归不能代替完整 GPU 执行。
+2. native DP span 包含 arrival waits；约42–51ms 与65ms 的差异尚不能直接作为校准比例。
+3. Dense 第一次 repetition 的14.937550%误差仍 FAIL，整体8.184880%不能抵消它。
+
+P3/P4 continuation1114an,2026-11-14: consumed owners21056/54018/64507, all ended. Qwen1114ai failure RCA8categories complete,288hashes independently unchanged/released. Even0/2/4/6 two-step state exact; odd1/3/5/7 reject step0 MP grad-norm scalar after8F/8B/48MoE. Dense independent2H800 measurement1114ae succeeded; isolated90simulations1114al completed. Independent integrity360rank-steps/7200compute durations/4320comm metadata PASS,720DP/embedding duration changes only. CMD-only repetition median errors6.903774%/0.537647%/1.370039%;4first-run samples FAIL (max47.886814%). Formal/default/compute/migration remain unfinished. Reports:test_report_2026-11-14_dense_measured_allreduce.md and test_report_2026-11-14_qwen_tp2_even_odd_state.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | baseline/source identities 和隔离 worktrees 保留。 |
+| P2 | PASS | 固定 target、scope、5/10/3、5%/10% 和 B≤8H800 已记录。 |
+| P3 | TODO | 独立 all-reduce 实测和90次重算完成；4个CMD-only样本仍FAIL。 |
+| P4 | TODO | TP2 even ranks 两完整step/state exact；odd ranks 在grad-norm scalar拒绝。 |
+| P5a | PASS | pinned target runtime 资格证据保留。 |
+| P5b | TODO | 必要旧版验证后迁移。 |
+| P6B | TODO | formal/default/overlap 与 full fake 未完成。 |
+| P6A | TODO | B后 full-model real/fake，资源仍待确定。 |
+| P7 | TODO | final skill/archive/branch consolidation 未完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** f1b5072 至1114an结果消费｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 独立测量和最小wrapper直接验证P3 backend成本原因，止于90-case完整结果。 |
+| D2 细节反复重试 | CLEAR | EP gather修复实际even ranks通过；odd scalar是新的可复现边界，下一步先真实filter测试。 |
+| D3 支线问题修补 | CLEAR | 通信成本和TP1物理filter均属于P3/P4既定验收。 |
+| D4 可并行任务停滞 | CLEAR | Dense2GPU与Qwen1GPU并行，后续7GPU等待Dense结束，满足B≤8限制。 |
+| D5 超范围镀金 | CLEAR | 未改core默认表、compute值、schema、阈值或用户scope。 |
+| D6 分析空转 | CLEAR | 实际4even ranks exact与90次完整重算产生新结果；下一步只测失败odd ranks。 |
+| D7 路线违背 | CLEAR | coarse ops、strict equality、全样本、固定target和B-before-A保持。 |
+
+**文档检查：** S5 plan/progress最新前沿仍写rank0待测，与1114ac/1114ai实际结果冲突；S1–S4/S6未发现明显缺陷。
+**归因：** 无执行偏离；更新已完成工作和新的P4拒绝点。
+
+## 3. 纠正建议
+
+**分支：** B：记录存在过时状态，先更新文档再继续。
+
+**文档更新（先执行）：**
+1. plan/progress：记录所有reader结束、even ranks通过、odd scalar拒绝和Dense完整重算结果（可直接执行）。
+
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：真实optimizer/filter回归与actual scalar比较 → 完成标志：最小原因成立，odd1/3/5/7两step/state exact。
+2. 并行P3：检查4个CMD-only失败样本和缺失scalar通信依赖，确定最小backend配置修正 → 完成标志：无任意scaling，按所有repetition/sample报告。
+3. P3/P4必要验证 → P5b/P6B → P6A → P7。
+
+## 4. 最值得关注的 3 点
+
+1. 4个even ranks complete state通过；odd拒绝仍需真实filter/scalar证据。
+2. 独立latency使CMD-only repetition误差6.903774%/0.537647%/1.370039%，但首轮4样本FAIL。
+3. 正式compute、migration、overlap、B/A、final skill仍未完成，不能提前结项。

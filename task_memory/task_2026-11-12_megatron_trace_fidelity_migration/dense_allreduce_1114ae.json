@@ -1,0 +1,3359 @@
+{
+  "execution_completed": true,
+  "cases": [
+    {
+      "name": "dp_stage0",
+      "domain_dim": "DP",
+      "tensor_shape": [
+        3440705536
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 6881411072,
+      "native_members": [
+        0,
+        1
+      ],
+      "source_rank": 0,
+      "source_operation": "dp_allreduce",
+      "repetitions": [
+        {
+          "repetition": 0,
+          "max_rank_event_ms": [
+            41.77628707885742,
+            42.63859176635742,
+            43.4431037902832,
+            41.818302154541016,
+            41.85327911376953,
+            42.85801696777344,
+            43.61811065673828,
+            41.82681655883789,
+            41.72662353515625,
+            42.795841217041016
+          ],
+          "median_ms": 42.24593544006348
+        },
+        {
+          "repetition": 1,
+          "max_rank_event_ms": [
+            41.89129638671875,
+            41.808414459228516,
+            41.73302459716797,
+            41.74105453491211,
+            41.75990295410156,
+            41.74755096435547,
+            42.05811309814453,
+            43.388702392578125,
+            42.679264068603516,
+            41.737953186035156
+          ],
+          "median_ms": 41.78415870666504
+        },
+        {
+          "repetition": 2,
+          "max_rank_event_ms": [
+            43.47135925292969,
+            43.117759704589844,
+            42.844703674316406,
+            42.1255989074707,
+            42.91788864135742,
+            41.7204475402832,
+            43.56943893432617,
+            43.196990966796875,
+            41.77116775512695,
+            41.81654357910156
+          ],
+          "median_ms": 42.881296157836914
+        }
+      ],
+      "duration_ms": 42.24593544006348,
+      "table_key": "allreduce|DP|2|6881411072"
+    },
+    {
+      "name": "dp_stage1",
+      "domain_dim": "DP",
+      "tensor_shape": [
+        3432325120
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 6864650240,
+      "native_members": [
+        2,
+        3
+      ],
+      "source_rank": 2,
+      "source_operation": "dp_allreduce",
+      "repetitions": [
+        {
+          "repetition": 0,
+          "max_rank_event_ms": [
+            42.934112548828125,
+            42.06806564331055,
+            43.44784164428711,
+            41.70979309082031,
+            43.207359313964844,
+            41.73551940917969,
+            43.45612716674805,
+            41.62531280517578,
+            42.777278900146484,
+            41.65420913696289
+          ],
+          "median_ms": 42.422672271728516
+        },
+        {
+          "repetition": 1,
+          "max_rank_event_ms": [
+            41.657249450683594,
+            42.380897521972656,
+            41.69004821777344,
+            43.07004928588867,
+            41.68252944946289,
+            41.656768798828125,
+            42.03974533081055,
+            41.64527893066406,
+            41.71887969970703,
+            42.847328186035156
+          ],
+          "median_ms": 41.704463958740234
+        },
+        {
+          "repetition": 2,
+          "max_rank_event_ms": [
+            42.6712646484375,
+            41.77443313598633,
+            41.852638244628906,
+            41.645729064941406,
+            41.68159866333008,
+            43.3936653137207,
+            42.25388717651367,
+            41.66329574584961,
+            42.96198272705078,
+            43.611488342285156
+          ],
+          "median_ms": 42.05326271057129
+        }
+      ],
+      "duration_ms": 42.05326271057129,
+      "table_key": "allreduce|DP|2|6864650240"
+    },
+    {
+      "name": "embedding",
+      "domain_dim": "EP",
+      "tensor_shape": [
+        51328,
+        4096
+      ],
+      "tensor_dtype": "torch.float16",
+      "data_size_bytes": 420478976,
+      "native_members": [
+        0,
+        2
+      ],
+      "source_rank": 0,
+      "source_operation": "ep_allreduce",
+      "repetitions": [
+        {
+          "repetition": 0,
+          "max_rank_event_ms": [
+            2.674976110458374,
+            2.6750080585479736,
+            2.699647903442383,
+            2.724575996398926,
+            2.747648000717163,
+            2.6629440784454346,
+            2.756063938140869,
+            2.728480100631714,
+            2.737152099609375,
+            2.6592960357666016
+          ],
+          "median_ms": 2.7121119499206543
+        },
+        {
+          "repetition": 1,
+          "max_rank_event_ms": [
+            2.650207996368408,
+            2.739039897918701,
+            2.682271957397461,
+            2.710304021835327,
+            2.6782400608062744,
+            2.7306880950927734,
+            2.6703360080718994,
+            2.68176007270813,
+            2.6761279106140137,
+            2.6697280406951904
+          ],
+          "median_ms": 2.680000066757202
+        },
+        {
+          "repetition": 2,
+          "max_rank_event_ms": [
+            2.720479965209961,
+            2.691103935241699,
+            2.7132480144500732,
+            2.6930880546569824,
+            2.666879892349243,
+            2.694528102874756,
+            2.7546238899230957,
+            2.685152053833008,
+            2.7442879676818848,
+            2.7017600536346436
+          ],
+          "median_ms": 2.6981440782546997
+        }
+      ],
+      "duration_ms": 2.6981440782546997,
+      "table_key": "allreduce|EP|2|420478976"
+    }
+  ],
+  "profile_table": {
+    "allreduce|DP|2|6881411072": 42.24593544006348,
+    "allreduce|DP|2|6864650240": 42.05326271057129,
+    "allreduce|EP|2|420478976": 2.6981440782546997
+  },
+  "rank_reports": [
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_allreduce_1114ae/rank0.json",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_allreduce_1114ae/rank1.json"
+  ],
+  "rank_evidence": [
+    {
+      "scope": "Independent synchronized all-reduce event spans; residual arrival/launch waits remain observable.",
+      "rank": 0,
+      "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+      "torch": "2.1.2",
+      "cuda": "12.1",
+      "nccl": [
+        2,
+        18,
+        6
+      ],
+      "device": "NVIDIA H800",
+      "nvidia_smi": "name, uuid, driver_version, pci.bus_id\nNVIDIA H800, GPU-fa4bed66-6414-92a7-27fe-4087f872429f, 570.124.06, 00000000:BA:00.0\nNVIDIA H800, GPU-412dd472-18e3-867e-28e9-2b044ec641df, 570.124.06, 00000000:CA:00.0\n",
+      "topology": "\t\u001b[4mGPU0\tGPU1\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tNIC8\tNIC9\tNIC10\tNIC11\tNIC12\tNIC13\tNIC14\tNIC15\tNIC16\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\t\t\t\tN/A\nGPU1\tNV8\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\t\t\t\tN/A\nNIC0\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC1\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC2\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC4\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\t\t\t\t\nNIC5\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC6\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\t\t\t\t\nNIC7\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\t\t\t\t\nNIC8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\t\t\t\t\nNIC9\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC10\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC11\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC12\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC13\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\t\t\t\t\nNIC14\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\t\t\t\t\nNIC15\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\t\t\t\t\nNIC16\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7\n  NIC8: mlx5_8\n  NIC9: mlx5_9\n  NIC10: mlx5_10\n  NIC11: mlx5_11\n  NIC12: mlx5_12\n  NIC13: mlx5_13\n  NIC14: mlx5_14\n  NIC15: mlx5_15\n  NIC16: mlx5_16\n\n",
+      "cases_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_cases_1114ad.json",
+      "warmup_steps": 5,
+      "measured_steps": 10,
+      "repetitions": 3,
+      "started_at": "2026-11-14T08:22:56.646978+00:00",
+      "cases": [
+        {
+          "name": "dp_stage0",
+          "domain_dim": "DP",
+          "tensor_shape": [
+            3440705536
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 6881411072,
+          "native_members": [
+            0,
+            1
+          ],
+          "source_rank": 0,
+          "source_operation": "dp_allreduce",
+          "samples": [
+            {
+              "repetition": 0,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 42.834815979003906,
+              "host_ms": 42.835503816604614,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 41.801727294921875,
+              "host_ms": 41.81056469678879,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 43.19833755493164,
+              "host_ms": 43.205467984080315,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.74480056762695,
+              "host_ms": 41.752601973712444,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 41.771263122558594,
+              "host_ms": 41.81281104683876,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 41.77628707885742,
+              "host_ms": 41.78324993699789,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 42.63859176635742,
+              "host_ms": 42.64587443321943,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 43.43987274169922,
+              "host_ms": 43.4483727440238,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.818302154541016,
+              "host_ms": 41.82615038007498,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.84249496459961,
+              "host_ms": 41.852627880871296,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 42.85801696777344,
+              "host_ms": 42.86658391356468,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 43.61811065673828,
+              "host_ms": 43.626127764582634,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.815711975097656,
+              "host_ms": 41.8252507224679,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 41.72492980957031,
+              "host_ms": 41.73266049474478,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 42.795841217041016,
+              "host_ms": 42.80311334878206,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 42.965824127197266,
+              "host_ms": 42.984544299542904,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 43.00815963745117,
+              "host_ms": 43.01493428647518,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.886878967285156,
+              "host_ms": 41.89374390989542,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.83942413330078,
+              "host_ms": 41.84721317142248,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 41.822017669677734,
+              "host_ms": 41.82940721511841,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 41.89129638671875,
+              "host_ms": 41.89907945692539,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 41.808414459228516,
+              "host_ms": 41.816639713943005,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 41.73302459716797,
+              "host_ms": 41.74090549349785,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.74105453491211,
+              "host_ms": 41.74918308854103,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.75619125366211,
+              "host_ms": 41.76568519324064,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.74755096435547,
+              "host_ms": 41.7549442499876,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 42.05811309814453,
+              "host_ms": 42.093075811862946,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 43.349822998046875,
+              "host_ms": 43.35695784538984,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 42.67046356201172,
+              "host_ms": 42.68067516386509,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 41.72639846801758,
+              "host_ms": 41.732906363904476,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 41.878177642822266,
+              "host_ms": 41.885143145918846,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 41.73116683959961,
+              "host_ms": 41.7386619374156,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.7474250793457,
+              "host_ms": 41.75626952201128,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.769248962402344,
+              "host_ms": 41.778283193707466,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 41.86604690551758,
+              "host_ms": 41.87597334384918,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 43.47135925292969,
+              "host_ms": 43.479655869305134,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 43.113792419433594,
+              "host_ms": 43.124389834702015,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 42.83340835571289,
+              "host_ms": 42.843930423259735,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 42.12086486816406,
+              "host_ms": 42.12936479598284,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 42.91788864135742,
+              "host_ms": 42.925332672894,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.7204475402832,
+              "host_ms": 41.75931867212057,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 43.55990219116211,
+              "host_ms": 43.56698505580425,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 43.196990966796875,
+              "host_ms": 43.205530382692814,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 41.77116775512695,
+              "host_ms": 41.780403815209866,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 41.81654357910156,
+              "host_ms": 41.82372521609068,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dp_stage1",
+          "domain_dim": "DP",
+          "tensor_shape": [
+            3432325120
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 6864650240,
+          "native_members": [
+            2,
+            3
+          ],
+          "source_rank": 2,
+          "source_operation": "dp_allreduce",
+          "samples": [
+            {
+              "repetition": 0,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 42.92243194580078,
+              "host_ms": 42.93080046772957,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 41.77436828613281,
+              "host_ms": 41.78339522331953,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.70800018310547,
+              "host_ms": 41.716193780303,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.624446868896484,
+              "host_ms": 41.63170699030161,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 42.30393600463867,
+              "host_ms": 42.310758493840694,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 42.934112548828125,
+              "host_ms": 42.94162802398205,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 42.06806564331055,
+              "host_ms": 42.07488428801298,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 43.44784164428711,
+              "host_ms": 43.45497768372297,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.70979309082031,
+              "host_ms": 41.716949082911015,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 43.20140838623047,
+              "host_ms": 43.23401860892773,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.73551940917969,
+              "host_ms": 41.74439236521721,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 43.45612716674805,
+              "host_ms": 43.463801965117455,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.62364959716797,
+              "host_ms": 41.632466949522495,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 42.77219009399414,
+              "host_ms": 42.780736461281776,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 41.648414611816406,
+              "host_ms": 41.65695235133171,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 43.44054412841797,
+              "host_ms": 43.44986751675606,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 43.462913513183594,
+              "host_ms": 43.47070585936308,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 43.35200119018555,
+              "host_ms": 43.35967358201742,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 43.187007904052734,
+              "host_ms": 43.19717828184366,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 43.01660919189453,
+              "host_ms": 43.025593273341656,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 41.654815673828125,
+              "host_ms": 41.66257381439209,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 42.380897521972656,
+              "host_ms": 42.389131151139736,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 41.69004821777344,
+              "host_ms": 41.69801622629166,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 43.066558837890625,
+              "host_ms": 43.07650774717331,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.68252944946289,
+              "host_ms": 41.69129207730293,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.656768798828125,
+              "host_ms": 41.66633728891611,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 42.03974533081055,
+              "host_ms": 42.04627126455307,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.64527893066406,
+              "host_ms": 41.678695008158684,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 41.71887969970703,
+              "host_ms": 41.725704446434975,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 42.847328186035156,
+              "host_ms": 42.854612693190575,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 41.65475082397461,
+              "host_ms": 41.66287463158369,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 43.205440521240234,
+              "host_ms": 43.21318864822388,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.79993438720703,
+              "host_ms": 41.809095069766045,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.66508865356445,
+              "host_ms": 41.67284443974495,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 42.998046875,
+              "host_ms": 43.007765896618366,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 42.66896057128906,
+              "host_ms": 42.67802648246288,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 41.76870346069336,
+              "host_ms": 41.77932534366846,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 41.852638244628906,
+              "host_ms": 41.861520148813725,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.64044952392578,
+              "host_ms": 41.65134020149708,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.6776008605957,
+              "host_ms": 41.686094366014004,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 43.388160705566406,
+              "host_ms": 43.39929483830929,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 42.25388717651367,
+              "host_ms": 42.26170014590025,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.658145904541016,
+              "host_ms": 41.66639409959316,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 42.96198272705078,
+              "host_ms": 42.97085851430893,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 43.60707092285156,
+              "host_ms": 43.61677635461092,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "embedding",
+          "domain_dim": "EP",
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 420478976,
+          "native_members": [
+            0,
+            2
+          ],
+          "source_rank": 0,
+          "source_operation": "ep_allreduce",
+          "samples": [
+            {
+              "repetition": 0,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 2.719104051589966,
+              "host_ms": 2.7256039902567863,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 2.694688081741333,
+              "host_ms": 2.7008941397070885,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 2.7277119159698486,
+              "host_ms": 2.734161913394928,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 2.7252159118652344,
+              "host_ms": 2.731708809733391,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 2.7172799110412598,
+              "host_ms": 2.723509445786476,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 2.6727681159973145,
+              "host_ms": 2.6794075965881348,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 2.6750080585479736,
+              "host_ms": 2.6814285665750504,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 2.699647903442383,
+              "host_ms": 2.7059102430939674,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 2.721184015274048,
+              "host_ms": 2.728261984884739,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 2.739327907562256,
+              "host_ms": 2.7465401217341423,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 2.659872055053711,
+              "host_ms": 2.6662172749638557,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 2.7546238899230957,
+              "host_ms": 2.7613360434770584,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 2.728480100631714,
+              "host_ms": 2.734612673521042,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 2.737152099609375,
+              "host_ms": 2.743719145655632,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 2.6592960357666016,
+              "host_ms": 2.665349282324314,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 2.686271905899048,
+              "host_ms": 2.7165915817022324,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 2.712671995162964,
+              "host_ms": 2.7190446853637695,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 2.7372798919677734,
+              "host_ms": 2.743803896009922,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 2.6997759342193604,
+              "host_ms": 2.706053666770458,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 2.710592031478882,
+              "host_ms": 2.7174707502126694,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 2.647775888442993,
+              "host_ms": 2.6558768004179,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 2.739039897918701,
+              "host_ms": 2.74567399173975,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 2.682271957397461,
+              "host_ms": 2.6888176798820496,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 2.710304021835327,
+              "host_ms": 2.7168244123458862,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 2.6710400581359863,
+              "host_ms": 2.6779696345329285,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 2.7306880950927734,
+              "host_ms": 2.7370769530534744,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 2.6703360080718994,
+              "host_ms": 2.6765381917357445,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 2.6794559955596924,
+              "host_ms": 2.6857592165470123,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 2.6717119216918945,
+              "host_ms": 2.6788171380758286,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 2.665695905685425,
+              "host_ms": 2.6723723858594894,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 2.674527883529663,
+              "host_ms": 2.681707963347435,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 2.7147200107574463,
+              "host_ms": 2.7220258489251137,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 2.6880319118499756,
+              "host_ms": 2.695200964808464,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 2.6675519943237305,
+              "host_ms": 2.673659473657608,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 2.722464084625244,
+              "host_ms": 2.7289660647511482,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 2.715519905090332,
+              "host_ms": 2.722848206758499,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 2.689728021621704,
+              "host_ms": 2.696467563509941,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 2.7132480144500732,
+              "host_ms": 2.7200616896152496,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 2.6930880546569824,
+              "host_ms": 2.700282260775566,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 2.6646718978881836,
+              "host_ms": 2.6725828647613525,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 2.692064046859741,
+              "host_ms": 2.7001481503248215,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 2.7510719299316406,
+              "host_ms": 2.758460119366646,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 2.683039903640747,
+              "host_ms": 2.6906123384833336,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 2.7393600940704346,
+              "host_ms": 2.7469703927636147,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 2.7017600536346436,
+              "host_ms": 2.708311192691326,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_completed": true,
+      "finished_at": "2026-11-14T08:23:01.554586+00:00"
+    },
+    {
+      "scope": "Independent synchronized all-reduce event spans; residual arrival/launch waits remain observable.",
+      "rank": 1,
+      "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+      "torch": "2.1.2",
+      "cuda": "12.1",
+      "nccl": [
+        2,
+        18,
+        6
+      ],
+      "device": "NVIDIA H800",
+      "nvidia_smi": "name, uuid, driver_version, pci.bus_id\nNVIDIA H800, GPU-fa4bed66-6414-92a7-27fe-4087f872429f, 570.124.06, 00000000:BA:00.0\nNVIDIA H800, GPU-412dd472-18e3-867e-28e9-2b044ec641df, 570.124.06, 00000000:CA:00.0\n",
+      "topology": "\t\u001b[4mGPU0\tGPU1\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tNIC8\tNIC9\tNIC10\tNIC11\tNIC12\tNIC13\tNIC14\tNIC15\tNIC16\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\t\t\t\tN/A\nGPU1\tNV8\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\t\t\t\tN/A\nNIC0\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC1\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC2\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC4\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\t\t\t\t\nNIC5\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC6\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\t\t\t\t\nNIC7\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\t\t\t\t\nNIC8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\t\t\t\t\nNIC9\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC10\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC11\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC12\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC13\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\t\t\t\t\nNIC14\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\t\t\t\t\nNIC15\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\t\t\t\t\nNIC16\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7\n  NIC8: mlx5_8\n  NIC9: mlx5_9\n  NIC10: mlx5_10\n  NIC11: mlx5_11\n  NIC12: mlx5_12\n  NIC13: mlx5_13\n  NIC14: mlx5_14\n  NIC15: mlx5_15\n  NIC16: mlx5_16\n\n",
+      "cases_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_cases_1114ad.json",
+      "warmup_steps": 5,
+      "measured_steps": 10,
+      "repetitions": 3,
+      "started_at": "2026-11-14T08:22:56.779809+00:00",
+      "cases": [
+        {
+          "name": "dp_stage0",
+          "domain_dim": "DP",
+          "tensor_shape": [
+            3440705536
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 6881411072,
+          "native_members": [
+            0,
+            1
+          ],
+          "source_rank": 0,
+          "source_operation": "dp_allreduce",
+          "samples": [
+            {
+              "repetition": 0,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 42.751678466796875,
+              "host_ms": 42.75867063552141,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 41.829856872558594,
+              "host_ms": 41.83599539101124,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 43.2243537902832,
+              "host_ms": 43.230459094047546,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.742431640625,
+              "host_ms": 41.75029881298542,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 41.76988983154297,
+              "host_ms": 41.80801473557949,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 41.7665901184082,
+              "host_ms": 41.774071753025055,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 42.61948776245117,
+              "host_ms": 42.62842424213886,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 43.4431037902832,
+              "host_ms": 43.45106054097414,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.81033706665039,
+              "host_ms": 41.81796405464411,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.85327911376953,
+              "host_ms": 41.86140466481447,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 42.848960876464844,
+              "host_ms": 42.856987565755844,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 43.606849670410156,
+              "host_ms": 43.61673351377249,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.82681655883789,
+              "host_ms": 41.83401819318533,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 41.72662353515625,
+              "host_ms": 41.7334521189332,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 42.78406524658203,
+              "host_ms": 42.792693711817265,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 42.97407913208008,
+              "host_ms": 42.98991058021784,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 42.99446487426758,
+              "host_ms": 43.00135001540184,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.878273010253906,
+              "host_ms": 41.88610799610615,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.82886505126953,
+              "host_ms": 41.83856584131718,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 41.82249450683594,
+              "host_ms": 41.831161826848984,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 41.880638122558594,
+              "host_ms": 41.88856668770313,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 41.79779052734375,
+              "host_ms": 41.80677700787783,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 41.72230529785156,
+              "host_ms": 41.731574572622776,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.730369567871094,
+              "host_ms": 41.73874668776989,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.75990295410156,
+              "host_ms": 41.76704864948988,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.73680114746094,
+              "host_ms": 41.74560308456421,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 41.953887939453125,
+              "host_ms": 41.95811320096254,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 43.388702392578125,
+              "host_ms": 43.39518304914236,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 42.679264068603516,
+              "host_ms": 42.68579091876745,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 41.737953186035156,
+              "host_ms": 41.74460098147392,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 41.890113830566406,
+              "host_ms": 41.896930895745754,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 41.736385345458984,
+              "host_ms": 41.74311552196741,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.75849533081055,
+              "host_ms": 41.76661744713783,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.77967834472656,
+              "host_ms": 41.78676661103964,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 41.877376556396484,
+              "host_ms": 41.88503045588732,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 43.46793746948242,
+              "host_ms": 43.47674176096916,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 43.117759704589844,
+              "host_ms": 43.12588833272457,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 42.844703674316406,
+              "host_ms": 42.85201709717512,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 42.1255989074707,
+              "host_ms": 42.13913902640343,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 42.89152145385742,
+              "host_ms": 42.90249664336443,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.71100616455078,
+              "host_ms": 41.742218658328056,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 43.56943893432617,
+              "host_ms": 43.57816744595766,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 43.19260787963867,
+              "host_ms": 43.20025444030762,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 41.760799407958984,
+              "host_ms": 41.76907520741224,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 41.80681610107422,
+              "host_ms": 41.81517940014601,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dp_stage1",
+          "domain_dim": "DP",
+          "tensor_shape": [
+            3432325120
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 6864650240,
+          "native_members": [
+            2,
+            3
+          ],
+          "source_rank": 2,
+          "source_operation": "dp_allreduce",
+          "samples": [
+            {
+              "repetition": 0,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 42.924415588378906,
+              "host_ms": 42.93208196759224,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 41.78019332885742,
+              "host_ms": 41.7871680110693,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.70342254638672,
+              "host_ms": 41.71314183622599,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.62134552001953,
+              "host_ms": 41.62981081753969,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 42.298622131347656,
+              "host_ms": 42.30688791722059,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 42.929473876953125,
+              "host_ms": 42.93817654252052,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 42.06351852416992,
+              "host_ms": 42.0721061527729,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 43.4422721862793,
+              "host_ms": 43.45009196549654,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.70537567138672,
+              "host_ms": 41.7131781578064,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 43.207359313964844,
+              "host_ms": 43.239147402346134,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.733985900878906,
+              "host_ms": 41.74197930842638,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 43.45043182373047,
+              "host_ms": 43.459367007017136,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.62531280517578,
+              "host_ms": 41.63220152258873,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 42.777278900146484,
+              "host_ms": 42.78420191258192,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 41.65420913696289,
+              "host_ms": 41.661919094622135,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 43.44611358642578,
+              "host_ms": 43.45358535647392,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 43.45782470703125,
+              "host_ms": 43.46631746739149,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 43.34592056274414,
+              "host_ms": 43.35446935147047,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 43.191680908203125,
+              "host_ms": 43.1988425552845,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 43.021087646484375,
+              "host_ms": 43.02876815199852,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 41.657249450683594,
+              "host_ms": 41.664266027510166,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 42.37571334838867,
+              "host_ms": 42.38580632954836,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 41.685184478759766,
+              "host_ms": 41.69212747365236,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 43.07004928588867,
+              "host_ms": 43.080574832856655,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.6814079284668,
+              "host_ms": 41.689022444188595,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 41.65574264526367,
+              "host_ms": 41.664594784379005,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 42.036415100097656,
+              "host_ms": 42.04557463526726,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.6451530456543,
+              "host_ms": 41.675860062241554,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 41.71388626098633,
+              "host_ms": 41.72064550220966,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 42.842689514160156,
+              "host_ms": 42.850568890571594,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 41.65766525268555,
+              "host_ms": 41.664899326860905,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 43.20115280151367,
+              "host_ms": 43.20997465401888,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 41.7940788269043,
+              "host_ms": 41.804371401667595,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 41.6646728515625,
+              "host_ms": 41.672867722809315,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 43.0032958984375,
+              "host_ms": 43.011623434722424,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 42.6712646484375,
+              "host_ms": 42.67881065607071,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 41.77443313598633,
+              "host_ms": 41.78242292255163,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 41.847774505615234,
+              "host_ms": 41.85837507247925,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 41.645729064941406,
+              "host_ms": 41.65364243090153,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 41.68159866333008,
+              "host_ms": 41.68887250125408,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 43.3936653137207,
+              "host_ms": 43.40261407196522,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 42.24892807006836,
+              "host_ms": 42.259274050593376,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 41.66329574584961,
+              "host_ms": 41.670202277600765,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 42.955169677734375,
+              "host_ms": 42.963115498423576,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 43.611488342285156,
+              "host_ms": 43.619247153401375,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "embedding",
+          "domain_dim": "EP",
+          "tensor_shape": [
+            51328,
+            4096
+          ],
+          "tensor_dtype": "torch.float16",
+          "data_size_bytes": 420478976,
+          "native_members": [
+            0,
+            2
+          ],
+          "source_rank": 0,
+          "source_operation": "ep_allreduce",
+          "samples": [
+            {
+              "repetition": 0,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 2.724287986755371,
+              "host_ms": 2.7303174138069153,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 2.6883199214935303,
+              "host_ms": 2.6957709342241287,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 2.7283198833465576,
+              "host_ms": 2.734457142651081,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 2.7201919555664062,
+              "host_ms": 2.7269981801509857,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 2.716063976287842,
+              "host_ms": 2.7226852253079414,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 2.674976110458374,
+              "host_ms": 2.681034617125988,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 2.6710400581359863,
+              "host_ms": 2.678191289305687,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 2.698335886001587,
+              "host_ms": 2.7053654193878174,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 2.724575996398926,
+              "host_ms": 2.731070853769779,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 2.747648000717163,
+              "host_ms": 2.7543213218450546,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 2.6629440784454346,
+              "host_ms": 2.6689767837524414,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 2.756063938140869,
+              "host_ms": 2.7626045048236847,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 2.7231359481811523,
+              "host_ms": 2.75217741727829,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 2.703968048095703,
+              "host_ms": 2.710089087486267,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 0,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 2.656320095062256,
+              "host_ms": 2.662329003214836,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 2.6802239418029785,
+              "host_ms": 2.6868321001529694,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 2.7440640926361084,
+              "host_ms": 2.7503957971930504,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 2.7318079471588135,
+              "host_ms": 2.737649716436863,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 2.6974399089813232,
+              "host_ms": 2.7038324624300003,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 2.7149438858032227,
+              "host_ms": 2.721089869737625,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 2.650207996368408,
+              "host_ms": 2.6571648195385933,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 2.738464117050171,
+              "host_ms": 2.74545606225729,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 2.677664041519165,
+              "host_ms": 2.6841210201382637,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 2.7052481174468994,
+              "host_ms": 2.7118083089590073,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 2.6782400608062744,
+              "host_ms": 2.6847384870052338,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 2.7250559329986572,
+              "host_ms": 2.7317870408296585,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 2.666656017303467,
+              "host_ms": 2.6733260601758957,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 2.68176007270813,
+              "host_ms": 2.6877354830503464,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 2.6761279106140137,
+              "host_ms": 2.682352438569069,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 1,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 2.6697280406951904,
+              "host_ms": 2.6763351634144783,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 0,
+              "measured": false,
+              "event_ms": 2.674976110458374,
+              "host_ms": 2.681405283510685,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 1,
+              "measured": false,
+              "event_ms": 2.716639995574951,
+              "host_ms": 2.7233948931097984,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 2,
+              "measured": false,
+              "event_ms": 2.693279981613159,
+              "host_ms": 2.699286676943302,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 3,
+              "measured": false,
+              "event_ms": 2.6647679805755615,
+              "host_ms": 2.6713991537690163,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 4,
+              "measured": false,
+              "event_ms": 2.7167999744415283,
+              "host_ms": 2.7240384370088577,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 5,
+              "measured": true,
+              "event_ms": 2.720479965209961,
+              "host_ms": 2.727164886891842,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 6,
+              "measured": true,
+              "event_ms": 2.691103935241699,
+              "host_ms": 2.6976047083735466,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 7,
+              "measured": true,
+              "event_ms": 2.7074239253997803,
+              "host_ms": 2.71452683955431,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 8,
+              "measured": true,
+              "event_ms": 2.6881279945373535,
+              "host_ms": 2.6956405490636826,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 9,
+              "measured": true,
+              "event_ms": 2.666879892349243,
+              "host_ms": 2.673529088497162,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 10,
+              "measured": true,
+              "event_ms": 2.694528102874756,
+              "host_ms": 2.7024727314710617,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 11,
+              "measured": true,
+              "event_ms": 2.7546238899230957,
+              "host_ms": 2.76084803044796,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 12,
+              "measured": true,
+              "event_ms": 2.685152053833008,
+              "host_ms": 2.69188079982996,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 13,
+              "measured": true,
+              "event_ms": 2.7442879676818848,
+              "host_ms": 2.7507245540618896,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "repetition": 2,
+              "ordinal": 14,
+              "measured": true,
+              "event_ms": 2.6983680725097656,
+              "host_ms": 2.7052387595176697,
+              "endpoint_values": [
+                3.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_completed": true,
+      "finished_at": "2026-11-14T08:23:01.554587+00:00"
+    }
+  ],
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/measure_dense_allreduce.py",
+    "--cases",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_cases_1114ad.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_allreduce_1114ae",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10",
+    "--repetitions",
+    "3"
+  ]
+}

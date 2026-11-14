@@ -1,0 +1,193 @@
+{
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "original_comparison": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_formal_step_comparison_rank_metadata_1114r.json",
+  "measured_comparison": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_step_comparison_measured_allreduce_1114al.json",
+  "counts": {
+    "rank_steps": 360,
+    "coarse_durations": 7200,
+    "communication_metadata": 4320,
+    "changed_allreduce_durations": 720,
+    "unchanged_other_communication_durations": 3600
+  },
+  "changed_durations": [
+    {
+      "name": "dp_allreduce",
+      "rank": 0,
+      "original_ms": 65.47,
+      "measured_ms": 42.25
+    },
+    {
+      "name": "ep_allreduce",
+      "rank": 0,
+      "original_ms": 3.78,
+      "measured_ms": 2.7
+    },
+    {
+      "name": "dp_allreduce",
+      "rank": 1,
+      "original_ms": 65.47,
+      "measured_ms": 42.25
+    },
+    {
+      "name": "ep_allreduce",
+      "rank": 1,
+      "original_ms": 3.78,
+      "measured_ms": 2.7
+    },
+    {
+      "name": "dp_allreduce",
+      "rank": 2,
+      "original_ms": 65.31,
+      "measured_ms": 42.05
+    },
+    {
+      "name": "ep_allreduce",
+      "rank": 2,
+      "original_ms": 3.78,
+      "measured_ms": 2.7
+    },
+    {
+      "name": "dp_allreduce",
+      "rank": 3,
+      "original_ms": 65.31,
+      "measured_ms": 42.05
+    },
+    {
+      "name": "ep_allreduce",
+      "rank": 3,
+      "original_ms": 3.78,
+      "measured_ms": 2.7
+    }
+  ],
+  "repetitions": [
+    {
+      "mode": "event_on",
+      "repetition": 0,
+      "predicted_median_ms": 323.355,
+      "actual_median_ms": 302.4729508906603,
+      "absolute_error_ms": 20.882049109339732,
+      "relative_error_percent": 6.903774055779388,
+      "per_sample_error_range_percent": [
+        4.087160854765361,
+        47.886814238687954
+      ],
+      "failed_samples": 4,
+      "retained_samples": 10
+    },
+    {
+      "mode": "event_on",
+      "repetition": 1,
+      "predicted_median_ms": 302.93,
+      "actual_median_ms": 304.56749722361565,
+      "absolute_error_ms": 1.6374972236156395,
+      "relative_error_percent": 0.5376467412126309,
+      "per_sample_error_range_percent": [
+        0.07562251176278043,
+        3.6745572555328008
+      ],
+      "failed_samples": 0,
+      "retained_samples": 10
+    },
+    {
+      "mode": "event_on",
+      "repetition": 2,
+      "predicted_median_ms": 301.48,
+      "actual_median_ms": 297.40543104708195,
+      "absolute_error_ms": 4.074568952918071,
+      "relative_error_percent": 1.3700385156292019,
+      "per_sample_error_range_percent": [
+        0.17240438105763026,
+        3.713423390005268
+      ],
+      "failed_samples": 0,
+      "retained_samples": 10
+    },
+    {
+      "mode": "event_on_nvtx",
+      "repetition": 0,
+      "predicted_median_ms": 489.71000000000004,
+      "actual_median_ms": 302.4729508906603,
+      "absolute_error_ms": 187.23704910933975,
+      "relative_error_percent": 61.90208035396306,
+      "per_sample_error_range_percent": [
+        55.278770126652645,
+        131.0218757190021
+      ],
+      "failed_samples": 10,
+      "retained_samples": 10
+    },
+    {
+      "mode": "event_on_nvtx",
+      "repetition": 1,
+      "predicted_median_ms": 478.225,
+      "actual_median_ms": 304.56749722361565,
+      "absolute_error_ms": 173.65750277638438,
+      "relative_error_percent": 57.017739699546404,
+      "per_sample_error_range_percent": [
+        52.09028801020539,
+        121.20288294880585
+      ],
+      "failed_samples": 10,
+      "retained_samples": 10
+    },
+    {
+      "mode": "event_on_nvtx",
+      "repetition": 2,
+      "predicted_median_ms": 472.015,
+      "actual_median_ms": 297.40543104708195,
+      "absolute_error_ms": 174.60956895291804,
+      "relative_error_percent": 58.71095505491149,
+      "per_sample_error_range_percent": [
+        55.44621448434144,
+        112.9444217683943
+      ],
+      "failed_samples": 10,
+      "retained_samples": 10
+    },
+    {
+      "mode": "active_on_nvtx",
+      "repetition": 0,
+      "predicted_median_ms": 232.805,
+      "actual_median_ms": 302.4729508906603,
+      "absolute_error_ms": 69.66795089066028,
+      "relative_error_percent": 23.032787125432666,
+      "per_sample_error_range_percent": [
+        22.129784206705942,
+        23.840513232176697
+      ],
+      "failed_samples": 10,
+      "retained_samples": 10
+    },
+    {
+      "mode": "active_on_nvtx",
+      "repetition": 1,
+      "predicted_median_ms": 232.815,
+      "actual_median_ms": 304.56749722361565,
+      "absolute_error_ms": 71.75249722361565,
+      "relative_error_percent": 23.558816314182877,
+      "per_sample_error_range_percent": [
+        21.732299562835507,
+        24.68311881973992
+      ],
+      "failed_samples": 10,
+      "retained_samples": 10
+    },
+    {
+      "mode": "active_on_nvtx",
+      "repetition": 2,
+      "predicted_median_ms": 232.79500000000002,
+      "actual_median_ms": 297.40543104708195,
+      "absolute_error_ms": 64.61043104708193,
+      "relative_error_percent": 21.724697770180775,
+      "per_sample_error_range_percent": [
+        19.88877870130349,
+        22.737493905595958
+      ],
+      "failed_samples": 10,
+      "retained_samples": 10
+    }
+  ],
+  "integrity_passed": true,
+  "formal_step_pass": false,
+  "scope": "Independent communication experiment only; no compute duration or default backend change; all samples retained."
+}

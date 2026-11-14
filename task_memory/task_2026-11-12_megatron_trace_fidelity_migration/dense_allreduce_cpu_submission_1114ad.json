@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-11-14T08:17:30.775334+00:00",
+  "scope": "Company runtime CPU preparation for matched two-rank all-reduce measurements.",
+  "gpu": 0,
+  "cpu": 8,
+  "mem_gb": 30,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-dense-allreduce-cpu-worker-1114ad.py"
+  ],
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "source_commit": "f1b50727dd9906befe1cd72b9d7bbc69f1b4d42d",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-dense-allreduce-cpu-launch-1114ad.py": "37d878309024a6fad978094057ed01075bcddaf7a82e5c03a5005ebff76c36c9",
+    "/data/ycfeng/tmp/megatron-dense-allreduce-cpu-worker-1114ad.py": "429a7fa228de2612213d85930e8bc672c792e71cb47290a4cf00b09f8c45707b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/measure_dense_allreduce.py": "ab580c56e567c7350c7e231cb3a0609a1275a71c8d7b9d0300d0ab81395e307f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_cases_1114ad.json": "c6d04817fe75909f9b9c962431ba80260844c8998e82f9e7e30a1f2e246fe962"
+  },
+  "phase": "ended",
+  "freeze_released": false,
+  "name": "exp-1114-161730-783644",
+  "terminal": {
+    "creator": "i-fengyicheng",
+    "phase": "Succeeded",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1114-161730-783644-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T08:17:56Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T08:18:04Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T08:18:04Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T08:17:56Z"
+            }
+          ],
+          "hostIP": "10.191.4.22",
+          "podIP": "10.191.4.22",
+          "podIPs": [
+            {
+              "ip": "10.191.4.22"
+            }
+          ],
+          "startTime": "2026-11-14T08:17:56Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T08:18:01Z",
+                  "finishedAt": "2026-11-14T08:18:03Z",
+                  "containerID": "containerd://3af89ccf746f00a9e6c69cc709339918217179d094d8dbce7e0d18b2f538c2f9"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://3af89ccf746f00a9e6c69cc709339918217179d094d8dbce7e0d18b2f538c2f9",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0406.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-14T08:18:06Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true
+}
