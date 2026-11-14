@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Checked TP2 window1 complete readiness and19-source release; current expert/window2 work remains active. |
 | 2026-11-15 | Checked the remaining expert submission, active CPU qualification and unsubmitted TP2 execution preparation. |
 | 2026-11-15 | Checked complete native windows, all expert input readiness, remaining command publications and active fullfake/TP2 jobs. |
 | 2026-11-15 | Checked window0 fixed arithmetic, held-out inputs, CPU window preparation and draft skill references. |
@@ -15,7 +16,7 @@
 | P1 | PASS | Baseline/source/worktrees 已建立。 |
 | P2 | PASS | Fixed target、5/10/3、5%/10%、B≤8H800 已确认。 |
 | P3 | TODO | Scalar clock RCA 已完成；Dense forward/default 失败保留。 |
-| P4 | TODO | 三个 expert 窗口输入全部通过；native 六窗口完成；Expertwindow0完整fake120state-steps/291hash release通过；TP2window0全资格通过，其他窗口继续。 |
+| P4 | TODO | 三个 expert 窗口输入全部通过；native 六窗口完成；Expertwindow0完整fake120state-steps/291hash release通过；TP2windows0/1全资格通过，window2 optimizer与剩余expert继续。 |
 | P5a | PASS | Pinned target compatibility/runtime 资格已记录。 |
 | P5b | TODO | Target port 未实施。 |
 | P6B | TODO | Formal/default/overlap/full fake 未全部通过。 |
@@ -25,7 +26,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 28877f1 至 1115af–ah 提交与资源核验｜**当前前沿：** P3/P4 后两个 expert 窗口完整 fake state、TP2 CPU qualification 和待提交的 TP2 完整执行。
+**检测窗口：** c2f0951 至 1115ai TP2window1 完整 readiness｜**当前前沿：** P3/P4 后两个 expert 窗口完整 fake state、TP2 CPU qualification 和待提交的 TP2 完整执行。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -51,12 +52,12 @@
 
 **接下去的路线：**
 1. P4：消费已提交的剩余expert两窗口1115ab/owner26668 → 完成标志：每窗口全部8rank初始化/15step work/state exact，独立终态和source release。
-2. 并行 P3/P4：消费 TP2 CPU1160/33982 → 完成标志：每窗口全部15step输入 strict 资格、fake CLI 和独立终态/hash release。
+2. 并行 P3/P4：消费剩余 TP2 CPU33982（1160已完成并独立释放） → 完成标志：每窗口全部15step输入 strict 资格、fake CLI 和独立终态/hash release。
 3. P4：准备完整TP2 fake；GPU运行等待相应输入qualification和当前allocation实际释放 → 完成标志：每窗口全部rank/work/state exact。
 4. P3/P4 剩余 Dense/default/overlap/formal → P5b/P6B → P6A → P7；不得用 functional PASS 代替 timing/migration 验收。
 
 ## 4. 最值得关注的 3 点
 
 1. Native 六窗口和三个 expert 窗口输入 readiness 完成；当前expertwindow0完整fake已返回120exact state-steps；其他窗口仍待执行。
-2. 前一8GPU已独立释放；当前剩余expert占8GPU，TP2入口只准备不提交，继续保持B合计≤8H800。
+2. TP2window1已独立释放19sources；当前剩余expert占8GPU，TP2入口等待window2和实际GPU释放，继续保持B合计≤8H800。
 3. Dense forward7.121256% 和 default simulator15.589188% 失败仍未解决；migration/B/A/final skill 仍待完成。

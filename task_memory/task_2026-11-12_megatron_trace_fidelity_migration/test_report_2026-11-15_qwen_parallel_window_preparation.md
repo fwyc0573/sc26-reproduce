@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified all TP2 window1 input comparisons, fixed scalar trees, commands and independent19-source release. |
 | 2026-11-15 | Submitted the two remaining expert windows after verified GPU release; prepared the three TP2 windows without allocating GPUs. |
 | 2026-11-15 | Recorded complete TP2window0 qualification, four cloud report identities and independent19source release. |
 | 2026-11-15 | Added completed-nativewindow2 CPUsubmission and actual pipeline960; laterqualification remains active. |
@@ -91,3 +92,17 @@ timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/
 ```
 
 Both grammar checks and actual SDK dry-run exit0. Serialized resources are8GPU/64CPU/256000Mi, `mellanox.com/mlnx_rdma:1`, `rdma/mlnx_shared:8`, with the pinned company image. This is command/resource preparation only. Actual TP2 GPU work/state and all timing criteria remain pending. Window1 parallel has completed; optimizer/CLI remain pending. Window2 parallel is active.
+
+
+## Complete TP2 window1 readiness
+
+Owner1160 returned0; exact job `exp-1115-003722-446717` and its replica/container are Succeeded/exit0/restart0. Actual creator, pinned image, local NFS and19 unchanged source hashes pass independent verification. The retained entry ran unchanged on native work SHA256 `09cdb8e2ab0bc654f87ba89c5728ab53f79ea00c33ed88aec8dd473c1c587ea0`.
+
+```bash
+timeout 60s ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng python3 - 1 < /data/ycfeng/tmp/megatron-qwen-tp2-identity-1115ai.py > /data/ycfeng/tmp/megatron-qwen-tp2-window1-identity-1115ai.json
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-tp2-terminal-1115ai.py 1
+```
+
+Both commands exit0. The independent cloud read limits address space to30GiB and checks existing published results without rereading/reconstructing operand tensors. Pipeline960, parallel119640/119640 exact comparisons across120 unique rank-steps, optimizer480 and8/8 published commands all PASS. Parallel operation counts are2520 all_reduce,41760 all_gather,29280 reduce_scatter,46080 all_to_all. Both MP groups[0,1,4,5] and[2,3,6,7] use a fixed exact tree `(((1+2)+3)+0)` for all15steps. This establishes arithmetic equality for captured inputs; physical NCCL identification and timing remain unqualified.
+
+All four report hashes match the CPU publication. Full28,980,379-byte parallel report remains `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window1_ready_1115k/parallel_ready.json`. Selected identity is `qwen_tp2_window1_identity_1115ai.json`; independent terminal/source evidence is `ended_owner_verification_1115ai_window1.json`. Only the window1 reader is released; TP2window2 optimizer is still active. Current TP2 work/state and all5%/10% timing acceptance remain pending.
