@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-11-14T03:58:56.499871+00:00",
+  "scope": "CPU qualification of the actual unique native TP2 inputs; no additional native or fake GPU submission.",
+  "phase": "waiting_for_actual_native_tp2_completion",
+  "gpu": 0,
+  "cpu": 8,
+  "mem_gb": 64,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114i.py"
+  ],
+  "native_submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_native_submission_1114c.json",
+  "source_commit": "8badc4815999d44e5537101e88d0d3b083a8b93c",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-qwen-tp2-qualify-worker-1114i.py": "122d5ee03f81e51c1c42cb4663254103ee6a6f403cce68845a80ddc3bdce5dc2",
+    "/data/ycfeng/tmp/megatron-qwen-tp2-qualify-launch-1114i.py": "be0ccdf7d851dbaf0eb09508a517070aaf0953e8adc712ef80f426f566f7d7ce",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json": "8e7cdeeaedacd42434bc57e2f8b17eebcea17f21584b9a2b7cd6fe8e2ebf7ceb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_parallel_inputs.py": "7e5d4193f0321cbb40d2a4789419190ef0361e945ee430cf6232c8f5160f2811",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/parallel_collective_replay.py": "f9b67773099fba965cd21fea87b4d9f5cdf7bd075e42ad6f84b7bf014d60cc94",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py": "4baa629602d5491591e58abd7daaeac934b4a830b543e8b9a64c856d78981e18",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/qualify_qwen_optimizer_inputs.py": "47975f87336c501edcefb0a80cabd7ca6a5e69568464cd9bd78789f4f8639051",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/inspect_qwen_reduction_inputs.py": "b393836fab069780abcd765b79947668c12fd09c57315d292d9fc328b041622f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3a5a51f34c0a81ad5f189c4c1dca217f3c3861dd6b412417a70172ee6ac4d9b2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py": "86bf9b5001d4955bd2fc1b1f887694784ad69e52e6b039e673b200d97adaf6b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/run_old_qwen_fit.py": "76f479627c5084967e94f66963cee619518f8f97ab94c66f8a1d71558a7f3a49",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/compare_qwen_work_audits.py": "8a69052afd8bb5c23148e4311095ad6c223301f77ac900d3646294e60b097d76",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/compare_dense_state.py": "c11840ff733aa17607866433f627ae5108f2bb45de1e8fb7ddefbbb12c5d8cd4"
+  },
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "freeze_released": false,
+  "owner_session": 52203
+}

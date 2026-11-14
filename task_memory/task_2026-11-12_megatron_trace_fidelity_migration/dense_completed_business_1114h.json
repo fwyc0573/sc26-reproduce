@@ -1,0 +1,47 @@
+{
+  "started_at": "2026-11-14T03:53:40.884740+00:00",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "scope": "Two complete corrected Dense repetitions; formal three-repetition acceptance remains pending.",
+  "commands": [
+    {
+      "repetition": 0,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/inspect_dense_completed_repetition.py",
+        "--fake-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_formal_completed_controls_1114h.json",
+        "--native-compute",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json",
+        "--repetition",
+        "0",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_completed_diagnostic_1114h/repetition0.json",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_completed_repetition0_1114h.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "repetition": 1,
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/tests/integration/megatron_fidelity/inspect_dense_completed_repetition.py",
+        "--fake-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_formal_completed_controls_1114h.json",
+        "--native-compute",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_compute_1113b.json",
+        "--repetition",
+        "1",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_completed_diagnostic_1114h/repetition1.json",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-tp-embedding/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_completed_repetition1_1114h.json"
+      ],
+      "returncode": 0
+    }
+  ],
+  "finished_at": "2026-11-14T03:55:30.925442+00:00",
+  "execution_completed": true
+}
