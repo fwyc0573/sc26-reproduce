@@ -4,7 +4,7 @@ Modification History
 
 | Date | Change |
 | --- | --- |
-| 2026-11-15 | Native Dense60rank-steps/independent release pass; coalesced operand red confirms next correction. |
+| 2026-11-15 | Native Dense60rank-steps/independent release pass; coalesced completion passes12CPUoutputs/sends; complete native input/audit entry is next. |
 | 2026-11-15 | Configured softmax CPU prerequisites pass; correct stale state and proceed to actual native training. |
 | 2026-11-15 | Preserved earlier LayerNorm build-loop finding; actual normalization and stage constructors are now qualified. |
 
@@ -17,7 +17,7 @@ Modification History
 | P3 old measurement/RCA | TODO | Dense4294仍运行；历史forward/default误差未解决。 |
 | P4 justified corrections | TODO | 已保留720 exact fake rank-steps；formal timing未通过。 |
 | P5a target mapping | PASS | 原生API/runtime/bootstrap映射已完成。 |
-| P5b target port | TODO | actual native60rank-steps/480coarse records及1815source release通过；coalesced recorder CPU4/4输出提前记录，待修正。 |
+| P5b target port | TODO | actual native60rank-steps/480coarse records及1815source release通过；coalesced recorder完成边界已修正，12CPU输出/发送输入完全一致；实际GPU operands/fake-state待验证。 |
 | P6B validation | TODO | migrated compute/default/overlap/fullfake待验证。 |
 | P6A full-model accuracy | TODO | 依约在B之后确定资源。 |
 | P7 skills/archive | TODO | 最终skills/archive和branch整合待完成。 |
@@ -25,7 +25,7 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** a520774至1115er｜**当前前沿：** Dense同CMD RCA ‖ target实际native训练/通信。
+**检测窗口：** a1a4f73至1115es｜**当前前沿：** Dense同CMD RCA ‖ target实际native训练/通信。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Modification History
 | D3 支线问题修补 | CLEAR | 修复保持native Dense fusion，直接解除P5b训练阻塞。 |
 | D4 可并行任务停滞 | CLEAR | Dense捕获继续，target CPU构建/next-worker准备推进；检查依赖必须顺序执行。 |
 | D5 超范围镀金 | CLEAR | 只加入实际需要的两项extension；coarse CMD、native kernels和阈值保持。 |
-| D6 分析空转 | CLEAR | native训练交付完成，4/4coalesced输出错误已确定完成边界原因。 |
+| D6 分析空转 | CLEAR | native训练交付完成，完成边界修复已产生12CPU结果/输入PASS，下一步是实际target native operands。 |
 | D7 路线违背 | CLEAR | GPU未等待CPU编译，B总占用规划5<=8，固定target/B先A后保持。 |
 
 **文档检查：** S5 plan.md/P5b与本checkpoint仍描述GPU待提交，已更新为native完整步骤PASS和coalesced correction前沿；S1–S4/S6未发现明显缺陷。
@@ -50,7 +50,7 @@ Modification History
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 提交完整native资格与coalesced红例；复用原生batch并把结果记录移到完成边界 → 完成标志：同一Gloo2场景4/4结果、输入/顺序/format/restoration均通过。
+1. 提交完整native资格与coalesced红例；完成原生batch的完成边界修复；保持已通过CPUharness，准备完整target native输入/audit入口 → 完成标志：CPU入口检查通过后，实际GPU initialization/RNG/pipeline/collective/state证据齐全。
 2. 并行：Dense完整same-CMD capture/RCA ‖ target native通信/remote operands/fake-state；不再重复通过的bootstrap、dataset、normalization、constructor或state资格。
 3. 完成P6B formal/default/overlap/fullfake，再P6A资源和精度，最后P7 skills/archive/branch整合。
 

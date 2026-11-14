@@ -17,7 +17,7 @@ Completion: source/runtime identities and an executable matched case are recorde
 
 ## Qualify actual execution
 
-Start from the prescribed interpreter and offline inputs. A successful import or command exit establishes only that checked capability. Inspect complete F/B counts, gradient finalization, optimizer success and the resulting artifacts.
+Start from the prescribed interpreter and offline inputs. A successful import or command exit establishes only that checked capability. Inspect complete F/B counts, gradient finalization, optimizer success and the resulting artifacts. For target runtime or constructor failures, read the target runtime cases in [verified findings](references/verified-findings.md); qualify the actual configured constructors and selected fused-kernel branches before allocating another GPU.
 
 When TP or EP is represented by physical singleton groups, read [verified findings](references/verified-findings.md). Check actual weight initialization, intermediate tensor dimensions, routes, local send values and receive values. Exercise the real autograd and third-party collective call paths. An embedding-body stub can miss an outer physical-world-size guard; a top-level Torch replacement can miss implementation-module bindings.
 
@@ -33,7 +33,7 @@ Completion: the original check passes, affected native/singleton behavior remain
 
 ## Port native semantics
 
-Inspect the target startup, configuration, process-group objects, schedule, loss scaling, DDP launch/wait ownership, MoE token/probability exchange and optimizer update sequence. Reuse the target's native sequence at the observed seams. Verify resolved logical membership and local shard behavior separately: equal rank lists alone cannot establish group object behavior.
+Inspect the target startup, configuration, process-group objects, schedule, loss scaling, DDP launch/wait ownership, MoE token/probability exchange and optimizer update sequence. Reuse the target's native sequence at the observed seams. Verify resolved logical membership and local shard behavior separately: equal rank lists alone cannot establish group object behavior. When the target batches collectives through a coalescing manager, read the target completion case in [verified findings](references/verified-findings.md) and observe its native launch and completion boundaries before reusing an operand recorder.
 
 Keep changes tied to a reachable required case. Preserve simulator operation labels unless an observed capability requires a reviewed format change. Compare old and new versions against their own matched native executions when kernel implementations change.
 
