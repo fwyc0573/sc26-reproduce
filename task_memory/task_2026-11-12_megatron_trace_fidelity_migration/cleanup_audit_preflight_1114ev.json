@@ -1,0 +1,522 @@
+{
+  "observed_at": "2026-11-14T15:08:30.352808+00:00",
+  "authority": "User authorized removal of task-created large artifacts and smoke files; repeated storage reminder.",
+  "retained_reports": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_native_pipeline_comparison_1113d.json": "471c104bb8421f42b1444f4e7ae875db77346fd5e6416ba4f1cfacc86f807599",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_self_exchange_comparison_1113c.json": "3024abf652f29357b71e455c80055684740a554fce3cc83a31fac19e968ed261"
+  },
+  "files": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-pipeline-audits-1113d.jsonl",
+      "bytes": 76713487,
+      "allocated_bytes": 76713984,
+      "sha256": "8ead73d70a655ccb0a7be598e47c60ae802d4208e6d78b6585d69d2857205796",
+      "remote_sources": [
+        {
+          "case": "expert_replicas",
+          "rank": 0,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/expert_replicas_rank0/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/expert_replicas_rank0/rank0.json",
+          "sha256": "8f46503761bfef393b4a551ff7d11cc3d6ca2665b7468fc018c591e34645236b",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 1,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/expert_replicas_rank1/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/expert_replicas_rank1/rank0.json",
+          "sha256": "3d34b87fa8a06b285e6366fb5dc144c4630b6e17eb3db81a5e844fb7c57b5c81",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 2,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/expert_replicas_rank2/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/expert_replicas_rank2/rank0.json",
+          "sha256": "a9ff14f6d60ca9720e7ff504a0bffb6e0f61005fbe6478ded708086de189186a",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 3,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/expert_replicas_rank3/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/expert_replicas_rank3/rank0.json",
+          "sha256": "19880621c4f8f4d7d54b997c13d310d26f2a7ff294fa0e778072288b7e2ac97a",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 4,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/expert_replicas_rank4/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/expert_replicas_rank4/rank0.json",
+          "sha256": "880ef390ac07ffb2a10146179b1c23e6fe60621f2aa99a840eccd11c97c5f011",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 5,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/expert_replicas_rank5/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/expert_replicas_rank5/rank0.json",
+          "sha256": "6eb800e8b8687d958637884b4266e48327cfb0e2ae7d975d048b02152bba240b",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 6,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/expert_replicas_rank6/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/expert_replicas_rank6/rank0.json",
+          "sha256": "6aa9730b059be29d4ce190a3c20225690194460a5a99b35c78f20ab1bc918c50",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 7,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/expert_replicas_rank7/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/expert_replicas_rank7/rank0.json",
+          "sha256": "3863b250122fb2c20438cc6b0f61c569dbb7e52e943084767342106eea77a32e",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 0,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/tensor_parallel_rank0/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank0/tensor_parallel_rank0/rank0.json",
+          "sha256": "ce8f0c41f047b52587a56fa03a572652fdeeafa5ac2bcef6d0830527b84bfdef",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 1,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/tensor_parallel_rank1/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank1/tensor_parallel_rank1/rank0.json",
+          "sha256": "2ec2d963bff535ce52b29c9f443c82c9262122da6685a7c732d2cb8d0b401a7d",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 2,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/tensor_parallel_rank2/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank2/tensor_parallel_rank2/rank0.json",
+          "sha256": "77a7004bcfcf8c5f759e7637515a9b7ee2c544a4e3418121bfb788f55a0a988f",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 3,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/tensor_parallel_rank3/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank3/tensor_parallel_rank3/rank0.json",
+          "sha256": "3756efdf0e15f00a193292b1420b3a4c342b12bee87c7edfdca00a81ba17edf4",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 4,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/tensor_parallel_rank4/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank4/tensor_parallel_rank4/rank0.json",
+          "sha256": "e82685e3b2986dc198219aec1b112a436340c894dfc04df7d6852cf0c9950f60",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 5,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/tensor_parallel_rank5/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank5/tensor_parallel_rank5/rank0.json",
+          "sha256": "07ff1f71ddaf02250779c28e482aeb95b601358b0ee1f0011f1c0199c550f2c5",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 6,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/tensor_parallel_rank6/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank6/tensor_parallel_rank6/rank0.json",
+          "sha256": "a0e89ff7a2806d1beb39541ace5d2c70dfc668c19296a0aec83a453dc0a7d9c7",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 7,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/tensor_parallel_rank7/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_pipeline_work_1113c/rank7/tensor_parallel_rank7/rank0.json",
+          "sha256": "287dd6ed9ca80ca207d98d3de5c3c40bea7ed8c45ee530cd0c04c1ef9e6c3fde",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-other-audits-1113b.jsonl",
+      "bytes": 67027700,
+      "allocated_bytes": 67031040,
+      "sha256": "7776bf36ce6903228f0cdefe34738af447ffb3a7d790f6c5f7a06a5d221e2b39",
+      "remote_sources": [
+        {
+          "case": "expert_replicas",
+          "rank": 0,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank0.json",
+          "sha256": "bd9186060ceeae9ac0d62d33b60b3aa5a287561848a04797ddfabc8553d60775",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 1,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank1.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank1.json",
+          "sha256": "c74f4ecd7f929f47485008ad57528f69861b6775fcc53f20e48da9decf17f3d0",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 2,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank2.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank2.json",
+          "sha256": "ec77ee37069feecfa6aced1fca5719159444238d83caeba6433f652b2168a2ab",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 3,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank3.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank3.json",
+          "sha256": "9d0656d6c081a358952be44e8fbe4e1cef9320e6cdba41b92d13ad878cd7ff3a",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 4,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank4.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank4.json",
+          "sha256": "6d62d1497b4b64cdd4b07429f6660f95d089e569211b1d216aa7c9b28ce90d05",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 5,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank5.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank5.json",
+          "sha256": "c2711fa22d64c46b6421af018e93de85a2a830c63c49f7c5829efb8471c8663a",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 6,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank6.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank6.json",
+          "sha256": "73f22fbc636148dfb0bd7ff0dea822bf17be3d5d0e5c3d607d5634acc4a9ce8b",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 7,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank7.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/expert_replicas/audit/rank7.json",
+          "sha256": "0ee05796427632fb9bff137202c89057b673ba86be435298ca1e2df6fc2b07a8",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 1,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank1.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank1.json",
+          "sha256": "99947d2b78d7be0de70ba24aae5e956410cd2d13839eacbf845dd94cf9cdcfe7",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 2,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank2.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank2.json",
+          "sha256": "1562af48ea22b763d9f09884b2a1445842d5ba92735ee33dc580fa571bb2f99c",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 3,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank3.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank3.json",
+          "sha256": "9ea621fb713eafe9099484666a26b739fa7a8767fd0c8c50b7d0be8c08ced961",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 4,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank4.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank4.json",
+          "sha256": "34c571bd56088115ae9ae06b9e587ee942c8f7039bfb29cf028843f333cddcac",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 5,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank5.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank5.json",
+          "sha256": "91f66acb94d75242bffa342c58b10c997a06ee43a41d1896be51017e64209f00",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 6,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank6.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_native_work_1113a/tensor_parallel/audit/rank6.json",
+          "sha256": "8afe16c8c7cf00a820e8bf8480d0cdc111a30b492b304934216f7c113036a9c1",
+          "retained_report_matches": [
+            "qwen_native_pipeline_comparison_1113d.json",
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-self-audits-1113c.jsonl",
+      "bytes": 38365150,
+      "allocated_bytes": 38367232,
+      "sha256": "5f25055ee6ba12718762961d730568919dc1f6621ca0f126835cee9906cdd005",
+      "remote_sources": [
+        {
+          "case": "expert_replicas",
+          "rank": 0,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank0/expert_replicas_rank0/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank0/expert_replicas_rank0/rank0.json",
+          "sha256": "1390ef598e666800411553ed2b35d51addcde5c431ec8da5f0f61faf6bf65e89",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 1,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank1/expert_replicas_rank1/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank1/expert_replicas_rank1/rank0.json",
+          "sha256": "7a8cab5babe0873dbeee6a014af3181a8a7e7746307b0e478603ecf72e25d4a7",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 2,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank2/expert_replicas_rank2/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank2/expert_replicas_rank2/rank0.json",
+          "sha256": "886928fb2d286d769f6a6ceef722186d54337d4b789d6023d315fed4ffeb6520",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 3,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank3/expert_replicas_rank3/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank3/expert_replicas_rank3/rank0.json",
+          "sha256": "8665868769bc94c8077473ef05f0e1c92463b50745d1fb428896248e46fcdad8",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 4,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank4/expert_replicas_rank4/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank4/expert_replicas_rank4/rank0.json",
+          "sha256": "467aff850788a4b0723512ebfb864110fbbea8bb21110943bd620e601379335a",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 5,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank5/expert_replicas_rank5/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank5/expert_replicas_rank5/rank0.json",
+          "sha256": "86f1dbfab6d7bc9238608a8b3b45d842f4546b855ee297b0a215f1e9fde1f009",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 6,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank6/expert_replicas_rank6/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank6/expert_replicas_rank6/rank0.json",
+          "sha256": "a0e0b0c96d5b158dd4901809216655a0baeefc4e24c629c3a4a32fc9ebb01935",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "expert_replicas",
+          "rank": 7,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank7/expert_replicas_rank7/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank7/expert_replicas_rank7/rank0.json",
+          "sha256": "5f077f75cc9edadeda8b255e1c6fee3a7fe26f2ca8dc192b380ebd30e215a958",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-qwen-self-tp-audits-1113c.jsonl",
+      "bytes": 38348226,
+      "allocated_bytes": 38350848,
+      "sha256": "32a15b4c7fa4c4e0d67d538c63ace3ec09d0f1c61e0c4ce35866c42a3630b51a",
+      "remote_sources": [
+        {
+          "case": "tensor_parallel",
+          "rank": 0,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank0/tensor_parallel_rank0/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank0/tensor_parallel_rank0/rank0.json",
+          "sha256": "f6683df2b52e9abf961a50d01aeecb73e2e44df5ec451497493c2320efe56b3f",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 1,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank1/tensor_parallel_rank1/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank1/tensor_parallel_rank1/rank0.json",
+          "sha256": "bc34d9758638b54c878c17269d6c259a0599cd0bd1e6900da077d866fce3da01",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 2,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank2/tensor_parallel_rank2/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank2/tensor_parallel_rank2/rank0.json",
+          "sha256": "79cb1ce470be57b841a41d60a44e8f02dbbf8a3cf7af03eae4c1d9a4c53d248e",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 3,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank3/tensor_parallel_rank3/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank3/tensor_parallel_rank3/rank0.json",
+          "sha256": "0990fffe0a3752a7d7345e02c8c4e6f5783a4ab0f1e398141d368bea9ced6e2d",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 4,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank4/tensor_parallel_rank4/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank4/tensor_parallel_rank4/rank0.json",
+          "sha256": "b8294e74c37828f82a0ab277e25cd38069193297428307b53fd85ac4db497e22",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 5,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank5/tensor_parallel_rank5/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank5/tensor_parallel_rank5/rank0.json",
+          "sha256": "c45377df2df197f59171489693387ad2a09c9936c630304fd2c8be7b1bd8593a",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 6,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank6/tensor_parallel_rank6/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank6/tensor_parallel_rank6/rank0.json",
+          "sha256": "d318a237d546f2245bc3e36a3868ed2c34f25ddeae67189e3de3bd088e7a21d6",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        },
+        {
+          "case": "tensor_parallel",
+          "rank": 7,
+          "original_remote_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank7/tensor_parallel_rank7/rank0.json",
+          "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_qwen_self_exchange_work_1113b/rank7/tensor_parallel_rank7/rank0.json",
+          "sha256": "f2ed121d14bbe53629e7eaf985b9d83e3c222b49ff41e1e1219f001281f548f6",
+          "retained_report_matches": [
+            "old_qwen_self_exchange_comparison_1113c.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "frozen_inputs_containing_candidate": [],
+  "open_file_consumers": [],
+  "consumer_cmdline_matches": [],
+  "deleted": false,
+  "total_bytes": 220454563,
+  "total_allocated_bytes": 220463104
+}
