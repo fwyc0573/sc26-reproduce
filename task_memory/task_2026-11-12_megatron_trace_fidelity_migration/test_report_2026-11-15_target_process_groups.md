@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Preserved the observed ETP/bias failure and verified the corrected actual Qwen flags on CPU. |
 | 2026-11-15 | Recorded actual training callbacks, exact TP1 CPU results and the GPU architecture boundary. |
 | 2026-11-15 | Recorded actual native bootstrap, explicit group consumers, CPU shard initialization and physical API restoration. |
 
@@ -52,3 +53,20 @@ Expected: all12 logical ranks/36 embedding-column-row CPU weight partitions exac
 The complete TP2 native parser reaches `arguments.py:1380` and `get_device_arch_version()`, which calls CUDA device properties. The CPU host has no NVIDIA driver and correctly fails there. Its raw failure is recorded in progress.md. No architecture mock, parser bypass or production fallback was added. The full30-rank callback check therefore requires one H800; it remains pending until actual GPU business/terminal/source checks pass.
 
 Cleanup: removed the untracked433,562-byte preliminary `target_process_groups_1115bc.json` after checking no current source manifest or task consumer references it. The generic final1115be and actual-entry1115bg evidence remain. Required input/runtime/target source and Dense frozen files are preserved.
+
+## GPU failure and corrected CPU prerequisite
+
+`exp-1115-023850-275460` ran on H800 node0346, excluding Dense node0195. Worker exit1 at2026-11-14T18:40:08Z (November15,02:40:08HKT); launcher cleanup followed at02:40:16.969HKT. Native GPU architecture lookup progressed, then the Qwen TP2 embedding callback constructed `TransformerConfig` and raised `Bias in Moe is only supported when ETP==1`. The probe omitted the actual Qwen shell's `--disable-bias-linear` (line229). The original error, all8 successful platform RCA query statuses, complete12/1 all-operation audit counts and zero existing DeepScan flows are retained in `target_process_groups_failure_rca_1115bk.json`; no manual stop actor is inferred.
+
+Personal API independently verified Failed/workerexit1/restart0/creator/companyimage/localNFS and all1658 unchanged source hashes before releasing only this reader. No GPU model execution, communication or timing PASS occurred. The fix adds the existing Qwen bias flag to the probe; production algorithms and target source are unchanged.
+
+Exact corrected CPU command:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python tests/integration/megatron_fidelity/probe_target_process_groups.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --temporary-directory /data/ycfeng/tmp/megatron-core020-groups-1115bl --hidden-size 16 --ffn-hidden-size 32 --vocab-size 128 --cases gpt67b qwen_replicas --output task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_process_groups_cpu_1115bl.json
+PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python /data/ycfeng/tmp/megatron-target-config-cpu-1115bl.py
+```
+
+Expected/actual: PASS, corrected native callback CPU12ranks/36exactpartitions, exit0; direct unchanged `TransformerConfig` constructor passes all5 topology configurations, exit0. Both ETP>1 MoE configurations reject the original bias=True setting with the exact observed assertion and accept bias=False. This settles the recorded bias hypothesis without mocking hardware or bypassing the native GPU argument validator. The direct constructor result is `target_config_bias_cpu_1115bl.json`. Logs: `/data/ycfeng/tmp/megatron-target-callbacks-cpu-1115bl.log` and `/data/ycfeng/tmp/megatron-target-config-cpu-1115bl.log`; Python3.12.13/Torch2.11.0+cu130.
+
+Full30-rank actual native-entry validation must still run on GPU. Retain failed1115bh and historical1115bg identities; use corrected1115bl readiness for the successor.

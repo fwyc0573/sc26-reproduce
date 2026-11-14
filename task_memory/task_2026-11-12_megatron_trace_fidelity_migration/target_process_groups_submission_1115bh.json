@@ -1683,7 +1683,86 @@
     ]
   },
   "scope": "One H800 for native architecture/argument checks and actual embedding callbacks; no timing PASS.",
-  "freeze_released": false,
-  "phase": "running",
-  "name": "exp-1115-023850-275460"
+  "freeze_released": true,
+  "phase": "ended",
+  "name": "exp-1115-023850-275460",
+  "terminal": {
+    "phase": "Failed",
+    "creator": "i-fengyicheng",
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "replicas": [
+      {
+        "name": "exp-1115-023850-275460-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T18:38:51Z"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T18:40:09Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T18:40:09Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T18:38:51Z"
+            }
+          ],
+          "hostIP": "10.191.0.67",
+          "podIP": "10.191.0.67",
+          "podIPs": [
+            {
+              "ip": "10.191.0.67"
+            }
+          ],
+          "startTime": "2026-11-14T18:38:51Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-14T18:39:09Z",
+                  "finishedAt": "2026-11-14T18:40:08Z",
+                  "containerID": "containerd://5f6e4797f0048f6a5f2ca806f62ecb7c4a5774d29208d314948e809cc82667ef"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://5f6e4797f0048f6a5f2ca806f62ecb7c4a5774d29208d314948e809cc82667ef",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Failed",
+          "nodeName": "gpu-h800-0346.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-14T18:40:10Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_exit_code": 1,
+  "independent_terminal_verification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_process_groups_identity_1115bk.json"
 }

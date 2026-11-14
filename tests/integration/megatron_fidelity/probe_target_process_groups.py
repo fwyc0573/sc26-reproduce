@@ -74,7 +74,8 @@ def main():
                     "--expert-model-parallel-size", str(ep), "--expert-tensor-parallel-size", str(tp),
                     "--vocab-size", str(vocab), "--tokenizer-type", "NullTokenizer", "--mock-data"]
                 if ep > 1:
-                    arguments.extend(["--num-experts", str(ep), "--untie-embeddings-and-output-weights"])
+                    arguments.extend(["--num-experts", str(ep), "--untie-embeddings-and-output-weights",
+                                      "--disable-bias-linear"])
                     if tp > 1:
                         arguments.append("--sequence-parallel")
                 with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"RANK": "0", "WORLD_SIZE": str(world)}), redirect_stdout(io.StringIO()):
