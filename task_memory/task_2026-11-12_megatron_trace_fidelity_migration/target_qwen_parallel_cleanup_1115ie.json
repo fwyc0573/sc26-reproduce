@@ -1,0 +1,94 @@
+{
+  "observed_at": "2026-11-14T22:58:28.519951+00:00",
+  "authorization": "User authorized removal of task-created unused runtime/smoke artifacts; completed CPU toy inputs only.",
+  "removed_files": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step0/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step0/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step0/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step0/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step0/collectives.json",
+      "bytes": 4202
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step1/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step1/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step1/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step1/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank0/step1/collectives.json",
+      "bytes": 4202
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step0/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step0/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step0/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step0/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step0/collectives.json",
+      "bytes": 4202
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step1/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step1/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step1/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step1/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id/operands/rank1/step1/collectives.json",
+      "bytes": 4202
+    }
+  ],
+  "file_count": 20,
+  "removed_bytes": 56568,
+  "frozen_source_count": 2025,
+  "frozen_sources_unchanged_before_and_after": true,
+  "retained": [
+    "target_qwen_parallel_capture_cpu_1115id.json",
+    "/data/ycfeng/tmp/megatron-target-qwen-parallel-cpu-1115id.log"
+  ]
+}
