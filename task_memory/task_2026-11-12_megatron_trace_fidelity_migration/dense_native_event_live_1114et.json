@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-11-14T15:05:45.752230+00:00",
+  "name": "exp-1114-230013-718212",
+  "phase": "Starting",
+  "status": {
+    "phase": "Starting",
+    "reason": "RJobStarting",
+    "message": "Tasks is starting: [default]",
+    "taskStatuses": {
+      "default": {
+        "pending": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "creator": "i-fengyicheng",
+  "replicas": [
+    {
+      "name": "exp-1114-230013-718212-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T15:00:15Z",
+            "reason": "Unschedulable",
+            "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0."
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Starting"
+      },
+      "log_tail": []
+    }
+  ],
+  "hash_mismatches": []
+}

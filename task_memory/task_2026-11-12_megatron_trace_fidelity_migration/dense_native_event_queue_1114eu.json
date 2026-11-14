@@ -1,0 +1,803 @@
+{
+  "observed_at": "2026-11-14T15:08:19.549160+00:00",
+  "job": "exp-1114-230013-718212",
+  "queries": [
+    {
+      "name": "exp-1114-230013-718212",
+      "events": [
+        {
+          "action": null,
+          "api_version": null,
+          "count": null,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:05:53+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1114-230013-718212",
+            "namespace": "shai-core",
+            "resource_version": "1669188722",
+            "uid": "7699755e-eaf9-4fa2-bfd4-af08aad47287"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:05:53+00:00",
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": {
+              "kubebrain.brainpp.cn/showname": "exp-1114-230013-718212",
+              "rjob.brainpp.cn/rjob-name": "exp-1114-230013-718212"
+            },
+            "creation_timestamp": "2026-11-14 15:05:53+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubebrain.brainpp.cn/showname": {},
+                      "f:rjob.brainpp.cn/rjob-name": {}
+                    }
+                  },
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:05:53+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.39aaaf11d3899629",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829793146",
+            "self_link": null,
+            "uid": "1517bbf7-590b-4e13-bb96-e26d26b4eb14"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": null,
+          "api_version": null,
+          "count": null,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:03:53+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1114-230013-718212",
+            "namespace": "shai-core",
+            "resource_version": "1669188722",
+            "uid": "7699755e-eaf9-4fa2-bfd4-af08aad47287"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:03:53+00:00",
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": {
+              "kubebrain.brainpp.cn/showname": "exp-1114-230013-718212",
+              "rjob.brainpp.cn/rjob-name": "exp-1114-230013-718212"
+            },
+            "creation_timestamp": "2026-11-14 15:03:53+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubebrain.brainpp.cn/showname": {},
+                      "f:rjob.brainpp.cn/rjob-name": {}
+                    }
+                  },
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:03:53+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.92457657e80a7fae",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829739567",
+            "self_link": null,
+            "uid": "7f141358-25be-4e7c-9f1e-d633b98a8384"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": null,
+          "api_version": null,
+          "count": null,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:00:47+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1114-230013-718212",
+            "namespace": "shai-core",
+            "resource_version": "1669188722",
+            "uid": "7699755e-eaf9-4fa2-bfd4-af08aad47287"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:02:32+00:00",
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": {
+              "kubebrain.brainpp.cn/showname": "exp-1114-230013-718212",
+              "rjob.brainpp.cn/rjob-name": "exp-1114-230013-718212"
+            },
+            "creation_timestamp": "2026-11-14 15:00:47+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:kubebrain.brainpp.cn/showname": {},
+                      "f:rjob.brainpp.cn/rjob-name": {}
+                    }
+                  },
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:02:44+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.b7885c722398d889",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829705987",
+            "self_link": null,
+            "uid": "8c8ef555-42a4-4025-b892-86e136d8ecd3"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": null,
+          "api_version": null,
+          "count": 1,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:00:15+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1114-230013-718212",
+            "namespace": "shai-core",
+            "resource_version": "1669188670",
+            "uid": "7699755e-eaf9-4fa2-bfd4-af08aad47287"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:00:15+00:00",
+          "message": "Start replica/exp-1114-230013-718212-cfcd2084",
+          "metadata": {
+            "annotations": null,
+            "creation_timestamp": "2026-11-14 15:00:15+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:count": {},
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:00:15+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212.18e7f16a3e99eac0",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829626978",
+            "self_link": null,
+            "uid": "25376185-02f2-43f3-832a-3172f5c76179"
+          },
+          "reason": "Start replica",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        }
+      ],
+      "pagination_complete": true
+    },
+    {
+      "name": "exp-1114-230013-718212-cfcd2084",
+      "events": [
+        {
+          "action": "Scheduling",
+          "api_version": null,
+          "count": null,
+          "event_time": "2026-11-14 15:00:15.375714+00:00",
+          "first_timestamp": null,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": null,
+            "kind": "Pod",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45829627083",
+            "uid": "76179ca9-ba4d-4e63-ab52-a70bd314d09b"
+          },
+          "kind": null,
+          "last_timestamp": null,
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": null,
+            "creation_timestamp": "2026-11-14 15:00:15+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "events.k8s.io/v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:action": {},
+                  "f:eventTime": {},
+                  "f:note": {},
+                  "f:reason": {},
+                  "f:regarding": {},
+                  "f:reportingController": {},
+                  "f:reportingInstance": {},
+                  "f:type": {}
+                },
+                "manager": "scheduler",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:00:15+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.18e7f16a4c1531b6",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829627106",
+            "self_link": null,
+            "uid": "5d0505c1-802c-4d2a-99c3-7bc4d57394cf"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "basemind-scheduler",
+          "reporting_instance": "basemind-scheduler-sys.k8s.scheduler.default-7447668679-9kx5h",
+          "series": null,
+          "source": {
+            "component": null,
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": "Scheduling",
+          "api_version": null,
+          "count": null,
+          "event_time": "2026-11-14 15:00:47.229106+00:00",
+          "first_timestamp": null,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": null,
+            "kind": "Pod",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45829627108",
+            "uid": "76179ca9-ba4d-4e63-ab52-a70bd314d09b"
+          },
+          "kind": null,
+          "last_timestamp": null,
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": null,
+            "creation_timestamp": "2026-11-14 15:00:47+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "events.k8s.io/v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:action": {},
+                  "f:eventTime": {},
+                  "f:note": {},
+                  "f:reason": {},
+                  "f:regarding": {},
+                  "f:reportingController": {},
+                  "f:reportingInstance": {},
+                  "f:series": {
+                    ".": {},
+                    "f:count": {},
+                    "f:lastObservedTime": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "scheduler",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:02:44+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.18e7f171b6b16162",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829705980",
+            "self_link": null,
+            "uid": "142da037-4868-4a06-9ff3-a6d4575a3ea4"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "basemind-scheduler",
+          "reporting_instance": "basemind-scheduler-sys.k8s.scheduler.default-7447668679-9kx5h",
+          "series": {
+            "count": 3,
+            "last_observed_time": "2026-11-14 15:02:32.837960+00:00"
+          },
+          "source": {
+            "component": null,
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": "Scheduling",
+          "api_version": null,
+          "count": null,
+          "event_time": "2026-11-14 15:03:53.029920+00:00",
+          "first_timestamp": null,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": null,
+            "kind": "Pod",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45829699391",
+            "uid": "76179ca9-ba4d-4e63-ab52-a70bd314d09b"
+          },
+          "kind": null,
+          "last_timestamp": null,
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": null,
+            "creation_timestamp": "2026-11-14 15:03:53+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "events.k8s.io/v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:action": {},
+                  "f:eventTime": {},
+                  "f:note": {},
+                  "f:reason": {},
+                  "f:regarding": {},
+                  "f:reportingController": {},
+                  "f:reportingInstance": {},
+                  "f:type": {}
+                },
+                "manager": "scheduler",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:03:53+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.18e7f19cf948dd46",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829739490",
+            "self_link": null,
+            "uid": "8c070043-8de1-43b7-ba0a-1afaec75f36d"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "basemind-scheduler",
+          "reporting_instance": "basemind-scheduler-sys.k8s.scheduler.default-7447668679-9kx5h",
+          "series": null,
+          "source": {
+            "component": null,
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": "Scheduling",
+          "api_version": null,
+          "count": null,
+          "event_time": "2026-11-14 15:05:53.573254+00:00",
+          "first_timestamp": null,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": null,
+            "kind": "Pod",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45829739492",
+            "uid": "76179ca9-ba4d-4e63-ab52-a70bd314d09b"
+          },
+          "kind": null,
+          "last_timestamp": null,
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": null,
+            "creation_timestamp": "2026-11-14 15:05:53+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "events.k8s.io/v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:action": {},
+                  "f:eventTime": {},
+                  "f:note": {},
+                  "f:reason": {},
+                  "f:regarding": {},
+                  "f:reportingController": {},
+                  "f:reportingInstance": {},
+                  "f:type": {}
+                },
+                "manager": "scheduler",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:05:53+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.18e7f1b90a3a1d5e",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829793142",
+            "self_link": null,
+            "uid": "2b595ad9-9117-477c-b4a5-948f3bc90ed2"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "basemind-scheduler",
+          "reporting_instance": "basemind-scheduler-sys.k8s.scheduler.default-7447668679-9kx5h",
+          "series": null,
+          "source": {
+            "component": null,
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": null,
+          "api_version": null,
+          "count": null,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:05:53+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "Replica",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "1669212843",
+            "uid": "d533fe0a-fd79-4859-a582-b5275fe93e3b"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:05:53+00:00",
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": {
+              "rjob.brainpp.cn/rjob-name": "exp-1114-230013-718212"
+            },
+            "creation_timestamp": "2026-11-14 15:05:53+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:rjob.brainpp.cn/rjob-name": {}
+                    }
+                  },
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:05:53+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.4e7fa9795e74a9b2",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829793143",
+            "self_link": null,
+            "uid": "e184759e-2fcd-4626-b7d8-05ab1dbfd093"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": null,
+          "api_version": null,
+          "count": null,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:00:47+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "Replica",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "1669202414",
+            "uid": "d533fe0a-fd79-4859-a582-b5275fe93e3b"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:02:32+00:00",
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": {
+              "rjob.brainpp.cn/rjob-name": "exp-1114-230013-718212"
+            },
+            "creation_timestamp": "2026-11-14 15:00:47+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:rjob.brainpp.cn/rjob-name": {}
+                    }
+                  },
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:02:44+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.976b2295326fc457",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829705984",
+            "self_link": null,
+            "uid": "13ee166c-cd3d-4b7a-96a9-ebbece05607d"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        },
+        {
+          "action": null,
+          "api_version": null,
+          "count": null,
+          "event_time": null,
+          "first_timestamp": "2026-11-14 15:03:53+00:00",
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "Replica",
+            "name": "exp-1114-230013-718212-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "1669202414",
+            "uid": "d533fe0a-fd79-4859-a582-b5275fe93e3b"
+          },
+          "kind": null,
+          "last_timestamp": "2026-11-14 15:03:53+00:00",
+          "message": "0/4546 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1114-230013-718212-default gets rejected due to Pod exp-1114-230013-718212-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+          "metadata": {
+            "annotations": {
+              "rjob.brainpp.cn/rjob-name": "exp-1114-230013-718212"
+            },
+            "creation_timestamp": "2026-11-14 15:03:53+00:00",
+            "deletion_grace_period_seconds": null,
+            "deletion_timestamp": null,
+            "finalizers": null,
+            "generate_name": null,
+            "generation": null,
+            "labels": null,
+            "managed_fields": [
+              {
+                "api_version": "v1",
+                "fields_type": "FieldsV1",
+                "fields_v1": {
+                  "f:firstTimestamp": {},
+                  "f:involvedObject": {},
+                  "f:lastTimestamp": {},
+                  "f:message": {},
+                  "f:metadata": {
+                    "f:annotations": {
+                      ".": {},
+                      "f:rjob.brainpp.cn/rjob-name": {}
+                    }
+                  },
+                  "f:reason": {},
+                  "f:source": {
+                    "f:component": {}
+                  },
+                  "f:type": {}
+                },
+                "manager": "rjob-controller",
+                "operation": "Update",
+                "subresource": null,
+                "time": "2026-11-14 15:03:53+00:00"
+              }
+            ],
+            "name": "exp-1114-230013-718212-cfcd2084.c9a762059fad55a0",
+            "namespace": "shai-core",
+            "owner_references": null,
+            "resource_version": "45829739560",
+            "self_link": null,
+            "uid": "71e434c4-8c52-4336-9d0f-dadd69369bec"
+          },
+          "reason": "FailedScheduling",
+          "related": null,
+          "reporting_component": "",
+          "reporting_instance": "",
+          "series": null,
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          },
+          "type": "Warning"
+        }
+      ],
+      "pagination_complete": true
+    }
+  ]
+}

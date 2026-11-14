@@ -1,0 +1,82 @@
+{
+  "scope": "Read-only download of small completed corrected capture reports; only offline output-file lookup paths are changed, no workload command is executed or timing value changed.",
+  "source_control": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_corrected_controls_1114eh.json",
+  "source_control_sha256": "c327774281a8dfab918244701b1d56206622aec499ba71318810ddd031f4dd59",
+  "offline_control": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/offline_controls.json",
+  "offline_control_sha256": "ac9b346ff4b913f7c04433114c517f4c0d0ae6b937aa028a782f38f8431d11b1",
+  "captures": [
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank0_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition0_rank0_on.json",
+      "sha256": "cf2315a0e3951cb2269761e69cbb1b3f537a2af77793b30c6b8af26757092751",
+      "bytes": 130975
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank1_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition0_rank1_on.json",
+      "sha256": "a84dbba93a69213261ee7543a1267779581817d669e4b3b6034680f767156712",
+      "bytes": 131305
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank2_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition0_rank2_on.json",
+      "sha256": "43d50dbc0c3298f711ce52c91f9fff47fb34849badf5cf283657c2c9d675fda6",
+      "bytes": 182045
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition0_rank3_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition0_rank3_on.json",
+      "sha256": "20a21028d604740f93213c81c0fb0e8274a00d0c77f4c6a8a4b1421c0d3347bc",
+      "bytes": 182083
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank0_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition1_rank0_on.json",
+      "sha256": "e6a4537075325e7a2001584e143aba0a87a72faa8d7bd16aa192aaef7bfbf6d2",
+      "bytes": 131006
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank1_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition1_rank1_on.json",
+      "sha256": "5d75294dcc8629992da2c0338db00cd7b4a29dafa9d97e1cb1a782a1c5b947f5",
+      "bytes": 130972
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank2_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition1_rank2_on.json",
+      "sha256": "e535f73244ceebaef3dbec770a0a0e63b4b646eb9e342df4356abbd36b9eb54e",
+      "bytes": 181998
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition1_rank3_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition1_rank3_on.json",
+      "sha256": "d4896e537e61f2782bcc2824bde3df202b62e28677e0618c0e612bd81956d728",
+      "bytes": 182586
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank0_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition2_rank0_on.json",
+      "sha256": "acc38d70df90dfac18444c29da4748c9c72613f027de25a9139ae1e1cd85b4d2",
+      "bytes": 130961
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank1_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition2_rank1_on.json",
+      "sha256": "0fbf54303bb9204b7a7c657ca9d0184c324990a11820795e48f2cdf46a603a0f",
+      "bytes": 130962
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank2_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition2_rank2_on.json",
+      "sha256": "94fd5088a5cda7cd081c6a6b5d1c1d2d004c0c213427259b642dce15e3f12319",
+      "bytes": 182033
+    },
+    {
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_subop_formal_1114da/repetition2_rank3_on/samples.json",
+      "local": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition2_rank3_on.json",
+      "sha256": "5597048bfde034cf8c1984c6334baac77c8eacb00998f6059d6be84596b59f97",
+      "bytes": 182027
+    }
+  ],
+  "total_bytes": 1878953
+}

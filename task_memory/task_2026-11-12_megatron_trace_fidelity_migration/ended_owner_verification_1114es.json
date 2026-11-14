@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-11-14T14:58:46.381438+00:00",
+  "name": "exp-1114-225616-364838",
+  "uid": "21278d9a-da77-42ae-bb66-7ed065526da8",
+  "creator": "i-fengyicheng",
+  "phase": "Succeeded",
+  "owner_exit_code": 0,
+  "containers": [
+    {
+      "name": "default",
+      "state": {
+        "terminated": {
+          "exitCode": 0,
+          "reason": "Completed",
+          "startedAt": "2026-11-14T14:56:23Z",
+          "finishedAt": "2026-11-14T14:56:44Z",
+          "containerID": "containerd://372f75f89a0acae166c23497196d220029c35bf82b7c589471b56f15b1576b8a"
+        }
+      },
+      "lastState": {},
+      "ready": false,
+      "restartCount": 0,
+      "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+      "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "containerID": "containerd://372f75f89a0acae166c23497196d220029c35bf82b7c589471b56f15b1576b8a",
+      "started": false
+    }
+  ],
+  "node": "gpu-h800-0099.host.platform.shaipower.com",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "source_hash_count": 447,
+  "hash_mismatches": [],
+  "source_freeze_released": true,
+  "scope": "Complete60corrected simulations, reused native-event CPU prerequisite and actual terminal/source release; numerical timing acceptance is separate."
+}

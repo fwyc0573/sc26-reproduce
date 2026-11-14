@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-14T14:54:35.060099+00:00",
+  "name": "exp-1114-225114-933399",
+  "uid": "1f246616-54fd-4280-9381-27da0d84d75d",
+  "creator": "i-fengyicheng",
+  "phase": "Failed",
+  "owner_exit_code": 1,
+  "containers": [
+    {
+      "name": "default",
+      "state": {
+        "terminated": {
+          "exitCode": 1,
+          "reason": "Error",
+          "message": "user command: exit status 1",
+          "startedAt": "2026-11-14T14:51:22Z",
+          "finishedAt": "2026-11-14T14:51:38Z",
+          "containerID": "containerd://1116d48e715c4697f5b49e5d00006f53d7ebf9f7ef6ceba01c1d801a0f2dfc06"
+        }
+      },
+      "lastState": {},
+      "ready": false,
+      "restartCount": 0,
+      "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+      "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "containerID": "containerd://1116d48e715c4697f5b49e5d00006f53d7ebf9f7ef6ceba01c1d801a0f2dfc06",
+      "started": false
+    }
+  ],
+  "node": "gpu-h800-0415.host.platform.shaipower.com",
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "source_hash_count": 445,
+  "hash_mismatches": [],
+  "source_freeze_released": true,
+  "scope": "Actual CPU failure and independent source release; event preflight passed, default simulation did not execute successfully."
+}

@@ -1,0 +1,276 @@
+{
+  "observed_at": "2026-11-14T15:07:50.835247+00:00",
+  "scope": "All paired backend results and the directly recorded forward spike; no timing adjustment, sample exclusion, or established cause.",
+  "paired_steps": [
+    {
+      "repetition": 0,
+      "ordinal": 5,
+      "default_ms": 325.44,
+      "measured_ms": 301.14,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 6,
+      "default_ms": 324.28,
+      "measured_ms": 299.98,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 0,
+      "ordinal": 7,
+      "default_ms": 324.43,
+      "measured_ms": 300.13,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 8,
+      "default_ms": 322.32,
+      "measured_ms": 298.02,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 9,
+      "default_ms": 321.48,
+      "measured_ms": 297.18,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 10,
+      "default_ms": 323.18,
+      "measured_ms": 298.88,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 11,
+      "default_ms": 321.56,
+      "measured_ms": 297.26,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 12,
+      "default_ms": 320.72,
+      "measured_ms": 296.42,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 0,
+      "ordinal": 13,
+      "default_ms": 322.9,
+      "measured_ms": 298.6,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 0,
+      "ordinal": 14,
+      "default_ms": 321.46,
+      "measured_ms": 297.16,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 1,
+      "ordinal": 5,
+      "default_ms": 357.31,
+      "measured_ms": 333.01,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 6,
+      "default_ms": 325.68,
+      "measured_ms": 301.38,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 7,
+      "default_ms": 326.28,
+      "measured_ms": 301.98,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 1,
+      "ordinal": 8,
+      "default_ms": 323.43,
+      "measured_ms": 299.13,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 9,
+      "default_ms": 324.26,
+      "measured_ms": 299.96,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 10,
+      "default_ms": 326.47,
+      "measured_ms": 302.17,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 11,
+      "default_ms": 323.1,
+      "measured_ms": 298.8,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 12,
+      "default_ms": 323.61,
+      "measured_ms": 299.31,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 13,
+      "default_ms": 323.5,
+      "measured_ms": 299.2,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 1,
+      "ordinal": 14,
+      "default_ms": 318.03,
+      "measured_ms": 293.73,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 2,
+      "ordinal": 5,
+      "default_ms": 322.51,
+      "measured_ms": 298.21,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 2,
+      "ordinal": 6,
+      "default_ms": 325.22,
+      "measured_ms": 300.92,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 2,
+      "ordinal": 7,
+      "default_ms": 320.62,
+      "measured_ms": 296.32,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 2,
+      "ordinal": 8,
+      "default_ms": 320.65,
+      "measured_ms": 296.35,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 2,
+      "ordinal": 9,
+      "default_ms": 325.84,
+      "measured_ms": 301.54,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 2,
+      "ordinal": 10,
+      "default_ms": 323.03,
+      "measured_ms": 298.73,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 2,
+      "ordinal": 11,
+      "default_ms": 322.03,
+      "measured_ms": 297.73,
+      "default_minus_measured_ms": 24.299999999999955
+    },
+    {
+      "repetition": 2,
+      "ordinal": 12,
+      "default_ms": 327.33,
+      "measured_ms": 303.03,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 2,
+      "ordinal": 13,
+      "default_ms": 319.75,
+      "measured_ms": 295.45,
+      "default_minus_measured_ms": 24.30000000000001
+    },
+    {
+      "repetition": 2,
+      "ordinal": 14,
+      "default_ms": 316.71,
+      "measured_ms": 292.41,
+      "default_minus_measured_ms": 24.299999999999955
+    }
+  ],
+  "backend_delta_range_ms": [
+    24.299999999999955,
+    24.30000000000001
+  ],
+  "forward_spike": {
+    "repetition": 1,
+    "rank": 2,
+    "ordinal": 5,
+    "source": "/data/ycfeng/tmp/megatron-dense-corrected-small-captures-1114ep/repetition1_rank2_on.json",
+    "sha256": "e535f73244ceebaef3dbec770a0a0e63b4b646eb9e342df4356abbd36b9eb54e",
+    "commands": [
+      {
+        "name": "forward_step",
+        "duration_ms": 51.56,
+        "sub_operations": [],
+        "trace": "rank:2:forward_step(stage_id=1,batch_id=0,mg_state=steady,duration=51.56,description=simulation,group_kind=None,cmd_uid=cmd-de3497abddb5,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=7191513220.23,sub_operations=[])"
+      },
+      {
+        "name": "forward_step",
+        "duration_ms": 15.6,
+        "sub_operations": [],
+        "trace": "rank:2:forward_step(stage_id=1,batch_id=1,mg_state=steady,duration=15.6,description=simulation,group_kind=None,cmd_uid=cmd-274c3c1d4485,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=7191513256.98,sub_operations=[])"
+      },
+      {
+        "name": "forward_step",
+        "duration_ms": 15.51,
+        "sub_operations": [],
+        "trace": "rank:2:forward_step(stage_id=1,batch_id=2,mg_state=steady,duration=15.51,description=simulation,group_kind=None,cmd_uid=cmd-dc3eefe4df92,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=7191513292.83,sub_operations=[])"
+      },
+      {
+        "name": "forward_step",
+        "duration_ms": 14.91,
+        "sub_operations": [],
+        "trace": "rank:2:forward_step(stage_id=1,batch_id=3,mg_state=steady,duration=14.91,description=simulation,group_kind=None,cmd_uid=cmd-af20bd6c014c,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=7191513327.91,sub_operations=[])"
+      }
+    ],
+    "forward_total_ms": 97.58,
+    "comparison": {
+      "predicted_ms": 97.58,
+      "actual_ms": 65.97,
+      "signed_difference_ms": 31.61,
+      "absolute_difference_ms": 31.61,
+      "relative_difference_percent": 47.915719266333184
+    }
+  },
+  "hypotheses": [
+    {
+      "cause": "Host launch gap inside the first forward CUDA event span",
+      "prediction": "GPU activity duration remains comparable, while an idle interval separates launches in that exact CMD."
+    },
+    {
+      "cause": "Longer GPU execution for the first forward",
+      "prediction": "The corresponding actual kernel durations or GPU contention explain the extra span."
+    },
+    {
+      "cause": "Explicit replay work was not excluded",
+      "prediction": "The exact forward contains a replay interval absent from the CMD exclusion list; existing markers or a controlled reproduction can demonstrate it."
+    }
+  ],
+  "cause_established": false
+}

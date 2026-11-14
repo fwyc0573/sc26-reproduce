@@ -1,0 +1,58 @@
+{
+  "execution_completed": true,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "commands": [
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_old_dense_simulation.py",
+        "--simulation-inputs",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_corrected_simulation_inputs_1114eq.json",
+        "--trace-root",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs",
+        "--native-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113b.json",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_simulation_1114er/default",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_corrected_simulation_default_1114er.json",
+        "--modes",
+        "on"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_simulation_1114er/default.log"
+    },
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/compare_old_dense_simulation.py",
+        "--simulation-inputs",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_corrected_simulation_inputs_1114eq.json",
+        "--trace-root",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/inputs",
+        "--native-controls",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_scoped_1113b.json",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/megatron-dense-native-schedule-1113",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_simulation_1114er/measured",
+        "--local-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_corrected_simulation_measured_1114er.json",
+        "--modes",
+        "on",
+        "--allreduce-measurements",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_allreduce_1114ae.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_simulation_1114er/measured.log"
+    }
+  ],
+  "hardware_type": "H800_SXM",
+  "native_event_cpu_preflight_passed": true,
+  "prepared_event_sha256": "35f4347bbc9374682609587dbe686413041af28040fc6c2565c2d887a466d0d8",
+  "native_event_preflight_source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_corrected_analysis_cpu_1114eq.json",
+  "native_event_preflight_original_job_phase": "Failed",
+  "scope": "Full corrected simulation with existing explicit H800 config; reuse only passed native-event CPU checks from the separately retained failed job."
+}

@@ -1,0 +1,23 @@
+{
+  "execution_completed": false,
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "commands": [
+    {
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/unit_tests/profiler/test_cmd_subop_sync_mode.py"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_corrected_full_analysis_1114eq/event_tests.log"
+    }
+  ],
+  "scope": "Full corrected CMD-only Dense simulation and native-event CPU prerequisite; no GPU allocation or pure-compute acceptance.",
+  "native_event_cpu_preflight_passed": true,
+  "prepared_event_sha256": "35f4347bbc9374682609587dbe686413041af28040fc6c2565c2d887a466d0d8",
+  "native_event_commands": 6,
+  "actual_helper": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/megatron/core/datasets/helpers.cpython-39-x86_64-linux-gnu.so",
+  "nsys_version": "NVIDIA Nsight Systems version 2024.4.2.133-244234382004v0\n"
+}
