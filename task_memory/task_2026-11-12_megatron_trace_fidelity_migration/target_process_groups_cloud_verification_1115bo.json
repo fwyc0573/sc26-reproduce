@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "full_report_sha256": "6acb45b096e956aba0c033eec9d4dc6d87649ab86f2a15a8ff2273dbfbc97c73",
+  "business_sha256": "9a52b4e1b45758a4dbd40897143666f047db663953d180587465ded598a450be",
+  "cases": [
+    {
+      "name": "gpt67b",
+      "ranks": 4
+    },
+    {
+      "name": "qwen_replicas",
+      "ranks": 8
+    },
+    {
+      "name": "qwen_tp",
+      "ranks": 8
+    },
+    {
+      "name": "gpt175b_full_fake",
+      "ranks": 5
+    },
+    {
+      "name": "qwen_full_fake",
+      "ranks": 5
+    }
+  ],
+  "exact_weight_partitions": 90,
+  "full_report_bytes": 435896,
+  "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_process_groups_1115bm/probe.json"
+}

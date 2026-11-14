@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified complete H800 native-entry checks, exact30-rank/90-partition results and independent source release. |
 | 2026-11-15 | Preserved the observed ETP/bias failure and verified the corrected actual Qwen flags on CPU. |
 | 2026-11-15 | Recorded actual training callbacks, exact TP1 CPU results and the GPU architecture boundary. |
 | 2026-11-15 | Recorded actual native bootstrap, explicit group consumers, CPU shard initialization and physical API restoration. |
@@ -70,3 +71,13 @@ PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python /d
 Expected/actual: PASS, corrected native callback CPU12ranks/36exactpartitions, exit0; direct unchanged `TransformerConfig` constructor passes all5 topology configurations, exit0. Both ETP>1 MoE configurations reject the original bias=True setting with the exact observed assertion and accept bias=False. This settles the recorded bias hypothesis without mocking hardware or bypassing the native GPU argument validator. The direct constructor result is `target_config_bias_cpu_1115bl.json`. Logs: `/data/ycfeng/tmp/megatron-target-callbacks-cpu-1115bl.log` and `/data/ycfeng/tmp/megatron-target-config-cpu-1115bl.log`; Python3.12.13/Torch2.11.0+cu130.
 
 Full30-rank actual native-entry validation must still run on GPU. Retain failed1115bh and historical1115bg identities; use corrected1115bl readiness for the successor.
+
+## Complete H800 native entry verification
+
+Exact launcher: `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-groups-launch-1115bm.py`. Its preceding `--dry-run` passed1H800/8CPU/32000Mi/1replica and the required NotIn constraint for Dense node0195. The actual worker command uses `/data/ycfeng/envs/megatron-core020-cu130/bin/python` and `probe_target_process_groups.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --temporary-directory /workspace/tmp/target_groups_1115bm --hidden-size 16 --ffn-hidden-size 32 --vocab-size 128 --output <task>/target_process_groups_gpu_1115bm.json`; the complete command is retained in `target_process_groups_business_1115bm.json`.
+
+Expected/actual: PASS, all5 native-entry cases/30ranks, all90 CPU weight partitions exact, correct tied/untied training embedding membership, native optimizer/DDP collection consumers and physical rank/world/MPU restoration. Worker device is NVIDIA H800, compute capability9.0; Python3.12.13/Torch2.11.0+cu130/CUDA13.0. Owner70316exit0; job `exp-1115-024509-814711` and container Succeeded/exit0/restart0 on node0346, away from live Dense node0195.
+
+Independent local personal API verifies actualcreator/companyimage/localNFS/admittednodeconstraint, terminalcontainer and1658unchangedsourcehashes before release. Independent bounded cloud inspection checks all native callback memberships and CPU exactness verdicts; cloud and local full JSON hashes match, as do business JSON hashes. Evidence: `target_process_groups_gpu_1115bm.json`, `target_process_groups_business_1115bm.json`, `target_process_groups_identity_1115bo.json`, `target_process_groups_cloud_verification_1115bo.json`, and the updated receipt. Full canonical cloud report: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_process_groups_1115bm/probe.json`, SHA256 `6acb45b096e956aba0c033eec9d4dc6d87649ab86f2a15a8ff2273dbfbc97c73`.
+
+This completes the native GPU architecture/argument/callback prerequisite. Weight checks execute native CPU constructors at explicit small probe dimensions, so they do not establish model GPU execution, training communication, matched remote operands, timing, full-model fake or formalB/A acceptance. No rerun of this completed GPU prerequisite is needed.
