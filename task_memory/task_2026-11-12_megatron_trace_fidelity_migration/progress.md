@@ -4912,3 +4912,55 @@ P4 qualified rank0 continuation, November14,2026: local owner8864 now waits for 
 3. Dense67/72继续执行；后续GPU严格依赖实际资源释放与CPU输入验证，目前仍仅Dense占1H800。
 
 P3/P4 ended owners and native report RCA, November14,2026: consumed owners65086/87199/76600exit0 and52203/8864exit1, checked all actual personal job/container states and855recorded hashes, and released their source freezes. Dense72/72 and native8rank/two-step captures succeeded; original90step baseline completed but is unqualified for batch IDs. CPU1114i failed after15952parallel collectives PASS; incident-bound traceback identifies pipeline KeyError06:11:56Z before Failed/cleanup06:11:58Z. Native runner shadowed the audit path with the last parallel manifest. Separate audit_path/manifest_path now passes2regression cases after reproducing1failure. Prepare CPU-only recovery from immutable actual rank audits; do not rerun native GPUs. Unique1114n launcher/resource/grammar preflight passes; actual qualification remains pending. All360Dense formal traces were rebased with6120non-ID payloads preserved and90simulations completed; independent duration/arithmetic verification follows. Report:test_report_2026-11-14_qwen_native_audit_paths.md.
+
+## 1. 规划完成情况
+
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
+
+| 子任务 | 状态 | 简要依据 |
+| --- | --- | --- |
+| P1 | PASS | 原baseline和隔离分支已保存。 |
+| P2 | PASS | B资源、窗口、阈值和target已固定。 |
+| P3 | TODO | Dense三轮capture与90项重算完成；独立完整duration/逐轮误差验证待完成。 |
+| P4 | TODO | native完整work成功；CPU的audit-path错误已修正，恢复与实际state待验证。 |
+| P5a | PASS | 固定target兼容性及runtime证据已保留。 |
+| P5b | TODO | P3/P4必要验证后迁移。 |
+| P6B | TODO | formal、overlap和full fake仍待验收。 |
+| P6A | TODO | B后验证full-model；资源待确定。 |
+| P7 | TODO | 最终skill/archive/分支合并待完成。 |
+
+## 2. 偏离检测
+
+**结论：** 未偏移，正常推进。
+**检测窗口：** 6205d38至58c4ffe｜**当前前沿：** P3/P4。
+
+| 模式 | 判定 | 依据 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 2个persistent regression直接验证实际native report路径错误；未扩展已通过的TP2 arithmetic harness。 |
+| D2 细节反复重试 | CLEAR | 从实际pipeline traceback定位变量覆盖；一次修正后2PASS，下一步复用原native而不是GPU重跑。 |
+| D3 支线问题修补 | CLEAR | 修正直接解除P4实际pipeline输入前置失败。 |
+| D4 可并行任务停滞 | CLEAR | CPU恢复准备与Dense90项重算同时推进；没有新增GPU资源冲突。 |
+| D5 超范围镀金 | CLEAR | 只修report路径，未改model、simulator接口或捕获值。 |
+| D6 分析空转 | CLEAR | 已获得incident traceback、855hash验证、2PASS和完整90项模拟结果。 |
+| D7 路线违背 | CLEAR | 保留原失败/错误manifest、所有样本、strict equality及B-before-A。 |
+
+**文档检查：** S1–S6均未发现未处理缺陷；plan已更新原reader结束、CPU失败和恢复路线。
+**归因：** 无。
+
+## 3. 纠正建议
+
+**分支：** A：spec/plan合理，无需改动。
+**需停止的偏离行为：无**
+
+**接下去的路线：**
+1. P4：从真实8rank audits恢复仅路径变化的manifest，CPU实际parallel/pipeline/optimizer全部通过后执行唯一rank0 state验证。
+2. 并行：P3核实360rank-steps逐op duration和90项算术；逐轮报告三种输入误差，保留CMD-only repetition0超过10%的失败。
+3. 完整default/formal/overlap → 固定target迁移与B → A → final skill/archive/分支合并。
+
+## 4. 最值得关注的 3 点
+
+1. 原native GPU work成功，失败是raw_audit写成collectives路径；无需重新分配8GPU。
+2. Dense重算的CMD-only总体median误差8.184880%，不能抵消repetition0的14.937550%失败。
+3. 两个GPUactivity observer输入仍不满足step阈值；coarse event、active与unperturbed step保持不同含义。
+
+P3 complete Dense formal diagnostics, November14,2026: all72capture/export commands succeeded,480measured samples/240qualified GPU samples retained. Rebased360traces preserve6120non-ID payloads;90simulations/360rank-steps and4680coarse durations independently verified. Total floating-point maximum error0.000005798340ms. All96rank/repetition/mode/phase active comparisons are within5%, max0.537940677%; CMD toggle active max0.150307212%. Raw elapsed remains distinct. CMD-only three-run predicted median327.230000ms vs302.472950891ms,24.757049109ms/8.184880%; individual repetitions14.937550%,7.440880%,9.540703%, so formalPASSisfalse. Active-only predicts257.105ms,14.999011% low, all30samples fail10%. Combined observed event predicts502.525ms,66.138823% high. No scaling/gap subtraction/sample deletion applied. Rank2sample8backward204.61ms remainsUNKNOWN. Report:test_report_2026-11-14_dense_formal_comparison.md. Next P3tests complete communication identities/size/dependencies and backend versus observed spans; do not repeat completed forward-gap query. CPU1114n/owner66847isStarting as exp-1114-153027-713363; retain owner and original failed inputs.
