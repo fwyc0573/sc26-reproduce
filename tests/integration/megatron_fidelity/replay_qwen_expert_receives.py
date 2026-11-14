@@ -74,17 +74,16 @@ def main():
     first = json.loads((directory / "rank0.json").read_text())
     audits = {rank: json.loads((directory / ("rank" + str(rank) + ".json")).read_text())
               for rank in range(int(first["arguments"]["world_size"]))}
-    groups, group_hash = expert_groups(Path(audits[0]["source"]), audits[0]["arguments"])
-    for step, ready in readiness.items():
-        if parallel_ready is not None:
-            continue
-        expected = {(rank, row["layer"], row["microbatch"]) for rank, audit in audits.items()
-                    for row in audit["steps"][step]["moe"]}
-        checked = [(row["rank"], row["layer"], row["microbatch"]) for row in ready["boundaries"]]
-        if len(checked) != len(expected) or set(checked) != expected:
-            raise ValueError("CPU readiness does not cover every native rank/layer/microbatch at step " + str(step))
-        if groups != ready["expert_groups"] or group_hash != ready["rank_generator_sha256"]:
-            raise ValueError("Native expert groups changed since CPU validation")
+    if parallel_ready is None:
+        groups, group_hash = expert_groups(Path(audits[0]["source"]), audits[0]["arguments"])
+        for step, ready in readiness.items():
+            expected = {(rank, row["layer"], row["microbatch"]) for rank, audit in audits.items()
+                        for row in audit["steps"][step]["moe"]}
+            checked = [(row["rank"], row["layer"], row["microbatch"]) for row in ready["boundaries"]]
+            if len(checked) != len(expected) or set(checked) != expected:
+                raise ValueError("CPU readiness does not cover every native rank/layer/microbatch at step " + str(step))
+            if groups != ready["expert_groups"] or group_hash != ready["rank_generator_sha256"]:
+                raise ValueError("Native expert groups changed since CPU validation")
     rank, members, snapshots, experts = None, None, None, None
     current = None
     reduction = None
@@ -187,9 +186,7 @@ def main():
                 or resolved.fake_exp != 2 or resolved.overlap_grad_reduce):
             raise ValueError("Qwen replay requires the qualified fake TP1/TP2, EP2, overlap-off topology")
         rank = resolved.fake_current_rank_id
-        members = next(group for group in groups if rank in group)
         report["rank"] = rank
-        report["members"] = members
         if options.native_reduction_input_directory is not None:
             logical_groups = ParallelGroupManager(local_size=resolved.fake_local_rank,
                 world_size=resolved.fake_world_size, pp_size=resolved.fake_pp,
@@ -213,6 +210,9 @@ def main():
                     report["parallel_steps"].append({"step": snapshot_step, "collectives": parallel.finish()})
                 return result
             optimizer.step = optimizer_step
+        members = (logical_rank.exp_groups if parallel_ready is not None else
+                   next(group for group in groups if rank in group))
+        report["members"] = members
         for chunk_index, chunk in enumerate(unwrap_model(model)):
             for name, layer in chunk.named_modules():
                 if parallel_ready is None and isinstance(layer, MoELayer):

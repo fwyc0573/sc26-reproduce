@@ -1,0 +1,472 @@
+{
+  "scope": "TP2 fake entry fails before model startup; no complete GPU state or timing acceptance.",
+  "job": "exp-1114-155059-432192",
+  "replica": "exp-1114-155059-432192-cfcd2084",
+  "creator": "i-fengyicheng",
+  "business_error": "ValueError: This first-dispatch peer diagnosis requires the expert-replicas TP1 case",
+  "business_failure_observed_at": "2026-11-14T07:51:22Z",
+  "container_exit_code": 1,
+  "cause": "TP2 entry unconditionally called the TP1-only expert_groups helper. Setup also depended on those TP1 groups.",
+  "correction": "Keep TP1 native group qualification on its existing path; obtain TP2 members from the existing logical_rank.exp_groups.",
+  "query_coverage": [
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.433320+00:00",
+      "finished_at": "2026-11-14T07:56:04.627664+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.434545+00:00",
+      "finished_at": "2026-11-14T07:56:04.776954+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.435296+00:00",
+      "finished_at": "2026-11-14T07:56:05.546550+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.439049+00:00",
+      "finished_at": "2026-11-14T07:56:05.934647+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.430145+00:00",
+      "finished_at": "2026-11-14T07:56:10.753032+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.431842+00:00",
+      "finished_at": "2026-11-14T07:56:10.755302+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.436414+00:00",
+      "finished_at": "2026-11-14T07:56:21.891492+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "started_at": "2026-11-14T07:56:04.437517+00:00",
+      "finished_at": "2026-11-14T07:56:21.895116+00:00",
+      "job": "exp-1114-155059-432192",
+      "replica": "exp-1114-155059-432192-cfcd2084",
+      "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+      "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799"
+    }
+  ],
+  "objects": {
+    "job": {
+      "kind": "RJob",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-155059-432192",
+        "uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+        "creationTimestamp": "2026-11-14T07:50:59Z",
+        "deletionTimestamp": null,
+        "ownerReferences": null
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {
+        "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+      },
+      "stop_spec": {
+        "stopTimestamp": "2026-11-14T07:51:24Z"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "failed": 1,
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-14T07:51:24Z",
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "replica": {
+      "kind": "Replica",
+      "apiVersion": "rjob.brainpp.cn/v1alpha1",
+      "metadata": {
+        "name": "exp-1114-155059-432192-cfcd2084",
+        "uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799",
+        "creationTimestamp": "2026-11-14T07:51:04Z",
+        "deletionTimestamp": null,
+        "ownerReferences": [
+          {
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "kind": "RJob",
+            "name": "exp-1114-155059-432192",
+            "uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "creator": "i-fengyicheng",
+      "preemptible": "no",
+      "quota_group": "codesign",
+      "stop_annotations": {},
+      "stop_spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T07:51:04Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T07:51:23Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T07:51:23Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-14T07:51:04Z"
+          }
+        ],
+        "hostIP": "10.191.0.67",
+        "podIP": "10.191.0.67",
+        "podIPs": [
+          {
+            "ip": "10.191.0.67"
+          }
+        ],
+        "startTime": "2026-11-14T07:51:04Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-14T07:51:07Z",
+                "finishedAt": "2026-11-14T07:51:22Z",
+                "containerID": "containerd://ef12d3dec7ce48a1dbc3a9c19bef51767a886db0c8a2f607e6122e197b2617d7"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://ef12d3dec7ce48a1dbc3a9c19bef51767a886db0c8a2f607e6122e197b2617d7",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "gpu-h800-0346.host.platform.shaipower.com",
+        "finishTimestamp": "2026-11-14T07:51:24Z"
+      }
+    }
+  },
+  "incident_logs": {
+    "query": "incident-logs",
+    "job": "exp-1114-155059-432192",
+    "replica": "exp-1114-155059-432192-cfcd2084",
+    "rjob_uid": "f20c528a-40d7-4a61-aa17-c3c2de980c20",
+    "replica_uid": "b7b0cfeb-af2b-41a4-83fc-892bd09ed799",
+    "started_at": "2026-11-14T07:56:04.435296+00:00",
+    "ok": true,
+    "response": {
+      "method": "GET",
+      "path": "/kapis/rjob.brainpp.cn/v1alpha1/tenants/shai/projects/shai-core/rjobs/exp-1114-155059-432192/logs/query_range",
+      "parameters": {
+        "replicas": "exp-1114-155059-432192-cfcd2084",
+        "start": "1794642600000000000",
+        "end": "1794642780000000000",
+        "direction": "forward",
+        "limit": 3000
+      },
+      "timeout_seconds": 45.0,
+      "scope": "/shai/shai-core",
+      "http_status": 200,
+      "body": {
+        "status": "Success",
+        "code": 200,
+        "data": [
+          {
+            "timestamp": "1794642667585376000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> {\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-14T07:51:07.585Z\"}",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-14T07:51:07.585Z\"}"
+          },
+          {
+            "timestamp": "1794642667627208000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> 2026-11-14 07:51:07: DEBUG: Calling worker_init, DISTRIBUTED_JOB_ENVS_INITIALIZED=",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "2026-11-14 07:51:07: DEBUG: Calling worker_init, DISTRIBUTED_JOB_ENVS_INITIALIZED="
+          },
+          {
+            "timestamp": "1794642667627972000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> 2026-11-14 07:51:07: DEBUG: worker_init() function called",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "2026-11-14 07:51:07: DEBUG: worker_init() function called"
+          },
+          {
+            "timestamp": "1794642667631762000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> 2026-11-14 07:51:07: DEBUG: SCRIPT_PATH=/jobutils/scripts, BASE_DIR=/jobutils",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "2026-11-14 07:51:07: DEBUG: SCRIPT_PATH=/jobutils/scripts, BASE_DIR=/jobutils"
+          },
+          {
+            "timestamp": "1794642667634212000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> SOCKET_IP=10.191.0.67",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "SOCKET_IP=10.191.0.67"
+          },
+          {
+            "timestamp": "1794642667634223000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> 0 reranked to 0",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "0 reranked to 0"
+          },
+          {
+            "timestamp": "1794642667634225000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> MASTER_NODE_NAME=gpu-h800-0346.host.platform.shaipower.com, LAST_NODE_NAME=gpu-h800-0346.host.platform.shaipower.com",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "MASTER_NODE_NAME=gpu-h800-0346.host.platform.shaipower.com, LAST_NODE_NAME=gpu-h800-0346.host.platform.shaipower.com"
+          },
+          {
+            "timestamp": "1794642667634227000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> MASTER_SOCKET_ADDR=10.191.0.67, LAST_SOCKET_ADDR=10.191.0.67",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "MASTER_SOCKET_ADDR=10.191.0.67, LAST_SOCKET_ADDR=10.191.0.67"
+          },
+          {
+            "timestamp": "1794642667634251000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NODE_NAME=gpu-h800-0346.host.platform.shaipower.com",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NODE_NAME=gpu-h800-0346.host.platform.shaipower.com"
+          },
+          {
+            "timestamp": "1794642667634426000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> GPU_TYPE=H800",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "GPU_TYPE=H800"
+          },
+          {
+            "timestamp": "1794642667634435000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> GPU_VENDOR=NVIDIA",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "GPU_VENDOR=NVIDIA"
+          },
+          {
+            "timestamp": "1794642667634490000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NODE_RANK=0",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NODE_RANK=0"
+          },
+          {
+            "timestamp": "1794642667634492000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NODE_COUNT=1",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NODE_COUNT=1"
+          },
+          {
+            "timestamp": "1794642667634493000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> MASTER_ADDR=10.191.0.67",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "MASTER_ADDR=10.191.0.67"
+          },
+          {
+            "timestamp": "1794642667634495000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> PROC_PER_NODE=1",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "PROC_PER_NODE=1"
+          },
+          {
+            "timestamp": "1794642667634498000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> JOB_ID=exp-1114-155059-432192",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "JOB_ID=exp-1114-155059-432192"
+          },
+          {
+            "timestamp": "1794642667855694000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> RDMA_NETWORK_LINK_TYPE=RoCE",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "RDMA_NETWORK_LINK_TYPE=RoCE"
+          },
+          {
+            "timestamp": "1794642667855710000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> \u001b[33mWarning: Not a full machine job, skipped IB HCA auto detection\u001b[0m",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "\u001b[33mWarning: Not a full machine job, skipped IB HCA auto detection\u001b[0m"
+          },
+          {
+            "timestamp": "1794642667860143000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NCCL_SOCKET_IFNAME=ens20np0",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NCCL_SOCKET_IFNAME=ens20np0"
+          },
+          {
+            "timestamp": "1794642667860152000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NVSHMEM_BOOTSTRAP_UID_SOCK_IFNAME=ens20np0",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NVSHMEM_BOOTSTRAP_UID_SOCK_IFNAME=ens20np0"
+          },
+          {
+            "timestamp": "1794642667860170000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NCCL_IB_HCA=",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NCCL_IB_HCA="
+          },
+          {
+            "timestamp": "1794642667860180000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NCCL_IB_GID_INDEX=",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NCCL_IB_GID_INDEX="
+          },
+          {
+            "timestamp": "1794642667860254000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> NVSHMEM_HCA_PE_MAPPING=",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "NVSHMEM_HCA_PE_MAPPING="
+          },
+          {
+            "timestamp": "1794642667868163000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> 2026-11-14 07:51:07: Ready to go.",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "2026-11-14 07:51:07: Ready to go."
+          },
+          {
+            "timestamp": "1794642667872339000",
+            "line": "[2026-11-14T15:51:07+08:00] exp-1114-155059-432192-cfcd2084 >> 2026/11/14 07:51:07 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "2026/11/14 07:51:07 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server"
+          },
+          {
+            "timestamp": "1794642670110226000",
+            "line": "[2026-11-14T15:51:10+08:00] exp-1114-155059-432192-cfcd2084 >> QWEN_TP2_RANK0_RUNTIME 3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) ",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "QWEN_TP2_RANK0_RUNTIME 3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) "
+          },
+          {
+            "timestamp": "1794642670110249000",
+            "line": "[2026-11-14T15:51:10+08:00] exp-1114-155059-432192-cfcd2084 >> [GCC 12.3.0] 2.1.2",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "[GCC 12.3.0] 2.1.2"
+          },
+          {
+            "timestamp": "1794642682458404000",
+            "line": "[2026-11-14T15:51:22+08:00] exp-1114-155059-432192-cfcd2084 >> QWEN_EXPERT_RECEIVE_PROBE False 1",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "QWEN_EXPERT_RECEIVE_PROBE False 1"
+          },
+          {
+            "timestamp": "1794642682471137000",
+            "line": "[2026-11-14T15:51:22+08:00] exp-1114-155059-432192-cfcd2084 >> ExitCode= 1",
+            "pod": "exp-1114-155059-432192-cfcd2084",
+            "node": "gpu-h800-0346.host.platform.shaipower.com",
+            "message": "ExitCode= 1"
+          }
+        ],
+        "has_more": false,
+        "next_cursor": "",
+        "cursor_paging": true
+      }
+    },
+    "finished_at": "2026-11-14T07:56:05.546550+00:00"
+  },
+  "initiating_manual_stop_actor": "UNKNOWN",
+  "initiating_manual_stop_reason": "UNKNOWN",
+  "initiating_manual_stop_time": "UNKNOWN",
+  "business_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_rank0_fake_1114t/tensor_parallel_rank0.log",
+  "business_log_tail_sha256": "560623c603c8e4ea53370291d5ef77ceac79bcefbb0815794c214dba9abbd12d",
+  "raw_evidence_directory": "/data/ycfeng/tmp/megatron-qwen-tp2-failure-rca-1114u",
+  "raw_evidence_sha256": {
+    "objects.json": "41a6907dc714ecb45b90dd652062e32c33cb56a1b4bdd7245e26c99046b75000",
+    "rjob-live-events.json": "91afc0eeb043ab9967e3261b8f4197f09f79f6593fd3809b39382b09aedda41f",
+    "replica-live-events.json": "0a31fc391d93796fdeb4e75102b957a2d430f2575c44fc1bca16be39800e3b3c",
+    "incident-logs.json": "360b344af2dfd2bb90ae94e7185fab6556e0e244e9512f769b6379ca1a4db270",
+    "existing-deepscan.json": "8e491b304483e782281b0cc7fe8f1b01e5c8320319c96edcc06ce1224f3823b4",
+    "rjob-historical-events.json": "8804cd8381c73f6e6ed39741ce77fa2e55fc1aa68347101c2ba4246776bd105f",
+    "replica-historical-events.json": "989024d20736f16f51b73894af5d29527343a8676e12090092751363736cda1d",
+    "rjob-audit.json": "267e902318ec2347dd765ce36a317fd578ced36ed4200d4b5721fddce195cf26",
+    "replica-audit.json": "75c8c235dcaded567ff6a3fb7ef82ac74c378bc6b68315785fc2946f175b7a6e",
+    "index.json": "6ef007964ac327894d09a0027b10e0a9b709d1eb8e285f9dbfd143332768f827"
+  },
+  "limits": "Incident API logs contain outer ExitCode=1; the retained business log identifies the earlier entry exception. No evidence of preemption/OOM is present in the returned records; missing manual stop fields remain UNKNOWN. Later critical-task cleanup is not the cause."
+}

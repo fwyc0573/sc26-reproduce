@@ -129,7 +129,9 @@ def test_training_entry_keeps_replay_active_from_model_setup_through_each_optimi
     audit = tmp_path / "audits"
     audit.mkdir()
     for rank in range(8):
-        write_json(audit / f"rank{rank}.json", {"source": str(tmp_path), "arguments": {"world_size": "8"}})
+        write_json(audit / f"rank{rank}.json", {"source": str(tmp_path), "arguments": {"world_size": "8", "tensor_model_parallel_size": 2,
+            "expert_model_parallel_size": 2, "data_parallel_size": 2,
+            "pipeline_model_parallel_size": 2, "context_parallel_size": 1}})
     parallel_path = tmp_path / "parallel.json"
     ready = json.loads(parallel_path.read_text())
     ready["native_directory"] = str(tmp_path / "parallel")
@@ -169,7 +171,14 @@ def test_training_entry_keeps_replay_active_from_model_setup_through_each_optimi
     module("megatron.profiler.parallel_group_manager").ParallelGroupManager = lambda **kwargs: SimpleNamespace(
         get_all_groups=lambda: None)
     module("megatron.profiler.rank_manager").RankManager = lambda *args: SimpleNamespace(get_rank_zoos=lambda: {0: logical})
-    monkeypatch.setattr(entry, "expert_groups", lambda *args: ([[0, 2], [1, 3], [4, 6], [5, 7]], "fixture"))
+    native_state = audit / "megatron/core/parallel_state.py"
+    native_state.parent.mkdir(parents=True)
+    native_state.write_bytes((Path(__file__).resolve().parents[3] / "megatron/core/parallel_state.py").read_bytes())
+    for rank in range(8):
+        path = audit / f"rank{rank}.json"
+        row = json.loads(path.read_text())
+        row["source"] = str(audit)
+        write_json(path, row)
     class EvidencePath(type(Path())):
         def relative_to(self, other, *args):
             if str(other) == "/mnt/codesign-exp/ycfeng":
@@ -196,10 +205,12 @@ def test_training_entry_keeps_replay_active_from_model_setup_through_each_optimi
     monkeypatch.setattr(entry, "DenseReductionReplay", Reduction)
     monkeypatch.setattr(entry, "ParallelCollectiveReplay", Parallel)
     active = None
+    replay_groups = None
     @contextmanager
     def mappings(active_replay, groups, replay_range):
-        nonlocal active
+        nonlocal active, replay_groups
         active = active_replay
+        replay_groups = groups
         contexts.append("enter")
         try:
             yield
@@ -219,6 +230,7 @@ def test_training_entry_keeps_replay_active_from_model_setup_through_each_optimi
     training.setup_model_and_optimizer = setup
     def capture():
         training.setup_model_and_optimizer()
+        assert replay_groups() == {"tp": logical.tp_groups, "exp": logical.exp_groups}
         for ordinal in range(2):
             args.current_iter = ordinal
             fake.sim_forward_step()
@@ -241,6 +253,7 @@ def test_training_entry_keeps_replay_active_from_model_setup_through_each_optimi
         entry.main()
     report = json.loads((destination / "expert_receive_replay.json").read_text())
     assert report["completed"] == (not incomplete)
+    assert report["members"] == logical.exp_groups
     assert contexts == ["enter", "exit"]
     assert len(parallels) == len(reductions) == (1 if incomplete else 2)
     for reduction in reductions:
