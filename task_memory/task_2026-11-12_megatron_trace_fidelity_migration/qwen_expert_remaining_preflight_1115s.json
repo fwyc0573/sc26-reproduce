@@ -1,0 +1,29 @@
+{
+  "scope": "Command preparation for two independently qualified expert windows. Reuse completed input and initialization comparisons; current GPU state and timing remain pending.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "gpu": 0,
+  "started_at": "2026-11-14T16:52:10.415928+00:00",
+  "windows": [
+    {
+      "repetition": 1,
+      "native_work_sha256": "4e9bcd7212c9beb5f8207a24222e6efa90e0575bce0f7035d8b7c9d6a263303e",
+      "preflight": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_remaining_preflight_1115s/repetition1/preflight.json",
+      "preflight_sha256": "e6ae4bd2e9c78adb0d7cc776dbb5c9b585a453f2f1c8114d30c07d40e824daec",
+      "commands": 8,
+      "steps": 15,
+      "passed": true
+    },
+    {
+      "repetition": 2,
+      "native_work_sha256": "345f0db22091fb060434fd066ef4de39291d655f9347eca02b876a00031c2e4c",
+      "preflight": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_remaining_preflight_1115s/repetition2/preflight.json",
+      "preflight_sha256": "1d32f7ae9f62c4ad3e8a301f4d1eed7003a9150ff493928f61f3b3bc2402cafb",
+      "commands": 8,
+      "steps": 15,
+      "passed": true
+    }
+  ],
+  "execution_completed": true,
+  "passed": true,
+  "finished_at": "2026-11-14T16:52:10.975420+00:00"
+}

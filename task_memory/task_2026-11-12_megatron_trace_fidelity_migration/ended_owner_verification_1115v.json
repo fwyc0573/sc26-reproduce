@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-11-14T16:53:56.312278+00:00",
+  "owners": [
+    {
+      "owner_session": 91083,
+      "owner_exit_code": 0,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_remaining_preflight_submission_1115s.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_expert_remaining_preflight_1115s.json",
+      "business_sha256": "bcd20675c58c7794285bf9c0025933a5ba27658db2d1742826efcc205baaa221",
+      "source_hash_count": 15,
+      "hash_mismatches": [],
+      "source_freeze_released": true,
+      "job": {
+        "name": "exp-1115-005204-810320",
+        "uid": "9fd7c266-a38a-4017-ae65-9eb74d5bd7c2",
+        "creator": "i-fengyicheng",
+        "phase": "Succeeded",
+        "mounts": {
+          "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+        },
+        "replicas": [
+          {
+            "name": "exp-1115-005204-810320-cfcd2084",
+            "phase": "Succeeded",
+            "node": "gpu-h800-0587.host.platform.shaipower.com",
+            "containers": [
+              {
+                "exit_code": 0,
+                "reason": "Completed",
+                "finished_at": "2026-11-14T16:52:11Z",
+                "restart_count": 0,
+                "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Independent completed command identities, terminal and source release;16commands reuse qualified native windows and prior initialization checks. Actual GPU work/state and timing remain pending."
+}

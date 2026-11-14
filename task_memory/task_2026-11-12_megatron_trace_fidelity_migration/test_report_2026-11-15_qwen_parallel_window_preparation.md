@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Added completed-nativewindow2 CPUsubmission and actual pipeline960; laterqualification remains active. |
 | 2026-11-15 | Recorded reusable CPU entry, prepared source/resource checks and actual window1pipeline qualification; later stages remain active. |
 
 ## Purpose and scope
@@ -39,3 +40,17 @@ The firstcurrent-readers inspection exited1 when it assumed a Starting container
 ## Limits
 
 The actualpipeline check validates the new entry's nativewindow/source/argv path andfirstqualification. Completeparallel/optimizer qualification andCPUcommandpublication remainpending; thisisnotfullinputreadiness, currentfakework/state ortimingPASS. Sourcefreezes remainactive. Newtensorsandfullreportsstayinthepersonalcloudvolume; measuredlocalfree208782036992bytes, withoutnewdeletionorclaimaboutthecauseofthefree-spaceincrease.
+
+
+## Window2 continuation
+
+The completed native TP2window2 has work SHA256 `ed0fe33871b80c343629361458f1d85c03b78144cc230c0441418a856932787a`. The unchanged retained entry is selected by `/data/ycfeng/tmp/megatron-qwen-tp2-window2-worker-1115q.py`; only the launcher input/output paths and window identity change. This launcher requires the actual native Succeeded/container-end/355source release that has now passed, rather than the earlier Running-native prerequisite.
+
+```bash
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-tp2-window2-launch-1115q.py --dry-run
+bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-tp2-window2-launch-1115q.py
+```
+
+Worker/launcher Python3.9grammar and actual SDK0GPU/8CPU/64000Mi/19source serialization pass. New CPU RJob `exp-1115-005209-382147`, live owner33982, is Running with19 unchanged sources, verifiedcreator/pinnedimage/localNFS/restart0. Actual business entry passes immutable native window guards and pipeline960, then enters parallel qualification. Optimizer, fake command publication and terminal/source release remain pending. Exact argv is retained in `qwen_tp2_window2_submission_1115q.json`; cloud output `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/`.
+
+Earlier window0parallel qualification now completes; optimizer/CLI continue. Window1parallel continues. None of these partial CPU stages establishes fullfake state or timing acceptance. No production source or threshold changed. Current shallow storage inspection retains the required420480320-byte initialweight as the only top-level tasktemporary file over100MiB; observedlocalfree206621286400bytes, no deletion claimed.

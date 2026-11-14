@@ -1,0 +1,23 @@
+{
+  "resources": {
+    "limits": {
+      "cpu": "64",
+      "nvidia.com/gpu": "8",
+      "memory": "256000Mi",
+      "mellanox.com/mlnx_rdma": 1,
+      "rdma/mlnx_shared": 8
+    },
+    "requests": {
+      "cpu": "64",
+      "nvidia.com/gpu": "8",
+      "memory": "256000Mi"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "source_hash_count": 290,
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-qwen-full-window-fake-worker-1115e.py"
+  ]
+}

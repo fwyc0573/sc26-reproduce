@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Added remaining-window command publications,15source release and actual fullfake submission after native release. |
 | 2026-11-15 | Recorded new native initialization comparisons, actual all-rank fake command preparation, independent source release and storage boundary. |
 
 ## Scope and expectations
@@ -47,3 +48,26 @@ A shallow inspection of immediate `megatron*` temporary files found one file exc
 The old fake audits prove historical initialization, not the behavior of the current fake entry after setup. The actual full fake audit must still verify initialized parameters and every later state. Command generation does not read the final ring schedule, which is deliberately still pending the480-payload qualification. No GPU allocation may use these commands until that readiness, source qualification and native8GPU release are established. Initial commands guessed two nonexistent historical filenames; corrected reads used the actual `qwen_two_step_state_1113ak.json` and existing `test_qwen_complete_replay.py`; no tests or workloads were rerun for those naming errors. A broad temporary-file search was interrupted after permission errors and is not used as storage evidence.
 
 Dense forward maximum group-median error7.121256% and default simulator sample error15.589188% remain failures. Current Qwen15-step full fake/state, formal/default timing, overlap, pinned target migration, B/A and final skill delivery remain unfinished.
+
+
+## Remaining expert command publication and fullfake submission
+
+After all three expert windows qualified, CPU RJob `exp-1115-005204-810320` prepared the remaining sixteen commands (eight per window) by calling the unchanged `run_qwen_expert_receive_probe.py --dry-run`. It reused the completed24 initialization comparisons and each window's960 pipeline/5760 expert/480 reduction readiness. No initialization or operand reconstruction was rerun. Worker Python3.9.18; request0GPU/2CPU/16000Mi, codesign, pinned companyimage and localNFS. Entry/launcher Python3.9grammar and SDK resource serialization passed before submission.
+
+```bash
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-expert-remaining-preflight-launch-1115s.py --dry-run
+bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-expert-remaining-preflight-launch-1115s.py
+timeout 60s ssh shai-ycfeng python3 - < /data/ycfeng/tmp/megatron-qwen-expert-preflight-identities-1115v.py > /data/ycfeng/tmp/megatron-qwen-expert-preflight-identities-1115v.json
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-expert-preflight-terminal-1115v.py
+```
+
+Expected: two published preflight/command files, each eight unique native ranks,15 steps and matching native TP/PP/EP/training/scheduler configuration. Actual:2/2 publications and16/16 commands pass. Owner91083 exits0. Independent cloud reads confirm both preflight and command SHA256 identities; personal API verifies Succeeded/container0/restart0/pinnedimage/localNFS/creator and15 unchanged source hashes, then releases this reader. Evidence: `qwen_expert_remaining_preflight_1115s.json`, `qwen_expert_remaining_command_identity_1115v.json`, `ended_owner_verification_1115v.json`. Cloud publications remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_expert_remaining_preflight_1115s/`.
+
+Native six windows completed and independent355-source/allGPU-container release passed in1115m before fullfake1115e submission:
+
+```bash
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-full-window-fake-launch-1115e.py --dry-run
+bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-full-window-fake-launch-1115e.py
+```
+
+SDK request8GPU/64CPU/256000Mi with existing RDMA limits matches the approved resources. RJob `exp-1115-005209-040803`, live owner88885, freezes291 sources and records actual native Succeeded/container-end dependency. Initial independent inspection is Starting onnode0071, with creator/localNFS/source hashes verified; runtimeimage remains unverified until container startup. The full fifteen-step current fake initialization/work/state result is pending. The eight-GPU task ceiling remains unchanged. Future large outputs stay at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/`.

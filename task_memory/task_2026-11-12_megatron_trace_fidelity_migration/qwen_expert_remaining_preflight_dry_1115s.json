@@ -1,0 +1,38 @@
+{
+  "resources": {
+    "limits": {
+      "cpu": "2",
+      "nvidia.com/gpu": "0",
+      "memory": "16000Mi"
+    },
+    "requests": {
+      "cpu": "2",
+      "nvidia.com/gpu": "0",
+      "memory": "16000Mi"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "source_hash_count": 15,
+  "command": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/tmp/megatron-qwen-expert-remaining-preflight-worker-1115s.py"
+  ],
+  "affinity": {
+    "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+        {
+          "matchFields": [
+            {
+              "key": "metadata.name",
+              "operator": "NotIn",
+              "values": [
+                "gpu-h800-0084.host.platform.shaipower.com"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
