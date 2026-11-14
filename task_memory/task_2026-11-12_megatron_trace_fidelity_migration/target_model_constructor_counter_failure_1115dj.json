@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "execution_completed": true,
+  "returncode": 1,
+  "script_sha256": "9412b393c867bd4466b62242631b29acb2da7648e368ccfb7fff5416f2ae95f8",
+  "log": "/data/ycfeng/tmp/megatron-model-constructors-cpu-1115dj.log",
+  "log_sha256": "ca5de131adbb7db1bd9ae6adfaae088ea7c041723a46ea3955aa54ed1e5f2e9c",
+  "cause": "CPU harness incorrectly expects final LayerNorm to be Apex. Native TransformerBlock selects TENorm when TE is present, independently of local layer norms.",
+  "native_evidence": "megatron/core/transformer/transformer_block.py:60-65,246-259",
+  "scope": "Harness count assertion, not a runtime constructor exception."
+}

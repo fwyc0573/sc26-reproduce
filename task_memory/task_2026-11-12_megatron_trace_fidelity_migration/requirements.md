@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Recorded renewed continuation and task artifact cleanup authorization; prior scope and resource decisions remain. |
 | 2026-11-15 | Recorded explicit approval to stop the exact malformed CPU job and continue task artifact cleanup. |
 | 2026-11-14 | Recorded reminder to clean task-created large local outputs promptly; retained existing input/runtime/evidence boundaries. |
 | 2026-11-13 | Recorded explicit continuation approval for the concrete original Dense stop and prepared native Qwen audit route. |
@@ -242,3 +243,12 @@ The user repeats the existing authorization to remove task-created large and reg
 ```
 
 The user confirms the concrete `malformed_cpu_stop_proposal_1115ak.json`: stop only `exp-1114-192446-136320` through the prescribed `rjob_stop.sh`, verify its creator, terminal containers and 443 frozen source identities, then release that reader. Preserve its platform record and already completed independent Dense comparison evidence; do not submit the unnecessary replacement. This authorization carries forward and does not require another confirmation. Continue prompt cleanup of task-created unused large and redundant outputs after checking consumers and retained canonical evidence. Preserve required formal inputs, qualified runtime, target source and recovery scripts.
+
+
+## [Original Request] Continued Work and Prompt Artifact Cleanup
+
+```text
+确认，继续；及时清理运行产物和文件
+```
+
+Continue the unfinished measurement fidelity and pinned-version migration task. Carry forward existing authorization for task-created unused build, smoke, cache and redundant outputs; retain required inputs, runtime, source and necessary original failure/measurement evidence. No resource, timing, equality or B-before-A decision changes.

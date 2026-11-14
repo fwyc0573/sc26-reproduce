@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "execution_completed": true,
+  "returncode": 1,
+  "script_sha256": "998c0f01cbe72c8a775f41811292aac01c90e53725eabf973760e6c4b3452c8b",
+  "log": "/data/ycfeng/tmp/megatron-model-constructors-cpu-1115dk.log",
+  "log_sha256": "108ebec455d3e7953e987b56d4f7900603015124de004bd03a1b03644916ef59",
+  "cause": "Harness assumes every parameter is meta; native TENorm explicitly places parameters on CPU for use_cpu_initialization=True.",
+  "scope": "Harness device assertion, not a native constructor exception."
+}

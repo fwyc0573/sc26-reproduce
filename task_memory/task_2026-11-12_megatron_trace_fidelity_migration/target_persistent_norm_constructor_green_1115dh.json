@@ -1,0 +1,16 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "returncode": 0,
+  "python": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "script": "/data/ycfeng/tmp/megatron-target-layer-norm-constructor-1115da.py",
+  "script_sha256": "8b05fb998fb2c96116a6af6f373d2d208c28ab2cad2060d811d299b22701b972",
+  "log": "/data/ycfeng/tmp/megatron-target-layer-norm-constructor-green-1115dh.log",
+  "log_sha256": "df34f6f601292e8d91b0bbbdcc4453d024242c4419f2078fef78053f893a3382",
+  "native_norm_selection": "FusedLayerNorm",
+  "persist_layer_norm": true,
+  "hidden_size": 4096,
+  "original_error": null,
+  "scope": "Actual parsed Dense LayerNorm constructor on CPU; GPU runtime execution and complete model construction unqualified.",
+  "red_evidence": "target_persistent_norm_constructor_red_1115da.json"
+}

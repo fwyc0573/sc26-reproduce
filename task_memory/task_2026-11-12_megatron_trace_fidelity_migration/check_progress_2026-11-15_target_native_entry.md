@@ -4,6 +4,7 @@ Modification History
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Successor LayerNorm failure reproduced on CPU; stop duplicate build attempts and qualify actual constructors. |
 | 2026-11-15 | Checkpoint after native training failure: same-image CPU link cause/fix passed; correct stale next-action text and proceed to the native successor. |
 | 2026-11-15 | Resume checkpoint: constructor and submission dry-run pass; proceed to actual native training without repeated CPU qualification. |
 | 2026-11-15 | Checked native entry, dataset preparation, coarse seams and the required fusion build before actual training. |
@@ -17,28 +18,28 @@ Modification History
 | P3 old measurement/RCA | TODO | Dense 同 CMD capture 在运行；首轮 forward elapsed/active/span 已记录，历史 forward/default 失败尚未解决。 |
 | P4 justified corrections | TODO | 720 exact fake rank-steps 保留；formal timing 未通过。 |
 | P5a target mapping | PASS | 原生 API、runtime 与 bootstrap 已验证。 |
-| P5b target port | TODO | 136 个实际输入样本与四个 coarse seam CPU case 通过；四卡 wgrad 通过，native training 因 Triton 选错 driver library 失败；相同镜像 CPU 修复已验证，GPU successor 待执行。 |
+| P5b target port | TODO | Triton GPU修复通过；persistent LayerNorm实际constructor失败已复现。原生normalization/相同redloop/first-last stage构造已通过，unique GPU successor待提交。 |
 | P6B validation | TODO | Migrated compute/default/overlap/fullfake 待验证。 |
 | P6A full-model accuracy | TODO | 依约在 B 之后确定资源。 |
 | P7 skills/archive | TODO | 最终 skills、archive 和 branch 整合待完成。 |
 
 ## 2. 偏离检测
 
-**结论：** 未偏移，正常推进。
-**检测窗口：** 297ca32 至 native Triton CPU RCA1115cn/cu｜**当前前沿：** Dense 同 CMD RCA ‖ target 实际训练与通信/capture。
+**结论：** 已偏离：命中 D2；已停止重复执行并改为先验证实际生成的 setup。
+**检测窗口：** d5bae53 至 1115cv/da/de｜**当前前沿：** Dense同CMD RCA ‖ target runtime和实际训练/通信。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | CPU native driver import 的遗漏阻止实际训练；相同镜像 paired check 已明确原因并停止扩展。 |
-| D2 细节反复重试 | CLEAR | 同一错误在 fresh cache CPU 上复现；相同编译器仅改 native library path 就通过，假设得到验证。 |
-| D3 支线问题修补 | CLEAR | Triton driver utility 是实际 native 初始化路径；修正环境，没有修改 kernel 或训练配置。 |
+| D1 工具打磨 | CLEAR | 实际LayerNorm constructor失败阻止native训练，原生extension构建是必要runtime修复。 |
+| D2 细节反复重试 | HIT | 1115db的AST selector失败后，本机语法修正未写入，shell又执行未变的1115dc。重复未缩小原因；已改为顺序语法验证和唯一1115de。 |
+| D3 支线问题修补 | CLEAR | persistent LayerNorm属于真实Dense模型初始化，保持配置并补齐依赖。 |
 | D4 可并行任务停滞 | CLEAR | Dense capture 继续，target entry 和 CPU prerequisite 同时推进。 |
 | D5 超范围镀金 | CLEAR | Coarse CMD 格式、原生模型/训练和 native LayerNorm 选择保持；没有扩展 bootstrap probe。 |
-| D6 分析空转 | CLEAR | 实际四卡执行产生原始 failure；CPU paired result 导向一个已准备的环境修正。 |
+| D6 分析空转 | CLEAR | CPU复现明确constructor缺口，已进入原生编译；Triton不再重复调查。 |
 | D7 路线违背 | CLEAR | 尚未让 GPU 等待编译；固定 target、B≤8 和数值阈值保持。 |
 
-**文档检查：** S5：上一 checkpoint 的 P5b 与下一步仍写 GPU 训练待执行，未体现实际失败与已验证的 CPU 修复；更新该状态。S1–S4/S6 未发现缺陷。
-**归因：** 无。
+**文档检查：** S5：checkpoint的P5b仍停留在Triton失败；已更新为GPU修复通过、LayerNorm缺口和CPU编译。S1–S4/S6未发现缺陷。
+**归因：** D2 执行偏离；文档并未要求未落地的修复继续执行。
 
 ## 3. 纠正建议
 
@@ -47,15 +48,16 @@ Modification History
 **文档更新（先执行）：**
 1. 本 checkpoint 的 P5b/下一步与 plan.md 当前状态：记录 native training failure、CPU link PASS 和 successor，scope/阈值不变（可直接执行，已应用）。
 
-**需停止的偏离行为：** 无。
+**需停止的偏离行为：**
+- D2：停止在编辑未成功时执行旧脚本；修正实际生成的setup，仅在语法验证通过后运行唯一build。
 
 **接下去的路线：**
-1. 已完成 CPU native Triton 修复；执行环境修正后的四 H800 target Dense 训练 → 完成标志：完整 native steps、coarse F/B/optimizer records 和独立业务/平台/source 验证。
-2. 并行：Dense 完整 captures 与同 CMD 活动/CPU 调度分析 ‖ target 实际通信、remote operands 和 fake capture → 完成标志：匹配实际操作与严格 work/state。
-3. Migrated B formal/default/overlap/fullfake → A 资源与精度 → 最终 skills/archive。
+1. 已完成原生normalization CPU build/import、相同redloop、actual-size first/last stage构造和optimizer依赖检查；不要重复已通过的资格。
+2. 四H800实际native训练 → 完成标志：60rank-steps/40measured coarse samples，独立business/container/source release。CPU prerequisites未通过不得提交。
+3. 并行：Dense完整same-CMD capture/分析 ‖ target native通信/remote operands/fake-state；随后B formal/default/overlap/fullfake → A → skills/archive。
 
 ## 4. 最值得关注的 3 点
 
-1. GPU native wgrad 已通过；Triton 使用镜像中不含所需 symbol 的 libcuda，原生环境配置修正已在同一镜像 CPU 验证。
-2. CPU dataset 验证覆盖全部 120 个训练输入以及各 8 个 valid/test 输入；GPU worker 应使用已生成缓存。
-3. Dense 的 7.12% forward 和 15.59% default step 历史失败仍待解决；CPU seam 与 bootstrap 资格没有替它们过关。
+1. native persistent LayerNorm依赖已补齐并通过真实constructor，未关闭配置；实际GPU训练是当前前沿。
+2. 两次准备调用在编译前失败，其中一次是不必要的重复；后续顺序检查语法、实际setup和真实constructor。
+3. Dense历史7.12% forward和15.59% default误差仍未解决；runtime资格不等于formal acceptance。

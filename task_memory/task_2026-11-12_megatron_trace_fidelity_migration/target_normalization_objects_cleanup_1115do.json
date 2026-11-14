@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "scope": "User-authorized task-only regenerable build object cleanup. Runtime extensions, native source/setup, required inputs and original logs retained.",
+  "protected_hash_count": 545,
+  "removed_bytes": 45313589,
+  "removed": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/build.ninja",
+      "bytes": 3242,
+      "sha256": "86c5c8fe3963d4792638c2b438742e75f601a133742d3f000607deb2691f4433",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/.ninja_log",
+      "bytes": 745,
+      "sha256": "0e3fb15b5751ba302ef7482eaf3bb8a62f13fc166cb80d747b1ead4fd7ae8424",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/.ninja_deps",
+      "bytes": 757640,
+      "sha256": "7681b5e83fe33e42abcf7ba3798035f9529af9e0b7f186010cd9edbb8eedb5cc",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/csrc/layer_norm_cuda.o",
+      "bytes": 18028992,
+      "sha256": "563c5453ab030b9cdf1056164c1e96cc3dda0194b425886d21d41335d704dc00",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/csrc/layer_norm_cuda_kernel.o",
+      "bytes": 1676192,
+      "sha256": "a2a1a943f015a81f5187e91a40bff50843f701ce708114ab9d64616ca1bf3a37",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/apex/contrib/csrc/layer_norm/ln_api.o",
+      "bytes": 17356192,
+      "sha256": "526c946ab11869d50fcf30fbc5265e1a58fbfcef348269b5f72dc4f6d6a92682",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/apex/contrib/csrc/layer_norm/ln_bwd_semi_cuda_kernel.o",
+      "bytes": 4607080,
+      "sha256": "ddfeb7e3c8d01952e4cfbf689a945be8523208d33b6d8c31533160c08a99ddae",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115de/objects/apex/contrib/csrc/layer_norm/ln_fwd_cuda_kernel.o",
+      "bytes": 2883304,
+      "sha256": "b0ee98be666134fe7e1661aef312298175fb021fa195494be229312a40903bdc",
+      "symlink": false
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115db/libraries/libcudart.so",
+      "bytes": 101,
+      "sha256": null,
+      "symlink": true
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-normalization-build-1115dc/libraries/libcudart.so",
+      "bytes": 101,
+      "sha256": null,
+      "symlink": true
+    }
+  ]
+}
