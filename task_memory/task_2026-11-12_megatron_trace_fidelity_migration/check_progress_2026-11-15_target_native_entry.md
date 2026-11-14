@@ -4,6 +4,7 @@ Modification History
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Resume checkpoint: constructor and submission dry-run pass; proceed to actual native training without repeated CPU qualification. |
 | 2026-11-15 | Checked native entry, dataset preparation, coarse seams and the required fusion build before actual training. |
 
 **汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
@@ -15,7 +16,7 @@ Modification History
 | P3 old measurement/RCA | TODO | Dense 同 CMD capture 在运行，历史 forward/default 失败尚未解决。 |
 | P4 justified corrections | TODO | 720 exact fake rank-steps 保留；formal timing 未通过。 |
 | P5a target mapping | PASS | 原生 API、runtime 与 bootstrap 已验证。 |
-| P5b target port | TODO | 136 个实际输入样本与四个 coarse seam CPU case 通过；必要 fusion extension 可导入，GPU 训练待执行。 |
+| P5b target port | TODO | 136 个实际输入样本与四个 coarse seam CPU case 通过；必要 fusion extension 和实际尺寸 constructor 通过，四卡 GPU 训练待执行。 |
 | P6B validation | TODO | Migrated compute/default/overlap/fullfake 待验证。 |
 | P6A full-model accuracy | TODO | 依约在 B 之后确定资源。 |
 | P7 skills/archive | TODO | 最终 skills、archive 和 branch 整合待完成。 |
@@ -23,7 +24,7 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 85b72fd 至 native entry CPU preparation1115bw/ca/cc｜**当前前沿：** Dense 同 CMD RCA ‖ target 实际训练与通信/capture。
+**检测窗口：** e4efd2e 至 constructor/submission readiness1115cd/ce｜**当前前沿：** Dense 同 CMD RCA ‖ target 实际训练与通信/capture。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -45,12 +46,12 @@ Modification History
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 完成实际尺寸的 native fusion CPU constructor，随后四 H800 target Dense 训练 → 完成标志：完整 native steps、coarse F/B/optimizer records 和独立业务/平台/source 验证。
+1. 已完成 native fusion CPU constructor；执行已准备的四 H800 target Dense 训练 → 完成标志：完整 native steps、coarse F/B/optimizer records 和独立业务/平台/source 验证。
 2. 并行：Dense 完整 captures 与同 CMD 活动/CPU 调度分析 ‖ target 实际通信、remote operands 和 fake capture → 完成标志：匹配实际操作与严格 work/state。
 3. Migrated B formal/default/overlap/fullfake → A 资源与精度 → 最终 skills/archive。
 
 ## 4. 最值得关注的 3 点
 
-1. 新 runtime 缺少实际 Fusion=True 所需 extension；native source 已编译并导入，保持训练配置而不切换算法。
+1. 新 runtime 缺少实际 Fusion=True 所需 extension；native source 已编译、导入且实际尺寸 constructor 通过，下一步直接执行 GPU 训练。
 2. CPU dataset 验证覆盖全部 120 个训练输入以及各 8 个 valid/test 输入；GPU worker 应使用已生成缓存。
 3. Dense 的 7.12% forward 和 15.59% default step 历史失败仍待解决；CPU seam 与 bootstrap 资格没有替它们过关。

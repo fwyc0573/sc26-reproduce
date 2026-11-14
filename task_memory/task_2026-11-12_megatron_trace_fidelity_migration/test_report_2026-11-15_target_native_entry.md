@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Added exact full-size fusion constructor identity and four-H800 serialized submission checks. |
 | 2026-11-15 | Recorded native CPU dataset, coarse seam checks, required fusion build and cleanup; GPU training remains pending. |
 
 Target: `core_v0.20.0`, commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`. Branch: `trace-fidelity-native-mp-analysis`, baseline `85b72fd`. Python: `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, Python3.12.13, Torch2.11.0+cu130, TE2.20.2. Temporary files, logs and caches are under `/data/ycfeng/tmp`; GPU artifacts will remain in the personal cloud volume.
@@ -47,3 +48,9 @@ All three objects compiled unchanged. Initial link failed `cannot find -lcudart`
 Removed457task-created target bytecode files,9,218,386bytes,76empty bytecode directories and2empty failed readiness directories. Preserved source, compiled helper, runtime and required inputs. Evidence: `target_bytecode_cleanup_1115cb.json`.
 
 After merge, all366 Dense frozen source hashes matched. Personal API1115br confirms Running, pinned image, local NFS and restart0. Independent cloud1115bt confirms rank2 repetition0off/on/nvtx captures and nvtx export returned0; on_nvtx was still running. Launcher4294 remains alive. Full24captures, same-CMD activity/CPU scheduling, formal timing and source release are pending. Historical forward7.121255760% and default step15.589188276% failures are retained.
+
+## Full-size native constructor and submission preparation — PASS within CPU limits
+
+Exact CPU command: `TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/megatron-target-fusion-constructor-1115cd.py`. Actual native QKV constructor passed with weight shape[12288,4096], FP16, gradient_accumulation_fusion=True and initial_loss_scale128. Extension size10,578,496bytes, SHA256`cc62fc70cfa64926a3f5f5baa1ce5b9b6c99028b89a23f95d9f6cb7f0699aa1f`. Evidence: `target_fusion_constructor_cpu_1115cd.json`; raw log `/data/ycfeng/tmp/megatron-target-fusion-constructor-1115cd.log`. No GPU arithmetic or training is inferred.
+
+Exact submission dry-run: `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-dense-launch-1115ce.py --dry-run`. Owner46107 completed; serialized payload has4H800/32CPU/256000Mi/single replica and required node exclusion for live Dense0195. Worker/launcher AST checks passed. Output: `/data/ycfeng/tmp/megatron-target-dense-dry-run-1115ce.json` and `.log`. This is a single-node four-device native training qualification, so the runbook multi-node RDMA requests and eight-device replica geometry are not exercised. Actual admitted placement, creator, mounts, device arithmetic, training outputs and terminal state remain to be verified. The worker reuses all136CPU-validated inputs and the completed native extension without dependency preparation. Its one repetition of5warmup+10measured does not satisfy formal timing acceptance.
