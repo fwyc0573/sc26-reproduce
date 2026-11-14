@@ -260,7 +260,12 @@ NCCL_COMM_DB = {
                 67108864: 418.4,
                 134217728: 742.2,
                 268435456: 2390.6,
-                6509404160: 61920.5
+                # Independent H800/NCCL 2.18.6 medians, 3 x (5 warmup + 10 measured).
+                # Evidence: dense_allreduce_1114ae.json in the migration task records.
+                420478976: 2698.1440782546997,
+                6509404160: 61920.5,
+                6864650240: 42053.26271057129,
+                6881411072: 42245.93544006348
             },
             4: {
                 1024: 15.98,
@@ -605,8 +610,8 @@ def _enhanced_interpolation(data_size: int, size_time_dict: Dict[int, float]) ->
 
 
 def get_across_comm_type_and_comm_func(comm_group:list, comm_func:str):
-    across_comm_type = None
-    across_comm_type = MIXED_COMM
+    _, is_cross_machine = _get_machine_distribution(comm_group)
+    across_comm_type = MIXED_COMM if is_cross_machine else INTRA_COMM
 
     # print(f"comm_group:{comm_group}, comm_func:{comm_func}")
 
@@ -654,9 +659,6 @@ def get_across_comm_type_and_comm_func(comm_group:list, comm_func:str):
         "send_recv",
     ]:
         raise ValueError(f"comm_func:{comm_func} not supported")
-
-    if ("tp" in comm_func or "ep") in comm_func and len(comm_group) <= 8:
-        across_comm_type = INTRA_COMM
 
     return across_comm_type, comm_func
 
@@ -766,6 +768,7 @@ def set_gpus_per_machine(gpus: int) -> None:
     """
     global GPUS_PER_MACHINE
     GPUS_PER_MACHINE = gpus
+    clear_comm_cache()
     logger.info(f"GPUs per machine updated to: {gpus}")
 
 
