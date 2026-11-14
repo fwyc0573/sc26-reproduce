@@ -1,0 +1,214 @@
+{
+  "observed_at": "2026-11-14T17:01:17.314665+00:00",
+  "name": "exp-1115-005209-040803",
+  "phase": "Running",
+  "creator": "i-fengyicheng",
+  "queries": [
+    {
+      "name": "exp-1115-005209-040803",
+      "uid": "18b6fba3-0ab4-42ff-8c52-1e3500266ac5",
+      "events": [
+        {
+          "reason": "Pulling",
+          "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+          "type": "Normal",
+          "first_timestamp": "2026-11-14 16:52:16+00:00",
+          "last_timestamp": "2026-11-14 16:52:16+00:00",
+          "count": null,
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1115-005209-040803",
+            "namespace": "shai-core",
+            "resource_version": "1669757312",
+            "uid": "18b6fba3-0ab4-42ff-8c52-1e3500266ac5"
+          },
+          "source": {
+            "component": "rjob-controller",
+            "host": "gpu-h800-0071.host.platform.shaipower.com"
+          }
+        },
+        {
+          "reason": "Start replica",
+          "message": "Start replica/exp-1115-005209-040803-cfcd2084",
+          "type": "Warning",
+          "first_timestamp": "2026-11-14 16:52:12+00:00",
+          "last_timestamp": "2026-11-14 16:52:12+00:00",
+          "count": 1,
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "RJob",
+            "name": "exp-1115-005209-040803",
+            "namespace": "shai-core",
+            "resource_version": "1669756915",
+            "uid": "18b6fba3-0ab4-42ff-8c52-1e3500266ac5"
+          },
+          "source": {
+            "component": "rjob-controller",
+            "host": null
+          }
+        }
+      ],
+      "all_pages": true
+    },
+    {
+      "name": "exp-1115-005209-040803-cfcd2084",
+      "uid": "495aa35b-e649-4a66-b5bf-b60c46ba5b38",
+      "events": [
+        {
+          "reason": "Scheduled",
+          "message": "Successfully assigned shai-core/exp-1115-005209-040803-cfcd2084 to gpu-h800-0071.host.platform.shaipower.com",
+          "type": "Normal",
+          "first_timestamp": null,
+          "last_timestamp": null,
+          "count": null,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": null,
+            "kind": "Pod",
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45833182332",
+            "uid": "00b52943-df43-438b-82ab-22b186c7ccde"
+          },
+          "source": {
+            "component": null,
+            "host": null
+          }
+        },
+        {
+          "reason": "Pulling",
+          "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+          "type": "Normal",
+          "first_timestamp": "2026-11-14 16:52:16+00:00",
+          "last_timestamp": "2026-11-14 16:52:16+00:00",
+          "count": 1,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": "spec.containers{default}",
+            "kind": "Pod",
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45833182387",
+            "uid": "00b52943-df43-438b-82ab-22b186c7ccde"
+          },
+          "source": {
+            "component": "kubelet",
+            "host": "gpu-h800-0071.host.platform.shaipower.com"
+          }
+        },
+        {
+          "reason": "Pulled",
+          "message": "Successfully pulled image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\" in 4m2.555140676s (4m2.555149207s including waiting)",
+          "type": "Normal",
+          "first_timestamp": "2026-11-14 16:56:18+00:00",
+          "last_timestamp": "2026-11-14 16:56:18+00:00",
+          "count": 1,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": "spec.containers{default}",
+            "kind": "Pod",
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45833182387",
+            "uid": "00b52943-df43-438b-82ab-22b186c7ccde"
+          },
+          "source": {
+            "component": "kubelet",
+            "host": "gpu-h800-0071.host.platform.shaipower.com"
+          }
+        },
+        {
+          "reason": "Created",
+          "message": "Created container default",
+          "type": "Normal",
+          "first_timestamp": "2026-11-14 16:56:19+00:00",
+          "last_timestamp": "2026-11-14 16:56:19+00:00",
+          "count": 1,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": "spec.containers{default}",
+            "kind": "Pod",
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45833182387",
+            "uid": "00b52943-df43-438b-82ab-22b186c7ccde"
+          },
+          "source": {
+            "component": "kubelet",
+            "host": "gpu-h800-0071.host.platform.shaipower.com"
+          }
+        },
+        {
+          "reason": "Started",
+          "message": "Started container default",
+          "type": "Normal",
+          "first_timestamp": "2026-11-14 16:56:19+00:00",
+          "last_timestamp": "2026-11-14 16:56:19+00:00",
+          "count": 1,
+          "involved_object": {
+            "api_version": "v1",
+            "field_path": "spec.containers{default}",
+            "kind": "Pod",
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "45833182387",
+            "uid": "00b52943-df43-438b-82ab-22b186c7ccde"
+          },
+          "source": {
+            "component": "kubelet",
+            "host": "gpu-h800-0071.host.platform.shaipower.com"
+          }
+        },
+        {
+          "reason": "Pulling",
+          "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\"",
+          "type": "Normal",
+          "first_timestamp": "2026-11-14 16:52:16+00:00",
+          "last_timestamp": "2026-11-14 16:52:16+00:00",
+          "count": null,
+          "involved_object": {
+            "api_version": "rjob.brainpp.cn/v1alpha1",
+            "field_path": null,
+            "kind": "Replica",
+            "name": "exp-1115-005209-040803-cfcd2084",
+            "namespace": "shai-core",
+            "resource_version": "1669757229",
+            "uid": "495aa35b-e649-4a66-b5bf-b60c46ba5b38"
+          },
+          "source": {
+            "component": "rjob-controller",
+            "host": "gpu-h800-0071.host.platform.shaipower.com"
+          }
+        }
+      ],
+      "all_pages": true
+    }
+  ],
+  "replicas": [
+    {
+      "name": "exp-1115-005209-040803-cfcd2084",
+      "phase": "Running",
+      "node": "gpu-h800-0071.host.platform.shaipower.com",
+      "container_statuses": [
+        {
+          "name": "default",
+          "state": {
+            "running": {
+              "startedAt": "2026-11-14T16:56:19Z"
+            }
+          },
+          "lastState": {},
+          "ready": true,
+          "restartCount": 0,
+          "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+          "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "containerID": "containerd://c7c58dd8bb8eedd61d4711911f0db1935d6c8cf0db70c76f2454827d928eb2d5",
+          "started": true
+        }
+      ]
+    }
+  ]
+}

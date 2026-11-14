@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Confirmed fullfake Running/runtimeidentity and image-pull startup evidence; work/state result remains pending. |
 | 2026-11-15 | Added remaining-window command publications,15source release and actual fullfake submission after native release. |
 | 2026-11-15 | Recorded new native initialization comparisons, actual all-rank fake command preparation, independent source release and storage boundary. |
 
@@ -71,3 +72,12 @@ bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/m
 ```
 
 SDK request8GPU/64CPU/256000Mi with existing RDMA limits matches the approved resources. RJob `exp-1115-005209-040803`, live owner88885, freezes291 sources and records actual native Succeeded/container-end dependency. Initial independent inspection is Starting onnode0071, with creator/localNFS/source hashes verified; runtimeimage remains unverified until container startup. The full fifteen-step current fake initialization/work/state result is pending. The eight-GPU task ceiling remains unchanged. Future large outputs stay at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_full_window_fake_1115e/`.
+
+
+## Fullfake runtime identity
+
+The independent startup read now confirms `exp-1115-005209-040803` Running, actual pinned image, restart0 and replica ownership. Live Events include a successful image pull lasting4m2.555s, container creation and startup; this explains the earlier ContainerCreating interval. All eight fake rank logs progress through optimizer steps9–10; this observation is not the final work/state comparison.
+
+Command: `timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-fake-startup-events-1115aa.py`, exit0 after correcting the read-only script to obtain the raw replica object. The original exit1 was `KeyError: metadata` because existing `inspect()` deliberately returns only replica name/status. The correction performs an exact raw object read and checks ownerUID before querying Events. No workload, source manifest, allocation or runtime behavior changed. Selected evidence is `qwen_full_fake_startup_1115aa.json`.
+
+A future two-window expert fake launcher/worker is prepared at `/data/ycfeng/tmp/megatron-qwen-remaining-expert-fake-launch-1115ab.py` and `...-worker-1115ab.py`. It invokes the existing exact-state runner sequentially with the16 CPU-prepared commands, retaining each full cloud report. Python3.9grammar and SDK8GPU/64CPU/256000Mi/RDMA dryrun pass. It is unsubmitted and requires currentfullfake complete PASS, owner0 and independently verified291-source/all-container release. This prepares the next required windows while respecting the8GPU total ceiling; no additional source reader or GPU allocation is created.

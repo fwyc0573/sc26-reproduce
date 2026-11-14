@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Recorded complete TP2window0 qualification, four cloud report identities and independent19source release. |
 | 2026-11-15 | Added completed-nativewindow2 CPUsubmission and actual pipeline960; laterqualification remains active. |
 | 2026-11-15 | Recorded reusable CPU entry, prepared source/resource checks and actual window1pipeline qualification; later stages remain active. |
 
@@ -54,3 +55,26 @@ bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/m
 Worker/launcher Python3.9grammar and actual SDK0GPU/8CPU/64000Mi/19source serialization pass. New CPU RJob `exp-1115-005209-382147`, live owner33982, is Running with19 unchanged sources, verifiedcreator/pinnedimage/localNFS/restart0. Actual business entry passes immutable native window guards and pipeline960, then enters parallel qualification. Optimizer, fake command publication and terminal/source release remain pending. Exact argv is retained in `qwen_tp2_window2_submission_1115q.json`; cloud output `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window2_ready_1115q/`.
 
 Earlier window0parallel qualification now completes; optimizer/CLI continue. Window1parallel continues. None of these partial CPU stages establishes fullfake state or timing acceptance. No production source or threshold changed. Current shallow storage inspection retains the required420480320-byte initialweight as the only top-level tasktemporary file over100MiB; observedlocalfree206621286400bytes, no deletion claimed.
+
+
+## Complete TP2 window0 readiness
+
+CPU `exp-1115-001915-051477` completes all three qualifiers and fake command publication. Owner8666 was consumed with exit0. Company Python3.9.18;0GPU/8CPU/64000Mi, codesign, actualnode0298, pinnedimage and localNFS. The exact three qualifier commands and logs remain in `qwen_tp2_window0_ready_1115g.json`; no native or historical GPU work was rerun.
+
+```bash
+timeout 60s ssh shai-ycfeng python3 - < /data/ycfeng/tmp/megatron-qwen-tp2-window0-identities-1115ad.py > /data/ycfeng/tmp/megatron-qwen-tp2-window0-identities-1115ad.json
+timeout 60s bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-qwen-tp2-window0-terminal-1115ad.py
+```
+
+Both commands exit0. The scoped remote read limits address space to30GiB and verifies complete published comparisons without repeating tensor reconstruction. Evidence: `qwen_tp2_window0_identity_1115ad.json`, `ended_owner_verification_1115ad.json`.
+
+| Requirement | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| Pipeline | All8ranks/15steps/8microbatches |960 tensors | PASS |
+| Parallel | Every recorded original send independently reconstructs native output |119640/119640 exact;120 unique rank-steps | PASS |
+| Parallel kinds | Required TP/EP collective kinds and conserved total |2520 all_reduce,41760 all_gather,29280 reduce_scatter,46080 all_to_all | PASS |
+| Optimizer | Every native payload and fixed scalar tree qualified across15steps |480 payloads; each fixed tree exact at all15steps | PASS |
+| Published commands | Eight unique ranks,15steps, matched native configuration |8/8 commands | PASS |
+| Cloud/source/terminal | All published hashes match; actual terminal/container/image/NFS/creator/source |4/4 cloud identities;Succeeded/container0/restart0/19source hashes | PASS |
+
+Native work SHA256 `9e68dc4871b14260b0d0c6d6f52cbd555dca2553b2e24ae583c0e4fde3714c64` matches every qualifier. Only this19-source reader is released. Full qualification and commands remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/`; large119640-comparison report is referenced by hash and is not duplicated locally. Current TP2fake state and timing remain pending; windows1/2 continue CPU parallel qualification. A supported fixed scalar tree is arithmetic evidence, not identification of physical NCCL.

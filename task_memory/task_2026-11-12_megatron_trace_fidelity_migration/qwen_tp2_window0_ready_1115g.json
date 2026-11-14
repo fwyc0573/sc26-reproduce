@@ -1,0 +1,99 @@
+{
+  "scope": "CPU input qualification and fake command preparation for one complete nativeTP2/PP2/EP2 window; no GPU state or timing acceptance.",
+  "python": "3.9.18 | packaged by conda-forge | (main, Dec 23 2023, 16:33:10) \n[GCC 12.3.0]",
+  "gpu": 0,
+  "started_at": "2026-11-14T16:19:22.719232+00:00",
+  "native_work_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json",
+  "native_work_sha256": "9e68dc4871b14260b0d0c6d6f52cbd555dca2553b2e24ae583c0e4fde3714c64",
+  "commands": [
+    {
+      "name": "pipeline",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/prepare_qwen_pipeline_replay.py",
+        "--native-work-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json",
+        "--cloud-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/pipeline",
+        "--local-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/pipeline_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/pipeline.log"
+    },
+    {
+      "name": "parallel",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_qwen_parallel_inputs.py",
+        "--native-work-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/parallel_ready.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/parallel.log"
+    },
+    {
+      "name": "optimizer",
+      "command": [
+        "/opt/conda/envs/megatron_env/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/qualify_qwen_optimizer_inputs.py",
+        "--native-work-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json",
+        "--output",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/optimizer_ready.json",
+        "--threads",
+        "8"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/optimizer.log"
+    }
+  ],
+  "execution_completed": true,
+  "passed": true,
+  "finished_at": "2026-11-14T17:00:20.081903+00:00",
+  "pipeline_tensors": 960,
+  "parallel_collectives": 119640,
+  "operation_counts": {
+    "all_reduce": 2520,
+    "all_gather": 41760,
+    "reduce_scatter": 29280,
+    "all_to_all": 46080
+  },
+  "optimizer_payloads": 480,
+  "fake_invocation": [
+    "/opt/conda/envs/megatron_env/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/run_qwen_expert_receive_probe.py",
+    "--native-command-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_b_commands_1113.json",
+    "--native-work-report",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/native_work.json",
+    "--native-pipeline-ready",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/pipeline_ready.json",
+    "--native-parallel-ready",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/parallel_ready.json",
+    "--native-optimizer-ready",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/optimizer_ready.json",
+    "--native-expert-audit-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/capture/tensor_parallel/audit",
+    "--native-reduction-input-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_native_formal_inputs_1114ew/tensor_parallel/repetition0/collectives/tensor_parallel",
+    "--cloud-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_fake_1115h",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_tp2_window0_fake_1115h.json"
+  ],
+  "prepared_commands": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/fake_commands.json",
+  "ready_reports_sha256": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/pipeline_ready.json": "7b8c428e6f6345ae698471e42bf1d7cb6569fc2ed83798455ad7b1c30806e475",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/parallel_ready.json": "029cd60a1eb54c6231cda32dcd70068d6be488fe1a0298fb9651f44c0b600752",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/optimizer_ready.json": "dbe788b627ec61c7c244f226d3614af1cbb7985419fe4e5684a677b09d7e598c",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_tp2_window0_ready_1115g/fake_commands.json": "382553f0531f18b6a5957760f2691e8741eded32dd48513b3d1906eb0ab0746b"
+  },
+  "pending": "Current15-step fake work/state requires GPU execution after native8GPU release; no formal/default timing or overlap acceptance."
+}
