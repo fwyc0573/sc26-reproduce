@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified four target Qwen H800 constructors and source release; began in-place rank2 same-CMD diagnosis. |
 | 2026-11-15 | Verified actual group/ordinal CPU correction, native fake backend API prerequisite and refreshed qualification preflight; GPU consumers remain running. |
 | 2026-11-15 | Verified failed checkpoint deletion and submitted corrected native operand successor. |
 | 2026-11-15 | Native coalesced completion adapter passes12CPUoutputs/sends; retained actual target runtime and communication lessons in the skill draft. |
@@ -5638,3 +5639,14 @@ P5b targetMoE CPUgreen1115gs: owner98861exit0consumed; actualnativeforward/route
 
 
 P5b targetMoE CPUfinal1115gt: owner18359exit0consumed;4snapshots/actualnativeforward+route+topk, alloriginalinput/routing/expert/outputvalues+5gradientsets/record exact, outputs/inputgrads/parametergrads matchunobserved, normal+exceptionhooksremovedanderrorpropagates. Independent4sourcehashes unchanged. NoCUDA/auxloss/remote/nativeQwen/fake/state/timingclaim. Stopextendingpassedobserverprobe. CompleteQwenNativeWorkAudit integrationwaitsforfrozenDenseTP1/PP2/EP1guard/source release; GPU-specificQwenconstructorscanqualifyindependentlyon1H800within8ceiling.
+
+
+P5b Qwen constructor1115gu: CPUAST3sources/SDKdryrunowner53439exit0 consumed. FirstindependentquantityassertionincorrectlycomparedSDKstring"1"/"8"withintegers; successor shellcommandstillsubmittedexp-1115-054826-966378owner11889beforecorrectedpreflightrecord. Payloadunchangedandnowindependentlyverified1H800/8CPU/32000Mi/single-replica/codesign/2singletonNotInnodeexclusions. Actuallauncherbeforecreatingworker independentlycheckscomplete16configs/10320datasets/nativehashes,bothliveGPUjobs+2188hashesandaggregate6<=8. Keepowner11889alive; verifyactualbusiness/container/creator/NFS/sourcebeforeclaimingconstructors. CPUpreparationhappenedbeforeGPU; no8GPUallocationorGPUassetwait. Recordexecution-orderdefecthonestlyandkeepprepare/verification/dependentmutationsinseparatetoolcalls.
+
+
+Authorizedlocalcleanup1115gw: remove5obsolete/untrackedinterimstatussnapshots/20766bytes. Everyreferencedreaderhasretainedterminal/owner/sourceevidence, andlivefrozen/recovery-scriptreferencesexcluded. All2192uniquecurrentfrozenhashesbefore/afterverified; requiredinputs/runtime/source/red/latestgreenevidence preserved, noGPUstop/clouddeletion. Hostfree226GiBisobservedavailability,notamountreclaimedbythis20KBcleanup. Currentconstructors11889Pending/native26016+Dense4294Running; aggregatecommitted6<=8.
+
+
+P5b target Qwen constructor completion1115ha, November15,2026: owner11889 exits0 and is consumed. Job exp-1115-054826-966378 independently Succeeded/container0/restart0/creator/image/localNFS; all1659 source hashes match. Authenticated canonical constructors/business contents match local report and retain cloud SHA256. Both original cases first/last native stages pass all26 config fields, six layers/six native AlltoAll CUDA streams perstage, TopKRouter/TEGroupedMLP,16 local experts/topk4 and all CUDA BF16 finite parameters. Native BF16 NaNcheck=True restored from fake=False; preserve actual matched values. Only this finished reader is released; owners26016/4294 remain alive,5H800 total. This closes constructor prerequisite only; no arithmetic/nativeQwen/strictfake/state/timing acceptance. Do not repeat completed constructors. Exact command/env/results/limits in test_report_2026-11-15_target_qwen_constructors.md.
+
+P3 before Dense rank2 CPU diagnosis1115hb: actual complete rank2 controls contain12 passing strict runs and six successful exports. Analyze three on_nvtx SQLite directly in cloud and match thirty native samples from native_event_activity_1114ez.json; preserve raw coarse elapsed, same-CMD active compute, phase totals and replay scope. Prediction: every activity class and CMD attribution qualifies; numerical residuals remain reported regardless of whether they meet5%. Add a completed-rank report rather than weakening the full-matrix validator. All large traces stay cloud; a zero-GPU worker is prepared with eightCPU/32GB and source/SDK checks preceding submission.

@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "scope": "CPU AST and actual StepMind SDK payload validation; no GPU constructor/runtime/arithmetic/state/timing result.",
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "nvidia.com/gpu": "1",
+      "memory": "32000Mi"
+    },
+    "requests": {
+      "cpu": "8",
+      "nvidia.com/gpu": "1",
+      "memory": "32000Mi"
+    }
+  },
+  "replicas": 1,
+  "node_affinity": {
+    "requiredDuringSchedulingIgnoredDuringExecution": {
+      "nodeSelectorTerms": [
+        {
+          "matchFields": [
+            {
+              "key": "metadata.name",
+              "operator": "NotIn",
+              "values": [
+                "gpu-h800-0017.host.platform.shaipower.com"
+              ]
+            },
+            {
+              "key": "metadata.name",
+              "operator": "NotIn",
+              "values": [
+                "gpu-h800-0195.host.platform.shaipower.com"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-qwen-constructors-launch-1115gu.py": "ce1d2d38535513d3f3c6f7a7b988a8e9c4c3acdd02ac320b8496c2346b4359b6",
+    "/data/ycfeng/tmp/megatron-target-qwen-constructors-worker-1115gu.py": "574edb631ca53687be9252d7f4ea2b05127fcb6e7f4261145bb3e90930e443ba",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/tests/integration/megatron_fidelity/probe_target_qwen_constructors.py": "e72862186bcd1b87953b68e61db4ec461c0c08313aefe2ebec1e365f3a108fa1"
+  },
+  "cpu_configuration_evidence": "target_qwen_configs_verified_1115gl.json",
+  "cpu_dataset_evidence": "target_qwen_datasets_cpu_1115gq.json",
+  "maximum_task_gpus_after_submission": 6,
+  "original_verifier_failure": "SDK GPU/CPU quantities serialize as strings; first verification incorrectly compared them to integers. Resource payload remained one GPU/eight CPU. The following separate shell command submitted the job before corrected verification was recorded; launcher separately verified CPU readiness and live task commitment."
+}

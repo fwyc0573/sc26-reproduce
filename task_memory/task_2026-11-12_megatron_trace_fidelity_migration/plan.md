@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Target Qwen four native H800 constructors independently pass; completed rank2 same-CMD diagnosis runs on CPU. |
 | 2026-11-15 | Target native initializer/pipeline replay passes CPU qualification; full actual native/reduction/fake-state remains pending while both GPU consumers run. |
 | 2026-11-15 | Corrected native operand successor is submitted; failed four-checkpoint cleanup and source release are independently verified. |
 | 2026-11-15 | Complete native audit CPU entry passes; consolidate P5b status and prepare the unique four-H800 original-operand capture. |
@@ -95,7 +96,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | in-progress | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | completed | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
-| P5b: Migrate integration | in-progress | Native runtime/Dense60rank-steps/480coarse records and complete CPU work/state audit pass. Native initializer/pipeline replay CPU prerequisite passes. Actual target original operands, strict fake/state and communication attribution remain required before migrated timing acceptance. |
+| P5b: Migrate integration | in-progress | Native runtime/Dense60rank-steps/480coarse records and complete CPU work/state audit pass. Native initializer/pipeline replay CPU prerequisite passes. All four target Qwen first/last H800 constructors pass independently. Actual target original operands, strict fake/state and communication attribution remain required before migrated timing acceptance. |
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |

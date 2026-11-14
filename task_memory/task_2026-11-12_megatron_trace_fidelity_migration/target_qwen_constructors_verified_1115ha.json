@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-11-14T21:59:03.268965+00:00",
+  "passed": true,
+  "job": "exp-1115-054826-966378",
+  "owner_session": 11889,
+  "owner_exit_code": 0,
+  "physical_gpu": "GPU 0: NVIDIA H800 (UUID: GPU-8ac61165-85ce-cf46-965e-301fb007ee42)\n",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "native_fields_per_stage": 26,
+  "verified_stages": 4,
+  "frozen_source_hashes_verified": 1659,
+  "canonical_cloud_business_sha256": "b07af60d751495589ad8391907e2e127a30e53376dea493391571d9ca33d3c5a",
+  "canonical_cloud_constructor_sha256": "d8aa6753e2c76d3948fb897e258ea0916966c86cb3c5f688903de83f01a4a066",
+  "independent_platform_evidence": "current_readers_1115ha.json",
+  "scope": "Actual native GPU constructors only; training, arithmetic, state and timing remain pending."
+}

@@ -4,53 +4,53 @@ Modification History
 
 | Date | Change |
 | --- | --- |
-| 2026-11-15 | Qwen CPU configs/datasets/MoE observer pass; prepare one-H800 constructor work and keep complete native input qualification next. |
+| 2026-11-15 | 四个Qwen真实H800构造通过；按完成条件停止扩展CPU/构造probe，推进已完整rank2的云端RCA。 |
 
 **汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 baseline/worktree | PASS | 隔离 branch/source 已记录。 |
-| P2 decisions | PASS | 固定 target、B先A后、8H800、数值标准和清理授权保持。 |
-| P3 old measurement/RCA | TODO | Dense4294运行；历史forward/default失败保留。 |
-| P4 justified corrections | TODO | 旧Qwen720 exact fake rank-steps完成；formal未通过。 |
+| P1 baseline/worktree | PASS | 隔离branch/source已记录。 |
+| P2 decisions | PASS | 固定target、B先A后、8H800、5%/10%及清理授权保持。 |
+| P3 old measurement/RCA | TODO | Dense原始残差保留；已完整rank2的30次同CMD分析提交0GPU作业。 |
+| P4 justified corrections | TODO | 旧Qwen720 exact state-steps通过；formal timing仍未通过。 |
 | P5a target mapping | PASS | 原生API/runtime映射完成。 |
-| P5b target port | TODO | native training60rank-steps及CPU初始化/pipeline能力完成；当前native operands运行；QwenCPU全部16rank配置独立通过；实际dataset10,320samples已通过；MoE observer CPU4snapshots通过；完整GPU audit集成与构造待完成。 |
+| P5b target port | TODO | CPU配置/dataset/MoE observer及四个真实H800构造通过；native完整operand publication、strict fake/state待完成。 |
 | P6B validation | TODO | migrated compute/default/overlap/fullfake待验证。 |
-| P6A full-model accuracy | TODO | B之后确定资源和实际精度。 |
-| P7 skills/archive | TODO | 最终skills/archive/branch整合待完成。 |
+| P6A full-model accuracy | TODO | B后确定资源及精度。 |
+| P7 skills/archive | TODO | 最终经验skills/archive/branch整合待完成。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 5e40da4至1115gr/gs/gt｜**当前前沿：** Dense同CMD RCA ‖ target Dense完整native publication ‖ target QwenCPU配置。
+**检测窗口：** b9eb6da至1115ha/hb｜**当前前沿：** Dense同CMD RCA ‖ target Dense完整native publication ‖ target Qwen集成准备。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 新Qwen配置准备服务实际两种8rank拓扑，16个配置全部通过后停止扩展；已通过DenseCPU probe不再重跑。 |
-| D2 细节反复重试 | CLEAR | gh预先预测nativeCUDAcap查询，gi验证首个case后暴露入口不同，gj验证入口修正后暴露TP专用major查询；各次明确假设并缩小原因。 |
-| D3 支线问题修补 | CLEAR | 两种Qwen原生配置是P5b必需；无无关kernel/环境修补。 |
-| D4 可并行任务停滞 | CLEAR | Dense/native两GPU消费者继续，QwenCPU准备独立推进；总5≤8，frozen文件不编辑。 |
-| D5 超范围镀金 | CLEAR | 保留实际原生参数，只移除旧observer参数；没有新模型、schema、fusion关闭或缩放。 |
-| D6 分析空转 | CLEAR | 全部16配置/26fields独立通过并准备提交；原CPU probe到此结束。 |
-| D7 路线违背 | CLEAR | B先A后、固定target、严格相等、coarse语义和先CPU后GPU保持。 |
+| D1 工具打磨 | CLEAR | 既有CPU和旧Qwen state资格不重跑；新rank分析是消费已完整SQLite的必要步骤。 |
+| D2 细节反复重试 | CLEAR | 本窗口无重复fix；保留前序失败和声明范围。 |
+| D3 支线问题修补 | CLEAR | Qwen构造关闭P5b硬件前置条件；清理为用户明确要求。 |
+| D4 可并行任务停滞 | CLEAR | 两DenseGPU消费者继续；rank2 CPU分析已提交，Qwen构造独立完成，总5H800≤8。 |
+| D5 超范围镀金 | CLEAR | 无新增模型/schema/fusion关闭/任意缩放；保留coarse ops。 |
+| D6 分析空转 | CLEAR | 四stage构造独立通过并释放1659-source reader；30次rank2实测分析进入执行。 |
+| D7 路线违背 | CLEAR | 先CPU准备后GPU、严格相等、固定target、B先A后保持；前序SDK verifier顺序缺陷已记录且本次准备/验证/提交分开。 |
 
-**文档检查：** S1–S6均未发现明显缺陷。GPU真实硬件资格仍为独立条件；CPU硬件fixture仅用于读取配置，不能授予GPU/算术/路由资格。
+**文档检查：** S1–S6均未发现明显缺陷；本次更新实际前沿状态，不改scope/验收。
 **归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/plan合理，无需改变scope或标准。
+**分支：** A：spec/plan合理，无需改动。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 提交原生dataset资格；提交MoE模块边界观察和精确CPU验证；准备1H800原生Qwen构造 → 完成标志：实际两种拓扑首/末stage通过native构造，保留普通routing/TE选择，验证GPU/终态/源文件身份。
-2. 并行：Dense完整same-CMD RCA ‖ native operand publication消费 ‖ Qwen实际构造依赖检查；等待完整native输入通过CPUqualification并释放reader后推进Dense strict fake。
-3. P6B formal/default/overlap/fullfake → P6A资源/精度 → P7 skill/archive/branch整合。
+1. 消费rank2 CPU同CMD报告 → 完成标志：三轮30次GPU归属完整，raw elapsed与active数值/绝对及相对差异明确，完整矩阵不被partial报告替代。
+2. 并行：等待并消费完整target Dense native publication → 完成标志：60rank-steps、业务/终态/owner/source独立确认；随后运行已准备CPU原始operand qualification。
+3. 原始输入资格通过且reader释放后，连接target strict fake/reduction replay；Qwen完整native audit集成 → P6B formal/default/overlap/fullfake → P6A → P7。
 
 ## 4. 最值得关注的 3 点
 
-1. Qwen16rank CPU配置及26fields/rank独立通过；普通路由GPU算术/native训练仍未通过。
-2. Native audit日志6/15iterations及24个completed collective manifests是局部进度，完整60rank-steps/business尚未发布。
-3. 清理19个本机重复文件约0.93MiB；原82.46GB回收属于云端。必要420MB初始化/runtime/source保留。
+1. Qwen四stage真实H800构造通过；GPU算术/native训练/state/timing仍未通过，不能扩大PASS范围。
+2. Target Dense业务尚未发布，五H800继续工作；需要完整输入后才能运行已准备CPUqualification。
+3. Rank2分析直接读取云端SQLite，只保留本机摘要；清理不能触碰仍在读取的source/输入和原失败证据。
