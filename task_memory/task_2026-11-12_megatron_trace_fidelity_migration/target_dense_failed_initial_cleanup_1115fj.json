@@ -1,0 +1,36 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "scope": "Delete four unused initial checkpoints from the verified failed audit; preserve original logs/business/rank audits and all current source/runtime/native inputs.",
+  "failed_job": "exp-1115-042633-979821",
+  "removed": [
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/samples/audit/initial/rank0.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1794688156323340529
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/samples/audit/initial/rank1.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1794688154936362392
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/samples/audit/initial/rank2.pt",
+      "bytes": 20590977109,
+      "mtime_ns": 1794688154977203144
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/samples/audit/initial/rank3.pt",
+      "bytes": 20590977109,
+      "mtime_ns": 1794688154190508668
+    }
+  ],
+  "removed_bytes": 82464472072,
+  "failed_step_count": 0,
+  "preserved_evidence": [
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/business.json",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/native.log",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/samples/audit"
+  ],
+  "source_release_evidence": "current_readers_1115fe.json"
+}

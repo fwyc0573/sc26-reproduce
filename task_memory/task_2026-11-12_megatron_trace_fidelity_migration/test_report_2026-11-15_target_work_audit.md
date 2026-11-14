@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-15 | Verified failed checkpoint deletion and submitted corrected native operand successor. |
 | 2026-11-15 | Record target native work/state audit CPU qualification, preserved failures, four-H800 preparation and cleanup. |
 
 # Target Native Work and State Audit
@@ -51,3 +52,10 @@ bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/m
 Owner90559exit1 reproduces red; owner67898exit0 verifies green. Python3.12.13/Torch2.11.0+cu130/target685fb8b remain unchanged. `target_work_audit_chained_{red_1115fg,green_1115fh}.json` record the actual results. Successor1115fk SDK/AST passes4H800/32CPU/256000Mi/single-replica/codesign and excludes liveDense0195; no new GPU qualification is inferred.
 
 `qualify_target_dense_operands.py` will compare initial model/optimizer/RNG/scheduler, pipeline receiver versus original peer sender, and input-only two-member reduction outputs. Native large sends/output hashes use mmap and configurable chunks, preserving normalized signed-zero identity without retaining a complete reconstructed buffer. Eighteen CPU checks match the existing whole-tensor fingerprint over FP32/FP16/BF16, SUM/MAX and chunk boundaries (`target_dense_operand_streaming_cpu_1115fd.json`, owner53635exit0). This is PASS for streaming primitives only. Full native publication validation has not run.
+
+
+### Failed native checkpoint cleanup and corrected successor1115fj/fk/fl/fm
+
+Cleanup launcher `/data/ycfeng/tmp/megatron-target-dense-failed-initial-cleanup-launch-1115fj.py` returned0 (owner57857). Independent command `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-current-readers-1115fl.py` returned0 (owner13204), confirming cleanup Succeeded/container0/restart0, personal creator, company image, localNFS and2unchanged sources. Authenticated bounded SSH cloud read confirmed the exact cleanup manifest and empty failed `samples/audit/initial`. Expected: four unused checkpoint files absent, original log/business/audit evidence retained. Actual:4files/82464472072bytes removed; PASS. The cleanup receipt now records owner0 and source release. Local disk remains217GiB available; cloud reclaimed bytes are not local disk savings.
+
+Corrected submission command: `bash /data/ycfeng/tmp/megatron-task-personal-python-1114eu.sh /data/ycfeng/tmp/megatron-target-dense-operands-launch-1115fk.py`. Personal SDK launcher runsPython3.10; actual worker selects `/data/ycfeng/envs/megatron-core020-cu130/bin/python` (Python3.12.13/Torch2.11.0+cu130). Job exp-1115-043859-085707 uses4H800/32CPU/256000Mi,one replica,codesign,company image,localNFS and personal cloudvolume. First inspection isStarting onnode0017,1822sources unchanged, with the live1H800 Dense node0195 excluded. Launch owner26016 remains alive. Native operand/state result, complete CPU qualifier and matched fake remain PENDING; no compute/default/overlap timing acceptance inferred.

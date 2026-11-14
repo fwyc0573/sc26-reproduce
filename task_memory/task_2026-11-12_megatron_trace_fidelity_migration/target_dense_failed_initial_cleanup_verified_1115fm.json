@@ -1,0 +1,22 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "observed_at": "2026-11-14T20:41:24.931896+00:00",
+  "job": "exp-1115-043542-511103",
+  "terminal": "Succeeded",
+  "owner_exit_code": 0,
+  "source_hash_count": 2,
+  "source_hashes_unchanged": true,
+  "api_evidence": "current_readers_1115fl.json",
+  "business_evidence": "target_dense_failed_initial_cleanup_1115fj.json",
+  "cloud_read": "ssh shai-ycfeng; authenticated i-fengyicheng; bounded read of /mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115ez/initial_checkpoint_cleanup.json and empty samples/audit/initial",
+  "removed_bytes": 82464472072,
+  "failed_initial_checkpoint_files_remaining": 0,
+  "preserved": [
+    "business.json",
+    "native.log",
+    "partial rank audits"
+  ],
+  "local_available_gib": 217,
+  "scope": "Task-owned unused failed checkpoints only; required native capture inputs/runtime/source retained."
+}

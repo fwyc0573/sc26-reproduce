@@ -4,7 +4,7 @@ Modification History
 
 | Date | Change |
 | --- | --- |
-| 2026-11-15 | Actual root-chain audit failure is diagnosed/reproduced/corrected onCPU; prepare only the corrected native operand successor. |
+| 2026-11-15 | Corrected native operand successor is submitted; independent cleanup/source release is complete; consume actual GPU work before CPU qualification. |
 
 **汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6
 
@@ -23,19 +23,19 @@ Modification History
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 419c43f至1115fh/fk｜**当前前沿：** Dense同CMD RCA ‖ target完整native operands。
+**检测窗口：** 3d808a4至1115fl/fm｜**当前前沿：** Dense同CMD RCA ‖ target完整native operands。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 原始输入qualification和chain修正均直接解除P5b实际operand阻塞；通过后准备唯一GPU successor。 |
+| D1 工具打磨 | CLEAR | 实际原始输入审计已提交，四个unused失败checkpoint已清理；CPU qualifier仅核对下一步实际输入。 |
 | D2 细节反复重试 | CLEAR | actual nativeChain失败有同类CPUred和明确child归属修正，CPUgreen已闭环；未反复替换环境/参数。 |
 | D3 支线问题修补 | CLEAR | 原生optimizer root/child归属决定audit能否覆盖真实step，不是无关修补。 |
 | D4 可并行任务停滞 | CLEAR | Dense4294持续capture，targetCPU入口/四卡准备独立推进；总5≤8。 |
 | D5 超范围镀金 | CLEAR | 仅Dense实际路径、现有operand格式和native state接口；没有core schema/随机缩放变化。 |
-| D6 分析空转 | CLEAR | nativeChainCPU入口8step/32pipeline验证通过，已准备实际GPU输入successor。 |
+| D6 分析空转 | CLEAR | GPU successor已提交并核对1822source；清理作业云端删除、container和owner结果闭环。 |
 | D7 路线违背 | CLEAR | B资源、固定target、coarse语义和先CPU后GPU保持。 |
 
-**文档检查：** S5 plan.md旧CPU入口通过状态未覆盖实际nativeChain失败；已更新为CPUchain修正通过和GPU successor前沿。S1–S4/S6无明显缺陷；native原始输入审计是独立资格，formal capture仍依赖P3/P4结果。
+**文档检查：** S5 plan.md当前前沿仍写unsubmitted/pending cleanup；已同步为实际Starting与verified cleanup。S1–S4/S6无明显缺陷；native原始输入审计是独立资格，formal capture仍依赖P3/P4结果。
 **归因：** 无。
 
 ## 3. 纠正建议
@@ -43,12 +43,12 @@ Modification History
 **分支：** B：状态文档过期，先整合再继续。
 
 **文档更新（先执行）：**
-1. plan.md/P5b当前前沿、progress.md及test report：保留实际Failed和root-chainCPUred/green，更新唯一1115fk successor与清理状态（可直接执行，已应用）。
+1. plan.md/P5b当前前沿、progress.md及test report：记录exp-1115-043859-085707/owner26016和cleanup82.46GB已验证（可直接执行，已应用）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 提交native chain修正，再提交唯一1115fk原始输入capture → 完成标志：全部60rank-steps及初始化/RNG/pipeline/collective/state/cloud证据，独立business/source/container确认。
+1. 保持已提交1115fk的owner26016，消费实际原始输入capture，再执行CPU原始输入qualification → 完成标志：全部60rank-steps及初始化/RNG/pipeline/collective/state/cloud证据，独立business/source/container确认。
 2. 并行：Dense完整same-CMD RCA ‖ target remote-operand reconstruction/strict fake-state，保持现有输入与source freeze。
 3. P6B formal/default/overlap/fullfake → P6A资源/精度 → P7最终skill/archive/branch整合。
 
@@ -56,4 +56,4 @@ Modification History
 
 1. CPU audit通过不能代替GPU/NCCL/fake-state或timing验收。
 2. 实际root ChainedOptimizer是先前CPUfixture遗漏；修正后nativeChainCPU8step通过，GPU尚未验证。
-3. 失败82GB initial checkpoint通过0GPU作业清理；保留原始日志/partial audits，actual结果仍需核对。
+3. 82.46GB失败initial checkpoint已删除且独立核对；GPU successor在启动，Dense capture仍运行。

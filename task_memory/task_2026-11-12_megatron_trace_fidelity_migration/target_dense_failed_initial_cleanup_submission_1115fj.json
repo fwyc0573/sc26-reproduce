@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-11-14T20:35:42.509784+00:00",
+  "gpu": 0,
+  "workers": 1,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "scope": "Approved deletion of four unused checkpoints from the independently verified failed task audit.",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-dense-failed-initial-cleanup-worker-1115fj.py": "d50304d986f31e4663e037dc898512cff67ee66fb63c5766194dedf080588001",
+    "/data/ycfeng/tmp/megatron-target-dense-failed-initial-cleanup-launch-1115fj.py": "d3db58d6fab635bab0f2e77c3df15e2ae8977d92e106d32a95ee8bc5610ba7de"
+  },
+  "freeze_released": true,
+  "name": "exp-1115-043542-511103",
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1115-043542-511103-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T20:35:43Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T20:38:21Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T20:38:21Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T20:35:43Z"
+            }
+          ],
+          "hostIP": "10.130.20.142",
+          "podIP": "10.130.20.142",
+          "podIPs": [
+            {
+              "ip": "10.130.20.142"
+            }
+          ],
+          "startTime": "2026-11-14T20:35:43Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T20:38:11Z",
+                  "finishedAt": "2026-11-14T20:38:13Z",
+                  "containerID": "containerd://be2f8191e958e523e316381890649aabf806029df2f2f4845c0a02d5628a8af2"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://be2f8191e958e523e316381890649aabf806029df2f2f4845c0a02d5628a8af2",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "cpu-0113.host.platform.basemind.com",
+          "finishTimestamp": "2026-11-14T20:38:25Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_exit_code": 0,
+  "release_verification": "current_readers_1115fl.json",
+  "cloud_deletion_verified": true
+}
