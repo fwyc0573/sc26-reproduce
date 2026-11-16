@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Recorded continuation; existing optimization, migration, B-before-A, commit and cleanup authorization remain unchanged. |
 | 2026-11-15 | Recorded renewed continuation and task artifact cleanup authorization; prior scope and resource decisions remain. |
 | 2026-11-15 | Recorded explicit approval to stop the exact malformed CPU job and continue task artifact cleanup. |
 | 2026-11-14 | Recorded reminder to clean task-created large local outputs promptly; retained existing input/runtime/evidence boundaries. |
@@ -252,3 +253,12 @@ The user confirms the concrete `malformed_cpu_stop_proposal_1115ak.json`: stop o
 ```
 
 Continue the unfinished measurement fidelity and pinned-version migration task. Carry forward existing authorization for task-created unused build, smoke, cache and redundant outputs; retain required inputs, runtime, source and necessary original failure/measurement evidence. No resource, timing, equality or B-before-A decision changes.
+
+
+## [Original Request] Continuation on November 17, 2026
+
+```text
+continue
+```
+
+Continue the existing task. Preserve prior source target, measurement acceptance, B-before-A order, eight-H800 B resource ceiling, worktree/commit decisions and authorized prompt task-artifact cleanup. No new scope or approval is inferred from task records.

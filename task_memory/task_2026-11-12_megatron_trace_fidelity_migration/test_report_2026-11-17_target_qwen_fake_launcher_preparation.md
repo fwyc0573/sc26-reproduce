@@ -19,3 +19,5 @@ The worker and submitter reuse the successful target Dense lifecycle with the ex
 - Cleanup successful receipt fixture:6files/6442bytes, active1676unique hashesunchanged before/after, requiredinitializer420480320bytes retained. Inventory `target_qwen_receipt_fixture_cleanup_1117af.json`.
 
 No timing predicted/actual/error applies to preparation. Fake state, formalcompute/default/observer/overlap, full-modelB andA/P7 remain incomplete. No GPU job was created by this preparation.
+
+Latest exact personal inspection `target_qwen_operand_live_1117ah.json`, observed2026-11-16T17:28:06.947091Z (November17 01:28HKT), shows bothactualCPUjobsRunning/containerRunning/restart0/correctimage/localNFS and1676/1675unchangedhashes. Logtail expertreachesMoErank7 andTPrank3; this partialtail is not a completecount orPASS. Bothowners remainalive; actualCPUbusiness publication remainspending.
