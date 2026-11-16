@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "scope": "CPU CLI/three operand admission regressions/AST; no native CUDA, full operands, fake state or timing acceptance.",
+  "python": "3.12.13",
+  "torch": "2.11.0+cu130",
+  "tests": {
+    "same_group_different_rank_ordinals": "PASS",
+    "changed_original_input_refused": "PASS",
+    "individual_scalar_matches_without_common_tree_refused": "PASS"
+  },
+  "commands": [
+    "bash /data/ycfeng/tmp/megatron-target-qwen-operands-preflight-1117n.sh",
+    "bash /data/ycfeng/tmp/megatron-target-qwen-operands-cpu-1117o.sh"
+  ],
+  "original_fixture_failure": {
+    "session": 74907,
+    "exit_code": 1,
+    "result": "1 failed, 2 passed",
+    "cause": "Fixture saved through a filename rather than the native recorder stream, so ZIP metadata changed file size before the intended input-content check.",
+    "fixture_directory": "/data/ycfeng/tmp/megatron-target-qwen-operands-cpu-1117n",
+    "production_changed": false
+  },
+  "success": {
+    "session": 79641,
+    "exit_code": 0,
+    "result": "3 passed in 1.99s"
+  },
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "cbdf30ddf37bd39478f02db7e336961da56a845721a6efe761fd7439fe46753d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/submit_target_qwen_operands.py": "a32551734d0ff6bcc625d582021e14d5064cd587245a4b62f7c837c378766d1a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/unit_tests/profiler/test_target_qwen_operands.py": "3639dab2a992b600cea7ca24e8756553d2aa0668579dca5de7ace56a2e05519a"
+  },
+  "native_frozen_hash_count": 1668,
+  "native_frozen_hashes_unchanged": true
+}
