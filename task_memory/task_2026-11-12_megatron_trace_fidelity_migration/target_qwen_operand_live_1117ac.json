@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-11-16T17:22:18.326763+00:00",
+  "jobs": [
+    {
+      "name": "exp-1117-012120-994876",
+      "case": "expert_replicas",
+      "uid": "8b07c734-0d36-4225-8be1-121d56780691",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "limits": {
+        "default": {
+          "cpu": "16",
+          "memory": "64000Mi",
+          "nvidia.com/gpu": "0"
+        }
+      },
+      "containers": [],
+      "source_hash_count": 1676,
+      "source_hashes_unchanged": true
+    },
+    {
+      "name": "exp-1117-012121-014991",
+      "case": "tensor_parallel",
+      "uid": "059a43ef-30de-4345-8313-3514adc8ada4",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "limits": {
+        "default": {
+          "cpu": "16",
+          "memory": "64000Mi",
+          "nvidia.com/gpu": "0"
+        }
+      },
+      "containers": [],
+      "source_hash_count": 1675,
+      "source_hashes_unchanged": true
+    }
+  ],
+  "scope": "Independent CPU submission identity/mount/resources/source inspection; no operand or GPU/state/timing verdict."
+}

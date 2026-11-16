@@ -1,0 +1,56 @@
+{
+  "scope": "Authorized cleanup of only successful receipt regression fixtures. Red fixtures/logs/reports, native inputs, runtime and source retained.",
+  "directory": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z",
+  "inventory": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives0/task/business.json",
+      "kind": "file",
+      "bytes": 179,
+      "sha256": "ca3d62106d184ea61d47debfc99fe98fa6bbe56853c2b438c47190e1c56d1f7e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives0/task/native.json",
+      "kind": "file",
+      "bytes": 127,
+      "sha256": "4ca43d6427590093ba89c7ae31025066f014e050257dba5e3e2b921c6fa23afd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives0/task/submission.json",
+      "kind": "file",
+      "bytes": 2915,
+      "sha256": "2d8b52b3dc7c3f1d031092b41d6022179427e7aa629af2a0598dc10b42b779f1"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives1/task/business.json",
+      "kind": "file",
+      "bytes": 179,
+      "sha256": "ca3d62106d184ea61d47debfc99fe98fa6bbe56853c2b438c47190e1c56d1f7e"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives1/task/native.json",
+      "kind": "file",
+      "bytes": 127,
+      "sha256": "4ca43d6427590093ba89c7ae31025066f014e050257dba5e3e2b921c6fa23afd"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives1/task/submission.json",
+      "kind": "file",
+      "bytes": 2915,
+      "sha256": "5ee0eb445c096cbe7b130ea4da375e645b903137dfc6f6c8c17ed56f4289cc0c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survivescurrent",
+      "kind": "symlink",
+      "target": "/data/ycfeng/tmp/megatron-operand-launch-green-1117z/test_relative_receipt_survives1",
+      "bytes": 84
+    }
+  ],
+  "removed_file_count": 6,
+  "removed_file_bytes": 6442,
+  "frozen_source_count": 1676,
+  "frozen_sources_unchanged_before": true,
+  "removed": true,
+  "frozen_sources_unchanged_after": true,
+  "required_initializer_bytes": 420480320,
+  "local_free_bytes": 290915352576
+}

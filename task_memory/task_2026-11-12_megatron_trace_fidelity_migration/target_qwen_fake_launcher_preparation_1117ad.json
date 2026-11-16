@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "CPU CLI/AST and personal SDK payload preparation only; actual qualification/readiness/fake execution remains pending.",
+  "worker_cli_log": "/data/ycfeng/tmp/megatron-target-qwen-fake-worker-help-1117ad.log",
+  "sdk": {
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "replicas": 1,
+    "command": [
+      "/bin/bash",
+      "-c",
+      "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_qwen_tp_strict_fake_1117ad\nexport TMPDIR=/workspace/tmp/target_qwen_tp_strict_fake_1117ad\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_qwen_tp_strict_fake_1117ad/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_qwen_tp_strict_fake_1117ad/inductor\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/run_target_qwen_fake_work.py --submission-report /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_fake_submission_1117ad.json --cloud-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_1117ad --local-report /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_fake_business_1117ad.json"
+    ],
+    "scope": "SDK preparation only; no qualification check, submission or fake verdict."
+  },
+  "qualification_output_path_from_original_command": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_1117aa/qualification.json",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/run_target_qwen_fake_work.py": "c9ddf42160d89853d7f84762c4ff19911b347fd3cb795abeb457cfdf8efc4310",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/submit_target_qwen_fake_work.py": "60c2d0a4f061eb14464c1efb435dff74bc7ce9db9c5d7f3dc4cf4a3c37b0c0f2"
+  }
+}
