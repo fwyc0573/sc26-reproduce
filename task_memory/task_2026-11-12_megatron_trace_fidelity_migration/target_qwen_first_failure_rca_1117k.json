@@ -1,0 +1,304 @@
+{
+  "observed_at": "2026-11-16T16:34:38.288969+00:00",
+  "job": {
+    "kind": "RJob",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1117-002331-014194",
+      "uid": "a7642625-c559-48e9-9620-4d4eed593595",
+      "creationTimestamp": "2026-11-16T16:23:31Z",
+      "deletionTimestamp": null,
+      "ownerReferences": null
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {
+      "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+    },
+    "stop_spec": {
+      "stopTimestamp": "2026-11-16T16:26:45Z"
+    },
+    "status": {
+      "phase": "Failed",
+      "reason": "RJobFailed",
+      "message": "Tasks with failed status: [default]",
+      "taskStatuses": {
+        "default": {
+          "failed": 1,
+          "taskStage": "stepmind-task-stage-1"
+        }
+      },
+      "finishTime": "2026-11-16T16:26:45Z",
+      "taskStage": "stepmind-task-stage-1"
+    }
+  },
+  "replica": {
+    "kind": "Replica",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1117-002331-014194-cfcd2084",
+      "uid": "68e026f0-2101-4d0d-8564-9fe45d8c2706",
+      "creationTimestamp": "2026-11-16T16:23:33Z",
+      "deletionTimestamp": null,
+      "ownerReferences": [
+        {
+          "apiVersion": "rjob.brainpp.cn/v1alpha1",
+          "kind": "RJob",
+          "name": "exp-1117-002331-014194",
+          "uid": "a7642625-c559-48e9-9620-4d4eed593595",
+          "controller": true,
+          "blockOwnerDeletion": true
+        }
+      ]
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {},
+    "stop_spec": {},
+    "status": {
+      "conditions": [
+        {
+          "type": "Initialized",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-16T16:25:29Z"
+        },
+        {
+          "type": "Ready",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-16T16:26:44Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "ContainersReady",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-16T16:26:44Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "PodScheduled",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-16T16:25:29Z"
+        }
+      ],
+      "hostIP": "10.191.0.30",
+      "podIP": "10.191.0.30",
+      "podIPs": [
+        {
+          "ip": "10.191.0.30"
+        }
+      ],
+      "startTime": "2026-11-16T16:25:29Z",
+      "containerStatuses": [
+        {
+          "name": "default",
+          "state": {
+            "terminated": {
+              "exitCode": 1,
+              "reason": "Error",
+              "message": "user command: exit status 1",
+              "startedAt": "2026-11-16T16:25:35Z",
+              "finishedAt": "2026-11-16T16:26:43Z",
+              "containerID": "containerd://f3c1836b1d9324257e1a944e3f4d22d2bf44a4a81ef7fdd29d180f5da97d8d73"
+            }
+          },
+          "lastState": {},
+          "ready": false,
+          "restartCount": 0,
+          "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+          "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "containerID": "containerd://f3c1836b1d9324257e1a944e3f4d22d2bf44a4a81ef7fdd29d180f5da97d8d73",
+          "started": false
+        }
+      ],
+      "qosClass": "Guaranteed",
+      "phase": "Failed",
+      "nodeName": "gpu-h800-0320.host.platform.shaipower.com",
+      "finishTimestamp": "2026-11-16T16:26:45Z"
+    }
+  },
+  "query_coverage": [
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "count": 0,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.419128+00:00",
+      "finished_at": "2026-11-16T16:28:05.115205+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/existing-deepscan.json",
+      "sha256": "0ac8cf9db82027f12d07324d64ca121daa5fcda34df012d5b25a83d9b3bb06a4"
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "count": null,
+      "pagination_complete": null,
+      "started_at": "2026-11-16T16:28:03.415316+00:00",
+      "finished_at": "2026-11-16T16:28:05.011347+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/incident-logs.json",
+      "sha256": "d2a9bdbcfc2a80d05e40bc098b2fc79225930b0d57e99aab594384adceafd8d6"
+    },
+    {
+      "query": "replica-audit",
+      "ok": true,
+      "count": 1,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.417316+00:00",
+      "finished_at": "2026-11-16T16:28:26.472066+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/replica-audit.json",
+      "sha256": "21b4118a46253fefcf63429e02181fa7c3c5813d1f9468b55b65228837bf1806"
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "count": 1,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.412228+00:00",
+      "finished_at": "2026-11-16T16:28:04.769042+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/replica-historical-events.json",
+      "sha256": "f8c9eace9f00783561b44bb52492840d47003dfbf9279ba7f710df0fbdcccd19"
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "count": 8,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.414651+00:00",
+      "finished_at": "2026-11-16T16:28:03.725669+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/replica-live-events.json",
+      "sha256": "8d8fe9694812f54f2da2c944f1e86ff686a164c43bc500190de46b864f62b04c"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true,
+      "count": 9,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.416260+00:00",
+      "finished_at": "2026-11-16T16:28:26.480522+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/rjob-audit.json",
+      "sha256": "073a39c45b7ac6d61180ae5befeb36ba10345cfaecc7669753e6af1fdc6ce0dc"
+    },
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "count": 2,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.410492+00:00",
+      "finished_at": "2026-11-16T16:28:04.732415+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/rjob-historical-events.json",
+      "sha256": "1fd1eb402519eeeb2e43485a523cd7c152c4591a17819ca4a2a99eff03e3879b"
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "count": 3,
+      "pagination_complete": true,
+      "started_at": "2026-11-16T16:28:03.413462+00:00",
+      "finished_at": "2026-11-16T16:28:03.600083+00:00",
+      "path": "/data/ycfeng/tmp/megatron-qwen-native-rca-1117g/rjob-live-events.json",
+      "sha256": "dc85ae2ebee723247828f790706d873e76cdeb36ba6c11e2d8ca2b06f86fa3bb"
+    }
+  ],
+  "first_error": {
+    "cloud_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117c/expert_replicas.log",
+    "log_sha256": "93498a4a3179b623acfb05deb80b64bfa06a66700076635988f43bf94599d714",
+    "first_rank4_traceback": [
+      "[rank4]: Traceback (most recent call last):",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py\", line 85, in <module>",
+      "[rank4]:     raise SystemExit(main())",
+      "[rank4]:                      ^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py\", line 81, in main",
+      "[rank4]:     return capture_target_native.main()",
+      "[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_native.py\", line 123, in main",
+      "[rank4]:     entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,",
+      "[rank4]:   File \"/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py\", line 2165, in pretrain",
+      "[rank4]:     iteration, num_floating_point_operations_so_far = train(",
+      "[rank4]:                                                       ^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py\", line 5236, in train",
+      "[rank4]:     ) = train_step(",
+      "[rank4]:         ^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_work_audit.py\", line 243, in step",
+      "[rank4]:     result = original_step(*args, **kwargs)",
+      "[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py\", line 43, in train_step",
+      "[rank4]:     result = original_step(*args, **kwargs)",
+      "[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py\", line 3419, in train_step",
+      "[rank4]:     losses_reduced = forward_backward_func(",
+      "[rank4]:                      ^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py\", line 2476, in forward_backward_pipelining_without_interleaving",
+      "[rank4]:     input_tensor_grad = backward_func(",
+      "[rank4]:                         ^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_work_audit.py\", line 165, in backward",
+      "[rank4]:     result = original_backward(*args, **kwargs)",
+      "[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py\", line 35, in backward_step",
+      "[rank4]:     return original_backward(*args, **kwargs)",
+      "[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py\", line 580, in backward_step",
+      "[rank4]:     custom_backward(output_tensor[0], output_tensor_grad[0])",
+      "[rank4]:   File \"/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py\", line 226, in custom_backward",
+      "[rank4]:     Variable._execution_engine.run_backward(",
+      "[rank4]:   File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/autograd/function.py\", line 317, in apply",
+      "[rank4]:     return user_fn(self, *args)",
+      "[rank4]:            ^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 2677, in backward",
+      "[rank4]:     all_args = _backward_prologue_functional(",
+      "[rank4]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py\", line 1940, in _backward_prologue_functional",
+      "[rank4]:     torch._check(",
+      "[rank4]:   File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/__init__.py\", line 1753, in _check",
+      "[rank4]:     _check_with(RuntimeError, cond, message)  # pyrefly: ignore [bad-argument-type]",
+      "[rank4]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "[rank4]:   File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/__init__.py\", line 1735, in _check_with",
+      "[rank4]:     raise error_type(message_evaluated)",
+      "[rank4]: RuntimeError: This compiled backward function is being run with torch.use_deterministic_algorithms(True), but it was previously generated during the forward function while torch.use_deterministic_algorithms(False) was set."
+    ],
+    "log_bytes": 138382,
+    "error_ranks": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "cpu_matrix": {
+    "torch": "2.11.0+cu130",
+    "matrix": [
+      {
+        "forward": false,
+        "backward": true,
+        "passed": false,
+        "error": "This compiled backward function is being run with torch.use_deterministic_algorithms(True), but it was previously generated during the forward function while torch.use_deterministic_algorithms(False) was set."
+      },
+      {
+        "forward": false,
+        "backward": false,
+        "passed": true,
+        "gradient_exact": true,
+        "grad_fn": "CompiledFunctionBackward"
+      },
+      {
+        "forward": true,
+        "backward": true,
+        "passed": true,
+        "gradient_exact": true,
+        "grad_fn": "CompiledFunctionBackward"
+      }
+    ],
+    "caller_restored": true,
+    "scope": "Actual CPU AOTAutograd invariant and exact toy gradients; no native CUDA kernel/state/timing qualification."
+  },
+  "initiating_cause": "AOTAutograd rejects forward-generated nondeterministic graph under deterministic backward execution.",
+  "subsequent_termination": "torchrun terminates remaining ranks after rank4..7 RuntimeError; RJob Failed and launcher cleanup follow.",
+  "external_manual_stop_actor": "UNKNOWN; no initiating manual stop established.",
+  "preemption_or_oom": "No positive preemption/OOM evidence in retained exact-object queries; container Error exit1, native traceback and CPU reproduction establish application failure.",
+  "source_freeze_released": true,
+  "scope": "First actual target Qwen failure and CPU compiler invariant; successor native/state/timing unverified."
+}

@@ -41,6 +41,7 @@ def prepare(configuration_report, cloud_directory, warmup_steps):
         "configuration_report_sha256": hashlib.sha256(Path(configuration_report).read_bytes()).hexdigest(),
         "target_source": configuration["target_source"], "commands": commands,
         "deterministic_backward": configuration["native_deterministic_backward"],
+        "deterministic_graph_scope": "train_step" if configuration["native_deterministic_backward"] else None,
         "scope": "Native target Qwen original operands and initialized work/state; diagnostic copies/waits, no timing acceptance."}
 
 
@@ -86,8 +87,9 @@ def inspect_case(row, deterministic):
                         raise ValueError("Native target Qwen collective order differs")
                     if Path(record["path"]).stat().st_size != record["bytes"]:
                         raise ValueError("Native target Qwen collective payload is incomplete")
-            if parallel["backward_deterministic_modes"] != [deterministic] * row["microbatches"]:
-                raise ValueError("Native target Qwen backward context differs from its reference")
+            if (parallel["backward_deterministic_modes"] != [deterministic] * row["microbatches"]
+                    or parallel["deterministic_graph_scope"] != ("train_step" if deterministic else None)):
+                raise ValueError("Native target Qwen graph determinism differs from its reference")
             pipeline_count = 0
             for microbatch, boundary in enumerate(step["pipeline"]):
                 for prefix, field in (("activation", "input"), ("grad", "output_gradient")):

@@ -35,11 +35,22 @@ def rank_probe(rank, target, directory):
                 raise RuntimeError("Injected native backward failure")
             return value
 
+        compiled = torch.compile(lambda value: (value.sin() * value).sum(), backend="aot_eager", fullgraph=True)
+
         def step(value):
-            assert not torch.are_deterministic_algorithms_enabled()
+            assert torch.are_deterministic_algorithms_enabled()
+            if value == "failure":
+                return schedules.backward_step("failure")
+            operand = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+            reference = operand.detach().clone().requires_grad_()
+            result = compiled(operand)
+            assert "CompiledFunction" in type(result.grad_fn).__name__
+            result.backward()
+            (reference.sin() * reference).sum().backward()
+            assert torch.equal(operand.grad, reference.grad)
             for microbatch in range(2):
                 assert schedules.backward_step(microbatch) == microbatch
-                assert not torch.are_deterministic_algorithms_enabled()
+                assert torch.are_deterministic_algorithms_enabled()
             send = torch.arange(4, dtype=torch.float32).reshape(2, 2) + rank + value
             reduced = send.clone()
             distributed.all_reduce(reduced, group=world)
@@ -74,7 +85,7 @@ def rank_probe(rank, target, directory):
             assert all(getattr(distributed, name) is original for name, original in originals.items())
             try:
                 with capture.observe_target_parallel_inputs(directory / "failed", True):
-                    schedules.backward_step("failure")
+                    training.train_step("failure")
             except RuntimeError as error:
                 assert str(error) == "Injected native backward failure"
             else:
@@ -84,6 +95,22 @@ def rank_probe(rank, target, directory):
             assert all(getattr(mappings, name) is original for name, original in native_aliases.items())
             assert torch.are_deterministic_algorithms_enabled() == before_deterministic
             assert all(getattr(distributed, name) is original for name, original in originals.items())
+        def default_step():
+            assert not torch.are_deterministic_algorithms_enabled()
+            operand = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+            result = compiled(operand)
+            assert "CompiledFunction" in type(result.grad_fn).__name__
+            result.backward()
+            value = torch.tensor([rank], dtype=torch.float32)
+            distributed.all_reduce(value, group=world)
+            assert value.item() == 1
+            return torch.are_deterministic_algorithms_enabled()
+
+        with patch.object(training, "train_step", default_step),                 patch("megatron.training.get_args", return_value=SimpleNamespace(rank=rank)),                 patch.object(parallel_state, "get_tensor_model_parallel_group", return_value=world),                 patch.object(parallel_state, "get_expert_model_parallel_group", return_value=world):
+            with capture.observe_target_parallel_inputs(directory / "default", False):
+                assert training.train_step() is False
+            assert training.train_step is default_step
+            assert not torch.are_deterministic_algorithms_enabled()
     finally:
         distributed.destroy_process_group()
 
@@ -103,11 +130,14 @@ def main():
     for rank in range(2):
         for step in range(2):
             manifest = options.output_directory / "operands" / f"rank{rank}" / f"step{step}" / "collectives.json"
-            assert json.loads(manifest.read_text())["backward_deterministic_modes"] == [True, True]
+            recorded = json.loads(manifest.read_text())
+            assert recorded["backward_deterministic_modes"] == [True, True]
+            assert recorded["deterministic_graph_scope"] == "train_step"
     report = {"passed": True, "execution_completed": True, "python": sys.version, "torch": torch.__version__,
         "ranks": 2, "steps_per_rank": 2, "original_gloo_collectives_exact": 24,
         "actual_native_mapping_boundaries_exact": 8, "native_mapping_cuda_allocation_fixture": "CPU",
-        "normal_and_exception_restoration": True, "deterministic_backward_only": True,
+        "normal_and_exception_restoration": True, "deterministic_graph_scope": "train_step",
+        "actual_compiled_cpu_gradients_exact": 4, "default_compiled_scope_unchanged": True,
         "backward_modes_recorded_exact": 8,
         "scope": "Actual CPU Gloo2 and target training wrapper orchestration; no CUDA/native Qwen/state/timing acceptance.",
         "source_sha256": {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (

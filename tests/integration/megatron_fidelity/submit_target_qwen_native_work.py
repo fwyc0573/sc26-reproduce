@@ -53,7 +53,7 @@ def main():
         prepared = Path(row["prepared"])
         verify_hashes({str(prepared): row["prepared_sha256"]})
         verify_hashes(json.loads(prepared.read_text())["source_sha256"])
-    for name in ("target_qwen_audit_integration_verified_1115ib.json", "target_qwen_parallel_capture_cpu_1115ik.json"):
+    for name in ("target_qwen_audit_integration_verified_1115ib.json", "target_qwen_compiled_parallel_cpu_1117k.json"):
         ready = json.loads((TASK / name).read_text())
         if not ready["passed"]:
             raise ValueError("Qwen audit/parallel CPU integration is incomplete")

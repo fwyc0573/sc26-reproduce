@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-11-16T16:30:05.858806+00:00",
+  "name": "exp-1117-002331-014194",
+  "creator": "i-fengyicheng",
+  "phase": "Failed",
+  "gpu": 8,
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "source_hash_count": 1668,
+  "source_hashes_unchanged": true,
+  "containers": [
+    {
+      "name": "exp-1117-002331-014194-cfcd2084",
+      "node": "gpu-h800-0320.host.platform.shaipower.com",
+      "phase": "Failed",
+      "state": {
+        "terminated": {
+          "exitCode": 1,
+          "reason": "Error",
+          "message": "user command: exit status 1",
+          "startedAt": "2026-11-16T16:25:35Z",
+          "finishedAt": "2026-11-16T16:26:43Z",
+          "containerID": "containerd://f3c1836b1d9324257e1a944e3f4d22d2bf44a4a81ef7fdd29d180f5da97d8d73"
+        }
+      },
+      "image_id": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "restart_count": 0
+    }
+  ],
+  "limits": {
+    "default": {
+      "cpu": "64",
+      "mellanox.com/mlnx_rdma": "1",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8",
+      "rdma/mlnx_shared": "8"
+    }
+  },
+  "scope": "Actual native Qwen submission/platform/source inspection; business/state/timing remains pending."
+}

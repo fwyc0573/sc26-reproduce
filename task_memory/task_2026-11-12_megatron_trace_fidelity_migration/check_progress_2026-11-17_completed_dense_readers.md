@@ -2,7 +2,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-11-17 | Independently verified completed results and historical terminal evidence; corrected current status. |
+| 2026-11-17 | Checked completed Dense results, first Qwen failure RCA and corrected CPU prerequisite; updated current frontier. |
 
 ## 1. 规划完成情况
 
@@ -23,19 +23,19 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** check_progress_2026-11-15_target_communication.md 至1117c｜**当前前沿：** 消费完整Dense结果，释放reader，启动target Qwen native。
+**检测窗口：** 1117c Dense完成checkpoint 至1117l｜**当前前沿：** 修复target Qwen AOT诊断兼容性，完成CPU资格后提交native successor。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 复用已完成analyzer，核验canonical结果后停止；SDK更改只解决已观测Pod回收。 |
-| D2 细节反复重试 | CLEAR | 初次Pod404后读取可用历史状态，未重提旧作业或重复实测。 |
+| D1 工具打磨 | CLEAR | CPU编译图/Gloo检查只补首个native暴露的兼容前提，通过后停止扩展。 |
+| D2 细节反复重试 | CLEAR | 首个CUDA失败由CPU精确复现缩小到AOT标志；J空fixture发布错误只改fixture，K通过，未盲目GPU重试。 |
 | D3 支线问题修补 | CLEAR | reader释放和Qwen资源检查处于P5b所需路径；清理由用户要求。 |
 | D4 可并行任务停滞 | CLEAR | 此前八卡资源冲突已结束，下一步立即启动已准备Qwen。 |
 | D5 超范围镀金 | CLEAR | 无新核心接口、格式、阈值或泛化方案。 |
-| D6 分析空转 | CLEAR | target十五步状态和rank3诊断完成、三个reader释放。 |
+| D6 分析空转 | CLEAR | 首个native失败已完成RCA；CPU编译与Gloo资格通过，进入native successor。 |
 | D7 路线违背 | CLEAR | 保留粗ops/strict equality/native fusion，未用active替代coarse验收。 |
 
-**文档检查：** S5：两分支plan.md仍写Running、strictfake3/15和rank3 8/12，已与完成证据冲突。S1–S4/S6未发现新增缺陷。
+**文档检查：** S5：前一frontier仍写Qwen ready/unsubmitted；需同步首个nativeFAIL和最终CPU K资格。S1–S4/S6未发现新增缺陷。
 **归因：** 无执行偏离；S5为状态未同步。
 
 ## 3. 纠正建议
@@ -44,7 +44,7 @@
 
 **文档更新（先执行）：**
 
-1. 两分支plan.md当前前沿/P5b/dependency：同步rank3和Dense rank0完成、历史终态、source释放以及下一步Qwen（可直接执行，已落实）。
+1. 两分支plan.md当前前沿/P5b/dependency：同步首个Qwen native失败、八卡释放、AOT cause、CPU K通过与succesor前沿（可直接执行，已落实）。
 2. progress.md记录active诊断PASS与raw失败并存，owner tool exit UNKNOWN（可直接执行，已落实）。
 
 **需停止的偏离行为：** 无。
@@ -57,6 +57,6 @@
 
 ## 4. 最值得关注的 3 点
 
-1. rank3 active最大误差1.082%，raw仍有73项失败；不是formal compute PASS。
-2. target Dense rank0十五步255字段exact；其他ranks和timing仍需完成。
-3. 已释放原reader；Qwen资源检查读取RJob状态，避免依赖被回收Pod。
+1. 首个target native因AOT graph条件失败；CPU scope修复通过，CUDA/state仍未通过。
+2. target Dense rank0十五步255字段exact，rank3 active诊断通过；raw/compute/timing验收仍需完成。
+3. 八卡失败allocation已释放；successor只在最终CPU/SDK与源资格通过后提交，保留原错误。

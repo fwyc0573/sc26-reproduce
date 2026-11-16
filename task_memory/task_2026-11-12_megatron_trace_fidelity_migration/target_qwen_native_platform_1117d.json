@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-11-16T16:24:56.256790+00:00",
+  "name": "exp-1117-002331-014194",
+  "creator": "i-fengyicheng",
+  "phase": "Starting",
+  "gpu": 8,
+  "mounts": {
+    "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  },
+  "source_hash_count": 1668,
+  "source_hashes_unchanged": true,
+  "containers": [],
+  "limits": {
+    "default": {
+      "cpu": "64",
+      "mellanox.com/mlnx_rdma": "1",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8",
+      "rdma/mlnx_shared": "8"
+    }
+  },
+  "scope": "Actual native Qwen submission/platform/source inspection; business/state/timing remains pending."
+}

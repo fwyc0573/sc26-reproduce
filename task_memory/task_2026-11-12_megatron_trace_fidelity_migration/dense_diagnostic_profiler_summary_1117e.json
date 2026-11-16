@@ -1,0 +1,470 @@
+[
+  {
+    "rank": 2,
+    "repetition": 0,
+    "modes": {
+      "off": {
+        "wall_ms": 72008.23200773448
+      },
+      "on": {
+        "wall_ms": 64017.316680401564,
+        "total_ms": 217.265,
+        "phases_ms": {
+          "forward": 66.055,
+          "backward": 63.83,
+          "optimizer": 87.29
+        },
+        "operations_ms": {
+          "get_batch": 1.3800000000000001,
+          "forward_step": 63.44499999999999,
+          "loss_func": 1.1750000000000003,
+          "backward_step": 59.045,
+          "dp_allreduce": 4.785,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 87.29
+        }
+      },
+      "nvtx": {
+        "wall_ms": 63761.84727065265
+      },
+      "on_nvtx": {
+        "wall_ms": 71823.2574169524,
+        "total_ms": 360.35,
+        "phases_ms": {
+          "forward": 97.795,
+          "backward": 169.84499999999997,
+          "optimizer": 90.92
+        },
+        "operations_ms": {
+          "get_batch": 1.895,
+          "forward_step": 94.17,
+          "loss_func": 1.7799999999999998,
+          "backward_step": 164.935,
+          "dp_allreduce": 4.91,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 90.92
+        }
+      }
+    },
+    "profiler_coarse_difference": {
+      "total": {
+        "predicted_ms": 360.35,
+        "actual_ms": 217.265,
+        "signed_difference_ms": 143.08500000000004,
+        "absolute_difference_ms": 143.08500000000004,
+        "relative_difference_percent": 65.85736312797738
+      },
+      "forward": {
+        "predicted_ms": 97.795,
+        "actual_ms": 66.055,
+        "signed_difference_ms": 31.739999999999995,
+        "absolute_difference_ms": 31.739999999999995,
+        "relative_difference_percent": 48.05086670199075
+      },
+      "backward": {
+        "predicted_ms": 169.84499999999997,
+        "actual_ms": 63.83,
+        "signed_difference_ms": 106.01499999999997,
+        "absolute_difference_ms": 106.01499999999997,
+        "relative_difference_percent": 166.08961303462317
+      },
+      "optimizer": {
+        "predicted_ms": 90.92,
+        "actual_ms": 87.29,
+        "signed_difference_ms": 3.6299999999999955,
+        "absolute_difference_ms": 3.6299999999999955,
+        "relative_difference_percent": 4.158551953259245
+      }
+    }
+  },
+  {
+    "rank": 2,
+    "repetition": 1,
+    "modes": {
+      "off": {
+        "wall_ms": 64660.036793444306
+      },
+      "on": {
+        "wall_ms": 64722.077544312924,
+        "total_ms": 218.39000000000001,
+        "phases_ms": {
+          "forward": 66.345,
+          "backward": 64.325,
+          "optimizer": 87.41
+        },
+        "operations_ms": {
+          "get_batch": 1.395,
+          "forward_step": 63.76,
+          "loss_func": 1.1800000000000002,
+          "backward_step": 59.53,
+          "dp_allreduce": 4.795,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 87.41
+        }
+      },
+      "nvtx": {
+        "wall_ms": 64227.156643755734
+      },
+      "on_nvtx": {
+        "wall_ms": 64931.163353379816,
+        "total_ms": 355.88,
+        "phases_ms": {
+          "forward": 97.05500000000002,
+          "backward": 167.535,
+          "optimizer": 90.61500000000001
+        },
+        "operations_ms": {
+          "get_batch": 1.915,
+          "forward_step": 93.27000000000001,
+          "loss_func": 1.7599999999999998,
+          "backward_step": 162.63,
+          "dp_allreduce": 4.91,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 90.61500000000001
+        }
+      }
+    },
+    "profiler_coarse_difference": {
+      "total": {
+        "predicted_ms": 355.88,
+        "actual_ms": 218.39000000000001,
+        "signed_difference_ms": 137.48999999999998,
+        "absolute_difference_ms": 137.48999999999998,
+        "relative_difference_percent": 62.956179312239556
+      },
+      "forward": {
+        "predicted_ms": 97.05500000000002,
+        "actual_ms": 66.345,
+        "signed_difference_ms": 30.710000000000022,
+        "absolute_difference_ms": 30.710000000000022,
+        "relative_difference_percent": 46.28834124651446
+      },
+      "backward": {
+        "predicted_ms": 167.535,
+        "actual_ms": 64.325,
+        "signed_difference_ms": 103.21,
+        "absolute_difference_ms": 103.21,
+        "relative_difference_percent": 160.45083560046635
+      },
+      "optimizer": {
+        "predicted_ms": 90.61500000000001,
+        "actual_ms": 87.41,
+        "signed_difference_ms": 3.2050000000000125,
+        "absolute_difference_ms": 3.2050000000000125,
+        "relative_difference_percent": 3.6666285322045673
+      }
+    }
+  },
+  {
+    "rank": 2,
+    "repetition": 2,
+    "modes": {
+      "off": {
+        "wall_ms": 68133.85458197445
+      },
+      "on": {
+        "wall_ms": 64988.50075574592,
+        "total_ms": 216.86999999999998,
+        "phases_ms": {
+          "forward": 65.745,
+          "backward": 63.675,
+          "optimizer": 87.19
+        },
+        "operations_ms": {
+          "get_batch": 1.395,
+          "forward_step": 63.14,
+          "loss_func": 1.2000000000000002,
+          "backward_step": 58.88,
+          "dp_allreduce": 4.79,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 87.19
+        }
+      },
+      "nvtx": {
+        "wall_ms": 64433.160533197224
+      },
+      "on_nvtx": {
+        "wall_ms": 79742.94908670709,
+        "total_ms": 353.18499999999995,
+        "phases_ms": {
+          "forward": 96.55000000000001,
+          "backward": 165.06,
+          "optimizer": 90.68
+        },
+        "operations_ms": {
+          "get_batch": 1.95,
+          "forward_step": 92.84,
+          "loss_func": 1.775,
+          "backward_step": 160.15499999999997,
+          "dp_allreduce": 4.905,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 90.68
+        }
+      }
+    },
+    "profiler_coarse_difference": {
+      "total": {
+        "predicted_ms": 353.18499999999995,
+        "actual_ms": 216.86999999999998,
+        "signed_difference_ms": 136.31499999999997,
+        "absolute_difference_ms": 136.31499999999997,
+        "relative_difference_percent": 62.85562779545349
+      },
+      "forward": {
+        "predicted_ms": 96.55000000000001,
+        "actual_ms": 65.745,
+        "signed_difference_ms": 30.805000000000007,
+        "absolute_difference_ms": 30.805000000000007,
+        "relative_difference_percent": 46.85527416533578
+      },
+      "backward": {
+        "predicted_ms": 165.06,
+        "actual_ms": 63.675,
+        "signed_difference_ms": 101.385,
+        "absolute_difference_ms": 101.385,
+        "relative_difference_percent": 159.2226148409894
+      },
+      "optimizer": {
+        "predicted_ms": 90.68,
+        "actual_ms": 87.19,
+        "signed_difference_ms": 3.490000000000009,
+        "absolute_difference_ms": 3.490000000000009,
+        "relative_difference_percent": 4.00275260924419
+      }
+    }
+  },
+  {
+    "rank": 3,
+    "repetition": 0,
+    "modes": {
+      "off": {
+        "wall_ms": 64206.103653647006
+      },
+      "on": {
+        "wall_ms": 65962.9632490687,
+        "total_ms": 215.89499999999998,
+        "phases_ms": {
+          "forward": 64.88499999999999,
+          "backward": 63.695,
+          "optimizer": 87.30000000000001
+        },
+        "operations_ms": {
+          "get_batch": 1.295,
+          "forward_step": 62.370000000000005,
+          "loss_func": 1.1600000000000001,
+          "backward_step": 58.900000000000006,
+          "dp_allreduce": 4.79,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 87.30000000000001
+        }
+      },
+      "nvtx": {
+        "wall_ms": 66164.53272849321
+      },
+      "on_nvtx": {
+        "wall_ms": 66112.67540697008,
+        "total_ms": 347.745,
+        "phases_ms": {
+          "forward": 95.005,
+          "backward": 160.44,
+          "optimizer": 90.705
+        },
+        "operations_ms": {
+          "get_batch": 1.8150000000000002,
+          "forward_step": 91.63499999999999,
+          "loss_func": 1.685,
+          "backward_step": 155.51999999999998,
+          "dp_allreduce": 4.91,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 90.705
+        }
+      }
+    },
+    "profiler_coarse_difference": {
+      "total": {
+        "predicted_ms": 347.745,
+        "actual_ms": 215.89499999999998,
+        "signed_difference_ms": 131.85000000000002,
+        "absolute_difference_ms": 131.85000000000002,
+        "relative_difference_percent": 61.07135413048012
+      },
+      "forward": {
+        "predicted_ms": 95.005,
+        "actual_ms": 64.88499999999999,
+        "signed_difference_ms": 30.120000000000005,
+        "absolute_difference_ms": 30.120000000000005,
+        "relative_difference_percent": 46.42059027510212
+      },
+      "backward": {
+        "predicted_ms": 160.44,
+        "actual_ms": 63.695,
+        "signed_difference_ms": 96.745,
+        "absolute_difference_ms": 96.745,
+        "relative_difference_percent": 151.8879032891122
+      },
+      "optimizer": {
+        "predicted_ms": 90.705,
+        "actual_ms": 87.30000000000001,
+        "signed_difference_ms": 3.404999999999987,
+        "absolute_difference_ms": 3.404999999999987,
+        "relative_difference_percent": 3.9003436426116687
+      }
+    }
+  },
+  {
+    "rank": 3,
+    "repetition": 1,
+    "modes": {
+      "off": {
+        "wall_ms": 66985.00703414902
+      },
+      "on": {
+        "wall_ms": 67037.89887065068,
+        "total_ms": 217.235,
+        "phases_ms": {
+          "forward": 66.145,
+          "backward": 63.504999999999995,
+          "optimizer": 87.195
+        },
+        "operations_ms": {
+          "get_batch": 1.28,
+          "forward_step": 63.724999999999994,
+          "loss_func": 1.1600000000000001,
+          "backward_step": 58.695,
+          "dp_allreduce": 4.795,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 87.195
+        }
+      },
+      "nvtx": {
+        "wall_ms": 66441.03714544326
+      },
+      "on_nvtx": {
+        "wall_ms": 65161.94317303598,
+        "total_ms": 351.445,
+        "phases_ms": {
+          "forward": 95.935,
+          "backward": 164.52,
+          "optimizer": 90.515
+        },
+        "operations_ms": {
+          "get_batch": 1.82,
+          "forward_step": 92.345,
+          "loss_func": 1.71,
+          "backward_step": 159.61,
+          "dp_allreduce": 4.91,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 90.515
+        }
+      }
+    },
+    "profiler_coarse_difference": {
+      "total": {
+        "predicted_ms": 351.445,
+        "actual_ms": 217.235,
+        "signed_difference_ms": 134.20999999999998,
+        "absolute_difference_ms": 134.20999999999998,
+        "relative_difference_percent": 61.781020553778156
+      },
+      "forward": {
+        "predicted_ms": 95.935,
+        "actual_ms": 66.145,
+        "signed_difference_ms": 29.790000000000006,
+        "absolute_difference_ms": 29.790000000000006,
+        "relative_difference_percent": 45.03741779423994
+      },
+      "backward": {
+        "predicted_ms": 164.52,
+        "actual_ms": 63.504999999999995,
+        "signed_difference_ms": 101.01500000000001,
+        "absolute_difference_ms": 101.01500000000001,
+        "relative_difference_percent": 159.06621525864108
+      },
+      "optimizer": {
+        "predicted_ms": 90.515,
+        "actual_ms": 87.195,
+        "signed_difference_ms": 3.3200000000000074,
+        "absolute_difference_ms": 3.3200000000000074,
+        "relative_difference_percent": 3.8075577728080825
+      }
+    }
+  },
+  {
+    "rank": 3,
+    "repetition": 2,
+    "modes": {
+      "off": {
+        "wall_ms": 65950.77047124505
+      },
+      "on": {
+        "wall_ms": 66061.0754257068,
+        "total_ms": 216.97000000000003,
+        "phases_ms": {
+          "forward": 65.105,
+          "backward": 64.30000000000001,
+          "optimizer": 87.17
+        },
+        "operations_ms": {
+          "get_batch": 1.375,
+          "forward_step": 62.575,
+          "loss_func": 1.1600000000000001,
+          "backward_step": 59.505,
+          "dp_allreduce": 4.79,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 87.17
+        }
+      },
+      "nvtx": {
+        "wall_ms": 65586.12562995404
+      },
+      "on_nvtx": {
+        "wall_ms": 65883.87268036604,
+        "total_ms": 358.185,
+        "phases_ms": {
+          "forward": 97.435,
+          "backward": 167.35,
+          "optimizer": 90.85
+        },
+        "operations_ms": {
+          "get_batch": 1.8299999999999998,
+          "forward_step": 93.845,
+          "loss_func": 1.7499999999999998,
+          "backward_step": 162.435,
+          "dp_allreduce": 4.92,
+          "ep_allreduce": 0.0,
+          "optimizer_step": 90.85
+        }
+      }
+    },
+    "profiler_coarse_difference": {
+      "total": {
+        "predicted_ms": 358.185,
+        "actual_ms": 216.97000000000003,
+        "signed_difference_ms": 141.21499999999997,
+        "absolute_difference_ms": 141.21499999999997,
+        "relative_difference_percent": 65.08503479743742
+      },
+      "forward": {
+        "predicted_ms": 97.435,
+        "actual_ms": 65.105,
+        "signed_difference_ms": 32.33,
+        "absolute_difference_ms": 32.33,
+        "relative_difference_percent": 49.658244374472
+      },
+      "backward": {
+        "predicted_ms": 167.35,
+        "actual_ms": 64.30000000000001,
+        "signed_difference_ms": 103.04999999999998,
+        "absolute_difference_ms": 103.04999999999998,
+        "relative_difference_percent": 160.26438569206837
+      },
+      "optimizer": {
+        "predicted_ms": 90.85,
+        "actual_ms": 87.17,
+        "signed_difference_ms": 3.6799999999999926,
+        "absolute_difference_ms": 3.6799999999999926,
+        "relative_difference_percent": 4.221635883905004
+      }
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "torch": "2.11.0+cu130",
+  "matrix": [
+    {
+      "forward": false,
+      "backward": true,
+      "passed": false,
+      "error": "This compiled backward function is being run with torch.use_deterministic_algorithms(True), but it was previously generated during the forward function while torch.use_deterministic_algorithms(False) was set."
+    },
+    {
+      "forward": false,
+      "backward": false,
+      "passed": true,
+      "gradient_exact": true,
+      "grad_fn": "CompiledFunctionBackward"
+    },
+    {
+      "forward": true,
+      "backward": true,
+      "passed": true,
+      "gradient_exact": true,
+      "grad_fn": "CompiledFunctionBackward"
+    }
+  ],
+  "caller_restored": true,
+  "scope": "Actual CPU AOTAutograd invariant and exact toy gradients; no native CUDA kernel/state/timing qualification."
+}

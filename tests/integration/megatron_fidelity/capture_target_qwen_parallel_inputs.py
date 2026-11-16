@@ -30,9 +30,8 @@ def observe_target_parallel_inputs(directory, deterministic_backward_enabled=Fal
 
     @wraps(original_backward)
     def backward_step(*args, **kwargs):
-        with deterministic_backward(deterministic_backward_enabled):
-            backward_modes.append(torch.are_deterministic_algorithms_enabled())
-            return original_backward(*args, **kwargs)
+        backward_modes.append(torch.are_deterministic_algorithms_enabled())
+        return original_backward(*args, **kwargs)
 
     @wraps(original_step)
     def train_step(*args, **kwargs):
@@ -40,10 +39,13 @@ def observe_target_parallel_inputs(directory, deterministic_backward_enabled=Fal
         backward_modes = []
         active = ParallelCollectiveCapture(directory, get_args().rank, ordinal)
         try:
-            result = original_step(*args, **kwargs)
+            # AOTAutograd retains forward determinism in the generated backward graph.
+            with deterministic_backward(deterministic_backward_enabled):
+                result = original_step(*args, **kwargs)
             manifest = active.finish()
             report = json.loads(manifest.read_text())
             report["backward_deterministic_modes"] = backward_modes
+            report["deterministic_graph_scope"] = "train_step" if deterministic_backward_enabled else None
             manifest.write_text(json.dumps(report, indent=2) + "\n")
             print("TARGET_QWEN_NATIVE_PARALLEL_INPUTS", manifest, flush=True)
             ordinal += 1
