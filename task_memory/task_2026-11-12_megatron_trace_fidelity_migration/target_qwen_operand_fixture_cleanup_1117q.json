@@ -1,0 +1,17 @@
+{
+  "initial_attempt": "Regular toy files were deleted; directory cleanup then encountered a pytest current symlink and raised NotADirectoryError.",
+  "initial_removed_file_count": null,
+  "initial_removed_bytes": null,
+  "count_limit": "First attempt did not persist its inventory before deletion; original byte/file totals are UNKNOWN.",
+  "remaining_symlinks": [
+    "/data/ycfeng/tmp/megatron-target-qwen-operands-cpu-1117o/test_same_group_calls_match_decurrent",
+    "/data/ycfeng/tmp/megatron-target-qwen-operands-cpu-1117o/test_changed_original_operand_current",
+    "/data/ycfeng/tmp/megatron-target-qwen-operands-cpu-1117o/test_individual_scalar_matchescurrent"
+  ],
+  "retained_evidence": "target_qwen_operand_cpu_preflight_1117o.json",
+  "first_N_failure_fixture_preserved": true,
+  "native_frozen_source_count": 1668,
+  "native_frozen_hashes_unchanged": true,
+  "cleanup_completed": true,
+  "local_free_bytes": 290924023808
+}

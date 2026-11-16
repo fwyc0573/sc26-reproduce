@@ -1,0 +1,13 @@
+{
+  "scope": "CLI/AST and native-call replay CPU readiness; actual original Qwen operands/CUDA/fake state/timing remain pending.",
+  "passed": true,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_qwen_fake_work.py": "e698777bed04c3eb6d912a0bc936ddabca9733fdf87160422e666093b45f3730"
+  },
+  "parallel_cpu_evidence": "target_qwen_parallel_replay_cpu_1117r.json",
+  "parallel_cpu_sha256": "bfcd45ab929bd6df6d5ee19fbc901767877cb5d59d51431c578f872731175da3",
+  "cli_command": "bash /data/ycfeng/tmp/megatron-target-qwen-fake-cli-1117s.sh",
+  "cli_exit_code": 0,
+  "native_source_hash_count": 1668,
+  "native_source_hashes_unchanged": true
+}

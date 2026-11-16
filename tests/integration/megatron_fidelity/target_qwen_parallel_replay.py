@@ -1,0 +1,113 @@
+"""Replay qualified target TP/EP sends through the native Torch call sites."""
+
+from contextlib import ExitStack, contextmanager
+from functools import wraps
+from unittest.mock import patch
+
+from audit_old_dense_work import deterministic_backward
+from qwen_parallel_replay import ParallelCollectiveReplay
+
+
+@contextmanager
+def replay_target_parallel_inputs(directory, readiness, deterministic):
+    """Preserve native buffers/work handles and reconstruct results from peer sends."""
+    import torch
+    from torch.distributed import distributed_c10d
+    from megatron.core import parallel_state
+    from megatron.core.tensor_parallel import mappings
+    from megatron.training import get_args
+    import megatron.training.training as training
+
+    distributed = torch.distributed
+    names = ("all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "all_to_all_single")
+    originals = {name: getattr(distributed, name) for name in names}
+    active = None
+    ordinal = 0
+    results = []
+    original_step = training.train_step
+
+    def groups():
+        candidates = (parallel_state.get_tensor_model_parallel_group(),
+                      parallel_state.get_expert_model_parallel_group())
+        return tuple(group for group in candidates if distributed.get_world_size(group) == 2)
+
+    def collective(kind, input_, group, execute, write, async_op, **details):
+        if active is None or not any(group is candidate for candidate in groups()):
+            return execute()
+        # The native call may mutate its send buffer. Check the current original
+        # send before delegating, then fill the native receive objects in place.
+        value = active.reconstruct(kind, input_.detach().clone(),
+                                   distributed.get_process_group_ranks(group), **details)
+        result = execute()
+        if async_op:
+            result.wait()
+        with torch.no_grad():
+            write(value)
+        return result
+
+    def write_tensor(output, value):
+        if output.shape != value.shape or output.dtype != value.dtype:
+            raise ValueError("Target fake parallel receive layout differs from native")
+        output.copy_(value)
+
+    @wraps(originals["all_reduce"])
+    def all_reduce(tensor, op=distributed.ReduceOp.SUM, group=None, async_op=False):
+        return collective("all_reduce", tensor, group,
+            lambda: originals["all_reduce"](tensor, op=op, group=group, async_op=async_op),
+            lambda value: write_tensor(tensor, value), async_op, op=str(op).split(".")[-1])
+
+    @wraps(originals["all_gather"])
+    def all_gather(tensor_list, tensor, group=None, async_op=False):
+        def write(value):
+            chunks = value.chunk(len(tensor_list), dim=0)
+            for output, chunk in zip(tensor_list, chunks, strict=True):
+                write_tensor(output, chunk)
+        return collective("all_gather", tensor, group,
+            lambda: originals["all_gather"](tensor_list, tensor, group=group, async_op=async_op), write, async_op)
+
+    @wraps(originals["all_gather_into_tensor"])
+    def all_gather_into_tensor(output_tensor, input_tensor, group=None, async_op=False):
+        return collective("all_gather", input_tensor, group,
+            lambda: originals["all_gather_into_tensor"](output_tensor, input_tensor, group=group, async_op=async_op),
+            lambda value: write_tensor(output_tensor, value), async_op)
+
+    @wraps(originals["reduce_scatter_tensor"])
+    def reduce_scatter_tensor(output, input, op=distributed.ReduceOp.SUM, group=None, async_op=False):
+        return collective("reduce_scatter", input, group,
+            lambda: originals["reduce_scatter_tensor"](output, input, op=op, group=group, async_op=async_op),
+            lambda value: write_tensor(output, value), async_op, op=str(op).split(".")[-1])
+
+    @wraps(originals["all_to_all_single"])
+    def all_to_all_single(output, input, output_split_sizes=None, input_split_sizes=None, group=None, async_op=False):
+        return collective("all_to_all", input, group,
+            lambda: originals["all_to_all_single"](output, input, output_split_sizes=output_split_sizes,
+                input_split_sizes=input_split_sizes, group=group, async_op=async_op),
+            lambda value: write_tensor(output, value), async_op,
+            input_splits=input_split_sizes, output_splits=output_split_sizes)
+
+    @wraps(original_step)
+    def train_step(*args, **kwargs):
+        nonlocal active, ordinal
+        active = ParallelCollectiveReplay(directory, get_args().rank, ordinal, readiness)
+        try:
+            with deterministic_backward(deterministic):
+                result = original_step(*args, **kwargs)
+            checks = active.finish()
+            results.append({"step": ordinal, "checks": checks,
+                "deterministic_graph_scope": "train_step" if deterministic else None})
+            ordinal += 1
+            return result
+        finally:
+            active = None
+
+    replacements = {"all_reduce": all_reduce, "all_gather": all_gather,
+        "all_gather_into_tensor": all_gather_into_tensor, "reduce_scatter_tensor": reduce_scatter_tensor,
+        "all_to_all_single": all_to_all_single}
+    with ExitStack() as patches:
+        patches.enter_context(patch.object(training, "train_step", train_step))
+        for name, function in replacements.items():
+            patches.enter_context(patch.object(distributed, name, function))
+            patches.enter_context(patch.object(distributed_c10d, name, function))
+        patches.enter_context(patch.object(mappings, "dist_all_gather_func", all_gather_into_tensor))
+        patches.enter_context(patch.object(mappings, "dist_reduce_scatter_func", reduce_scatter_tensor))
+        yield results
