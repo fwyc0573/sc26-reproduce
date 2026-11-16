@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Recorded target native terminal publication, two CPU launcher failures and verified relative-receipt repair. |
 | 2026-11-17 | Consumed complete Dense outputs, verified canonical state/RCA and released historical readers. |
 | 2026-11-15 | Checked live strict fake progress, rank3 CPU waiter and task-owned local storage; retained required inputs. |
 | 2026-11-15 | Recorded target communication PASS/release and current two live readers; cleaned superseded successful CPU fixtures. |
@@ -5777,3 +5778,10 @@ check-progress1117p: S5 current frontier said successor unsubmitted despite actu
 P5b target parallel replay1117r/s: new target context uses the actual publicTorch/cachedmapping callsites and existing strict ParallelCollectiveReplay. CPU actualGloo2 records28original boundaries and replays28current-local-plus-peer outputs, covers8cachedtarget mappings, preserveslistallgather asyncwork handles, and retains8eager-exact actualAOTcompiled gradients. Native/Torch/aliases andcallerFalse restore onnormal/injectedbackwardfailure. Owner72482exit0 consumed. Stop extending this passed wrapper probe. New Qwen fake entry restores native model/optimizer/RNG/scheduler, reuses strictpipeline/DP/MP inputs and targetworkhooks, compares actualMoEforward/backward operands plus all17coarsestatefields, and avoidsduplicatenativetensor dumps. CLI/AST/sourcechecksPASS; actualinitializedQwenCUDA/fakestate awaitscomplete CPUqualification. Native1668hashes unchanged; firstcase8ranks×15steps complete, secondcase actualrunning.
 
 Storage1117q: successful O toy files are deleted. Initialdirectory cleanup encountered a pytest current symlink andraisedNotADirectoryError after regularfiles were removed; safelyunlink symlinks thenrmdir completes. Original firstNfailure andretainedCPUreports/source/log remain. Initialremovedbytes/countUNKNOWN because inventory wasnotpersisted before first deletion; no reconstructedcount claimed. Cleanup evidence records this limit; freebytes290924023808. NoGB-sizedcloudartifact duplicated locally.
+
+
+P5b native completion1117v: owner49081exit0 consumed, exp-1117-003755-085426 Succeeded/container0/restart0; personalAPI creator/image/localNFS/node0175/8H800 and1668hashes exact. Independently canonicalcloud SHA24c3d1e93878aff5c5695dbe9b0dd9485c9fb51af453e056c57716881e7c0904 andboth240complete ranksteps/11520MoE/1920pipeline/10592reductions/100440TP-EP records pass. Native deterministic backward/train_step graph scopes exact, finite updates/no skip/NaN; release onlyfinishednative reader. This is native execution, not fake state or timing PASS.
+
+P5b CPU launcher failure/repair1117w/x/y/z: exact0GPUexp-1117-011302-647321 and770447owners27656/29785exit1 afterrelative receipt callback FileNotFoundError andsubsequent SDK cleanup. Both independentStopped/no replicas/finish17:13:03Z/stoppedby personal creator,1676/1675hashes unchanged andfreezes released. Live/historicalevents andexistingDeepScan succeed empty;alloperationaudits ReadTimeout15s/exit1 retained. Stop requesttime/reason UNKNOWN; no inventedcontainer/node/exit0/preemption. Actualcwd callbackregression2FAIL beforeone-line pathnormalization,2PASS0.82s after; injectedwait RuntimeError remains propagated/restoration exact. No operand/GPUwork/strictstate/timingclaim. Nextcommit andfreshuniqueCPUqualification,donotextendpassedfixtures.
+
+check-progress1117aa: S5 nativeRunning/sourcefreeze stale已同步Succeeded/released；D1–D7CLEAR，最短主线为两case实际CPU资格→strictfake；通过的receipt/Gloofixture不再扩展。PersonalSDK新source0GPU/16CPU/64GB/one replica dryrunPASS；源修复只一行。

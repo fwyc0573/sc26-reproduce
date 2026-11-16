@@ -1,0 +1,67 @@
+{
+  "observed_at": "2026-11-16T17:16:46.488092+00:00",
+  "jobs": [
+    {
+      "observed_at": "2026-11-16T17:16:46.148450+00:00",
+      "name": "exp-1117-011302-647321",
+      "name_provenance": "Previous owner execution logs, recovered after receipt callback FileNotFoundError.",
+      "job_uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+      "creator": "i-fengyicheng",
+      "phase": "Stopped",
+      "gpu": 0,
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "source_hash_count": 1676,
+      "source_hashes_unchanged": true,
+      "replicas": [],
+      "job_status": {
+        "phase": "Stopped",
+        "reason": "RJobStopped",
+        "message": "RJob stopped",
+        "taskStatuses": {
+          "default": {
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-16T17:13:03Z",
+        "taskStage": "stepmind-task-stage-1"
+      },
+      "stop_annotations": {
+        "kubebrain.brainpp.cn/stopped-by": "i-fengyicheng"
+      },
+      "scope": "Independent exact CPU job terminal/source verification. Missing replica or container fields are unavailable; no business success is inferred."
+    },
+    {
+      "observed_at": "2026-11-16T17:16:46.485713+00:00",
+      "name": "exp-1117-011302-770447",
+      "name_provenance": "Previous owner execution logs, recovered after receipt callback FileNotFoundError.",
+      "job_uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+      "creator": "i-fengyicheng",
+      "phase": "Stopped",
+      "gpu": 0,
+      "mounts": {
+        "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+      },
+      "source_hash_count": 1675,
+      "source_hashes_unchanged": true,
+      "replicas": [],
+      "job_status": {
+        "phase": "Stopped",
+        "reason": "RJobStopped",
+        "message": "RJob stopped",
+        "taskStatuses": {
+          "default": {
+            "taskStage": "stepmind-task-stage-1"
+          }
+        },
+        "finishTime": "2026-11-16T17:13:03Z",
+        "taskStage": "stepmind-task-stage-1"
+      },
+      "stop_annotations": {
+        "kubebrain.brainpp.cn/stopped-by": "i-fengyicheng"
+      },
+      "scope": "Independent exact CPU job terminal/source verification. Missing replica or container fields are unavailable; no business success is inferred."
+    }
+  ]
+}

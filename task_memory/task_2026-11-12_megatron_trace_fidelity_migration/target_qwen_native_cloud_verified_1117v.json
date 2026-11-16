@@ -1,0 +1,173 @@
+{
+  "native_business_sha256": "24c3d1e93878aff5c5695dbe9b0dd9485c9fb51af453e056c57716881e7c0904",
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "ranks": [
+        {
+          "rank": 0,
+          "complete_steps": 15,
+          "initial_bytes": 1398168169,
+          "moe_records": 720,
+          "reductions": 107,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 1,
+          "complete_steps": 15,
+          "initial_bytes": 1398168169,
+          "moe_records": 720,
+          "reductions": 107,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 2,
+          "complete_steps": 15,
+          "initial_bytes": 1398168169,
+          "moe_records": 720,
+          "reductions": 107,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 3,
+          "complete_steps": 15,
+          "initial_bytes": 1398168169,
+          "moe_records": 720,
+          "reductions": 107,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 4,
+          "complete_steps": 15,
+          "initial_bytes": 1398175139,
+          "moe_records": 720,
+          "reductions": 482,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 5,
+          "complete_steps": 15,
+          "initial_bytes": 1398175139,
+          "moe_records": 720,
+          "reductions": 482,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 6,
+          "complete_steps": 15,
+          "initial_bytes": 1398175139,
+          "moe_records": 720,
+          "reductions": 482,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 7,
+          "complete_steps": 15,
+          "initial_bytes": 1398175139,
+          "moe_records": 720,
+          "reductions": 482,
+          "parallel_collectives": 4320,
+          "pipeline_operands": 120
+        }
+      ],
+      "total_rank_steps": 120,
+      "moe_records": 5760,
+      "pipeline_operands": 960,
+      "reductions": 2356,
+      "parallel_collectives": 34560
+    },
+    {
+      "case": "tensor_parallel",
+      "ranks": [
+        {
+          "rank": 0,
+          "complete_steps": 15,
+          "initial_bytes": 699816553,
+          "moe_records": 720,
+          "reductions": 842,
+          "parallel_collectives": 8175,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 1,
+          "complete_steps": 15,
+          "initial_bytes": 699816553,
+          "moe_records": 720,
+          "reductions": 842,
+          "parallel_collectives": 8175,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 2,
+          "complete_steps": 15,
+          "initial_bytes": 699816553,
+          "moe_records": 720,
+          "reductions": 842,
+          "parallel_collectives": 8175,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 3,
+          "complete_steps": 15,
+          "initial_bytes": 699816553,
+          "moe_records": 720,
+          "reductions": 842,
+          "parallel_collectives": 8175,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 4,
+          "complete_steps": 15,
+          "initial_bytes": 699823523,
+          "moe_records": 720,
+          "reductions": 1217,
+          "parallel_collectives": 8295,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 5,
+          "complete_steps": 15,
+          "initial_bytes": 699823523,
+          "moe_records": 720,
+          "reductions": 1217,
+          "parallel_collectives": 8295,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 6,
+          "complete_steps": 15,
+          "initial_bytes": 699823523,
+          "moe_records": 720,
+          "reductions": 1217,
+          "parallel_collectives": 8295,
+          "pipeline_operands": 120
+        },
+        {
+          "rank": 7,
+          "complete_steps": 15,
+          "initial_bytes": 699823523,
+          "moe_records": 720,
+          "reductions": 1217,
+          "parallel_collectives": 8295,
+          "pipeline_operands": 120
+        }
+      ],
+      "total_rank_steps": 120,
+      "moe_records": 5760,
+      "pipeline_operands": 960,
+      "reductions": 8236,
+      "parallel_collectives": 65880
+    }
+  ],
+  "scope": "Independent native work/manifest publication; no full tensor replay, fake state or timing acceptance.",
+  "canonical_local_cloud_sha256_exact": true,
+  "execution_completed": true,
+  "passed": true
+}

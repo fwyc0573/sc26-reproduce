@@ -1,0 +1,23 @@
+{
+  "resources": {
+    "limits": {
+      "cpu": "16",
+      "nvidia.com/gpu": "0",
+      "memory": "64000Mi"
+    },
+    "requests": {
+      "cpu": "16",
+      "nvidia.com/gpu": "0",
+      "memory": "64000Mi"
+    }
+  },
+  "command": [
+    "/bin/bash",
+    "-c",
+    "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_qwen_tp_operands_1117aa\nexport TMPDIR=/workspace/tmp/target_qwen_tp_operands_1117aa\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_qwen_tp_operands_1117aa/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_qwen_tp_operands_1117aa/inductor\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --native-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l --case tensor_parallel --threads 16 --chunk-elements 1048576 --output /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_1117aa/qualification.json --local-report /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_1117aa.json"
+  ],
+  "replicas": 1,
+  "source_readiness_checked": true,
+  "native_completed": true,
+  "scope": "SDK preparation only; no submission or operand verdict."
+}

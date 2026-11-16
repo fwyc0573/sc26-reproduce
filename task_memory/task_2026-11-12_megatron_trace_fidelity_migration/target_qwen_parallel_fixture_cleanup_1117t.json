@@ -1,0 +1,158 @@
+{
+  "inventory_before_deletion": [
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/work.json",
+      "bytes": 72
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/parallel_ready.json",
+      "bytes": 5046
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/replay_rank0.json",
+      "bytes": 2378
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/replay_rank1.json",
+      "bytes": 2378
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective4.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective5.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collective6.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step0/collectives.json",
+      "bytes": 7273
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective4.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective5.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collective6.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank0/step1/collectives.json",
+      "bytes": 7273
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective4.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective5.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collective6.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step0/collectives.json",
+      "bytes": 7273
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective0.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective1.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective2.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective3.pt",
+      "bytes": 2533
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective4.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective5.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collective6.pt",
+      "bytes": 2469
+    },
+    {
+      "path": "/data/ycfeng/tmp/megatron-target-qwen-parallel-replay-1117r/operands/rank1/step1/collectives.json",
+      "bytes": 7273
+    }
+  ],
+  "symlinks": [],
+  "cleanup_completed": true,
+  "reason": "Completed successful CPU Gloo fixture; owner72482 exit0 consumed; final report/log/source retained.",
+  "retained_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_parallel_replay_cpu_1117r.json",
+  "retained_report_sha256": "bfcd45ab929bd6df6d5ee19fbc901767877cb5d59d51431c578f872731175da3",
+  "native_frozen_hash_count": 1668,
+  "native_frozen_hashes_unchanged": true,
+  "removed_files": 36,
+  "removed_bytes": 108354,
+  "local_free_bytes": 290928074752
+}

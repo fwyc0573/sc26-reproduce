@@ -1,0 +1,538 @@
+{
+  "recorded_at": "2026-11-17",
+  "scope": "Exact zero-GPU launcher incident RCA; no business execution or GPU result.",
+  "collector": {
+    "source": "/data/ycfeng/stepcode-codex-home/.stepcode/codex/skills/stepmind-gpu-worker/scripts/collect_failure_evidence.py",
+    "one_off_no_replica_variant": "/data/ycfeng/tmp/megatron-cpu-no-replica-rca-1117x.py"
+  },
+  "jobs": [
+    {
+      "name": "exp-1117-011302-647321",
+      "initiating_cause": "Relative submission receipt write after os.chdir raised FileNotFoundError in launcher callback. SDK cleanup followed the application error.",
+      "launcher_error_provenance": "Previous execution-tool traceback retained in handoff; no original full raw launcher log was saved. Independent CPU regression reproduces the same pathlib failure.",
+      "owner_exit_code": 1,
+      "platform_phase": "Stopped",
+      "platform_stopped_by": "i-fengyicheng",
+      "finish_time": "2026-11-16T17:13:03Z",
+      "stop_request_timestamp": "UNKNOWN: audit query timed out; finishTime is not request time.",
+      "stop_reason": "UNKNOWN: no explicit returned platform reason beyond RJobStopped.",
+      "replica_node_container": "UNAVAILABLE: no replica observed in exact client inspection.",
+      "preemption_evidence": "None returned; empty Events coverage does not prove absence. Launcher failure precedes cleanup.",
+      "oom_evidence": "UNAVAILABLE: no worker container. No OOM claim.",
+      "queries": {
+        "objects": {
+          "job": {
+            "kind": "RJob",
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "metadata": {
+              "name": "exp-1117-011302-647321",
+              "uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+              "creationTimestamp": "2026-11-16T17:13:02Z",
+              "deletionTimestamp": null,
+              "ownerReferences": null
+            },
+            "creator": "i-fengyicheng",
+            "preemptible": "no",
+            "quota_group": "codesign",
+            "stop_annotations": {
+              "kubebrain.brainpp.cn/stopped-by": "i-fengyicheng"
+            },
+            "stop_spec": {
+              "stopTimestamp": "2026-11-16T17:13:03Z"
+            },
+            "status": {
+              "phase": "Stopped",
+              "reason": "RJobStopped",
+              "message": "RJob stopped",
+              "taskStatuses": {
+                "default": {
+                  "taskStage": "stepmind-task-stage-1"
+                }
+              },
+              "finishTime": "2026-11-16T17:13:03Z",
+              "taskStage": "stepmind-task-stage-1"
+            }
+          },
+          "replica": null,
+          "replica_query": {
+            "label_selector": "rjob=exp-1117-011302-647321",
+            "items": [],
+            "scope": "No replica exists at inspection; container, node and exit fields unavailable."
+          }
+        },
+        "rjob-live-events": {
+          "query": "rjob-live-events",
+          "job": "exp-1117-011302-647321",
+          "replica": null,
+          "rjob_uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.603627+00:00",
+          "ok": true,
+          "response": {
+            "request": {
+              "method": "GET",
+              "path": "/api/v1/namespaces/shai-core/events",
+              "field_selector": "involvedObject.name=exp-1117-011302-647321"
+            },
+            "pages": [
+              {
+                "api_version": "v1",
+                "items": [],
+                "kind": "EventList",
+                "metadata": {
+                  "_continue": null,
+                  "remaining_item_count": null,
+                  "resource_version": "45926936284",
+                  "self_link": null,
+                  "shard_info": null
+                }
+              }
+            ],
+            "count": 0,
+            "pagination_complete": true
+          },
+          "finished_at": "2026-11-16T17:17:39.757594+00:00"
+        },
+        "rjob-historical-events": {
+          "query": "rjob-historical-events",
+          "job": "exp-1117-011302-647321",
+          "replica": null,
+          "rjob_uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.602134+00:00",
+          "ok": true,
+          "response": {
+            "pages": [
+              {
+                "parameters": {
+                  "name": "exp-1117-011302-647321",
+                  "kind": "RJob",
+                  "uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+                  "sortBy": "lastTimestamp:desc",
+                  "page": 1,
+                  "pageSize": 100
+                },
+                "response": {
+                  "method": "GET",
+                  "path": "/kapis/v1/tenants/shai/projects/shai-core/events",
+                  "parameters": {
+                    "name": "exp-1117-011302-647321",
+                    "kind": "RJob",
+                    "uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+                    "sortBy": "lastTimestamp:desc",
+                    "page": 1,
+                    "pageSize": 100
+                  },
+                  "timeout_seconds": 15.0,
+                  "scope": "/shai/shai-core",
+                  "http_status": 200,
+                  "body": {
+                    "status": "Success",
+                    "code": 200,
+                    "data": {
+                      "total": 0,
+                      "data": null
+                    }
+                  }
+                }
+              }
+            ],
+            "count": 0,
+            "pagination_complete": true
+          },
+          "finished_at": "2026-11-16T17:17:40.116271+00:00"
+        },
+        "existing-deepscan": {
+          "query": "existing-deepscan",
+          "job": "exp-1117-011302-647321",
+          "replica": null,
+          "rjob_uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.605503+00:00",
+          "ok": true,
+          "response": {
+            "pages": [
+              {
+                "parameters": {
+                  "RjobID": "exp-1117-011302-647321",
+                  "page": {
+                    "orderBy": [
+                      {
+                        "field": "_id",
+                        "order": -1
+                      }
+                    ],
+                    "page": 1,
+                    "perPage": 100
+                  }
+                },
+                "response": {
+                  "method": "POST",
+                  "path": "/kapi/atlasflow.kubebrain.io/v0/flow/deepscan/flow/list",
+                  "parameters": {
+                    "RjobID": "exp-1117-011302-647321",
+                    "page": {
+                      "orderBy": [
+                        {
+                          "field": "_id",
+                          "order": -1
+                        }
+                      ],
+                      "page": 1,
+                      "perPage": 100
+                    }
+                  },
+                  "timeout_seconds": 15.0,
+                  "scope": "/shai/shai-core",
+                  "http_status": 200,
+                  "body": {
+                    "code": 0,
+                    "data": {
+                      "total": 0,
+                      "result": null
+                    }
+                  }
+                }
+              }
+            ],
+            "count": 0,
+            "pagination_complete": true
+          },
+          "finished_at": "2026-11-16T17:17:40.580767+00:00"
+        },
+        "rjob-audit": {
+          "query": "rjob-audit",
+          "job": "exp-1117-011302-647321",
+          "replica": null,
+          "rjob_uid": "c68130f6-f86e-4c22-bbeb-d1ae68942055",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.604322+00:00",
+          "ok": false,
+          "error": {
+            "type": "ReadTimeout",
+            "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=15.0)"
+          },
+          "request": {
+            "method": "GET",
+            "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+            "parameters": {
+              "resourceType": "rjobs",
+              "resourceName": "exp-1117-011302-647321",
+              "projectName": "shai-core",
+              "pageType": "shai-core",
+              "page": 1,
+              "pageSize": 100
+            },
+            "timeout_seconds": 15.0,
+            "scope": "/shai/shai-core"
+          },
+          "finished_at": "2026-11-16T17:17:55.050317+00:00"
+        },
+        "index": {
+          "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+          "brainpp": "2.8.6",
+          "namespace": "shai-core",
+          "cluster_entry": "https://platform.shaipower.com",
+          "creator": "i-fengyicheng",
+          "log_window": {
+            "start": "2026-11-16T17:12:45+00:00",
+            "end": "2026-11-16T17:13:20+00:00"
+          },
+          "log_limit": 3000,
+          "sources": [
+            {
+              "query": "rjob-historical-events",
+              "ok": true
+            },
+            {
+              "query": "rjob-live-events",
+              "ok": true
+            },
+            {
+              "query": "rjob-audit",
+              "ok": false
+            },
+            {
+              "query": "existing-deepscan",
+              "ok": true
+            }
+          ],
+          "limitations": [
+            "Empty or failed queries do not establish absence of an incident.",
+            "A full log-limit response may be truncated; narrow the time window.",
+            "DeepScan findings are returned text, not original Kubernetes Event objects.",
+            "RJob finishTime is not an audited stop-request timestamp.",
+            "Stopped phase alone does not identify the actor or the initiating cause.",
+            "All-operation audit rows may lack changed fields or an initiating reason.",
+            "A controller update after SIGTERM is not an initiating stop request.",
+            "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+          ]
+        }
+      }
+    },
+    {
+      "name": "exp-1117-011302-770447",
+      "initiating_cause": "Relative submission receipt write after os.chdir raised FileNotFoundError in launcher callback. SDK cleanup followed the application error.",
+      "launcher_error_provenance": "Previous execution-tool traceback retained in handoff; no original full raw launcher log was saved. Independent CPU regression reproduces the same pathlib failure.",
+      "owner_exit_code": 1,
+      "platform_phase": "Stopped",
+      "platform_stopped_by": "i-fengyicheng",
+      "finish_time": "2026-11-16T17:13:03Z",
+      "stop_request_timestamp": "UNKNOWN: audit query timed out; finishTime is not request time.",
+      "stop_reason": "UNKNOWN: no explicit returned platform reason beyond RJobStopped.",
+      "replica_node_container": "UNAVAILABLE: no replica observed in exact client inspection.",
+      "preemption_evidence": "None returned; empty Events coverage does not prove absence. Launcher failure precedes cleanup.",
+      "oom_evidence": "UNAVAILABLE: no worker container. No OOM claim.",
+      "queries": {
+        "objects": {
+          "job": {
+            "kind": "RJob",
+            "apiVersion": "rjob.brainpp.cn/v1alpha1",
+            "metadata": {
+              "name": "exp-1117-011302-770447",
+              "uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+              "creationTimestamp": "2026-11-16T17:13:02Z",
+              "deletionTimestamp": null,
+              "ownerReferences": null
+            },
+            "creator": "i-fengyicheng",
+            "preemptible": "no",
+            "quota_group": "codesign",
+            "stop_annotations": {
+              "kubebrain.brainpp.cn/stopped-by": "i-fengyicheng"
+            },
+            "stop_spec": {
+              "stopTimestamp": "2026-11-16T17:13:03Z"
+            },
+            "status": {
+              "phase": "Stopped",
+              "reason": "RJobStopped",
+              "message": "RJob stopped",
+              "taskStatuses": {
+                "default": {
+                  "taskStage": "stepmind-task-stage-1"
+                }
+              },
+              "finishTime": "2026-11-16T17:13:03Z",
+              "taskStage": "stepmind-task-stage-1"
+            }
+          },
+          "replica": null,
+          "replica_query": {
+            "label_selector": "rjob=exp-1117-011302-770447",
+            "items": [],
+            "scope": "No replica exists at inspection; container, node and exit fields unavailable."
+          }
+        },
+        "rjob-live-events": {
+          "query": "rjob-live-events",
+          "job": "exp-1117-011302-770447",
+          "replica": null,
+          "rjob_uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.692675+00:00",
+          "ok": true,
+          "response": {
+            "request": {
+              "method": "GET",
+              "path": "/api/v1/namespaces/shai-core/events",
+              "field_selector": "involvedObject.name=exp-1117-011302-770447"
+            },
+            "pages": [
+              {
+                "api_version": "v1",
+                "items": [],
+                "kind": "EventList",
+                "metadata": {
+                  "_continue": null,
+                  "remaining_item_count": null,
+                  "resource_version": "45926936335",
+                  "self_link": null,
+                  "shard_info": null
+                }
+              }
+            ],
+            "count": 0,
+            "pagination_complete": true
+          },
+          "finished_at": "2026-11-16T17:17:39.855442+00:00"
+        },
+        "rjob-historical-events": {
+          "query": "rjob-historical-events",
+          "job": "exp-1117-011302-770447",
+          "replica": null,
+          "rjob_uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.691437+00:00",
+          "ok": true,
+          "response": {
+            "pages": [
+              {
+                "parameters": {
+                  "name": "exp-1117-011302-770447",
+                  "kind": "RJob",
+                  "uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+                  "sortBy": "lastTimestamp:desc",
+                  "page": 1,
+                  "pageSize": 100
+                },
+                "response": {
+                  "method": "GET",
+                  "path": "/kapis/v1/tenants/shai/projects/shai-core/events",
+                  "parameters": {
+                    "name": "exp-1117-011302-770447",
+                    "kind": "RJob",
+                    "uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+                    "sortBy": "lastTimestamp:desc",
+                    "page": 1,
+                    "pageSize": 100
+                  },
+                  "timeout_seconds": 15.0,
+                  "scope": "/shai/shai-core",
+                  "http_status": 200,
+                  "body": {
+                    "status": "Success",
+                    "code": 200,
+                    "data": {
+                      "total": 0,
+                      "data": null
+                    }
+                  }
+                }
+              }
+            ],
+            "count": 0,
+            "pagination_complete": true
+          },
+          "finished_at": "2026-11-16T17:17:40.115254+00:00"
+        },
+        "existing-deepscan": {
+          "query": "existing-deepscan",
+          "job": "exp-1117-011302-770447",
+          "replica": null,
+          "rjob_uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.694623+00:00",
+          "ok": true,
+          "response": {
+            "pages": [
+              {
+                "parameters": {
+                  "RjobID": "exp-1117-011302-770447",
+                  "page": {
+                    "orderBy": [
+                      {
+                        "field": "_id",
+                        "order": -1
+                      }
+                    ],
+                    "page": 1,
+                    "perPage": 100
+                  }
+                },
+                "response": {
+                  "method": "POST",
+                  "path": "/kapi/atlasflow.kubebrain.io/v0/flow/deepscan/flow/list",
+                  "parameters": {
+                    "RjobID": "exp-1117-011302-770447",
+                    "page": {
+                      "orderBy": [
+                        {
+                          "field": "_id",
+                          "order": -1
+                        }
+                      ],
+                      "page": 1,
+                      "perPage": 100
+                    }
+                  },
+                  "timeout_seconds": 15.0,
+                  "scope": "/shai/shai-core",
+                  "http_status": 200,
+                  "body": {
+                    "code": 0,
+                    "data": {
+                      "total": 0,
+                      "result": null
+                    }
+                  }
+                }
+              }
+            ],
+            "count": 0,
+            "pagination_complete": true
+          },
+          "finished_at": "2026-11-16T17:17:40.528556+00:00"
+        },
+        "rjob-audit": {
+          "query": "rjob-audit",
+          "job": "exp-1117-011302-770447",
+          "replica": null,
+          "rjob_uid": "c5ba1fe7-4780-4679-b806-7d3e9ad365cb",
+          "replica_uid": null,
+          "started_at": "2026-11-16T17:17:39.693644+00:00",
+          "ok": false,
+          "error": {
+            "type": "ReadTimeout",
+            "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=15.0)"
+          },
+          "request": {
+            "method": "GET",
+            "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+            "parameters": {
+              "resourceType": "rjobs",
+              "resourceName": "exp-1117-011302-770447",
+              "projectName": "shai-core",
+              "pageType": "shai-core",
+              "page": 1,
+              "pageSize": 100
+            },
+            "timeout_seconds": 15.0,
+            "scope": "/shai/shai-core"
+          },
+          "finished_at": "2026-11-16T17:17:55.042332+00:00"
+        },
+        "index": {
+          "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+          "brainpp": "2.8.6",
+          "namespace": "shai-core",
+          "cluster_entry": "https://platform.shaipower.com",
+          "creator": "i-fengyicheng",
+          "log_window": {
+            "start": "2026-11-16T17:12:45+00:00",
+            "end": "2026-11-16T17:13:20+00:00"
+          },
+          "log_limit": 3000,
+          "sources": [
+            {
+              "query": "rjob-historical-events",
+              "ok": true
+            },
+            {
+              "query": "rjob-live-events",
+              "ok": true
+            },
+            {
+              "query": "rjob-audit",
+              "ok": false
+            },
+            {
+              "query": "existing-deepscan",
+              "ok": true
+            }
+          ],
+          "limitations": [
+            "Empty or failed queries do not establish absence of an incident.",
+            "A full log-limit response may be truncated; narrow the time window.",
+            "DeepScan findings are returned text, not original Kubernetes Event objects.",
+            "RJob finishTime is not an audited stop-request timestamp.",
+            "Stopped phase alone does not identify the actor or the initiating cause.",
+            "All-operation audit rows may lack changed fields or an initiating reason.",
+            "A controller update after SIGTERM is not an initiating stop request.",
+            "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+          ]
+        }
+      }
+    }
+  ]
+}

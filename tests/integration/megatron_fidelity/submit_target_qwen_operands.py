@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--chunk-elements", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
+    options.submission_report = options.submission_report.resolve()
     if min(options.threads, options.chunk_elements) <= 0:
         parser.error("threads and chunk-elements must be positive")
     if (options.case == "expert_replicas") != (options.ring_schedule is not None):
