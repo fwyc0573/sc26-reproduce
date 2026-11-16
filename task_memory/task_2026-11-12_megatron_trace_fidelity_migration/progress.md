@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Consumed complete Dense outputs, verified canonical state/RCA and released historical readers. |
 | 2026-11-15 | Checked live strict fake progress, rank3 CPU waiter and task-owned local storage; retained required inputs. |
 | 2026-11-15 | Recorded target communication PASS/release and current two live readers; cleaned superseded successful CPU fixtures. |
 | 2026-11-15 | Independently verified thirty default simulations and all target Dense CPU inputs; released only two completed CPU readers. |
@@ -5750,3 +5751,8 @@ Cleanup1115jn removes 44 superseded successful CPU fixture files/143156 bytes fr
 
 
 Continuation/storage1115jp: target strictfake log has 3 completed iterations of15, no final business or rank-business publication; no strict-state/timing PASS claimed. Rank3 local waiter43488 remains waiting_for_complete_controls with 8/12commands and 4/6exports; CPUanalysis not submitted. OldDense4294 andstrictfake57413 remain authoritative owners, total2H800. All2029activeGPU and5prepared-waiter source hashes unchanged. All78megatron-prefixed temporary directories total 112377856allocatedbytes; no newGiB-sizedtaskoutput found. Necessary420480320-byteinitializer preserved. Diskfree 217706586112bytes; this scoped inventory does not establish the cause of other filesystem growth. Keeplargeoutputs inclprofiling andweights incloud.
+
+
+Completed Dense1117b/c: fresh personal RJob histories for oldDense exp-1115-020941-715401, rank3CPU exp-1115-085927-690778 andtargetstrictfake exp-1115-072942-375493 allSucceeded; savedcontainer0/restart0/image/localNFS and2040source comparisons exact, ownersabsent. Old tool exit codesUNKNOWN; live Pod404 is historical garbage collection, not workload failure. Releases recorded. Rank3 thirty samples/120active phase comparisons PASS(max1.081969449%); raw73phase failures remain(formalfalse). Same-CMD first-run DP54.03/4.91ms andEP42.025/0ms have matchedcompute; loss14.135/1.685ms has0.066ms matchedcompute with existingnativeDPreduction path. No ordinarygap/scalar/factor deduction. TargetDense rank0 initial6/step255/receive60 exactunderunchangedidentitycontract. Canonical SHA verified; noGPUrecapture. check-progress1117c corrects S5staleRunning records; no scope/threshold change. Qwen launcher resource gate reads exactpersonalRJob ratherthan expiredPod; existingCPU/readiness/SDKdryrun PASS8H800/64CPU/256000Mi. Nextsubmit preparedQwen two-case native entry, CPUqualification/strictfake, P6B, then A/P7.
+
+Cleanup1117c: removedtwo redundant successfulcontrols/1075416bytes aftercloudsemanticSHA equality andcompletedreader release. Finalrank3completecontrols/canonicalcloud/originalfailures/initializer/runtime/source retained. Localfree 290938679296bytes; noGB-sizednewtaskoutput copied.

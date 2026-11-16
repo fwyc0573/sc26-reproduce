@@ -1,0 +1,23 @@
+{
+  "scope": "Authorized redundant successful controls cleanup after terminal/source release; canonical cloud controls and final rank3 evidence retained.",
+  "removed": [
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_cmd_rank2_1115as.json",
+      "bytes": 538007,
+      "sha256": "c6e4833c56b1c33e3022f574cd6a3dd31148456038b1aa7ab775473d132cdeb0",
+      "canonical_cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank2/controls.json"
+    },
+    {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_cmd_rank3_1115as.json",
+      "bytes": 537409,
+      "sha256": "5fea2c99e162016d12eef61f195de22ed070c9f4375ba51ce6f768076dcd6602",
+      "canonical_cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/dense_cmd_diagnostic_1115as/rank3/controls.json"
+    }
+  ],
+  "canonical_semantic_sha256": {
+    "2": "a651a55a9d5bc626de4d7fac2a24222e5e8e9418c8a65f2a239a4a16cb533e7b",
+    "3": "340fdcd3ef50d82a8eab7a33bf2e53554f6ee001326dcebc30191174a28fcdb0"
+  },
+  "removed_bytes": 1075416,
+  "local_free_bytes": 290938679296
+}

@@ -15,7 +15,7 @@
   "mem_gb_per_worker": 128,
   "aggregate_committed_gpus_including_this": 2,
   "scope": "Full target Dense rank0 fake arithmetic/state with original native operands; no timing acceptance.",
-  "freeze_released": false,
+  "freeze_released": true,
   "source_sha256": {
     "/data/ycfeng/tmp/megatron-target-685fb8b/gpt_builders.py": "6cbcee1cfeb9cd6d7d0f89938c59e84380c713c9faf3436c5ff6c0b1a521ba18",
     "/data/ycfeng/tmp/megatron-target-685fb8b/hybrid_builders.py": "7f4f848024ef2bbe61ea4419262492a2bc06dfa1f4eab2ac48a69efe0ea3b6c0",
@@ -1681,5 +1681,83 @@
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_business_1115fk.json": "7a5b35f74f7d5fd016b55cad1af09f6bb35b757638e381b260f58a5cf16cff17",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_1115fo.json": "a03f4db6da88a5817c45a8d4e2c21cec0d7438298b7d2853e28f207f857b8dff"
   },
-  "name": "exp-1115-072942-375493"
+  "name": "exp-1115-072942-375493",
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1115-072942-375493-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T23:29:54Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-15T01:06:09Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-15T01:06:09Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-14T23:29:44Z"
+            }
+          ],
+          "hostIP": "10.191.0.67",
+          "podIP": "10.191.0.67",
+          "podIPs": [
+            {
+              "ip": "10.191.0.67"
+            }
+          ],
+          "startTime": "2026-11-14T23:29:54Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-14T23:30:11Z",
+                  "finishedAt": "2026-11-15T01:06:08Z",
+                  "containerID": "containerd://d3874f3682e9d894ffc6a693e03b0c2f70cebb3d6cd308c5f8e987e80fbc0bbf"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://d3874f3682e9d894ffc6a693e03b0c2f70cebb3d6cd308c5f8e987e80fbc0bbf",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0346.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-15T01:06:10Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "independent_release_record": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/completed_readers_history_1117b.json",
+  "release_observed_at": "2026-11-16T16:19:59.463909+00:00",
+  "owner_process_absent": true,
+  "owner_tool_exit_code": null,
+  "owner_exit_evidence": "Old tool sessions unavailable; saved terminal receipt, historical RJob Succeeded and process absence verified."
 }

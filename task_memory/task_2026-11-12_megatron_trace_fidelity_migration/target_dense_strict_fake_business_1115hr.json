@@ -1,0 +1,26 @@
+{
+  "execution_completed": true,
+  "returncode": 0,
+  "gpu": "NVIDIA H800, GPU-a8e8506a-4aeb-b7ce-1fa4-ecf1af6d9c92, 570.124.06",
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--native-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_1115fk",
+    "--qualification-report",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_1115fo/qualification.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_strict_fake_1115hr/rank0",
+    "--rank",
+    "0"
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "scope": "Full target Dense rank0 fake arithmetic/state; no timing acceptance.",
+  "passed": true,
+  "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_strict_fake_1115hr/rank0/business.json",
+  "rank_business_sha256": "b6e1e5600d27dbd9b83b67f2771d5c3c88aa1abd78b2a0d8c393d2c9df3fbaae",
+  "state_steps": 15
+}

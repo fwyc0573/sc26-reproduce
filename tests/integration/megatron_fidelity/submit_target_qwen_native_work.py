@@ -92,7 +92,11 @@ def main():
         if not path.exists():
             continue
         receipt = json.loads(path.read_text())
-        job, replicas = inspect(client, receipt["name"])
+        job = client.api.get_namespaced_custom_object(
+            group=client.group, version=client.version, namespace=client.namespace,
+            plural=client.plural, name=receipt["name"], _request_timeout=15)
+        if job["metadata"]["labels"]["kubebrain.brainpp.cn/creator"] != "i-fengyicheng":
+            raise ValueError("Resource dependency belongs to another creator")
         if job["status"]["phase"] in ("Pending", "Starting", "Running"):
             committed += receipt["gpu"]
     if committed + 8 > 8:
