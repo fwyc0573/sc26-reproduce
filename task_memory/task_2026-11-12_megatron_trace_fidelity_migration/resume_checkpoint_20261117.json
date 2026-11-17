@@ -1,0 +1,83 @@
+{
+  "observed_at": "2026-11-17T09:14:53.005728+00:00",
+  "scope": "Resume checkpoint; no submission, stop, merge or runtime changes",
+  "worktrees": [
+    {
+      "name": "trace-fidelity-core020-port",
+      "head": "230c221379c7d6cd6b10d1527ae3ec2589e5b7c0",
+      "core020_vs_branch_counts": "0\t0"
+    },
+    {
+      "name": "trace-fidelity-megatron-upgrade",
+      "head": "56648185152a915481d804b19cd5b8491d774001",
+      "core020_vs_branch_counts": "223\t3"
+    },
+    {
+      "name": "trace-fidelity-native-mp-analysis",
+      "head": "bd08bd24698730985a3f2ad0938f359137833074",
+      "core020_vs_branch_counts": "17\t9"
+    },
+    {
+      "name": "trace-fidelity-qwen-output-shapes",
+      "head": "19cb10cef04d3f1613ebb42fe30ab3150aace140",
+      "core020_vs_branch_counts": "124\t2"
+    },
+    {
+      "name": "trace-fidelity-replay-timing",
+      "head": "a8aa770a88dda16acb1becedab509e1559a02a94",
+      "core020_vs_branch_counts": "186\t0"
+    },
+    {
+      "name": "trace-fidelity-te-sequence-parallel",
+      "head": "5f85df2f75c44dc375b384503350f9017b24c9bd",
+      "core020_vs_branch_counts": "209\t0"
+    },
+    {
+      "name": "trace-fidelity-tp-embedding",
+      "head": "7ab35f4ee4838aa98cee35a45b585edde75a6262",
+      "core020_vs_branch_counts": "86\t1"
+    }
+  ],
+  "qualification": [
+    {
+      "case": "tensor_parallel",
+      "job": "exp-1117-012121-014991",
+      "execution_completed": false,
+      "passed": false,
+      "error_type": "ValueError",
+      "error": "Native Qwen reduction has an unsupported group",
+      "saved_terminal_phase": "Failed",
+      "live_phase": "Stopped",
+      "live_reason": "RJobFailed",
+      "source_hashes_unchanged_at_launcher_exit": true,
+      "freeze_released": false,
+      "counts": {
+        "initial_states": 8,
+        "pipeline": 960,
+        "moe": 120,
+        "reductions": 51
+      },
+      "parallel_checks": 65880
+    },
+    {
+      "case": "expert_replicas",
+      "job": "exp-1117-012120-994876",
+      "execution_completed": false,
+      "passed": false,
+      "error_type": "ValueError",
+      "error": "Input-only target Qwen reduction differs from native: {\"step\": 0, \"ordinal\": 0, \"members\": [0, 1, 2, 3], \"op\": \"SUM\", \"peer_ordinals\": [0, 0, 0, 0], \"original_inputs_exact\": true, \"completed_outputs_exact\": false, \"shape\": [81999360], \"dtype\": \"torch.float32\", \"ring_parameters\": {\"protocol\": \"SIMPLE\", \"channels\": 16, \"chunk_elements\": 524288, \"minimum_chunk_elements\": 1024, \"cycle\": [0, 1, 2, 3]}}",
+      "saved_terminal_phase": "Failed",
+      "live_phase": "Stopped",
+      "live_reason": "RJobFailed",
+      "source_hashes_unchanged_at_launcher_exit": true,
+      "freeze_released": false,
+      "counts": {
+        "initial_states": 8,
+        "pipeline": 960,
+        "moe": 120,
+        "reductions": 1
+      },
+      "parallel_checks": 34560
+    }
+  ]
+}

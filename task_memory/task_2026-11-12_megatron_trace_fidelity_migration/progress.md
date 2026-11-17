@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
 | 2026-11-17 | Recorded target native terminal publication, two CPU launcher failures and verified relative-receipt repair. |
 | 2026-11-17 | Consumed complete Dense outputs, verified canonical state/RCA and released historical readers. |
 | 2026-11-15 | Checked live strict fake progress, rank3 CPU waiter and task-owned local storage; retained required inputs. |
@@ -5806,3 +5807,17 @@ Nextactions:
 3. Continue remainingDense/old-targetformalcoarsecompute/default/observer/overlap/fullfakeB,thenA/P7; cleanunusedoutputsafterretainingcanonicalselectedevidenceandreaderrelease. No measuredthreshold, sourceversionorresourcechange.
 
 Authorizedcleanup1117ah: removedoneuntrackedinterimlivestatus snapshot target_qwen_operand_live_1117ag.json/5240bytes afterpreservinglatestAH plusinitial/firstRunningAC/AE; noinput/source/failure/ownerfile removed.
+
+
+## Resume checkpoint — 2026-11-17
+
+completed: reconstructed all eight worktrees, current requirements/plan, actual local qualification outputs and exact personal RJob state. Active implementation is core020 HEAD230c221; root remains AE baseline. See [check-progress](check_progress_2026-11-17_resume.md), [test report](test_report_2026-11-17_resume_checkpoint.md), and [compact evidence](resume_checkpoint_20261117.json).
+
+New issues: both1117aa/ab CPU qualifications failed. TP reports unsupported reduction group; expert reports first FP32 DP4 output mismatch under fixed ring hypothesis. Live jobs are Stopped/RJobFailed; saved containers exit1. Native1117l remains Succeeded. Full failure collector cannot read removed replicas (HTTP404); historical event/audit coverage and stop request details remain incomplete/UNKNOWN. Current source release and cloud/local publication equality have not been newly verified. Preserve existing dirty outputs and receipts.
+
+Next actions:
+1. Verify retained failure/source/canonical evidence, release completed readers, then diagnose both CPU reduction failures from original operands.
+2. Pass complete CPU qualification before prepared strictfake GPU; first rank0 for both cases, then remaining ranks.
+3. Close P3/P4 formal compute, default/observer/overlap and P6B full fake, then scoped P6A and P7. Consolidate distinct commits/evidence into final branch after validation; do not delete worktrees on the basis of names.
+
+This turn restores context and reports progress first, as requested. No runtime code, GPU submission/control, merge or cleanup was performed.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
 | 2026-11-17 | Recorded continuation; existing optimization, migration, B-before-A, commit and cleanup authorization remain unchanged. |
 | 2026-11-15 | Recorded renewed continuation and task artifact cleanup authorization; prior scope and resource decisions remain. |
 | 2026-11-15 | Recorded explicit approval to stop the exact malformed CPU job and continue task artifact cleanup. |
@@ -262,3 +263,11 @@ continue
 ```
 
 Continue the existing task. Preserve prior source target, measurement acceptance, B-before-A order, eight-H800 B resource ceiling, worktree/commit decisions and authorized prompt task-artifact cleanup. No new scope or approval is inferred from task records.
+
+## [Original Request] Resume and progress reconstruction
+
+```text
+resume the task tip: there are many worktrees and task docs, i have no idea about the current progess. you should first resume it and tell me what have already be done and what nexts.
+```
+
+First reconstruct current progress and next actions from all worktrees and actual outputs; preserve existing decisions.

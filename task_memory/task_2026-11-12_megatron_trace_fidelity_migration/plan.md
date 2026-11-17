@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
 | 2026-11-17 | Recorded target native terminal publication, two CPU launcher failures and verified relative-receipt repair. |
 | 2026-11-17 | Recorded first Qwen AOT failure and qualified target graph-scope correction before native successor. |
 | 2026-11-17 | Verified rank3 diagnosis and target Dense rank0 strict state; released completed readers and advanced Qwen frontier. |
@@ -89,6 +90,10 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
+## Current Resume Checkpoint — 2026-11-17
+
+Execution worktree: `trace-fidelity-core020-port`, recovered HEAD `230c221`. Read [resume checkpoint](check_progress_2026-11-17_resume.md) and [verification report](test_report_2026-11-17_resume_checkpoint.md) first. Both CPU readers from1117ah have failed; live platform state is Stopped/RJobFailed, saved containers exit1. Their receipt freeze_released flags remain false, pending independent identity/release verification. Target Qwen native is Succeeded. Next is CPU reduction RCA, followed by qualified strict fake; do not wait on historical Running text below. All earlier frontier paragraphs are historical snapshots.
+
 ## Current Scope
 
 The user confirmed “continue” after the concrete B-stage direction was shared. The interview is complete; measurement diagnosis and migration validation are in progress. No tickets were requested.
@@ -105,7 +110,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | in-progress | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | completed | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
-| P5b: Migrate integration | in-progress | Target Dense rank0 strict state and release pass. First Qwen native fails at AOT graph determinism; original failure/1668source/GPUrelease retained. Target-only train_step diagnostic scope passes actual CPU Gloo/compiled-gradient/default/lifetime checks; successor nativeCUDA/state/operands remains required. |
+| P5b: Migrate integration | in-progress | Target Dense rank0 strict state and target Qwen native two-case execution pass. Both actual Qwen CPU operand qualifications failed after the prior handoff: unsupported TP reduction group and expert FP32 DP4 reconstruction mismatch. Resolve these before strict fake; see current resume checkpoint. |
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |
