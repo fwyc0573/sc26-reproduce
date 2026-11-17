@@ -1,0 +1,24 @@
+[
+  {
+    "name": "exp-1117-210326-311423",
+    "phase": "Succeeded",
+    "source_hashes": 1679,
+    "owner_exit_code": 0,
+    "source_hashes_unchanged": true,
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "saved_containers_exit0": true
+  },
+  {
+    "name": "exp-1117-210634-131228",
+    "phase": "Succeeded",
+    "source_hashes": 1676,
+    "owner_exit_code": 0,
+    "source_hashes_unchanged": true,
+    "mounts": {
+      "default": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "saved_containers_exit0": true
+  }
+]

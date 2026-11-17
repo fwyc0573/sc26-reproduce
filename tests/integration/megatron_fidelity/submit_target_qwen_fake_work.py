@@ -16,6 +16,7 @@ from steptron.utils.stepmind_control import RJobWorkers
 
 from submit_qwen_parallel_capture import inspect
 from submit_target_qwen_native_work import verify_hashes
+from submit_target_qwen_operands import completed_native
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -82,20 +83,17 @@ def main():
     if os.environ["STEPMIND_BACKEND"] != "rjob":
         raise ValueError("Strict Qwen fake requires the personal Python backend")
     client = get_rjob_client()
-    for owner in (native, qualification_owner):
-        job, replicas = inspect(client, owner["name"])
-        if job["status"]["phase"] != "Succeeded" or not replicas:
-            raise ValueError("Actual prerequisite job did not succeed")
-        if any("terminated" not in container["state"] or container["state"]["terminated"]["exitCode"] != 0
-               for row in replicas for container in row["status"]["containerStatuses"]):
-            raise ValueError("Actual prerequisite containers have not completed successfully")
+    prerequisite_completion = [completed_native(client, owner) for owner in (native, qualification_owner)]
     committed = 0
     resource_jobs = {}
     for path in options.resource_receipts:
         receipt = json.loads(path.read_text())
         if receipt["name"] in resource_jobs:
             continue
-        job, replicas = inspect(client, receipt["name"])
+        job = client.api.get_namespaced_custom_object(group=client.group, version=client.version,
+            namespace=client.namespace, plural=client.plural, name=receipt["name"], _request_timeout=15)
+        if job["metadata"]["labels"]["kubebrain.brainpp.cn/creator"] != "i-fengyicheng":
+            raise ValueError("GPU resource dependency belongs to another creator")
         phase = job["status"]["phase"]
         resource_jobs[receipt["name"]] = {"phase": phase, "gpu": receipt["gpu"]}
         if phase in ("Pending", "Starting", "Running"):
@@ -106,7 +104,8 @@ def main():
     sources.update(qualified["source_sha256"])
     for name in ("run_target_qwen_fake_work.py", "submit_target_qwen_fake_work.py", "target_qwen_fake_work.py",
                  "target_qwen_parallel_replay.py", "parallel_collective_replay.py", "target_dense_fake_work.py",
-                 "target_dense_replay.py", "target_moe_work_audit.py", "target_qwen_work_audit.py"):
+                 "target_dense_replay.py", "target_moe_work_audit.py", "target_qwen_work_audit.py",
+                 "submit_target_qwen_operands.py"):
         path = Path(__file__).with_name(name).resolve()
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
     for path in (options.native_work_report.resolve(), options.qualification_report.resolve()):
@@ -121,6 +120,7 @@ def main():
         "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
         "cpu_per_worker": options.cpu, "mem_gb_per_worker": options.memory_gb,
         "aggregate_committed_gpus_including_this": committed + 1, "resource_jobs": resource_jobs,
+        "prerequisite_completion": prerequisite_completion,
         "native_directory": str(native_directory), "target_source": business["target_source"],
         "qualification_directory": str(qualification_directory),
         "native_business_sha256": qualified["native_business_sha256"],

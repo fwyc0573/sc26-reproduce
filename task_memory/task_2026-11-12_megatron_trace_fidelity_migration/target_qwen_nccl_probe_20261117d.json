@@ -1,0 +1,550 @@
+{
+  "execution_completed": true,
+  "ranks": [
+    {
+      "rank": 0,
+      "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "nccl": [
+        2,
+        28,
+        9
+      ],
+      "execution_completed": true,
+      "diagnosis_sha256": "d71f1e155ab6fc1a7db899469e00876abf859e1519f500b093e26b6a42b46cf0",
+      "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l",
+      "cases": [
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 0,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank0/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false,
+          "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_nccl_probe_20261117d/group0_standalone.pt"
+        },
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 0,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank0/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false,
+          "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_nccl_probe_20261117d/group0_coalesced.pt"
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 4,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank4/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false,
+          "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_nccl_probe_20261117d/group4_standalone.pt"
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 4,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank4/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false,
+          "output_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_nccl_probe_20261117d/group4_coalesced.pt"
+        }
+      ],
+      "scope": "Original-operand communication diagnostic; physical topology may differ; no model/state/timing acceptance.",
+      "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-4d1fe4c5-9497-0e75-ec10-9cb73ef2ba3f)\nGPU 1: NVIDIA H800 (UUID: GPU-ff74590c-7b33-88b2-ea36-2fdfb2b9e8f8)\nGPU 2: NVIDIA H800 (UUID: GPU-e1f84f3c-c694-c847-0aba-241ed0ae2f61)\nGPU 3: NVIDIA H800 (UUID: GPU-dccb34bb-3874-41cf-14a5-babeabdb7fcb)\n",
+      "topology": "\t\u001b[4mGPU0\tGPU1\tGPU2\tGPU3\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tNIC5\tNIC6\tNIC7\tNIC8\tNIC9\tNIC10\tNIC11\tNIC12\tNIC13\tNIC14\tNIC15\tNIC16\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV8\tNV8\tNV8\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\t\t\t\tN/A\nGPU1\tNV8\t X \tNV8\tNV8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\t\t\t\tN/A\nGPU2\tNV8\tNV8\t X \tNV8\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\t\t\t\tN/A\nGPU3\tNV8\tNV8\tNV8\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\t\t\t\tN/A\nNIC0\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC1\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC2\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC4\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\t\t\t\t\nNIC5\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC6\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\t\t\t\t\nNIC7\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\t\t\t\t\nNIC8\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\t\t\t\t\nNIC9\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC10\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC11\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC12\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\tNODE\t\t\t\t\nNIC13\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\tNODE\t\t\t\t\nNIC14\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\tNODE\t\t\t\t\nNIC15\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \tNODE\t\t\t\t\nNIC16\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tPIX\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\tNODE\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n  NIC5: mlx5_5\n  NIC6: mlx5_6\n  NIC7: mlx5_7\n  NIC8: mlx5_8\n  NIC9: mlx5_9\n  NIC10: mlx5_10\n  NIC11: mlx5_11\n  NIC12: mlx5_12\n  NIC13: mlx5_13\n  NIC14: mlx5_14\n  NIC15: mlx5_15\n  NIC16: mlx5_16\n\n",
+      "nccl_environment": {
+        "NCCL_IB_TC": "186",
+        "NCCL_IB_FIFO_TC": "192",
+        "NCCL_IB_PCI_RELAXED_ORDERING": "1",
+        "NCCL_RAS_ENABLE": "1",
+        "NCCL_VERSION": "2.17.1-1",
+        "NCCL_SOCKET_IFNAME": "ens47np0",
+        "NCCL_NVLS_ENABLE": "0",
+        "NCCL_DEBUG_SUBSYS": "INIT,GRAPH,COLL,TUNING",
+        "NCCL_DEBUG": "TRACE",
+        "NCCL_IB_HCA": "",
+        "NCCL_RAS_ADDR": "0.0.0.0:28028",
+        "NCCL_IB_GID_INDEX": "",
+        "NCCL_DEBUG_FILE": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_nccl_probe_20261117d/nccl.%h.%p.log",
+        "NCCL_PXN_DISABLE": "1",
+        "NCCL_SET_THREAD_NAME": "1",
+        "NCCL_IB_QPS_PER_CONNECTION": "8",
+        "NCCL_IB_TIMEOUT": "21",
+        "NCCL_IB_DISABLE": "0",
+        "NCCL_IB_RETRY_CNT": "7"
+      }
+    },
+    {
+      "rank": 1,
+      "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "nccl": [
+        2,
+        28,
+        9
+      ],
+      "execution_completed": true,
+      "diagnosis_sha256": "d71f1e155ab6fc1a7db899469e00876abf859e1519f500b093e26b6a42b46cf0",
+      "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l",
+      "cases": [
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 1,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank1/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 1,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank1/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 5,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank5/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 5,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank5/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false
+        }
+      ],
+      "scope": "Original-operand communication diagnostic; physical topology may differ; no model/state/timing acceptance."
+    },
+    {
+      "rank": 2,
+      "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "nccl": [
+        2,
+        28,
+        9
+      ],
+      "execution_completed": true,
+      "diagnosis_sha256": "d71f1e155ab6fc1a7db899469e00876abf859e1519f500b093e26b6a42b46cf0",
+      "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l",
+      "cases": [
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 2,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank2/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 2,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank2/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 6,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank6/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 6,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank6/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false
+        }
+      ],
+      "scope": "Original-operand communication diagnostic; physical topology may differ; no model/state/timing acceptance."
+    },
+    {
+      "rank": 3,
+      "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "nccl": [
+        2,
+        28,
+        9
+      ],
+      "execution_completed": true,
+      "diagnosis_sha256": "d71f1e155ab6fc1a7db899469e00876abf859e1519f500b093e26b6a42b46cf0",
+      "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l",
+      "cases": [
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 3,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank3/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "original_rank": 3,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 0,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank3/step0/collective0.pt",
+          "actual": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "expected": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 7,
+          "mode": "standalone",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank7/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false
+        },
+        {
+          "original_members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "original_rank": 7,
+          "mode": "coalesced",
+          "step": 0,
+          "ordinal": 24,
+          "input_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions/rank7/step0/collective24.pt",
+          "actual": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "expected": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "native_output_exact": false
+        }
+      ],
+      "scope": "Original-operand communication diagnostic; physical topology may differ; no model/state/timing acceptance."
+    }
+  ],
+  "scope": "Original-operand communication diagnostic; physical topology may differ; no model/state/timing acceptance.",
+  "all_native_outputs_exact": false
+}

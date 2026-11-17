@@ -1,0 +1,22 @@
+[
+  {
+    "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261117c.json",
+    "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_20261117c/qualification.json",
+    "sha256": "1dae79fef4366de1e725f6f8cb81076c8ece97f343c88fe71f790e23d9145658"
+  },
+  {
+    "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_nccl_probe_20261117d.json",
+    "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_nccl_probe_20261117d/summary.json",
+    "sha256": "3b5a83b1d6474e9687aa55995dfdbac87e5419d112ac8d2a5849fa88006c0b4c"
+  },
+  {
+    "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_reduction_diagnosis_20261117a.json",
+    "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_reduction_diagnosis_20261117a/diagnosis.json",
+    "sha256": "412100fd54428f8b602be402e075c8d716261f70f384ee95f079b33b57b2cd50"
+  },
+  {
+    "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_reduction_diagnosis_20261117b.json",
+    "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_reduction_diagnosis_20261117b/diagnosis.json",
+    "sha256": "d71f1e155ab6fc1a7db899469e00876abf859e1519f500b093e26b6a42b46cf0"
+  }
+]
