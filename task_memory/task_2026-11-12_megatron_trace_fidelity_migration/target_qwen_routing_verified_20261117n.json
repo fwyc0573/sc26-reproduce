@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "case": "tensor_parallel",
+  "ranks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "steps": 15,
+  "rank_steps": 120,
+  "routing_boundaries": 5760,
+  "expert_tokens_exact": true,
+  "all_to_all_split_inventory_exact": true,
+  "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_routing_20261117k.json",
+  "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_routing_20261117k/qualification.json",
+  "sha256": "53782135b71c787f3cbd2a3b574317db68d31fda7300ad5f31ee37bd09fde038",
+  "bytes": 17864189,
+  "qualification_sha256": "1dae79fef4366de1e725f6f8cb81076c8ece97f343c88fe71f790e23d9145658",
+  "scope": "CPU native dispatcher metadata from original routing inputs; no GPU/state/timing acceptance."
+}

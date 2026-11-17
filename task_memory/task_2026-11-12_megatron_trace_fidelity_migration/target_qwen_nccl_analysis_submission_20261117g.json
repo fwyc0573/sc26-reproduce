@@ -17,7 +17,7 @@
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde"
   },
-  "freeze_released": false,
+  "freeze_released": true,
   "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
   "name": "exp-1117-213442-483685",
   "terminal": {
@@ -92,5 +92,7 @@
       }
     ]
   },
-  "source_hashes_unchanged": true
+  "source_hashes_unchanged": true,
+  "owner_exit_code": 0,
+  "source_release_checked_at": "2026-11-17T13:48:47.218652+00:00"
 }

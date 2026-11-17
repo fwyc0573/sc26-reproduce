@@ -1,0 +1,162 @@
+{
+  "job": {
+    "kind": "RJob",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1117-213604-335163",
+      "uid": "680ca56a-0307-493d-97b9-1305728d718c",
+      "creationTimestamp": "2026-11-17T13:36:04Z",
+      "deletionTimestamp": null,
+      "ownerReferences": null
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {
+      "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+    },
+    "stop_spec": {
+      "stopTimestamp": "2026-11-17T13:41:14Z"
+    },
+    "status": {
+      "phase": "Failed",
+      "reason": "RJobFailed",
+      "message": "Tasks with failed status: [default]",
+      "taskStatuses": {
+        "default": {
+          "failed": 1,
+          "taskStage": "stepmind-task-stage-1"
+        }
+      },
+      "finishTime": "2026-11-17T13:41:14Z",
+      "taskStage": "stepmind-task-stage-1"
+    }
+  },
+  "replica": {
+    "kind": "Replica",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1117-213604-335163-cfcd2084",
+      "uid": "ce5f1581-f69c-4ba1-9ac7-a123958591db",
+      "creationTimestamp": "2026-11-17T13:36:09Z",
+      "deletionTimestamp": null,
+      "ownerReferences": [
+        {
+          "apiVersion": "rjob.brainpp.cn/v1alpha1",
+          "kind": "RJob",
+          "name": "exp-1117-213604-335163",
+          "uid": "680ca56a-0307-493d-97b9-1305728d718c",
+          "controller": true,
+          "blockOwnerDeletion": true
+        }
+      ]
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {},
+    "stop_spec": {},
+    "status": {
+      "conditions": [
+        {
+          "type": "Initialized",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T13:36:14Z"
+        },
+        {
+          "type": "Ready",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T13:41:13Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "ContainersReady",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T13:41:13Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "PodScheduled",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T13:36:09Z"
+        }
+      ],
+      "hostIP": "10.191.6.11",
+      "podIP": "10.191.6.11",
+      "podIPs": [
+        {
+          "ip": "10.191.6.11"
+        }
+      ],
+      "startTime": "2026-11-17T13:36:14Z",
+      "containerStatuses": [
+        {
+          "name": "default",
+          "state": {
+            "terminated": {
+              "exitCode": 1,
+              "reason": "Error",
+              "message": "user command: exit status 1",
+              "startedAt": "2026-11-17T13:40:33Z",
+              "finishedAt": "2026-11-17T13:41:12Z",
+              "containerID": "containerd://32b08a412556e79d2b87521dcfcb46b2589a1f8be787187d4f72030bd54e6061"
+            }
+          },
+          "lastState": {},
+          "ready": false,
+          "restartCount": 0,
+          "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+          "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "containerID": "containerd://32b08a412556e79d2b87521dcfcb46b2589a1f8be787187d4f72030bd54e6061",
+          "started": false
+        }
+      ],
+      "qosClass": "Guaranteed",
+      "phase": "Failed",
+      "nodeName": "gpu-h800-0002.host.platform.shaipower.com",
+      "finishTimestamp": "2026-11-17T13:41:14Z"
+    }
+  },
+  "query_results": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false
+    },
+    {
+      "query": "replica-audit",
+      "ok": false
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "original_evidence_directory": "/data/ycfeng/tmp/sc26-rca-exp-1117-213604-335163",
+  "child_error": "ValueError: Fake all-to-all splits differ from native",
+  "audited_stop_actor": "UNKNOWN",
+  "scope": "Application failure precedes terminal failed container. All-operation audit requests timed out."
+}

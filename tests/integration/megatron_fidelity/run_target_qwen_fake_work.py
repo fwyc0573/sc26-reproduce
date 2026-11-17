@@ -20,8 +20,9 @@ def main():
             raise ValueError("Qualified fake source changed: " + name)
     native = Path(receipt["native_directory"])
     qualification = Path(receipt["qualification_directory"]) / "qualification.json"
+    routing = Path(receipt["routing_directory"]) / "qualification.json"
     for path, expected in ((native / "business.json", receipt["native_business_sha256"]),
-                           (qualification, receipt["qualification_sha256"])):
+                           (qualification, receipt["qualification_sha256"]), (routing, receipt["routing_sha256"])):
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError("Published Qwen input qualification changed: " + str(path))
     cloud = options.cloud_directory.resolve()
@@ -33,7 +34,8 @@ def main():
         raise ValueError("Strict fake worker requires one visible H800")
     command = [sys.executable, "-u", str(Path(__file__).with_name("target_qwen_fake_work.py")),
         "--target-source", receipt["target_source"], "--native-directory", str(native),
-        "--qualification-report", str(qualification), "--output-directory", str(cloud / ("rank" + str(receipt["rank"]))),
+        "--qualification-report", str(qualification), "--routing-report", str(routing),
+        "--output-directory", str(cloud / ("rank" + str(receipt["rank"]))),
         "--case", receipt["case"], "--rank", str(receipt["rank"])]
     with (cloud / "fake.log").open("x") as output:
         result = subprocess.run(command, cwd=receipt["target_source"], stdout=output, stderr=subprocess.STDOUT)
