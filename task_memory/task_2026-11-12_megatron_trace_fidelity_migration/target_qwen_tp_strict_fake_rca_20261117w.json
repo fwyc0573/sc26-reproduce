@@ -1,0 +1,97 @@
+{
+  "job": "exp-1117-215922-802246",
+  "verdict": "Application exception before platform termination; no native state PASS",
+  "first_exception": "RuntimeError: tensor dimension0:537 vs492",
+  "source_cause": "Distinct expert-TP group omitted by original ordinaryTP/EP object filter; native unequal all_gather reached FakeProcessGroup local-copy implementation.",
+  "failure_scope": "Passed prior all-to-all split check; failed native dispatch_postprocess expert tensor gather.",
+  "platform_audit_actor": "UNKNOWN",
+  "raw_directory": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246",
+  "queries": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false
+    },
+    {
+      "query": "replica-audit",
+      "ok": false
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "raw_evidence": [
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/objects.json",
+      "bytes": 3763,
+      "sha256": "4a8ce37b4abf07b9cd384803f83f9648245c4f91895e6f92b1210107016058df"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/replica-live-events.json",
+      "bytes": 11165,
+      "sha256": "f151b5493cd434410a2a268ac4b882dffa112e4ea3c2fcde61c1adb0dfe4155d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/rjob-live-events.json",
+      "bytes": 3387,
+      "sha256": "b18c66db1d708b490e373d8da70515ba629d27789436f2b131181502db163266"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/incident-logs.json",
+      "bytes": 10741,
+      "sha256": "fe4c02a72d61b8a256060511aad062c91c2e2f2fdc69864a264131cae7ec25c0"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/existing-deepscan.json",
+      "bytes": 1457,
+      "sha256": "b6858e4dcfa0aeb242faa724b92fff780d662ef377cecd547ba5f16378a1c3fc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/replica-historical-events.json",
+      "bytes": 1416,
+      "sha256": "a9f52b6fde267f06359fca2837b956372b2c9cc61bfab38443f1883426a87987"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/rjob-historical-events.json",
+      "bytes": 1956,
+      "sha256": "1f1b2099c0137d290216e30894ff38446ece5405762ac31c17ca12b29cf7283c"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/replica-audit.json",
+      "bytes": 893,
+      "sha256": "fc80aa32dc64426802096b4f293524c7a597b44b96616dea4f205128685faff2"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/rjob-audit.json",
+      "bytes": 878,
+      "sha256": "8725a38022797e4111a562abbfb9384a966a2b7c34c27f8fb317a20978d89e1d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-rca-exp-1117-215922-802246/index.json",
+      "bytes": 1513,
+      "sha256": "613266d31f815271a472a9450349b38d7808eeec6f6a0d060177e37d7a228a6e"
+    }
+  ],
+  "selected_workload_log": "target_qwen_tp_strict_fake_failure_20261117p.json",
+  "release": "target_qwen_reader_release_20261117q.json"
+}

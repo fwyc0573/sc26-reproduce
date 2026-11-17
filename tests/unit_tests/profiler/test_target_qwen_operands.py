@@ -63,6 +63,31 @@ def test_individual_scalar_matches_cannot_replace_one_fixed_tree(tmp_path):
     assert all(item["completed_outputs_exact"] for item in checks)
 
 
+def test_two_component_sum_uses_one_fixed_tree_for_both_components_and_steps(tmp_path):
+    from dense_reduction_replay import DenseReductionReplay
+
+    inputs = [torch.tensor([1e20, 2.71]), torch.tensor([-1e20, 1e20]),
+        torch.tensor([3.14, -1e20]), torch.tensor([2.71, 3.14])]
+    audits = {rank: {"steps": []} for rank in range(4)}
+    expected = ((inputs[1] + inputs[3]) + inputs[0]) + inputs[2]
+    directory = tmp_path / "samples/audit/reductions"
+    for step in range(2):
+        for rank, value in enumerate(inputs):
+            capture = DenseReductionCapture(directory, rank, step)
+            actual = value.clone()
+            capture.all_reduce(actual, "SUM", list(range(4)), lambda: actual.copy_(expected))
+            audits[rank]["steps"].append({"native_reduction_inputs": str(capture.finish())})
+    qualification = qualify_reductions(audits, tmp_path, 8, None, [])
+    assert qualification["passed"] and qualification["groups"][0]["shape"] == [2]
+    for step in range(2):
+        for rank, value in enumerate(inputs):
+            actual = value.clone()
+            replay = DenseReductionReplay(directory, rank, step, scalar_schedule=qualification)
+            replay.all_reduce(actual, "SUM", list(range(4)))
+            assert torch.equal(actual, expected)
+            assert replay.finish()[0]["output_exact"]
+
+
 @pytest.mark.parametrize('members,op,dtype', [
     (8, 'SUM', torch.int32),
     (8, 'MAX', torch.int32),

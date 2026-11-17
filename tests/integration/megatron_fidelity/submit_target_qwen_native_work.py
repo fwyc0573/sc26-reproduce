@@ -30,6 +30,7 @@ def verify_hashes(hashes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prerequisite-records", type=Path, required=True)
+    parser.add_argument("--parallel-readiness", type=Path, required=True)
     parser.add_argument("--cloud-directory", type=Path, required=True)
     parser.add_argument("--submission-report", type=Path, required=True)
     parser.add_argument("--work-report", type=Path, required=True)
@@ -53,8 +54,8 @@ def main():
         prepared = Path(row["prepared"])
         verify_hashes({str(prepared): row["prepared_sha256"]})
         verify_hashes(json.loads(prepared.read_text())["source_sha256"])
-    for name in ("target_qwen_audit_integration_verified_1115ib.json", "target_qwen_compiled_parallel_cpu_1117k.json"):
-        ready = json.loads((TASK / name).read_text())
+    for path in (TASK / "target_qwen_audit_integration_verified_1115ib.json", options.parallel_readiness):
+        ready = json.loads(path.read_text())
         if not ready["passed"]:
             raise ValueError("Qwen audit/parallel CPU integration is incomplete")
         verify_hashes(ready["source_sha256"])
@@ -70,7 +71,10 @@ def main():
         "--local-report", str(options.work_report), "--warmup-steps", str(options.warmup_steps),
         "--submission-report", str(options.submission_report)]
     recipe = prior["command"][2].split("exec ", 1)[0].replace("target_dense_operands_1115fk", options.cloud_directory.name)
-    recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\nexec " + shlex.join(command)
+    recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\n"
+    recipe += "export NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING\n"
+    recipe += "export NCCL_DEBUG_FILE=" + shlex.quote(str(options.cloud_directory / "nccl.%h.%p.log")) + "\n"
+    recipe += "exec " + shlex.join(command)
     worker_command = ["/bin/bash", "-c", recipe]
     config = ResourceConfig(cpu=64, gpu=8, mem_gb=256, replica=1, image=prior["image"],
         positive_tags=["H800"], extra_requirements=[], mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"],
@@ -102,7 +106,7 @@ def main():
     if committed + 8 > 8:
         raise RuntimeError("Target Qwen8GPU must wait for all current task GPU allocations to end")
     paths = list(Path(configs["target_source"]).rglob("*.py"))
-    paths += [Path(__file__), runner, configuration_path, datasets_path]
+    paths += [Path(__file__), runner, configuration_path, datasets_path, options.parallel_readiness.resolve()]
     paths += [ROOT / "tests/integration/megatron_fidelity" / name for name in (
         "capture_target_qwen_parallel_inputs.py", "capture_target_native.py", "target_work_audit.py",
         "target_qwen_work_audit.py", "target_moe_work_audit.py", "target_reduction_capture.py",

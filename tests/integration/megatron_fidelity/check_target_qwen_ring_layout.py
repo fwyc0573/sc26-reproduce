@@ -1,6 +1,7 @@
 """Test source-derived ring arithmetic against retained actual NCCL outputs."""
 
 import argparse
+from itertools import permutations
 import json
 from pathlib import Path
 
@@ -56,6 +57,15 @@ def main():
                 "first_differing_indices": mismatches[:16].tolist()}
             result["hypotheses"].append(check)
             print("TARGET_RING_LAYOUT", members, name, check, flush=True)
+        result["fixed_cycle_hypotheses"] = []
+        for tail in permutations(range(1, len(members))):
+            candidate = (0, *tail)
+            value = channel_ring_sum(inputs, schedule["channels"], schedule["chunk_elements"], candidate)
+            actual_identity = identity(tensor_identity(value))
+            check = {"cycle": list(candidate), "identity": actual_identity,
+                "original_native_exact": actual_identity == row["expected"]}
+            result["fixed_cycle_hypotheses"].append(check)
+            print("TARGET_RING_CYCLE", members, candidate, check["original_native_exact"], flush=True)
         report["groups"].append(result)
     report["execution_completed"] = True
     for path in (options.output, options.local_report):

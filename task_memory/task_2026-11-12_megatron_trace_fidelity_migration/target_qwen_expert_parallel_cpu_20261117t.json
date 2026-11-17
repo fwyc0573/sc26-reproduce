@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "ranks": [
+    {
+      "rank": 0,
+      "boundaries_exact": 16,
+      "original_error": "The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 0",
+      "normal_exception_restoration": true,
+      "changed_local_input_refused": true
+    },
+    {
+      "rank": 1,
+      "boundaries_exact": 16,
+      "original_error": "The size of tensor a (2) must match the size of tensor b (3) at non-singleton dimension 0",
+      "normal_exception_restoration": true,
+      "changed_local_input_refused": true
+    },
+    {
+      "rank": 2,
+      "boundaries_exact": 16,
+      "original_error": "The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 0",
+      "normal_exception_restoration": true,
+      "changed_local_input_refused": true
+    },
+    {
+      "rank": 3,
+      "boundaries_exact": 16,
+      "original_error": "The size of tensor a (2) must match the size of tensor b (3) at non-singleton dimension 0",
+      "normal_exception_restoration": true,
+      "changed_local_input_refused": true
+    }
+  ],
+  "boundaries_exact": 64,
+  "native_autograd_mapping_boundaries_exact": 32,
+  "distinct_group_objects": 4,
+  "variable_split_sizes": [
+    2,
+    3
+  ],
+  "scope": "Actual target CPU mappings and Torch FakeProcessGroup; synthetic peers and CPU allocation fixture. No native Qwen or timing acceptance.",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_expert_parallel.py": "50a21faf3e11e3291c9152a023f8da78e324d69e4e00b8c57941b63c4ddf0274",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py": "4eea829760dd22851d7b12ccc4cc072ee7a9a451c26df72def95d5574f84e5aa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "4d6dc6f5f76bfc60c73b15a70c4eb94e4de814e7af37e5a3030f62a3167eb34e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "31ebe0ae3cb2d9989a08820c6b18bac824786db9c36fcf532bdfdd07623709ee",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/mappings.py": "4c9510443311f5dbb35b2ff50bbd9e434225e65ee5ffe5bebbfafcfc356af20b"
+  }
+}

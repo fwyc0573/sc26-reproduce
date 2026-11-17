@@ -1,0 +1,43 @@
+{
+  "scope": "Fixed original8GPU subgroup cycle hypothesis from20261117o; qualify all calls before acceptance.",
+  "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l/expert_replicas/samples/audit/reductions",
+  "ready_sha256": "66103021ea0c3dfc8b70223ee16acbe5909de60362cb6a1149f1fb52b0942c7a",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024,
+    "layout": "channel_local"
+  },
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cycle": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cycle": [
+        0,
+        1,
+        3,
+        2
+      ]
+    }
+  ],
+  "diagnosis_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_ring_cycles_20261117o.json"
+}

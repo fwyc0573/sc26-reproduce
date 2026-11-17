@@ -24,7 +24,13 @@ def assemble_collective(record, inputs, peer_records):
         return reducers[record["op"]](*values)
 
     def scatter():
-        return reduce().chunk(len(members), dim=0)[position].contiguous()
+        value = reduce()
+        if "input_splits" in record:
+            splits = record["input_splits"]
+            if any(peer["input_splits"] != splits for peer in peer_records.values()):
+                raise ValueError("Native reduce-scatter split sizes differ across peers")
+            return value.split(splits, dim=0)[position].contiguous()
+        return value.chunk(len(members), dim=0)[position].contiguous()
 
     def exchange():
         parts = []
@@ -56,8 +62,8 @@ class ParallelCollectiveCapture:
         import torch
 
         members = list(members)
-        if len(members) != 2 or self.rank not in members:
-            raise ValueError("Native TP2/EP2 operand capture requires a two-member group")
+        if self.rank not in members or (len(members) != 2 and not (len(members) == 4 and kind == "all_gather")):
+            raise ValueError("Native operand capture requires TP2/EP2 or the joint four-member gather")
         record = {"rank": self.rank, "step": self.step, "ordinal": len(self.records),
                   "group_ordinal": self.group_counts[tuple(members)], "kind": kind,
                   "op": op, "members": members, "async_op": async_op}
@@ -68,6 +74,8 @@ class ParallelCollectiveCapture:
                 input_.size(0) // len(members)] * len(members)
             record["output_splits"] = [int(value) for value in output_splits] if output_splits is not None else [
                 input_.size(0) // len(members)] * len(members)
+        elif kind == "reduce_scatter" and input_splits is not None:
+            record["input_splits"] = [int(value) for value in input_splits]
         result = original()
         if async_op:
             result.wait()
@@ -100,7 +108,7 @@ def capture_parallel_collectives(distributed, active, groups):
     from torch.distributed import distributed_c10d
 
     originals = {name: getattr(distributed, name) for name in (
-        "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "all_to_all_single")}
+        "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "reduce_scatter", "all_to_all_single")}
 
     def observe(kind, input_, output, group, execute, **details):
         capture = active()
@@ -133,6 +141,15 @@ def capture_parallel_collectives(distributed, active, groups):
             lambda: originals["reduce_scatter_tensor"](output, input, op=op, group=group, async_op=async_op),
             op=str(op).split(".")[-1], async_op=async_op)
 
+    @wraps(originals["reduce_scatter"])
+    def reduce_scatter(output, input_list, op=distributed.ReduceOp.SUM, group=None, async_op=False):
+        if active() is None or not any(group is candidate for candidate in groups()):
+            return originals["reduce_scatter"](output, input_list, op=op, group=group, async_op=async_op)
+        return observe("reduce_scatter", torch.cat(input_list, dim=0), output, group,
+            lambda: originals["reduce_scatter"](output, input_list, op=op, group=group, async_op=async_op),
+            input_splits=[value.size(0) for value in input_list],
+            op=str(op).split(".")[-1], async_op=async_op)
+
     @wraps(originals["all_to_all_single"])
     def all_to_all_single(output, input, output_split_sizes=None, input_split_sizes=None, group=None, async_op=False):
         return observe("all_to_all", input, output, group,
@@ -142,7 +159,8 @@ def capture_parallel_collectives(distributed, active, groups):
 
     replacements = {"all_reduce": all_reduce, "all_gather": all_gather,
                     "all_gather_into_tensor": all_gather_into_tensor,
-                    "reduce_scatter_tensor": reduce_scatter_tensor, "all_to_all_single": all_to_all_single}
+                    "reduce_scatter_tensor": reduce_scatter_tensor, "reduce_scatter": reduce_scatter,
+                    "all_to_all_single": all_to_all_single}
     implementation_originals = {name: getattr(distributed_c10d, name) for name in replacements}
     for name, function in replacements.items():
         setattr(distributed, name, function)

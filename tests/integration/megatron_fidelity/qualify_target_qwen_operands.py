@@ -12,7 +12,10 @@ import numpy as np
 
 from audit_old_dense_work import tensor_identity
 from compare_dense_work_audits import identity
-from dense_reduction_replay import exact_scalar_reduction, four_member_sums, peer_collective, scalar_sum_trees, simple_ring_sum
+from dense_reduction_replay import (
+    exact_scalar_reduction, four_member_sums, peer_collective, scalar_sum_trees, simple_ring_sum,
+    tree_sum_reduction,
+)
 from parallel_collective_replay import qualify_parallel_collectives
 from qualify_target_dense_operands import input_identity, reduction_identity
 
@@ -160,12 +163,13 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 "completed_outputs_exact": False, "shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype)}
             results.append(result)
             exact_scalar = exact_scalar_reduction(inputs[0], record["op"])
-            scalar = len(members) in (4, 8) and inputs[0].numel() == 1 and inputs[0].dtype == torch.float32 and not exact_scalar
+            scalar = tree_sum_reduction(inputs[0], record["op"], members) and not exact_scalar
             if scalar:
                 if record["op"] != "SUM":
                     raise ValueError("Target Qwen FP32 scalar tree requires SUM")
                 if len(members) == 8:
-                    group = scalar_groups.setdefault(tuple(members), {"members": members, "steps": [], "calls": []})
+                    group = scalar_groups.setdefault(tuple(members), {"members": members, "shape": list(inputs[0].shape),
+                        "steps": [], "calls": []})
                     group["calls"].append((inputs, expected, result))
                     if step not in group["steps"]:
                         group["steps"].append(step)
@@ -173,7 +177,8 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 matches = [name for name, value in four_member_sums(inputs)
                            if identity(tensor_identity(value)) == expected]
                 result["matching_scalar_trees"] = matches
-                group = scalar_groups.setdefault(tuple(members), {"members": members, "steps": [], "trees": matches})
+                group = scalar_groups.setdefault(tuple(members), {"members": members, "shape": list(inputs[0].shape),
+                    "steps": [], "trees": matches})
                 group["trees"] = [name for name in group["trees"] if name in matches]
                 if step not in group["steps"]:
                     group["steps"].append(step)
@@ -210,7 +215,8 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                     result["completed_outputs_exact"] = True
         if not group["trees"] or sorted(group["steps"]) != list(range(len(next(iter(audits.values()))["steps"]))):
             raise ValueError("No single FP32 scalar addition tree matches every native group call")
-        groups.append({"members": group["members"], "steps": sorted(group["steps"]), "tree": group["trees"][0]})
+        groups.append({"members": group["members"], "shape": group["shape"],
+            "steps": sorted(group["steps"]), "tree": group["trees"][0]})
     return {"passed": True, "execution_completed": True, "native_input_directory": str(directory / "samples/audit/reductions"),
             "groups": groups, "scope": "One fixed scalar tree per group, exact for every captured call; no NCCL protocol claim."}
 

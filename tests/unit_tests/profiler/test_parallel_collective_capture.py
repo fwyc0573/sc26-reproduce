@@ -74,7 +74,7 @@ def test_public_hook_waits_for_async_result_and_restores_original_calls(tmp_path
     handle = SimpleNamespace(wait=Mock(side_effect=lambda: tensor.add_(2)))
     native = SimpleNamespace(ReduceOp=SimpleNamespace(SUM="SUM"),
         get_process_group_ranks=lambda value: [0, 1], **{name: Mock(return_value=handle) for name in (
-            "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "all_to_all_single")})
+            "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "reduce_scatter", "all_to_all_single")})
     original = native.all_reduce
     with capture_parallel_collectives(native, lambda: capture, lambda: (group,)):
         assert native.all_reduce(tensor, group=group, async_op=True) is handle
@@ -122,6 +122,23 @@ def test_private_gather_and_scatter_aliases_reach_the_public_hook(monkeypatch, t
         torch.distributed._all_gather_base(torch.empty(4, 3), torch.ones(2, 3), group=group)
         torch.distributed._reduce_scatter_base(torch.empty(2, 3), torch.ones(4, 3), group=group)
     assert [row["kind"] for row in capture.records] == ["all_gather", "reduce_scatter"]
+
+
+def test_variable_list_reduce_scatter_records_original_split_sizes(monkeypatch, tmp_path):
+    group = object()
+    monkeypatch.setattr(torch.distributed, "get_process_group_ranks", lambda candidate: [0, 1])
+    monkeypatch.setattr(torch.distributed, "reduce_scatter", lambda output, inputs, op, group, async_op:
+                        output.copy_(inputs[0] * 2))
+    capture = ParallelCollectiveCapture(tmp_path, 0, 0)
+    inputs = [torch.ones(2, 3), torch.full((3, 3), 2.0)]
+    output = torch.empty_like(inputs[0])
+    with capture_parallel_collectives(torch.distributed, lambda: capture, lambda: (group,)):
+        torch.distributed.reduce_scatter(output, inputs, group=group)
+    record = capture.records[0]
+    assert record["input_splits"] == [2, 3]
+    payload = torch.load(record["path"], weights_only=True)
+    assert torch.equal(payload["input"], torch.cat(inputs))
+    assert torch.equal(payload["output"], inputs[0] * 2)
 
 
 def gloo_capture_rank(rank, rendezvous, directory):

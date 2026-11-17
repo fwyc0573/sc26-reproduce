@@ -12,6 +12,18 @@ from audit_old_dense_work import deterministic_backward
 from parallel_collective_replay import ParallelCollectiveCapture, capture_parallel_collectives
 
 
+def target_parallel_groups():
+    """Include the native dense, expert and joint routing process-group objects."""
+    import torch
+    from megatron.core import parallel_state
+
+    getters = (parallel_state.get_tensor_model_parallel_group,
+        parallel_state.get_expert_model_parallel_group,
+        parallel_state.get_expert_tensor_parallel_group,
+        parallel_state.get_expert_tensor_and_model_parallel_group)
+    return tuple(group for getter in getters if torch.distributed.get_world_size(group := getter()) > 1)
+
+
 @contextmanager
 def observe_target_parallel_inputs(directory, deterministic_backward_enabled=False):
     """Preserve native step execution and retain each completed TP/EP boundary."""
@@ -53,14 +65,9 @@ def observe_target_parallel_inputs(directory, deterministic_backward_enabled=Fal
         finally:
             active = None
 
-    def groups():
-        candidates = (parallel_state.get_tensor_model_parallel_group(),
-                      parallel_state.get_expert_model_parallel_group())
-        return tuple(group for group in candidates if torch.distributed.get_world_size(group) == 2)
-
     with patch.object(training, "train_step", train_step), \
             patch.object(schedules, "backward_step", backward_step), \
-            capture_parallel_collectives(torch.distributed, lambda: active, groups):
+            capture_parallel_collectives(torch.distributed, lambda: active, target_parallel_groups):
         with patch.object(mappings, "dist_all_gather_func", torch.distributed.all_gather_into_tensor), \
                 patch.object(mappings, "dist_reduce_scatter_func", torch.distributed.reduce_scatter_tensor):
             yield

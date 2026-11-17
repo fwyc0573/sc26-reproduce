@@ -25,7 +25,7 @@ def rank_probe(rank, target, directory):
     try:
         world = distributed.group.WORLD
         originals = {name: getattr(distributed, name) for name in (
-            "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "all_to_all_single")}
+            "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "reduce_scatter", "all_to_all_single")}
 
         native_aliases = {name: getattr(mappings, name) for name in ("dist_all_gather_func", "dist_reduce_scatter_func")}
         before_deterministic = torch.are_deterministic_algorithms_enabled()
@@ -80,7 +80,9 @@ def rank_probe(rank, target, directory):
                 patch.object(torch.cuda, "current_device", return_value="cpu"), \
                 patch("megatron.training.get_args", return_value=SimpleNamespace(rank=rank)), \
                 patch.object(parallel_state, "get_tensor_model_parallel_group", return_value=world), \
-                patch.object(parallel_state, "get_expert_model_parallel_group", return_value=world):
+                patch.object(parallel_state, "get_expert_model_parallel_group", return_value=world), \
+                patch.object(parallel_state, "get_expert_tensor_parallel_group", return_value=world), \
+                patch.object(parallel_state, "get_expert_tensor_and_model_parallel_group", return_value=world):
             with capture.observe_target_parallel_inputs(directory / "operands", True):
                 for value in range(2):
                     assert training.train_step(value) == (value, rank)

@@ -9,37 +9,7 @@ import torch
 
 from audit_old_dense_work import tensor_identity
 from compare_dense_work_audits import identity
-from dense_reduction_replay import peer_collective
-
-
-def channel_ring_sum(inputs, channels, chunk_elements, cycle):
-    """Test v2.28.9 runRing with an isolated SIMPLE allreduce task partition."""
-    elements = inputs[0].numel()
-    # enqueue.cc: 16KiB minimum traffic, two bytes of ring traffic per input byte.
-    cell_elements = (16 << 10) // 2 // inputs[0].element_size()
-    cells = (elements + cell_elements - 1) // cell_elements
-    cells_per_channel = (cells + channels - 1) // channels
-    count = cells_per_channel * cell_elements
-    output = torch.empty_like(inputs[0])
-    for channel in range(channels):
-        grid_offset = channel * count
-        channel_count = min(count, elements - grid_offset)
-        for elem_offset in range(0, channel_count, len(cycle) * chunk_elements):
-            remaining = channel_count - elem_offset
-            actual_chunk = chunk_elements
-            if remaining < len(cycle) * chunk_elements:
-                actual_chunk = ((remaining + len(cycle) - 1) // len(cycle) + 3) // 4 * 4
-            for chunk in range(len(cycle)):
-                start = grid_offset + elem_offset + chunk * actual_chunk
-                stop = min(start + actual_chunk, grid_offset + channel_count)
-                if start >= stop:
-                    continue
-                order = [cycle[(chunk + offset) % len(cycle)] for offset in range(1, len(cycle) + 1)]
-                value = inputs[order[0]][start:stop] + inputs[order[1]][start:stop]
-                for rank in order[2:]:
-                    value.add_(inputs[rank][start:stop])
-                output[start:stop].copy_(value)
-    return output
+from dense_reduction_replay import channel_ring_sum, peer_collective
 
 
 def main():

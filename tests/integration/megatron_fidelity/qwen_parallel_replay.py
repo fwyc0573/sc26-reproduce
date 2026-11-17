@@ -42,7 +42,8 @@ class ParallelCollectiveReplay:
             for ordinal, record in enumerate(manifest["records"]):
                 group = tuple(record["members"])
                 if (record["rank"] != peer or record["step"] != step or record["ordinal"] != ordinal
-                        or len(group) != 2 or peer not in group or record["group_ordinal"] != counts[group]):
+                        or (len(group) != 2 and not (len(group) == 4 and record["kind"] == "all_gather"))
+                        or peer not in group or record["group_ordinal"] != counts[group]):
                     raise ValueError("Native parallel rank, group or boundary order changed")
                 index[(group, record["group_ordinal"])] = record
                 counts[group] += 1
@@ -70,7 +71,15 @@ class ParallelCollectiveReplay:
             received = list(output_splits) if output_splits is not None else [input_.size(0) // len(group)] * len(group)
             if sent != record["input_splits"] or received != record["output_splits"]:
                 raise ValueError("Fake all-to-all splits differ from native")
+        if kind == "reduce_scatter":
+            sent = list(input_splits) if input_splits is not None else [input_.size(0) // len(group)] * len(group)
+            expected = record.get("input_splits", [input_.size(0) // len(group)] * len(group))
+            if sent != expected:
+                raise ValueError("Fake reduce-scatter splits differ from native")
         peers = {peer: self.indexes[peer][key] for peer in group}
+        if kind == "all_gather" and output_splits is not None:
+            if list(output_splits) != [peer["input_identity"]["shape"][0] for peer in peers.values()]:
+                raise ValueError("Fake all-gather splits differ from native")
         inputs = {}
         local = input_.detach().cpu()
         for peer, metadata in peers.items():
@@ -88,6 +97,8 @@ class ParallelCollectiveReplay:
             if kind == "all_to_all" and any(payload[field] != metadata[field]
                     for field in ("input_splits", "output_splits")):
                 raise ValueError("Native all-to-all splits changed after qualification")
+            if kind == "reduce_scatter" and payload.get("input_splits") != metadata.get("input_splits"):
+                raise ValueError("Native reduce-scatter splits changed after qualification")
             if peer == self.rank:
                 if local.dtype != payload["input"].dtype or not torch.equal(local, payload["input"]):
                     raise ValueError("Fake local parallel send differs from native; replay refused")

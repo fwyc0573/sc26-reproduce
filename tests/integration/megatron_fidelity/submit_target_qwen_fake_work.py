@@ -28,8 +28,6 @@ def main():
     parser.add_argument("--native-work-report", type=Path, required=True)
     parser.add_argument("--qualification-submission", type=Path, required=True)
     parser.add_argument("--qualification-report", type=Path, required=True)
-    parser.add_argument("--routing-submission", type=Path, required=True)
-    parser.add_argument("--routing-report", type=Path, required=True)
     parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"), required=True)
     parser.add_argument("--rank", type=int, choices=range(8), required=True)
     parser.add_argument("--cloud-directory", type=Path, required=True)
@@ -71,30 +69,21 @@ def main():
         return 0
     qualified = json.loads(options.qualification_report.read_text())
     qualification_owner = json.loads(options.qualification_submission.read_text())
-    routing = json.loads(options.routing_report.read_text())
-    routing_owner = json.loads(options.routing_submission.read_text())
     if not (native["freeze_released"] and native["owner_exit_code"] == 0
             and native["terminal"]["phase"] == "Succeeded"
             and qualification_owner["freeze_released"] and qualification_owner["owner_exit_code"] == 0
-            and qualification_owner["terminal"]["phase"] == "Succeeded"
-            and routing_owner["freeze_released"] and routing_owner["owner_exit_code"] == 0
-            and routing_owner["terminal"]["phase"] == "Succeeded"):
+            and qualification_owner["terminal"]["phase"] == "Succeeded"):
         raise ValueError("Native and CPU qualification readers must have succeeded and released")
     if not (qualified["passed"] and qualified["execution_completed"] and qualified["case"] == options.case
             and qualification_owner["case"] == options.case and qualified["native_directory"] == str(native_directory)
             and qualified["native_business_sha256"] == hashlib.sha256(options.native_work_report.read_bytes()).hexdigest()):
         raise ValueError("Complete source-bound native Qwen operand qualification is required")
-    if not (routing["passed"] and routing["execution_completed"] and routing["case"] == options.case
-            and routing["native_directory"] == str(native_directory)
-            and routing["qualification_sha256"] == hashlib.sha256(options.qualification_report.read_bytes()).hexdigest()):
-        raise ValueError("Complete original routing-input qualification is required")
     verify_hashes(native["source_sha256"])
     verify_hashes(qualified["source_sha256"])
-    verify_hashes(routing["source_sha256"])
     if os.environ["STEPMIND_BACKEND"] != "rjob":
         raise ValueError("Strict Qwen fake requires the personal Python backend")
     client = get_rjob_client()
-    prerequisite_completion = [completed_native(client, owner) for owner in (native, qualification_owner, routing_owner)]
+    prerequisite_completion = [completed_native(client, owner) for owner in (native, qualification_owner)]
     committed = 0
     resource_jobs = {}
     for path in options.resource_receipts:
@@ -113,22 +102,18 @@ def main():
         raise ValueError("Strict Qwen fake would exceed the accepted eight-H800 B ceiling")
     sources = dict(native["source_sha256"])
     sources.update(qualified["source_sha256"])
-    sources.update(routing["source_sha256"])
     for name in ("run_target_qwen_fake_work.py", "submit_target_qwen_fake_work.py", "target_qwen_fake_work.py",
                  "target_qwen_parallel_replay.py", "parallel_collective_replay.py", "target_dense_fake_work.py",
                  "target_dense_replay.py", "target_moe_work_audit.py", "target_qwen_work_audit.py",
-                 "submit_target_qwen_operands.py", "target_qwen_routing_replay.py"):
+                 "submit_target_qwen_operands.py", "capture_target_qwen_parallel_inputs.py"):
         path = Path(__file__).with_name(name).resolve()
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
-    for path in (options.native_work_report.resolve(), options.qualification_report.resolve(), options.routing_report.resolve()):
+    for path in (options.native_work_report.resolve(), options.qualification_report.resolve()):
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
     row = next(row for row in business["commands"] if row["case"] == options.case)
     qualification_command = shlex.split(qualification_owner["command"][2])
     qualification_directory = Path(qualification_command[qualification_command.index("--output") + 1]).parent
     qualification_directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    routing_command = shlex.split(routing_owner["command"][2])
-    routing_directory = Path(routing_command[routing_command.index("--output") + 1]).parent
-    routing_directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     report = {"created_at": datetime.now(timezone.utc).isoformat(), "gpu": 1, "workers": 1,
         "case": options.case, "rank": options.rank, "expected_steps": row["steps"],
         "image": native["image"], "charged_group": "codesign", "command": worker_command,
@@ -138,8 +123,6 @@ def main():
         "prerequisite_completion": prerequisite_completion,
         "native_directory": str(native_directory), "target_source": business["target_source"],
         "qualification_directory": str(qualification_directory),
-        "routing_directory": str(routing_directory),
-        "routing_sha256": hashlib.sha256(options.routing_report.read_bytes()).hexdigest(),
         "native_business_sha256": qualified["native_business_sha256"],
         "qualification_sha256": hashlib.sha256(options.qualification_report.read_bytes()).hexdigest(),
         "source_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),

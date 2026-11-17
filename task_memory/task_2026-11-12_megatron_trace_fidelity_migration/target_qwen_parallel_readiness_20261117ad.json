@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_expert_parallel.py": "50a21faf3e11e3291c9152a023f8da78e324d69e4e00b8c57941b63c4ddf0274",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py": "4eea829760dd22851d7b12ccc4cc072ee7a9a451c26df72def95d5574f84e5aa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "4d6dc6f5f76bfc60c73b15a70c4eb94e4de814e7af37e5a3030f62a3167eb34e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "31ebe0ae3cb2d9989a08820c6b18bac824786db9c36fcf532bdfdd07623709ee",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/mappings.py": "4c9510443311f5dbb35b2ff50bbd9e434225e65ee5ffe5bebbfafcfc356af20b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_parallel_cpu_20261117t.json": "ffb161beed87f9a29fc1ef4351aa9ecbeb8385bd8836616615ccf24d0d06d2cf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py": "50eeaa15f43731a1538a174c69c7a16c5725865a26ffdc97902f3c951519443e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_parallel_gloo_20261117ab.json": "2d39c2a71abcd6b3fd112992e2138ea17894ab61059964d429f53c212ea5baac"
+  },
+  "reports": [
+    "target_qwen_expert_parallel_cpu_20261117t.json",
+    "target_qwen_parallel_gloo_20261117ab.json"
+  ],
+  "cpu_native_gloo_boundaries_exact": 28,
+  "cpu_native_expert_mapping_boundaries_exact": 64,
+  "host_launcher_regression": "Initial host20261117r61PASS includes both receipt tests; source unchanged.",
+  "company_runtime_regression": "20261117u62PASS includes actual Gloo capture/replay tests;2 unrelated worker Git ownership failures retained.",
+  "scope": "Prepared native communication capture/replay mechanisms, synthetic peer fixtures and actual CPU Gloo; no Qwen GPU state/timing acceptance."
+}

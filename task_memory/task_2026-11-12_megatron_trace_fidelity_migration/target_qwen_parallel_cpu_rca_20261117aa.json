@@ -1,0 +1,46 @@
+{
+  "job": "exp-1117-222412-915392",
+  "container_exit_code": 1,
+  "launcher_exit_code": 1,
+  "root_cause": "Worker Git ownership safety check rejects the current NFS worktree during two receipt tests; no communication assertion failure.",
+  "actual_suite": "62 passed,2 failed",
+  "failed_checks": "test_relative_receipt_survives_platform_callback[False/True]",
+  "original_log": "target_qwen_parallel_cpu_failure_20261117y.json",
+  "queries": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false
+    },
+    {
+      "query": "replica-audit",
+      "ok": false
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "audited_actor": "UNKNOWN",
+  "correction": "Process-scoped GIT_CONFIG_COUNT=1, key safe.directory, value exact current worktree; rerun affected two tests plus unexecuted native Gloo replay.",
+  "raw_evidence": "/data/ycfeng/tmp/sc26-rca-exp-1117-222412-915392"
+}

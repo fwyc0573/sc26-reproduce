@@ -1,0 +1,364 @@
+{
+  "execution_completed": true,
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual": {
+        "shape": [
+          81999360
+        ],
+        "dtype": "torch.float32",
+        "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+      },
+      "original_native": {
+        "shape": [
+          81999360
+        ],
+        "dtype": "torch.float32",
+        "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+      },
+      "parameters": {
+        "protocol": "SIMPLE",
+        "channels": 16,
+        "chunk_elements": 524288,
+        "minimum_chunk_elements": 1024,
+        "cycle": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "hypotheses": [
+        {
+          "name": "legacy_global",
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "e11e51bd3e621f2310d2ab4d5dc798a3dbb4d3fac5f38acf810009ad2d20426a"
+          },
+          "diagnostic_exact": false,
+          "original_native_exact": false,
+          "differing_values": 8992203,
+          "first_differing_indices": [
+            4427264,
+            4427268,
+            4427270,
+            4427274,
+            4427279,
+            4427282,
+            4427284,
+            4427286,
+            4427287,
+            4427292,
+            4427293,
+            4427298,
+            4427301,
+            4427304,
+            4427306,
+            4427309
+          ]
+        },
+        {
+          "name": "channel_local",
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "diagnostic_exact": true,
+          "original_native_exact": false,
+          "differing_values": 0,
+          "first_differing_indices": []
+        }
+      ],
+      "fixed_cycle_hypotheses": [
+        {
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "original_native_exact": true
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "fee0449f52b311db02d9dd15a8695d308bb23d175b7e9dbd9944809166698a28"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "da2439dbc71005377fe17a78b5133df7d3cab69ff227ba0fd6622ed5388ab96c"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d8a33a7ca52579ebdabeed65088dedad13831ffbf8ddf03ce759c11770416295"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4146f1f7e7c0c49bc114a76012e51056b563438d8d1adb6c97140a15cff1c95c"
+          },
+          "original_native_exact": false
+        }
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "actual": {
+        "shape": [
+          82000384
+        ],
+        "dtype": "torch.float32",
+        "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+      },
+      "original_native": {
+        "shape": [
+          82000384
+        ],
+        "dtype": "torch.float32",
+        "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+      },
+      "parameters": {
+        "protocol": "SIMPLE",
+        "channels": 16,
+        "chunk_elements": 524288,
+        "minimum_chunk_elements": 1024,
+        "cycle": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "hypotheses": [
+        {
+          "name": "legacy_global",
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4da7c349fb227d8e5c88e6cc2209f4d1745d826b1f6a2513b19d030117cccf4e"
+          },
+          "diagnostic_exact": false,
+          "original_native_exact": false,
+          "differing_values": 23019849,
+          "first_differing_indices": [
+            4427266,
+            4427268,
+            4427272,
+            4427275,
+            4427277,
+            4427278,
+            4427279,
+            4427281,
+            4427283,
+            4427288,
+            4427289,
+            4427290,
+            4427293,
+            4427299,
+            4427301,
+            4427303
+          ]
+        },
+        {
+          "name": "channel_local",
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "diagnostic_exact": true,
+          "original_native_exact": false,
+          "differing_values": 0,
+          "first_differing_indices": []
+        }
+      ],
+      "fixed_cycle_hypotheses": [
+        {
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "original_native_exact": true
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9dffffff0ac129e2a28d08f9032227a76e206e6a871aeb2bae66b38d4b0e6a7d"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0c6e8c33353fdc7566866dc252448f4ebf3fcadb375bec3e54c669c43e99ddec"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "50b580d3ab7e121a766f1b1931414cc9064dd6b3ee48d84152aa3178aa38b5b8"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "527a0bfa53cf4b34cf7b80ff561f22443f422a8e284b19f7d754e174bf7150ae"
+          },
+          "original_native_exact": false
+        }
+      ]
+    }
+  ],
+  "scope": "Observed RING/SIMPLE16-channel diagnostic arithmetic; no original qualification or timing acceptance."
+}

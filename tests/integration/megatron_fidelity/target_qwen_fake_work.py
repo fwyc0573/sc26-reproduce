@@ -108,7 +108,6 @@ def main():
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--native-directory", type=Path, required=True)
     parser.add_argument("--qualification-report", type=Path, required=True)
-    parser.add_argument("--routing-report", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"), required=True)
     parser.add_argument("--rank", type=int, choices=range(8), required=True)
@@ -155,7 +154,6 @@ def main():
     from target_dense_fake_work import compare_work
     from target_dense_replay import replay_pipeline_inputs
     from target_qwen_parallel_replay import replay_target_parallel_inputs
-    from target_qwen_routing_replay import replay_target_routing_inputs
     from compare_dense_work_audits import identity
     if not Path(entry.__file__).resolve().is_relative_to(target) or torch.cuda.device_count() != 1:
         raise ValueError("Strict Qwen fake requires the pinned entry and one visible physical GPU")
@@ -186,8 +184,7 @@ def main():
         "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
         "scope": "Native fake transport with strict original inputs, MoE gradients and state; no timing acceptance."}
     try:
-        with replay_target_routing_inputs(options.routing_report, options.qualification_report) as routing, \
-                replay_target_parallel_inputs(case_directory / "parallel", ready, business["deterministic_backward"]) as parallel, \
+        with replay_target_parallel_inputs(case_directory / "parallel", ready, business["deterministic_backward"]) as parallel, \
                 audit.installed(), replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference) as pipeline:
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
@@ -197,10 +194,8 @@ def main():
         moe = [identity(expected["moe"]) == identity(actual["moe"])
                for expected, actual in zip(reference["steps"], candidate["steps"], strict=True)]
         report.update(comparison=verdict, moe_forward_fields_equal=moe, moe_operand_checks=audit.moe_checks,
-                pipeline_receives=len(pipeline), parallel_replay=parallel, routing_replay=routing,
-                recorded_state_steps=len(audit.report["steps"]))
-        if (not verdict["exact"] or not all(moe) or len(audit.moe_checks) != len(reference["steps"])
-                or len(routing) != len(reference["steps"])):
+                pipeline_receives=len(pipeline), parallel_replay=parallel, recorded_state_steps=len(audit.report["steps"]))
+        if not verdict["exact"] or not all(moe) or len(audit.moe_checks) != len(reference["steps"]):
             raise ValueError("Target fake Qwen work or recorded state differs from native")
         report.update(execution_completed=True, passed=True)
     except Exception as error:
@@ -208,7 +203,7 @@ def main():
         raise
     finally:
         report["source_sha256"] = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (Path(__file__), audit_path, options.qualification_report, options.routing_report, ready)}
+            for path in (Path(__file__), audit_path, options.qualification_report, ready)}
         with (output / "business.json").open("x") as stream:
             json.dump(report, stream, indent=2)
     print("TARGET_QWEN_STRICT_FAKE_PASS", options.case, options.rank, len(audit.report["steps"]), flush=True)

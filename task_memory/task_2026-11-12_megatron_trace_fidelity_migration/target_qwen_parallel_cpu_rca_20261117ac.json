@@ -1,0 +1,42 @@
+{
+  "job": "exp-1117-223201-853656",
+  "scope": "Unnecessary worker repetition of host launcher checks; no communication replay ran.",
+  "root_cause": "Git ownership still rejects exact worktree despite process GIT_CONFIG_COUNT settings. Exact Git compatibility cause unverified; further work not needed for the actual host launcher.",
+  "raw_directory": "/data/ycfeng/tmp/sc26-rca-exp-1117-223201-853656",
+  "queries": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false
+    },
+    {
+      "query": "replica-audit",
+      "ok": false
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "audited_actor": "UNKNOWN",
+  "correction": "Stop the worker Git detour; retain already-passed actual host launcher checks and company62PASS; required standalone native Gloo successorabPASS."
+}

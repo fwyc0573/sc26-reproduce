@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-17 | Added complete four-group communication coverage before strict fake; retained subset limits. |
 | 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
 | 2026-11-17 | Recorded target native terminal publication, two CPU launcher failures and verified relative-receipt repair. |
 | 2026-11-17 | Recorded first Qwen AOT failure and qualified target graph-scope correction before native successor. |
@@ -92,9 +93,11 @@
 
 ## Current Reduction Diagnosis — 2026-11-17
 
-TP complete original operand CPU qualification20261117c PASS (120ranksteps,3993unique reductions). Canonical publication hashes verified. First strict TP rank0 exp-1117-213604-335163 FAILED before the first expert exchange because its split counts differ. Source inspection identifies the omitted joint TP×EP routing-count gather. Original-input CPU qualification20261117k now PASS:5760routing boundaries across120ranksteps reproduce native expert token vectors and the entire forward/backward split inventory. CPU native-dispatcher replay20261117l reproduces the missing-gather failure, then passes16checks with local-count refusal and normal/exception restoration. Integrate the qualified input-only gather and rerun rank0 before other ranks.
+P5b communication coverage is the immediate prerequisite. Original TP CPU20261117c and routing20261117k pass for the retained subset; they do not establish complete native group coverage. Strict rank0 successors20261117e/m FAILED respectively at joint TP×EP counts and unequal expert-TP all-gather. Missing expert-TP gradient operands cannot be reconstructed from old captures without inventing peer inputs.
 
-Expert: channel-local CPU arithmetic now matches both full actual RING/SIMPLE16-channel diagnostic outputs exactly (20261117h), but neither matches the original native eight-GPU run. Do not substitute probe outputs or claim original qualification. Investigate original ring topology using this validated implementation; any eight-GPU diagnostic waits until TP GPU work releases to preserve the shared eight-H800 ceiling. Repair worktree: `trace-fidelity-target-reductions`; native input source remains unchanged in core020. All formal timing and B/A acceptance remain pending.
+Complete four-group/API inventory -> qualify current capture/replay on CPU -> fresh native capture with all four group objects and variable list reduce-scatter -> qualify every new original input -> strict rank0 then remaining ranks/state. Actual CPU FakeProcessGroup/native-autograd fixture20261117t passes64 boundaries; actual Gloo/company20261117ab now PASS (28 exact original/replayed boundaries). Stop GPU retries against incomplete old inputs. Reuse unchanged model/runtime/configuration/dataset/constructor prerequisites.
+
+Expert ring diagnosis20261117o: one fixed channel-local16-channel cycle [0,1,3,2] matches both complete original step0 buffers. Qualify this unchanged schedule across all captured calls before expert strict fake. Preserve original source/artifacts. Formal coarse timing, complete B matrix, A and final consolidation remain unfinished.
 
 ## Previous Resume Checkpoint — 2026-11-17
 

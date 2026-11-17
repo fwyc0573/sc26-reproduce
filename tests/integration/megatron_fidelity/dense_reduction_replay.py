@@ -120,6 +120,48 @@ def scalar_sum(inputs, tree):
     return value
 
 
+def channel_ring_sum(inputs, channels, chunk_elements, cycle):
+    """Apply NCCL v2.28.9 channel-local cell and tail partitioning."""
+    import torch
+
+    elements = inputs[0].numel()
+    # enqueue.cc partitions SIMPLE allreduce traffic into 16 KiB cells.
+    cell_elements = (16 << 10) // 2 // inputs[0].element_size()
+    cells = (elements + cell_elements - 1) // cell_elements
+    count = ((cells + channels - 1) // channels) * cell_elements
+    output = torch.empty_like(inputs[0])
+    for channel in range(channels):
+        grid_offset = channel * count
+        channel_count = min(count, elements - grid_offset)
+        for elem_offset in range(0, channel_count, len(cycle) * chunk_elements):
+            remaining = channel_count - elem_offset
+            actual_chunk = chunk_elements
+            if remaining < len(cycle) * chunk_elements:
+                # runRing aligns the tail to a 16-byte vector of FP32 elements.
+                actual_chunk = ((remaining + len(cycle) - 1) // len(cycle) + 3) // 4 * 4
+            for chunk in range(len(cycle)):
+                start = grid_offset + elem_offset + chunk * actual_chunk
+                stop = min(start + actual_chunk, grid_offset + channel_count)
+                if start >= stop:
+                    continue
+                order = [cycle[(chunk + offset) % len(cycle)] for offset in range(1, len(cycle) + 1)]
+                value = inputs[order[0]][start:stop] + inputs[order[1]][start:stop]
+                for rank in order[2:]:
+                    value.add_(inputs[rank][start:stop])
+                output[start:stop].copy_(value)
+    return output
+
+
+TREE_SUM_SHAPES = {(4, (1,)), (8, (1,)), (4, (2,))}
+
+
+def tree_sum_reduction(tensor, op, members):
+    """Classify the observed scalar and two-component FP32 SUM boundaries."""
+    import torch
+
+    return (len(members), tuple(tensor.shape)) in TREE_SUM_SHAPES and tensor.dtype == torch.float32 and op == "SUM"
+
+
 def simple_ring_sum(inputs, schedule):
     """Apply one fixed SIMPLE ring schedule to the complete qualified FP32 buffer."""
     import torch
@@ -135,6 +177,10 @@ def simple_ring_sum(inputs, schedule):
     if any(value.ndim != 1 or value.dtype != torch.float32 or value.shape != inputs[0].shape
            or value.device != inputs[0].device for value in inputs):
         raise ValueError("SIMPLE ring replay requires matching flat FP32 operands")
+    if schedule.get("layout") == "channel_local":
+        return channel_ring_sum(inputs, channels, chunk_elements, cycle)
+    if schedule.get("layout") not in (None, "global"):
+        raise ValueError("The qualified SIMPLE ring layout is unsupported")
     output = torch.empty_like(inputs[0])
     elements = output.numel()
     loop_elements = len(cycle) * channels * chunk_elements
@@ -208,14 +254,15 @@ class DenseReductionReplay:
         schedule = None
         scalar_tree = None
         exact_scalar = exact_scalar_reduction(tensor, op)
-        if len(members) > 2 and tensor.numel() == 1 and not exact_scalar:
+        if tree_sum_reduction(tensor, op, members) and not exact_scalar:
             if self.scalar_schedule is None or op != "SUM" or tensor.dtype != torch.float32:
                 raise ValueError("FP32 scalar SUM requires a qualified scalar schedule")
             qualified = self.scalar_schedule
             if (not qualified["passed"] or not qualified["execution_completed"]
                     or Path(qualified["native_input_directory"]).resolve() != self.directory.resolve()):
                 raise ValueError("Scalar schedule is unqualified or belongs to different native operands")
-            group = next((row for row in qualified["groups"] if row["members"] == members), None)
+            group = next((row for row in qualified["groups"] if row["members"] == members
+                and row.get("shape", [1]) == list(tensor.shape)), None)
             if group is None or self.step not in group["steps"]:
                 raise ValueError("Native scalar group or step is absent from the qualified schedule")
             scalar_tree = group["tree"]

@@ -116,6 +116,48 @@ def test_rejects_all_to_all_split_changes(tmp_path):
             input_splits=[2, 1], output_splits=splits[0])
 
 
+@pytest.mark.parametrize("kind", ["all_gather", "reduce_scatter"])
+def test_unequal_expert_tensor_parallel_splits(tmp_path, kind):
+    splits = [1, 3]
+    if kind == "all_gather":
+        sends = [torch.tensor([[2.0, 3.0]]), torch.arange(6, dtype=torch.float32).reshape(3, 2)]
+        outputs = [torch.cat(sends)] * 2
+    else:
+        sends = [torch.arange(8, dtype=torch.float32).reshape(4, 2),
+            torch.arange(8, 16, dtype=torch.float32).reshape(4, 2)]
+        outputs = (sends[0] + sends[1]).split(splits)
+    for rank in range(2):
+        capture = ParallelCollectiveCapture(tmp_path, rank, 0)
+        capture.collective(kind, sends[rank], outputs[rank], [0, 1], lambda: None,
+            input_splits=splits if kind == "reduce_scatter" else None)
+        capture.finish()
+    readiness = write_readiness(tmp_path, [0, 1])
+    for rank in range(2):
+        replay = ParallelCollectiveReplay(tmp_path, rank, 0, readiness)
+        details = {"input_splits" if kind == "reduce_scatter" else "output_splits": splits}
+        actual = replay.reconstruct(kind, sends[rank], [0, 1], **details)
+        assert torch.equal(actual, outputs[rank])
+        assert len(replay.finish()) == 1
+        replay = ParallelCollectiveReplay(tmp_path, rank, 0, readiness)
+        with pytest.raises(ValueError, match="splits differ"):
+            replay.reconstruct(kind, sends[rank], [0, 1], **{next(iter(details)): [2, 2]})
+
+
+def test_joint_four_member_routing_count_gather(tmp_path):
+    sends = [torch.arange(32, dtype=torch.int64) + rank for rank in range(4)]
+    expected = torch.cat(sends)
+    for rank in range(4):
+        capture = ParallelCollectiveCapture(tmp_path, rank, 0)
+        capture.collective("all_gather", sends[rank], expected, list(range(4)), lambda: None)
+        capture.finish()
+    readiness = write_readiness(tmp_path, list(range(4)))
+    for rank in range(4):
+        replay = ParallelCollectiveReplay(tmp_path, rank, 0, readiness)
+        actual = replay.reconstruct("all_gather", sends[rank], list(range(4)), output_splits=[32] * 4)
+        assert torch.equal(actual, expected)
+        assert len(replay.finish()) == 1
+
+
 
 def test_group_order_allows_independent_groups_to_run_in_a_different_order(tmp_path):
     captures = {rank: ParallelCollectiveCapture(tmp_path, rank, 0) for rank in range(4)}

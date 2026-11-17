@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "commands": [
+    {
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_parallel_cpu_20261117ab/gloo",
+        "--report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_parallel_gloo_20261117ab.json"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_parallel_cpu_20261117ab/command0.log"
+    }
+  ],
+  "scope": "Company CPU source-bound regression and actual Gloo/native replay; no GPU/state/timing acceptance."
+}
