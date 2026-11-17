@@ -271,3 +271,11 @@ resume the task tip: there are many worktrees and task docs, i have no idea abou
 ```
 
 First reconstruct current progress and next actions from all worktrees and actual outputs; preserve existing decisions.
+
+## [Original Request] Continue after restored checkpoint
+
+```text
+continue
+```
+
+Continue existing P5b reduction diagnosis and strict-fake readiness from the restored checkpoint; accepted source, thresholds, B-before-A sequence and resource limits carry forward.

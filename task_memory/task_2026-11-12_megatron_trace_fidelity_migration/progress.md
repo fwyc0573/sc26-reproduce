@@ -5821,3 +5821,17 @@ Next actions:
 3. Close P3/P4 formal compute, default/observer/overlap and P6B full fake, then scoped P6A and P7. Consolidate distinct commits/evidence into final branch after validation; do not delete worktrees on the basis of names.
 
 This turn restores context and reports progress first, as requested. No runtime code, GPU submission/control, merge or cleanup was performed.
+
+
+## P5b reduction diagnosis — 2026-11-17 continuation
+
+in-progress: source verification proves all1675 TP/1676 expert frozen hashes unchanged and both old launcher PIDs absent. Exact personal API independently confirms Stopped/RJobFailed and creator/current-machine NFS; recorded failed readers released in target_qwen_failed_operand_release_20261117.json. Original qualification outputs and container exit1 evidence retained. Remote SSH cloud read failed DNS; use local personal CPU RJob instead.
+
+Ranked hypotheses before probes: (1) actual target TP adds a group outside1/2/4; manifests must identify op/dtype, (2) target expert output uses another fixed FP32 sum tree, test all15 complete-buffer digests, (3) updated NCCL layout differs from old ring, test source-derived layout only if tree probes refuse. No production behavior change before actual reproduction.
+
+CPU diagnostic exp-1117-204349-356346 submitted via existing ResourceConfig/spawn_tasks lifecycle,0GPU/16CPU/64GB/codesign/companyimage/localNFS. Launcher tool session82950 must stay alive. New diagnostic reads original manifests, verifies original first reduction inputs, reproduces old fixed ring and computes complete-buffer hashes for15 fixed trees; no native outputs are copied. Initial read-only preflight used old inspect helper and encountered expired replica404 before submission; temporary launcher corrected to read exact terminal RJob, with saved original container evidence retained. Source files are frozen during this CPU read.
+
+
+completed CPU diagnosis20261117a: exp-1117-204349-356346 Succeeded/container0/launcher0; original frozen hashes exact and reader released. Original source paths remain unchanged. Actual new8-member reductions comprise int32SUM, FP32SUM and int32MAX. Expert historicalring first full buffer mismatch reproduced and all15fixed whole-buffer addition trees rejected. No arithmetic/native output substituted. See test_report_2026-11-17_target_reduction_diagnosis.md.
+
+check-progress self-check: P5b diagnosis milestone PASS; both actual qualifications remain FAILED, P5b/P3/P4/P6B/P6A/P7 TODO. D1/D2/D3/D5/D6/D7 CLEAR; D4 NO DATA beyond this focused probe; S5 old Running入口已修正。Nextfrontier: source-derived target ring layout and8-member scalar reconstruction. Stop extending the completed metadata/tree probe. Source-preserving repair worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions` branches from8ed40e4; final consolidation remains required. This avoids changing native capture source paths or repeating8GPU capture solely for reader bookkeeping.

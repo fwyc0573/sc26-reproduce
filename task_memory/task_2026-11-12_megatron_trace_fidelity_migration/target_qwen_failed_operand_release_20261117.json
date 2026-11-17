@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-11-17T12:43:49.349472+00:00",
+  "readers": [
+    {
+      "name": "exp-1117-012121-014991",
+      "status": {
+        "phase": "Stopped",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "terminated": 1
+          }
+        },
+        "finishTime": "2026-11-16T17:46:59Z"
+      },
+      "hashes_exact": 1675,
+      "live_replicas": [],
+      "saved_container_exit": 1,
+      "scope": "Completed failed reader release; no qualification success."
+    },
+    {
+      "name": "exp-1117-012120-994876",
+      "status": {
+        "phase": "Stopped",
+        "reason": "RJobFailed",
+        "message": "Tasks with failed status: [default]",
+        "taskStatuses": {
+          "default": {
+            "terminated": 1
+          }
+        },
+        "finishTime": "2026-11-16T17:44:40Z"
+      },
+      "hashes_exact": 1676,
+      "live_replicas": [],
+      "saved_container_exit": 1,
+      "scope": "Completed failed reader release; no qualification success."
+    }
+  ]
+}

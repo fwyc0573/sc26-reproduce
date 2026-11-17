@@ -90,7 +90,11 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Resume Checkpoint — 2026-11-17
+## Current Reduction Diagnosis — 2026-11-17
+
+Zero-GPU diagnosis20261117a completed: actual8-member int32SUM/FP32SUM/int32MAX requires added replay coverage; old expert ring and15whole-buffer tree hypotheses do not reproduce native output. Next test target NCCL channel-local layout from pinned upstream source. Repair worktree: `trace-fidelity-target-reductions`; original native source paths remain in core020 unchanged. Formal criteria remain pending. See [diagnosis report](test_report_2026-11-17_target_reduction_diagnosis.md).
+
+## Previous Resume Checkpoint — 2026-11-17
 
 Execution worktree: `trace-fidelity-core020-port`, recovered HEAD `230c221`. Read [resume checkpoint](check_progress_2026-11-17_resume.md) and [verification report](test_report_2026-11-17_resume_checkpoint.md) first. Both CPU readers from1117ah have failed; live platform state is Stopped/RJobFailed, saved containers exit1. Their receipt freeze_released flags remain false, pending independent identity/release verification. Target Qwen native is Succeeded. Next is CPU reduction RCA, followed by qualified strict fake; do not wait on historical Running text below. All earlier frontier paragraphs are historical snapshots.
 
