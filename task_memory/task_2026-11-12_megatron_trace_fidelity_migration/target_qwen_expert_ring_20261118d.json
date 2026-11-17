@@ -1,0 +1,44 @@
+{
+  "scope": "Fixed whole-buffer cycle declared from both complete original step-zero inputs before all-step qualification. No per-call selection, saved output substitution or NCCL algorithm/protocol claim.",
+  "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/reductions",
+  "parameters": {
+    "protocol": "SIMPLE",
+    "channels": 16,
+    "chunk_elements": 524288,
+    "minimum_chunk_elements": 1024,
+    "layout": "channel_local"
+  },
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cycle": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cycle": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "diagnosis_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_ring_cycles_20261118c.json",
+  "diagnosis_sha256": "60a7b1f311f7fe5722a31278b1927e95ec6697bc99e682b4e046012dd65c69d9",
+  "all_step_qualification": "pending; candidate must reproduce every original reduction across all 15 steps"
+}

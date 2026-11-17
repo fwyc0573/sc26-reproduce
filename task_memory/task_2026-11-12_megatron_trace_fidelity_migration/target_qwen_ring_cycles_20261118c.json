@@ -1,0 +1,294 @@
+{
+  "execution_completed": true,
+  "groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "step": 0,
+      "ordinal": 0,
+      "shape": [
+        81999360
+      ],
+      "original_inputs_exact": true,
+      "expected": {
+        "shape": [
+          81999360
+        ],
+        "dtype": "torch.float32",
+        "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+      },
+      "parameters": {
+        "protocol": "SIMPLE",
+        "channels": 16,
+        "chunk_elements": 524288,
+        "minimum_chunk_elements": 1024,
+        "layout": "channel_local"
+      },
+      "fixed_cycle_hypotheses": [
+        {
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "63833438af2f5339e4fb1d424ac955c2cbfa03cfe3a7cdbf01c0ac63c4f33ede"
+          },
+          "original_native_exact": true
+        },
+        {
+          "cycle": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "f5d724de5e7c9e3699294d141378f430a7ac0ae0341360580ebde65a5a1dcf0a"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "fee0449f52b311db02d9dd15a8695d308bb23d175b7e9dbd9944809166698a28"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "da2439dbc71005377fe17a78b5133df7d3cab69ff227ba0fd6622ed5388ab96c"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "d8a33a7ca52579ebdabeed65088dedad13831ffbf8ddf03ce759c11770416295"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "identity": {
+            "shape": [
+              81999360
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4146f1f7e7c0c49bc114a76012e51056b563438d8d1adb6c97140a15cff1c95c"
+          },
+          "original_native_exact": false
+        }
+      ],
+      "matching_cycles": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "step": 0,
+      "ordinal": 24,
+      "shape": [
+        82000384
+      ],
+      "original_inputs_exact": true,
+      "expected": {
+        "shape": [
+          82000384
+        ],
+        "dtype": "torch.float32",
+        "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+      },
+      "parameters": {
+        "protocol": "SIMPLE",
+        "channels": 16,
+        "chunk_elements": 524288,
+        "minimum_chunk_elements": 1024,
+        "layout": "channel_local"
+      },
+      "fixed_cycle_hypotheses": [
+        {
+          "cycle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "743ff8ae95af8914fa61842c172edd236b24b6087231d4f1833ded6b51824540"
+          },
+          "original_native_exact": true
+        },
+        {
+          "cycle": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "c3083c088fdd43bd157589f8ac1e0076243c41b9a6c7b9110520260f240878c6"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "9dffffff0ac129e2a28d08f9032227a76e206e6a871aeb2bae66b38d4b0e6a7d"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "0c6e8c33353fdc7566866dc252448f4ebf3fcadb375bec3e54c669c43e99ddec"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "50b580d3ab7e121a766f1b1931414cc9064dd6b3ee48d84152aa3178aa38b5b8"
+          },
+          "original_native_exact": false
+        },
+        {
+          "cycle": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "identity": {
+            "shape": [
+              82000384
+            ],
+            "dtype": "torch.float32",
+            "sha256": "527a0bfa53cf4b34cf7b80ff561f22443f422a8e284b19f7d754e174bf7150ae"
+          },
+          "original_native_exact": false
+        }
+      ],
+      "matching_cycles": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "scope": "Fixed whole-buffer cycle hypotheses on original step-zero sends; later steps, strict fake state and timing remain unqualified. No NCCL algorithm/protocol inference.",
+  "publications": [
+    {
+      "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_20261117ai/qualification.json",
+      "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261117ai.json",
+      "sha256": "30961043689397a8361a4e0160fd7a9215b50628d438028cbb51d9dec0d845f7",
+      "exact": true
+    },
+    {
+      "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_operands_20261117ai/qualification.json",
+      "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261117ai.json",
+      "sha256": "92931061acb532401c4ce239f20964cc2fa90ba6ec79bdb0f9bd3ed2d0e5702e",
+      "exact": true
+    },
+    {
+      "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/business.json",
+      "local": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_business_20261117x.json",
+      "sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+      "exact": true
+    }
+  ]
+}

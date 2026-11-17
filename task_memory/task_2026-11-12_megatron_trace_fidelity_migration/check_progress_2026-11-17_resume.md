@@ -2,62 +2,62 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-11-17 | Expert all15step retained-input qualification passes; complete native capture running after CPU readiness. |
-| 2026-11-17 | Corrected missing complete-group prerequisite after expertTP failure;64 CPU mappings pass. |
-| 2026-11-17 | Reconstructed worktree ownership and actual qualification failures from current local outputs and personal API. |
+| 2026-11-18 | Complete TP CPU PASS advances to strict GPU; expert fixed0123 candidate advances to all-step CPU qualification. |
+| 2026-11-17 | Expert subset qualification passes; complete native capture and complete CPU qualification replace incomplete coverage. |
+| 2026-11-17 | Reconstructed worktree ownership and corrected worker launcher/Git detour. |
 
 ## 1. 规划完成情况
 
-**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6（P5b旧捕获子集通过，完整group覆盖仍未通过）。
+**汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 0｜TODO 6。P5b 的 Expert 旧顺序子检查失败，整体迁移仍为 TODO。
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| P1 基线/worktree | PASS | 基线及隔离工作树已建立 |
-| P2 决策 | PASS | 固定版本、B先A后、8H800、5%/10%已确认 |
-| P3 旧实现测量 | TODO | Dense诊断完成，正式compute仍未过 |
-| P4 修正 | TODO | 多项修正和状态验证完成，完整验收未过 |
+| P1 基线/worktree | PASS | 原始基线和隔离工作树已建立 |
+| P2 决策 | PASS | 固定版本、B先A后、最多8H800、5%/10%阈值已确认 |
+| P3 旧实现测量 | TODO | Dense诊断完成，正式coarse compute验收仍未通过 |
+| P4 修正 | TODO | 已验证多项修正；正式完整矩阵未通过 |
 | P5a 兼容性映射 | PASS | 固定目标兼容性已映射 |
-| P5b 迁移 | TODO | Dense rank0通过；旧Qwen捕获子集通过；两次strict fake失败暴露遗漏group；64 CPU映射和28 Gloo边界通过；新完整native240ranksteps通过；完整CPU资格并行执行 |
-| P6B B阶段 | TODO | 性能/overlap/全尺寸fake矩阵未完成 |
-| P6A A阶段 | TODO | 等待B完成及资源范围确定 |
-| P7 最终交付 | TODO | skill草稿、最终归档和分支汇总未完成 |
+| P5b 迁移 | TODO | Dense rank0严格状态通过；完整Qwen native240ranksteps通过；TP完整CPU输入通过，strict rank0 GPU运行中；Expert固定0123候选正在全15步CPU核对 |
+| P6B B阶段 | TODO | 正式性能、overlap、全尺寸fake矩阵未完成 |
+| P6A A阶段 | TODO | 等待B完成及另行确定资源范围 |
+| P7 最终交付 | TODO | skill草稿已有验证经验，最终归档和分支汇总未完成 |
 
 ## 2. 偏离检测
 
-**结论：** 前段发现S1/S5；后段命中D1：把已通过的host launcher测试重复放到worker，转入无关Git权限调试。
-**检测窗口：** b660fb8至d02c66a、全部expert输入CPU通过及新完整native提交；**当前前沿：** P5b完整group/API输入覆盖与expert全部调用资格；P3/P4正式计时。
+**结论：** 当前窗口未偏移，正常推进。此前D1重复worker launcher/Git调试已停止。
+**检测窗口：** 66b75a4及上一CPU资格里程碑至2026-11-18 00:28 HKT｜**当前前沿：** P5b TP严格状态和Expert完整输入资格；P3/P4正式计时。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | HIT | host launcher测试已在实际本机环境通过，却在worker重复执行并修复Git权限；这阻塞了P5b必要Gloo验证 |
-| D2 细节反复重试 | CLEAR | 两次GPU检验已记录原因，第二次越过split而定位expertTP；现在停止逐边界GPU重试，先完整capture |
-| D3 支线问题修补 | CLEAR | 查询均用于确认现有阻塞 |
-| D4 可并行任务停滞 | CLEAR | 新完整TP/expert CPU资格并行；公共runtime源码冻结期间补充已验证skill经验，完成后停止 |
-| D5 超范围镀金 | CLEAR | 未新增功能 |
-| D6 分析空转 | CLEAR | 恢复产生新事实和明确下一步 |
-| D7 路线违背 | CLEAR | 保留原版本、阈值、B/A次序 |
+| D1 工具打磨 | CLEAR | ring诊断只增加直接读取完整原始输入的模式，产生唯一固定候选后立即进入全步资格；未扩展无关harness |
+| D2 细节反复重试 | CLEAR | 旧0132在新完整输入失败后，预先声明保持几何不变并测试6个固定cycle；两组均唯一匹配0123，随后声明全15步可证伪检查；见progress当日两节及ring_cycles_20261118c |
+| D3 支线问题修补 | CLEAR | 当前查询、RCA及hash检查均解决P5b资格或reader释放要求 |
+| D4 可并行任务停滞 | CLEAR | TP strict GPU与Expert CPU资格并行；公共源码由1680个GPU输入身份冻结，限制P3/P4公共runtime修改 |
+| D5 超范围镀金 | CLEAR | 未改版本、容差、模型族、数据格式或增加额外交付 |
+| D6 分析空转 | CLEAR | 完整TP PASS已推进实际GPU；Expert失败已推进新固定候选的全步检查 |
+| D7 路线违背 | CLEAR | CPU准备先于GPU、B先A后和任务总8H800上限保持 |
 
-**文档检查：** S1：原plan把已捕获子集通过当作strict fake充分前提，遗漏group导致新失败；已加入完整四group/API覆盖。S5：旧入口仍写routing待重验，m实际已失败；已同步。S2/S3/S4/S6无新增可证实缺陷，阻塞由P5b拥有。
-**归因：** D1执行偏离：多余worker launcher测试及其Git调试。停止后复用host PASS和company62PASS，只补尚未执行的native Gloo probe。S1/S5已修正。
+**文档检查：** S1/S2/S3/S4/S6均未发现新增可证实缺陷。S5：旧入口仍称两个CPU reader运行，与当前终态冲突；plan/progress入口已同步为TP GPU与Expert全步CPU运行。历史快照保留日期，不能用作当前状态。
+**归因：** 当前无执行偏离。S5属于状态记录过期，不改变范围或验收要求。
 
 ## 3. 纠正建议
 
-**分支：** B：先修正过期入口。
+**分支：** B：先更新过期状态，之后继续现有验收路线。
 
 **文档更新（先执行）：**
-1. plan.md当前入口：完整group/API CPU验证 -> 新native完整capture -> 完整输入资格 -> strict状态（已执行）。
-2. progress.md：记录m失败、q释放、o固定cycle及t CPU映射证据；明确旧c/k只覆盖保留子集（已执行）。
+1. plan.md当前入口与P5b：完整TP CPU PASS；Expert旧顺序失败、0123 step0唯一匹配；两个实际在运行的后继作业（可直接执行，已执行）。
+2. progress.md当前状态和Next Actions：以当前owner、报告、冻结源和剩余门槛为准（可直接执行）。
 
-**需停止的偏离行为：** D1：停止worker内host launcher测试及Git配置修复；host证据适用于实际launcher环境，company worker仅执行必要通信验证。
+**需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P5b：当前CPU Gloo/capture/replay及原始expert全15步资格已PASS；新完整native20261117x已完成并验证240ranksteps，owner0和1669hash释放。新完整CPU资格TP/ExpertAI并行执行，源码保持冻结。完成标志：每case所有输入精确重建、报告/终态/owner和hash核实后释放。
-2. P5b：复用模型/数据/runtime，仅为缺失原始输入重新完整capture；CPU资格后strict rank0及其余rank。
-3. P3/P4：约定coarse total/F/B/optimizer误差<=5%、step<=10%；active指标不能替代。
-4. P6B之后才P6A和P7，最终汇总所有工作树的代码和文档。
+1. P5b TP：消费exp-1118-001440-780586结果；完成标志为15步严格work/state和MoE输入全部精确、canonical/终态/owner/hash独立核实；之后推进其余7个rank。
+2. 并行：P5b Expert exp-1118-002525-198631；完成标志为固定0123在所有原始15步输入上逐字节通过，终态/owner/hash释放后才进入严格GPU。
+3. P3/P4：严格状态之后恢复匹配计时，要求每case/rank coarse total/F/B/optimizer<=5%、step<=10%；active compute不能代替。
+4. P6B完整矩阵通过后再确定P6A资源；最后P7合并工作树交付并归档。
 
 ## 4. 最值得关注的 3 点
 
-1. 当前工作树trace-fidelity-target-reductions；原始core020源码和输入保持不变；nativeX已释放；AI两个CPU reader仍持有公共源码冻结。
-2. 64实际CPU映射及28实际Gloo边界通过，但旧native缺失expertTP输入；严格状态未通过。expert全部15步1776次reduction/34560个保留通信边界已通过；1680源码已释放。
-3. B整体、正式compute、A及最终交付仍未验收。
+1. 当前执行树是trace-fidelity-target-reductions，HEAD66b75a4；完整native和已通过CPU输入继续复用，无需重做捕获。
+2. Expert新候选仅在两份step0原始buffer上通过；全15步结果和TP严格状态仍待实际输出，不能提前宣称迁移完成。
+3. 正式compute/overlap/全尺寸fake、A阶段、最终分支汇总和交付仍未完成；当前只占用1H800，未扩大资源范围。

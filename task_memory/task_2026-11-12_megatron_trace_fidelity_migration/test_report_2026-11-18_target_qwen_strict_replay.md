@@ -1,0 +1,86 @@
+# Complete Target Qwen Input Qualification and Strict Replay
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-11-18 | Recorded complete TP CPU PASS, expert fixed-cycle rejection, original-input cycle diagnosis and active strict replay. |
+
+## Scope and environment
+
+P5b of the existing migration task. Target remains Megatron core_v0.20.0 commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`. Source worktree is `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions`, inherited HEAD `66b75a4`; the diagnostic code addition is recorded in the completed CPU receipt by SHA-256. Source receipts retain exact commands and all source identities.
+
+- Submission: `/data/ycfeng/tmp/stepmind-env/bin/python`, Python3.10.6, brainpp2.8.6, personal `i-fengyicheng`, `STEPMIND_BACKEND=rjob`, charged group codesign.
+- Actual runtime: `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, Python3.12.13, PyTorch2.11.0+cu130, CUDA13, NCCL2.28.9.
+- Image: `hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4`.
+- Source mount: `100.96.128.195:/data/ycfeng:/data/ycfeng`. Cloud access is confined to `/mnt/codesign-exp/ycfeng`.
+- Cloud prefix below: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112`.
+
+## Complete CPU qualification
+
+Expected: each case reconstructs every original native input for all8ranks ×15steps, with exact parallel, pipeline, MoE, initialization and reduction identities. No recorded native output may substitute for computation from the original sends.
+
+| Check | Observed | Result |
+| --- | --- | --- |
+| TP exp-1117-231857-733015 | 120ranksteps;106200 parallel boundaries (29280 reduce_scatter,40800 all_gather,34560 all_to_all,1560 all_reduce);3993 unique reductions;960 pipeline operands;120 MoE snapshots;8 initial states | PASS, complete CPU input qualification |
+| Expert exp-1117-231858-967143 | 40320 parallel boundaries;960 pipeline operands;120 MoE snapshots;8 initial states pass. Prior fixed0132 rejects the first FP32 SUM, step0/ordinal0/members[0,1,2,3]/81999360 elements. Original inputs exact, output mismatch | FAIL, fixed arithmetic hypothesis; strict state/timing unqualified |
+| Independent release | Both current jobs terminal; saved containers exit0/1 respectively, no restarts; owner79823=0 and30874=1 consumed;1676/1677 source identities, personal creator and local NFS verified | PASS, both readers released |
+
+Exact worker commands are the `command` fields in `target_qwen_tp_operand_submission_20261117ai.json` and `target_qwen_expert_operand_submission_20261117ai.json`. They use the existing `qualify_target_qwen_operands.py`,16threads and1048576-element processing chunks. The complete local reports are intentionally excluded from Git; selected results bind their hashes to canonical publications.
+
+Canonical TP report: `target_qwen_tp_operands_20261117ai/qualification.json`,30,304,137 bytes, SHA256 `30961043689397a8361a4e0160fd7a9215b50628d438028cbb51d9dec0d845f7`. Canonical expert failure report SHA256 `92931061acb532401c4ce239f20964cc2fa90ba6ec79bdb0f9bd3ed2d0e5702e`. Independent CPU publication read matches both plus nativeX business SHA256 `2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384`.
+
+Selected evidence: `target_qwen_tp_operands_verified_20261118a.json`, `target_qwen_expert_failure_20261118a.json`, `target_qwen_reader_release_20261118a.json`.
+
+## Failed CPU RCA
+
+Collector directory: `/data/ycfeng/tmp/sc26-rca-exp-1117-231858-967143`. Selected evidence: `target_qwen_expert_rca_20261118a.json`.
+
+Exact job/events, incident logs and existing DeepScan queries completed. Original application ValueError at `2026-11-17T15:40:00.520741Z` precedes container exit1 at15:40:03Z. The failure is the deliberate rejection of a non-exact arithmetic result. No evidence identifies a platform-initiated stop. Both all-operation audit queries timed out at15seconds; initiating audit actor/request time remain UNKNOWN. These limits do not change the directly observed application error.
+
+## Fixed-cycle diagnosis on original inputs
+
+Before execution, the hypothesis was recorded: keep channel-local16/SIMPLE/chunk524288/minimum1024 geometry unchanged; test all6 directed cycles anchored0 on each complete original step-zero buffer. Do not choose schedules per call or reuse the old four-GPU probe's expected output for new inputs.
+
+Command: the existing `check_target_qwen_ring_layout.py` now exposes its original-input mode when `--probe-directory` is absent. CPU wrapper `/data/ycfeng/tmp/sc26-qualifications-and-cycles-20261118c.py` calls `native_cycles()` and independently checks the3 declared canonical publication hashes. Submission `/data/ycfeng/tmp/sc26-submit-ring-cycles-20261118c.py`; exact worker command/source identities are in `target_qwen_ring_cycles_submission_20261118c.json`.
+
+Actual: CPU exp-1118-001631-329945,8CPU/32GB/0GPU, Succeeded/container0/restart0. Both original full buffers (81999360 and82000384 FP32 elements) match only cycle `[0,1,2,3]` out of6 each. All3 publications match SHA256. Owner19229 exit0 consumed; independent personal API, local NFS and8 source hashes verified before release. **PASS for this diagnostic.** Later steps and strict state remain unqualified. No NCCL algorithm or protocol selection is inferred from a matching arithmetic result.
+
+Evidence: `target_qwen_ring_cycles_20261118c.json` and `target_qwen_ring_reader_release_20261118c.json`. Fixed candidate declared before the full run in `target_qwen_expert_ring_20261118d.json`; historical0132 failure is preserved.
+
+## Active continuation commands and expectations
+
+Commands run from the source worktree after sourcing the existing personal RJob environment file. Owners remain alive throughout each workload.
+
+```bash
+source /data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math_disagg/rjob_env.sh
+TASK=task_memory/task_2026-11-12_megatron_trace_fidelity_migration
+CLOUD=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112
+"$STEPMIND_PYTHON" -u -B tests/integration/megatron_fidelity/submit_target_qwen_fake_work.py \
+  --native-submission "$TASK/target_qwen_native_work_submission_20261117x.json" \
+  --native-work-report "$TASK/target_qwen_native_work_business_20261117x.json" \
+  --qualification-submission "$TASK/target_qwen_tp_operand_submission_20261117ai.json" \
+  --qualification-report "$TASK/target_qwen_tp_operands_20261117ai.json" \
+  --case tensor_parallel --rank 0 \
+  --cloud-directory "$CLOUD/target_qwen_tp_strict_fake_20261118b" \
+  --submission-report "$TASK/target_qwen_tp_strict_fake_submission_20261118b.json" \
+  --local-report "$TASK/target_qwen_tp_strict_fake_business_20261118b.json" \
+  --resource-receipts "$TASK/target_qwen_native_work_submission_20261117x.json" \
+  --cpu 8 --memory-gb 128
+"$STEPMIND_PYTHON" -u -B tests/integration/megatron_fidelity/submit_target_qwen_operands.py \
+  --native-submission "$TASK/target_qwen_native_work_submission_20261117x.json" \
+  --native-work-report "$TASK/target_qwen_native_work_business_20261117x.json" \
+  --case expert_replicas --ring-schedule "$TASK/target_qwen_expert_ring_20261118d.json" \
+  --cloud-directory "$CLOUD/target_qwen_expert_operands_20261118d" \
+  --submission-report "$TASK/target_qwen_expert_operand_submission_20261118d.json" \
+  --local-report "$TASK/target_qwen_expert_operands_20261118d.json" \
+  --threads 16 --chunk-elements 1048576
+```
+
+These commands were started in separate owner sessions, rather than serially waiting in one shell. TP exp-1118-001440-780586:1H800/8CPU/128GB, owner53751,1680 frozen identities, Running at00:25HKT. Expected:15 exact strict work/state steps and every MoE operand exact, then canonical/terminal/owner/source release before remaining ranks. Expert exp-1118-002525-198631:16CPU/64GB/0GPU, owner4152. Expected: all15steps of every original input exact under one unchanged0123 cycle per group. Neither continuation has a completed verdict at this checkpoint.
+
+Independent release command completed: the personal submission interpreter ran `/data/ycfeng/tmp/sc26-release-ring-cycles-20261118c.py`;8 hashes and current terminal/creator/mount assertions passed. Earlier two-reader release used `/data/ycfeng/tmp/sc26-release-readers-20261118a.py`.
+
+## Acceptance limits
+
+CPU input checks and original-input arithmetic diagnosis do not establish CUDA strict state, default fusion execution, matched timing or full migration acceptance. Formal coarse total/F/B/optimizer errors must each be<=5%, and every required step<=10%, per required case/rank. Active compute metrics cannot replace those criteria. B matrix, overlap, full-size fake, A resource scope and final consolidation remain unfinished.

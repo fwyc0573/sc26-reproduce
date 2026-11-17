@@ -1,0 +1,145 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "case": "tensor_parallel",
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+  "native_business_sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+  "ranks": 8,
+  "steps": 15,
+  "total_rank_steps": 120,
+  "pipeline_operands": 960,
+  "input_only_reductions": 3993,
+  "reduction_group_sizes": {
+    "2": 3750,
+    "1": 120,
+    "8": 31,
+    "4": 92
+  },
+  "scalar_schedule": {
+    "passed": true,
+    "execution_completed": true,
+    "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/reductions",
+    "groups": [
+      {
+        "members": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "shape": [
+          1
+        ],
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "tree": "(((1+2)+3)+0)"
+      },
+      {
+        "members": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "shape": [
+          1
+        ],
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "tree": "(0+((((((1+2)+3)+5)+4)+7)+6))"
+      },
+      {
+        "members": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "shape": [
+          1
+        ],
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "tree": "(((1+2)+3)+0)"
+      }
+    ],
+    "scope": "One fixed scalar tree per group, exact for every captured call; no NCCL protocol claim."
+  },
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "144ffc8b7e91722ccd24b61679561c9eb19edc9e23a9d7b2afbf9223e0232615",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e7cfadf03924352ab75fbddc59006c190db6b03865d48b2aface0de438913484",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/dense_reduction_replay.py": "75bffbdd1e11af50bf14844cc59e0c0ce2cbb132e50b1dd3d631b62fccc1f6b7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
+  },
+  "checked_at": "2026-11-17T16:18:59.466542+00:00",
+  "job": "exp-1117-231857-733015",
+  "source_release": "target_qwen_reader_release_20261118a.json",
+  "full_local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261117ai.json",
+  "full_report_sha256": "30961043689397a8361a4e0160fd7a9215b50628d438028cbb51d9dec0d845f7",
+  "canonical_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_20261117ai/qualification.json",
+  "canonical_identity_verification": "PASS: independent CPU exp-1118-001631-329945 read all three canonical publications and matched their declared SHA-256 identities.",
+  "parallel": {
+    "passed": true,
+    "collective_count": 106200,
+    "operation_counts": {
+      "reduce_scatter": 29280,
+      "all_gather": 40800,
+      "all_to_all": 34560,
+      "all_reduce": 1560
+    }
+  },
+  "initial_states": 8,
+  "moe_snapshots": 120,
+  "scope": "Complete newly captured native TP case inputs qualify onCPU; strict fake state and timing remain unqualified.",
+  "canonical_publication_verified": true,
+  "canonical_verification_evidence": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_ring_cycles_20261118c.json"
+}

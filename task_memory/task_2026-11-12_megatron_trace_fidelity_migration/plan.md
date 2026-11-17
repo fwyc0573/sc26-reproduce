@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Complete TP input PASS advances to strict GPU; expert old-cycle failure is isolated in parallel CPU diagnosis. |
 | 2026-11-17 | Added complete four-group communication coverage before strict fake; retained subset limits. |
 | 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
 | 2026-11-17 | Recorded target native terminal publication, two CPU launcher failures and verified relative-receipt repair. |
@@ -91,13 +92,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Reduction Diagnosis — 2026-11-17
+## Current Reduction Diagnosis — 2026-11-18
 
-P5b communication coverage is the immediate prerequisite. Original TP CPU20261117c and routing20261117k pass for the retained subset; they do not establish complete native group coverage. Strict rank0 successors20261117e/m FAILED respectively at joint TP×EP counts and unequal expert-TP all-gather. Missing expert-TP gradient operands cannot be reconstructed from old captures without inventing peer inputs.
+Complete native20261117x PASS: bothcases240ranksteps/146520parallel boundaries. Complete TP inputs20261117ai PASS (106200parallel/3993unique reductions/120ranksteps); expertAI passes40320parallel boundaries but its old fixed0132 arithmetic rejects the first new complete buffer. Both originalCPU owners/containers terminated and1676/1677 source identities independently released20261118a. Preserve the new expert failure; the previous original-subset PASS remains valid only for those previous inputs.
 
-Complete four-group/API inventory -> qualify current capture/replay on CPU -> fresh native capture with all four group objects and variable list reduce-scatter -> qualify every new original input -> strict rank0 then remaining ranks/state. Actual CPU FakeProcessGroup/native-autograd fixture20261117t passes64 boundaries; actual Gloo/company20261117ab now PASS (28 exact original/replayed boundaries). Repair committedd02c66a. New complete native capture exp-1117-224215-604616 Succeeded/container0/owner90758 exit0;1669 source identities independently verified/released. Bothcase240ranksteps/146520parallel boundaries complete. Complete CPU qualificationsTP exp-1117-231857-733015/owner79823 andexpert exp-1117-231858-967143/owner30874 run in parallel0GPU,16CPU/64GB each. Stop GPU retries against incomplete old inputs. Reuse unchanged model/runtime/configuration/dataset/constructor prerequisites.
+Current parallel frontier: TP strict rank0 exp-1118-001440-780586 (1H800,owner53751,1680 frozen sources) and expert all15step CPU qualification exp-1118-002525-198631 (0GPU,owner4152). Step-zero cycle/publication diagnosis exp-1118-001631-329945 Succeeded; owner0 and8-source independent release verified. Both complete original buffers match only fixed0123 among all6 cycles. New candidate20261118d declared before all15step qualification. Reuse prepared runtime/model/config/dataset and complete native captures. Every original input must qualify before expert strict GPU. TP remaining ranks follow a successful rank0. Native/capture/CPU mechanism PASS is separate from strict fake/state and formal timing.
 
-Expert original-input qualification20261117v PASS: exp-1117-222412-499172 Succeeded/container0/owner0;8ranks×15steps,1776 unique reductions and34560 retained parallel boundaries exact. One fixed channel-local16-channel cycle [0,1,3,2] matches both complete original buffers across all15steps. This qualifies the original retained subset; new capture20261117x must independently qualify complete coverage and schedules. Preserve original source/artifacts. Formal coarse timing, complete B matrix, A and final consolidation remain unfinished.
+Task GPU use1≤8; preserve active launchers and frozen sources. Formal coarse total/F/B/optimizer≤5%, step≤10%, complete B matrix, A and final consolidation remain unfinished. No source/backend/target change or acceptance relaxation is authorized by a failed hypothesis.
 
 ## Previous Resume Checkpoint — 2026-11-17
 
@@ -119,7 +120,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | in-progress | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | completed | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
-| P5b: Migrate integration | in-progress | Target Dense rank0 strict state and original target Qwen native two-case execution pass. Both retained Qwen CPU input subsets now pass; strict fake exposed missing expert TP/joint inputs. Complete four-group capture/replay passes CPU qualification and is committed d02c66a; fresh complete native capture20261117x Succeeded with240ranksteps and146520parallel boundaries. Both complete CPU qualifications20261117ai are submitted; qualify exact inputs before strict fake state validation. |
+| P5b: Migrate integration | in-progress | Target Dense rank0 strict state and complete Qwen native240ranksteps pass. Complete new TP inputs pass; strict TP rank0GPU20261118b is Running. Expert complete parallel inputs pass but prior fixed reduction arithmetic fails; CPU20261118c uniquely matches fixed0123 on both complete step-zero buffers; CPU20261118d now qualifies all15steps before expert GPU. |
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-17T16:24:57.649723+00:00",
+  "name": "exp-1118-001631-329945",
+  "phase": "Succeeded",
+  "job_uid": "c49f118f-7b9c-47f1-a50b-16e1d3f059c0",
+  "creator": "i-fengyicheng",
+  "source_mount_verified": true,
+  "sources_verified": 8,
+  "container_exit_codes": [
+    0
+  ],
+  "owner_exit_code": 0,
+  "owner_evidence": "Consumed exec session 19229 exit 0.",
+  "result_sha256": "60a7b1f311f7fe5722a31278b1927e95ec6697bc99e682b4e046012dd65c69d9",
+  "scope": "Independent terminal/source release and step-zero diagnosis; all-step qualification remains required."
+}

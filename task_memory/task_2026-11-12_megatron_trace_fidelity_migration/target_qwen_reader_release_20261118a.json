@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-17T16:13:49.175027+00:00",
+  "jobs": [
+    {
+      "name": "exp-1117-231857-733015",
+      "phase": "Succeeded",
+      "creator": "i-fengyicheng",
+      "job_uid": "99b32b1b-04b7-41ea-8eac-086b187aeb77",
+      "sources_verified": 1676,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "source_mount_verified": true
+    },
+    {
+      "name": "exp-1117-231858-967143",
+      "phase": "Failed",
+      "creator": "i-fengyicheng",
+      "job_uid": "50e6c9d9-de21-4c41-b457-ea597313aafc",
+      "sources_verified": 1677,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "source_mount_verified": true
+    }
+  ],
+  "owner_evidence": "Consumed exec owner exit:79823=0,30874=1."
+}
