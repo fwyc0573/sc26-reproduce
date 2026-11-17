@@ -1,0 +1,156 @@
+{
+  "checked_at": "2026-11-17T15:19:10.678964+00:00",
+  "execution_completed": true,
+  "passed": true,
+  "reader_job": "exp-1117-231641-007602",
+  "original_expert_publication": {
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_operands_20261117v/qualification.json",
+    "bytes": 10190559,
+    "sha256": "224c5d4dc5e5da7a148a58bfcd803615bc492f44fe7a864a9dec66eb095ff7af",
+    "exact": true
+  },
+  "native_execution_completed_at_read": true,
+  "native_cases": [
+    {
+      "case": "expert_replicas",
+      "returncode": 0,
+      "completed_ranks": 8
+    },
+    {
+      "case": "tensor_parallel",
+      "returncode": 0,
+      "completed_ranks": 8
+    }
+  ],
+  "nccl_log_files": [
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4163.log",
+      "bytes_at_read": 11856925,
+      "sha256_at_read": "e0f35d2b46c94cd6f177bfc7842a3f41d1c46d77c32534c7042ff835e2c71d71"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4164.log",
+      "bytes_at_read": 228742,
+      "sha256_at_read": "29cbe4a4565ed7727917979464c485bde0a71a60a338bf5906e5c578f3d36ebc"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4165.log",
+      "bytes_at_read": 10732202,
+      "sha256_at_read": "6b8a10db5da63b0f9709fcb6ee101e2a7f497790e3fc02b03dee52dfe5948c4a"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4166.log",
+      "bytes_at_read": 213120,
+      "sha256_at_read": "a301e58069d662e55002a116bc4e538c53254c092a38da15816e4f529402fb6e"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4167.log",
+      "bytes_at_read": 12374948,
+      "sha256_at_read": "02d967efc36404a4406973c38e15d36ca26d781f44d8d7ab104a969a387f40f6"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4168.log",
+      "bytes_at_read": 240517,
+      "sha256_at_read": "c4b0213c58ddbe0e20cad2d00915732680433bf8492f4f88890571ed9f0035f4"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4169.log",
+      "bytes_at_read": 11278559,
+      "sha256_at_read": "e1616cdfa2a1e621a7b46b478af5e34ba9bf5c2df8975a75751016d6c1d70962"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.4170.log",
+      "bytes_at_read": 204760,
+      "sha256_at_read": "58fc0129d2d30994af59abdbeff21a5d59eb561346b907dc49e646aed05a0a16"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.844.log",
+      "bytes_at_read": 1305792,
+      "sha256_at_read": "a0bee49df329ef0b07b39ea5bc10528156861e7b77363c1e02afeeb326128e81"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.845.log",
+      "bytes_at_read": 215086,
+      "sha256_at_read": "55f2fac62e3c7d4949d54346243ae846b8920db6e59ae2d95ffa67d44bd324f0"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.846.log",
+      "bytes_at_read": 1276948,
+      "sha256_at_read": "a21e7798651c9b569ad61de9e2ff9648c38c090aa4c19319f50370b937f646de"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.847.log",
+      "bytes_at_read": 207415,
+      "sha256_at_read": "5b4e8968b8390aae00dcd74b4ca423edee27f31f0631312d28310293ad251e38"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.848.log",
+      "bytes_at_read": 1287474,
+      "sha256_at_read": "f580c3c9d21a4997b1683cc121181cf62ad6fc78726a58b67bb1237c54e825b2"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.849.log",
+      "bytes_at_read": 194860,
+      "sha256_at_read": "8a2873335481577e664004f59357bd0753642bd065269c27444ca18370bd1de7"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.850.log",
+      "bytes_at_read": 1250947,
+      "sha256_at_read": "2badc096809c026e2a7dc59cef51f8cbb25e278485f42225b53550f92b84f0f1"
+    },
+    {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/nccl.gpu-h800-0571.851.log",
+      "bytes_at_read": 188168,
+      "sha256_at_read": "a14b66dbf2a486e7691ee255ba5c949c34ddd1f414c089d990767e83359651db"
+    }
+  ],
+  "channel0_observations": [
+    {
+      "channels": 16,
+      "communicator_local_cycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "occurrences": 3
+    },
+    {
+      "channels": 16,
+      "communicator_local_cycle": [
+        0,
+        1
+      ],
+      "occurrences": 44
+    },
+    {
+      "channels": 16,
+      "communicator_local_cycle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "occurrences": 8
+    },
+    {
+      "channels": 64,
+      "communicator_local_cycle": [
+        0
+      ],
+      "occurrences": 24
+    }
+  ],
+  "channel_counts": {
+    "16 coll channels, 16 collnet channels, 0 nvls channels, 16 p2p channels, 16 p2p channels per peer": 144,
+    "64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 64 p2p channels per peer": 24
+  },
+  "full_local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_coverage_read_20261117ag.json",
+  "full_report_sha256": "7fc55acf323532c3949c01c85c7c6fc4a3ba5c6ba362f8d29f872affb353f68d",
+  "full_report_bytes": 55359803,
+  "scope": "Canonical original expert publication exact; new native completed at read. NCCL INFO initialization/graph snapshots report16 collective channels and0 NVLS channels for multi-rank communicators. These do not establish selected reduction algorithm/protocol or the arithmetic ring schedule."
+}

@@ -1,0 +1,2367 @@
+{
+  "execution_completed": true,
+  "configuration_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+  "configuration_report_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+  "target_source": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "commands": [
+    {
+      "case": "expert_replicas",
+      "world_size": 8,
+      "steps": 15,
+      "microbatches": 8,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "8",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--parallel-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/parallel",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples",
+        "--warmup-steps",
+        "5",
+        "--timing-mode",
+        "off",
+        "--audit-work",
+        "--deterministic-backward",
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "32",
+        "--train-iters",
+        "15",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "15",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank0.json",
+          "report_sha256": "5ce11959a45ebc433ea029ed2284c9ef4f38d23d8574d262a380cc9446c3f919",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank0.pt",
+            "bytes": 1398168169
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 9,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank1.json",
+          "report_sha256": "33cab2bdc5d296df61455947ecaf1692a9d3b7c82a637a975725c0906f2c3450",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank1.pt",
+            "bytes": 1398168169
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 9,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank2.json",
+          "report_sha256": "4441273754374a30a0c6e248bf85434e92eeea9f92ea47f13dc06cfed2fd6984",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank2.pt",
+            "bytes": 1398168169
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 9,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank3.json",
+          "report_sha256": "75ba54912025a9dbc7644e495bf9621142c0f3ebe2d2f6b29067bb43d5ebae65",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank3.pt",
+            "bytes": 1398168169
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 9,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 7,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank4.json",
+          "report_sha256": "48e1da67bd08fe3f9f97bd8dfadb69c8d574dfb06c5158c48631ba00f6ce075c",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank4.pt",
+            "bytes": 1398175139
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 34,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank5.json",
+          "report_sha256": "f86db6dbdfbeb606750953ade38fe570acc2d54d286022671ec69aa06c5d771c",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank5.pt",
+            "bytes": 1398175139
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 34,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank6.json",
+          "report_sha256": "55daa5b375f4896e02166ef4d909695d2e5bb0903f7d620ac9a03717a61cfc23",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank6.pt",
+            "bytes": 1398175139
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 34,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank7.json",
+          "report_sha256": "a2520e4de3c290759d3169349b39b28e58ea0ad9620a3e398ab5922ea5d43ae2",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank7.pt",
+            "bytes": 1398175139
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 34,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 32,
+              "parallel_collectives": 336,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tensor_parallel",
+      "world_size": 8,
+      "steps": 15,
+      "microbatches": 8,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "8",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--parallel-input-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/parallel",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples",
+        "--warmup-steps",
+        "5",
+        "--timing-mode",
+        "off",
+        "--audit-work",
+        "--deterministic-backward",
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "2",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--train-iters",
+        "15",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "15",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank0.json",
+          "report_sha256": "59199c4cf0fd2f9204e0da25eac4bfc91f2c093edb44f2a21578da4914db7593",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank0.pt",
+            "bytes": 699816553
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 58,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank1.json",
+          "report_sha256": "83c44e49e47766dc38ad66e329634c3c97ed7df4eea405144aa1ff861e5234b9",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank1.pt",
+            "bytes": 699816553
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 58,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank2.json",
+          "report_sha256": "1ab0a2b77a8c234c47337368ea0413c59a313a299aa60f9873748e4b8f720bf7",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank2.pt",
+            "bytes": 699816553
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 58,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank3.json",
+          "report_sha256": "9a8eefb3793321e087b7d367a7eb8814a6cd23e2787ca6e9964cd8fe7cd09ffc",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank3.pt",
+            "bytes": 699816553
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 58,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 56,
+              "parallel_collectives": 881,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank4.json",
+          "report_sha256": "d76d2cc258e13b08e07ee8676964b8c35a469fe2fca4e03af545765bfeb7a2a8",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank4.pt",
+            "bytes": 699823523
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 83,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank5.json",
+          "report_sha256": "d37c942e40b1a6001acedd4082504fb17185900055095f030d70c9df1ea0560e",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank5.pt",
+            "bytes": 699823523
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 83,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank6.json",
+          "report_sha256": "16a358d1f76ff56b3ad7b6104c68ad535da68a6bffeb3b17484e8a753a22d50d",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank6.pt",
+            "bytes": 699823523
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 83,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/rank7.json",
+          "report_sha256": "2c0b8009a813bba78b877eb552021575c9e5f48ea13766156bb103c45ddfa439",
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/tensor_parallel/samples/audit/initial/rank7.pt",
+            "bytes": 699823523
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "moe_records": 48,
+              "reductions": 83,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 1,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 2,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 3,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 4,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 5,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 6,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 7,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 8,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 9,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 10,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 11,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 12,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 13,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            },
+            {
+              "ordinal": 14,
+              "moe_records": 48,
+              "reductions": 81,
+              "parallel_collectives": 889,
+              "pipeline_operands": 8,
+              "optimizer_successful_finite": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deterministic_backward": true,
+  "deterministic_graph_scope": "train_step",
+  "scope": "Native target Qwen original operands and initialized work/state; diagnostic copies/waits, no timing acceptance.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "nvidia_smi": "GPU 0: NVIDIA H800 (UUID: GPU-73362df8-620c-157b-7c17-2610a63b61bc)\nGPU 1: NVIDIA H800 (UUID: GPU-e43d3e77-3a75-5e83-2e43-6780c11cd79c)\nGPU 2: NVIDIA H800 (UUID: GPU-cf016718-05b9-ac96-8532-4b291ead0391)\nGPU 3: NVIDIA H800 (UUID: GPU-76a82ea2-eb98-ec4d-b613-2292be9ef118)\nGPU 4: NVIDIA H800 (UUID: GPU-df508f13-db41-f7c6-f017-2c6582b9ec3c)\nGPU 5: NVIDIA H800 (UUID: GPU-e825cd01-cff9-694d-50f4-b3456a143a1d)\nGPU 6: NVIDIA H800 (UUID: GPU-743ec28c-c5d1-4a87-db96-bdedfa7184cd)\nGPU 7: NVIDIA H800 (UUID: GPU-a15b0b98-1941-ba8a-cfbc-03f195fa6c32)\n",
+  "qualified_native_operands": true,
+  "total_rank_steps": 240
+}

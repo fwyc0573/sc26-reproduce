@@ -11,7 +11,7 @@
   "full_report_bytes": 10190559,
   "full_report_sha256": "224c5d4dc5e5da7a148a58bfcd803615bc492f44fe7a864a9dec66eb095ff7af",
   "canonical_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_operands_20261117v/qualification.json",
-  "canonical_identity_independently_verified": false,
+  "canonical_identity_independently_verified": true,
   "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_1117l",
   "native_business_sha256": "24c3d1e93878aff5c5695dbe9b0dd9485c9fb51af453e056c57716881e7c0904",
   "initial_states": 8,
@@ -173,5 +173,6 @@
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/dense_reduction_replay.py": "75bffbdd1e11af50bf14844cc59e0c0ce2cbb132e50b1dd3d631b62fccc1f6b7",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
   },
-  "scope": "Every retained original expert input qualifies; original capture omits expert/joint communication groups. No complete native communication, strict fake state or timing acceptance. Canonical hash awaits independent storage read."
+  "scope": "Every retained original expert input qualifies; original capture omits expert/joint communication groups. No complete native communication, strict fake state or timing acceptance.",
+  "canonical_identity_evidence": "target_qwen_native_coverage_verified_20261117aj.json"
 }

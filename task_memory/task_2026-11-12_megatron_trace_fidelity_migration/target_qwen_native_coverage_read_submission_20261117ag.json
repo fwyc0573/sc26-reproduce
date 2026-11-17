@@ -1,0 +1,94 @@
+{
+  "created_at": "2026-11-17T15:16:41.006861+00:00",
+  "gpu": 0,
+  "cpu": 2,
+  "mem_gb": 8,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "command": [
+    "/bin/bash",
+    "-c",
+    "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_qwen_native_coverage_read_20261117ag\nexport TMPDIR=/workspace/tmp/target_qwen_native_coverage_read_20261117ag\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_qwen_native_coverage_read_20261117ag/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_qwen_native_coverage_read_20261117ag/inductor\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/sc26-read-native-coverage-20261117ag.py"
+  ],
+  "source_sha256": {
+    "/data/ycfeng/tmp/sc26-read-native-coverage-20261117ag.py": "ca4c67ff1ab0d7381bf7fb01b42e4c8125deb9a7a3ca5f22657b78879d735f6f",
+    "/data/ycfeng/tmp/sc26-submit-native-coverage-read-20261117ag.py": "5068aec7a98be9970ff2d7edf6ca71b34bcf93fc713ef465486e7a1df4d3ba28"
+  },
+  "freeze_released": true,
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "name": "exp-1117-231641-007602",
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1117-231641-007602-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-17T15:16:42Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-17T15:19:15Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-17T15:19:15Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-17T15:16:42Z"
+            }
+          ],
+          "hostIP": "10.192.0.44",
+          "podIP": "10.192.0.44",
+          "podIPs": [
+            {
+              "ip": "10.192.0.44"
+            }
+          ],
+          "startTime": "2026-11-17T15:16:42Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-17T15:19:07Z",
+                  "finishedAt": "2026-11-17T15:19:11Z",
+                  "containerID": "containerd://00f7814adf92f87894f99513a0caea03b817bc5e5e02156d9516024fd13699fc"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://00f7814adf92f87894f99513a0caea03b817bc5e5e02156d9516024fd13699fc",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "cpu-0121.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-17T15:19:16Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "owner_exit_code": 0,
+  "source_release_checked_at": "2026-11-17T15:19:46.336391+00:00"
+}
