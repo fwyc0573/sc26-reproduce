@@ -149,7 +149,7 @@
     "16 coll channels, 16 collnet channels, 0 nvls channels, 16 p2p channels, 16 p2p channels per peer": 144,
     "64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 64 p2p channels per peer": 24
   },
-  "full_local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_coverage_read_20261117ag.json",
+  "full_local_report": "/data/ycfeng/tmp/sc26-native-coverage-read-20261117ag.json",
   "full_report_sha256": "7fc55acf323532c3949c01c85c7c6fc4a3ba5c6ba362f8d29f872affb353f68d",
   "full_report_bytes": 55359803,
   "scope": "Canonical original expert publication exact; new native completed at read. NCCL INFO initialization/graph snapshots report16 collective channels and0 NVLS channels for multi-rank communicators. These do not establish selected reduction algorithm/protocol or the arithmetic ring schedule."

@@ -113,3 +113,9 @@ New complete CPU input qualifications run in parallel:TP `exp-1117-231857-733015
 2. Qualify every newly captured original input on CPU, including all four group objects and variable list splits. Bind fixed reduction arithmetic to these exact inputs and observed NCCL metadata.
 3. Run strict rank0 and remaining rank state trajectories from qualified complete inputs.
 4. Complete agreed coarse total/F/B/optimizer compute, step-time, repetitions, overlap and full-size fake B matrix. A-stage full-size accuracy, final skill and branch consolidation remain pending.
+
+## Migration Skill Evidence Update
+
+Updated the existing repository draft at skills/megatron-capture-migration/SKILL.md and its existing references/verified-findings.md. Three verified cases cover complete process-group objects, unequal FakeProcessGroup gather/scatter and channel-local/fixed-window reduction arithmetic. The draft still states that target migration and formal timing acceptance are unfinished. Scope is the observed pinned target/runtime, with CPU replay, GPU native execution, retained input qualification and strict fake/timing kept distinct.
+
+Validation commands: `python3 /data/ycfeng/codex-home/skills/.system/skill-creator/scripts/quick_validate.py skills/megatron-capture-migration` => Skill is valid; direct Python path resolution of all Markdown local links in both files =>34/34PASS. Both files are outside activeCPU source manifests. No runtime source changed. Supporting raw55MB NCCL analysis is retained at /data/ycfeng/tmp/sc26-native-coverage-read-20261117ag.json with the same SHA256; the selected small evidence stays in task records. Task-owned large-output relocation is covered by the existing cleanup authorization in requirements.md.

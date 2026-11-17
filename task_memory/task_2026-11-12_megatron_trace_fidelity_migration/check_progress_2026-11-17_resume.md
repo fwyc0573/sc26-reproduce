@@ -32,7 +32,7 @@
 | D1 工具打磨 | HIT | host launcher测试已在实际本机环境通过，却在worker重复执行并修复Git权限；这阻塞了P5b必要Gloo验证 |
 | D2 细节反复重试 | CLEAR | 两次GPU检验已记录原因，第二次越过split而定位expertTP；现在停止逐边界GPU重试，先完整capture |
 | D3 支线问题修补 | CLEAR | 查询均用于确认现有阻塞 |
-| D4 可并行任务停滞 | CLEAR | expert固定cycle与TP修复并行；后续CPU资格可并行，公共源码冻结期间保持不变 |
+| D4 可并行任务停滞 | CLEAR | 新完整TP/expert CPU资格并行；公共runtime源码冻结期间补充已验证skill经验，完成后停止 |
 | D5 超范围镀金 | CLEAR | 未新增功能 |
 | D6 分析空转 | CLEAR | 恢复产生新事实和明确下一步 |
 | D7 路线违背 | CLEAR | 保留原版本、阈值、B/A次序 |
