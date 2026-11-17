@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-17T15:11:19.788251+00:00",
+  "jobs": [
+    {
+      "name": "exp-1117-222412-499172",
+      "phase": "Succeeded",
+      "creator": "i-fengyicheng",
+      "job_uid": "025a74ea-1f6f-4c69-9edb-85a4a0a49c55",
+      "sources_verified": 1680,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "source_mount_verified": true
+    }
+  ],
+  "owner_evidence": "Consumed exec owner exit:59432=0."
+}

@@ -93,9 +93,19 @@ Targeted worker20261117z also failed only Git ownership. No further Git compatib
 
 SDK dryrun PASS:8H800,64CPU,256000Mi,one replica; log `/data/ycfeng/tmp/sc26-native-coverage-sdk-20261117x.log`. Use `--prerequisite-records /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration` and `--parallel-readiness <current-task>/target_qwen_parallel_readiness_20261117ad.json`. The earlier core020 prerequisite path fails safely before submission because its historical Dense receipt is stored in the native-mp-analysis worktree. Runtime/configuration identity checks pass with the authoritative directory.
 
+## Original Expert All-Step Qualification and Active Native Capture
+
+PASS:0GPU `exp-1117-222412-499172`, Python3.12.13/Torch2.11.0+cu130,16 CPU threads,1048576-element chunks. Worker started14:28:08 UTC and ended14:53:50 UTC; container0/restart0, consumed launcher59432 exit0. Exact command and immutable sources are in `target_qwen_expert_operand_submission_20261117v.json`.
+
+All8 ranks×15steps=120 rank-steps,8 initial states,960 pipeline operands,120 MoE snapshots,34560 retained all-to-all boundaries and1776 unique reductions PASS. Reduction group counts:1440 singleton,244 size2,77 size4,15 size8. Both complete FP32 expert buffers (81999360 and82000384 elements) use the same fixed16-channel SIMPLE/channel-local cycle [0,1,3,2] across all15steps. Scalar/2-component SUM use one fixed whole-vector tree per group/shape over every captured call. No per-call tree selection or copied completed output is used.
+
+Selected result and full-report hash: `target_qwen_expert_operands_verified_20261117af.json`; full10.19MB report stays outsideGit. Canonical path `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_operands_20261117v/qualification.json`; independent canonical hash read is pending. Personal current API, saved container, local NFS and1680 frozen source identities rechecked after owner exit; release `target_qwen_reader_release_20261117af.json`.
+
+Communication coverage repair committed `d02c66a`. New complete native capture `exp-1117-224215-604616` is Running8H800/64CPU/256GB, owner90758. Creator i-fengyicheng, current-machine NFS, pinned company image, worker8H800/runtime verified. Expert-replicas case completed120 rank-steps and finite optimizers; tensor-parallel case is still executing. All1669 source identities remain frozen. Source-bound native readiness is20261117ad. Native output cloud `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x`.
+
 ## Remaining Acceptance
 
-1. Consume actual company CPU integration and complete expert qualification; verify canonical/local identities and source releases.
-2. Reuse prepared unchanged assets for a fresh eight-H800 native capture with all required group/API inputs and retained NCCL initialization/graph/tuning logs.
-3. Qualify every new original input, then strict rank0 and remaining rank state trajectories.
+1. Finish complete native20261117x, verify both cases, current terminal state, owner exit and frozen hashes; independently check canonical publication identities.
+2. Qualify every newly captured original input on CPU, including all four group objects and variable list splits. Bind fixed reduction arithmetic to these exact inputs and observed NCCL metadata.
+3. Run strict rank0 and remaining rank state trajectories from qualified complete inputs.
 4. Complete agreed coarse total/F/B/optimizer compute, step-time, repetitions, overlap and full-size fake B matrix. A-stage full-size accuracy, final skill and branch consolidation remain pending.
