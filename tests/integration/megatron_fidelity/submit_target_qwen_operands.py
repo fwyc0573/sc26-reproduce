@@ -21,6 +21,25 @@ from submit_target_qwen_native_work import verify_hashes
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def completed_native(client, receipt):
+    """Verify current job completion and the saved terminal container evidence."""
+    job = client.api.get_namespaced_custom_object(group=client.group, version=client.version,
+        namespace=client.namespace, plural=client.plural, name=receipt["name"], _request_timeout=15)
+    if job["metadata"]["labels"]["kubebrain.brainpp.cn/creator"] != "i-fengyicheng":
+        raise ValueError("Native Qwen prerequisite belongs to another creator")
+    terminal = receipt["terminal"]
+    if job["status"]["phase"] != "Succeeded" or terminal["phase"] != "Succeeded":
+        raise ValueError("Native Qwen must have succeeded before CPU qualification")
+    replicas = terminal["replicas"]
+    if not replicas or any(not row["status"].get("containerStatuses") or any(
+            container["state"].get("terminated", {}).get("exitCode") != 0
+            for container in row["status"]["containerStatuses"]) for row in replicas):
+        raise ValueError("Saved native Qwen containers have not completed successfully")
+    return {"name": receipt["name"], "current_phase": job["status"]["phase"],
+        "job_uid": job["metadata"]["uid"], "container_evidence": "saved native terminal receipt",
+        "saved_replica_names": [row["name"] for row in replicas]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-submission", type=Path, required=True)
@@ -73,15 +92,12 @@ def main():
     if os.environ["STEPMIND_BACKEND"] != "rjob":
         raise ValueError("CPU qualification requires the personal Python RJob backend")
     client = get_rjob_client()
-    native_job, native_replicas = inspect(client, receipt["name"])
-    if native_job["status"]["phase"] != "Succeeded" or not native_replicas:
-        raise ValueError("Native Qwen must have succeeded before CPU qualification")
-    if any("terminated" not in container["state"] or container["state"]["terminated"]["exitCode"] != 0
-           for row in native_replicas for container in row["status"]["containerStatuses"]):
-        raise ValueError("Native Qwen containers have not completed successfully")
+    native_completion = completed_native(client, receipt)
     sources = dict(receipt["source_sha256"])
     for name in ("qualify_target_qwen_operands.py", "qualify_target_dense_operands.py", "compare_dense_work_audits.py",
-                 "qwen_parallel_replay.py", "submit_target_qwen_operands.py", "submit_qwen_parallel_capture.py"):
+                 "qwen_parallel_replay.py", "submit_target_qwen_operands.py", "submit_qwen_parallel_capture.py",
+                 "dense_reduction_replay.py", "parallel_collective_replay.py", "audit_old_dense_work.py",
+                 "target_work_audit.py"):
         path = Path(__file__).with_name(name).resolve()
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
     sources[str(options.native_work_report.resolve())] = hashlib.sha256(options.native_work_report.read_bytes()).hexdigest()
@@ -94,7 +110,8 @@ def main():
         "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
         "source_sha256": sources, "freeze_released": False,
         "source_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
-        "native_job": receipt["name"], "scope": "CPU-only original Qwen operand qualification; no GPU, fake state or timing acceptance."}
+        "native_job": receipt["name"], "native_completion": native_completion,
+        "scope": "CPU-only original Qwen operand qualification; no GPU, fake state or timing acceptance."}
     with options.submission_report.open("x") as output:
         json.dump(report, output, indent=2)
 

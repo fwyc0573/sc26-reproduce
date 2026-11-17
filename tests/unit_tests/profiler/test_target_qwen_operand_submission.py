@@ -19,7 +19,9 @@ def test_relative_receipt_survives_platform_callback(monkeypatch, tmp_path, wait
     task.mkdir()
     native = task / "native.json"
     native.write_text(json.dumps({"source_sha256": {}, "image": "company.invalid/megatron",
-        "command": ["/bin/bash", "-c", "exec native"], "name": "native-job"}))
+        "command": ["/bin/bash", "-c", "exec native"], "name": "native-job",
+        "terminal": {"phase": "Succeeded", "replicas": [{"name": "native-replica", "status": {
+            "containerStatuses": [{"state": {"terminated": {"exitCode": 0}}}]}}]}}))
     business = task / "business.json"
     business.write_text(json.dumps({"target_source": "/native/source", "execution_completed": True,
         "qualified_native_operands": True,
@@ -60,7 +62,11 @@ def test_relative_receipt_survives_platform_callback(monkeypatch, tmp_path, wait
 
     stubs = {
         "steptron.exp.base_exp": {"ResourceConfig": Config},
-        "steptron.utils.stepmind": {"RJob": object, "get_rjob_client": lambda: object(), "spawn_tasks": spawn},
+        "steptron.utils.stepmind": {"RJob": object, "get_rjob_client": lambda: SimpleNamespace(
+            group="jobs", version="v1", namespace="personal", plural="rjobs",
+            api=SimpleNamespace(get_namespaced_custom_object=lambda **kwargs: {
+                "metadata": {"uid": "native-uid", "labels": {"kubebrain.brainpp.cn/creator": "i-fengyicheng"}},
+                "status": {"phase": "Succeeded"}})), "spawn_tasks": spawn},
         "steptron.utils.stepmind_control": {"RJobWorkers": Workers},
         "submit_qwen_parallel_capture": {"inspect": inspect},
         "submit_target_qwen_native_work": {"verify_hashes": lambda hashes: None},
@@ -82,3 +88,8 @@ def test_relative_receipt_survives_platform_callback(monkeypatch, tmp_path, wait
     receipt = json.loads((task / "submission.json").read_text())
     assert receipt["terminal"]["phase"] == "Succeeded"
     assert receipt["source_hashes_unchanged"]
+    assert receipt["native_completion"]["container_evidence"] == "saved native terminal receipt"
+    saved_native = json.loads(native.read_text())
+    saved_native["terminal"]["replicas"][0]["status"]["containerStatuses"][0]["state"]["terminated"]["exitCode"] = 1
+    with pytest.raises(ValueError, match="Saved native Qwen containers"):
+        launcher.completed_native(launcher.get_rjob_client(), saved_native)

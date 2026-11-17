@@ -9,7 +9,7 @@ import sys
 import torch
 
 from audit_old_dense_work import tensor_identity
-from dense_reduction_replay import REDUCTIONS, peer_collective
+from dense_reduction_replay import REDUCTIONS, exact_scalar_reduction, peer_collective
 from compare_dense_work_audits import identity
 
 
@@ -35,9 +35,8 @@ def reduction_identity(inputs, op, chunk_elements):
     """Fingerprint an input-only reduction without retaining a full output buffer."""
     if op not in REDUCTIONS:
         raise ValueError("Target Dense qualification requires SUM, MAX or MIN")
-    if len(inputs) not in (1, 2) and not (len(inputs) == 4 and op == "SUM"
-            and inputs[0].numel() == 1 and inputs[0].dtype == torch.int32):
-        raise ValueError("Target Dense qualification requires singleton/two-member reductions or four-member int32 scalar SUM")
+    if len(inputs) not in (1, 2) and not exact_scalar_reduction(inputs[0], op):
+        raise ValueError("Target qualification requires singleton/two-member arithmetic or an order-independent status scalar")
     if any(tensor.shape != inputs[0].shape or tensor.dtype != inputs[0].dtype for tensor in inputs):
         raise ValueError("Native reduction operands have different shapes or dtypes")
     values = [tensor.reshape(-1) for tensor in inputs]

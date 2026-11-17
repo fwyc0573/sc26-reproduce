@@ -8,10 +8,11 @@ from pathlib import Path
 import sys
 
 import torch
+import numpy as np
 
 from audit_old_dense_work import tensor_identity
 from compare_dense_work_audits import identity
-from dense_reduction_replay import four_member_sums, peer_collective, simple_ring_sum
+from dense_reduction_replay import exact_scalar_reduction, four_member_sums, peer_collective, scalar_sum_trees, simple_ring_sum
 from parallel_collective_replay import qualify_parallel_collectives
 from qualify_target_dense_operands import input_identity, reduction_identity
 
@@ -134,7 +135,7 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
     for (rank, step), records in manifests.items():
         for ordinal, record in enumerate(records):
             members = record["members"]
-            if len(members) not in (1, 2, 4) or rank not in members:
+            if rank not in members:
                 raise ValueError("Native Qwen reduction has an unsupported group")
             if rank != min(members):
                 continue
@@ -158,10 +159,17 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 "peer_ordinals": [peer["ordinal"] for peer in peers], "original_inputs_exact": True,
                 "completed_outputs_exact": False, "shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype)}
             results.append(result)
-            scalar = len(members) == 4 and inputs[0].numel() == 1 and inputs[0].dtype == torch.float32
+            exact_scalar = exact_scalar_reduction(inputs[0], record["op"])
+            scalar = len(members) in (4, 8) and inputs[0].numel() == 1 and inputs[0].dtype == torch.float32 and not exact_scalar
             if scalar:
                 if record["op"] != "SUM":
-                    raise ValueError("Target Qwen four-member FP32 scalar requires SUM")
+                    raise ValueError("Target Qwen FP32 scalar tree requires SUM")
+                if len(members) == 8:
+                    group = scalar_groups.setdefault(tuple(members), {"members": members, "steps": [], "calls": []})
+                    group["calls"].append((inputs, expected, result))
+                    if step not in group["steps"]:
+                        group["steps"].append(step)
+                    continue
                 matches = [name for name, value in four_member_sums(inputs)
                            if identity(tensor_identity(value)) == expected]
                 result["matching_scalar_trees"] = matches
@@ -170,7 +178,7 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 if step not in group["steps"]:
                     group["steps"].append(step)
                 result["completed_outputs_exact"] = bool(matches)
-            elif len(members) == 4 and inputs[0].numel() > 1:
+            elif len(members) == 4 and inputs[0].numel() > 1 and not exact_scalar:
                 if ring is None or record["op"] != "SUM":
                     raise ValueError("Target Qwen four-member buffer requires a fixed ring hypothesis")
                 group = next((group for group in ring["groups"] if group["members"] == members), None)
@@ -187,6 +195,19 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
             print("TARGET_QWEN_REDUCTION_QUALIFIED", step, ordinal, members, flush=True)
     groups = []
     for group in scalar_groups.values():
+        if "calls" in group:
+            calls = group["calls"]
+            values = np.array([[float(value.item()) for value in inputs] for inputs, _, _ in calls], dtype=np.float32).T
+            trees = []
+            for name, outputs in scalar_sum_trees(values):
+                if all(identity(tensor_identity(torch.tensor([value], dtype=torch.float32))) == expected
+                       for value, (_, expected, _) in zip(outputs, calls, strict=True)):
+                    trees.append(name)
+                    break
+            group["trees"] = trees
+            if trees:
+                for _, _, result in calls:
+                    result["completed_outputs_exact"] = True
         if not group["trees"] or sorted(group["steps"]) != list(range(len(next(iter(audits.values()))["steps"]))):
             raise ValueError("No single FP32 scalar addition tree matches every native group call")
         groups.append({"members": group["members"], "steps": sorted(group["steps"]), "tree": group["trees"][0]})

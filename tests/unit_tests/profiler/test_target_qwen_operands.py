@@ -61,3 +61,60 @@ def test_individual_scalar_matches_cannot_replace_one_fixed_tree(tmp_path):
     with pytest.raises(ValueError, match="No single FP32 scalar addition tree"):
         qualify_reductions(audits, tmp_path, 8, None, checks)
     assert all(item["completed_outputs_exact"] for item in checks)
+
+
+@pytest.mark.parametrize('members,op,dtype', [
+    (8, 'SUM', torch.int32),
+    (8, 'MAX', torch.int32),
+    (4, 'MAX', torch.int32),
+    (4, 'MIN', torch.int32),
+    (4, 'MAX', torch.float32),
+])
+def test_native_status_scalars_qualify_and_replay_for_every_rank(tmp_path, members, op, dtype):
+    from dense_reduction_replay import DenseReductionReplay, REDUCTIONS
+
+    values = [torch.tensor([rank % 3], dtype=dtype) for rank in range(members)]
+    expected = values[0].clone()
+    for value in values[1:]:
+        expected = REDUCTIONS[op](expected, value)
+    audits = {}
+    for rank, value in enumerate(values):
+        capture = DenseReductionCapture(tmp_path / 'samples/audit/reductions', rank, 0)
+        observed = value.clone()
+        capture.all_reduce(observed, op, list(range(members)), lambda: observed.copy_(expected))
+        audits[rank] = {'steps': [{'native_reduction_inputs': str(capture.finish())}]}
+    checks = []
+    qualification = qualify_reductions(audits, tmp_path, 8, None, checks)
+    assert qualification['passed']
+    assert len(checks) == 1 and checks[0]['completed_outputs_exact']
+    for rank, value in enumerate(values):
+        replay = DenseReductionReplay(tmp_path / 'samples/audit/reductions', rank, 0)
+        actual = value.clone()
+        replay.all_reduce(actual, op, list(range(members)))
+        assert torch.equal(actual, expected)
+        assert replay.finish()[0]['output_exact']
+
+
+def test_eight_member_fp32_sum_uses_one_qualified_tree_for_all_ranks(tmp_path):
+    from dense_reduction_replay import DenseReductionReplay
+
+    values = [torch.tensor([value], dtype=torch.float32) for value in
+              [0.04836928844451904, 0.04852266237139702, 0.04944722354412079,
+               0.04846405237913132, 0.01166552770882845, 0.011244608089327812,
+               0.01309493463486433, 0.01332247443497181]]
+    expected = (((((((values[0] + values[7]) + values[6]) + values[5]) + values[1]) + values[3]) + values[4]) + values[2])
+    audits = {}
+    for rank, value in enumerate(values):
+        capture = DenseReductionCapture(tmp_path / 'samples/audit/reductions', rank, 0)
+        actual = value.clone()
+        capture.all_reduce(actual, 'SUM', list(range(8)), lambda: actual.copy_(expected))
+        audits[rank] = {'steps': [{'native_reduction_inputs': str(capture.finish())}]}
+    checks = []
+    schedule = qualify_reductions(audits, tmp_path, 8, None, checks)
+    assert schedule['passed'] and checks[0]['completed_outputs_exact']
+    for rank, value in enumerate(values):
+        replay = DenseReductionReplay(tmp_path / 'samples/audit/reductions', rank, 0, scalar_schedule=schedule)
+        actual = value.clone()
+        replay.all_reduce(actual, 'SUM', list(range(8)))
+        assert torch.equal(actual, expected)
+        assert replay.finish()[0]['output_exact']

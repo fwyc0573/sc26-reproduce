@@ -12,6 +12,12 @@ from audit_old_dense_work import tensor_identity
 REDUCTIONS = {"SUM": torch.add, "MAX": torch.maximum, "MIN": torch.minimum}
 
 
+def exact_scalar_reduction(tensor, op):
+    """Identify status reductions whose arithmetic is independent of rank order."""
+    return tensor.numel() == 1 and (op in ("MIN", "MAX")
+        or (op == "SUM" and tensor.dtype == torch.int32))
+
+
 class DenseReductionCapture:
     """Retain each actual local operand and its reduced-output identity."""
 
@@ -66,6 +72,52 @@ def four_member_sums(inputs):
         remaining = [index for index in range(1, 4) if index != second]
         name = f"((0+{second})+({remaining[0]}+{remaining[1]}))"
         yield name, (inputs[0] + inputs[second]) + (inputs[remaining[0]] + inputs[remaining[1]])
+
+
+def scalar_sum_trees(inputs):
+    """Enumerate commutative binary sum trees for the observed scalar groups."""
+    from functools import lru_cache
+
+    @lru_cache(None)
+    def sums(mask):
+        if mask & (mask - 1) == 0:
+            index = mask.bit_length() - 1
+            return [(str(index), inputs[index])]
+        first = mask & -mask
+        subset = (mask - 1) & mask
+        results = []
+        while subset:
+            other = mask ^ subset
+            if subset & first and other:
+                for left, a in sums(subset):
+                    for right, b in sums(other):
+                        results.append((f"({left}+{right})", a + b))
+            subset = (subset - 1) & mask
+        return results
+
+    if len(inputs) not in (4, 8):
+        raise ValueError("Scalar sum qualification requires four or eight inputs")
+    return sums((1 << len(inputs)) - 1)
+
+
+def scalar_sum(inputs, tree):
+    """Evaluate the qualified addition tree using every original scalar once."""
+    import ast
+
+    leaves = []
+
+    def evaluate(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            leaves.append(node.value)
+            return inputs[node.value]
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            return evaluate(node.left) + evaluate(node.right)
+        raise ValueError("Qualified scalar addition tree is invalid")
+
+    value = evaluate(ast.parse(tree, mode="eval").body)
+    if sorted(leaves) != list(range(len(inputs))):
+        raise ValueError("Qualified scalar tree must use each input once")
+    return value
 
 
 def simple_ring_sum(inputs, schedule):
@@ -147,17 +199,18 @@ class DenseReductionReplay:
             raise ValueError("Fake issued more collectives than native")
         record = self.records[self.ordinal]
         members = list(members)
-        if len(members) not in (1, 2, 4) or self.rank not in members:
-            raise ValueError("Qualified replay requires a one-, two- or four-member logical group")
+        if self.rank not in members or (len(members) not in (1, 2, 4)
+                and not (len(members) == 8 and tensor.numel() == 1 and tensor.dtype == torch.float32 and op == "SUM")
+                and not exact_scalar_reduction(tensor, op)):
+            raise ValueError("Qualified replay requires supported arithmetic for its logical group")
         if op not in REDUCTIONS:
             raise ValueError("Dense native workload has an unsupported reduction operation")
         schedule = None
         scalar_tree = None
-        integer_scalar_sum = (len(members) == 4 and tensor.numel() == 1
-                              and tensor.dtype == torch.int32 and op == "SUM")
-        if len(members) == 4 and tensor.numel() == 1 and not integer_scalar_sum:
+        exact_scalar = exact_scalar_reduction(tensor, op)
+        if len(members) > 2 and tensor.numel() == 1 and not exact_scalar:
             if self.scalar_schedule is None or op != "SUM" or tensor.dtype != torch.float32:
-                raise ValueError("Four-member FP32 scalar SUM requires a qualified scalar schedule")
+                raise ValueError("FP32 scalar SUM requires a qualified scalar schedule")
             qualified = self.scalar_schedule
             if (not qualified["passed"] or not qualified["execution_completed"]
                     or Path(qualified["native_input_directory"]).resolve() != self.directory.resolve()):
@@ -166,7 +219,7 @@ class DenseReductionReplay:
             if group is None or self.step not in group["steps"]:
                 raise ValueError("Native scalar group or step is absent from the qualified schedule")
             scalar_tree = group["tree"]
-        elif len(members) == 4 and not integer_scalar_sum:
+        elif len(members) == 4 and not exact_scalar:
             if self.ring_schedule is None or op != "SUM":
                 raise ValueError("Four-member SUM replay requires an explicit qualified ring schedule")
             if Path(self.ring_schedule["native_input_directory"]).resolve() != self.directory.resolve():
@@ -202,9 +255,7 @@ class DenseReductionReplay:
             inputs[remote_rank] = remote["input"]
         if scalar_tree is not None:
             values = [inputs[rank] for rank in members]
-            candidate = next((value for name, value in four_member_sums(values) if name == scalar_tree), None)
-            if candidate is None:
-                raise ValueError("Qualified scalar addition tree is unknown")
+            candidate = scalar_sum(values, scalar_tree)
             tensor.copy_(candidate.to(device=tensor.device))
         elif schedule is not None:
             tensor.copy_(simple_ring_sum([inputs[rank] for rank in members], schedule).to(device=tensor.device))

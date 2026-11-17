@@ -92,7 +92,7 @@
 
 ## Current Reduction Diagnosis — 2026-11-17
 
-Zero-GPU diagnosis20261117a completed: actual8-member int32SUM/FP32SUM/int32MAX requires added replay coverage; old expert ring and15whole-buffer tree hypotheses do not reproduce native output. Next test target NCCL channel-local layout from pinned upstream source. Repair worktree: `trace-fidelity-target-reductions`; original native source paths remain in core020 unchanged. Formal criteria remain pending. See [diagnosis report](test_report_2026-11-17_target_reduction_diagnosis.md).
+Zero-GPU diagnosis20261117a completed: actual8-member int32SUM/FP32SUM/int32MAX requires added replay coverage; old expert ring and15whole-buffer tree hypotheses do not reproduce native output. Source-derived channel-local16-channel layout was also rejected for both complete expert buffers. Order-independent status scalar coverage and a single eight-input FP32 tree across all15 TP calls now pass36 focused regressions. Next: full TP CPU qualification in parallel with an original-operand NCCL diagnostic for expert buffers. Repair worktree: `trace-fidelity-target-reductions`; original native source paths remain in core020 unchanged. Formal criteria remain pending. See [diagnosis report](test_report_2026-11-17_target_reduction_diagnosis.md).
 
 ## Previous Resume Checkpoint — 2026-11-17
 
