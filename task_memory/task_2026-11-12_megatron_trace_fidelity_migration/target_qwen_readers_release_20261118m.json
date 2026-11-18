@@ -1,0 +1,150 @@
+{
+  "checked_at": "2026-11-18T11:34:39.403733+00:00",
+  "jobs": [
+    {
+      "name": "exp-1118-003215-611579",
+      "uid": "1c34859d-ed07-4d4e-9e82-44a91e7961f8",
+      "creator": "i-fengyicheng",
+      "live_phase": "Stopped",
+      "saved_phase": "Failed",
+      "source_count": 1680,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003239-335100",
+      "uid": "8896f068-d655-4aca-9d3f-6a6eae7c4ef4",
+      "creator": "i-fengyicheng",
+      "live_phase": "Succeeded",
+      "saved_phase": "Succeeded",
+      "source_count": 1680,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003323-612900",
+      "uid": "11b45b26-36fa-4ff8-bb4f-8ff5af260e0c",
+      "creator": "i-fengyicheng",
+      "live_phase": "Stopped",
+      "saved_phase": "Failed",
+      "source_count": 1680,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003329-855912",
+      "uid": "72b40713-033e-45af-a729-63f2e7d7b287",
+      "creator": "i-fengyicheng",
+      "live_phase": "Stopped",
+      "saved_phase": "Failed",
+      "source_count": 1680,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003335-758537",
+      "uid": "dec60658-927b-48bb-9b11-1cf757d0024f",
+      "creator": "i-fengyicheng",
+      "live_phase": "Stopped",
+      "saved_phase": "Failed",
+      "source_count": 1680,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003341-923345",
+      "uid": "328a3700-13dd-40f7-8a31-2cbee1511959",
+      "creator": "i-fengyicheng",
+      "live_phase": "Stopped",
+      "saved_phase": "Failed",
+      "source_count": 1680,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003348-954761",
+      "uid": "a0fe90b7-6340-44ea-8eab-3026c653e51f",
+      "creator": "i-fengyicheng",
+      "live_phase": "Stopped",
+      "saved_phase": "Failed",
+      "source_count": 1680,
+      "container_exit_codes": [
+        1
+      ],
+      "owner_exit_code": 1,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003445-530387",
+      "uid": "4e6ba4a1-64b2-4fef-b1ac-f75cdd71ccc7",
+      "creator": "i-fengyicheng",
+      "live_phase": "Succeeded",
+      "saved_phase": "Succeeded",
+      "source_count": 3,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-003844-705510",
+      "uid": "b4de0156-2de1-4682-8b7c-f7a59698f37c",
+      "creator": "i-fengyicheng",
+      "live_phase": "Succeeded",
+      "saved_phase": "Succeeded",
+      "source_count": 3,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-004347-358291",
+      "uid": "0dea712e-41cb-4066-bcc6-bdbbe9cc0bef",
+      "creator": "i-fengyicheng",
+      "live_phase": "Succeeded",
+      "saved_phase": "Succeeded",
+      "source_count": 3,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "owner_exit_evidence": "observed exec status"
+    },
+    {
+      "name": "exp-1118-002525-198631",
+      "uid": "ede32006-379c-4688-bb25-a8bda7cdcbe0",
+      "creator": "i-fengyicheng",
+      "live_phase": "Succeeded",
+      "saved_phase": "Succeeded",
+      "source_count": 1677,
+      "container_exit_codes": [
+        0
+      ],
+      "owner_exit_code": 0,
+      "owner_exit_evidence": "reconstructed from owner log and final launcher receipt"
+    }
+  ],
+  "owner_evidence": "GPU and diagnosis exit codes consumed in their exec sessions. Expert owner code reconstructed from Succeeded, final hash-verified receipt and owner log cleanup; original exec status unavailable.",
+  "rank2_business_verified": true
+}

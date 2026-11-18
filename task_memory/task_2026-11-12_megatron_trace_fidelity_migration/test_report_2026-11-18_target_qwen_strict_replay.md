@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Verified the complete Expert operand receipt, final TP job states and cached alias reproduction. |
 | 2026-11-18 | Recorded complete TP CPU PASS, expert fixed-cycle rejection, original-input cycle diagnosis and active strict replay. |
 
 ## Scope and environment
@@ -84,3 +85,24 @@ Independent release command completed: the personal submission interpreter ran `
 ## Acceptance limits
 
 CPU input checks and original-input arithmetic diagnosis do not establish CUDA strict state, default fusion execution, matched timing or full migration acceptance. Formal coarse total/F/B/optimizer errors must each be<=5%, and every required step<=10%, per required case/rank. Active compute metrics cannot replace those criteria. B matrix, overlap, full-size fake, A resource scope and final consolidation remain unfinished.
+
+## Complete Expert qualification and TP strict-fake results
+
+The exact CPU Expert launcher was `tests/integration/megatron_fidelity/submit_target_qwen_operands.py` with 16 threads, 1,048,576-element chunks and the declared fixed0123 schedule. The report covers both expert-replica groups at every step. Zero-GPU job exp-1118-002525-198631 succeeded with container exit 0 and 1,677 matching source identities. Independent reader `/data/ycfeng/tmp/sc26-submit-expert-canonical-20261118l.py` obtained the 11,716,958-byte canonical file and verified its SHA-256 against the local file. The result and expected coverage are recorded in [the canonical verification](target_qwen_expert_verified_20261118l.json).
+
+| TP rank | GPU RJob | Result |
+| --- | --- | --- |
+| 0 | exp-1118-001440-780586 | PASS, 15 exact strict-fake steps |
+| 1 | exp-1118-003215-611579 | FAIL, zero training steps and missing pipeline consumption |
+| 2 | exp-1118-003239-335100 | PASS, 15 exact strict-fake steps |
+| 3 | exp-1118-003323-612900 | FAIL, zero training steps and missing pipeline consumption |
+| 4 | exp-1118-003329-855912 | FAIL, native send mismatch at the first vocab-parallel MAX |
+| 5 | exp-1118-003335-758537 | FAIL, zero training steps and standalone validation NaN |
+| 6 | exp-1118-003341-923345 | FAIL, native send mismatch at the first vocab-parallel MAX |
+| 7 | exp-1118-003348-954761 | FAIL, zero training steps and standalone validation NaN |
+
+Ranks 0 and 2 each matched 255 per-step fields and six initialization fields. Use [rank0 verification](target_qwen_tp_strict_verified_20261118e.json), the canonical rank diagnosis named above, and [terminal/source verification](target_qwen_readers_release_20261118m.json). The application failures preceded container exit 1. The expired audit queries leave audited timing and actor unknown.
+
+## Cached linear collectives CPU reproduction
+
+Ran `/data/ycfeng/tmp/sc26-submit-qwen-layer-alias-red-20261118o.py` through the same zero-GPU Python RJob runtime. The pinned target's cached linear aliases executed correct two-rank Gloo gather and reduce-scatter operations. On two ranks and two steps, the recorder observed 28 boundaries where 36 were expected. The expected regression assertion, exact command, and canonical log appear in [the selected result](target_qwen_layer_alias_red_20261118o.json). The matched CUDA evidence remains limited to the initial batch, initialization and recorded MoE work before the local vocab-parallel MAX refusal.

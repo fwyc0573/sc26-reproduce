@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Checked the route after Expert input PASS and TP rank failure isolation. |
 | 2026-11-18 | Complete TP CPU PASS advances to strict GPU; expert fixed0123 candidate advances to all-step CPU qualification. |
 | 2026-11-17 | Expert subset qualification passes; complete native capture and complete CPU qualification replace incomplete coverage. |
 | 2026-11-17 | Reconstructed worktree ownership and corrected worker launcher/Git detour. |
@@ -61,3 +62,21 @@
 1. 当前执行树是trace-fidelity-target-reductions，HEAD66b75a4；完整native和已通过CPU输入继续复用，无需重做捕获。
 2. Expert新候选仅在两份step0原始buffer上通过；全15步结果和TP严格状态仍待实际输出，不能提前宣称迁移完成。
 3. 正式compute/overlap/全尺寸fake、A阶段、最终分支汇总和交付仍未完成；当前只占用1H800，未扩大资源范围。
+
+## 2026-11-18 第二次检查
+
+P1、P2、P5a 已通过。P5b Expert 的 15 步原始输入核验通过，TP strict fake 只通过 rank 0 和 2。P3、P4 和 P5b 仍在进行，P6B、P6A 和 P7 仍待完成。
+
+| 项目 | 结论 | 证据或纠正 |
+| --- | --- | --- |
+| D1 工具打磨 | CLEAR | 三次有限的云端读取分别提取失败日志、首批输入和完整 MoE/状态证据，最后一份已足以定位下一步 |
+| D2 反复重试 | CLEAR | 两个候选问题按 CPU 数据入口和 Gloo 缓存别名分别验证 |
+| D3 支线工作 | CLEAR | Expert 和 TP 的当前工作分别解决 P5b 的输入或实际执行问题 |
+| D4 并行工作 | CLEAR | Expert 原始输入核验与 TP 失败诊断并行，后续 8-GPU TP 捕获和 Expert 共用同一额度 |
+| D5 超范围 | CLEAR | 修复范围限定在固定诊断配置，训练、计时与资源验收仍沿用原要求 |
+| D6 分析空转 | CLEAR | Expert 已到 strict fake；Gloo 明确缺失的通信边界后停止重复日志读取 |
+| D7 路线偏离 | CLEAR | CPU 验证先于 GPU，B 先于 A |
+| S1/S2/S3/S4/S6 | CLEAR | 原始数据复用和两条验证依赖已写入 plan；原门槛仍可验证 |
+| S5 文档过期 | HIT / corrected | 已用 Expert CPU PASS、TP 2/8 和核验结果替换顶部的运行中快照 |
+
+先用现有报告验证 Expert，随后单独补采 TP 缺失的通信边界。若 CPU 数据比较失败，使用具体 rank、batch 和字段差异定位，不提交尚未准备好的 GPU 作业。

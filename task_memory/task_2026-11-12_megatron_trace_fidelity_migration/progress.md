@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Recorded Expert CPU qualification, TP rank results and data-entry/output-layer diagnosis. |
 | 2026-11-18 | Consumed complete TP PASS/expert fixed-cycle FAIL, released CPU readers, and started independent strict GPU/CPU diagnosis. |
 | 2026-11-17 | Recorded expert-TP failure, complete coverage prerequisite and64 CPU native mapping checks. |
 | 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
@@ -107,11 +108,11 @@
 
 ## Current State
 
-Latest checkpoint, 2026-11-18 00:28 HKT: execution worktree `trace-fidelity-target-reductions`, inherited HEAD66b75a4. Complete native capture20261117x remains Succeeded with240 rank-steps/146520 parallel boundaries; no recapture is required. Complete TP input qualification20261117ai PASS:120 rank-steps,106200 parallel boundaries,3993 unique reductions,960 pipeline operands and120 MoE snapshots. ExpertAI passes40320 parallel boundaries,960 pipeline operands and120 MoE snapshots but FAILS its first81999360-element reduction under the prior fixed cycle0132. All original sends are exact; that schedule is inapplicable to this new input set. Preserve this failure and requalify any candidate on all15steps.
+Target Qwen strict-fake remains in P5b. Expert full original-input CPU qualification exp-1118-002525-198631 passed 120 rank-steps, 40,320 parallel boundaries, 1,776 unique reductions, 960 pipeline receives and 120 MoE snapshots. Independent CPU reader exp-1118-193401-810872 verified the canonical report SHA-256, matching local bytes and native business identity. TP rank0 and rank2 passed 15 exact strict-fake training steps each. Ranks1/3 skipped training and failed pipeline completeness. Ranks5/7 skipped training and failed standalone validation with NaN. Ranks4/6 reached the first training forward and refused a mismatched vocab-parallel MAX input; their first batches and recorded MoE forwards were exact. All seven remaining TP GPU readers and the successful expert qualification were released after live creator/image/mount and source verification. See [reader release](target_qwen_readers_release_20261118m.json).
 
-BothAI launchers consumed (TP79823 exit0, expert30874 exit1), personal current API/saved containers/localNFS and1676/1677 source identities independently checked/released in target_qwen_reader_release_20261118a.json. Expert application ValueError precedes container exit1; audits time out, audited actor/request time UNKNOWN. Selected results: target_qwen_tp_operands_verified_20261118a.json and target_qwen_expert_failure_20261118a.json; RCA target_qwen_expert_rca_20261118a.json.
+A CPU Gloo2 test confirmed that eight calls through the target linear layer's cached gather and reduce-scatter aliases bypassed the original recorder. Source changes in the strict-fake entry will build the same deterministic mock batches on isolated TP ranks and select only the 15 audited training steps. Zero-GPU test exp-1118-193759-047786 checks every batch against the fixed native rank audits. The existing Expert native capture and qualification remain usable with the verified capture sources. The TP case needs new native evidence for the missing aliases. Complete Expert strict fake using its verified inputs, then renew the TP capture and qualify only the TP case. Keep active jobs within eight H800s. Neither strict-fake state nor CPU qualification establishes timing acceptance.
 
-Active TP strict fake rank0: exp-1118-001440-780586,1H800/8CPU/128GB, owner53751,1680 frozen source identities, log /data/ycfeng/tmp/sc26-tp-strict-fake-owner-20261118b.log. PersonalAPI Running and localNFS verified. Cloud /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_20261118b. Expert step0/publication CPU exp-1118-001631-329945 Succeeded; owner19229 exit0 and8-source independent release verified. Both original full buffers match only fixed0123 among6 cycles. New candidate declared in target_qwen_expert_ring_20261118d.json before all15step CPU qualification exp-1118-002525-198631,16CPU/64GB/0GPU, owner4152, log /data/ycfeng/tmp/sc26-expert-operands-owner-20261118d.log. No selected algorithm/protocol inference. Common runtime sources remain frozen. Task GPU total1≤8. Strict state, formal coarse timing, complete B/A and final consolidation remain unfinished.
+Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
 
 ### Historical evidence before the current checkpoint
 
@@ -300,11 +301,10 @@ Active TP strict fake rank0: exp-1118-001440-780586,1H800/8CPU/128GB, owner53751
 
 ## Next Actions
 
-1. P5b in parallel: consume TP strict rank0GPU20261118b and expert complete15step CPU qualification20261118d. Verify actual business, canonical identities, personal terminal/container/owner and frozen sources before each release.
-2. P5b expert: fixed0123 is uniquely matched on both original step0 buffers and declared before all15step qualification. Only a complete current-input PASS permits expert strict GPU; preserve failure evidence and diagnose any new mismatch before a successor.
-3. P5b TP: after rank0 strict state passes, validate remaining ranks within the total8H800 ceiling, retaining exact full trajectories, MoE/pipeline/reduction identity and failures.
-4. P3/P4/P6B: complete formal5warmup/10measured/3repetition Dense/Qwen coarse total/F/B/optimizer≤5%, step≤10%, overlap and full-model fake functionality. Active metrics remain diagnostic.
-5. After B, establish A resources; complete full-model accuracy, final skill, English archive and worktree consolidation.
+1. Verify the CPU fake loader and batch results on the published native batches. Use the existing Expert inputs to run strict fake across all eight ranks.
+2. Verify the cached TP collective correction with CPU Gloo2 and renew only the TP native case. Qualify all new TP operands and run strict fake across required ranks.
+3. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
+4. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
 
 ## 1. 规划完成情况
 
@@ -5951,3 +5951,24 @@ Regression first: actual qualifier/replayer boundary tests reproduce five native
 - **completed / P5b:** Canonical TP30,304,137-byte qualification, expert failed qualification and nativeX business hashes independently match their local publications. `target_qwen_tp_operands_verified_20261118a.json` now records canonical verification. Full TP report remains an active frozen GPU input.
 - **in-progress / P5b:** Fixed candidate declared in `target_qwen_expert_ring_20261118d.json` before testing all15steps. Existing CPU-only qualifier submitted as exp-1118-002525-198631,16CPU/64GB/0GPU, owner4152. Receipt `target_qwen_expert_operand_submission_20261118d.json`, log `/data/ycfeng/tmp/sc26-expert-operands-owner-20261118d.log`. Do not allocate expert GPUs until every original input qualifies.
 - **in-progress / P5b:** TP strict rank0 exp-1118-001440-780586 remains Running under owner53751; no strict state verdict yet. Task GPU total1<=8.
+
+### 2026-11-18 — TP rank0 strict state and canonical release PASS
+
+- **completed / P5b:** exp-1118-001440-780586 completes15 exact target TP rank0 work/state steps on actual1H800; all255 per-step fields and6 initial fields match;15 MoE operand snapshots exact. Canonical parent business SHA256 d941cfe4da2fcc6c1185e3c90374a1f5a9ebabebd6a2312777b3ccfdcb44d7f6; rank business SHA256 00a35a721256673823b5107c6d4c01cfa21d78447e33b71e099d40f989f2a7c1.
+- **completed / P5b:** SSH storage read was unavailable because this tool namespace could not resolve the internal SSH hostname, including after normal platform initialization. No network configuration was changed. Reused personal Python CPU reader (1CPU/4GB/0GPU) exp-1118-003109-503789 instead; it independently reads canonical business/rank comparison and validates local/cloud identities. Selected proof `target_qwen_tp_strict_verified_20261118e.json`. Container0/restart0; owner50066exit0.
+- **completed / P5b:** original GPU owner53751exit0 consumed. Independent current API/creator/local NFS/saved terminal containers and1680 GPU source hashes plus3 reader hashes verified in `target_qwen_tp_reader_release_20261118f.json`; both readers released. This establishes strict state for rank0 only; no timing verdict.
+- **in-progress / P5b:** remaining TP ranks1–7 use the unchanged qualified entry and exact nativeX/TPAI inputs, with each submission checking all preceding task GPU receipts against the8-H800 total ceiling. Expert complete CPU qualification remains parallel.
+
+### 2026-11-18 — Remaining TP ranks expose data-entry and last-stage failures
+
+- **in-progress / P5b:** remaining ranks submitted through the existing one-rank entry; exact jobs/owners in `target_qwen_tp_remaining_owners_20261118g.json`. Rank1 exp-1118-003215-611579 Failed/container1; owner16282exit1 consumed. Ranks3/4/5/6/7 also fail; rank2 exp-1118-003239-335100 remains active under56554. Common replay sources stay frozen until all terminal readers independently release. No successor has been submitted.
+- **completed observation / P5b:** CPU reader H exp-1118-003445-530387 owner15760exit0 reads exact canonical failed business/logs. Reader J uses existing CPU pattern to compare partial batch audits with original native audits; owner61110exit0 consumed. Rank1/3/5/7 record0 training steps. Rank4/6 enter first training forward, then reject the local input to vocab-parallel MAX reduction. Their first batch identities are exactly native, so a batch mismatch does not explain those two last-stage failures.
+- **hypothesis before next test / P5b:** TP-nonzero dataset construction returns no training loader; upstream control flags rely on global broadcast, and Torch FakeProcessGroup broadcast is a no-op. Reproduce the native loader/control flags and actual batch broadcast on CPU before changing the fake entry. This explains skipped training but does not establish the cause of rank4/6 MAX input mismatch. For those, compare partial native/fake MoE forward fields and exact output-layer inputs/weights before any GPU successor; do not replace a native output or weaken the strict input check.
+- **RCA:** exact rank1 events/logs/DeepScan collection completed; both audits timed out. Other five exact failed jobs use the same collector, raw logs under `/data/ycfeng/tmp/sc26-rca-<job>`; owner44629 remains active. No unaudited platform initiator is inferred.
+
+### 2026-11-18 — Expert publishes complete input qualification and remaining TP rank evidence closes
+
+- **completed / P5b:** Expert fixed0123 full qualification exp-1118-002525-198631 Succeeded, 15 steps across eight ranks. Independent zero-GPU canonical reader exp-1118-193401-810872 exited 0 and verified 11,716,958 bytes with SHA-256 `81eed5e3ba9b8b9ea6628e0eca0f40b9d77acfe25f350286170f6dba8aa6f191`. Canonical path and six coverage counts are in [the selected verification](target_qwen_expert_verified_20261118l.json).
+- **completed / P5b:** Reconciled the seven TP GPU jobs, three diagnosis readers, and expert CPU qualification in `target_qwen_readers_release_20261118m.json`. All saved containers terminated without restart. Six TP failures have current platform phase Stopped and earlier saved phase Failed. Expert owner completion is reconstructed from the successful SDK wait, final hash-verified receipt, cleanup log, and absence of its launcher, because the original exec session is unavailable.
+- **completed / P5b:** TP rank2 yielded 15 exact steps, 255 per-step fields, six initialization fields and 720 MoE forward field records. The exact rank business SHA-256 is `bfe533819741e491379fe8558607995910ab823315eaa4310f274829923d7293`. Canonical rank/log evidence for all seven is at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_rank_diagnosis_20261118k/analysis.json`. Rank4/6 recorded one incomplete step each. A successful optimizer update was not recorded on either.
+- **completed / P5b:** Zero-GPU Gloo2 repro exp-1118-193909-811108 owner exit 0 confirmed 28 captured records instead of 36 when actual cached linear gather/scatter entry points were used. See [CPU result](target_qwen_layer_alias_red_20261118o.json). Local Gloo sockets were denied. The target CPU company worker supplied the multi-rank transport needed for this reproduction.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Recorded complete Expert operand verification and the two TP strict-fake failures. |
 | 2026-11-18 | Complete TP input PASS advances to strict GPU; expert old-cycle failure is isolated in parallel CPU diagnosis. |
 | 2026-11-17 | Added complete four-group communication coverage before strict fake; retained subset limits. |
 | 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
@@ -94,11 +95,11 @@
 
 ## Current Reduction Diagnosis — 2026-11-18
 
-Complete native20261117x PASS: bothcases240ranksteps/146520parallel boundaries. Complete TP inputs20261117ai PASS (106200parallel/3993unique reductions/120ranksteps); expertAI passes40320parallel boundaries but its old fixed0132 arithmetic rejects the first new complete buffer. Both originalCPU owners/containers terminated and1676/1677 source identities independently released20261118a. Preserve the new expert failure; the previous original-subset PASS remains valid only for those previous inputs.
+Target Qwen strict-fake remains in P5b. Expert full original-input CPU qualification exp-1118-002525-198631 passed 120 rank-steps, 40,320 parallel boundaries, 1,776 unique reductions, 960 pipeline receives and 120 MoE snapshots. Independent CPU reader exp-1118-193401-810872 verified the canonical report SHA-256, matching local bytes and native business identity. TP rank0 and rank2 passed 15 exact strict-fake training steps each. Ranks1/3 skipped training and failed pipeline completeness. Ranks5/7 skipped training and failed standalone validation with NaN. Ranks4/6 reached the first training forward and refused a mismatched vocab-parallel MAX input; their first batches and recorded MoE forwards were exact. All seven remaining TP GPU readers and the successful expert qualification were released after live creator/image/mount and source verification. See [reader release](target_qwen_readers_release_20261118m.json).
 
-Current parallel frontier: TP strict rank0 exp-1118-001440-780586 (1H800,owner53751,1680 frozen sources) and expert all15step CPU qualification exp-1118-002525-198631 (0GPU,owner4152). Step-zero cycle/publication diagnosis exp-1118-001631-329945 Succeeded; owner0 and8-source independent release verified. Both complete original buffers match only fixed0123 among all6 cycles. New candidate20261118d declared before all15step qualification. Reuse prepared runtime/model/config/dataset and complete native captures. Every original input must qualify before expert strict GPU. TP remaining ranks follow a successful rank0. Native/capture/CPU mechanism PASS is separate from strict fake/state and formal timing.
+A CPU Gloo2 test confirmed that eight calls through the target linear layer's cached gather and reduce-scatter aliases bypassed the original recorder. Source changes in the strict-fake entry will build the same deterministic mock batches on isolated TP ranks and select only the 15 audited training steps. Zero-GPU test exp-1118-193759-047786 checks every batch against the fixed native rank audits. The existing Expert native capture and qualification remain usable with the verified capture sources. The TP case needs new native evidence for the missing aliases. Complete Expert strict fake using its verified inputs, then renew the TP capture and qualify only the TP case. Keep active jobs within eight H800s. Neither strict-fake state nor CPU qualification establishes timing acceptance.
 
-Task GPU use1≤8; preserve active launchers and frozen sources. Formal coarse total/F/B/optimizer≤5%, step≤10%, complete B matrix, A and final consolidation remain unfinished. No source/backend/target change or acceptance relaxation is authorized by a failed hypothesis.
+Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
 
 ## Previous Resume Checkpoint — 2026-11-17
 
