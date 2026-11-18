@@ -102,6 +102,8 @@ A CPU Gloo2 test confirmed that eight calls through the target linear layer's ca
 
 Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
 
+The exact full-dimension AE commands pass target argument and runtime-service validation for all 8 GPT-175B and 32 Qwen full representative ranks. GPU construction, full training steps, communication metadata, simulator and overlap remain to be verified. After the eight-H800 native TP allocation releases, the three outstanding small Dense rank replays can run in parallel with CPU TP operand qualification.
+
 ## Previous Resume Checkpoint — 2026-11-17
 
 Execution worktree: `trace-fidelity-core020-port`, recovered HEAD `230c221`. Read [resume checkpoint](check_progress_2026-11-17_resume.md) and [verification report](test_report_2026-11-17_resume_checkpoint.md) first. Both CPU readers from1117ah have failed; live platform state is Stopped/RJobFailed, saved containers exit1. Their receipt freeze_released flags remain false, pending independent identity/release verification. Target Qwen native is Succeeded. Next is CPU reduction RCA, followed by qualified strict fake; do not wait on historical Running text below. All earlier frontier paragraphs are historical snapshots.

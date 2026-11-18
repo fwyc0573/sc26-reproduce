@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Checked target admission for the full-model AE configurations and identified independent pending Dense GPU replays. |
 | 2026-11-18 | Recorded Expert GPU completion, launched the TP-only recapture, and updated reusable migration findings. |
 | 2026-11-18 | Recorded Expert CPU qualification, TP rank results and data-entry/output-layer diagnosis. |
 | 2026-11-18 | Consumed complete TP PASS/expert fixed-cycle FAIL, released CPU readers, and started independent strict GPU/CPU diagnosis. |
@@ -305,8 +306,9 @@ Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B mat
 ## Next Actions
 
 1. Consume TP-only native exp-1118-195813-256423 and verify terminal containers, owner exit, native publication, and added linear call coverage. Qualify its original operands on CPU and run strict fake across all eight TP ranks after the GPU release.
-2. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
-3. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
+2. Once the TP native allocation releases, use the qualified Dense original inputs to run target strict state on ranks 1–3 while TP operands qualify on CPU. Reserve eight H800s for the following TP all-rank window after the Dense allocations clear.
+3. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
+4. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
 
 ## 1. 规划完成情况
 
@@ -5989,3 +5991,4 @@ Regression first: actual qualifier/replayer boundary tests reproduce five native
 - **completed / P5b TP preparation:** Adopted exact Gloo-tested capture and replay sources after all frozen readers released. The revised native SDK dry-run and worker preparation yielded one TP case, eight H800s, 64 CPU, 256000 MiB, and the unchanged 15-step TP workload. Use the same native entry for recapture.
 - **in-progress / P5b TP:** Submitted exp-1118-195813-256423 with owner session 27940. The receipt `target_qwen_tp_native_work_submission_20261118r.json` contains the exact command, only the TP case, and 1,669 frozen identities from bfebfda. Expected cloud publication is `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/business.json`.
 - **completed / P7 incremental notes:** Recorded mock training data entry, cached linear capture and replay, and original-input ring requalification in the existing migration skill. Skill frontmatter and local links passed verification. Full-model and timing findings remain pending.
+- **completed CPU configuration check / P6B:** Existing AE shell entries emitted the exact arguments for all 8 GPT-175B and 32 Qwen full representatives with a local argument recorder. Target native parsing and runtime services passed using the H800 capability fixture and the validated CUDA connection environment. See [configuration result](full_model_target_configuration_20261118w.json) and [test report](test_report_2026-11-18_full_model_target_configuration.md). The required target full-size GPU capture and simulator/overlap checks are pending.
