@@ -1,0 +1,463 @@
+{
+  "time_ns": 1795004098518359748,
+  "case": "tensor_parallel",
+  "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+  "ranks": [
+    {
+      "rank": 0,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 1,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 2,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 3,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 4,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 5,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 6,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 7,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 8,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 9,
+          "boundaries": 881,
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 1,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 2,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 3,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 4,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 5,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 6,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 7,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 8,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 9,
+          "boundaries": 881,
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 1,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 2,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 3,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 4,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 5,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 6,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 7,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 8,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 9,
+          "boundaries": 881,
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 1,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 2,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 3,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 4,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 5,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 6,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 7,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 8,
+          "boundaries": 881,
+          "delta": 0
+        },
+        {
+          "step": 9,
+          "boundaries": 881,
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 1,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 2,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 3,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 4,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 5,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 6,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 7,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 8,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 9,
+          "boundaries": 913,
+          "delta": 24
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 1,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 2,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 3,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 4,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 5,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 6,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 7,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 8,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 9,
+          "boundaries": 913,
+          "delta": 24
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 1,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 2,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 3,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 4,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 5,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 6,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 7,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 8,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 9,
+          "boundaries": 913,
+          "delta": 24
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "completed_manifests": [
+        {
+          "step": 0,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 1,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 2,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 3,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 4,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 5,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 6,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 7,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 8,
+          "boundaries": 913,
+          "delta": 24
+        },
+        {
+          "step": 9,
+          "boundaries": 913,
+          "delta": 24
+        }
+      ]
+    }
+  ],
+  "canonical_business_sha256": "4f8dc24a6b07d4aaf4b23a965f086872dc5253f211a880696788494e5c60fee9",
+  "execution_completed": false,
+  "recent_log": [
+    "[after model, optimizer, and learning rate scheduler are built] datetime: 2026-11-18 12:01:46.237201 ",
+    "training ...",
+    " [2026-11-18 12:03:32.704310] iteration        1/      15 | consumed samples:           16 | elapsed time per iteration (ms): 106411.7 | learning rate: 1.200000E-04 | global batch size:    16 | lm loss: 1.100195E+01 | load_balancing_loss: 2.055029E+00 | loss scale: 1.0 | grad norm: 5.647 | number of skipped iterations:   0 | number of nan",
+    " [2026-11-18 12:05:20.248045] iteration        2/      15 | consumed samples:           32 | elapsed time per iteration (ms): 107543.3 | learning rate: 1.186461E-04 | global batch size:    16 | lm loss: 1.098873E+01 | load_balancing_loss: 2.017620E+00 | loss scale: 1.0 | grad norm: 5.630 | number of skipped iterations:   0 | number of nan",
+    " [2026-11-18 12:06:42.149708] iteration        3/      15 | consumed samples:           48 | elapsed time per iteration (ms): 81901.5 | learning rate: 1.146523E-04 | global batch size:    16 | lm loss: 1.087752E+01 | load_balancing_loss: 2.045415E+00 | loss scale: 1.0 | grad norm: 7.573 | number of skipped iterations:   0 | number of nan ",
+    " [2026-11-18 12:07:47.843859] iteration        4/      15 | consumed samples:           64 | elapsed time per iteration (ms): 65693.3 | learning rate: 1.082189E-04 | global batch size:    16 | lm loss: 1.076528E+01 | load_balancing_loss: 2.021748E+00 | loss scale: 1.0 | grad norm: 10.329 | number of skipped iterations:   0 | number of nan",
+    " [2026-11-18 12:08:51.949094] iteration        5/      15 | consumed samples:           80 | elapsed time per iteration (ms): 64105.0 | learning rate: 9.966845E-05 | global batch size:    16 | lm loss: 1.067058E+01 | load_balancing_loss: 2.063619E+00 | loss scale: 1.0 | grad norm: 9.942 | number of skipped iterations:   0 | number of nan ",
+    " [2026-11-18 12:09:54.269169] iteration        6/      15 | consumed samples:           96 | elapsed time per iteration (ms): 62319.8 | learning rate: 8.942972E-05 | global batch size:    16 | lm loss: 1.058742E+01 | load_balancing_loss: 2.029540E+00 | loss scale: 1.0 | grad norm: 10.243 | number of skipped iterations:   0 | number of nan",
+    " [2026-11-18 12:10:51.535668] iteration        7/      15 | consumed samples:          112 | elapsed time per iteration (ms): 57266.4 | learning rate: 7.801613E-05 | global batch size:    16 | lm loss: 1.038667E+01 | load_balancing_loss: 2.040140E+00 | loss scale: 1.0 | grad norm: 8.118 | number of skipped iterations:   0 | number of nan ",
+    " [2026-11-18 12:11:58.987173] iteration        8/      15 | consumed samples:          128 | elapsed time per iteration (ms): 67451.2 | learning rate: 6.600000E-05 | global batch size:    16 | lm loss: 1.038922E+01 | load_balancing_loss: 2.070923E+00 | loss scale: 1.0 | grad norm: 9.070 | number of skipped iterations:   0 | number of nan ",
+    " [2026-11-18 12:13:06.576346] iteration        9/      15 | consumed samples:          144 | elapsed time per iteration (ms): 67588.9 | learning rate: 5.398387E-05 | global batch size:    16 | lm loss: 1.040945E+01 | load_balancing_loss: 2.069581E+00 | loss scale: 1.0 | grad norm: 6.499 | number of skipped iterations:   0 | number of nan ",
+    " [2026-11-18 12:14:12.562461] iteration       10/      15 | consumed samples:          160 | elapsed time per iteration (ms): 65985.7 | learning rate: 4.257028E-05 | global batch size:    16 | lm loss: 1.042726E+01 | load_balancing_loss: 1.996317E+00 | loss scale: 1.0 | grad norm: 9.117 | number of skipped iterations:   0 | number of nan "
+  ]
+}
