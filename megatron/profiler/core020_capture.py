@@ -11,6 +11,7 @@ from unittest.mock import patch
 import torch
 from megatron.core import parallel_state
 import megatron.core.pipeline_parallel.schedules as schedules
+from megatron.core.pipeline_parallel.p2p_communication import P2PCommunicator
 import megatron.training.training as training
 from megatron.core.num_microbatches_calculator import get_num_microbatches
 from megatron.training import get_args
@@ -43,17 +44,20 @@ class CoarseCapture:
             trace_kernel_boundary_sync_mode="none", trace_subop_sync_mode="event",
             trace_cmd_sync_mode="global")
 
-    @contextmanager
-    def operation(self, name, state=None):
-        if self.current is None:
-            yield
-            return
-        cmd = self.cmd_type(
+    def command(self, name, state=None):
+        return self.cmd_type(
             rank_id=self.rank, mg_state=self.state if state is None else state,
             name_cmd=name, stage_operations_trace_dict=self.traces,
             micro_batch_ids_dict=self.batch_ids, stage_id=self.stage,
             simu_start=True, trace_start=self.warmup_steps + 1,
             current_iter=self.current["ordinal"], args=self.cmd_args)
+
+    @contextmanager
+    def operation(self, name, state=None):
+        if self.current is None:
+            yield
+            return
+        cmd = self.command(name, state)
         self.cmd_type.set_current_cmd(cmd)
         with cmd, cmd.phase_range("compute"):
             yield cmd
@@ -70,6 +74,13 @@ class CoarseCapture:
             with self.operation(name, state):
                 return function(*args, **kwargs)
         return measured
+
+    def observed(self, function, name, phase):
+        @wraps(function)
+        def observe(*args, **kwargs):
+            with self.command(name).phase_range(phase):
+                return function(*args, **kwargs)
+        return observe
 
     @contextmanager
     def installed(self):
@@ -142,6 +153,16 @@ class CoarseCapture:
                 with ExitStack() as stack:
                     if self.cmd_args.trace_kernel_ground_truth_phase:
                         stack.enter_context(torch.autograd.profiler.emit_nvtx())
+                        for model in bound.arguments["model"]:
+                            stack.enter_context(patch.object(model, "zero_grad_buffer",
+                                self.observed(model.zero_grad_buffer, "optimizer_step", "compute")))
+                        stack.enter_context(patch.object(optimizer, "zero_grad",
+                            self.observed(optimizer.zero_grad, "optimizer_step", "compute")))
+                        for name in ("all_reduce", "broadcast"):
+                            stack.enter_context(patch.object(torch.distributed, name,
+                                self.observed(getattr(torch.distributed, name), name, "comm")))
+                        stack.enter_context(patch.object(P2PCommunicator, "_communicate",
+                            self.observed(P2PCommunicator._communicate, "_communicate", "comm")))
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))

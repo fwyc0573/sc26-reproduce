@@ -27,10 +27,28 @@ def main():
     import megatron.core.pipeline_parallel.schedules as schedules
     import megatron.training.training as training
     from megatron.core import parallel_state
+    from megatron.core.pipeline_parallel.p2p_communication import P2PCommunicator
     from megatron.core.transformer.transformer_config import TransformerConfig
     root = Path(__file__).resolve().parents[3]
     capture = load("target_capture_probe", root / "megatron/profiler/core020_capture.py")
     cmd = load("target_capture_cmd_probe", root / "megatron/profiler/cmd.py")
+
+    def require_phase(operation, phase):
+        if mode in ("nvtx", "on_nvtx"):
+            assert any(f"|op={operation}|" in label and f"|phase={phase}" in label
+                       for label in active_labels), f"Missing native {operation} {phase} scope"
+
+    def native_all_reduce(tensor, **kwargs):
+        require_phase("all_reduce", "comm")
+        return tensor
+
+    def native_broadcast(tensor, **kwargs):
+        require_phase("broadcast", "comm")
+        return tensor
+
+    def native_p2p(communicator, **kwargs):
+        require_phase("_communicate", "comm")
+        return kwargs["tensor_send_next"]
 
     class Clock:
         tick = 0
@@ -52,6 +70,8 @@ def main():
             pass
         def forward(self, inputs):
             return self.linear(inputs)
+        def zero_grad_buffer(self):
+            require_phase("optimizer_step", "compute")
 
     class Optimizer:
         def __init__(self, model):
@@ -59,8 +79,12 @@ def main():
             self.root_calls = 0
         def step(self):
             self.root_calls += 1
+            torch.distributed.all_reduce(torch.tensor(1), group=None)
             self.child.step()
             return True, 1.0, None
+        def zero_grad(self):
+            require_phase("optimizer_step", "compute")
+            self.child.zero_grad()
 
     original = {"step": training.train_step, "forward": schedules.forward_step,
                 "backward": schedules.backward_step, "loss": schedules.forward_step_calc_loss}
@@ -83,7 +107,12 @@ def main():
             def native_step(forward_step_func, data_iterator, model, optimizer, opt_param_scheduler,
                     config, forward_backward_func, iteration=None, pg_collection=None, p2p_communicator=None):
                 assert bool(engine_context) == (mode in ("nvtx", "on_nvtx")), "Missing native autograd engine NVTX context"
-                optimizer.child.zero_grad()
+                model[0].zero_grad_buffer()
+                optimizer.zero_grad()
+                tensor = torch.tensor(1)
+                assert torch.distributed.all_reduce(tensor, group=None) is tensor
+                assert torch.distributed.broadcast(tensor, src=0, group=None) is tensor
+                assert P2PCommunicator._communicate(None, tensor_send_next=tensor) is tensor
                 for microbatch in range(4):
                     store = []
                     output, tokens = schedules.forward_step(forward_step_func, None, model[0], 4,
@@ -121,10 +150,16 @@ def main():
                 stack.enter_context(patch.object(torch.cuda.nvtx, "range_push", push))
                 stack.enter_context(patch.object(torch.cuda.nvtx, "range_pop", active_labels.pop))
                 stack.enter_context(patch.object(torch.autograd.profiler, "emit_nvtx", engine_nvtx))
+                stack.enter_context(patch.object(torch.distributed, "all_reduce", native_all_reduce))
+                stack.enter_context(patch.object(torch.distributed, "broadcast", native_broadcast))
+                stack.enter_context(patch.object(P2PCommunicator, "_communicate", native_p2p))
                 with meter.installed():
                     result = training.train_step(forward_func, None, [model], optimizer, None, config, None, iteration=7)
                     assert result == "native_step_result"
                 assert training.train_step is native_step and config.finalize_model_grads_func is finalize
+                assert torch.distributed.all_reduce is native_all_reduce
+                assert torch.distributed.broadcast is native_broadcast
+                assert P2PCommunicator._communicate is native_p2p
             assert optimizer.root_calls == 1 and finalized == [1]
             assert not active_labels
             assert engine_context == (["enter", "exit"] if mode in ("nvtx", "on_nvtx") else [])
