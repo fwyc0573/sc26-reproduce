@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Verified cached linear aliases in real Gloo forward and backward. |
 | 2026-11-18 | Verified fixed fake dataset entry against all 1,920 native batches. |
 | 2026-11-18 | Verified the complete Expert operand receipt, final TP job states and cached alias reproduction. |
 | 2026-11-18 | Recorded complete TP CPU PASS, expert fixed-cycle rejection, original-input cycle diagnosis and active strict replay. |
@@ -117,3 +118,13 @@ The local runtime imported the pinned entry but denied the worker IPC socket. Ra
 - PASS for data entry. Training loss NaN detection remains enabled in the strict run. Dataset checks use CPU and establish inputs, while GPU optimizer and state comparison remain separate.
 
 Detailed result in [the batch report](target_qwen_fake_batches_20261118n.json), published as `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_fake_batches_20261118n/batch_checks.json`.
+
+## Cached TP output layer correction
+
+Zero-GPU RJob exp-1118-194436-832666 ran `/data/ycfeng/tmp/sc26-submit-qwen-tp-alias-green-20261118q.py` with the same runtime,2 CPU and8 GB. The worker probe used `/data/ycfeng/tmp/sc26-qwen-tp-alias-green-20261118q-src/probe_target_qwen_parallel_replay.py` with the exact command in [the result](target_qwen_tp_alias_green_20261118q.json). The source copy kept active Expert source readers frozen. Predicted and observed 40 total Gloo2 boundaries across two ranks and two steps, including 12 actual sequence-parallel linear forward/backward communications. All reconstructed from original sends. The actual forward, input gradient and weight gradient matched the explicit two-rank reference; async work handles and original patched functions were restored. The owner exited 0. The canonical report records tested absolute paths and source hashes.
+
+The native worker dry-run in `/data/ycfeng/tmp/sc26-qwen-tp-native-select-20261118r-src/run_target_qwen_native_work.py` used the immutable `target_qwen_configs_cpu_1115gk.json` configuration and warmup 5. The default generated both cases. `--case tensor_parallel` generated exactly the same TP command as the two-case configuration, with eight ranks,15 iterations and eight microbatches per step. After source release, the native SDK dry-run verified one worker with 8 H800, 64 CPU and 256000 MiB and admission checks passed. The measured window is unchanged.
+
+## Complete Expert H800 strict fake
+
+Ran `/data/ycfeng/tmp/sc26-launch-expert-strict-20261118p.py` in the personal Python RJob environment. It calls the existing `submit_target_qwen_fake_work.py` for eight isolated logical ranks, each on one H800/8 CPU/128 GB. Inputs are original native X and the CPU-qualified Expert D. All eight parent and rank business results passed with exact initial and per-step state. All owners exited 0. Independent CPU reader exp-1118-195545-951004 via `/data/ycfeng/tmp/sc26-submit-expert-strict-canonical-20261118s.py` checked cloud/local identities, rank reports and their original scope. Required/observed coverage was 120/120 rank-steps, 40,320/40,320 parallel replays, 960/960 pipeline receives, and 120/120 MoE operand snapshots. See [canonical verification](target_qwen_expert_strict_verified_20261118s.json) and [source release](target_qwen_expert_reader_release_20261118t.json). The run omits standalone validation and retains native training NaN detection. Timing was outside this strict diagnostic.

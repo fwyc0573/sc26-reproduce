@@ -35,6 +35,8 @@ def main():
     parser.add_argument("--submission-report", type=Path, required=True)
     parser.add_argument("--work-report", type=Path, required=True)
     parser.add_argument("--warmup-steps", type=int, required=True)
+    parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"))
+    parser.add_argument("--resource-receipts", type=Path, nargs="+", default=[])
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     options.submission_report = options.submission_report.resolve()
@@ -70,6 +72,8 @@ def main():
         "--configuration-report", str(configuration_path), "--cloud-directory", str(options.cloud_directory),
         "--local-report", str(options.work_report), "--warmup-steps", str(options.warmup_steps),
         "--submission-report", str(options.submission_report)]
+    if options.case is not None:
+        command.extend(("--case", options.case))
     recipe = prior["command"][2].split("exec ", 1)[0].replace("target_dense_operands_1115fk", options.cloud_directory.name)
     recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\n"
     recipe += "export NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING\n"
@@ -92,16 +96,23 @@ def main():
         raise ValueError("Native Qwen requires the personal Python RJob backend")
     client = get_rjob_client()
     committed = 0
-    for path in (original / "dense_cmd_gpu_submission_1115as.json", TASK / "target_dense_strict_fake_submission_1115hr.json"):
-        if not path.exists():
+    resource_jobs = {}
+    resource_receipts = (original / "dense_cmd_gpu_submission_1115as.json",
+        TASK / "target_dense_strict_fake_submission_1115hr.json", *options.resource_receipts)
+    for path in resource_receipts:
+        if path not in options.resource_receipts and not path.exists():
             continue
         receipt = json.loads(path.read_text())
+        if receipt["name"] in resource_jobs:
+            continue
         job = client.api.get_namespaced_custom_object(
             group=client.group, version=client.version, namespace=client.namespace,
             plural=client.plural, name=receipt["name"], _request_timeout=15)
         if job["metadata"]["labels"]["kubebrain.brainpp.cn/creator"] != "i-fengyicheng":
             raise ValueError("Resource dependency belongs to another creator")
-        if job["status"]["phase"] in ("Pending", "Starting", "Running"):
+        phase = job["status"]["phase"]
+        resource_jobs[receipt["name"]] = {"phase": phase, "gpu": receipt["gpu"]}
+        if phase in ("Pending", "Starting", "Running"):
             committed += receipt["gpu"]
     if committed + 8 > 8:
         raise RuntimeError("Target Qwen8GPU must wait for all current task GPU allocations to end")
@@ -119,6 +130,7 @@ def main():
         "source_sha256": {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths},
         "source_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
         "scope": "Target native Qwen initialized work/state and original TP/EP/DP/pipeline operands; no timing acceptance.",
+        "case": options.case, "resource_jobs": resource_jobs,
         "aggregate_committed_gpus_including_this": committed + 8}
     with options.submission_report.open("x") as output:
         json.dump(report, output, indent=2)

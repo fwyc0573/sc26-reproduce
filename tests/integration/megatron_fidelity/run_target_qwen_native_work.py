@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 
-def prepare(configuration_report, cloud_directory, warmup_steps):
+def prepare(configuration_report, cloud_directory, warmup_steps, case_name=None):
     configuration = json.loads(Path(configuration_report).read_text())
     if not configuration["passed"] or not configuration["execution_completed"]:
         raise ValueError("Target Qwen configurations have not passed CPU qualification")
@@ -17,6 +17,8 @@ def prepare(configuration_report, cloud_directory, warmup_steps):
     capture = Path(__file__).with_name("capture_target_qwen_parallel_inputs.py")
     commands = []
     for case in configuration["cases"]:
+        if case_name is not None and case["case"] != case_name:
+            continue
         arguments = case["arguments"]
         steps = int(arguments[arguments.index("--train-iters") + 1])
         if warmup_steps <= 0 or warmup_steps >= steps:
@@ -37,6 +39,8 @@ def prepare(configuration_report, cloud_directory, warmup_steps):
         commands.append({"case": case["case"], "world_size": case["world_size"],
             "steps": steps, "microbatches": next(iter(microbatches)),
             "directory": str(directory), "command": command})
+    if not commands:
+        raise ValueError("Requested Qwen case is absent from the qualified configuration")
     return {"execution_completed": False, "configuration_report": str(configuration_report),
         "configuration_report_sha256": hashlib.sha256(Path(configuration_report).read_bytes()).hexdigest(),
         "target_source": configuration["target_source"], "commands": commands,
@@ -112,9 +116,10 @@ def main():
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--submission-report", type=Path, required=True)
+    parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"))
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
-    report = prepare(options.configuration_report, options.cloud_directory, options.warmup_steps)
+    report = prepare(options.configuration_report, options.cloud_directory, options.warmup_steps, options.case)
     if options.dry_run:
         print(json.dumps(report, indent=2))
         return 0

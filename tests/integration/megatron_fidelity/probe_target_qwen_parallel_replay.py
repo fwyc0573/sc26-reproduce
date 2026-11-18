@@ -16,7 +16,8 @@ def rank_probe(rank, target, directory):
     import megatron.training.training as training
     import megatron.core.pipeline_parallel.schedules as schedules
     from megatron.core import parallel_state
-    from megatron.core.tensor_parallel import mappings
+    from megatron.core.tensor_parallel import layers, mappings
+    from megatron.core.utils import GlobalMemoryBuffer
     import capture_target_qwen_parallel_inputs as capture
     from parallel_collective_replay import qualify_parallel_collectives
     from target_qwen_parallel_replay import replay_target_parallel_inputs
@@ -27,7 +28,8 @@ def rank_probe(rank, target, directory):
         originals = {name: getattr(distributed, name) for name in (
             "all_reduce", "all_gather", "all_gather_into_tensor", "reduce_scatter_tensor", "reduce_scatter", "all_to_all_single")}
 
-        native_aliases = {name: getattr(mappings, name) for name in ("dist_all_gather_func", "dist_reduce_scatter_func")}
+        native_aliases = {(module, name): getattr(module, name) for module in (layers, mappings)
+            for name in ("dist_all_gather_func", "dist_reduce_scatter_func")}
         before_deterministic = torch.are_deterministic_algorithms_enabled()
         assert not before_deterministic
 
@@ -74,9 +76,19 @@ def rank_probe(rank, target, directory):
             native_scattered = mappings._reduce_scatter_along_first_dim(send, world)
             assert torch.equal(native_gathered, gathered)
             assert torch.equal(native_scattered, scattered)
+            inputs = send.unsqueeze(1).requires_grad_()
+            weight = torch.full((3, 2), rank + 1.0, requires_grad=True)
+            logits = layers.linear_with_grad_accumulation_and_async_allreduce(
+                inputs, weight, None, False, False, True, tp_group=world)
+            expected_input = gathered.unsqueeze(1)
+            assert torch.equal(logits, torch.nn.functional.linear(expected_input, weight))
+            logits.sum().backward()
+            assert torch.equal(inputs.grad, torch.full_like(inputs, 9))
+            assert torch.equal(weight.grad, gathered.sum(0).expand_as(weight))
             return (value, rank)
 
         with patch.object(training, "train_step", step), patch.object(schedules, "backward_step", backward), \
+                patch.object(layers, "get_global_memory_buffer", return_value=GlobalMemoryBuffer()), \
                 patch.object(torch.cuda, "current_device", return_value="cpu"), \
                 patch("megatron.training.get_args", return_value=SimpleNamespace(rank=rank)), \
                 patch.object(parallel_state, "get_tensor_model_parallel_group", return_value=world), \
@@ -90,7 +102,7 @@ def rank_probe(rank, target, directory):
             readiness = directory / "parallel_ready.json"
             if rank == 0:
                 qualified = qualify_parallel_collectives(directory / "operands", range(2), 2)
-                assert qualified["passed"] and qualified["collective_count"] == 28
+                assert qualified["passed"] and qualified["collective_count"] == 40
                 work = directory / "work.json"
                 work.write_text(json.dumps({"scope": "Declared CPU Gloo/native mapping fixture", "completed": True}))
                 qualified.update(execution_completed=True, native_directory=str((directory / "operands").resolve()),
@@ -103,14 +115,14 @@ def rank_probe(rank, target, directory):
                 for value in range(2):
                     assert training.train_step(value) == (value, rank)
             assert len(replayed) == 2
-            assert sum(len(item["checks"]) for item in replayed) == 14
+            assert sum(len(item["checks"]) for item in replayed) == 20
             assert all(check["local_input_exact"] and check["input_only_output_exact"]
                        for item in replayed for check in item["checks"])
             with (directory / f"replay_rank{rank}.json").open("x") as output:
                 json.dump(replayed, output)
             assert training.train_step is step
             assert schedules.backward_step is backward
-            assert all(getattr(mappings, name) is original for name, original in native_aliases.items())
+            assert all(getattr(module, name) is original for (module, name), original in native_aliases.items())
             assert torch.are_deterministic_algorithms_enabled() == before_deterministic
             assert all(getattr(distributed, name) is original for name, original in originals.items())
             try:
@@ -122,7 +134,7 @@ def rank_probe(rank, target, directory):
                 raise AssertionError("Native failure did not propagate")
             assert training.train_step is step
             assert schedules.backward_step is backward
-            assert all(getattr(mappings, name) is original for name, original in native_aliases.items())
+            assert all(getattr(module, name) is original for (module, name), original in native_aliases.items())
             assert torch.are_deterministic_algorithms_enabled() == before_deterministic
             assert all(getattr(distributed, name) is original for name, original in originals.items())
     finally:
@@ -140,7 +152,7 @@ def main():
     from parallel_collective_replay import qualify_parallel_collectives
     torch.multiprocessing.spawn(rank_probe, args=(options.target_source, options.output_directory), nprocs=2, join=True)
     qualification = qualify_parallel_collectives(options.output_directory / "operands", range(2), 2)
-    assert qualification["passed"] and len(qualification["checks"]) == 28, len(qualification["checks"])
+    assert qualification["passed"] and len(qualification["checks"]) == 40, len(qualification["checks"])
     for rank in range(2):
         for step in range(2):
             manifest = options.output_directory / "operands" / f"rank{rank}" / f"step{step}" / "collectives.json"
@@ -148,10 +160,10 @@ def main():
             assert recorded["backward_deterministic_modes"] == [True, True]
             assert recorded["deterministic_graph_scope"] == "train_step"
     report = {"passed": True, "execution_completed": True, "python": sys.version, "torch": torch.__version__,
-        "ranks": 2, "steps_per_rank": 2, "original_gloo_collectives_exact": 28, "replayed_local_peer_boundaries_exact": 28,
-        "actual_native_mapping_boundaries_exact": 8, "native_mapping_cuda_allocation_fixture": "CPU",
+        "ranks": 2, "steps_per_rank": 2, "original_gloo_collectives_exact": 40, "replayed_local_peer_boundaries_exact": 40,
+        "actual_native_mapping_boundaries_exact": 8, "actual_native_linear_boundaries_exact": 12, "native_mapping_cuda_allocation_fixture": "CPU",
         "normal_and_exception_restoration": True, "deterministic_graph_scope": "train_step",
-        "actual_compiled_cpu_gradients_exact": 8,
+        "actual_compiled_cpu_gradients_exact": 8, "actual_sequence_parallel_linear_forward_and_backward_exact": True,
         "backward_modes_recorded_exact": 8, "all_gather_list_work_handles_preserved": True,
         "scope": "Actual CPU Gloo2 and target training wrapper orchestration; no CUDA/native Qwen/state/timing acceptance.",
         "source_sha256": {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
@@ -160,10 +172,11 @@ def main():
             Path(__file__).with_name("audit_old_dense_work.py"),
             Path(__file__).with_name("target_qwen_parallel_replay.py"),
             Path(__file__).with_name("qwen_parallel_replay.py"),
-            options.target_source / "megatron/core/tensor_parallel/mappings.py")}}
+            options.target_source / "megatron/core/tensor_parallel/mappings.py",
+            options.target_source / "megatron/core/tensor_parallel/layers.py")}}
     with options.report.open("x") as stream:
         json.dump(report, stream, indent=2)
-    print("TARGET_QWEN_PARALLEL_REPLAY_CPU_PASS", 28)
+    print("TARGET_QWEN_PARALLEL_REPLAY_CPU_PASS", 40)
 
 
 if __name__ == "__main__":

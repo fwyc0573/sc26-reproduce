@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from functools import wraps
 from pathlib import Path
 import sys
@@ -25,11 +25,22 @@ def target_parallel_groups():
 
 
 @contextmanager
+def patch_target_tp_collective_aliases(distributed):
+    """Bind the native mapping and linear aliases to the active Torch hooks."""
+    from megatron.core.tensor_parallel import layers, mappings
+
+    with ExitStack() as patches:
+        for module in (layers, mappings):
+            patches.enter_context(patch.object(module, "dist_all_gather_func", distributed.all_gather_into_tensor))
+            patches.enter_context(patch.object(module, "dist_reduce_scatter_func", distributed.reduce_scatter_tensor))
+        yield
+
+
+@contextmanager
 def observe_target_parallel_inputs(directory, deterministic_backward_enabled=False):
     """Preserve native step execution and retain each completed TP/EP boundary."""
     import torch
     from megatron.core import parallel_state
-    from megatron.core.tensor_parallel import mappings
     from megatron.training import get_args
     import megatron.training.training as training
     import megatron.core.pipeline_parallel.schedules as schedules
@@ -68,8 +79,7 @@ def observe_target_parallel_inputs(directory, deterministic_backward_enabled=Fal
     with patch.object(training, "train_step", train_step), \
             patch.object(schedules, "backward_step", backward_step), \
             capture_parallel_collectives(torch.distributed, lambda: active, target_parallel_groups):
-        with patch.object(mappings, "dist_all_gather_func", torch.distributed.all_gather_into_tensor), \
-                patch.object(mappings, "dist_reduce_scatter_func", torch.distributed.reduce_scatter_tensor):
+        with patch_target_tp_collective_aliases(torch.distributed):
             yield
 
 

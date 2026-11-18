@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 0,
+    "local_pid": 1775,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank0.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank0.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank0.log",
+    "name": "exp-1118-194316-743195",
+    "committed_gpus": 1,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 4,
+    "local_pid": 1845,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank4.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank4.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank4.log",
+    "name": "exp-1118-194322-741941",
+    "committed_gpus": 2,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 1,
+    "local_pid": 1913,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank1.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank1.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank1.log",
+    "name": "exp-1118-194329-388519",
+    "committed_gpus": 3,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 5,
+    "local_pid": 1981,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank5.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank5.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank5.log",
+    "name": "exp-1118-194335-352547",
+    "committed_gpus": 4,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 2,
+    "local_pid": 2079,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank2.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank2.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank2.log",
+    "name": "exp-1118-194342-117344",
+    "committed_gpus": 5,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 6,
+    "local_pid": 2147,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank6.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank6.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank6.log",
+    "name": "exp-1118-194348-266506",
+    "committed_gpus": 6,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 3,
+    "local_pid": 2215,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank3.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank3.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank3.log",
+    "name": "exp-1118-194354-431300",
+    "committed_gpus": 7,
+    "owner_exit_code": 0
+  },
+  {
+    "rank": 7,
+    "local_pid": 2283,
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank7.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_business_20261118p_rank7.json",
+    "log": "/data/ycfeng/tmp/sc26-expert-strict-fake-owner-20261118p_rank7.log",
+    "name": "exp-1118-194400-398240",
+    "committed_gpus": 8,
+    "owner_exit_code": 0
+  }
+]

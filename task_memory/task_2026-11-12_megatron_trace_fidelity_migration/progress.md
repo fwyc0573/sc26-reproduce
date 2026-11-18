@@ -112,6 +112,8 @@ Target Qwen strict-fake remains in P5b. Expert full original-input CPU qualifica
 
 A CPU Gloo2 test confirmed that eight calls through the target linear layer's cached gather and reduce-scatter aliases bypassed the original recorder. Source changes in the strict-fake entry will build the same deterministic mock batches on isolated TP ranks and select only the 15 audited training steps. Zero-GPU test exp-1118-193759-047786 passed all 1,920 batch comparisons against the fixed native rank audits. The existing Expert native capture and qualification remain usable with the verified capture sources. The TP case needs new native evidence for the missing aliases. Complete Expert strict fake using its verified inputs, then renew the TP capture and qualify only the TP case. Keep active jobs within eight H800s. Neither strict-fake state nor CPU qualification establishes timing acceptance.
 
+Expert strict fake passed all 120 rank-steps, 40,320 communication boundaries, 960 pipeline receives and 120 MoE operand snapshots in eight H800 jobs. All eight owners exited 0. Independent CPU reader exp-1118-195545-951004 verified full canonical business and exact reports before releasing each job and its 1,680 sources. GPU use is 0 after release. TP CPU correction exp-1118-194436-832666 matched actual linear forward/backward and 40 Gloo replay boundaries, including 12 through the added alias bindings. The worktree now has the tested patch. Prepared only the TP native case with 8 H800/64 CPU/256000 MiB, exact frozen arguments and warmup 5.
+
 Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
 
 ### Historical evidence before the current checkpoint
@@ -301,10 +303,9 @@ Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B mat
 
 ## Next Actions
 
-1. Use the verified data entry and existing Expert inputs to run strict fake across all eight ranks.
-2. Verify the cached TP collective correction with CPU Gloo2 and renew only the TP native case. Qualify all new TP operands and run strict fake across required ranks.
-3. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
-4. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
+1. Submit the prepared TP-only eight-H800 native capture. Qualify all new TP operands and run strict fake across all required ranks.
+2. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
+3. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
 
 ## 1. 规划完成情况
 
@@ -5974,3 +5975,14 @@ Regression first: actual qualifier/replayer boundary tests reproduce five native
 - **completed / P5b:** Zero-GPU Gloo2 repro exp-1118-193909-811108 owner exit 0 confirmed 28 captured records instead of 36 when actual cached linear gather/scatter entry points were used. See [CPU result](target_qwen_layer_alias_red_20261118o.json). Local Gloo sockets were denied. The target CPU company worker supplied the multi-rank transport needed for this reproduction.
 
 - **completed / P5b:** Zero-GPU exp-1118-193759-047786 confirms the prior TP1-local-rank loader skips training. The corrected entry matched all 1,920 batches across 16 case/rank pairs and set train/valid/test flags to true/false/false. Owner38268 exit0. Verified dataset entry is ready for Expert strict fake.
+
+### 2026-11-18 — Expert GPU matrix and isolated TP correction
+
+- **in-progress / P5b:** All eight Expert strict-fake jobs submitted 19:43–19:44 HKT. H800 codesign, 8 CPU and 128 GB per rank. Personal Python live read confirmed all eight Running, current creator and local mount. Parent session 83834 remains active and writes exact individual owner exit codes. The eight job names, ranks and logs are in `target_qwen_expert_strict_owners_20261118p.json`. No timing claim.
+- **in-progress / P5b:** Actual sequence-parallel linear layer CPU regression submitted as exp-1118-194436-832666, parent session 73496. It tests correct forward/gradient math, 12 new linear collective observations among 40 boundaries, exact replay of their original peer inputs, and restoration. The changes are in `/data/ycfeng/tmp/sc26-qwen-tp-alias-green-20261118q-src` so Expert readers can continue from their exact sources.
+- **completed CPU preparation / P5b:** Staged a TP-only option on the existing native launcher in `/data/ycfeng/tmp/sc26-qwen-tp-native-select-20261118r-src`. Worker command dry runs verified default two-case behavior and byte-identical TP arguments when narrowed to one case. This avoids repeating accepted Expert native work. SDK dry-run and GPU submission wait for successful TP alias CPU validation and release of all Expert readers.
+
+- **completed / P5b:** TP alias CPU green exp-1118-194436-832666 Succeeded, owner73496 exit0. The actual sequence-parallel linear step and gradients were exact. Verified 40 captured/replayed collective boundaries, 12 through the new aliases, with expected restoration after a native exception. Only the source files in the isolated candidate were read by this check.
+
+- **completed / P5b Expert:** Eight H800 strict-fake runs each completed 15 exact steps. Canonical verification exp-1118-195545-951004 independently checked the parent and rank business hashes for all ranks and accepted 120 total rank-steps, 40,320 parallel checks, 960 pipeline receives and 120 MoE snapshots. All eight GPU owners and canonical reader exited 0. Independent live/container/mount/source releases are in `target_qwen_expert_reader_release_20261118t.json`.
+- **completed / P5b TP preparation:** Adopted exact Gloo-tested capture and replay sources after all frozen readers released. The revised native SDK dry-run and worker preparation yielded one TP case, eight H800s, 64 CPU, 256000 MiB, and the unchanged 15-step TP workload. Use the same native entry for recapture.

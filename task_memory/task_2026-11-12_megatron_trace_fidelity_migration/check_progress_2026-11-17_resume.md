@@ -80,3 +80,7 @@ P1、P2、P5a 已通过。P5b Expert 的 15 步原始输入核验通过，TP str
 | S5 文档过期 | HIT / corrected | 已用 Expert CPU PASS、TP 2/8 和核验结果替换顶部的运行中快照 |
 
 先用现有报告验证 Expert，随后单独补采 TP 缺失的通信边界。若 CPU 数据比较失败，使用具体 rank、batch 和字段差异定位，不提交尚未准备好的 GPU 作业。
+
+验收前沿更新（19:50 HKT）。CPU 数据入口 1,920 批逐项通过，Expert 8 个 rank 已开始 GPU 验证，TP 缓存别名修正的 40 个 CPU 边界通过。D1–D7 没有新增偏离。正在等待 Expert 的真机结果，TP 补采已具备 CPU 依据，依赖同一 8 卡额度以及原始 capture 源文件释放。
+
+验收前沿更新（19:56 HKT）。Expert strict fake 8/8 通过，独立核验共 120 个 rank-step，全部 GPU 已释放。TP 只补采一个 case，已完成对应源码和 CPU/SDK 检查。D1–D7 无新增偏离。P5b 整体仍待 TP 真机验证，正式计时和全尺寸验证维持待办。

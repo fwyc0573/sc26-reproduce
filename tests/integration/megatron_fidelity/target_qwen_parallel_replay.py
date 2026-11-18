@@ -5,7 +5,7 @@ from functools import wraps
 from unittest.mock import patch
 
 from audit_old_dense_work import deterministic_backward
-from capture_target_qwen_parallel_inputs import target_parallel_groups
+from capture_target_qwen_parallel_inputs import patch_target_tp_collective_aliases, target_parallel_groups
 from qwen_parallel_replay import ParallelCollectiveReplay
 
 
@@ -14,7 +14,6 @@ def replay_target_parallel_inputs(directory, readiness, deterministic):
     """Preserve native buffers/work handles and reconstruct results from peer sends."""
     import torch
     from torch.distributed import distributed_c10d
-    from megatron.core.tensor_parallel import mappings
     from megatron.training import get_args
     import megatron.training.training as training
 
@@ -113,6 +112,5 @@ def replay_target_parallel_inputs(directory, readiness, deterministic):
         for name, function in replacements.items():
             patches.enter_context(patch.object(distributed, name, function))
             patches.enter_context(patch.object(distributed_c10d, name, function))
-        patches.enter_context(patch.object(mappings, "dist_all_gather_func", all_gather_into_tensor))
-        patches.enter_context(patch.object(mappings, "dist_reduce_scatter_func", reduce_scatter_tensor))
+        patches.enter_context(patch_target_tp_collective_aliases(distributed))
         yield results
