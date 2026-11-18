@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import contextmanager
+from functools import wraps
 import hashlib
 import json
 import os
@@ -103,6 +104,27 @@ def replay_audit(entry, directory, reference, native, qualification):
     return WorkAudit(entry, directory)
 
 
+@contextmanager
+def load_local_mock_batches(entry):
+    """Build and read the TP source's deterministic batch on each isolated rank."""
+    original_predicate = entry.is_dataset_built_on_rank
+    original_batch = entry.get_batch
+
+    @wraps(original_predicate)
+    def is_dataset_built_on_rank(*args, **kwargs):
+        with patch.object(entry.mpu, "get_tensor_model_parallel_rank", return_value=0):
+            return original_predicate(*args, **kwargs)
+
+    @wraps(original_batch)
+    def get_batch(*args, **kwargs):
+        with patch.object(entry.mpu, "get_tensor_model_parallel_rank", return_value=0):
+            return original_batch(*args, **kwargs)
+
+    with patch.object(entry, "is_dataset_built_on_rank", is_dataset_built_on_rank), \
+            patch.object(entry, "get_batch", get_batch):
+        yield
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
@@ -162,8 +184,11 @@ def main():
     args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
     native_nan_check = args.check_for_nan_in_loss_and_grad
     unset_global_variables()
-    sys.argv.append("--fake-process-group")
+    # Only train steps have native operands for strict replay.
+    sys.argv.extend(("--fake-process-group", "--eval-iters", "0"))
     args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
+    if not args.mock_data or args.sft or args.use_varlen_dataset or args.fim_data or args.context_parallel_size != 1:
+        raise ValueError("Strict Qwen replay requires the prepared unpacked mock GPT dataset")
     fake_nan_check = args.check_for_nan_in_loss_and_grad
     args.check_for_nan_in_loss_and_grad = native_nan_check
     model_cfg = gpt_config_from_args(args, vocab_size_from_tokenizer=True)
@@ -181,10 +206,11 @@ def main():
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "passed": False, "case": options.case, "rank": options.rank,
         "python": sys.version, "torch": torch.__version__, "native_nan_check": native_nan_check,
-        "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
+        "eval_iters": args.eval_iters, "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
         "scope": "Native fake transport with strict original inputs, MoE gradients and state; no timing acceptance."}
     try:
-        with replay_target_parallel_inputs(case_directory / "parallel", ready, business["deterministic_backward"]) as parallel, \
+        with load_local_mock_batches(entry), \
+                replay_target_parallel_inputs(case_directory / "parallel", ready, business["deterministic_backward"]) as parallel, \
                 audit.installed(), replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference) as pipeline:
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)

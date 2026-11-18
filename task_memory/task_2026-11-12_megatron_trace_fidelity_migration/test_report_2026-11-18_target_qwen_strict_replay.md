@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Verified fixed fake dataset entry against all 1,920 native batches. |
 | 2026-11-18 | Verified the complete Expert operand receipt, final TP job states and cached alias reproduction. |
 | 2026-11-18 | Recorded complete TP CPU PASS, expert fixed-cycle rejection, original-input cycle diagnosis and active strict replay. |
 
@@ -106,3 +107,13 @@ Ranks 0 and 2 each matched 255 per-step fields and six initialization fields. Us
 ## Cached linear collectives CPU reproduction
 
 Ran `/data/ycfeng/tmp/sc26-submit-qwen-layer-alias-red-20261118o.py` through the same zero-GPU Python RJob runtime. The pinned target's cached linear aliases executed correct two-rank Gloo gather and reduce-scatter operations. On two ranks and two steps, the recorder observed 28 boundaries where 36 were expected. The expected regression assertion, exact command, and canonical log appear in [the selected result](target_qwen_layer_alias_red_20261118o.json). The matched CUDA evidence remains limited to the initial batch, initialization and recorded MoE work before the local vocab-parallel MAX refusal.
+
+## Fake Qwen dataset and training-only scope
+
+The local runtime imported the pinned entry but denied the worker IPC socket. Ran `/data/ycfeng/tmp/sc26-submit-qwen-fake-batches-20261118n.py` on the existing target runtime via personal Python RJob exp-1118-193759-047786, 2 CPU, 8 GB and zero GPUs. Its worker command was `/data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/sc26-qwen-fake-batches-20261118n.py`, with the exact native arguments, actual Torch FakeProcessGroup, and CPU fixtures only for the flag tensor and batch CUDA allocations. The launcher exited 0.
+
+- Expected reproduction: TP rank1 returns no training iterator. Observed `do_train=False`, `do_valid=True`, `do_test=False` under the prior arguments and zero batches.
+- Expected correction: all required ranks get the native training batch sequence, with the strict run limited to recorded training steps. Observed `True, False, False` for loader flags in all 16 case/rank pairs, no change in logical TP/DP ranks, and 1,920 exact native batch records across both configurations. The published audits were independently checked by hash before their comparison.
+- PASS for data entry. Training loss NaN detection remains enabled in the strict run. Dataset checks use CPU and establish inputs, while GPU optimizer and state comparison remain separate.
+
+Detailed result in [the batch report](target_qwen_fake_batches_20261118n.json), published as `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_fake_batches_20261118n/batch_checks.json`.

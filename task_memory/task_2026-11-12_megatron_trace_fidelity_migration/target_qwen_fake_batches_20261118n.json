@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "source_sha256": {
+    "/data/ycfeng/tmp/sc26-qwen-fake-batches-20261118n.py": "b14eca6a744c80ae0535066545750aad3ceaf0abd792b2456f253dab6d2aca42",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_fake_work.py": "918ddba897ec7f5c1e564bbcbfc5b22ccb3935817c456f967b59970de7a22a03"
+  },
+  "device_fixture": "CPU batch transfers and flag tensor allocation, actual Torch fake collectives",
+  "ranks": [
+    {
+      "case": "expert_replicas",
+      "rank": 0,
+      "tp_rank": 0,
+      "dp_rank": 0,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "tp_rank": 0,
+      "dp_rank": 1,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 2,
+      "tp_rank": 0,
+      "dp_rank": 2,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 3,
+      "tp_rank": 0,
+      "dp_rank": 3,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "tp_rank": 0,
+      "dp_rank": 0,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 5,
+      "tp_rank": 0,
+      "dp_rank": 1,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 6,
+      "tp_rank": 0,
+      "dp_rank": 2,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 7,
+      "tp_rank": 0,
+      "dp_rank": 3,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "tp_rank": 1,
+      "dp_rank": 0,
+      "fixed": false,
+      "flags": [
+        false,
+        true,
+        false
+      ],
+      "batches": 0,
+      "native_hash_comparison": false
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 0,
+      "tp_rank": 0,
+      "dp_rank": 0,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "tp_rank": 1,
+      "dp_rank": 0,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 2,
+      "tp_rank": 0,
+      "dp_rank": 1,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 3,
+      "tp_rank": 1,
+      "dp_rank": 1,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 4,
+      "tp_rank": 0,
+      "dp_rank": 0,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 5,
+      "tp_rank": 1,
+      "dp_rank": 0,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 6,
+      "tp_rank": 0,
+      "dp_rank": 1,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 7,
+      "tp_rank": 1,
+      "dp_rank": 1,
+      "fixed": true,
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "batches": 120,
+      "native_hash_comparison": true
+    }
+  ]
+}
