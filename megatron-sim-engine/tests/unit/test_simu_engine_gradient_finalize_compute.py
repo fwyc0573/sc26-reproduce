@@ -137,3 +137,71 @@ def test_rank_trace_preserves_dp_shape_after_stage_profile_fallback(tmp_path, mo
         assert communication.tensor_shape == shapes[stage.wrank_id]
         assert communication.tensor_dtype == "torch.float16"
         assert communication.cmd_uid == f"finalize-{stage.wrank_id}"
+
+
+@pytest.mark.parametrize("world_size", [1, 4])
+def test_actual_bucket_suboperations_preserve_groups_compute_and_padded_bytes(tmp_path, monkeypatch, world_size):
+    from src.core import simu_engine
+
+    ranks = {rank: SimpleNamespace(world_rank=rank, _get_pp_local_rank=lambda: 0,
+        dp_groups=list(range(world_size))) for rank in range(world_size)}
+    mpu = SimpleNamespace(world_size=world_size, pp_size=1, tp_size=1,
+        dp_size=world_size, exp_size=1, ep_size=1, pp_groups=[list(ranks)])
+    profiles_path = tmp_path / "profile"
+    schedules_path = tmp_path / "schedule"
+    profiles_path.mkdir()
+    schedules_path.mkdir()
+    monkeypatch.setattr(simu_engine, "get_comm_op_exc_time", lambda **kwargs: 0.25)
+    for rank in ranks:
+        groups = [list(ranks), [rank] if world_size == 1 else [rank // 2 * 2, rank // 2 * 2 + 1]]
+        subops = [f"trace_src_func=all_reduce,duration=0.0,timestamp={100 + offset},"
+            f"input__shape=[{size}],input__dtype=torch.float32,group=dp,comm_func=allreduce,"
+            f"group_ranks={group},bucket_id={offset - 1},bucket_numel_unpadded={size - 1}"
+            for offset, size, group in zip((1, 2), (6, 10), groups, strict=True)]
+        (profiles_path / f"rank{rank}.txt").write_text(
+            f"rank:{rank}:dp_allreduce(duration={3.0 + rank},timestamp={103.0 + rank},"
+            f"batch_id=0,mg_state=finalize,cmd_uid=finalize-{rank},"
+            f"finalize_base_duration_ms={3.0 + rank},sub_operations={subops!r})\n")
+    (schedules_path / "stage0.txt").write_text(
+        "stage:0:dp_allreduce(batch_id=0,mg_state=finalize,group_kind=dp)\n")
+    profiles = simu_engine.process_mg_profile_files(str(profiles_path), mpu, ranks)
+    assert all(profiles[rank]["dp_allreduce"]["sub_ops_list"] for rank in ranks)
+    traces = simu_engine.process_mg_files(str(profiles_path), ranks, MODE_SIMULATE, profiles, True, mpu, world_size)
+    schedules = simu_engine.process_mg_files(str(schedules_path), ranks, MODE_SIMULATE, profiles, False, mpu, 1)
+    engine = SimulatorEngine.__new__(SimulatorEngine)
+    engine.running_mode = MODE_SIMULATE
+    engine.optimization_enabled = False
+    engine.moe_rank_selection = "all"
+    engine.mpu = mpu
+    engine.simulator_config = SimpleNamespace(slowdown=SimpleNamespace(enabled=False))
+    complete, _ = engine._init_3d_parallel_all_ranks(schedules, ranks, traces, profiles)
+    for stage in complete:
+        communications = [op for op in stage.operations_list if op.op_kind == "comm"]
+        assert len(communications) == 2
+        assert [simu_engine.get_tensor_data_size(op.tensor_shape, op.tensor_dtype)
+                for op in communications] == [24, 40]
+        assert all(op.trace_metadata.get("group_ranks") for op in communications)
+        assert sum(op.duration for op in stage.operations_list if op.op_kind == "comp") == 3.0 + stage.wrank_id
+
+    class Backend:
+        def __init__(self):
+            self.requests = []
+        def predict(self, request):
+            self.requests.append(request)
+            return 0.25
+
+    backend = Backend()
+    manager = TimelinesManager(dependency_relationship={"SingleStage": {}},
+        comm_matching_relationship={}, compelete_wranks_list=complete,
+        running_mode=MODE_SIMULATE, mpu_info=mpu,
+        global_waiting_pool={}, global_finished_operations={}, cc_backend=backend,
+        simulator_config=SimpleNamespace(slowdown=SimpleNamespace(enabled=False)),
+        optimization_enabled=False)
+    manager.start_pop_operators()
+    assert len(backend.requests) == (0 if world_size == 1 else 3)
+    if world_size == 4:
+        assert {(request.comm_group, request.data_size_bytes) for request in backend.requests} == {
+            ((0, 1, 2, 3), 24), ((0, 1), 40), ((2, 3), 40)}
+    for rank, timeline in manager.stages_timeline_process_dict.items():
+        assert not timeline.waiting_queue and not timeline.is_comm_blocked
+        assert sum(op.duration for op in timeline.comp_timeline) == pytest.approx(3.0 + rank)

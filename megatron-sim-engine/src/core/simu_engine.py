@@ -62,6 +62,7 @@ CMD_SUBOP_PARALLELISM = {
     "optimizer_step": ("mp",),
     "loss_func": ("dp",),
     "tp_allreduce": ("tp",),
+    "dp_allreduce": ("dp",),
 }
 GLOBAL_CMD_NEED_BREAK_LIST = list(CMD_SUBOP_PARALLELISM)
 # schedule plan中的op可以从SINGLE_GPU_PROFILE log中得到profiled数据的op或者subop；没有在profile里头的主要是model间的通信op；所有通信OP or SUBOP都需要通过network estimator计算
@@ -2383,6 +2384,13 @@ class TimelinesManager:
             返回matching的op_name, wrank_id or wrank_id list
         """
         matching_operation_name = self.comm_matching_relationship.get(operation.name, [operation.name])[0]
+        if (comm_kind in COLLECTIVE_COMM_KINDS
+                and _comm_group_from_trace(operation.trace_metadata, operation.wrank_id) is not None):
+            peers = [rank for rank in self._get_comm_group_for_operation(operation)
+                     if rank != timeline.wrank_id]
+            if self.optimization_enabled:
+                peers = [rank for rank in peers if rank in self.selected_ranks]
+            return matching_operation_name, peers, None
         if (comm_kind == "p2p" or comm_kind == "p2p_fused") and parallel_kind == "pp":
             matching_operation_name, stage_offset = self.comm_matching_relationship[operation.name]
             if stage_offset == 1:
@@ -3615,8 +3623,10 @@ def process_ds_profile_files(directory):
 
     return torch_graph_op_excution_record_dict
 
-def _cmd_has_parallel_suboperations(cmd_name, mpu):
+def _cmd_has_parallel_suboperations(cmd_name, mpu, sub_operations=None):
     """Whether the command records communication for the configured topology."""
+    if cmd_name == "dp_allreduce":
+        return bool(sub_operations)
     return any(getattr(mpu, group + "_size") > 1 for group in CMD_SUBOP_PARALLELISM[cmd_name])
 
 
@@ -3659,7 +3669,7 @@ def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
                     sub_ops_list = None
 
                     if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                        if _cmd_has_parallel_suboperations(cmd_name, mpu):
+                        if _cmd_has_parallel_suboperations(cmd_name, mpu, kwargs.get('sub_operations')):
                             sub_operations_str = kwargs.get('sub_operations', '[]')
                             sub_ops_list = extract_sub_operations(
                                 sub_operations_str_list=sub_operations_str,
@@ -4010,7 +4020,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                             end_timestamp = timestamp
 
                             if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                                if _cmd_has_parallel_suboperations(cmd_name, mpu):
+                                if _cmd_has_parallel_suboperations(cmd_name, mpu, kwargs.get('sub_operations')):
                                     start_time = timestamp - float(duration)
                                     sub_operations_str = kwargs.get('sub_operations', '[]')
                                     sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
@@ -4032,7 +4042,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                 end_timestamp = timestamp
 
                                 if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                                    if _cmd_has_parallel_suboperations(cmd_name, mpu):
+                                    if _cmd_has_parallel_suboperations(cmd_name, mpu, kwargs.get('sub_operations')):
                                         start_time = timestamp - float(duration)
                                         sub_operations_str = kwargs.get('sub_operations', '[]')
                                         # print(f"sub_operations_str:{sub_operations_str}")
@@ -4247,7 +4257,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
 
                         # 需要拆分的2种情况，tp/dp. MODE_SIMULATE模式下只有trace需要拆分
                         if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
-                            if _cmd_has_parallel_suboperations(cmd_name, mpu):
+                            if _cmd_has_parallel_suboperations(cmd_name, mpu, kwargs.get('sub_operations')):
                                 if (running_mode == MODE_PROFILE or (running_mode == MODE_SIMULATE and is_trace)) and sub_ops_list is not None:
                                     sub_operation_list = add_sub_op_prop(operation, sub_ops_list)
                                     if operation.op_kind == "comm":
@@ -5188,6 +5198,9 @@ def add_sub_ops_according_to_profile_dict(torch_graph_stage_op_dict, operation, 
     if operation.op_kind != "comm" or not sub_ops_list_copy:
         part_operations_list.append(operation)
     part_operations_list.extend(sub_ops_list_copy)
+
+    if operation.name == 'dp_allreduce' and sub_ops_list_copy:
+        operation.op_kind = 'comp'
 
     return part_operations_list, not_simulating_cmd_dict
 

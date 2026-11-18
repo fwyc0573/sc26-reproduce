@@ -13,7 +13,7 @@
 | P3 original RCA | TODO | native 归因已缩小到5,100未知活动；完整归因未通过。 |
 | P4 corrections | TODO | 具体修正有CPU/GPU证据；正式计时未通过。 |
 | P5a compatibility | PASS | 固定目标兼容映射完成。 |
-| P5b integration | TODO | 20ranks/300state steps及PP2/PP8通过；optimizer已汇入，DP待汇入，完整GPU trace/simulator待做。 |
+| P5b integration | TODO | 20ranks/300state steps及PP2/PP8通过；optimizer与DP已汇入，完整GPU trace/simulator待做。 |
 | P6B smaller accuracy/full fake | TODO | 48-command正式矩阵未提交，全规格GPU功能与overlap待验收。 |
 | P6A full accuracy | TODO | B未完成，A资源未确定。 |
 | P7 delivery/archive | TODO | 最终skill、English archive与分支汇总待全部验收。 |

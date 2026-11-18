@@ -11,6 +11,7 @@ from unittest.mock import patch
 import torch
 from megatron.core import parallel_state
 import megatron.core.pipeline_parallel.schedules as schedules
+from megatron.core.distributed.param_and_grad_buffer import _ParamAndGradBucketGroup
 from megatron.core.pipeline_parallel.p2p_communication import P2PCommunicator
 import megatron.training.training as training
 from megatron.core.num_microbatches_calculator import get_num_microbatches
@@ -146,6 +147,35 @@ class CoarseCapture:
             return result
         return communicate
 
+    def gradient_buckets(self, function):
+        """Observe synchronous native DP buckets without replacing their transport."""
+        @wraps(function)
+        def synchronize(bucket_group, *args, **kwargs):
+            current = self.cmd_type.get_current_cmd()
+            config = bucket_group.ddp_config
+            if (current is None or current.name_cmd != "dp_allreduce"
+                    or config.overlap_grad_reduce or config.use_distributed_optimizer):
+                return function(bucket_group, *args, **kwargs)
+            transport = torch.distributed.all_reduce
+
+            @self.cmd_type.get_trace_decorator(
+                attrs={"input_": ["shape", "dtype"]}, group_type="dp", comm_func="allreduce",
+                dynamic_attrs={"group_ranks": "group_ranks", "reduce_op": "op",
+                    "bucket_id": "bucket_id", "bucket_offset": "offset",
+                    "bucket_numel_unpadded": "numel_unpadded", "async_op": "async_op"})
+            def all_reduce(input_, op, group, async_op, group_ranks, bucket_id, offset, numel_unpadded):
+                return transport(input_, op=op, group=group, async_op=async_op)
+
+            def communicate(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+                bucket = next(bucket for bucket in bucket_group.buckets if tensor is bucket.grad_data)
+                return all_reduce(tensor, op, group, async_op,
+                    torch.distributed.get_process_group_ranks(group),
+                    bucket.bucket_id, bucket.offset, bucket.numel_unpadded)
+
+            with patch.object(torch.distributed, "all_reduce", communicate):
+                return function(bucket_group, *args, **kwargs)
+        return synchronize
+
     @contextmanager
     def installed(self):
         original_step = training.train_step
@@ -230,6 +260,8 @@ class CoarseCapture:
                             self.optimizer_collective(torch.distributed.all_reduce)))
                         stack.enter_context(patch.object(P2PCommunicator, "_communicate",
                             self.pipeline(P2PCommunicator._communicate)))
+                        stack.enter_context(patch.object(_ParamAndGradBucketGroup, "start_grad_sync",
+                            self.gradient_buckets(_ParamAndGradBucketGroup.start_grad_sync)))
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))
