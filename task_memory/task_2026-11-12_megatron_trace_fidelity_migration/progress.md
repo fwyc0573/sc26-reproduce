@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Recorded Expert GPU completion, launched the TP-only recapture, and updated reusable migration findings. |
 | 2026-11-18 | Recorded Expert CPU qualification, TP rank results and data-entry/output-layer diagnosis. |
 | 2026-11-18 | Consumed complete TP PASS/expert fixed-cycle FAIL, released CPU readers, and started independent strict GPU/CPU diagnosis. |
 | 2026-11-17 | Recorded expert-TP failure, complete coverage prerequisite and64 CPU native mapping checks. |
@@ -110,9 +111,9 @@
 
 Target Qwen strict-fake remains in P5b. Expert full original-input CPU qualification exp-1118-002525-198631 passed 120 rank-steps, 40,320 parallel boundaries, 1,776 unique reductions, 960 pipeline receives and 120 MoE snapshots. Independent CPU reader exp-1118-193401-810872 verified the canonical report SHA-256, matching local bytes and native business identity. TP rank0 and rank2 passed 15 exact strict-fake training steps each. Ranks1/3 skipped training and failed pipeline completeness. Ranks5/7 skipped training and failed standalone validation with NaN. Ranks4/6 reached the first training forward and refused a mismatched vocab-parallel MAX input; their first batches and recorded MoE forwards were exact. All seven remaining TP GPU readers and the successful expert qualification were released after live creator/image/mount and source verification. See [reader release](target_qwen_readers_release_20261118m.json).
 
-A CPU Gloo2 test confirmed that eight calls through the target linear layer's cached gather and reduce-scatter aliases bypassed the original recorder. Source changes in the strict-fake entry will build the same deterministic mock batches on isolated TP ranks and select only the 15 audited training steps. Zero-GPU test exp-1118-193759-047786 passed all 1,920 batch comparisons against the fixed native rank audits. The existing Expert native capture and qualification remain usable with the verified capture sources. The TP case needs new native evidence for the missing aliases. Complete Expert strict fake using its verified inputs, then renew the TP capture and qualify only the TP case. Keep active jobs within eight H800s. Neither strict-fake state nor CPU qualification establishes timing acceptance.
+A CPU Gloo2 test confirmed that eight calls through the target linear layer's cached gather and reduce-scatter aliases bypassed the original recorder. The fixed strict-fake entry builds the same deterministic mock batches on isolated TP ranks and selects only the 15 audited training steps. Zero-GPU test exp-1118-193759-047786 passed all 1,920 batch comparisons against the native rank audits.
 
-Expert strict fake passed all 120 rank-steps, 40,320 communication boundaries, 960 pipeline receives and 120 MoE operand snapshots in eight H800 jobs. All eight owners exited 0. Independent CPU reader exp-1118-195545-951004 verified full canonical business and exact reports before releasing each job and its 1,680 sources. GPU use is 0 after release. TP CPU correction exp-1118-194436-832666 matched actual linear forward/backward and 40 Gloo replay boundaries, including 12 through the added alias bindings. The worktree now has the tested patch. Prepared only the TP native case with 8 H800/64 CPU/256000 MiB, exact frozen arguments and warmup 5.
+Expert strict fake passed all 120 rank-steps, 40,320 communication boundaries, 960 pipeline receives and 120 MoE operand snapshots in eight H800 jobs. All eight owners exited 0. Independent CPU reader exp-1118-195545-951004 verified full canonical business and exact reports before releasing each job and its 1,680 sources. TP CPU correction exp-1118-194436-832666 matched actual linear forward/backward and 40 Gloo replay boundaries, including 12 through the added alias bindings. TP native recapture exp-1118-195813-256423 then reserved 8 H800s with 64 CPU and 256000 MiB, immutable TP arguments and warmup 5. Owner session 27940 tracks the job from commit bfebfda and keeps 1,669 source identities frozen. The personal API observed the assigned H800 node and Starting phase. Full native business and timing acceptance remain open.
 
 Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
 
@@ -303,7 +304,7 @@ Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B mat
 
 ## Next Actions
 
-1. Submit the prepared TP-only eight-H800 native capture. Qualify all new TP operands and run strict fake across all required ranks.
+1. Consume TP-only native exp-1118-195813-256423 and verify terminal containers, owner exit, native publication, and added linear call coverage. Qualify its original operands on CPU and run strict fake across all eight TP ranks after the GPU release.
 2. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
 3. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
 
@@ -5986,3 +5987,5 @@ Regression first: actual qualifier/replayer boundary tests reproduce five native
 
 - **completed / P5b Expert:** Eight H800 strict-fake runs each completed 15 exact steps. Canonical verification exp-1118-195545-951004 independently checked the parent and rank business hashes for all ranks and accepted 120 total rank-steps, 40,320 parallel checks, 960 pipeline receives and 120 MoE snapshots. All eight GPU owners and canonical reader exited 0. Independent live/container/mount/source releases are in `target_qwen_expert_reader_release_20261118t.json`.
 - **completed / P5b TP preparation:** Adopted exact Gloo-tested capture and replay sources after all frozen readers released. The revised native SDK dry-run and worker preparation yielded one TP case, eight H800s, 64 CPU, 256000 MiB, and the unchanged 15-step TP workload. Use the same native entry for recapture.
+- **in-progress / P5b TP:** Submitted exp-1118-195813-256423 with owner session 27940. The receipt `target_qwen_tp_native_work_submission_20261118r.json` contains the exact command, only the TP case, and 1,669 frozen identities from bfebfda. Expected cloud publication is `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/business.json`.
+- **completed / P7 incremental notes:** Recorded mock training data entry, cached linear capture and replay, and original-input ring requalification in the existing migration skill. Skill frontmatter and local links passed verification. Full-model and timing findings remain pending.

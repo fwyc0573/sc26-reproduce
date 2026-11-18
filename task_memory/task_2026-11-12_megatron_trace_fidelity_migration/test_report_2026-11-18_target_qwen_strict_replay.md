@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Recorded the TP-only recapture identity and checked the incremental migration skill. |
 | 2026-11-18 | Verified cached linear aliases in real Gloo forward and backward. |
 | 2026-11-18 | Verified fixed fake dataset entry against all 1,920 native batches. |
 | 2026-11-18 | Verified the complete Expert operand receipt, final TP job states and cached alias reproduction. |
@@ -125,6 +126,12 @@ Zero-GPU RJob exp-1118-194436-832666 ran `/data/ycfeng/tmp/sc26-submit-qwen-tp-a
 
 The native worker dry-run in `/data/ycfeng/tmp/sc26-qwen-tp-native-select-20261118r-src/run_target_qwen_native_work.py` used the immutable `target_qwen_configs_cpu_1115gk.json` configuration and warmup 5. The default generated both cases. `--case tensor_parallel` generated exactly the same TP command as the two-case configuration, with eight ranks,15 iterations and eight microbatches per step. After source release, the native SDK dry-run verified one worker with 8 H800, 64 CPU and 256000 MiB and admission checks passed. The measured window is unchanged.
 
+The existing `submit_target_qwen_native_work.py` submitted only `--case tensor_parallel` as exp-1118-195813-256423. The local submission receipt `target_qwen_tp_native_work_submission_20261118r.json` retains the exact expanded worker command and 1,669 source hashes from bfebfda. The live personal API confirmed 8 H800s, the local NFS source mount, image, creator and Starting phase. The owner log is `/data/ycfeng/tmp/sc26-qwen-tp-native-owner-20261118r.log`, session 27940. Expected result is 120 complete rank-steps with original sequence-parallel linear sends and receives, followed by exact CPU qualification. Native completion is pending.
+
 ## Complete Expert H800 strict fake
 
 Ran `/data/ycfeng/tmp/sc26-launch-expert-strict-20261118p.py` in the personal Python RJob environment. It calls the existing `submit_target_qwen_fake_work.py` for eight isolated logical ranks, each on one H800/8 CPU/128 GB. Inputs are original native X and the CPU-qualified Expert D. All eight parent and rank business results passed with exact initial and per-step state. All owners exited 0. Independent CPU reader exp-1118-195545-951004 via `/data/ycfeng/tmp/sc26-submit-expert-strict-canonical-20261118s.py` checked cloud/local identities, rank reports and their original scope. Required/observed coverage was 120/120 rank-steps, 40,320/40,320 parallel replays, 960/960 pipeline receives, and 120/120 MoE operand snapshots. See [canonical verification](target_qwen_expert_strict_verified_20261118s.json) and [source release](target_qwen_expert_reader_release_20261118t.json). The run omits standalone validation and retains native training NaN detection. Timing was outside this strict diagnostic.
+
+## Incremental migration skill verification
+
+Ran `python3 /data/ycfeng/codex-home/skills/.system/skill-creator/scripts/quick_validate.py skills/megatron-capture-migration` from the active worktree. Expected valid skill frontmatter and layout. Observed `Skill is valid!`. A Python local Markdown link check confirmed that the skill and updated finding references resolve. `git diff --check` passed. The new findings cite the observed CPU and Expert GPU evidence. TP all-rank GPU and formal timing remain pending.
