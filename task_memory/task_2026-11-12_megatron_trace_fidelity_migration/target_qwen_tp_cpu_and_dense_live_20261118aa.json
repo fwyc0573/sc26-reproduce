@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-11-18T12:24:59.681175+00:00",
+  "jobs": [
+    {
+      "name": "exp-1118-202320-936749",
+      "phase": "Running",
+      "owner": "i-fengyicheng",
+      "source_mount": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "uid": "e4cfb526-6784-4600-a4f6-63ac6391241b",
+      "gpu": 0,
+      "rank": null,
+      "case": "tensor_parallel",
+      "source_count": 1676,
+      "receipt_file": "target_qwen_tp_operand_submission_20261118v.json"
+    },
+    {
+      "name": "exp-1118-202407-864636",
+      "phase": "Running",
+      "owner": "i-fengyicheng",
+      "source_mount": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "uid": "efec03b6-ac8e-4551-b9a5-524935bddc59",
+      "gpu": 1,
+      "rank": 1,
+      "case": null,
+      "source_count": 1663,
+      "receipt_file": "target_dense_strict_fake_submission_20261118aa_rank1.json"
+    },
+    {
+      "name": "exp-1118-202414-603712",
+      "phase": "Running",
+      "owner": "i-fengyicheng",
+      "source_mount": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "uid": "36886ff1-6e22-4472-a58c-cde3bf1cff94",
+      "gpu": 1,
+      "rank": 2,
+      "case": null,
+      "source_count": 1663,
+      "receipt_file": "target_dense_strict_fake_submission_20261118aa_rank2.json"
+    },
+    {
+      "name": "exp-1118-202420-654718",
+      "phase": "Running",
+      "owner": "i-fengyicheng",
+      "source_mount": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "uid": "3f33a6da-884e-444b-9e7d-624e412f726a",
+      "gpu": 1,
+      "rank": 3,
+      "case": null,
+      "source_count": 1663,
+      "receipt_file": "target_dense_strict_fake_submission_20261118aa_rank3.json"
+    },
+    {
+      "name": "exp-1118-202206-649408",
+      "phase": "Succeeded",
+      "owner": "i-fengyicheng",
+      "source_mount": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "uid": "dd625d0b-d3a5-43a2-9cd3-ca28e35916dc",
+      "gpu": 0,
+      "rank": null,
+      "case": null,
+      "source_count": 3,
+      "receipt_file": "target_qwen_tp_native_progress_submission_20261118z.json"
+    }
+  ],
+  "owner_sessions": {
+    "tp_cpu": 54492,
+    "dense_coordinator": 75384,
+    "tp_progress": 18217
+  }
+}

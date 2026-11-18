@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Verified final TP recapture and documented the exact CPU successor command. |
 | 2026-11-18 | Recorded the TP-only recapture identity and checked the incremental migration skill. |
 | 2026-11-18 | Verified cached linear aliases in real Gloo forward and backward. |
 | 2026-11-18 | Verified fixed fake dataset entry against all 1,920 native batches. |
@@ -135,3 +136,25 @@ Ran `/data/ycfeng/tmp/sc26-launch-expert-strict-20261118p.py` in the personal Py
 ## Incremental migration skill verification
 
 Ran `python3 /data/ycfeng/codex-home/skills/.system/skill-creator/scripts/quick_validate.py skills/megatron-capture-migration` from the active worktree. Expected valid skill frontmatter and layout. Observed `Skill is valid!`. A Python local Markdown link check confirmed that the skill and updated finding references resolve. `git diff --check` passed. The new findings cite the observed CPU and Expert GPU evidence. TP all-rank GPU and formal timing remain pending.
+
+## Complete TP native recapture
+
+PASS for native execution and communication capture in exp-1118-195813-256423. The one target TP case completed all 120 rank-steps on eight H800s, with 15 successful finite updates per rank. The expanded worker command exactly matches the previous TP capture with the new artifact directory. Rank 0–3 each recorded 881 communication boundaries per step. Rank 4–7 each recorded 913, up from 889. This matches three additional linear collectives for each of the eight microbatches and adds 1,440 boundaries, for 107,640 total. Intermediate CPU readers exp-1118-201450-487399 and exp-1118-202206-649408 observed those counts in the actual cloud manifests.
+
+Owner 27940 exited 0. The personal Python runtime ran `/data/ycfeng/tmp/sc26-release-tp-native-20261118r.py 0`, which checked live creator, terminal state, saved container exit 0 and restart 0, exact image and source mount, eight worker-reported H800s and all 1,669 frozen hashes. The comparison also checks that reduction, pipeline and MoE counts match the previous window. See [release evidence](target_qwen_tp_native_release_20261118r.json).
+
+The TP operand successor dry-run serialized 16 CPU, 64000 MiB and zero GPUs. Actual command from the worktree, with the personal submission interpreter selected by the existing RJob environment:
+
+```bash
+source /data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math_disagg/rjob_env.sh
+TASK=task_memory/task_2026-11-12_megatron_trace_fidelity_migration
+CLOUD=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112
+"$STEPMIND_PYTHON" -u -B tests/integration/megatron_fidelity/submit_target_qwen_operands.py \
+  --native-submission "$TASK/target_qwen_tp_native_work_submission_20261118r.json" \
+  --native-work-report "$TASK/target_qwen_tp_native_work_business_20261118r.json" \
+  --case tensor_parallel --cloud-directory "$CLOUD/target_qwen_tp_operands_20261118v" \
+  --submission-report "$TASK/target_qwen_tp_operand_submission_20261118v.json" \
+  --local-report "$TASK/target_qwen_tp_operands_20261118v.json" --threads 16 --chunk-elements 1048576
+```
+
+Job exp-1118-202320-936749 was Running under owner 54492. Expected exact reconstruction of 107,640 collective outputs, plus the original initialization, pipeline, MoE and reduction checks. The CPU worker reads the canonical cloud native business and records its hash for comparison with the local report. CPU result, TP GPU strict state and timing acceptance remain pending.

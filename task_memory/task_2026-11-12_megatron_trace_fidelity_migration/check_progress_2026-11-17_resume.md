@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Confirmed that completed TP capture unlocks parallel CPU qualification and Dense rank replays. |
 | 2026-11-18 | Checked the route after Expert input PASS and TP rank failure isolation. |
 | 2026-11-18 | Complete TP CPU PASS advances to strict GPU; expert fixed0123 candidate advances to all-step CPU qualification. |
 | 2026-11-17 | Expert subset qualification passes; complete native capture and complete CPU qualification replace incomplete coverage. |
@@ -86,3 +87,5 @@ P1、P2、P5a 已通过。P5b Expert 的 15 步原始输入核验通过，TP str
 验收前沿更新（19:56 HKT）。Expert strict fake 8/8 通过，独立核验共 120 个 rank-step，全部 GPU 已释放。TP 只补采一个 case，已完成对应源码和 CPU/SDK 检查。D1–D7 无新增偏离。P5b 整体仍待 TP 真机验证，正式计时和全尺寸验证维持待办。
 
 验收前沿更新（20:15 HKT）。TP 原生补采在 8 张 H800 上运行，P5b 仍为 TODO。P6B 两套完整规格通过 CPU 参数校验，实际全规格运行仍为 TODO。P1、P2、P5a 维持 PASS。D4 检查确认 TP 的 CPU 核验和 Dense rank 1–3 的 GPU 重放没有数据依赖。先等当前 8 张 GPU 释放，随后并行执行。Dense 使用既有的四 rank 原始输入，三个 launcher 的 SDK dry-run 各为 1 张 H800，CPU 核验沿用现有 TP 入口。D1–D3、D5–D7 无新增偏离。
+
+验收前沿更新（20:25 HKT）。TP 原生补采成功，8 张 GPU 已释放，120 个 rank-step 的 107,640 次并行通信已记录。D4 的两个后继已按原定顺序启动。TP 在 CPU 核验原始输入，Dense 用 3 张 H800 核验剩余 rank。D1 的历史 Pod 详情读取失败发生于提交前，现用可查询的 RJob 顶层状态维持资源检查。其余偏离检查无新增问题。主线完成条件为先通过 TP 原始输入和 Dense 全 rank 状态，再完成 TP 全 rank 重放。P3、P4、P5b 仍为 TODO。
