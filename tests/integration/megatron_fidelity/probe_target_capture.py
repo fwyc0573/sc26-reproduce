@@ -1,7 +1,7 @@
 """Qualify target coarse seams with native CPU forward/loss/backward execution."""
 
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import importlib.util
 import json
 from pathlib import Path
@@ -82,6 +82,7 @@ def main():
 
             def native_step(forward_step_func, data_iterator, model, optimizer, opt_param_scheduler,
                     config, forward_backward_func, iteration=None, pg_collection=None, p2p_communicator=None):
+                assert bool(engine_context) == (mode in ("nvtx", "on_nvtx")), "Missing native autograd engine NVTX context"
                 optimizer.child.zero_grad()
                 for microbatch in range(4):
                     store = []
@@ -95,6 +96,15 @@ def main():
             meter = capture.CoarseCapture(cmd.CMD, 0, mode)
             labels = []
             active_labels = []
+            engine_context = []
+
+            @contextmanager
+            def engine_nvtx():
+                engine_context.append("enter")
+                try:
+                    yield
+                finally:
+                    engine_context.append("exit")
 
             def push(label):
                 active_labels.append(label)
@@ -110,12 +120,14 @@ def main():
                 stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
                 stack.enter_context(patch.object(torch.cuda.nvtx, "range_push", push))
                 stack.enter_context(patch.object(torch.cuda.nvtx, "range_pop", active_labels.pop))
+                stack.enter_context(patch.object(torch.autograd.profiler, "emit_nvtx", engine_nvtx))
                 with meter.installed():
                     result = training.train_step(forward_func, None, [model], optimizer, None, config, None, iteration=7)
                     assert result == "native_step_result"
                 assert training.train_step is native_step and config.finalize_model_grads_func is finalize
             assert optimizer.root_calls == 1 and finalized == [1]
             assert not active_labels
+            assert engine_context == (["enter", "exit"] if mode in ("nvtx", "on_nvtx") else [])
             if mode in ("nvtx", "on_nvtx"):
                 step_label = f"dense_native_sample|rank={rank}|sample=0"
                 assert labels and labels[0] == step_label, (mode, rank, labels[:2])

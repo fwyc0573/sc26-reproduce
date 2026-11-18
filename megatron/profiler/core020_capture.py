@@ -140,6 +140,8 @@ class CoarseCapture:
 
             try:
                 with ExitStack() as stack:
+                    if self.cmd_args.trace_kernel_ground_truth_phase:
+                        stack.enter_context(torch.autograd.profiler.emit_nvtx())
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))
