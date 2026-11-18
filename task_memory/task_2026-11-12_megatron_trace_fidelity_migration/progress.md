@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Verified native-on canonical timing, released all GPU readers and consolidated the engine observer. |
+| 2026-11-18 | Verified TP all-rank strict state, consolidated whole-step observer and recorded the next call-coverage correction. |
 | 2026-11-18 | Verified complete Dense strict state and TP CPU operands; launched all eight TP strict GPU ranks and Dense CPU attribution. |
 | 2026-11-18 | Confirmed the live NVTX scheduling hold and the source dependency through the pending TP strict replays. |
 | 2026-11-18 | Independently verified the 30 uninstrumented target Dense step times and committed the NVTX fix in the port worktree. |
@@ -115,17 +117,15 @@
 
 ## Current State
 
-As of 2026-11-18 23:35 HKT, target Dense strict work/state passes all four logical ranks: rank0's previously accepted 15 steps are retained, and independent canonical reader exp-1118-233159-937026 verified 45 new rank-steps for ranks1–3. Each new rank has six exact initial fields, 255 exact step-field comparisons and 60 original pipeline receives. All three GPU jobs, workers and owners exited 0 without restarts. Their 1,663 source hashes per job are unchanged. See [canonical verification](target_dense_verified_20261118ak.json) and [identity checks](target_completed_readers_identity_20261118ai.json).
+As of 2026-11-19 01:02 HKT, all smaller target strict work/state cases pass: Dense4 ranks /60 steps, Expert8 /120 and TP8 /120, totaling20 logical ranks and300 steps. Previously accepted Dense rank0 and Expert results are retained. New TP canonical reader exp-1118-234147-968028 / owner25751 exited0 and independently verified all120 exact state-steps,107,640 parallel boundaries,960 pipeline receives,120 MoE checks,6 initial fields/rank and17 fields/step. Coordinator79833 and all8 GPU owners exited0. Fresh live/container/image/NFS checks and1,680 unchanged source hashes/job are in [reader release](target_qwen_tp_reader_release_20261118aq.json); all8 GPU allocations are released. See [TP state report](test_report_2026-11-18_target_qwen_tp_strict_state.md).
 
-Target Qwen Expert strict fake remains accepted across eight ranks and 120 steps. TP native recapture exp-1118-195813-256423 and the new CPU qualification exp-1118-202320-936749 both passed. Independent reader exp-1118-232931-538037 verified the exact cloud/local qualification bytes, native business identity, 120 rank-steps, 960 pipeline receives, 3,993 reductions, 120 MoE snapshots, eight initial states and all 107,640 parallel checks. Every rank-step has all 881 or 913 expected ordinals. See [TP canonical verification](target_qwen_tp_verified_20261118ae.json). Earlier TP rank failures remain historical evidence; they are not current passes.
+Verified port whole-step NVTX commit4807282 is consolidated as c9082f2 after TP source release. The merged CPU probe passed all8 modes/ranks. A further isolated port correction2ccd72a restores the missing native autograd engine NVTX context and passes CPU red/green8 cases; CUDA events and engine context are mocked, so GPU attribution remains pending. It is consolidated as70a582c after native-on and all canonical sources were released.
 
-TP strict GPU replay is now submitted for all eight ranks under coordinator session 79833, marker newcapture20261118aj. Jobs are exp-1118-233011-528535, exp-1118-233018-756372, exp-1118-233025-596806, exp-1118-233032-225004, exp-1118-233039-345424, exp-1118-233046-497094, exp-1118-233053-418275 and exp-1118-233100-365017. Each requests one H800, 8 CPU and 128 GB; aggregate GPU reservations reached eight. Keep each owner alive and preserve the original native source manifest through completion. Port commit 4807282 remains isolated until these consumers release.
+Dense native trace-off/NVTX captures each completed3 repetitions and180 rank-steps on node0246. Medians367.852308/474.948447ms show29.113896% Nsight perturbation. CPU attribution exp-1118-232931-454202 exited0 but qualified_compute=False:22,080 unknown activities across120 measured steps, with178/190 per rank-step and no orphan correlations. Read-only SQLite diagnosis exp-1118-233825-810030 / owner50242 exited0 and shows unlabeled fill/add kernels and P2P/post-optimizer communication; zeroing and backward hook tails are source-supported causes requiring repaired-profile verification. Some NCCL calls are incorrectly inside broad compute ranges. Kernel-name override was falsified by2 provenance regression failures and fully reverted; the unchanged23-test suite passes. Existing call provenance remains authoritative.
 
-Target Dense native trace-off and NVTX captures both completed on node0246. Their three-repetition medians are 367.852308 and 474.948447 ms, a 107.096139 ms / 29.113896% Nsight perturbation. Independent canonical reader verified the NVTX cloud summary, all 12 rank reports, all 180 rank-steps and three nonempty profiles. CPU analyzer exp-1118-232931-454202 completed with owner exit0 and all180 rank-steps present, but qualified_compute=False. Every measured rank-step has178 or190 unknown CUDA activities, including146 or158 kernels; all correlations are present. Zero-GPU reader exp-1118-233825-810030 inspects the existing SQLite kernel names and NVTX parents before a correction. See [attribution diagnostic](target_dense_native_nvtx_compute_summary_20261118ao.json). Exact commands and evidence are in [native timing report](test_report_2026-11-18_target_dense_native_off.md).
+Native Dense trace-on exp-1118-234547-030645 / owner41847 completedSucceeded/worker0/restart0/owner0 on node0246 and the same four GPU UUIDs as off. Its three repetition medians414.208652/363.807395/372.185424ms give372.185424ms overall,4.333116ms or1.177950% above off. Independent zeroGPU canonical exp-1119-005532-271836 / owner86979 exited0 and checked all24 off/on rank-report hashes and60 measured distributed step values. Fresh live/source checks released1,826 native-on hashes,3 SQLite-reader hashes and5 canonical hashes in [release](target_dense_on_reader_release_20261119b.json). No task GPU remains allocated. The slower first on repetition is observed; its cause is unproven.
 
-Malformed placement request exp-1118-203120-688866 was stopped through rjob_stop.sh after the user continued the concrete cleanup proposal. It never had a node or GPU worker. The personal API stop and owner exit0 are observed; a transient replica-service HTTP500 appeared before the owner recorded Stopped. This is not a successful training run.
-
-Formal coarse total/F/B/optimizer error <=5%, step error <=10%, target overlap, full-size GPU fake workflows, A and final consolidation remain unfinished. CPU configuration admission for all 8 GPT-175B and 32 Qwen full representative ranks remains valid; it is not full-size GPU or timing acceptance.
+Malformed placement request exp-1118-203120-688866 is Stopped and never had a worker. Formal total/F/B/optimizer compute error<=5%, simulator step error<=10%, target overlap, full-size GPU fake workflows, A and final delivery remain unfinished. Full-size CPU configuration admission covers8 GPT-175B and32 Qwen representatives only. No timing criterion or full migration completion is claimed.
 
 ### Historical evidence before the current checkpoint
 
@@ -314,10 +314,10 @@ Formal coarse total/F/B/optimizer error <=5%, step error <=10%, target overlap, 
 
 ## Next Actions
 
-1. Consume all eight TP strict GPU jobs under coordinator 79833. Require 120 exact state-steps, complete parallel/MoE/pipeline checks, independent canonical evidence and live terminal/owner/source release before changing their frozen native sources.
-2. In parallel, consume Dense unknown-activity diagnosis exp-1118-233825-810030. The completed analyzer refuses qualification because178/190 activities per measured rank-step are unassigned despite complete correlations; diagnose actual kernel and NVTX provenance before correction.
-3. After TP consumers release, consolidate port commit 4807282. Complete matched target native/fake timing and simulator comparisons, overlap and full-model fake workflows within the eight-H800 B ceiling.
-4. After B passes, establish A resources and complete full-model accuracy, final skill, English archive and worktree consolidation.
+1. Finish observer call coverage for actual zeroing, loss-side and communication calls, using the existing CMD phase format. CPU verification must exercise the missing range and restoration before GPU recapture; kernel-name heuristics remain rejected.
+2. Run the corrected native observer on the same prepared Dense workload after CPU readiness; verify all measured CUDA launches, unknown work and actual communication separately. Retain the original unqualified profile and measured Nsight perturbation.
+3. Complete matched target fake/native compute, simulator, overlap and full-model fake checks within the eight-H800 ceiling. All accepted20-rank state results are reused.
+4. After B passes, establish A resources and finish full-model accuracy, final skill, English archive and branch consolidation.
 
 ## 1. 规划完成情况
 
@@ -6015,3 +6015,16 @@ Regression first: actual qualifier/replayer boundary tests reproduce five native
 - **completed cleanup:** Personal exact-name rjob_stop.sh stopped malformed exp-1118-203120-688866. Direct owner52570 exited0 after Stopped. No worker ever ran. Replica-service connection-limit500 is retained in its output and does not change this conclusion.
 
 - **completed analysis / P3/P4:** Dense analyzer exp-1118-232931-454202 / owner40916 exited0 and published all3 complete60-rank-step repetitions. qualified_compute=False:22,080 unknown activities over120 measured rank-steps,exact per-rank counts are in target_dense_native_nvtx_compute_summary_20261118ao.json. No orphan correlations or unclassified already-labeled compute. Read-only zeroGPU exp-1118-233825-810030 tests the hypothesis that unknown work has identifiable missing NVTX call coverage by extracting actual kernel names and enclosing ranges from the original SQLite. No new GPU capture is justified yet.
+
+### 2026-11-18 23:58 HKT — Complete TP strict state and repair native observer
+
+- **completed / P5b TP:** All8 fresh GPU jobs, coordinator79833 and canonical25751 exited0. Independent120 state-step/107,640 parallel/960 pipeline/120 MoE verdicts and all8 source/container releases are retained in20261118ap/aq. This closes smaller-case state equivalence for20 logical ranks/300 steps, not timing.
+- **completed code / P5b:** Consolidated4807282 as c9082f2 only after frozen readers released; actual merged CPU probe8PASS, output /data/ycfeng/tmp/sc26-target-dense-nvtx-consolidated-20261118ar.json.
+- **in-progress / P3/P4 Dense:** Native-on exp-1118-234547-030645 remainsStarting, owner41847 alive. The CPU-prepared exact command preserves training arguments, node0246 and3x15 steps. No worker output has yet qualified this control.
+- **completed diagnosis / P3/P4:** SQLite reader50242 exited0. A kernel-name fallback violated2 existing provenance tests and was reverted; all23 original tests pass. Old observer enables emit_nvtx while target omitted it. Port2ccd72a adds this context only in observer modes; CPU strengthened probe first fails with Missing native autograd engine NVTX context, then8 cases pass. Active source adoption waits for native-on release. Other observed unknown/communication coverage remains open.
+
+### 2026-11-19 01:02 HKT — Verify native trace-on and release observer sources
+
+- **completed / P3/P4 native control:** Direct owner41847 exited0. Native-on exp-1118-234547-030645 completed on the same4GPU UUIDs as off;180 rank-steps,120 measured,3 repetitions. Canonical86979/exp-1119-005532-271836 checked both modes'24 rank files and all60 measured step maxima; on/off medians372.185423970/367.852307856ms,1.177949960% observed perturbation. First on repetition414.208652ms retains unexplained variability.
+- **completed release and code / P5b:** Fresh exact personal API checks succeeded for native-on, SQLite diagnostic and canonical readers, including all1,826/3/5 source hashes. All workers/owners0 and no restarts. Reader release20261119b permits the cherry-pick2ccd72a as70a582c. No task GPU remains allocated.
+- **completed self-check preparation:** Current plan/progress and TP/native reports now reflect20 exact logical ranks and measured native controls; formal timing/overlap/full-size GPU/A/P7 remain open. No threshold or resource changes.

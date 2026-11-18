@@ -1,0 +1,171 @@
+{
+  "checked_at": "2026-11-18T16:55:38.546788+00:00",
+  "passed": true,
+  "scope": "Independent native off/on work and whole-step perturbation only; compute and simulator accuracy remain unqualified.",
+  "controls": [
+    {
+      "mode": "off",
+      "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/business.json",
+      "business_sha256": "9e7ae22c756562ae29a2dc8013efd3adf9905b529188ad8622fd2dbbfd868d8f",
+      "worker_h800": [
+        "GPU 0: NVIDIA H800 (UUID: GPU-abf1c68e-1cee-6bb7-331a-33bf900eac8b)",
+        "GPU 1: NVIDIA H800 (UUID: GPU-04243186-aabe-89be-2455-50bb8e5ac4c1)",
+        "GPU 2: NVIDIA H800 (UUID: GPU-6dd79730-db00-4050-9e5d-101fffaac0e3)",
+        "GPU 3: NVIDIA H800 (UUID: GPU-4740a62f-20d0-3f2e-fbc7-7b5373a6ba85)"
+      ],
+      "rank_steps": 180,
+      "repetitions": [
+        {
+          "repetition": 0,
+          "rank_report_sha256": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition0_samples/rank0.json": "fb3b2ecc7638d6701409f53788314c0119ffdc19da83b7796ef9066d1f7161df",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition0_samples/rank1.json": "196b05ac4491b2f82cf359284063019949f4840dc2cc54debacdd07396704cf5",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition0_samples/rank2.json": "b863a7293779fd05927a183387cd42893917c5eadbebb38654c9101ebe88c9d9",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition0_samples/rank3.json": "eaf03618e60f4601ff4fe7df8ad98862b52b6a1cfb4db6890d9141d0a8957239"
+          },
+          "distributed_step_ms": [
+            407.07528218626976,
+            364.37902599573135,
+            362.8116697072983,
+            363.1568141281605,
+            365.73733761906624,
+            366.9826500117779,
+            372.35037609934807,
+            372.9304075241089,
+            371.41894921660423,
+            386.3890767097473
+          ],
+          "median_ms": 369.20079961419106
+        },
+        {
+          "repetition": 1,
+          "rank_report_sha256": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition1_samples/rank0.json": "f546ef4f295c102b1f190f0a98e54d7cd0f635247de70e3a9a87c4b6c14e63a5",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition1_samples/rank1.json": "9c7a140ed59ba4261296efe9b36c046bb82bba2fb94a95751f94e67e8b13d9a4",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition1_samples/rank2.json": "7ec7c2b1f4d0f140e2e4430e97ca7b8a8117a301135ab31d0f5736d7bf97a795",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition1_samples/rank3.json": "b6a8d418fdf53f5e219ab344c8be9f78d5338ae7cf951170ec476fd2f3f3fc78"
+          },
+          "distributed_step_ms": [
+            360.03928259015083,
+            360.95841601490974,
+            361.1689805984497,
+            364.3350303173065,
+            362.82578483223915,
+            361.70270666480064,
+            361.370787024498,
+            361.8382327258587,
+            364.12082985043526,
+            365.01553654670715
+          ],
+          "median_ms": 361.77046969532967
+        },
+        {
+          "repetition": 2,
+          "rank_report_sha256": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition2_samples/rank0.json": "fcb694ca12ce483fd8d8fbf0aae5874e2319f3b60b0f3cc949b6a29d7b2320dd",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition2_samples/rank1.json": "483000817d76b3f08d419474082d22c1b2e6deb96795a1d7033403a3677de332",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition2_samples/rank2.json": "6fc4aee0a9408b848c3781d251fdf78f0040b91fb69ab2b1c2c1fbd2a8080b3d",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac/repetition2_samples/rank3.json": "5e8bc622cbafaba1ba1834a5d94b6571029e0e4d855f49ca8bcb4a2d293394fb"
+          },
+          "distributed_step_ms": [
+            362.36920580267906,
+            367.928858846426,
+            367.4113415181637,
+            369.7143644094467,
+            366.6369616985321,
+            366.7795918881893,
+            367.7757568657398,
+            368.24528500437737,
+            397.7338410913944,
+            392.0978643000126
+          ],
+          "median_ms": 367.8523078560829
+        }
+      ],
+      "median_ms": 367.8523078560829
+    },
+    {
+      "mode": "on",
+      "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/business.json",
+      "business_sha256": "0cba520aafff3c400fb17d3ef05cacdfdca486c3b661f61aaac4fdbd42190611",
+      "worker_h800": [
+        "GPU 0: NVIDIA H800 (UUID: GPU-abf1c68e-1cee-6bb7-331a-33bf900eac8b)",
+        "GPU 1: NVIDIA H800 (UUID: GPU-04243186-aabe-89be-2455-50bb8e5ac4c1)",
+        "GPU 2: NVIDIA H800 (UUID: GPU-6dd79730-db00-4050-9e5d-101fffaac0e3)",
+        "GPU 3: NVIDIA H800 (UUID: GPU-4740a62f-20d0-3f2e-fbc7-7b5373a6ba85)"
+      ],
+      "rank_steps": 180,
+      "repetitions": [
+        {
+          "repetition": 0,
+          "rank_report_sha256": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition0_samples/rank0.json": "af0f991e52bd238f845cebe562ab7468f2f9cb91bfa280407884814d716d426b",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition0_samples/rank1.json": "e89f35c210af18d58c91fe20a8ee77610413504e71f9b9c66828af91e1225afb",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition0_samples/rank2.json": "79fe421e66eb475daee5a38208a5379eaf8727667dbda6eb9057b41b3fe39b11",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition0_samples/rank3.json": "d8f6efd944db6fb219d79c1f92a1406a5f92dd157b5090907bb3afb8773d61e6"
+          },
+          "distributed_step_ms": [
+            417.11538285017014,
+            413.09016197919846,
+            415.76046124100685,
+            413.58550265431404,
+            413.6752001941204,
+            414.7421047091484,
+            415.5191294848919,
+            413.61619532108307,
+            411.1850820481777,
+            416.96055233478546
+          ],
+          "median_ms": 414.2086524516344
+        },
+        {
+          "repetition": 1,
+          "rank_report_sha256": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition1_samples/rank0.json": "720429f1e251f07fde16052e68830d3845e958cef413b4b89e92ebd2c2d5d055",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition1_samples/rank1.json": "3ade1d55e3a07dd1ffe4174a90d8eacb78d55f4b52cda70c73066cd1167722f0",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition1_samples/rank2.json": "32b6797269f2a0b481033dad3683592a21227b142eafbd23442d003a5de30ad2",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition1_samples/rank3.json": "b1c627e02db1ab94a836a5c36c0e4492439883fafc0eabc1e14eb0fbe4033723"
+          },
+          "distributed_step_ms": [
+            365.64940959215164,
+            359.9645048379898,
+            364.725261926651,
+            363.52942883968353,
+            364.0853613615036,
+            360.32531410455704,
+            363.0346395075321,
+            362.90089413523674,
+            365.70775508880615,
+            366.08216166496277
+          ],
+          "median_ms": 363.80739510059357
+        },
+        {
+          "repetition": 2,
+          "rank_report_sha256": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition2_samples/rank0.json": "e866725efb1c174a825e0ac028851a52f6593eaf49a42895520cd8bde2b4ad01",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition2_samples/rank1.json": "8081e36d8084b22be040518c43d6417503ba7d14671623b0198d46e4cbe43dd9",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition2_samples/rank2.json": "581daa3777c617eb5ec5a5727f54eb3c71fa1fd8596420924be46dd7e5310747",
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as/repetition2_samples/rank3.json": "ab12d3d73d7b90cd28875b8f67ef95ca07e9fbc8cf3e1c0f21cae8745c81d3e3"
+          },
+          "distributed_step_ms": [
+            374.94339421391487,
+            369.83325332403183,
+            375.99579617381096,
+            370.24838849902153,
+            369.6642443537712,
+            374.88625571131706,
+            368.8494972884655,
+            373.8688491284847,
+            370.5019988119602,
+            378.51789593696594
+          ],
+          "median_ms": 372.1854239702225
+        }
+      ],
+      "median_ms": 372.1854239702225
+    }
+  ],
+  "on_minus_off_ms": 4.333116114139557,
+  "on_vs_off_percent": 1.1779499602418753
+}

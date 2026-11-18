@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Independently verified native trace-on at 1.177950% median perturbation, released all readers and consolidated the autograd observer correction. |
 | 2026-11-18 | Verified all NVTX publications and measured 29.113896% Nsight perturbation; CPU activity analysis is running. |
 | 2026-11-18 | Submitted the three matching native NVTX repetitions on the trace-off node. |
 | 2026-11-18 | Verified all native trace-off timing outputs and committed the observer prerequisite in the independent port worktree. |
@@ -75,3 +76,30 @@ CPU attribution runs as exp-1118-232931-454202, zeroGPU/4CPU/64GB, under owner40
 At23:36 HKT analyzer exp-1118-232931-454202 completed Succeeded, owner40916 exit0. It found all180 rank-steps and no orphan CUDA correlations. Qualification is **FAIL**: each measured rank-step has178 unknown activities on ranks0/1 or190 on ranks2/3;146 or158 respectively are kernels. There are22,080 unknown activities over120 measured rank-steps. No timing accuracy pass is claimed from the partial known-operation medians. [Exact per-repetition summary](target_dense_native_nvtx_compute_summary_20261118ao.json).
 
 The next read-only CPU diagnosis uses `/data/ycfeng/tmp/sc26-submit-dense-nvtx-unknown-20261118an.py`, RJob exp-1118-233825-810030, to extract actual unknown kernel names and enclosing NVTX ranges from the original SQLite. It also checks for communication kernels inside already assigned operation ranges. This tests missing operation/communication coverage without repeating GPU captures.
+
+The diagnosis completed with worker/owner exit0. Each first-stage measured step includes128 unlabeled Half addition kernels, four Half fills, one integer fill and native communication among the unassigned launches. Last-stage work also contains loss-side arithmetic. Two actual FP16 all-reduces inside dp_allreduce and two FP32 all-reduces inside optimizer_step are labeled compute by the broad enclosing range. These kernel names identify where to inspect; they do not establish the accepted phase. A kernel-name classification candidate failed two existing provenance regressions and was fully reverted. All23 original launch-oracle/classification tests pass. The missing autograd engine observer context is separately reproduced and corrected by port2ccd72a; see [CPU observer verification](test_report_2026-11-18_target_autograd_nvtx.md). Zeroing, loss-side and communication call scopes still need GPU verification.
+
+## Matched native trace-on control
+
+RJob `exp-1118-234547-030645` completed at00:33 HKT on November19, using the same node0246 and the same four GPU UUIDs as trace-off. Its worker and directly consumed launcher session41847 exited0 without restarts. All1,826 source hashes matched before release. The exact source is c9082f2, after consolidation of whole-step observer4807282 and before the separate engine correction. The three15-step windows retain the native Dense workload and overlap-off setting; no Nsight process runs in this control.
+
+```bash
+source /data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math_disagg/rjob_env.sh
+"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-target-dense-on-launch-20261118as.py --dry-run
+"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-target-dense-on-launch-20261118as.py
+"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-submit-dense-on-canonical-20261119a.py
+"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-release-dense-on-20261119b.py
+```
+
+| Control | Repetition0 median ms | Repetition1 median ms | Repetition2 median ms | Median across repetitions ms |
+| --- | ---: | ---: | ---: | ---: |
+| Native off | 369.200800 | 361.770470 | 367.852308 | 367.852308 |
+| Native on | 414.208652 | 363.807395 | 372.185424 | 372.185424 |
+
+Observed native trace-on minus trace-off is4.333116ms, or1.177950%. The first trace-on repetition is visibly slower; the other repetitions do not establish that variation's cause. All180 rank-steps per control passed the expected four forwards, four backwards and one finite successful update. Only measured trace-on steps contain CMD records.
+
+Independent zero-GPU canonical reader `exp-1119-005532-271836`, owner86979, exited0. It reread all24 off/on rank reports, checked their hashes and local/cloud parent bytes, reproduced every measured distributed step maximum and median, and confirmed identical GPU UUIDs. A first local submitter generation failed Python syntax checking before submission; its corrected version compiled before this sole RJob was created. Exact live creator/image/NFS/terminal/source checks independently released the native-on, SQLite diagnostic and canonical readers. Only afterward was2ccd72a consolidated into the active branch.
+
+Durable outputs remain under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_on_20261118as` and `target_dense_on_canonical_20261119a`. [Independent off/on verification](target_dense_on_verified_20261119a.json) · [Live reader release](target_dense_on_reader_release_20261119b.json).
+
+This comparison qualifies the observed native instrumentation perturbation. It does not compare fake and native compute, qualify unknown activities, or establish simulator step error. The29.113896% Nsight perturbation remains separately reported; no correction factor is applied to any result.

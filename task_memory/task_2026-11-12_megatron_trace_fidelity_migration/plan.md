@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Recorded native-on measurement, independent source release and completed engine port consolidation. |
+| 2026-11-18 | Recorded all20 smaller target strict ranks passing and the remaining observer/timing frontier. |
 | 2026-11-18 | Closed Dense all-rank state and new TP CPU inputs; advanced TP strict GPU and independent Dense attribution. |
 | 2026-11-18 | Qualified the target Dense trace-off reference and prepared its same-node NVTX comparison. |
 | 2026-11-18 | Started the target Dense timing reference and isolated the NVTX step-range prerequisite. |
@@ -98,13 +100,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Reduction Diagnosis — 2026-11-18 23:35 HKT
+## Current Reduction Diagnosis — 2026-11-19 01:02 HKT
 
-Target Dense strict state passes all4 ranks /60 rank-steps, retaining previously accepted rank0. Target Qwen Expert passes all8 ranks /120 rank-steps. Fresh TP native recapture and complete CPU operand qualification pass120 rank-steps and107,640 parallel boundaries, independently bound to the canonical cloud bytes. The eight TP strict GPU jobs newcapture20261118aj are submitted under owner79833 with aggregate reservations at the approved8-H800 ceiling. Read [current state](progress.md#current-state) for exact identities. Formal target timing remains open.
+All smaller target strict work/state cases pass: Dense4 /60 steps, Expert8 /120 and TP8 /120, totaling20 logical ranks and300 steps. Fresh TP canonical verification covers107,640 parallel boundaries and all6 initial/17 per-step fields. Its8GPU readers and canonical owner are released with unchanged source identities. Whole-step observer4807282 is consolidated as c9082f2 and the actual merged CPU probe passes8 cases. Formal migrated timing remains open.
 
-Dense trace-off and NVTX controls both completed three repetitions on node0246; canonical verification covers180 rank-steps per mode. Whole-step medians are367.852308 and474.948447ms, showing29.113896% Nsight perturbation. CPU launch attribution exp-1118-232931-454202 completed but refuses qualification because178/190 CUDA activities per measured rank-step remain unknown. Read-only SQLite diagnosis exp-1118-233825-810030 runs in parallel with TP strict replay. Retain the captured source manifest until all TP consumers release, then consolidate isolated port commit4807282. Malformed placement request exp-1118-203120-688866 is Stopped with no worker.
+Dense off/NVTX controls show367.852308/474.948447ms, or29.113896% Nsight perturbation. Original NVTX attribution remains unqualified with22,080 unknown activities. Completed SQLite diagnosis and the23 existing provenance tests rule out kernel-name reassignment. Port2ccd72a, now consolidated as70a582c after all sources released, restores the missing autograd engine observer context with CPU red/green8 cases. Actual communication, zeroing and loss-side call coverage still needs correction. Native-on exp-1118-234547-030645 completed3 repetitions/180 rank-steps on the same4 GPUs as off; canonical verification and all source releases pass. Native-on/off medians372.185424/367.852308ms give1.177950% observed perturbation. First on repetition414.208652ms is slower for an unproven reason. No task GPUs remain allocated.
 
-Full-size target argument/runtime admission remains PASS for8 GPT-175B and32 Qwen representatives. Full-size GPU steps, capture/communication/simulation/overlap and formal5%/10% accuracy remain pending. A is after B and needs a separately established resource scope. Dependencies: TP strict -> canonical/terminal/source release -> port consolidation; Dense CPU attribution proceeds in parallel -> matched target timing. No scope or acceptance threshold changes.
+Full-size target CPU configuration admission remainsPASS for8 GPT-175B and32 Qwen representatives. Full-size GPU steps, capture/communication/simulation/overlap and formal5%/10% accuracy remain pending. A follows B and needs separately established resources. Dependencies: observer CPU call coverage -> corrected GPU attribution -> matched target timing; native-on/source release/engine port adoption are complete. Scope and thresholds are unchanged.
 
 ## Previous Resume Checkpoint — 2026-11-17
 
@@ -126,7 +128,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | in-progress | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | completed | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
-| P5b: Migrate integration | in-progress | Target Dense all4 ranks /60 state-steps and Qwen Expert all8 ranks /120 state-steps pass. Fresh TP native and all107,640 CPU inputs pass; TP8-rank strict GPU is active. Formal migrated timing remains open. |
+| P5b: Migrate integration | in-progress | Dense4/60, Expert8/120 and TP8/120 strict state steps pass; all20 logical ranks are independently verified and released. Complete observer attribution and formal migrated timing remain open. |
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |
