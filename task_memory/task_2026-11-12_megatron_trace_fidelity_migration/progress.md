@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Confirmed the live NVTX scheduling hold and the source dependency through the pending TP strict replays. |
 | 2026-11-18 | Independently verified the 30 uninstrumented target Dense step times and committed the NVTX fix in the port worktree. |
 | 2026-11-18 | Corrected the Dense timing placement rule and reproduced the missing native NVTX step range on CPU. |
 | 2026-11-18 | Recorded complete TP native publication and launched the parallel TP CPU and Dense strict replays. |
@@ -125,7 +126,7 @@ Target Dense trace-off reference exp-1118-203853-649461 completed on four H800s 
 
 The target native NVTX mode emitted CMD ranges without the whole-step range required by the existing Nsight analyzer. The fix in port commit `4807282` passed all eight CPU timing-mode/rank combinations. It emits the existing `dense_native_sample` range in the two observer modes. The independent port path keeps the currently running qualifications' source hashes available.
 
-Matched native NVTX RJob exp-1118-205140-642679 was submitted at 20:51 HKT and requests four H800s on the trace-off node 0246. The personal API observed `Starting`. The three independent Dense strict replays and TP CPU qualification remained `Running`. Await actual trace publication, worker and owner exit and independent GPU launch attribution.
+Matched native NVTX RJob exp-1118-205140-642679 was submitted at 20:51 HKT and requests four H800s on the trace-off node 0246. At 21:02 HKT the personal API still showed `Starting`, with no assigned node. The three independent Dense strict replays and TP CPU qualification remained `Running`. Await actual trace publication, worker and owner exit and independent GPU launch attribution.
 
 ### Historical evidence before the current checkpoint
 
@@ -316,7 +317,7 @@ Matched native NVTX RJob exp-1118-205140-642679 was submitted at 20:51 HKT and r
 
 1. Consume TP CPU qualification exp-1118-202320-936749. Confirm 120 rank-steps and 107,640 exact reconstructed parallel outputs and match the canonical business hash to the completed native report.
 2. Consume and independently verify Dense strict rank 1–3 results under coordinator session 75384. Reserve eight H800s for TP all-rank strict replay once qualification passes and the Dense allocations clear.
-3. Capture and analyze the three target Dense NVTX-only repetitions on the trace-off node. Consolidate port commit `4807282` once the overlapping source reader releases. Finish the matched P3/P4/P6B timing, overlap and full-model fake functionality.
+3. Capture and analyze the three target Dense NVTX-only repetitions on the trace-off node. Keep the original capture hashes available through all pending Qwen TP strict replays. Their launcher verifies the native source manifest verbatim. Consolidate port commit `4807282` after these consumers release. Finish the matched P3/P4/P6B timing, overlap and full-model fake functionality.
 4. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
 
 ## 1. 规划完成情况
