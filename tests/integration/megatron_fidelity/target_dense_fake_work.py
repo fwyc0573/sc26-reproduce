@@ -1,4 +1,4 @@
-"""Audit target Dense fake training against qualified original native operands."""
+"""Audit or time target Dense fake training with qualified original native operands."""
 
 import argparse
 from contextlib import contextmanager
@@ -98,6 +98,8 @@ def main():
     parser.add_argument("--qualification-report", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
+    parser.add_argument("--warmup-steps", type=int, default=5)
     options = parser.parse_args()
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -130,7 +132,7 @@ def main():
     from megatron.core.enums import ModelType
     from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
     from megatron.training.argument_utils import gpt_config_from_args, pretrain_cfg_container_from_args, resolve_tokenizer_vocab_size
-    from target_dense_replay import replay_pipeline_inputs
+    from target_dense_replay import replay_pipeline_inputs, replay_dense_steps
     if not Path(entry.__file__).resolve().is_relative_to(target):
         raise ValueError("Fake training must use the pinned target entry")
     if torch.cuda.device_count() != 1:
@@ -155,33 +157,67 @@ def main():
     if args.train_iters != len(reference["steps"]):
         raise ValueError("Fake and native step windows differ")
     options.output_directory.mkdir(parents=True, exist_ok=False)
-    audit = replay_audit(entry, options.output_directory / "audit", reference, native)
+    audit = None
+    capture = None
+    if options.timing_mode is None:
+        audit = replay_audit(entry, options.output_directory / "audit", reference, native)
+    else:
+        from capture_target_native import load_module
+        root = Path(__file__).resolve().parents[3]
+        cmd = load_module("target_dense_timing_cmd", root / "megatron/profiler/cmd.py").CMD
+        capture_type = load_module("target_dense_timing_capture", root / "megatron/profiler/core020_capture.py").CoarseCapture
+        if not 0 <= options.warmup_steps < len(reference["steps"]):
+            raise ValueError("Timing warmup must leave at least one measured native step")
+        capture = capture_type(cmd, options.warmup_steps, options.timing_mode)
+        capture.cmd_args.fake_current_rank_id = options.rank
+        replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
               "torch": torch.__version__, "native_nan_check": native_nan_check,
               "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
     try:
-        with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received:
-            entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
-                           entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
-        candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
-        candidate = json.loads(candidate_path.read_text())
-        verdict = compare_work(reference, candidate)
-        report.update(comparison=verdict, pipeline_receives=len(received),
-                      recorded_state_steps=len(audit.report["steps"]))
-        if not verdict["exact"]:
-            raise ValueError("Target fake work or recorded state differs from native")
+        if capture is None:
+            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received:
+                entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
+                               entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
+            candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
+            candidate = json.loads(candidate_path.read_text())
+            verdict = compare_work(reference, candidate)
+            report.update(comparison=verdict, pipeline_receives=len(received),
+                          recorded_state_steps=len(audit.report["steps"]))
+            if not verdict["exact"]:
+                raise ValueError("Target fake work or recorded state differs from native")
+        else:
+            report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
+                scope="Target Dense coarse timing with strict native input replay; accuracy comparison is separate.")
+            with capture.installed(), replay_dense_steps(native, reference, replay_range) as reductions, \
+                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received:
+                entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
+                               entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
+            for sample, expected in zip(capture.samples, reference["steps"], strict=True):
+                if any(sample[name] != expected[name] for name in
+                       ("iteration", "forward_count", "backward_count", "optimizer_count")):
+                    raise ValueError("Fake timing work counts or iteration differ from the native audit")
+            report.update(pipeline_receives=len(received), reductions=reductions,
+                          recorded_steps=len(capture.samples))
         report.update(execution_completed=True, passed=True)
     except Exception as error:
         report.update(passed=False, error_type=type(error).__name__, error=str(error))
         raise
     finally:
+        if capture is not None:
+            report["samples"] = capture.samples
+            with (options.output_directory / f"rank{options.rank}.txt").open("x") as output:
+                output.write("\n".join(capture.traces.get(options.rank, [])) + "\n")
         paths = (Path(__file__), audit_path, options.qualification_report)
         report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         with (options.output_directory / "business.json").open("x") as output:
             json.dump(report, output, indent=2)
-    print("TARGET_DENSE_STRICT_FAKE_PASS", options.rank, len(audit.report["steps"]), flush=True)
+    if capture is None:
+        print("TARGET_DENSE_STRICT_FAKE_PASS", options.rank, len(audit.report["steps"]), flush=True)
+    else:
+        print("TARGET_DENSE_TIMING_CAPTURED", options.rank, options.timing_mode, len(capture.samples), flush=True)
     return 0
 
 

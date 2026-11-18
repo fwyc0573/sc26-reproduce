@@ -1,6 +1,6 @@
 """Restore native Dense initialization and replay target pipeline receives in place."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import wraps
 import inspect
 import json
@@ -60,7 +60,7 @@ def restore_rng_state(states):
 
 
 @contextmanager
-def replay_pipeline_inputs(directory, audit):
+def replay_pipeline_inputs(directory, audit, replay_range=None):
     """Fill native receive buffers while preserving the schedule's autograd objects.
 
     Copies are diagnostic replay work. A timing caller must exclude them through
@@ -81,7 +81,7 @@ def replay_pipeline_inputs(directory, audit):
     counters = None
     results = []
 
-    def receive(value, expected, prefix, microbatch):
+    def copy_receive(value, expected, prefix, microbatch):
         tensor = value[0] if isinstance(value, list) else value
         if expected is None:
             if tensor is not None:
@@ -99,6 +99,10 @@ def replay_pipeline_inputs(directory, audit):
             tensor.copy_(native.to(device=tensor.device))
         results.append({"rank": rank, "step": ordinal, "microbatch": microbatch,
                         "kind": prefix, "original_receive_object_preserved": True})
+
+    def receive(value, expected, prefix, microbatch):
+        with replay_range() if replay_range is not None else nullcontext():
+            copy_receive(value, expected, prefix, microbatch)
 
     @wraps(original_forward)
     def forward(*args, **kwargs):
@@ -138,3 +142,58 @@ def replay_pipeline_inputs(directory, audit):
         yield results
     if ordinal != len(audit["steps"]):
         raise ValueError("Fake pipeline schedule did not consume all native steps")
+
+
+@contextmanager
+def replay_dense_steps(native_directory, audit, replay_range):
+    """Restore native initialization and replay reductions without the work audit.
+
+    The existing strict reduction replay still verifies every local input and
+    reconstructed output. Its transfers and arithmetic stay in replay ranges.
+    Native training retains the optimizer, scheduler and fake work handles.
+    """
+    import megatron.training.training as training
+    from dense_reduction_replay import DenseReductionReplay
+
+    original_step = training.train_step
+    signature = inspect.signature(original_step)
+    original_reduce = torch.distributed.all_reduce
+    ordinal = 0
+    active = None
+    results = []
+
+    @wraps(original_reduce)
+    def all_reduce(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+        if active is not None:
+            group = group if group is not None else torch.distributed.group.WORLD
+            with replay_range():
+                active.all_reduce(tensor, str(op).split(".")[-1],
+                                  torch.distributed.get_process_group_ranks(group))
+        return original_reduce(tensor, op=op, group=group, async_op=async_op)
+
+    @wraps(original_step)
+    def step(*args, **kwargs):
+        nonlocal ordinal, active
+        bound = signature.bind(*args, **kwargs)
+        if torch.distributed.get_backend() != "fake":
+            raise ValueError("Dense timing replay requires the native fake transport backend")
+        if ordinal >= len(audit["steps"]):
+            raise ValueError("Fake timing issued more steps than the native audit")
+        if ordinal == 0:
+            rng = restore_initial_state(bound.arguments["model"], bound.arguments["optimizer"],
+                bound.arguments["opt_param_scheduler"], audit["initial_state"]["path"], audit)
+            restore_rng_state(rng)
+        active = DenseReductionReplay(Path(native_directory) / "samples/audit/reductions",
+                                      audit["logical_rank"], ordinal)
+        try:
+            result = original_step(*args, **kwargs)
+            results.append({"ordinal": ordinal, "collectives": active.finish()})
+            ordinal += 1
+            return result
+        finally:
+            active = None
+
+    with patch.object(training, "train_step", step), patch.object(torch.distributed, "all_reduce", all_reduce):
+        yield results
+    if ordinal != len(audit["steps"]):
+        raise ValueError("Fake timing did not consume every native step")

@@ -1,7 +1,7 @@
 """Qualify target native initialization APIs and pipeline receive-object preservation on CPU."""
 
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -28,7 +28,8 @@ def main():
     import megatron.core.pipeline_parallel.schedules as schedules
     import megatron.training.training as training
     from target_work_audit import state_identities
-    from target_dense_replay import restore_initial_state, restore_rng_state, replay_pipeline_inputs
+    from target_dense_replay import restore_initial_state, restore_rng_state, replay_pipeline_inputs, replay_dense_steps
+    from dense_reduction_replay import DenseReductionCapture
     from audit_old_dense_work import tensor_identity
     from compare_dense_work_audits import identity
 
@@ -78,6 +79,7 @@ def main():
             checkpoint = options.directory / f"initial_rank{stage}.pt"
             torch.save({"rank": stage, "model": [model.state_dict()], "optimizer": optimizer.state_dict(),
                         "scheduler": scheduler.state_dict(), "rng_state": rng}, checkpoint)
+            audit["initial_state"] = {"path": str(checkpoint)}
             model.linear.weight.data.fill_(8.0)
             adam.state.clear()
             scheduler.last_epoch = 9
@@ -143,9 +145,61 @@ def main():
                 assert training.train_step is native_step
             assert schedules.forward_step is original_forward and schedules.backward_step is original_backward
             assert len(replayed) == len(checked) == 8
+            native = options.directory / f"timing_native_stage{stage}"
+            for step in range(2):
+                capture = DenseReductionCapture(native / "samples/audit/reductions", stage, step)
+                capture.all_reduce(torch.tensor(float(stage + 1)), "SUM", [stage], lambda: None)
+                capture.finish()
+            intervals = []
+
+            @contextmanager
+            def replay_range():
+                intervals.append("enter")
+                try:
+                    yield
+                finally:
+                    intervals.append("exit")
+
+            handle = object()
+            def fake_reduce(tensor, **kwargs):
+                assert intervals[-1] == "exit"
+                return handle
+
+            timing_calls = []
+            def timing_step(model, optimizer, opt_param_scheduler):
+                if not timing_calls:
+                    weights = [{"name": f"0.{name}", **tensor_identity(param)}
+                               for name, param in model[0].named_parameters()]
+                    assert identity(weights) == identity(audit["parameter_shapes"])
+                    assert identity(json.loads(json.dumps(state_identities(optimizer.state_dict())))) == identity(audit["optimizer_initial_state"])
+                    assert opt_param_scheduler.state_dict() == audit["scheduler_initial_state"]
+                    assert torch.equal(torch.get_rng_state(), rng[0]["torch_rng_state"])
+                timing_calls.append(1)
+                result = native_step()
+                assert torch.distributed.all_reduce(torch.tensor(float(stage + 1))) is handle
+                return result
+
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(torch.cuda, "set_rng_state", torch.set_rng_state))
+                stack.enter_context(patch.object(torch.distributed, "get_backend", lambda: "fake"))
+                stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda group: [stage]))
+                stack.enter_context(patch.object(torch.distributed, "all_reduce", fake_reduce))
+                stack.enter_context(patch.object(training, "train_step", timing_step))
+                with replay_dense_steps(native, audit, replay_range) as reductions, \
+                        replay_pipeline_inputs(directory, audit, replay_range) as timed_receives:
+                    for _ in range(2):
+                        assert training.train_step([model], optimizer, scheduler) == "native_result"
+                assert training.train_step is timing_step and torch.distributed.all_reduce is fake_reduce
+            assert len(reductions) == 2 and len(timed_receives) == 8
+            assert all(row["collectives"][0]["local_input_exact"] and
+                       row["collectives"][0]["output_exact"] for row in reductions)
+            assert intervals == ["enter", "exit"] * 18
             report["cases"].append({"stage": stage, "initial_model_optimizer_scheduler_rng_exact": True,
-                "native_steps": 2, "native_forward_backward_pairs": len(checked),
-                "receives_preserved": len(replayed), "native_functions_restored": True})
+                "native_steps": 2, "native_forward_backward_pairs": len(replayed),
+                "receives_preserved": len(replayed), "native_functions_restored": True,
+                "timing_replay_steps": len(reductions), "timing_replay_receives": len(timed_receives),
+                "timing_forward_backward_pairs": len(timed_receives),
+                "replay_intervals": len(intervals) // 2, "native_fake_handle_preserved": True})
             bad_receives = [("missing receive", None),
                             ("wrong receive dtype", torch.ones(1, 4, dtype=torch.float64))] if stage else [
                             ("unexpected terminal receive", torch.ones(1, 4))]
