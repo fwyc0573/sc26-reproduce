@@ -27,7 +27,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 2026-11-19 01:30至01:46 HKT｜**当前前沿：** P3/P4/P5b完整计算归因与正式匹配计时。
+**检测窗口：** 2026-11-19 01:30至02:25 HKT｜**当前前沿：** P3/P4/P5b完整计算归因与正式匹配计时。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -62,3 +62,6 @@
 1. 20个小规格逻辑rank的300严格状态步全部通过；后续不重复收集已验收的状态数据。
 2. Native-on/off整步中位数372.185424/367.852308ms，扰动1.177950%；首个on重复变慢原因未验证，Nsight另有29.113896%扰动。
 3. 历史native profile有22,080未知活动；新fake profile有370未知活动及明显event/activity差异。off/on对照运行中，P5b通信元数据/CPU simulator仍缺。总预约5/8卡，正式timing未通过。
+
+
+2026-11-19 02:25 HKT 自检更新：P1/P2/P5a PASS，P3/P4/P5b/P6B/P6A/P7 TODO。Mainline=P5b actual DP/MP metadata→完整simulator admission→刷新48-command矩阵；并行P3/P4 native profile。Window=7a2e76e至本次off/on canonical/release及port7d52b78。D1–D7均CLEAR：PP fixture完成256消息后停止；两次阶段边界失败有运行前假设并由下一次结果收敛；off空文件CPU断言失败用原GPU产物解决；没有新增GPU重复或schema改动。S5旧Running/PP缺失段已由plan/progress当前段和本次报告更正；S1/S2/S3/S4/S6无新缺陷。BranchB纠正已执行；下一步实际DP/MP metadata，保持native1826源码冻结。正式compute/step及完整B阶段仍未通过。

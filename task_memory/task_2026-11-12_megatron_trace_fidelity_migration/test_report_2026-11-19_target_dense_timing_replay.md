@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Closed same-GPU off/on CPU canonical/release and linked port PP metadata commit. |
 | 2026-11-19 | Verified complete first fit/canonical/release and diagnosed unknown activities/same-CMD gaps; launched no-Nsight same-GPU controls. |
 | 2026-11-19 | Submitted first one-H800 capture and zero-GPU canonical reader; prepared the unchanged repetition matrix. |
 | 2026-11-19 | Verified native initialization, exact reduction replay, receive preservation and replay ranges without the full work audit. |
@@ -54,12 +55,26 @@ All100 CMD records contain zero recorded suboperations. Thus GPU protocol PASS d
 
 Read-only unknown diagnosis exp-1119-013858-168986 / owner18830 exited0. Exact sample5 actual enclosing ranges show one aten::zeros/zero_/fill_ and four aten::add_ outside phase ranges; target schedules.py:2357 initializes total_num_tokens,2397/2444 accumulate num_tokens. This supports missing token bookkeeping scopes, pending explicit caller coverage.32 memcpy remain unknown; first three examples are aten::to/_to_copy/copy_. No kernel-name classification was introduced. [Selected diagnosis](target_dense_timing_unknown_20261119o.json) and [independent3-source release](target_dense_timing_unknown_release_20261119q.json) retain evidence. CPU jobs use0GPU/2CPU/16GB. Historical direct SSH log read failed DNS; exact Python RJob CPU reads work.
 
-Same-GPU off then on controls are in progress as exp-1119-014032-143980 / owner19810, Running on node0240/restart0. They use no Nsight,15 strict steps/mode,5 warmup, original immutable native publication,1H800/8CPU/128GB and1,669 frozen sources. Independent CPU canonical19s exp-1119-014604-982729 / owner80055 is submitted,0GPU/2CPU/16GB; expected30 native-exact optimizer scalar decisions,60 receives/106 collectives per mode,100 on CMD/zero off CMD, same physical GPU across both modes. Cross-comparison with the previous profiled job must retain the different physical GPU limitation.
+Same-GPU off then on controls completed as exp-1119-014032-143980 / owner19810 exit0, Succeeded/container0/restart0 on node0240. Exact GPU `GPU-8db1f922-e759-103b-ce15-62c62104a2a3`, driver570.124.06. Each mode has15 steps/10 measured,60 PP receives,106 exact collectives and15 native-exact optimizer scalar decisions; off has0 CMD and on100. [Canonical](target_dense_controls_verified_20261119zq.json) passes; [GPU/original CPU release](target_dense_controls_reader_release_20261119zp.json) checks1669+3 sources and [corrected CPU release](target_dense_controls_canonical_release_20261119zr.json) checks3 sources. Both controls use no Nsight. Replay-inclusive wall medians off60295.742516406ms/on57737.778589129ms are not compute or simulated step durations.
+
+| Operation | Earlier profiled event median ms | Unprofiled on event median ms |
+| --- | ---: | ---: |
+| forward_step | 34.645 | 26.735 |
+| backward_step | 45.320 | 19.815 |
+| dp_allreduce | 6.760 | 6.640 |
+| optimizer_step | 85.395 | 84.125 |
+
+The earlier profiled capture used a different physical GPU. These observations do not isolate profiler causality or establish native/fake accuracy. Complete native compute attribution remains unqualified.
+
+Original CPU canonical exp-1119-014604-982729 / owner80055 failed container1 at trace line counting. Exact entry target_dense_fake_work.py:212 always appends a newline; off-mode raw text is exactly one newline, representing zero records. Before rerun, the recorded hypothesis required that exact off text and unchanged100 on records. Successor exp-1119-021742-943287 / owner97355 exits0 and passes every other unchanged assertion. Only CPU analysis was repeated; no GPU workload was repeated. Original failure pod log: `/data/ycfeng/tmp/sc26-dense-controls-canonical-failure-20261119zo.txt`; source release19zp preserves the exact failed job identity.
 
 ```bash
 "$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-submit-dense-controls-20261119p.py --dry-run
 "$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-submit-dense-controls-20261119p.py
 "$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-submit-dense-controls-canonical-20261119s.py
+"$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-release-dense-controls-20261119zp.py
+"$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-submit-dense-controls-canonical-20261119zq.py
+"$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-release-dense-controls-20261119zr.py
 ```
 
 Cloud evidence is confined to /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0 (business.json,rank0/business.json,rank0/rank0.txt,rank0.nsys-rep,rank0.sqlite,rank0_launches.json) and target_dense_timing_controls_20261119p_rank0 (off.log,on.log,off/business.json,on/business.json,business.json). Selected results are retained locally; raw profiles and launches remain in cloud storage.
@@ -67,3 +82,6 @@ Cloud evidence is confined to /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_m
 The [prepared timing matrix](target_dense_timing_plan_20261119k.json) contains48 unique repetition/rank/mode commands:3 repetitions x4 logical ranks x4 observation modes,720 total steps and2,880 expected CMD records. Each command retains15 native steps and5 warmup steps; on modes expect100 records on ranks0/1 and140 on ranks2/3. The matrix is not submitted. Its source hashes, exact native-publication references and explicit GPU fit/resource/provenance prerequisites are retained. JSON structure, unique command identities, output separation and arithmetic passed CPU checks. It grants no timing, simulator or overlap acceptance.
 
 Source inspection identifies a further P5b prerequisite before the prepared formal matrix. `CoarseCapture.command()` supplies coarse names/states without `group_kind`, `input__shape` or `input__dtype`; `observed()` emits only an NVTX phase range. It does not append PP send/receive commands or actual collective tensor/group metadata. `simu_engine.py::_get_comm_data_size()` consumes tensor shape/dtype, and the existing full-model functional contract explicitly includes capture -> communication metadata -> simulator -> overlap. Thus this first timing fit verifies the strict-input timing path and its GPU/Nsight protocol, while full simulator trace admission remains unverified. Complete that integration with the existing CMD schema and actual native groups before the expensive formal repetitions. This is a source finding, not a measured simulator failure. The active native and off/on control sources remain frozen.
+
+
+Port PP integration commit `7d52b78` now adds actual native PP metadata using the existing CMD schema, validates PP2/PP8 schedules (256 PP messages) and admits them through the actual simulator parser. Its full report is `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/test_report_2026-11-19_target_pipeline_metadata.md`. This closes only the PP metadata slice. DP/MP metadata and complete simulator admission remain required. Do not merge that capture source into the active frozen worktree while exp-1119-010223-262756 is queued/reading it. Last fresh personal API19zo: Starting, assigned0,4H800 requested; direct launcher90802 remains alive. Current aggregate reservation4/8, assigned0. The prepared48-command matrix retains its old source/count binding; refresh after final integration and reader release, before any formal submission.

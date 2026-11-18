@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Same-GPU off/on independently verified/released; port PP2/PP8 metadata committed, DP/MP remains. |
 | 2026-11-19 | Recorded completed timing fit, incomplete attribution/communication and live same-GPU diagnostic controls. |
 | 2026-11-19 | Recorded CPU timing replay and concurrent corrected-native/fake-fit GPU reservations. |
 | 2026-11-19 | Recorded native-on measurement, independent source release and completed engine port consolidation. |
@@ -101,6 +102,12 @@
 | 2026-11-12 | Fixed the accepted B-stage ceiling at eight concurrent H800 GPUs across all jobs; retained the pending matrix and accuracy decisions. |
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
+
+## Current Integration and Controls — 2026-11-19 02:23 HKT
+
+Same-GPU off/on exp-1119-014032-143980 completes15 steps/mode with30 native-exact optimizer scalar decisions,60 PP receives/106 exact collectives per mode,0/100 CMD. GPU owner19810/container0 and1669 sources are independently released. CPU19s failed only at empty trace line counting (off raw text is one newline); CPU19zq corrected that assertion, passes, owner97355/container0 and3 sources released. See [current timing report](test_report_2026-11-19_target_dense_timing_replay.md), [canonical](target_dense_controls_verified_20261119zq.json), [release19zp](target_dense_controls_reader_release_20261119zp.json) and [release19zr](target_dense_controls_canonical_release_20261119zr.json). No formal timing acceptance follows; replay-inclusive wall is not compute, and the previous profiled GPU differs physically.
+
+Port branch `trace-fidelity-core020-port` commit `7d52b78` completes PP2/PP8 actual schedule metadata/parser verification (12 cases/256 PP records) after incorporating the active capture prerequisite commits as9b461da/98033bc. Current P5b frontier is actual DP/MP metadata then complete simulator admission, not another PP fixture extension or repeated300-step state audit. Port source remains isolated until queued native4H800 exp-1119-010223-262756 releases its1826-source active freeze; launcher90802 stays alive. Last fresh19zo state Starting/assigned0, current reservation4/8H800. Formal48-command matrix is unsubmitted and needs refreshed source/count binding after integration. All P3/P4/P5b/P6B/P6A/P7 completion criteria remain pending; fixedtarget/B-before-A/5%compute/10%step are unchanged.
 
 ## Current Reduction Diagnosis — 2026-11-19 01:46 HKT
 

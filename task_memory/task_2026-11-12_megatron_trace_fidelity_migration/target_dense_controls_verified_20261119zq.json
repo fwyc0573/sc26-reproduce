@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-11-18T18:17:52.011968+00:00",
+  "passed": true,
+  "execution_completed": true,
+  "scope": "Independent same-GPU off/on protocol verification without Nsight. Wall time includes replay; profiled capture used a different GPU. No accuracy acceptance.",
+  "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_controls_20261119p_rank0/business.json",
+  "business_sha256": "a6d24495ce0cef16803d0db1bb950bf2bbd0b06d575c02f376bea59c32ac3277",
+  "gpu": "NVIDIA H800, GPU-8db1f922-e759-103b-ce15-62c62104a2a3, 570.124.06",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "modes": {
+    "off": {
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_controls_20261119p_rank0/off/business.json",
+      "rank_business_sha256": "dd85636d3d9a9c52fdc91d0a1cac0606434b252d7c37950c137c5053f298ea30",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "pipeline_receives": 60,
+      "exact_collectives": 106,
+      "native_exact_optimizer_scalar_steps": 15,
+      "coarse_records": 0,
+      "replay_inclusive_wall_median_ms": 60295.74251640588,
+      "operations": {}
+    },
+    "on": {
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_controls_20261119p_rank0/on/business.json",
+      "rank_business_sha256": "90c1d430fea3216e036779d7ff5e416fa4f6250562acb814deaee8fb64fd3dc9",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "pipeline_receives": 60,
+      "exact_collectives": 106,
+      "native_exact_optimizer_scalar_steps": 15,
+      "coarse_records": 100,
+      "replay_inclusive_wall_median_ms": 57737.77858912945,
+      "operations": {
+        "backward_step": {
+          "count": 40,
+          "event_median_ms": 19.814999999999998
+        },
+        "dp_allreduce": {
+          "count": 10,
+          "event_median_ms": 6.64
+        },
+        "forward_step": {
+          "count": 40,
+          "event_median_ms": 26.735
+        },
+        "optimizer_step": {
+          "count": 10,
+          "event_median_ms": 84.125
+        }
+      }
+    }
+  },
+  "previous_profile_qualified_compute": false,
+  "profiled_and_unprofiled_event_medians": {
+    "backward_step": {
+      "profiled_ms": 45.32,
+      "unprofiled_ms": 19.814999999999998
+    },
+    "dp_allreduce": {
+      "profiled_ms": 6.76,
+      "unprofiled_ms": 6.64
+    },
+    "forward_step": {
+      "profiled_ms": 34.644999999999996,
+      "unprofiled_ms": 26.735
+    },
+    "optimizer_step": {
+      "profiled_ms": 85.39500000000001,
+      "unprofiled_ms": 84.125
+    }
+  }
+}

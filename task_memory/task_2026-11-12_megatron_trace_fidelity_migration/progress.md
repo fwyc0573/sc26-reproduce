@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Same-GPU off/on independently verified/released; port PP2/PP8 metadata committed, DP/MP remains. |
 | 2026-11-19 | Closed first timing GPU/canonical/release; retained unknown attribution and same-CMD gaps, submitted same-GPU off/on control. |
 | 2026-11-19 | Verified timing-replay CPU prerequisite, submitted isolated one-H800 fit and retained queued corrected native capture. |
 | 2026-11-19 | Verified native-on canonical timing, released all GPU readers and consolidated the engine observer. |
@@ -116,6 +117,12 @@
 | 2026-11-13 | Qualified formal fake preparation; recorded completed native analysis with unknown CUDA work and live15-step input capture. |
 | 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
 | 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
+
+## Current Integration and Controls — 2026-11-19 02:23 HKT
+
+Same-GPU off/on exp-1119-014032-143980 completes15 steps/mode with30 native-exact optimizer scalar decisions,60 PP receives/106 exact collectives per mode,0/100 CMD. GPU owner19810/container0 and1669 sources are independently released. CPU19s failed only at empty trace line counting (off raw text is one newline); CPU19zq corrected that assertion, passes, owner97355/container0 and3 sources released. See [current timing report](test_report_2026-11-19_target_dense_timing_replay.md), [canonical](target_dense_controls_verified_20261119zq.json), [release19zp](target_dense_controls_reader_release_20261119zp.json) and [release19zr](target_dense_controls_canonical_release_20261119zr.json). No formal timing acceptance follows; replay-inclusive wall is not compute, and the previous profiled GPU differs physically.
+
+Port branch `trace-fidelity-core020-port` commit `7d52b78` completes PP2/PP8 actual schedule metadata/parser verification (12 cases/256 PP records) after incorporating the active capture prerequisite commits as9b461da/98033bc. Current P5b frontier is actual DP/MP metadata then complete simulator admission, not another PP fixture extension or repeated300-step state audit. Port source remains isolated until queued native4H800 exp-1119-010223-262756 releases its1826-source active freeze; launcher90802 stays alive. Last fresh19zo state Starting/assigned0, current reservation4/8H800. Formal48-command matrix is unsubmitted and needs refreshed source/count binding after integration. All P3/P4/P5b/P6B/P6A/P7 completion criteria remain pending; fixedtarget/B-before-A/5%compute/10%step are unchanged.
 
 ## Current State
 
@@ -6053,3 +6060,6 @@ completed: first GPU fit15 steps/106 collectives/100 CMD, canonical19j, same-CMD
 in-progress: corrected native4H800 remains Starting/Unschedulable/assigned0; no-Nsight off/on1H800 is Running on0240, owner19810. CPU canonical reader19s exp-1119-014604-982729 is submitted separately, owner80055,0GPU/2CPU/16GB; it verifies all30 optimizer scalar decisions and exact106 collectives/mode before reporting diagnostic event medians. Script generation initially matched custom_resources instead of the intended sources assignment; compile rejected it before any job submission, then exact-line generation compiled. No GPU workload was changed.
 
 pending: repair actual communication recording through existing CMD fields and run CPU simulator admission. Prepared48-command matrix requires those results plus complete attribution/timing/resource readiness; do not auto-submit from the protocol fit alone. Formal5%/10%, overlap, full-size GPU functionality and B/A/P7 remain unfinished.
+
+
+2026-11-19 02:19 HKT — Same-GPU off/on exp-1119-014032-143980 Succeeded, owner19810/container0; 1669 sources unchanged and independently released in19zp. CPU canonical19s failed only at trace line counting; exact source target_dense_fake_work.py:212 writes a newline even when off-mode traces are empty. Before rerun hypothesis: off trace is exactly one newline (zero CMD records), on remains exactly100 records. Correct only the CPU assertion, require raw off text exactly newline and print raw byte counts. Reuse completed GPU business; successor19zq uses0GPU. CPU19s owner80055/container1 and3 sources released, original traceback retained19zo; no timing PASS claimed.
