@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Qualified the target Dense trace-off reference and prepared its same-node NVTX comparison. |
 | 2026-11-18 | Started the target Dense timing reference and isolated the NVTX step-range prerequisite. |
 | 2026-11-18 | Completed TP native recapture and started exact CPU qualification and the three remaining Dense rank runs. |
 | 2026-11-18 | Confirmed Expert strict replay across eight ranks and started the TP-only native recapture. |
@@ -106,7 +107,7 @@ Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B mat
 
 The exact full-dimension AE commands pass target argument and runtime-service validation for all 8 GPT-175B and 32 Qwen full representative ranks. GPU construction, full training steps, communication metadata, simulator and overlap remain to be verified. Dense rank 1–3 strict replays were submitted on three H800s after TP-native release and now advance independently of CPU TP qualification.
 
-Target Dense native trace-off reference exp-1118-203853-649461 requests four H800s on a different node from the three strict replays. Its corrected affinity was admitted and the scheduler reported insufficient resources. Preserve current timing and replay source hashes until their readers end. Before starting the independent target NVTX runs, integrate the complete-step range required by the existing analyzer and validate actual GPU activity attribution. See [timing verification](test_report_2026-11-18_target_dense_native_off.md).
+Target Dense native trace-off reference exp-1118-203853-649461 passed on four H800s on node 0246 and released its resources. Independent CPU verification covers all 30 measured distributed steps. Port commit `4807282` supplies the complete-step range required by the existing analyzer. Collect three native NVTX-only windows on the same node, verify actual GPU activity attribution, then compare the matched fake and simulated times. See [timing verification](test_report_2026-11-18_target_dense_native_off.md).
 
 ## Previous Resume Checkpoint — 2026-11-17
 

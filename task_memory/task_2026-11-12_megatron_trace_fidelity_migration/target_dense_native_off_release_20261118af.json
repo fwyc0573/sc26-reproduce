@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-18T12:48:37.346916+00:00",
+  "jobs": [
+    {
+      "name": "exp-1118-203853-649461",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "container_exit_code": 0,
+      "restarts": 0,
+      "gpu": 4,
+      "node": "gpu-h800-0246.host.platform.shaipower.com",
+      "image_verified": true,
+      "mount_verified": true,
+      "source_count": 1823
+    },
+    {
+      "name": "exp-1118-204747-408429",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "container_exit_code": 0,
+      "restarts": 0,
+      "gpu": 0,
+      "node": "cpu-0113.host.platform.basemind.com",
+      "image_verified": true,
+      "mount_verified": true,
+      "source_count": 4
+    }
+  ],
+  "business_sha256": "9e7ae22c756562ae29a2dc8013efd3adf9905b529188ad8622fd2dbbfd868d8f",
+  "median_of_repetitions_ms": 367.8523078560829
+}

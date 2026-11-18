@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Submitted the three matching native NVTX repetitions on the trace-off node. |
+| 2026-11-18 | Verified all native trace-off timing outputs and committed the observer prerequisite in the independent port worktree. |
 | 2026-11-18 | Recorded the placement rejection and correction, the trace-off measurement protocol and the NVTX CPU result. |
 
 ## Trace-off placement and workload
@@ -19,11 +21,13 @@ source /data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math
 | Check | Actual | Result |
 | --- | --- | --- |
 | Original request `exp-1118-203120-688866` | `StartReplicaActionFailed`. Kubernetes expects one value for a node field selector using `NotIn`. The replica had no assigned node or container. Exact-name stop dry-run confirmed the creator and `Starting` state. | Placement FAIL |
-| Corrected request `exp-1118-203853-649461` | Two single-value `NotIn` requirements in the same selector term exclude both live Dense replay nodes. Rendered spec and admitted spec agree. StepMind created the replica. The latest scheduler event reported a four-GPU shortfall. | Spec PASS, allocation pending |
+| Corrected request `exp-1118-203853-649461` | Two single-value `NotIn` requirements exclude both live Dense replay nodes. The initial four-GPU scheduling shortfall cleared. The worker ran on `gpu-h800-0246.host.platform.shaipower.com` and reported four H800s. Platform `Succeeded`, worker exit 0, owner exit 0, zero restarts and 1,823 unchanged source hashes. | PASS |
 | Source and arguments | Launcher verified 1,823 source and input hashes and three unique outputs with unchanged training arguments. Four requested timing H800s plus three active single-rank replays fit under the eight-GPU ceiling. The invalid request has zero assigned GPUs. | Preflight PASS |
-| Timing reference | Expect 180 rank-steps, 120 measured rank-steps, four forwards, four backwards, one finite successful optimizer update per rank-step and zero CMD records. Use the maximum rank duration for each measured step, then the median within each repetition. | Pending |
+| Timing reference | All 180 rank-steps, including 120 measured rank-steps, had four forwards, four backwards, one finite successful optimizer update and zero CMD records. The three medians of the maximum rank duration per measured step were 369.200800, 361.770470 and 367.852308 ms. The median across repetitions was 367.852308 ms. | PASS |
 
 The worker writes `business.json`, the rank reports and the three training logs under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_off_20261118ac`. Local launcher logs are `/data/ycfeng/tmp/sc26-target-dense-off-owner-20261118ab.log` and `/data/ycfeng/tmp/sc26-target-dense-off-owner-20261118ac.log`. The original job remains in place pending explicit stop authorization. [Personal API placement evidence](target_dense_native_off_admission_20261118ac.json).
+
+Independent 0-GPU RJob `exp-1118-204747-408429` verified the cloud summary against the local bytes, checked all 12 cloud rank-report hashes and reproduced all 30 measured step maxima and repetition medians. The verification used the same target Python and invoked `"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-submit-dense-off-canonical-20261118af.py` after sourcing the same RJob environment. The first launcher attempt ended before submission because its local receipt name referred to an existing Expert verification. The corrected attempt passed. Both successful owners and workers exited 0 and all checked source hashes matched. [Canonical output verification](target_dense_native_off_verified_20261118af.json) · [Platform, source and resource release](target_dense_native_off_release_20261118af.json).
 
 ## Independent NVTX observer prerequisite
 
@@ -40,4 +44,24 @@ TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 "$SC26_TARGET_PYTHON" -u "$SC2
   --output /data/ycfeng/tmp/sc26-target-dense-nvtx-step-preview-20261118ad.json
 ```
 
-Current source exited 1 because NVTX-only mode began with a `cmd_trace` range and omitted `dense_native_sample|rank=0|sample=0`. The temporary candidate passed all eight combinations of four timing modes and ranks 0 and 2. Both observer modes opened one complete-step range before their CMD ranges and left the NVTX stack empty. Off and trace-on emitted zero NVTX ranges. Forward, backward, optimizer and trace-record counts matched the CPU fixture. Raw stdout/stderr is in `/data/ycfeng/tmp/sc26-target-dense-nvtx-step-{current,preview}-20261118ad.log`. The worktree capture source keeps its frozen hash. Actual Nsight export, CUDA activity attribution, compute error and whole-step accuracy still require measurement.
+Current source exited 1 because NVTX-only mode began with a `cmd_trace` range and omitted `dense_native_sample|rank=0|sample=0`. Both the temporary candidate and the existing-port integration passed all eight combinations of four timing modes and ranks 0 and 2. Both observer modes opened one complete-step range before their CMD ranges and left the NVTX stack empty. Off and trace-on emitted zero NVTX ranges. Forward, backward, optimizer and trace-record counts matched the CPU fixture. Raw stdout/stderr is in `/data/ycfeng/tmp/sc26-target-dense-nvtx-step-{current,preview}-20261118ad.log` and `/data/ycfeng/tmp/sc26-target-dense-nvtx-branch-20261118ad.log`. Commit `4807282` in `trace-fidelity-core020-port` contains the fix and the extended probe. The active reduction worktree retains the source hash required by its CPU reader. Actual Nsight export, CUDA activity attribution, compute error and whole-step accuracy still require measurement.
+
+```bash
+# From .worktrees/trace-fidelity-core020-port
+TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 "$SC26_TARGET_PYTHON" -u \
+  tests/integration/megatron_fidelity/probe_target_capture.py \
+  --target-source /data/ycfeng/tmp/megatron-target-685fb8b \
+  --output /data/ycfeng/tmp/sc26-target-dense-nvtx-branch-20261118ad.json
+```
+
+## Matched native NVTX capture
+
+RJob `exp-1118-205140-642679` requests four H800s on the trace-off node, `gpu-h800-0246.host.platform.shaipower.com`. The three separate Nsight runs use the same training arguments, prepared data, five warmup steps and ten measured steps. CMD timers remain disabled. The request was in `Starting` at the 20:52 HKT check. With the three running strict replays the task requests seven H800s. The launch manifest has 1,827 source and input hashes.
+
+```bash
+source /data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math_disagg/rjob_env.sh
+"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-target-dense-nvtx-launch-20261118ag.py --dry-run
+"$STEPMIND_PYTHON" -u -B /data/ycfeng/tmp/sc26-target-dense-nvtx-launch-20261118ag.py
+```
+
+Expected outputs are three `.nsys-rep` files, 180 rank-steps of qualified training, and the observer's step medians for comparison against 367.852308 ms. Files stay under `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_nvtx_20261118ag`. CUDA launch export and time attribution require the retained Nsight analyzer on CPU after capture.
