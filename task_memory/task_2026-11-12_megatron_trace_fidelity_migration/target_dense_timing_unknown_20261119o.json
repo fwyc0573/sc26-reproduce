@@ -1,0 +1,286 @@
+{
+  "scope": "Read-only diagnosis of the completed target fake timing attribution; no accuracy pass.",
+  "ranks": [
+    {
+      "rank": 0,
+      "unknown_by_kind": {
+        "kernel": 5,
+        "memcpy": 32
+      },
+      "unknown_kernel_names": {
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)": 1,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)": 4
+      },
+      "known_kernel_count_by_operation": {
+        "optimizer_step": 1048,
+        "forward_step": 1168,
+        "backward_step": 2652,
+        "dp_allreduce": 9,
+        "null": 5
+      },
+      "unknown_examples": [
+        {
+          "activity": "kernel",
+          "activity_id": 30925,
+          "correlation_id": 531579,
+          "launch_tid": 281477073862781,
+          "start_ns": 390567175871,
+          "end_ns": 390567176862,
+          "launch_ns": 390565825207,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 30925,
+          "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+          "enclosing_nvtx": [
+            [
+              390565818180,
+              390565835714,
+              "aten::fill_, op_id = 152175"
+            ],
+            [
+              390565816732,
+              390565836459,
+              "aten::zero_, op_id = 152174"
+            ],
+            [
+              390565794066,
+              390565837011,
+              "aten::zeros, op_id = 152172"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "kernel",
+          "activity_id": 31218,
+          "correlation_id": 537733,
+          "launch_tid": 281477073862781,
+          "start_ns": 390605315311,
+          "end_ns": 390605316719,
+          "launch_ns": 390605299523,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 31218,
+          "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "enclosing_nvtx": [
+            [
+              390605277832,
+              390605320932,
+              "aten::add_, seq = 12906, op_id = 154705"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "kernel",
+          "activity_id": 31511,
+          "correlation_id": 543868,
+          "launch_tid": 281477073862781,
+          "start_ns": 390643844797,
+          "end_ns": 390643846173,
+          "launch_ns": 390643834872,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 31511,
+          "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "enclosing_nvtx": [
+            [
+              390643818100,
+              390643846769,
+              "aten::add_, seq = 13503, op_id = 157236"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "kernel",
+          "activity_id": 32467,
+          "correlation_id": 561120,
+          "launch_tid": 281477073862781,
+          "start_ns": 390741186728,
+          "end_ns": 390741188136,
+          "launch_ns": 390741171434,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 32467,
+          "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "enclosing_nvtx": [
+            [
+              390741150588,
+              390741189645,
+              "aten::add_, seq = 14102, op_id = 164105"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "kernel",
+          "activity_id": 33423,
+          "correlation_id": 578372,
+          "launch_tid": 281477073862781,
+          "start_ns": 390838850320,
+          "end_ns": 390838851728,
+          "launch_ns": 390838835434,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 33423,
+          "kernel_name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "enclosing_nvtx": [
+            [
+              390838814784,
+              390838853934,
+              "aten::add_, seq = 14701, op_id = 170974"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "memcpy",
+          "activity_id": 1502,
+          "correlation_id": 531599,
+          "launch_tid": 281477073862781,
+          "start_ns": 390567184894,
+          "end_ns": 390567189022,
+          "launch_ns": 390566914602,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_name": null,
+          "enclosing_nvtx": [
+            [
+              390566904062,
+              390566942363,
+              "aten::copy_, op_id = 152180"
+            ],
+            [
+              390566885246,
+              390566943237,
+              "aten::_to_copy, seq = 12308, op_id = 152178"
+            ],
+            [
+              390566879764,
+              390566943739,
+              "aten::to, seq = 12308, op_id = 152177"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "memcpy",
+          "activity_id": 1503,
+          "correlation_id": 531616,
+          "launch_tid": 281477073862781,
+          "start_ns": 390567191166,
+          "end_ns": 390567193534,
+          "launch_ns": 390567085951,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_name": null,
+          "enclosing_nvtx": [
+            [
+              390567082196,
+              390567095014,
+              "aten::copy_, op_id = 152184"
+            ],
+            [
+              390567074187,
+              390567095417,
+              "aten::_to_copy, seq = 12308, op_id = 152182"
+            ],
+            [
+              390567072908,
+              390567095639,
+              "aten::to, seq = 12308, op_id = 152181"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        },
+        {
+          "activity": "memcpy",
+          "activity_id": 1504,
+          "correlation_id": 531633,
+          "launch_tid": 281477073862781,
+          "start_ns": 390567201886,
+          "end_ns": 390567202846,
+          "launch_ns": 390567109933,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_name": null,
+          "enclosing_nvtx": [
+            [
+              390567105822,
+              390567120517,
+              "aten::copy_, op_id = 152188"
+            ],
+            [
+              390567098834,
+              390567120845,
+              "aten::_to_copy, seq = 12308, op_id = 152186"
+            ],
+            [
+              390567097929,
+              390567121167,
+              "aten::to, seq = 12308, op_id = 152185"
+            ],
+            [
+              390564432971,
+              450552846388,
+              "dense_native_sample|rank=0|sample=5"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

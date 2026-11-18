@@ -1,0 +1,1669 @@
+{
+  "checked_at": "2026-11-18T17:35:41.164948+00:00",
+  "scope": "First timing capture protocol and CUDA attribution; formal accuracy remains separate.",
+  "execution_completed": true,
+  "passed": true,
+  "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/business.json",
+  "business_sha256": "abe5b528a078309c374f0173ca78e3c3c1cd4b1d07a492fdb01f50f3ec31cd0b",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/rank0/business.json",
+  "rank_business_sha256": "b59e4d1c112e5213f7aa5f45fcc60f189d1762b46a79bd5fd8d902676291d96c",
+  "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/rank0.nsys-rep",
+  "profile_bytes": 19003872,
+  "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/rank0/rank0.txt",
+  "trace_sha256": "d9489a2b9ea4f639f990b929fbbb650fabd86bde63d08999cc98a24dbd415b15",
+  "recorded_steps": 15,
+  "measured_steps": 10,
+  "pipeline_receives": 60,
+  "exact_collectives": 106,
+  "coarse_records": 100,
+  "export_command": [
+    "nsys",
+    "export",
+    "--type=sqlite",
+    "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/rank0.sqlite",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/rank0.nsys-rep"
+  ],
+  "launches": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119i_rank0/rank0_launches.json",
+  "attribution": {
+    "complete_steps": true,
+    "qualified_compute": false,
+    "ranks": [
+      {
+        "rank": 0,
+        "samples": [
+          {
+            "rank": 0,
+            "ordinal": 5,
+            "measured": true,
+            "host_ms": 59988.413417,
+            "compute": {
+              "kernel_ms": 151.7254,
+              "memory_ms": 0.190754,
+              "gpu_activity_ms": 151.916154,
+              "active_ms": 151.916154
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.834531,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.834531,
+                "active_ms": 15.834531
+              },
+              "backward": {
+                "kernel_ms": 53.390301,
+                "memory_ms": 0.18845,
+                "gpu_activity_ms": 53.578751,
+                "active_ms": 53.578751
+              },
+              "optimizer": {
+                "kernel_ms": 82.500568,
+                "memory_ms": 0.002304,
+                "gpu_activity_ms": 82.502872,
+                "active_ms": 82.502872
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 30925,
+                "correlation_id": 531579,
+                "launch_tid": 281477073862781,
+                "start_ns": 390567175871,
+                "end_ns": 390567176862,
+                "launch_ns": 390565825207,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 30925
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 31218,
+                "correlation_id": 537733,
+                "launch_tid": 281477073862781,
+                "start_ns": 390605315311,
+                "end_ns": 390605316719,
+                "launch_ns": 390605299523,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 31218
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 31511,
+                "correlation_id": 543868,
+                "launch_tid": 281477073862781,
+                "start_ns": 390643844797,
+                "end_ns": 390643846173,
+                "launch_ns": 390643834872,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 31511
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 32467,
+                "correlation_id": 561120,
+                "launch_tid": 281477073862781,
+                "start_ns": 390741186728,
+                "end_ns": 390741188136,
+                "launch_ns": 390741171434,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 32467
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 33423,
+                "correlation_id": 578372,
+                "launch_tid": 281477073862781,
+                "start_ns": 390838850320,
+                "end_ns": 390838851728,
+                "launch_ns": 390838835434,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 33423
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1502,
+                "correlation_id": 531599,
+                "launch_tid": 281477073862781,
+                "start_ns": 390567184894,
+                "end_ns": 390567189022,
+                "launch_ns": 390566914602,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1503,
+                "correlation_id": 531616,
+                "launch_tid": 281477073862781,
+                "start_ns": 390567191166,
+                "end_ns": 390567193534,
+                "launch_ns": 390567085951,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1504,
+                "correlation_id": 531633,
+                "launch_tid": 281477073862781,
+                "start_ns": 390567201886,
+                "end_ns": 390567202846,
+                "launch_ns": 390567109933,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 6,
+            "measured": true,
+            "host_ms": 59585.626779,
+            "compute": {
+              "kernel_ms": 151.589178,
+              "memory_ms": 0.18899,
+              "gpu_activity_ms": 151.778168,
+              "active_ms": 151.778168
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.821716,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.821716,
+                "active_ms": 15.821716
+              },
+              "backward": {
+                "kernel_ms": 53.308125,
+                "memory_ms": 0.186686,
+                "gpu_activity_ms": 53.494811,
+                "active_ms": 53.494811
+              },
+              "optimizer": {
+                "kernel_ms": 82.459337,
+                "memory_ms": 0.002304,
+                "gpu_activity_ms": 82.461641,
+                "active_ms": 82.461641
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 35812,
+                "correlation_id": 607489,
+                "launch_tid": 281477073862781,
+                "start_ns": 450559982133,
+                "end_ns": 450559983189,
+                "launch_ns": 450558567536,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 35812
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 36105,
+                "correlation_id": 613643,
+                "launch_tid": 281477073862781,
+                "start_ns": 450597343939,
+                "end_ns": 450597345347,
+                "launch_ns": 450597328140,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 36105
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 36398,
+                "correlation_id": 619778,
+                "launch_tid": 281477073862781,
+                "start_ns": 450632805474,
+                "end_ns": 450632806882,
+                "launch_ns": 450632794860,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 36398
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 37354,
+                "correlation_id": 637030,
+                "launch_tid": 281477073862781,
+                "start_ns": 450742529954,
+                "end_ns": 450742531330,
+                "launch_ns": 450742512746,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 37354
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 38310,
+                "correlation_id": 654282,
+                "launch_tid": 281477073862781,
+                "start_ns": 450836270610,
+                "end_ns": 450836271986,
+                "launch_ns": 450836255110,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 38310
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1580,
+                "correlation_id": 607509,
+                "launch_tid": 281477073862781,
+                "start_ns": 450559990741,
+                "end_ns": 450559994325,
+                "launch_ns": 450559766655,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1581,
+                "correlation_id": 607526,
+                "launch_tid": 281477073862781,
+                "start_ns": 450559996501,
+                "end_ns": 450559998933,
+                "launch_ns": 450559812482,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1582,
+                "correlation_id": 607543,
+                "launch_tid": 281477073862781,
+                "start_ns": 450560001045,
+                "end_ns": 450560002037,
+                "launch_ns": 450559836024,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 7,
+            "measured": true,
+            "host_ms": 61184.3807,
+            "compute": {
+              "kernel_ms": 151.599547,
+              "memory_ms": 0.190045,
+              "gpu_activity_ms": 151.789592,
+              "active_ms": 151.789592
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.803417,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.803417,
+                "active_ms": 15.803417
+              },
+              "backward": {
+                "kernel_ms": 53.307337,
+                "memory_ms": 0.187773,
+                "gpu_activity_ms": 53.49511,
+                "active_ms": 53.49511
+              },
+              "optimizer": {
+                "kernel_ms": 82.488793,
+                "memory_ms": 0.002272,
+                "gpu_activity_ms": 82.491065,
+                "active_ms": 82.491065
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 40699,
+                "correlation_id": 683399,
+                "launch_tid": 281477073862781,
+                "start_ns": 510150512485,
+                "end_ns": 510150513605,
+                "launch_ns": 510149112670,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 40699
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 40992,
+                "correlation_id": 689553,
+                "launch_tid": 281477073862781,
+                "start_ns": 510188260857,
+                "end_ns": 510188262233,
+                "launch_ns": 510188245862,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 40992
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 41285,
+                "correlation_id": 695688,
+                "launch_tid": 281477073862781,
+                "start_ns": 510222948930,
+                "end_ns": 510222950338,
+                "launch_ns": 510222939411,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 41285
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 42241,
+                "correlation_id": 712940,
+                "launch_tid": 281477073862781,
+                "start_ns": 510320254317,
+                "end_ns": 510320255693,
+                "launch_ns": 510320239269,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 42241
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 43197,
+                "correlation_id": 730192,
+                "launch_tid": 281477073862781,
+                "start_ns": 510426085436,
+                "end_ns": 510426086812,
+                "launch_ns": 510426070485,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 43197
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1658,
+                "correlation_id": 683419,
+                "launch_tid": 281477073862781,
+                "start_ns": 510150520549,
+                "end_ns": 510150524485,
+                "launch_ns": 510150146087,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1659,
+                "correlation_id": 683436,
+                "launch_tid": 281477073862781,
+                "start_ns": 510150526629,
+                "end_ns": 510150528965,
+                "launch_ns": 510150298313,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1660,
+                "correlation_id": 683453,
+                "launch_tid": 281477073862781,
+                "start_ns": 510150531461,
+                "end_ns": 510150532453,
+                "launch_ns": 510150320924,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 8,
+            "measured": true,
+            "host_ms": 62825.003389,
+            "compute": {
+              "kernel_ms": 151.56655,
+              "memory_ms": 0.192609,
+              "gpu_activity_ms": 151.759159,
+              "active_ms": 151.759159
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.803358,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.803358,
+                "active_ms": 15.803358
+              },
+              "backward": {
+                "kernel_ms": 53.309441,
+                "memory_ms": 0.190337,
+                "gpu_activity_ms": 53.499778,
+                "active_ms": 53.499778
+              },
+              "optimizer": {
+                "kernel_ms": 82.453751,
+                "memory_ms": 0.002272,
+                "gpu_activity_ms": 82.456023,
+                "active_ms": 82.456023
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 45586,
+                "correlation_id": 759309,
+                "launch_tid": 281477073862781,
+                "start_ns": 571339676400,
+                "end_ns": 571339677648,
+                "launch_ns": 571338278753,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 45586
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 45879,
+                "correlation_id": 765463,
+                "launch_tid": 281477073862781,
+                "start_ns": 571377079240,
+                "end_ns": 571377080648,
+                "launch_ns": 571377063801,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 45879
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 46172,
+                "correlation_id": 771598,
+                "launch_tid": 281477073862781,
+                "start_ns": 571415333563,
+                "end_ns": 571415334939,
+                "launch_ns": 571415323912,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 46172
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 47128,
+                "correlation_id": 788850,
+                "launch_tid": 281477073862781,
+                "start_ns": 571514715646,
+                "end_ns": 571514717022,
+                "launch_ns": 571514701030,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 47128
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 48084,
+                "correlation_id": 806102,
+                "launch_tid": 281477073862781,
+                "start_ns": 571624018812,
+                "end_ns": 571624020252,
+                "launch_ns": 571624002110,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 48084
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1736,
+                "correlation_id": 759329,
+                "launch_tid": 281477073862781,
+                "start_ns": 571339679600,
+                "end_ns": 571339683184,
+                "launch_ns": 571339450946,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1737,
+                "correlation_id": 759346,
+                "launch_tid": 281477073862781,
+                "start_ns": 571339685328,
+                "end_ns": 571339687728,
+                "launch_ns": 571339501022,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1738,
+                "correlation_id": 759363,
+                "launch_tid": 281477073862781,
+                "start_ns": 571339694448,
+                "end_ns": 571339695408,
+                "launch_ns": 571339528438,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 9,
+            "measured": true,
+            "host_ms": 60237.930612,
+            "compute": {
+              "kernel_ms": 151.610338,
+              "memory_ms": 0.189404,
+              "gpu_activity_ms": 151.799742,
+              "active_ms": 151.799742
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.823665,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.823665,
+                "active_ms": 15.823665
+              },
+              "backward": {
+                "kernel_ms": 53.36247,
+                "memory_ms": 0.1871,
+                "gpu_activity_ms": 53.54957,
+                "active_ms": 53.54957
+              },
+              "optimizer": {
+                "kernel_ms": 82.424203,
+                "memory_ms": 0.002304,
+                "gpu_activity_ms": 82.426507,
+                "active_ms": 82.426507
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 50473,
+                "correlation_id": 835219,
+                "launch_tid": 281477073862781,
+                "start_ns": 634169775207,
+                "end_ns": 634169776199,
+                "launch_ns": 634168362319,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 50473
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 50766,
+                "correlation_id": 841373,
+                "launch_tid": 281477073862781,
+                "start_ns": 634207141600,
+                "end_ns": 634207143168,
+                "launch_ns": 634207126762,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 50766
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 51059,
+                "correlation_id": 847508,
+                "launch_tid": 281477073862781,
+                "start_ns": 634242168809,
+                "end_ns": 634242170185,
+                "launch_ns": 634242159162,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 51059
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 52015,
+                "correlation_id": 864760,
+                "launch_tid": 281477073862781,
+                "start_ns": 634344059931,
+                "end_ns": 634344061307,
+                "launch_ns": 634344045399,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 52015
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 52971,
+                "correlation_id": 882012,
+                "launch_tid": 281477073862781,
+                "start_ns": 634440250550,
+                "end_ns": 634440251957,
+                "launch_ns": 634440236607,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 52971
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1814,
+                "correlation_id": 835239,
+                "launch_tid": 281477073862781,
+                "start_ns": 634169782727,
+                "end_ns": 634169786663,
+                "launch_ns": 634169587173,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1815,
+                "correlation_id": 835256,
+                "launch_tid": 281477073862781,
+                "start_ns": 634169788807,
+                "end_ns": 634169791207,
+                "launch_ns": 634169625416,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1816,
+                "correlation_id": 835273,
+                "launch_tid": 281477073862781,
+                "start_ns": 634169793575,
+                "end_ns": 634169794567,
+                "launch_ns": 634169648758,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 10,
+            "measured": true,
+            "host_ms": 61621.085153,
+            "compute": {
+              "kernel_ms": 151.698552,
+              "memory_ms": 0.188317,
+              "gpu_activity_ms": 151.886869,
+              "active_ms": 151.886869
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.824688,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.824688,
+                "active_ms": 15.824688
+              },
+              "backward": {
+                "kernel_ms": 53.379885,
+                "memory_ms": 0.186046,
+                "gpu_activity_ms": 53.565931,
+                "active_ms": 53.565931
+              },
+              "optimizer": {
+                "kernel_ms": 82.493979,
+                "memory_ms": 0.002271,
+                "gpu_activity_ms": 82.49625,
+                "active_ms": 82.49625
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 55360,
+                "correlation_id": 911129,
+                "launch_tid": 281477073862781,
+                "start_ns": 694413156883,
+                "end_ns": 694413157939,
+                "launch_ns": 694411728048,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 55360
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 55653,
+                "correlation_id": 917283,
+                "launch_tid": 281477073862781,
+                "start_ns": 694450574959,
+                "end_ns": 694450576463,
+                "launch_ns": 694450558044,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 55653
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 55946,
+                "correlation_id": 923418,
+                "launch_tid": 281477073862781,
+                "start_ns": 694485652091,
+                "end_ns": 694485653531,
+                "launch_ns": 694485642998,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 55946
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 56902,
+                "correlation_id": 940670,
+                "launch_tid": 281477073862781,
+                "start_ns": 694585961344,
+                "end_ns": 694585962752,
+                "launch_ns": 694585942526,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 56902
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 57858,
+                "correlation_id": 957922,
+                "launch_tid": 281477073862781,
+                "start_ns": 694679234359,
+                "end_ns": 694679235735,
+                "launch_ns": 694679220032,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 57858
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1892,
+                "correlation_id": 911149,
+                "launch_tid": 281477073862781,
+                "start_ns": 694413162643,
+                "end_ns": 694413166227,
+                "launch_ns": 694412948807,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1893,
+                "correlation_id": 911166,
+                "launch_tid": 281477073862781,
+                "start_ns": 694413168371,
+                "end_ns": 694413170643,
+                "launch_ns": 694413015574,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1894,
+                "correlation_id": 911183,
+                "launch_tid": 281477073862781,
+                "start_ns": 694413174579,
+                "end_ns": 694413175507,
+                "launch_ns": 694413056095,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 11,
+            "measured": true,
+            "host_ms": 62322.692423,
+            "compute": {
+              "kernel_ms": 151.644009,
+              "memory_ms": 0.188894,
+              "gpu_activity_ms": 151.832903,
+              "active_ms": 151.832903
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.80371,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.80371,
+                "active_ms": 15.80371
+              },
+              "backward": {
+                "kernel_ms": 53.347513,
+                "memory_ms": 0.18659,
+                "gpu_activity_ms": 53.534103,
+                "active_ms": 53.534103
+              },
+              "optimizer": {
+                "kernel_ms": 82.492786,
+                "memory_ms": 0.002304,
+                "gpu_activity_ms": 82.49509,
+                "active_ms": 82.49509
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 60247,
+                "correlation_id": 987039,
+                "launch_tid": 281477073862781,
+                "start_ns": 756039170022,
+                "end_ns": 756039171014,
+                "launch_ns": 756037764617,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 60247
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 60540,
+                "correlation_id": 993193,
+                "launch_tid": 281477073862781,
+                "start_ns": 756077615386,
+                "end_ns": 756077616794,
+                "launch_ns": 756077600762,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 60540
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 60833,
+                "correlation_id": 999328,
+                "launch_tid": 281477073862781,
+                "start_ns": 756114503928,
+                "end_ns": 756114505304,
+                "launch_ns": 756114494700,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 60833
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 61789,
+                "correlation_id": 1016580,
+                "launch_tid": 281477073862781,
+                "start_ns": 756214518302,
+                "end_ns": 756214519838,
+                "launch_ns": 756214504205,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 61789
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 62745,
+                "correlation_id": 1033832,
+                "launch_tid": 281477073862781,
+                "start_ns": 756306484891,
+                "end_ns": 756306486267,
+                "launch_ns": 756306468723,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 62745
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1970,
+                "correlation_id": 987059,
+                "launch_tid": 281477073862781,
+                "start_ns": 756039176646,
+                "end_ns": 756039180582,
+                "launch_ns": 756038965905,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1971,
+                "correlation_id": 987076,
+                "launch_tid": 281477073862781,
+                "start_ns": 756039182726,
+                "end_ns": 756039185126,
+                "launch_ns": 756039001980,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 1972,
+                "correlation_id": 987093,
+                "launch_tid": 281477073862781,
+                "start_ns": 756039187590,
+                "end_ns": 756039188614,
+                "launch_ns": 756039023735,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 12,
+            "measured": true,
+            "host_ms": 63444.140364,
+            "compute": {
+              "kernel_ms": 151.569402,
+              "memory_ms": 0.189919,
+              "gpu_activity_ms": 151.759321,
+              "active_ms": 151.759321
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.80799,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.80799,
+                "active_ms": 15.80799
+              },
+              "backward": {
+                "kernel_ms": 53.293009,
+                "memory_ms": 0.187615,
+                "gpu_activity_ms": 53.480624,
+                "active_ms": 53.480624
+              },
+              "optimizer": {
+                "kernel_ms": 82.468403,
+                "memory_ms": 0.002304,
+                "gpu_activity_ms": 82.470707,
+                "active_ms": 82.470707
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 65134,
+                "correlation_id": 1062949,
+                "launch_tid": 281477073862781,
+                "start_ns": 818365850823,
+                "end_ns": 818365851879,
+                "launch_ns": 818364435084,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 65134
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 65427,
+                "correlation_id": 1069103,
+                "launch_tid": 281477073862781,
+                "start_ns": 818403348096,
+                "end_ns": 818403349536,
+                "launch_ns": 818403333655,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 65427
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 65720,
+                "correlation_id": 1075238,
+                "launch_tid": 281477073862781,
+                "start_ns": 818438336875,
+                "end_ns": 818438338283,
+                "launch_ns": 818438327510,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 65720
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 66676,
+                "correlation_id": 1092490,
+                "launch_tid": 281477073862781,
+                "start_ns": 818534963557,
+                "end_ns": 818534964933,
+                "launch_ns": 818534947844,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 66676
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 67632,
+                "correlation_id": 1109742,
+                "launch_tid": 281477073862781,
+                "start_ns": 818954323561,
+                "end_ns": 818954324937,
+                "launch_ns": 818954305942,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 67632
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2048,
+                "correlation_id": 1062969,
+                "launch_tid": 281477073862781,
+                "start_ns": 818365859783,
+                "end_ns": 818365863335,
+                "launch_ns": 818365650291,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2049,
+                "correlation_id": 1062986,
+                "launch_tid": 281477073862781,
+                "start_ns": 818365865479,
+                "end_ns": 818365867847,
+                "launch_ns": 818365704565,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2050,
+                "correlation_id": 1063003,
+                "launch_tid": 281477073862781,
+                "start_ns": 818365877063,
+                "end_ns": 818365877959,
+                "launch_ns": 818365737099,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 13,
+            "measured": true,
+            "host_ms": 64479.625135,
+            "compute": {
+              "kernel_ms": 151.653493,
+              "memory_ms": 0.1904,
+              "gpu_activity_ms": 151.843893,
+              "active_ms": 151.843893
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.82293,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.82293,
+                "active_ms": 15.82293
+              },
+              "backward": {
+                "kernel_ms": 53.367398,
+                "memory_ms": 0.188096,
+                "gpu_activity_ms": 53.555494,
+                "active_ms": 53.555494
+              },
+              "optimizer": {
+                "kernel_ms": 82.463165,
+                "memory_ms": 0.002304,
+                "gpu_activity_ms": 82.465469,
+                "active_ms": 82.465469
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 70021,
+                "correlation_id": 1138859,
+                "launch_tid": 281477073862781,
+                "start_ns": 881814684698,
+                "end_ns": 881814685690,
+                "launch_ns": 881813387971,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 70021
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 70314,
+                "correlation_id": 1145013,
+                "launch_tid": 281477073862781,
+                "start_ns": 881854125313,
+                "end_ns": 881854126785,
+                "launch_ns": 881854110746,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 70314
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 70607,
+                "correlation_id": 1151148,
+                "launch_tid": 281477073862781,
+                "start_ns": 881891379129,
+                "end_ns": 881891380569,
+                "launch_ns": 881891369390,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 70607
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 71563,
+                "correlation_id": 1168400,
+                "launch_tid": 281477073862781,
+                "start_ns": 881991704976,
+                "end_ns": 881991706384,
+                "launch_ns": 881991689488,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 71563
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 72519,
+                "correlation_id": 1185652,
+                "launch_tid": 281477073862781,
+                "start_ns": 882088967997,
+                "end_ns": 882088969373,
+                "launch_ns": 882088952873,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 72519
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2126,
+                "correlation_id": 1138879,
+                "launch_tid": 281477073862781,
+                "start_ns": 881814689690,
+                "end_ns": 881814693626,
+                "launch_ns": 881814549782,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2127,
+                "correlation_id": 1138896,
+                "launch_tid": 281477073862781,
+                "start_ns": 881814747001,
+                "end_ns": 881814747801,
+                "launch_ns": 881814738006,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2128,
+                "correlation_id": 1138913,
+                "launch_tid": 281477073862781,
+                "start_ns": 881814769593,
+                "end_ns": 881814770329,
+                "launch_ns": 881814762243,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          },
+          {
+            "rank": 0,
+            "ordinal": 14,
+            "measured": true,
+            "host_ms": 59954.31615,
+            "compute": {
+              "kernel_ms": 151.664353,
+              "memory_ms": 0.190208,
+              "gpu_activity_ms": 151.854561,
+              "active_ms": 151.854561
+            },
+            "communication": {
+              "kernel_ms": 0.0,
+              "memory_ms": 0.0,
+              "gpu_activity_ms": 0.0,
+              "active_ms": 0.0
+            },
+            "phases": {
+              "forward": {
+                "kernel_ms": 15.8432,
+                "memory_ms": 0.0,
+                "gpu_activity_ms": 15.8432,
+                "active_ms": 15.8432
+              },
+              "backward": {
+                "kernel_ms": 53.345768,
+                "memory_ms": 0.187936,
+                "gpu_activity_ms": 53.533704,
+                "active_ms": 53.533704
+              },
+              "optimizer": {
+                "kernel_ms": 82.475385,
+                "memory_ms": 0.002272,
+                "gpu_activity_ms": 82.477657,
+                "active_ms": 82.477657
+              }
+            },
+            "unknown_activity_count": 37,
+            "unknown_kernel_count": 5,
+            "unknown_activity_examples": [
+              {
+                "activity": "kernel",
+                "activity_id": 74908,
+                "correlation_id": 1214769,
+                "launch_tid": 281477073862781,
+                "start_ns": 946298342800,
+                "end_ns": 946298343920,
+                "launch_ns": 946296968893,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 74908
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 75201,
+                "correlation_id": 1220923,
+                "launch_tid": 281477073862781,
+                "start_ns": 946338220789,
+                "end_ns": 946338222197,
+                "launch_ns": 946338205929,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 75201
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 75494,
+                "correlation_id": 1227058,
+                "launch_tid": 281477073862781,
+                "start_ns": 946373482172,
+                "end_ns": 946373483580,
+                "launch_ns": 946373472975,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 75494
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 76450,
+                "correlation_id": 1244310,
+                "launch_tid": 281477073862781,
+                "start_ns": 946470257615,
+                "end_ns": 946470259023,
+                "launch_ns": 946470241481,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 76450
+              },
+              {
+                "activity": "kernel",
+                "activity_id": 77406,
+                "correlation_id": 1261562,
+                "launch_tid": 281477073862781,
+                "start_ns": 946562735745,
+                "end_ns": 946562737153,
+                "launch_ns": 946562721526,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false,
+                "kernel_id": 77406
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2204,
+                "correlation_id": 1214789,
+                "launch_tid": 281477073862781,
+                "start_ns": 946298350960,
+                "end_ns": 946298354543,
+                "launch_ns": 946298268148,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2205,
+                "correlation_id": 1214806,
+                "launch_tid": 281477073862781,
+                "start_ns": 946298356783,
+                "end_ns": 946298359183,
+                "launch_ns": 946298307129,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              },
+              {
+                "activity": "memcpy",
+                "activity_id": 2206,
+                "correlation_id": 1214823,
+                "launch_tid": 281477073862781,
+                "start_ns": 946298368783,
+                "end_ns": 946298369807,
+                "launch_ns": 946298326676,
+                "stream": 7,
+                "op": null,
+                "kind": null,
+                "cmd_uid": null,
+                "outlives_cmd": false
+              }
+            ],
+            "unclassified_compute_count": 0,
+            "unclassified_compute_examples": [],
+            "qualified": false
+          }
+        ],
+        "compute_active_median_ms": 151.8163225,
+        "phase_active_medians_ms": {
+          "forward": 15.822323,
+          "backward": 53.5339035,
+          "optimizer": 82.474182
+        }
+      }
+    ],
+    "orphan_correlation_count": 0,
+    "scope": "Native launch attribution only; unknown work prevents compute acceptance."
+  },
+  "replay_activity_count": 530,
+  "unknown_activity_count": 370
+}

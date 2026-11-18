@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Checked completed timing fit/release and retained actual attribution/communication admission failures before formal repetition. |
 | 2026-11-19 | Checked observer/timing CPU milestones and two GPU reservations; corrected stale no-GPU snapshot. |
 | 2026-11-19 | Updated after all20 smaller target state ranks, native off/on controls and observer consolidation; historical checkpoints remain in Git/progress. |
 | 2026-11-18 | Updated after Dense state and TP input verification. |
@@ -26,19 +27,19 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 2026-11-19 01:02至01:25 HKT｜**当前前沿：** P3/P4/P5b完整计算归因与正式匹配计时。
+**检测窗口：** 2026-11-19 01:30至01:46 HKT｜**当前前沿：** P3/P4/P5b完整计算归因与正式匹配计时。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | ed7582e计时入口与CPU证明只服务下一项GPU匹配计时，未扩展为通用框架。 |
 | D2 细节反复重试 | CLEAR | 5274c63先CPU复现缺失调用范围，8场景/23既有回归通过后仅提交一次修正采集。 |
 | D3 支线问题修补 | CLEAR | observer范围缺口直接阻止完整计算验收，由P4/P5b负责。 |
-| D4 可并行任务停滞 | CLEAR | 四卡native排队时完成独立timing CPU入口并提交隔离节点单卡fit，两项合计5/8卡。 |
+| D4 可并行任务停滞 | CLEAR | 四卡native排队时单卡fit已验证并释放；同卡off/on独立对照已运行，通信CPU接入可在现有port推进。两项预约5/8卡。 |
 | D5 超范围镀金 | CLEAR | 未增加模型族、版本、数据格式、资源或验收目标。 |
-| D6 分析空转 | CLEAR | 新交付5274c63/ed7582e均有可复验CPU结果，两个实际GPU验证已提交；单卡已完成4个迭代，CPU reader正在观察。48条正式命令已准备，停在fit门槛。 |
+| D6 分析空转 | CLEAR | 新交付5274c63/ed7582e均有可复验CPU结果，两个实际GPU验证已提交；单卡fit已完成15步、canonical及release；370个未知活动和100CMD/0subop为实际缺口。48条正式命令停在完整归因和通信准入门槛。 |
 | D7 路线违背 | CLEAR | 准备先于GPU、8H800总上限、B先A后均保持。 |
 
-**文档检查：** S5：plan/progress/checkpoint仍称无GPU分配且timing入口待实现，已按两项新提交和CPU结果更正。S1/S2/S3/S4/S6未发现新缺陷。
+**文档检查：** S5：plan/progress/report仍称fit在运行且GPU未验证，已按完整canonical/release与新off/on实况更正。S1：准备矩阵未显式要求P5b实际通信元数据/CPU simulator准入，已补齐；S2/S3/S4/S6未发现新缺陷。
 **归因：** 无执行偏离；恢复入口中过期状态已纠正。
 
 ## 3. 纠正建议
@@ -46,18 +47,18 @@
 **分支：** B：状态文档存在缺陷，已先更新再继续。
 
 **文档更新（先执行）：**
-1. plan/progress当前入口：保留20rank状态与native-on测量；更新四卡native/单卡fake fit、owner和5/8总预约（可直接执行，已执行）。
-2. timing/call-scope报告：记录CPU实际行为、命令与GPU验证边界（可直接执行，已执行）。
+1. plan/progress当前入口：保留20rank状态与native-on测量；更新四卡native/单卡off/on控制、owner和5/8总预约（可直接执行，已执行）。
+2. timing/call-scope报告及矩阵：记录CPU/GPU边界，补齐实际通信元数据与simulator准入前置条件（可直接执行，已执行）。
 
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 并行P4/P5b：消费单卡timing fit15步/100CMD/60接收/strict reductions；保持四卡native owner，完成后CPU分析未知活动。各自核验canonical/终态/source release。
-2. P3/P4/P6B：复用20rank状态结果和已准备输入，完成匹配fake/native总计算与F/B/optimizer<=5%、simulator整步<=10%、overlap和全规格fake。
+1. 并行P4/P5b：单卡fit已消费15步/100CMD/60接收/106strict collectives且released；继续消费同卡无Nsight off/on30步/CPU canonical。保持四卡native owner，完成后CPU分析未知活动。各自核验终态/source release。
+2. P5b/P3/P4/P6B：复用20rank状态和准备输入；先通过实际PP/DP通信记录及CPU simulator准入，再推进正式5%/10%、overlap和全规格fake。
 3. B通过后推进A资源与全规格精度，最后P7完成skill/English archive/最终分支汇总。
 
 ## 4. 最值得关注的 3 点
 
 1. 20个小规格逻辑rank的300严格状态步全部通过；后续不重复收集已验收的状态数据。
 2. Native-on/off整步中位数372.185424/367.852308ms，扰动1.177950%；首个on重复变慢原因未验证，Nsight另有29.113896%扰动。
-3. 原profile仍有22,080未知活动；两项CPU修正已提交，GPU新job验证待消费。总预约5/8卡，正式timing未通过。
+3. 历史native profile有22,080未知活动；新fake profile有370未知活动及明显event/activity差异。off/on对照运行中，P5b通信元数据/CPU simulator仍缺。总预约5/8卡，正式timing未通过。

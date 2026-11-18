@@ -1554,6 +1554,7 @@
   },
   "submission_prerequisites": [
     "First one-H800 timing fit completes15 steps with strict reductions, canonical artifact and terminal/source release.",
+    "Complete P5b capture/communication integration on the existing CMD schema: actual PP trace operations and DP/MP tensor shape, dtype and logical group metadata, with a verified CPU simulator admission. Current CoarseCapture provides coarse compute and observer-only communication phases; the 48-command matrix must not run from this draft alone.",
     "Use existing provenance analyzer on both native and fake captures; unknown CUDA work prevents accuracy acceptance.",
     "Keep aggregate task reservations <=8 H800 and isolate simultaneous timing captures on distinct nodes; native uses0246.",
     "Preserve actual native training configuration and NaN checks; do not treat replay-inclusive fake wall time as simulated/model time."
