@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_20261118v/qualification.json",
+  "bytes": 30694776,
+  "sha256": "89ed2ab960cba4f0179300a85979c458e242f8be352cccf06c52a9bb109f5be9",
+  "native_business_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+  "counts": {
+    "rank_steps": 120,
+    "pipeline": 960,
+    "reductions": 3993,
+    "moe": 120,
+    "init": 8,
+    "parallel": 107640
+  }
+}

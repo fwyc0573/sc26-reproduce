@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-18T15:36:38.337089+00:00",
+  "jobs": [
+    {
+      "name": "exp-1118-232931-538037",
+      "uid": "e61daf4a-bad8-4c4f-a740-048fee354a74",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "worker_exit_codes": [
+        0
+      ],
+      "source_count": 4,
+      "image_verified": true,
+      "mount_verified": true
+    },
+    {
+      "name": "exp-1118-233159-937026",
+      "uid": "f3aa21f8-2569-4bb6-8091-ddbdb759201e",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "worker_exit_codes": [
+        0
+      ],
+      "source_count": 8,
+      "image_verified": true,
+      "mount_verified": true
+    },
+    {
+      "name": "exp-1118-203120-688866",
+      "uid": "8beb20ff-d8b0-41e6-8979-d2430a31eff9",
+      "phase": "Stopped",
+      "owner_exit_code": 0,
+      "worker_exit_codes": [],
+      "source_count": 1823,
+      "image_verified": true,
+      "mount_verified": true
+    }
+  ]
+}

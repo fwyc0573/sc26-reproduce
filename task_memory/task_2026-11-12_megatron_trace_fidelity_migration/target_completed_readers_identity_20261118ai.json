@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-18T15:27:04.776546+00:00",
+  "jobs": [
+    {
+      "name": "exp-1118-202320-936749",
+      "phase": "Succeeded",
+      "sources": 1676,
+      "worker_exit_code": 0,
+      "restarts": 0,
+      "gpu": 0,
+      "uid": "e4cfb526-6784-4600-a4f6-63ac6391241b"
+    },
+    {
+      "name": "exp-1118-205140-642679",
+      "phase": "Succeeded",
+      "sources": 1827,
+      "worker_exit_code": 0,
+      "restarts": 0,
+      "gpu": 4,
+      "uid": "5175f316-cb92-4ed0-a5a7-61467ad5ad17"
+    },
+    {
+      "name": "exp-1118-202407-864636",
+      "phase": "Succeeded",
+      "sources": 1663,
+      "worker_exit_code": 0,
+      "restarts": 0,
+      "gpu": 1,
+      "uid": "efec03b6-ac8e-4551-b9a5-524935bddc59"
+    },
+    {
+      "name": "exp-1118-202414-603712",
+      "phase": "Succeeded",
+      "sources": 1663,
+      "worker_exit_code": 0,
+      "restarts": 0,
+      "gpu": 1,
+      "uid": "36886ff1-6e22-4472-a58c-cde3bf1cff94"
+    },
+    {
+      "name": "exp-1118-202420-654718",
+      "phase": "Succeeded",
+      "sources": 1663,
+      "worker_exit_code": 0,
+      "restarts": 0,
+      "gpu": 1,
+      "uid": "3f33a6da-884e-444b-9e7d-624e412f726a"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Closed Dense all-rank state and new TP CPU inputs; advanced TP strict GPU and independent Dense attribution. |
 | 2026-11-18 | Qualified the target Dense trace-off reference and prepared its same-node NVTX comparison. |
 | 2026-11-18 | Started the target Dense timing reference and isolated the NVTX step-range prerequisite. |
 | 2026-11-18 | Completed TP native recapture and started exact CPU qualification and the three remaining Dense rank runs. |
@@ -97,17 +98,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Reduction Diagnosis — 2026-11-18
+## Current Reduction Diagnosis — 2026-11-18 23:35 HKT
 
-Target Qwen strict-fake remains in P5b. Expert full original-input CPU qualification exp-1118-002525-198631 passed 120 rank-steps, 40,320 parallel boundaries, 1,776 unique reductions, 960 pipeline receives and 120 MoE snapshots. Independent CPU reader exp-1118-193401-810872 verified the canonical report SHA-256, matching local bytes and native business identity. TP rank0 and rank2 passed 15 exact strict-fake training steps each. Ranks1/3 skipped training and failed pipeline completeness. Ranks5/7 skipped training and failed standalone validation with NaN. Ranks4/6 reached the first training forward and refused a mismatched vocab-parallel MAX input; their first batches and recorded MoE forwards were exact. All seven remaining TP GPU readers and the successful expert qualification were released after live creator/image/mount and source verification. See [reader release](target_qwen_readers_release_20261118m.json).
+Target Dense strict state passes all4 ranks /60 rank-steps, retaining previously accepted rank0. Target Qwen Expert passes all8 ranks /120 rank-steps. Fresh TP native recapture and complete CPU operand qualification pass120 rank-steps and107,640 parallel boundaries, independently bound to the canonical cloud bytes. The eight TP strict GPU jobs newcapture20261118aj are submitted under owner79833 with aggregate reservations at the approved8-H800 ceiling. Read [current state](progress.md#current-state) for exact identities. Formal target timing remains open.
 
-A CPU Gloo2 test confirmed that eight calls through the target linear layer's cached gather and reduce-scatter aliases bypassed the original recorder. The fixed strict-fake entry builds the same deterministic mock batches on isolated TP ranks and selects only the 15 audited training steps. Zero-GPU test exp-1118-193759-047786 passed all 1,920 batch comparisons against the native rank audits. Expert strict fake passed all 120 rank-steps on eight H800 jobs, with independent canonical verification and source release. The fixed target linear forward/backward and all 40 Gloo replay boundaries passed CPU verification. TP-only native recapture exp-1118-195813-256423 completed all 120 rank-steps and 107,640 parallel boundaries. The eight H800s were released after successful worker and owner exit and 1,669 source checks. Zero-GPU exp-1118-202320-936749 qualifies the new original inputs. Start strict state across all eight TP ranks after that check and the Dense GPU release. Timing acceptance remains open.
+Dense trace-off and NVTX controls both completed three repetitions on node0246; canonical verification covers180 rank-steps per mode. Whole-step medians are367.852308 and474.948447ms, showing29.113896% Nsight perturbation. CPU launch attribution exp-1118-232931-454202 completed but refuses qualification because178/190 CUDA activities per measured rank-step remain unknown. Read-only SQLite diagnosis exp-1118-233825-810030 runs in parallel with TP strict replay. Retain the captured source manifest until all TP consumers release, then consolidate isolated port commit4807282. Malformed placement request exp-1118-203120-688866 is Stopped with no worker.
 
-Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
-
-The exact full-dimension AE commands pass target argument and runtime-service validation for all 8 GPT-175B and 32 Qwen full representative ranks. GPU construction, full training steps, communication metadata, simulator and overlap remain to be verified. Dense rank 1–3 strict replays were submitted on three H800s after TP-native release and now advance independently of CPU TP qualification.
-
-Target Dense native trace-off reference exp-1118-203853-649461 passed on four H800s on node 0246 and released its resources. Independent CPU verification covers all 30 measured distributed steps. Port commit `4807282` supplies the complete-step range required by the existing analyzer. Collect three native NVTX-only windows on the same node, verify actual GPU activity attribution, then compare the matched fake and simulated times. See [timing verification](test_report_2026-11-18_target_dense_native_off.md).
+Full-size target argument/runtime admission remains PASS for8 GPT-175B and32 Qwen representatives. Full-size GPU steps, capture/communication/simulation/overlap and formal5%/10% accuracy remain pending. A is after B and needs a separately established resource scope. Dependencies: TP strict -> canonical/terminal/source release -> port consolidation; Dense CPU attribution proceeds in parallel -> matched target timing. No scope or acceptance threshold changes.
 
 ## Previous Resume Checkpoint — 2026-11-17
 
@@ -129,7 +126,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | in-progress | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | completed | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
-| P5b: Migrate integration | in-progress | Target Dense rank 0 strict state passes and rank 1–3 replays are active. Target Qwen Expert strict state passes all 120 rank-steps. TP native recapture passed and its new operands are qualifying on CPU. TP all-rank strict state and formal migrated timing remain open. |
+| P5b: Migrate integration | in-progress | Target Dense all4 ranks /60 state-steps and Qwen Expert all8 ranks /120 state-steps pass. Fresh TP native and all107,640 CPU inputs pass; TP8-rank strict GPU is active. Formal migrated timing remains open. |
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |

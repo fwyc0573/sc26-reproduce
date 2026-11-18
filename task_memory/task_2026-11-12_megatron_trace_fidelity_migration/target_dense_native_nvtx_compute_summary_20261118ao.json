@@ -1,0 +1,188 @@
+{
+  "execution_completed": true,
+  "qualified_compute": false,
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_nvtx_compute_20261118ah.json",
+  "repetitions": [
+    {
+      "repetition": 0,
+      "complete_steps": true,
+      "qualified_compute": false,
+      "orphan_correlation_count": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "measured_samples": 10,
+          "compute_active_median_ms": 196.2337825,
+          "phase_active_medians_ms": {
+            "forward": 15.9663145,
+            "backward": 99.9687045,
+            "optimizer": 80.30707749999999
+          },
+          "unknown_activity_count": 1780,
+          "unknown_kernel_count": 1460,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 1,
+          "measured_samples": 10,
+          "compute_active_median_ms": 194.59381100000002,
+          "phase_active_medians_ms": {
+            "forward": 15.9422005,
+            "backward": 98.288876,
+            "optimizer": 80.3668365
+          },
+          "unknown_activity_count": 1780,
+          "unknown_kernel_count": 1460,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 2,
+          "measured_samples": 10,
+          "compute_active_median_ms": 232.67604599999999,
+          "phase_active_medians_ms": {
+            "forward": 17.562888,
+            "backward": 134.8134385,
+            "optimizer": 80.42745199999999
+          },
+          "unknown_activity_count": 1900,
+          "unknown_kernel_count": 1580,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 3,
+          "measured_samples": 10,
+          "compute_active_median_ms": 231.736293,
+          "phase_active_medians_ms": {
+            "forward": 17.401480499999998,
+            "backward": 134.07539200000002,
+            "optimizer": 80.2531485
+          },
+          "unknown_activity_count": 1900,
+          "unknown_kernel_count": 1580,
+          "unclassified_compute_count": 0
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "complete_steps": true,
+      "qualified_compute": false,
+      "orphan_correlation_count": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "measured_samples": 10,
+          "compute_active_median_ms": 195.67150800000002,
+          "phase_active_medians_ms": {
+            "forward": 15.9745785,
+            "backward": 99.3558135,
+            "optimizer": 80.36691200000001
+          },
+          "unknown_activity_count": 1780,
+          "unknown_kernel_count": 1460,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 1,
+          "measured_samples": 10,
+          "compute_active_median_ms": 195.885213,
+          "phase_active_medians_ms": {
+            "forward": 15.946093999999999,
+            "backward": 99.65411,
+            "optimizer": 80.3193835
+          },
+          "unknown_activity_count": 1780,
+          "unknown_kernel_count": 1460,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 2,
+          "measured_samples": 10,
+          "compute_active_median_ms": 233.00053400000002,
+          "phase_active_medians_ms": {
+            "forward": 17.5545785,
+            "backward": 135.119435,
+            "optimizer": 80.408322
+          },
+          "unknown_activity_count": 1900,
+          "unknown_kernel_count": 1580,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 3,
+          "measured_samples": 10,
+          "compute_active_median_ms": 233.16442849999999,
+          "phase_active_medians_ms": {
+            "forward": 17.4020285,
+            "backward": 135.4618855,
+            "optimizer": 80.318848
+          },
+          "unknown_activity_count": 1900,
+          "unknown_kernel_count": 1580,
+          "unclassified_compute_count": 0
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "complete_steps": true,
+      "qualified_compute": false,
+      "orphan_correlation_count": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "measured_samples": 10,
+          "compute_active_median_ms": 208.98981650000002,
+          "phase_active_medians_ms": {
+            "forward": 15.977194,
+            "backward": 112.6542845,
+            "optimizer": 80.364153
+          },
+          "unknown_activity_count": 1780,
+          "unknown_kernel_count": 1460,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 1,
+          "measured_samples": 10,
+          "compute_active_median_ms": 194.559683,
+          "phase_active_medians_ms": {
+            "forward": 15.9502755,
+            "backward": 98.35056399999999,
+            "optimizer": 80.2812075
+          },
+          "unknown_activity_count": 1780,
+          "unknown_kernel_count": 1460,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 2,
+          "measured_samples": 10,
+          "compute_active_median_ms": 244.79071950000002,
+          "phase_active_medians_ms": {
+            "forward": 17.5486195,
+            "backward": 146.934605,
+            "optimizer": 80.30481
+          },
+          "unknown_activity_count": 1900,
+          "unknown_kernel_count": 1580,
+          "unclassified_compute_count": 0
+        },
+        {
+          "rank": 3,
+          "measured_samples": 10,
+          "compute_active_median_ms": 231.52340850000002,
+          "phase_active_medians_ms": {
+            "forward": 17.404131999999997,
+            "backward": 133.63953049999998,
+            "optimizer": 80.40658099999999
+          },
+          "unknown_activity_count": 1900,
+          "unknown_kernel_count": 1580,
+          "unclassified_compute_count": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Complete native Nsight attribution diagnostic. Known active medians exclude unknown work and do not qualify total compute."
+}
