@@ -48,7 +48,11 @@ def main():
 
     def native_p2p(communicator, **kwargs):
         require_phase("_communicate", "comm")
-        return kwargs["tensor_send_next"]
+        transport_calls.append(dict(kwargs))
+        receive_prev = torch.full(kwargs["tensor_shape"], 3.0) if kwargs["recv_prev"] else None
+        receive_next = torch.full(kwargs["tensor_shape"], 5.0) if kwargs["recv_next"] else None
+        transport_results.append((receive_prev, receive_next, work_handle))
+        return transport_results[-1]
 
     class Clock:
         tick = 0
@@ -112,7 +116,30 @@ def main():
                 tensor = torch.tensor(1)
                 assert torch.distributed.all_reduce(tensor, group=None) is tensor
                 assert torch.distributed.broadcast(tensor, src=0, group=None) is tensor
-                assert P2PCommunicator._communicate(None, tensor_send_next=tensor) is tensor
+                communicator = object.__new__(P2PCommunicator)
+                communicator.config = config
+                config.pipeline_dtype = torch.float32
+                shape = (1, 4)
+                sent = torch.ones(shape)
+                calls_before = len(transport_calls)
+                assert communicator.recv_forward(shape, is_first_stage=True) is None
+                assert communicator.recv_backward(shape, is_last_stage=True) is None
+                communicator.send_forward(sent, is_last_stage=True)
+                communicator.send_backward(sent, is_first_stage=True)
+                assert len(transport_calls) == calls_before
+                received = communicator.recv_forward(shape, is_first_stage=False)
+                assert received is transport_results[-1][0] and torch.equal(received, torch.full(shape, 3.0))
+                gradient = communicator.recv_backward(shape, is_last_stage=False)
+                assert gradient is transport_results[-1][1] and torch.equal(gradient, torch.full(shape, 5.0))
+                communicator.send_forward(sent, is_last_stage=False)
+                communicator.send_backward(sent, is_first_stage=False)
+                gradient = communicator.send_forward_recv_backward(sent, shape, is_last_stage=False)
+                assert gradient is transport_results[-1][1]
+                received = communicator.send_backward_recv_forward(sent, shape, is_first_stage=False)
+                assert received is transport_results[-1][0]
+                assert len(transport_calls) - calls_before == 6
+                assert all(row['tensor_send_next'] is sent or row['tensor_send_prev'] is sent
+                           for row in transport_calls[2:])
                 for microbatch in range(4):
                     store = []
                     output, tokens = schedules.forward_step(forward_step_func, None, model[0], 4,
@@ -126,6 +153,9 @@ def main():
             labels = []
             active_labels = []
             engine_context = []
+            transport_calls = []
+            transport_results = []
+            work_handle = object()
 
             @contextmanager
             def engine_nvtx():
@@ -177,18 +207,38 @@ def main():
                 assert names.count("forward_step") == names.count("backward_step") == 4
                 assert names.count("loss_func") == (4 if stage == 1 else 0)
                 assert names.count("dp_allreduce") == names.count("optimizer_step") == 1
-                assert len(meter.traces[rank]) == len(names)
+                assert len(meter.traces[rank]) == len(names) + 8
+                pipeline_lines = [line for line in meter.traces[rank] if 'group_kind=pp' in line]
+                expected = ['recv_forward', 'recv_backward', 'send_forward', 'send_backward',
+                            'send_forward', 'recv_backward', 'send_backward', 'recv_forward']
+                assert [line.split(':', 2)[2].split('(', 1)[0] for line in pipeline_lines] == expected
+                assert all('input__shape=[1, 4]' in line and 'input__dtype=torch.float32' in line
+                           and 'duration=0.0' in line for line in pipeline_lines)
+                assert cmd.CMD.get_current_cmd() is None
+                with patch.object(torch.cuda, "Event", Clock), \
+                        patch.object(torch.cuda, "synchronize", lambda: None), \
+                        patch.object(torch.cuda.nvtx, "range_push", push), \
+                        patch.object(torch.cuda.nvtx, "range_pop", active_labels.pop):
+                    meter.current = sample
+                    outer = meter.command('forward_step')
+                    cmd.CMD.set_current_cmd(outer)
+                    with meter.operation('loss_func'):
+                        pass
+                    assert cmd.CMD.get_current_cmd() is outer
+                    cmd.CMD.set_current_cmd(None)
+                    meter.current = None
             else:
                 assert not names and not meter.traces
             cases.append({"timing_mode": mode, "rank": rank, "stage": stage,
                 "forward": sample["forward_count"], "backward": sample["backward_count"],
                 "optimizer": sample["optimizer_count"], "trace_operations": len(names),
-                "nvtx_ranges": len(labels)})
+                "nvtx_ranges": len(labels), "native_p2p_calls": len(transport_calls),
+                "pipeline_records": 8 if mode in ('on', 'on_nvtx') else 0})
     assert training.train_step is original["step"] and schedules.forward_step is original["forward"]
     assert schedules.backward_step is original["backward"] and schedules.forward_step_calc_loss is original["loss"]
     report = {"execution_completed": True, "passed": True, "cases": cases,
         "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. "
-                 "CUDA events and NVTX calls are mocked. GPU timing, communication and distributed schedules are unqualified."}
+                 "Actual target P2P public methods preserve no-op behavior, tensor identity and combined send/receive order over a CPU transport fixture. CUDA events/NVTX are mocked; GPU timing, real transport and complete distributed schedules remain unqualified."}
     with options.output.open("x") as stream:
         json.dump(report, stream, indent=2)
     print("TARGET_CAPTURE_CPU_PASS", len(cases), flush=True)

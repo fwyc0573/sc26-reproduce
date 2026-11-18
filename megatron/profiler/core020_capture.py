@@ -34,7 +34,8 @@ class CoarseCapture:
         self.samples = []
         self.traces = {}
         self.batch_ids = dict.fromkeys(
-            ("forward_step", "backward_step", "loss_func", "dp_allreduce", "optimizer_step"), -1)
+            ("forward_step", "backward_step", "loss_func", "dp_allreduce", "optimizer_step",
+             "send_forward", "recv_forward", "send_backward", "recv_backward"), -1)
         self.current = None
         self.state = None
         self.cmd_args = SimpleNamespace(
@@ -44,13 +45,13 @@ class CoarseCapture:
             trace_kernel_boundary_sync_mode="none", trace_subop_sync_mode="event",
             trace_cmd_sync_mode="global")
 
-    def command(self, name, state=None):
+    def command(self, name, state=None, **metadata):
         return self.cmd_type(
             rank_id=self.rank, mg_state=self.state if state is None else state,
             name_cmd=name, stage_operations_trace_dict=self.traces,
             micro_batch_ids_dict=self.batch_ids, stage_id=self.stage,
             simu_start=True, trace_start=self.warmup_steps + 1,
-            current_iter=self.current["ordinal"], args=self.cmd_args)
+            current_iter=self.current["ordinal"], args=self.cmd_args, **metadata)
 
     @contextmanager
     def operation(self, name, state=None):
@@ -58,9 +59,13 @@ class CoarseCapture:
             yield
             return
         cmd = self.command(name, state)
+        previous = self.cmd_type.get_current_cmd()
         self.cmd_type.set_current_cmd(cmd)
-        with cmd, cmd.phase_range("compute"):
-            yield cmd
+        try:
+            with cmd, cmd.phase_range("compute"):
+                yield cmd
+        finally:
+            self.cmd_type.set_current_cmd(previous)
         if cmd._is_timing_enabled():
             if cmd.duration is None or not math.isfinite(cmd.duration) or cmd.duration < 0:
                 raise ValueError(f"Missing or invalid native CMD duration for {name}")
@@ -81,6 +86,48 @@ class CoarseCapture:
             with self.command(name).phase_range(phase):
                 return function(*args, **kwargs)
         return observe
+
+    def pipeline(self, function):
+        """Retain actual native PP messages in the existing zero-cost fake schedule.
+
+        One native call can send and receive together. Record both messages in
+        their native schedule order without calling transport a second time or
+        changing its tensors, work handles, or synchronization.
+        """
+        @wraps(function)
+        def communicate(communicator, **kwargs):
+            if self.current is None:
+                return function(communicator, **kwargs)
+            state = self.state
+            if state is None:
+                state = "warmup" if self.warmup_microbatches else "steady"
+            if kwargs["recv_prev"]:
+                state = ("warmup" if self.current["forward_count"] < self.warmup_microbatches
+                         else "steady")
+            if (kwargs["recv_next"] and self.warmup_microbatches
+                    and self.current["forward_count"] == self.microbatches
+                    and self.current["backward_count"] >= self.microbatches - self.warmup_microbatches):
+                state = "cooldown"
+            messages = []
+            for name, tensor_key, receive_key in (
+                    ("send_forward", "tensor_send_next", None),
+                    ("recv_backward", None, "recv_next"),
+                    ("send_backward", "tensor_send_prev", None),
+                    ("recv_forward", None, "recv_prev")):
+                tensor = kwargs[tensor_key] if tensor_key else None
+                if tensor is None and not (receive_key and kwargs[receive_key]):
+                    continue
+                shape = tensor.shape if tensor is not None else kwargs["tensor_shape"]
+                dtype = tensor.dtype if tensor is not None else communicator.config.pipeline_dtype
+                messages.append(self.command(name, state, group_kind="pp",
+                    input__shape=shape, input__dtype=dtype))
+            timestamp = time.perf_counter() * 1000
+            with self.command("_communicate", state).phase_range("comm"):
+                result = function(communicator, **kwargs)
+            for message in messages:
+                message.no_trace_update(0.0, timestamp)
+            return result
+        return communicate
 
     @contextmanager
     def installed(self):
@@ -161,8 +208,9 @@ class CoarseCapture:
                         for name in ("all_reduce", "broadcast"):
                             stack.enter_context(patch.object(torch.distributed, name,
                                 self.observed(getattr(torch.distributed, name), name, "comm")))
+                    if self.cmd_args.do_trace or self.cmd_args.trace_kernel_ground_truth_phase:
                         stack.enter_context(patch.object(P2PCommunicator, "_communicate",
-                            self.observed(P2PCommunicator._communicate, "_communicate", "comm")))
+                            self.pipeline(P2PCommunicator._communicate)))
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))

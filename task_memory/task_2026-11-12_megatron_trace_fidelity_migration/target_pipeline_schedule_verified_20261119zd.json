@@ -1,0 +1,173 @@
+{
+  "checked_at": "2026-11-18T18:02:32.346102+00:00",
+  "passed": true,
+  "pipeline_parser_admitted": true,
+  "complete_simulator_admitted": false,
+  "remaining_gate": "Actual DP/MP collective metadata and complete simulator admission remain required.",
+  "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_pipeline_schedule_20261119zb/business.json",
+  "business_sha256": "5de8ee34cc4596d6a7409215203ab512f322486ded9136637b789ca0c953dbb0",
+  "native_schedule": {
+    "execution_completed": true,
+    "passed": true,
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "torch": "2.11.0+cu130",
+    "scope": "Actual target noninterleaved 1F1B forward/backward schedule and public P2P methods on CPU. Transport, groups and CUDA allocations are fixtures. No distributed numerical, timing or simulator accuracy acceptance.",
+    "cases": [
+      {
+        "rank": 0,
+        "stage": 0,
+        "native_transport_calls": 5,
+        "forward": 4,
+        "backward": 4,
+        "optimizer": 1,
+        "pipeline_records": 8,
+        "pipeline_names": [
+          "send_forward",
+          "send_forward",
+          "recv_backward",
+          "send_forward",
+          "recv_backward",
+          "send_forward",
+          "recv_backward",
+          "recv_backward"
+        ],
+        "pipeline_states": [
+          "warmup",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "cooldown"
+        ],
+        "trace_records": 18
+      },
+      {
+        "rank": 1,
+        "stage": 0,
+        "native_transport_calls": 5,
+        "forward": 4,
+        "backward": 4,
+        "optimizer": 1,
+        "pipeline_records": 8,
+        "pipeline_names": [
+          "send_forward",
+          "send_forward",
+          "recv_backward",
+          "send_forward",
+          "recv_backward",
+          "send_forward",
+          "recv_backward",
+          "recv_backward"
+        ],
+        "pipeline_states": [
+          "warmup",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "cooldown"
+        ],
+        "trace_records": 18
+      },
+      {
+        "rank": 2,
+        "stage": 1,
+        "native_transport_calls": 5,
+        "forward": 4,
+        "backward": 4,
+        "optimizer": 1,
+        "pipeline_records": 8,
+        "pipeline_names": [
+          "recv_forward",
+          "send_backward",
+          "recv_forward",
+          "send_backward",
+          "recv_forward",
+          "send_backward",
+          "recv_forward",
+          "send_backward"
+        ],
+        "pipeline_states": [
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady"
+        ],
+        "trace_records": 22
+      },
+      {
+        "rank": 3,
+        "stage": 1,
+        "native_transport_calls": 5,
+        "forward": 4,
+        "backward": 4,
+        "optimizer": 1,
+        "pipeline_records": 8,
+        "pipeline_names": [
+          "recv_forward",
+          "send_backward",
+          "recv_forward",
+          "send_backward",
+          "recv_forward",
+          "send_backward",
+          "recv_forward",
+          "send_backward"
+        ],
+        "pipeline_states": [
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady",
+          "steady"
+        ],
+        "trace_records": 22
+      }
+    ]
+  },
+  "parsed_records": [
+    {
+      "rank": 0,
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_pipeline_schedule_20261119zb/rank0.txt",
+      "trace_sha256": "b93ada858ed027728559235065b5fe22d6bd9d58fa8c9fddf3832c4a72d935c3",
+      "record_count": 18,
+      "pipeline_metadata_records": 8,
+      "finalization_missing_tensor_metadata": true
+    },
+    {
+      "rank": 1,
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_pipeline_schedule_20261119zb/rank1.txt",
+      "trace_sha256": "dfd2ee43b01374aeb29fbee9ff40d58dfd2996ad568c72731d6a9d8c05f97ee3",
+      "record_count": 18,
+      "pipeline_metadata_records": 8,
+      "finalization_missing_tensor_metadata": true
+    },
+    {
+      "rank": 2,
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_pipeline_schedule_20261119zb/rank2.txt",
+      "trace_sha256": "115f7a6f780b1bd2ac2154eef5aa80980c82c1b66426cbe63c15898c5dc20ac8",
+      "record_count": 22,
+      "pipeline_metadata_records": 8,
+      "finalization_missing_tensor_metadata": true
+    },
+    {
+      "rank": 3,
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_pipeline_schedule_20261119zb/rank3.txt",
+      "trace_sha256": "5d61f6f6258e289816944420c4726e5fa1670636c98e6d203e3e67d4ab09573e",
+      "record_count": 22,
+      "pipeline_metadata_records": 8,
+      "finalization_missing_tensor_metadata": true
+    }
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]"
+}

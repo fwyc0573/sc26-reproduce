@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Integrated verified PP metadata after native source release; retained both branches' control and acceptance evidence. |
 | 2026-11-19 | Same-GPU off/on independently verified/released; port PP2/PP8 metadata committed, DP/MP remains. |
 | 2026-11-19 | Recorded completed timing fit, incomplete attribution/communication and live same-GPU diagnostic controls. |
 | 2026-11-19 | Recorded CPU timing replay and concurrent corrected-native/fake-fit GPU reservations. |
@@ -103,7 +104,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration and Controls — 2026-11-19 02:23 HKT
+## Current Integration — 2026-11-19 14:08 HKT
+
+The active branch retains the completed 20 logical ranks / 300 strict-state steps (Dense4/60, Qwen expert8/120, TP8/120). PP source commit `7d52b78` is being integrated after the native reader independently released all 1,826 source hashes in [native release](target_dense_native_nvtx_release_20261119zzam.json). PP2/PP8 actual CPU schedules and the existing parser pass 12 cases / 256 messages; see [PP verification](test_report_2026-11-19_target_pipeline_metadata.md). Optimizer and synchronous DP bucket source commits `58f4c29` / `a3d950e` are verified on the port branch and are next to integrate. Complete actual GPU trace/simulator admission, target overlap and formal timing remain open.
+
+Corrected native exp-1119-010223-262756 completed all three repetitions / 120 measured rank-steps on the four original H800 GPUs. CPU analysis exp-1119-135805-733478 completed: complete_steps=True in all repetitions, 5,100 unknown activities (1,260 kernels and 3,840 memory activities), zero orphan correlations and zero unclassified compute activities; qualified_compute=False. This reduces the historical 22,080 unknown activities but does not close attribution. The profiled step median 607.057685 ms is 65.027559% above the unprofiled reference 367.852308 ms; it is a perturbed diagnostic. TP/embedding CPU exp-1119-140132-687608 passes 8 new scenarios, 16 bucket scenarios, 8 capture scenarios, 4 optimizer scenarios and 38 regression tests; independent source release precedes its port commit. Both CPU workers have completed and no task GPU remains allocated. The prepared 48-command formal matrix is unsubmitted and must refresh source/count bindings after complete integration. Keep B-before-A, the aggregate 8H800 ceiling, 5% compute and 10% step criteria unchanged.
+
+## Historical Integration and Controls — 2026-11-19 02:23 HKT
 
 Same-GPU off/on exp-1119-014032-143980 completes15 steps/mode with30 native-exact optimizer scalar decisions,60 PP receives/106 exact collectives per mode,0/100 CMD. GPU owner19810/container0 and1669 sources are independently released. CPU19s failed only at empty trace line counting (off raw text is one newline); CPU19zq corrected that assertion, passes, owner97355/container0 and3 sources released. See [current timing report](test_report_2026-11-19_target_dense_timing_replay.md), [canonical](target_dense_controls_verified_20261119zq.json), [release19zp](target_dense_controls_reader_release_20261119zp.json) and [release19zr](target_dense_controls_canonical_release_20261119zr.json). No formal timing acceptance follows; replay-inclusive wall is not compute, and the previous profiled GPU differs physically.
 
@@ -141,7 +148,7 @@ Accepted target: NVIDIA/Megatron-LM `core_v0.20.0`, commit `685fb8bd970185e9ac32
 | P3: Measure and diagnose old implementation | in-progress | Qualify trace-off/NVTX-only controls and runtime/input prerequisites, then run B-stage baseline pairs with full operation accounting; distinguish measured causes from hypotheses. Preserve original capture behavior for the trace-on baseline. |
 | P4: Correct demonstrated capture errors | in-progress | Make the smallest justified changes; rerun affected measurements against agreed criteria and commit verified changes. A measured finding of no required change is valid. |
 | P5a: Map target compatibility | completed | Compare pinned upstream APIs, execution semantics, dependencies, and existing integration points; identify reuse and required migration changes. |
-| P5b: Migrate integration | in-progress | Dense4/60, Expert8/120 and TP8/120 strict state steps pass; all20 logical ranks are independently verified and released. Complete observer attribution and formal migrated timing remain open. |
+| P5b: Migrate integration | in-progress | All 20 target logical ranks / 300 strict state steps pass. PP2/PP8 schedule metadata and parser admission pass. Actual DP/MP metadata, full simulator admission, capture/default/overlap timing and full-size GPU functional regression remain; see current PP integration section. |
 | P6B: Validate the B-stage milestone | pending | Pass the approved smaller-model accuracy/overlap matrix, qualify the matching slowdown pair, and run full-model fake functional regressions on the migrated version; commit results and observed migration lessons. Keep A explicitly unfinished. |
 | P6A: Validate full-model accuracy | pending | After B, establish feasible resources and matching configurations, then measure old/new full-model real/fake accuracy; resolve demonstrated in-scope regressions and record limits. |
 | P7: Deliver skills and completion archive | pending | Finish reusable skills from verified B/A experience, report all required validation, and commit the English completion archive on the final work branch. |

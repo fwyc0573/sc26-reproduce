@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-11-18T18:07:11.269220+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-020451-089548",
+      "uid": "234a9d54-8253-4b75-80dd-a392253db6b6",
+      "creator": "i-fengyicheng",
+      "live_phase": "Failed",
+      "saved_phase": "Failed",
+      "owner_exit_code": 1,
+      "container_exit_codes": [
+        1
+      ],
+      "source_count": 734,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "failure_log": [
+        "{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-18T18:04:56.874Z\"}",
+        "2026/11/18 18:04:56 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server",
+        "W1118 18:05:05.794000 30 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'",
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/hyper_comm_grid.py:20: UserWarning: absl.logging is not installed. Using logging.getLogger(__name__) instead. Please install absl.logging with `pip install absl-py` to use absl.logging.",
+        "  warnings.warn(",
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.",
+        "  class MimoModelConfig:",
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/transformer_config.py:3353: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.",
+        "  warnings.warn(",
+        "[rank0]: Traceback (most recent call last):",
+        "[rank0]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_pipeline_schedule.py\", line 172, in <module>",
+        "[rank0]:     main()",
+        "[rank0]:   File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_pipeline_schedule.py\", line 156, in main",
+        "[rank0]:     assert states == expected_states, (rank, states)",
+        "[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "[rank0]: AssertionError: (1, ['warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'warmup', 'steady', 'steady', 'steady', 'steady', 'steady', 'steady', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown', 'cooldown'])",
+        "ExitCode= 1"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Integrated verified PP metadata after native source release; retained both branches' control and acceptance evidence. |
 | 2026-11-19 | Same-GPU off/on independently verified/released; port PP2/PP8 metadata committed, DP/MP remains. |
 | 2026-11-19 | Closed first timing GPU/canonical/release; retained unknown attribution and same-CMD gaps, submitted same-GPU off/on control. |
 | 2026-11-19 | Verified timing-replay CPU prerequisite, submitted isolated one-H800 fit and retained queued corrected native capture. |
@@ -118,7 +119,13 @@
 | 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
 | 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
 
-## Current Integration and Controls — 2026-11-19 02:23 HKT
+## Current Integration — 2026-11-19 14:08 HKT
+
+The active branch retains the completed 20 logical ranks / 300 strict-state steps (Dense4/60, Qwen expert8/120, TP8/120). PP source commit `7d52b78` is being integrated after the native reader independently released all 1,826 source hashes in [native release](target_dense_native_nvtx_release_20261119zzam.json). PP2/PP8 actual CPU schedules and the existing parser pass 12 cases / 256 messages; see [PP verification](test_report_2026-11-19_target_pipeline_metadata.md). Optimizer and synchronous DP bucket source commits `58f4c29` / `a3d950e` are verified on the port branch and are next to integrate. Complete actual GPU trace/simulator admission, target overlap and formal timing remain open.
+
+Corrected native exp-1119-010223-262756 completed all three repetitions / 120 measured rank-steps on the four original H800 GPUs. CPU analysis exp-1119-135805-733478 completed: complete_steps=True in all repetitions, 5,100 unknown activities (1,260 kernels and 3,840 memory activities), zero orphan correlations and zero unclassified compute activities; qualified_compute=False. This reduces the historical 22,080 unknown activities but does not close attribution. The profiled step median 607.057685 ms is 65.027559% above the unprofiled reference 367.852308 ms; it is a perturbed diagnostic. TP/embedding CPU exp-1119-140132-687608 passes 8 new scenarios, 16 bucket scenarios, 8 capture scenarios, 4 optimizer scenarios and 38 regression tests; independent source release precedes its port commit. Both CPU workers have completed and no task GPU remains allocated. The prepared 48-command formal matrix is unsubmitted and must refresh source/count bindings after complete integration. Keep B-before-A, the aggregate 8H800 ceiling, 5% compute and 10% step criteria unchanged.
+
+## Historical Integration and Controls — 2026-11-19 02:23 HKT
 
 Same-GPU off/on exp-1119-014032-143980 completes15 steps/mode with30 native-exact optimizer scalar decisions,60 PP receives/106 exact collectives per mode,0/100 CMD. GPU owner19810/container0 and1669 sources are independently released. CPU19s failed only at empty trace line counting (off raw text is one newline); CPU19zq corrected that assertion, passes, owner97355/container0 and3 sources released. See [current timing report](test_report_2026-11-19_target_dense_timing_replay.md), [canonical](target_dense_controls_verified_20261119zq.json), [release19zp](target_dense_controls_reader_release_20261119zp.json) and [release19zr](target_dense_controls_canonical_release_20261119zr.json). No formal timing acceptance follows; replay-inclusive wall is not compute, and the previous profiled GPU differs physically.
 
@@ -6063,3 +6070,7 @@ pending: repair actual communication recording through existing CMD fields and r
 
 
 2026-11-19 02:19 HKT — Same-GPU off/on exp-1119-014032-143980 Succeeded, owner19810/container0; 1669 sources unchanged and independently released in19zp. CPU canonical19s failed only at trace line counting; exact source target_dense_fake_work.py:212 writes a newline even when off-mode traces are empty. Before rerun hypothesis: off trace is exactly one newline (zero CMD records), on remains exactly100 records. Correct only the CPU assertion, require raw off text exactly newline and print raw byte counts. Reuse completed GPU business; successor19zq uses0GPU. CPU19s owner80055/container1 and3 sources released, original traceback retained19zo; no timing PASS claimed.
+
+## 2026-11-19 — PP integration conflict resolution
+
+Only plan/progress/checkpoint prose conflicted. Both branches' control results and PP acceptance limits are retained, with the later native completion replacing the old source-freeze instruction at the current entry. Product code and PP evidence applied without conflicts. No source target, workload, threshold, resource or authorization changed.

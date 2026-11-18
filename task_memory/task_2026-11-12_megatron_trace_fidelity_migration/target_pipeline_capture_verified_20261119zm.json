@@ -1,0 +1,108 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "cases": [
+    {
+      "timing_mode": "off",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "off",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "on",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 10,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    },
+    {
+      "timing_mode": "on",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 14,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    },
+    {
+      "timing_mode": "nvtx",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 56,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "nvtx",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 88,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "on_nvtx",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 10,
+      "nvtx_ranges": 58,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    },
+    {
+      "timing_mode": "on_nvtx",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 14,
+      "nvtx_ranges": 90,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    }
+  ],
+  "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. Actual target P2P public methods preserve no-op behavior, tensor identity and combined send/receive order over a CPU transport fixture. CUDA events/NVTX are mocked; GPU timing, real transport and complete distributed schedules remain unqualified.",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron/profiler/core020_capture.py": "c49f8c546bd7277463b22f912f8ae09270c29bd336f617226c915d218c9cdd20",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_capture.py": "fcb640a27f2383c5ffa96a33ac79e5627fba2a6fdb903a445925dd28a800a0c2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron/profiler/cmd.py": "78f6af9a1cc10cb01d8ef134113f0c9673ec386f59c633ff8b0d448d7e8252ba"
+  }
+}
