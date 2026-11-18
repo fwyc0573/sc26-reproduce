@@ -87,6 +87,23 @@ class CoarseCapture:
                 return function(*args, **kwargs)
         return observe
 
+    def optimizer_collective(self, function):
+        """Record scalar reductions without replacing native optimizer transport."""
+        @self.cmd_type.get_trace_decorator(
+            attrs={"input_": ["shape", "dtype"]}, group_type="mp", comm_func="allreduce",
+            dynamic_attrs={"group_ranks": "group_ranks", "reduce_op": "op"})
+        def all_reduce(input_, op, group, async_op, group_ranks):
+            return function(input_, op=op, group=group, async_op=async_op)
+
+        @wraps(function)
+        def communicate(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+            current = self.cmd_type.get_current_cmd()
+            if current is None or current.name_cmd != "optimizer_step":
+                return function(tensor, op=op, group=group, async_op=async_op)
+            members = torch.distributed.get_process_group_ranks(group)
+            return all_reduce(tensor, op, group, async_op, members)
+        return communicate
+
     def pipeline(self, function):
         """Retain actual native PP messages in the existing zero-cost fake schedule.
 
@@ -209,6 +226,8 @@ class CoarseCapture:
                             stack.enter_context(patch.object(torch.distributed, name,
                                 self.observed(getattr(torch.distributed, name), name, "comm")))
                     if self.cmd_args.do_trace or self.cmd_args.trace_kernel_ground_truth_phase:
+                        stack.enter_context(patch.object(torch.distributed, "all_reduce",
+                            self.optimizer_collective(torch.distributed.all_reduce)))
                         stack.enter_context(patch.object(P2PCommunicator, "_communicate",
                             self.pipeline(P2PCommunicator._communicate)))
                     for model in bound.arguments["model"]:

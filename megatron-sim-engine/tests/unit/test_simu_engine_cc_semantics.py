@@ -184,7 +184,8 @@ def test_get_comm_group_supports_flat_ep_and_exp_groups() -> None:
 
 
 @pytest.mark.parametrize("optimized", [False, True])
-def test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers(optimized):
+@pytest.mark.parametrize("recorded_group", [None, [0, 1, 2, 3, 4, 5, 6, 7]])
+def test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers(optimized, recorded_group):
     backend = _CaptureBackend()
     manager = _build_manager_for_unit_tests(backend)
     manager.optimization_enabled = optimized
@@ -194,16 +195,21 @@ def test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers(optimized):
     manager.stages_timeline_process_dict = {1: timeline}
     operation = Operation(name="mp_allreduce", op_kind="comm", group_kind="mp",
         wrank_id=1, mg_state=None, tensor_shape=[1], tensor_dtype="torch.float32")
+    if recorded_group is not None:
+        operation.trace_metadata["group_ranks"] = recorded_group
+    expected = recorded_group if recorded_group is not None else [0, 1, 4, 5]
+    peers = [rank for rank in expected if rank != 1 and (not optimized or rank in manager.selected_ranks)]
     assert manager._get_comm_operation_kind_and_parallel_dimension(operation) == ("allreduce", "mp")
-    assert manager._get_comm_group_for_operation(operation) == [0, 1, 4, 5]
+    assert manager._get_comm_group_for_operation(operation) == expected
     assert manager._get_comm_matching_operation_name_and_wrank_id(
-        operation, "allreduce", "mp", timeline) == ("mp_allreduce", [0, 4, 5], None)
+        operation, "allreduce", "mp", timeline) == ("mp_allreduce", peers, None)
     manager._calculate_comm_duration([operation])
-    assert backend.requests[-1].comm_group == (0, 1, 4, 5)
+    assert backend.requests[-1].comm_group == tuple(expected)
     assert backend.requests[-1].data_size_bytes == 4
 
 
-def test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one(tmp_path, monkeypatch):
+@pytest.mark.parametrize("recorded_group", [None, [0, 1, 2, 3]])
+def test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one(tmp_path, monkeypatch, recorded_group):
     from src.core import simu_engine
 
     calls = []
@@ -213,6 +219,7 @@ def test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one(tmp_path, monke
     rank = SimpleNamespace(mp_groups=[0, 2])
     subops = [f"trace_src_func=scalar,duration=0.0,timestamp={timestamp},"
               "input__shape=[1],input__dtype=torch.float32,group=mp,comm_func=allreduce"
+              + (f",group_ranks={recorded_group}" if recorded_group is not None else "")
               for timestamp in (101.0, 102.0)]
     line = simu_engine.CMD_SUBOP_PARALLELISM.get("optimizer_step")
     assert line == ("mp",)
@@ -222,21 +229,30 @@ def test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one(tmp_path, monke
     subops = parsed[0]["optimizer_step"]["sub_ops_list"]
     assert [op.name for op in subops] == ["sub_comp", "mp_allreduce", "sub_comp", "mp_allreduce", "sub_comp"]
     assert sum(op.duration for op in subops if op.op_kind == "comp") == 3.0
-    assert len(calls) == 2 and all(call["comm_group"] == [0, 2] and call["data_size"] == 4 for call in calls)
+    expected = recorded_group if recorded_group is not None else [0, 2]
+    assert len(calls) == 2 and all(call["comm_group"] == expected and call["data_size"] == 4 for call in calls)
+    if recorded_group is not None:
+        assert all(op.trace_metadata["group_ranks"] == expected for op in subops if op.op_kind == "comm")
 
 
-def test_optimizer_scalar_timeline_waits_for_mp_arrivals_and_preserves_compute(tmp_path, monkeypatch):
+@pytest.mark.parametrize("expert_group", [False, True])
+def test_optimizer_scalar_timeline_waits_for_mp_arrivals_and_preserves_compute(tmp_path, monkeypatch, expert_group):
     from src.core import simu_engine
 
     monkeypatch.setattr(simu_engine, "get_comm_op_exc_time", lambda **kwargs: 0.1)
-    ranks = {rank: SimpleNamespace(world_rank=rank, _get_pp_local_rank=lambda rank=rank: rank,
-        mp_groups=[0, 1], tp_groups=[rank], dp_groups=[rank]) for rank in (0, 1)}
-    mpu = SimpleNamespace(world_size=2, pp_size=2, tp_size=1, mp_size=2, dp_size=1, exp_size=1, pp_groups=[[0, 1]])
+    world = 4 if expert_group else 2
+    ranks = {rank: SimpleNamespace(world_rank=rank, _get_pp_local_rank=lambda rank=rank: rank // (world // 2),
+        mp_groups=[rank % 2, rank % 2 + 2] if expert_group else [0, 1],
+        tp_groups=[rank], dp_groups=[rank]) for rank in range(world)}
+    pp_groups = [[0, 2], [1, 3]] if expert_group else [[0, 1]]
+    mpu = SimpleNamespace(world_size=world, pp_size=2, tp_size=1, mp_size=2, dp_size=1, exp_size=1, pp_groups=pp_groups)
     for rank in ranks:
         start = 100.0
         subops = [f"trace_src_func=scalar,duration=0.0,timestamp={start + offset},"
                   "input__shape=[1],input__dtype=torch.float32,group=mp,comm_func=allreduce"
-                  for offset in (1.0 + rank, 2.0 + rank)]
+                  + (f",group_ranks={group}" if expert_group else "")
+                  for offset, group in zip((1.0 + rank, 2.0 + rank),
+                      (ranks[rank].mp_groups, list(ranks)), strict=True)]
         (tmp_path / f"rank{rank}.txt").write_text(
             f"rank:{rank}:optimizer_step(duration={3.0 + rank},timestamp={103.0 + rank},"
             f"batch_id=0,mg_state=None,sub_operations={subops!r})\n")
@@ -257,12 +273,15 @@ def test_optimizer_scalar_timeline_waits_for_mp_arrivals_and_preserves_compute(t
         simulator_config=SimpleNamespace(slowdown=SimpleNamespace(enabled=False)),
         optimization_enabled=False)
     manager.start_pop_operators()
-    assert len(backend.requests) == 2
+    assert len(backend.requests) == (3 if expert_group else 2)
+    if expert_group:
+        assert {request.comm_group for request in backend.requests} == {(0, 2), (1, 3), (0, 1, 2, 3)}
     for rank, timeline in manager.stages_timeline_process_dict.items():
         assert not timeline.waiting_queue and not timeline.is_comm_blocked
         assert sum(op.duration for op in timeline.comp_timeline) == 3.0 + rank
         assert [op.name for op in timeline.comm_timeline] == ["mp_allreduce", "mp_allreduce"]
-        assert timeline.comm_timeline[0].finish_time == pytest.approx(5.25)
-        assert timeline.comm_timeline[1].finish_time == pytest.approx(9.5)
-        assert timeline.comp_timeline[-1].join_time == pytest.approx(9.5)
-        assert timeline.comp_timeline[-1].finish_time == pytest.approx(10.5)
+        if not expert_group:
+            assert timeline.comm_timeline[0].finish_time == pytest.approx(5.25)
+            assert timeline.comm_timeline[1].finish_time == pytest.approx(9.5)
+            assert timeline.comp_timeline[-1].join_time == pytest.approx(9.5)
+            assert timeline.comp_timeline[-1].finish_time == pytest.approx(10.5)

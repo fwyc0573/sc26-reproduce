@@ -1,0 +1,126 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "cases": [
+    {
+      "timing_mode": "off",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "off",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "on",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 10,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    },
+    {
+      "timing_mode": "on",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 14,
+      "nvtx_ranges": 0,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    },
+    {
+      "timing_mode": "nvtx",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 57,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "nvtx",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 0,
+      "nvtx_ranges": 89,
+      "native_p2p_calls": 6,
+      "pipeline_records": 0
+    },
+    {
+      "timing_mode": "on_nvtx",
+      "rank": 0,
+      "stage": 0,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 10,
+      "nvtx_ranges": 59,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    },
+    {
+      "timing_mode": "on_nvtx",
+      "rank": 2,
+      "stage": 1,
+      "forward": 4,
+      "backward": 4,
+      "optimizer": 1,
+      "trace_operations": 14,
+      "nvtx_ranges": 91,
+      "native_p2p_calls": 6,
+      "pipeline_records": 8
+    }
+  ],
+  "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. Actual target P2P public methods preserve no-op behavior, tensor identity and combined send/receive order over a CPU transport fixture. CUDA events/NVTX are mocked; GPU timing, real transport and complete distributed schedules remain unqualified.",
+  "regressions": {
+    "before_group_correction": {
+      "failed": 3,
+      "passed": 3
+    },
+    "after_correction": {
+      "passed": 35,
+      "seconds": 2.12
+    },
+    "logs": {
+      "sc26-optimizer-groups-red-20261119zu.log": "..FF.F                                                                   [100%]\n=================================== FAILURES ===================================\n_ test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers[recorded_group1-False] _\n\noptimized = False, recorded_group = [0, 1, 2, 3, 4, 5, ...]\n\n    @pytest.mark.parametrize(\"optimized\", [False, True])\n    @pytest.mark.parametrize(\"recorded_group\", [None, [0, 1, 2, 3, 4, 5, 6, 7]])\n    def test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers(optimized, recorded_group):\n        backend = _CaptureBackend()\n        manager = _build_manager_for_unit_tests(backend)\n        manager.optimization_enabled = optimized\n        manager.selected_ranks = {0, 1, 4, 5}\n        timeline = SimpleNamespace(wrank_id=1,\n            stage_rank=SimpleNamespace(mp_groups=[0, 1, 4, 5]))\n        manager.stages_timeline_process_dict = {1: timeline}\n        operation = Operation(name=\"mp_allreduce\", op_kind=\"comm\", group_kind=\"mp\",\n            wrank_id=1, mg_state=None, tensor_shape=[1], tensor_dtype=\"torch.float32\")\n        if recorded_group is not None:\n            operation.trace_metadata[\"group_ranks\"] = recorded_group\n        expected = recorded_group if recorded_group is not None else [0, 1, 4, 5]\n        peers = [rank for rank in expected if rank != 1 and (not optimized or rank in manager.selected_ranks)]\n        assert manager._get_comm_operation_kind_and_parallel_dimension(operation) == (\"allreduce\", \"mp\")\n>       assert manager._get_comm_group_for_operation(operation) == expected\nE       assert [0, 1, 4, 5] == [0, 1, 2, 3, 4, 5, ...]\nE         \nE         At index 2 diff: 4 != 2\nE         Right contains 4 more items, first extra item: 4\nE         Use -v to get more diff\n\nmegatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py:203: AssertionError\n_ test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers[recorded_group1-True] _\n\noptimized = True, recorded_group = [0, 1, 2, 3, 4, 5, ...]\n\n    @pytest.mark.parametrize(\"optimized\", [False, True])\n    @pytest.mark.parametrize(\"recorded_group\", [None, [0, 1, 2, 3, 4, 5, 6, 7]])\n    def test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers(optimized, recorded_group):\n        backend = _CaptureBackend()\n        manager = _build_manager_for_unit_tests(backend)\n        manager.optimization_enabled = optimized\n        manager.selected_ranks = {0, 1, 4, 5}\n        timeline = SimpleNamespace(wrank_id=1,\n            stage_rank=SimpleNamespace(mp_groups=[0, 1, 4, 5]))\n        manager.stages_timeline_process_dict = {1: timeline}\n        operation = Operation(name=\"mp_allreduce\", op_kind=\"comm\", group_kind=\"mp\",\n            wrank_id=1, mg_state=None, tensor_shape=[1], tensor_dtype=\"torch.float32\")\n        if recorded_group is not None:\n            operation.trace_metadata[\"group_ranks\"] = recorded_group\n        expected = recorded_group if recorded_group is not None else [0, 1, 4, 5]\n        peers = [rank for rank in expected if rank != 1 and (not optimized or rank in manager.selected_ranks)]\n        assert manager._get_comm_operation_kind_and_parallel_dimension(operation) == (\"allreduce\", \"mp\")\n>       assert manager._get_comm_group_for_operation(operation) == expected\nE       assert [0, 1, 4, 5] == [0, 1, 2, 3, 4, 5, ...]\nE         \nE         At index 2 diff: 4 != 2\nE         Right contains 4 more items, first extra item: 4\nE         Use -v to get more diff\n\nmegatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py:203: AssertionError\n_ test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one[recorded_group1] _\n\ntmp_path = PosixPath('/data/ycfeng/tmp/pytest-of-brainpp/pytest-4436/test_profile_parser_breaks_opt1')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdaa4c162f0>\nrecorded_group = [0, 1, 2, 3]\n\n    @pytest.mark.parametrize(\"recorded_group\", [None, [0, 1, 2, 3]])\n    def test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one(tmp_path, monkeypatch, recorded_group):\n        from src.core import simu_engine\n    \n        calls = []\n        monkeypatch.setattr(simu_engine, \"get_comm_op_exc_time\",\n            lambda **kwargs: calls.append(kwargs) or 0.1)\n        mp = SimpleNamespace(tp_size=1, pp_size=2, mp_size=2)\n        rank = SimpleNamespace(mp_groups=[0, 2])\n        subops = [f\"trace_src_func=scalar,duration=0.0,timestamp={timestamp},\"\n                  \"input__shape=[1],input__dtype=torch.float32,group=mp,comm_func=allreduce\"\n                  + (f\",group_ranks={recorded_group}\" if recorded_group is not None else \"\")\n                  for timestamp in (101.0, 102.0)]\n        line = simu_engine.CMD_SUBOP_PARALLELISM.get(\"optimizer_step\")\n        assert line == (\"mp\",)\n        (tmp_path / \"rank0.txt\").write_text(\n            f\"rank:0:optimizer_step(duration=3.0,timestamp=103.0,batch_id=0,sub_operations={subops!r})\\n\")\n        parsed = simu_engine.process_mg_profile_files(str(tmp_path), mp, {0: rank})\n        subops = parsed[0][\"optimizer_step\"][\"sub_ops_list\"]\n        assert [op.name for op in subops] == [\"sub_comp\", \"mp_allreduce\", \"sub_comp\", \"mp_allreduce\", \"sub_comp\"]\n        assert sum(op.duration for op in subops if op.op_kind == \"comp\") == 3.0\n        expected = recorded_group if recorded_group is not None else [0, 2]\n>       assert len(calls) == 2 and all(call[\"comm_group\"] == expected and call[\"data_size\"] == 4 for call in calls)\nE       AssertionError: assert (2 == 2 and False)\nE        +  where 2 = len([{'comm_func': 'allreduce', 'comm_group': [0, 2], 'data_size': 4}, {'comm_func': 'allreduce', 'comm_group': [0, 2], 'data_size': 4}])\nE        +  and   False = all(<generator object test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one.<locals>.<genexpr> at 0x7fdaa4c0d230>)\n\nmegatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py:233: AssertionError\n=========================== short test summary info ============================\nFAILED megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py::test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers[recorded_group1-False]\nFAILED megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py::test_optimizer_mp_allreduce_preserves_pipeline_and_tp_peers[recorded_group1-True]\nFAILED megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py::test_profile_parser_breaks_optimizer_scalar_comm_with_tp_one[recorded_group1]\n3 failed, 3 passed, 9 deselected in 0.26s\n",
+      "sc26-optimizer-groups-green-20261119zzc.log": "...................................                                      [100%]\n35 passed in 2.12s\n",
+      "sc26-target-optimizer-capture-20261119zs.log": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/hyper_comm_grid.py:20: UserWarning: absl.logging is not installed. Using logging.getLogger(__name__) instead. Please install absl.logging with `pip install absl-py` to use absl.logging.\n  warnings.warn(\n/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.\n  class MimoModelConfig:\n/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/transformer_config.py:3353: UserWarning: full scope is deprecated. Use empty cuda_graph_modules to capture the whole layer.\n  warnings.warn(\nTARGET_CAPTURE_CPU_PASS 8\n"
+    }
+  },
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron/profiler/core020_capture.py": "561f4f5f84baeec598d28c1474a2e28a534b2b5dd4dad3b0c1800e96e03a7a74",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron-sim-engine/src/core/simu_engine.py": "4442bcc9fb001ccc39d3c303e155f0d90c50522670485613e8e9054dd9eae612",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_capture.py": "bc52d792c3d16a9dcb801dc93db7eb4ba59618870101e0aab5e7b0d877c484eb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/probe_target_optimizer_collectives.py": "2d61d5ebe744f5fe03d4930c03f51bb1dbd2fa39c0d5d664771e87dd1d421469",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/tests/integration/megatron_fidelity/target_dense_fake_work.py": "718fbec06154c4ef3524b37fe3ecdc4697aba62ceaeefd2afa778bd96b017b4c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-core020-port/megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py": "d9cb64732cb8750e953af253a7d3a376bda476719280a0fd735622593a81768d"
+  }
+}

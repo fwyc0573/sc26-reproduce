@@ -181,6 +181,7 @@ def main():
                 stack.enter_context(patch.object(torch.cuda.nvtx, "range_pop", active_labels.pop))
                 stack.enter_context(patch.object(torch.autograd.profiler, "emit_nvtx", engine_nvtx))
                 stack.enter_context(patch.object(torch.distributed, "all_reduce", native_all_reduce))
+                stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda group: [rank, rank ^ 2]))
                 stack.enter_context(patch.object(torch.distributed, "broadcast", native_broadcast))
                 stack.enter_context(patch.object(P2PCommunicator, "_communicate", native_p2p))
                 with meter.installed():
@@ -207,6 +208,10 @@ def main():
                 assert names.count("forward_step") == names.count("backward_step") == 4
                 assert names.count("loss_func") == (4 if stage == 1 else 0)
                 assert names.count("dp_allreduce") == names.count("optimizer_step") == 1
+                scalar = next(command for command in sample["commands"] if command["name"] == "optimizer_step")
+                assert len(scalar["sub_operations"]) == 1
+                assert 'input__shape=[]' in scalar["sub_operations"][0]
+                assert f'group_ranks=[{rank}, {rank ^ 2}]' in scalar["sub_operations"][0]
                 assert len(meter.traces[rank]) == len(names) + 8
                 pipeline_lines = [line for line in meter.traces[rank] if 'group_kind=pp' in line]
                 expected = ['recv_forward', 'recv_backward', 'send_forward', 'send_backward',

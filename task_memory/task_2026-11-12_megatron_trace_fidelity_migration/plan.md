@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Verified optimizer actual group capture/parser/prediction/matching; DP/finalization remains the next slice. |
+| 2026-11-19 | PP2/PP8 metadata and parser verified; DP/MP metadata is the next P5b slice. |
 | 2026-11-19 | Integrated verified PP metadata after native source release; retained both branches' control and acceptance evidence. |
 | 2026-11-19 | Same-GPU off/on independently verified/released; port PP2/PP8 metadata committed, DP/MP remains. |
 | 2026-11-19 | Recorded completed timing fit, incomplete attribution/communication and live same-GPU diagnostic controls. |
@@ -106,7 +108,9 @@
 
 ## Current Integration — 2026-11-19 14:08 HKT
 
-The active branch retains the completed 20 logical ranks / 300 strict-state steps (Dense4/60, Qwen expert8/120, TP8/120). PP source commit `7d52b78` is being integrated after the native reader independently released all 1,826 source hashes in [native release](target_dense_native_nvtx_release_20261119zzam.json). PP2/PP8 actual CPU schedules and the existing parser pass 12 cases / 256 messages; see [PP verification](test_report_2026-11-19_target_pipeline_metadata.md). Optimizer and synchronous DP bucket source commits `58f4c29` / `a3d950e` are verified on the port branch and are next to integrate. Complete actual GPU trace/simulator admission, target overlap and formal timing remain open.
+PP2/PP8 metadata/parser PASS is committed7d52b78. Actual optimizer scalar metadata and recorded-group prediction/matching now PASS4 company CPU cases/12 scalar records, plus35 related regressions. Source-bound business and737-source release are retained in [optimizer verification](test_report_2026-11-19_target_optimizer_metadata.md). The target's expert tp_ep_pp group differs from dense mp; optional actual group_ranks in the existing free-form sub-operation attributes now drives both prediction and matching. Fake Dense capture sets the existing scaling mode so communication metadata duration is zero; native timing remains measured. Full simulator/accuracy acceptance is still false.
+
+The active branch retains the completed 20 logical ranks / 300 strict-state steps (Dense4/60, Qwen expert8/120, TP8/120). PP source commit `7d52b78` is integrated as `75eb850` after the native reader independently released all 1,826 source hashes in [native release](target_dense_native_nvtx_release_20261119zzam.json). PP2/PP8 actual CPU schedules and the existing parser pass 12 cases / 256 messages; see [PP verification](test_report_2026-11-19_target_pipeline_metadata.md). Optimizer source commit `58f4c29` is now integrated; synchronous DP bucket source `a3d950e` is next. Complete actual GPU trace/simulator admission, target overlap and formal timing remain open.
 
 Corrected native exp-1119-010223-262756 completed all three repetitions / 120 measured rank-steps on the four original H800 GPUs. CPU analysis exp-1119-135805-733478 completed: complete_steps=True in all repetitions, 5,100 unknown activities (1,260 kernels and 3,840 memory activities), zero orphan correlations and zero unclassified compute activities; qualified_compute=False. This reduces the historical 22,080 unknown activities but does not close attribution. The profiled step median 607.057685 ms is 65.027559% above the unprofiled reference 367.852308 ms; it is a perturbed diagnostic. TP/embedding CPU exp-1119-140132-687608 passes 8 new scenarios, 16 bucket scenarios, 8 capture scenarios, 4 optimizer scenarios and 38 regression tests; independent source release precedes its port commit. Both CPU workers have completed and no task GPU remains allocated. The prepared 48-command formal matrix is unsubmitted and must refresh source/count bindings after complete integration. Keep B-before-A, the aggregate 8H800 ceiling, 5% compute and 10% step criteria unchanged.
 

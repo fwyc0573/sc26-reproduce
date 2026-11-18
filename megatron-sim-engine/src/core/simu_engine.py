@@ -1960,6 +1960,9 @@ class TimelinesManager:
         获取操作的通信组信息
         返回包含该操作所有参与rank的列表（包括当前rank）
         """
+        recorded_group = _comm_group_from_trace(operation.trace_metadata, operation.wrank_id)
+        if recorded_group is not None:
+            return recorded_group
         try:
             # 获取操作的通信类型和并行维度
             comm_kind, parallel_kind = self._get_comm_operation_kind_and_parallel_dimension(operation)
@@ -2394,7 +2397,7 @@ class TimelinesManager:
         
         elif parallel_kind == "mp":
             if comm_kind == "allreduce":
-                mp_group_ranks = [rank_id for rank_id in timeline.stage_rank.mp_groups
+                mp_group_ranks = [rank_id for rank_id in self._get_comm_group_for_operation(operation)
                                   if rank_id != timeline.wrank_id]
                 if self.optimization_enabled:
                     mp_group_ranks = [rank_id for rank_id in mp_group_ranks
@@ -4968,6 +4971,20 @@ def analysis_sub_ops_list_str(sub_operations_str):
 
     return sub_comm_list
 
+def _comm_group_from_trace(metadata, rank):
+    """Read actual collective participants when a trace records its native group."""
+    if 'group_ranks' not in metadata:
+        return None
+    members = metadata['group_ranks']
+    if isinstance(members, str):
+        members = ast.literal_eval(members)
+    if (not isinstance(members, list) or not members
+            or any(type(member) is not int or member < 0 for member in members)
+            or len(set(members)) != len(members) or rank not in members):
+        raise ValueError(f'Invalid recorded collective group for rank {rank}: {members}')
+    return members
+
+
 def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, pt_duration, wrank_id, \
                            is_muti_gpus_trace, rank_instance:RankZoo=None)->list:
     '''
@@ -5000,6 +5017,7 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         sub_op_group = each_comm_subop.get('group', None)
         sub_op_input_shape = each_comm_subop.get('input__shape', None)
         sub_op_dtype = each_comm_subop.get('input__dtype', None)
+        recorded_group = _comm_group_from_trace(each_comm_subop, wrank_id)
         # print(f"sub_op_dtype:{sub_op_dtype}")
         comm_duration_for_instance = 0
         assert sub_op_comm_func, f"Error: comm subop's {each_comm_subop} comm_func is None, please check the trace file..."
@@ -5012,7 +5030,9 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         else:
             sub_op_duration = 0
 
-            if sub_op_group == "mp":
+            if recorded_group is not None:
+                comm_group = recorded_group
+            elif sub_op_group == "mp":
                 comm_group = rank_instance.mp_groups
             elif sub_op_group == "tp":
                 comm_group = rank_instance.tp_groups
@@ -5075,6 +5095,10 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
             comm_func=sub_op_comm_func,
             name_with_id=f'{comm_name}_{index}'
         )
+        if recorded_group is not None:
+            comm_op.trace_metadata['group_ranks'] = recorded_group
+        if 'reduce_op' in each_comm_subop:
+            comm_op.trace_metadata['reduce_op'] = each_comm_subop['reduce_op']
         all_sub_ops.append(comm_op)
 
         current_start_time = sub_op_timestamp

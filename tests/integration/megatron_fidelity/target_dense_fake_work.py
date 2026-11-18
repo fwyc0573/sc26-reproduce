@@ -170,6 +170,7 @@ def main():
             raise ValueError("Timing warmup must leave at least one measured native step")
         capture = capture_type(cmd, options.warmup_steps, options.timing_mode)
         capture.cmd_args.fake_current_rank_id = options.rank
+        capture.cmd_args.is_scaling_mode = True
         replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,

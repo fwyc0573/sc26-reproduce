@@ -1,0 +1,96 @@
+{
+  "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_optimizer_collectives_20261119zz/business.json",
+  "business_sha256": "9f68780df2b90c190547069e8db4a2cddfc9f0cbd4f94545016bd9b5965d8083",
+  "business_result": {
+    "execution_completed": true,
+    "passed": true,
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "torch": "2.11.0+cu130",
+    "cases": [
+      {
+        "metadata_only": false,
+        "group_ranks": [
+          0,
+          2
+        ],
+        "native_calls": 3,
+        "grad_norm": 2.0,
+        "num_zeros": 1,
+        "async_work_identity_preserved": true,
+        "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=17.97,description=None,group_kind=None,cmd_uid=cmd-522880ecf9c3,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26546382048.09,sub_operations=['trace_src_func=all_reduce,duration=0.02,timestamp=26546382037.16,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.02,timestamp=26546382047.73,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 2],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26546382047.96,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+        "parser_comm_records": 3,
+        "prediction_request_bytes": [
+          4,
+          8,
+          4
+        ],
+        "parser_prediction_and_matching_groups_exact": true
+      },
+      {
+        "metadata_only": false,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "native_calls": 3,
+        "grad_norm": 2.0,
+        "num_zeros": 1,
+        "async_work_identity_preserved": true,
+        "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=0.61,description=None,group_kind=None,cmd_uid=cmd-26d193295f8c,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26546382050.16,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=26546382049.67,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26546382049.96,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26546382050.07,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+        "parser_comm_records": 3,
+        "prediction_request_bytes": [
+          4,
+          8,
+          4
+        ],
+        "parser_prediction_and_matching_groups_exact": true
+      },
+      {
+        "metadata_only": true,
+        "group_ranks": [
+          0,
+          2
+        ],
+        "native_calls": 3,
+        "grad_norm": 2.0,
+        "num_zeros": 1,
+        "async_work_identity_preserved": true,
+        "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=0.52,description=None,group_kind=None,cmd_uid=cmd-fdb26b7994d5,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26546382051.56,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26546382051.13,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26546382051.34,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 2],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26546382051.46,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+        "parser_comm_records": 3,
+        "prediction_request_bytes": [
+          4,
+          8,
+          4
+        ],
+        "parser_prediction_and_matching_groups_exact": true
+      },
+      {
+        "metadata_only": true,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "native_calls": 3,
+        "grad_norm": 2.0,
+        "num_zeros": 1,
+        "async_work_identity_preserved": true,
+        "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=0.5,description=None,group_kind=None,cmd_uid=cmd-3c191ceeffa7,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26546382052.89,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26546382052.48,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26546382052.68,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26546382052.81,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+        "parser_comm_records": 3,
+        "prediction_request_bytes": [
+          4,
+          8,
+          4
+        ],
+        "parser_prediction_and_matching_groups_exact": true
+      }
+    ],
+    "scope": "Actual target gradient infinity norm and zero-count functions on CPU, with transport and CUDA factories as fixtures. Actual native groups survive CMD capture, parser, prediction requests and participant matching. Distributed numerical reduction, GPU timing and complete DP/MP simulator accuracy remain unqualified."
+  },
+  "passed": true,
+  "complete_simulator_admitted": false,
+  "remaining_gate": "DP and remaining collective metadata, actual GPU trace integration, full simulator/accuracy acceptance."
+}
