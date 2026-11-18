@@ -65,7 +65,7 @@ def main():
     original = {"step": training.train_step, "forward": schedules.forward_step,
                 "backward": schedules.backward_step, "loss": schedules.forward_step_calc_loss}
     cases = []
-    for mode in ("off", "on"):
+    for mode in ("off", "on", "nvtx", "on_nvtx"):
         for rank, stage in ((0, 0), (2, 1)):
             model = Model()
             optimizer = Optimizer(model)
@@ -93,6 +93,13 @@ def main():
                 return "native_step_result"
 
             meter = capture.CoarseCapture(cmd.CMD, 0, mode)
+            labels = []
+            active_labels = []
+
+            def push(label):
+                active_labels.append(label)
+                labels.append(label)
+
             with ExitStack() as stack:
                 stack.enter_context(patch.object(training, "train_step", native_step))
                 stack.enter_context(patch.object(capture, "get_args", lambda: args))
@@ -101,15 +108,25 @@ def main():
                 stack.enter_context(patch.object(parallel_state, "get_pipeline_model_parallel_world_size", lambda: 2))
                 stack.enter_context(patch.object(torch.cuda, "Event", Clock))
                 stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
+                stack.enter_context(patch.object(torch.cuda.nvtx, "range_push", push))
+                stack.enter_context(patch.object(torch.cuda.nvtx, "range_pop", active_labels.pop))
                 with meter.installed():
                     result = training.train_step(forward_func, None, [model], optimizer, None, config, None, iteration=7)
                     assert result == "native_step_result"
                 assert training.train_step is native_step and config.finalize_model_grads_func is finalize
             assert optimizer.root_calls == 1 and finalized == [1]
+            assert not active_labels
+            if mode in ("nvtx", "on_nvtx"):
+                step_label = f"dense_native_sample|rank={rank}|sample=0"
+                assert labels and labels[0] == step_label, (mode, rank, labels[:2])
+                assert sum(label.startswith("dense_native_sample|") for label in labels) == 1
+                assert any(label.startswith("cmd_trace|") for label in labels)
+            else:
+                assert not labels
             sample = meter.samples[0]
             assert (sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) == (4, 4, 1)
             names = [row["name"] for row in sample["commands"]]
-            if mode == "on":
+            if mode in ("on", "on_nvtx"):
                 assert names.count("forward_step") == names.count("backward_step") == 4
                 assert names.count("loss_func") == (4 if stage == 1 else 0)
                 assert names.count("dp_allreduce") == names.count("optimizer_step") == 1
@@ -118,12 +135,13 @@ def main():
                 assert not names and not meter.traces
             cases.append({"timing_mode": mode, "rank": rank, "stage": stage,
                 "forward": sample["forward_count"], "backward": sample["backward_count"],
-                "optimizer": sample["optimizer_count"], "trace_operations": len(names)})
+                "optimizer": sample["optimizer_count"], "trace_operations": len(names),
+                "nvtx_ranges": len(labels)})
     assert training.train_step is original["step"] and schedules.forward_step is original["forward"]
     assert schedules.backward_step is original["backward"] and schedules.forward_step_calc_loss is original["loss"]
     report = {"execution_completed": True, "passed": True, "cases": cases,
         "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. "
-                 "CUDA events are synthetic; GPU timing, communication and distributed schedules are unqualified."}
+                 "CUDA events and NVTX calls are mocked. GPU timing, communication and distributed schedules are unqualified."}
     with options.output.open("x") as stream:
         json.dump(report, stream, indent=2)
     print("TARGET_CAPTURE_CPU_PASS", len(cases), flush=True)

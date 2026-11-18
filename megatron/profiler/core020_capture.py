@@ -1,6 +1,6 @@
 """Attach existing coarse CMD operations to the pinned native training seams."""
 
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from functools import wraps
 import inspect
 import math
@@ -146,10 +146,14 @@ class CoarseCapture:
                     stack.enter_context(patch.object(config, "finalize_model_grads_func",
                         self.timed(config.finalize_model_grads_func, "dp_allreduce", "finalize")))
                     torch.cuda.synchronize()
-                    started = time.perf_counter()
-                    result = original_step(*bound.args, **bound.kwargs)
-                    torch.cuda.synchronize()
-                    self.current["wall_ms"] = (time.perf_counter() - started) * 1000
+                    observation = nullcontext()
+                    if self.cmd_args.trace_kernel_ground_truth:
+                        observation = torch.cuda.nvtx.range(f"dense_native_sample|rank={self.rank}|sample={ordinal}")
+                    with observation:
+                        started = time.perf_counter()
+                        result = original_step(*bound.args, **bound.kwargs)
+                        torch.cuda.synchronize()
+                        self.current["wall_ms"] = (time.perf_counter() - started) * 1000
                     return result
             finally:
                 self.current = None
