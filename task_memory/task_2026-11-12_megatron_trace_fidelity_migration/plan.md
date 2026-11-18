@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Recorded CPU timing replay and concurrent corrected-native/fake-fit GPU reservations. |
 | 2026-11-19 | Recorded native-on measurement, independent source release and completed engine port consolidation. |
 | 2026-11-18 | Recorded all20 smaller target strict ranks passing and the remaining observer/timing frontier. |
 | 2026-11-18 | Closed Dense all-rank state and new TP CPU inputs; advanced TP strict GPU and independent Dense attribution. |
@@ -100,11 +101,11 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Reduction Diagnosis — 2026-11-19 01:02 HKT
+## Current Reduction Diagnosis — 2026-11-19 01:19 HKT
 
 All smaller target strict work/state cases pass: Dense4 /60 steps, Expert8 /120 and TP8 /120, totaling20 logical ranks and300 steps. Fresh TP canonical verification covers107,640 parallel boundaries and all6 initial/17 per-step fields. Its8GPU readers and canonical owner are released with unchanged source identities. Whole-step observer4807282 is consolidated as c9082f2 and the actual merged CPU probe passes8 cases. Formal migrated timing remains open.
 
-Dense off/NVTX controls show367.852308/474.948447ms, or29.113896% Nsight perturbation. Original NVTX attribution remains unqualified with22,080 unknown activities. Completed SQLite diagnosis and the23 existing provenance tests rule out kernel-name reassignment. Port2ccd72a, now consolidated as70a582c after all sources released, restores the missing autograd engine observer context with CPU red/green8 cases. Actual communication, zeroing and loss-side call coverage still needs correction. Native-on exp-1118-234547-030645 completed3 repetitions/180 rank-steps on the same4 GPUs as off; canonical verification and all source releases pass. Native-on/off medians372.185424/367.852308ms give1.177950% observed perturbation. First on repetition414.208652ms is slower for an unproven reason. No task GPUs remain allocated.
+Dense off/NVTX controls show367.852308/474.948447ms, or29.113896% Nsight perturbation. Original NVTX attribution remains unqualified with22,080 unknown activities. Completed SQLite diagnosis and the23 existing provenance tests rule out kernel-name reassignment. Port2ccd72a, now consolidated as70a582c after all sources released, restores the missing autograd engine observer context with CPU red/green8 cases. Commit5274c63 verifies zeroing and actual Dense communication observer scopes on CPU; GPU/loss-side coverage remains unqualified. Native-on exp-1118-234547-030645 completed3 repetitions/180 rank-steps on the same4 GPUs as off; canonical verification and all source releases pass. Native-on/off medians372.185424/367.852308ms give1.177950% observed perturbation. First on repetition414.208652ms is slower for an unproven reason. Completed readers are released. Corrected native exp-1119-010223-262756 / owner90802 now reserves4H800 on0246 and isStarting with1,826 unchanged source hashes. Timing replay ed7582e passes the CPU prerequisite19h; isolated one-H800 on_nvtx fit exp-1119-011808-363952 / owner91199 was submitted after SDK/input/source gates and excludes0246. Aggregate reservation5/8H800. Its GPU protocol and canonical/terminal release must pass before scheduling repetitions. The two GPU tasks can advance independently.
 
 Full-size target CPU configuration admission remainsPASS for8 GPT-175B and32 Qwen representatives. Full-size GPU steps, capture/communication/simulation/overlap and formal5%/10% accuracy remain pending. A follows B and needs separately established resources. Dependencies: observer CPU call coverage -> corrected GPU attribution -> matched target timing; native-on/source release/engine port adoption are complete. Scope and thresholds are unchanged.
 
