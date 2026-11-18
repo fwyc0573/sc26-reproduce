@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-18 | Corrected the Dense timing placement rule and reproduced the missing native NVTX step range on CPU. |
 | 2026-11-18 | Recorded complete TP native publication and launched the parallel TP CPU and Dense strict replays. |
 | 2026-11-18 | Checked target admission for the full-model AE configurations and identified independent pending Dense GPU replays. |
 | 2026-11-18 | Recorded Expert GPU completion, launched the TP-only recapture, and updated reusable migration findings. |
@@ -118,6 +119,10 @@ A CPU Gloo2 test confirmed that eight calls through the target linear layer's ca
 Expert strict fake passed all 120 rank-steps, 40,320 communication boundaries, 960 pipeline receives and 120 MoE operand snapshots in eight H800 jobs. All eight owners exited 0. Independent CPU reader exp-1118-195545-951004 verified full canonical business and exact reports before releasing each job and its 1,680 sources. TP CPU correction exp-1118-194436-832666 matched actual linear forward/backward and 40 Gloo replay boundaries, including 12 through the added alias bindings. TP native recapture exp-1118-195813-256423 passed all 120 rank-steps and 107,640 parallel boundaries, including 1,440 additional linear boundaries. Owner 27940 and its worker both exited 0. Its eight H800s and 1,669 read sources were released. CPU qualification exp-1118-202320-936749 and three Dense strict-rank replays now run in parallel. See [Native release](target_qwen_tp_native_release_20261118r.json) and [Live jobs](target_qwen_tp_cpu_and_dense_live_20261118aa.json).
 
 Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B matrix, A and final consolidation still require verification.
+
+The target Dense trace-off reference uses the validated four-rank training command with overlap disabled, three repetitions of five warmup and ten measured steps, and separate nodes from the strict replays. StepMind rejected Pod creation for exp-1118-203120-688866 because one node-field `NotIn` requirement listed two names. It never acquired a node or started a worker. The corrected request exp-1118-203853-649461 uses one requirement per excluded node. StepMind created its replica and reported a four-GPU scheduling shortfall. An exact-name stop for the invalid request awaits user authorization. See [timing verification](test_report_2026-11-18_target_dense_native_off.md).
+
+The target native NVTX mode emits CMD ranges but no whole-step range, which the existing Nsight analyzer requires. A CPU probe reproduced the missing label on the current source. The same probe passed eight mode/rank pairs on a temporary correction that emits the existing `dense_native_sample` label only in observer modes. The correction stays outside the worktree while active jobs retain the current source.
 
 ### Historical evidence before the current checkpoint
 
@@ -308,7 +313,7 @@ Formal coarse total/F/B/optimizer error ≤5%, step error ≤10%, complete B mat
 
 1. Consume TP CPU qualification exp-1118-202320-936749. Confirm 120 rank-steps and 107,640 exact reconstructed parallel outputs and match the canonical business hash to the completed native report.
 2. Consume and independently verify Dense strict rank 1–3 results under coordinator session 75384. Reserve eight H800s for TP all-rank strict replay once qualification passes and the Dense allocations clear.
-3. Finish P3/P4/P6B formal five-warmup, ten-measured, three-repetition Dense/Qwen timing and full-model fake functionality. Retain active compute as diagnostic evidence.
+3. Verify the Dense native timing job's actual placement, off-mode work, per-rank outputs and owner exit. Integrate the CPU-verified NVTX step range once overlapping source readers release it. Finish the matched P3/P4/P6B timing, overlap and full-model fake functionality.
 4. Establish A resources after B. Finish full-model accuracy, final skill, English archive and worktree consolidation.
 
 ## 1. 规划完成情况

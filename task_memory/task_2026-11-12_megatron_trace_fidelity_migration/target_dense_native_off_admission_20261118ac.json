@@ -1,0 +1,117 @@
+{
+  "checked_at": "2026-11-18T12:41:00.554412+00:00",
+  "jobs": {
+    "invalid_affinity": {
+      "name": "exp-1118-203120-688866",
+      "uid": "8beb20ff-d8b0-41e6-8979-d2430a31eff9",
+      "created_at": "2026-11-18T12:31:20Z",
+      "phase": "Starting",
+      "reason": "RJobStarting",
+      "creator": "i-fengyicheng",
+      "resource_requests": {
+        "cpu": "32",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "4"
+      },
+      "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "affinity": {
+        "nodeAffinity": {
+          "requiredDuringSchedulingIgnoredDuringExecution": {
+            "nodeSelectorTerms": [
+              {
+                "matchFields": [
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0240.host.platform.shaipower.com",
+                      "gpu-h800-0282.host.platform.shaipower.com"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "replicas": [
+        {
+          "name": "exp-1118-203120-688866-cfcd2084",
+          "phase": "Pending",
+          "node": null,
+          "containers": []
+        }
+      ],
+      "events": [
+        {
+          "reason": "StartReplicaActionFailed",
+          "message": "Pod \"exp-1118-203120-688866-cfcd2084\" is invalid: spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchFields[0].values: Required value: must be only one value when `operator` is 'In' or 'NotIn' for node field selector"
+        },
+        {
+          "reason": "Start replica",
+          "message": "Start replica/exp-1118-203120-688866-cfcd2084"
+        }
+      ]
+    },
+    "corrected_affinity": {
+      "name": "exp-1118-203853-649461",
+      "uid": "ccf9500c-d8a5-49cb-96fa-8f400ffc5014",
+      "created_at": "2026-11-18T12:38:53Z",
+      "phase": "Starting",
+      "reason": "RJobStarting",
+      "creator": "i-fengyicheng",
+      "resource_requests": {
+        "cpu": "32",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "4"
+      },
+      "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "affinity": {
+        "nodeAffinity": {
+          "requiredDuringSchedulingIgnoredDuringExecution": {
+            "nodeSelectorTerms": [
+              {
+                "matchFields": [
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0240.host.platform.shaipower.com"
+                    ]
+                  },
+                  {
+                    "key": "metadata.name",
+                    "operator": "NotIn",
+                    "values": [
+                      "gpu-h800-0282.host.platform.shaipower.com"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "replicas": [
+        {
+          "name": "exp-1118-203853-649461-cfcd2084",
+          "phase": "Starting",
+          "node": null,
+          "containers": []
+        }
+      ],
+      "events": [
+        {
+          "reason": "FailedScheduling",
+          "message": "0/4621 nodes are available: coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[nvidia.com/gpu:{{4 0} {<nil>}  DecimalSI}] member gap 1, coscheduling: podGroup shai-core/exp-1118-203853-649461-default gets rejected due to Pod exp-1118-203853-649461-cfcd2084 is unschedulable even after PostFilter, assigned 0."
+        },
+        {
+          "reason": "Start replica",
+          "message": "Start replica/exp-1118-203853-649461-cfcd2084"
+        }
+      ]
+    }
+  }
+}
