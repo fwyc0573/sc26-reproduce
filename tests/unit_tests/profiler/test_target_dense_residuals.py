@@ -194,3 +194,92 @@ def test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage(module
     extra_row["activity_id"] = 999
     extra["unknown_activities"].append(extra_row)
     assert not residuals.explain_fake(extra, rank, policy)["qualified"]
+
+
+def test_exact_ranges_disambiguates_subset_provenance_and_supports_path_policy(modules, tmp_path):
+    residuals, _ = modules
+    source = tmp_path / "source.py"
+    source.write_text("evidence")
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    policy_path = tmp_path / "qwen_policy.json"
+    policy = {
+        "case": "expert_replicas",
+        "capture_kind": "native",
+        "evidence": "inspect subset vs superset ATen ranges",
+        "source_sha256": {str(source): digest},
+        "groups": [
+            {
+                "group": "subset_group",
+                "source": "source.py:1",
+                "counts_by_rank": {str(r): {"kernel": 1 if r == 0 else 0} for r in range(8)},
+                "selector": {
+                    "position": "before_optimizer",
+                    "activity": "kernel",
+                    "required_ranges": ["aten::empty", "aten::fill_"],
+                    "exact_ranges": True,
+                },
+            },
+            {
+                "group": "superset_group",
+                "source": "source.py:2",
+                "counts_by_rank": {str(r): {"kernel": 1 if r == 0 else 0} for r in range(8)},
+                "selector": {
+                    "position": "before_optimizer",
+                    "activity": "kernel",
+                    "required_ranges": ["aten::empty", "aten::fill_", "aten::ones"],
+                    "exact_ranges": True,
+                },
+            },
+        ],
+    }
+    policy_path.write_text(__import__("json").dumps(policy))
+    step = {
+        "label": "dense_native_sample|rank=0|sample=5",
+        "start_ns": 0,
+        "end_ns": 1000,
+        "global_tid": 100,
+        "phase_ranges": [
+            {"start": 50, "end": 100, "fields": {"phase": "compute", "op": "forward_step", "cmd_uid": "f0"}},
+            {"start": 700, "end": 800, "fields": {"phase": "compute", "op": "optimizer_step"}},
+        ],
+        "activities": [],
+        "unknown_activities": [
+            {
+                "activity": "kernel",
+                "activity_id": 1,
+                "kind": None,
+                "op": None,
+                "cmd_uid": None,
+                "launch_ns": 200,
+                "launch_tid": 100,
+                "start_ns": 1000,
+                "end_ns": 1010,
+                "enclosing_nvtx": [
+                    {"start": 0, "end": 1000, "tid": 100, "text": "dense_native_sample|rank=0|sample=5"},
+                    {"start": 190, "end": 210, "tid": 100, "text": "aten::empty"},
+                    {"start": 195, "end": 205, "tid": 100, "text": "aten::fill_, op_id = 1"},
+                ],
+            },
+            {
+                "activity": "kernel",
+                "activity_id": 2,
+                "kind": None,
+                "op": None,
+                "cmd_uid": None,
+                "launch_ns": 300,
+                "launch_tid": 100,
+                "start_ns": 1020,
+                "end_ns": 1030,
+                "enclosing_nvtx": [
+                    {"start": 0, "end": 1000, "tid": 100, "text": "dense_native_sample|rank=0|sample=5"},
+                    {"start": 285, "end": 315, "tid": 100, "text": "aten::ones"},
+                    {"start": 290, "end": 310, "tid": 100, "text": "aten::empty"},
+                    {"start": 295, "end": 305, "tid": 100, "text": "aten::fill_"},
+                ],
+            },
+        ],
+    }
+    res = residuals.explain_case(step, 0, "expert_replicas", "native", policy_path)
+    assert res["qualified"] is True
+    assert res["unexplained_activity_count"] == 0
+    assert {g["group"]: g["count"] for g in res["groups"]} == {"subset_group": 1, "superset_group": 1}

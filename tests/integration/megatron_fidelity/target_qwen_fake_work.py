@@ -1,13 +1,14 @@
 """Audit or time target Qwen fake work with qualified original native operands."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from functools import wraps
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from target_timing_cases import CASES, get_case
@@ -127,6 +128,76 @@ def load_local_mock_batches(entry):
         yield
 
 
+@contextmanager
+def capture_qwen_reduce_scatter(capture):
+    """Record torch.distributed.reduce_scatter without modifying frozen profiler sources."""
+    if capture is None or not (capture.cmd_args.do_trace or capture.cmd_args.trace_kernel_ground_truth_phase):
+        yield
+        return
+    import torch
+    from torch.distributed import distributed_c10d
+    from megatron.core import parallel_state
+
+    original = torch.distributed.reduce_scatter
+
+    def transport(input_, group_kind, group_ranks, async_op, reduce_op, source_rank,
+                  input_split_sizes, output_split_sizes, execute):
+        return execute()
+
+    transport.__name__ = "reduce_scatter"
+    recorded = capture.cmd_type.get_trace_decorator(
+        attrs={"input_": ["shape", "dtype"]},
+        comm_func="reducescatter",
+        dynamic_attrs={
+            "group": "group_kind",
+            "group_ranks": "group_ranks",
+            "async_op": "async_op",
+            "reduce_op": "reduce_op",
+            "source_rank": "source_rank",
+            "input_split_sizes": "input_split_sizes",
+            "output_split_sizes": "output_split_sizes",
+        },
+    )(transport)
+    cached_group_ranks = {}
+
+    @wraps(original)
+    def communicate(output, input_list, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+        current = capture.cmd_type.get_current_cmd()
+        if current is None or current.name_cmd not in ("get_batch", "forward_step", "backward_step", "loss_func"):
+            return original(output, input_list, op=op, group=group, async_op=async_op)
+        if not cached_group_ranks:
+            for candidate, kind in (
+                (parallel_state.get_tensor_model_parallel_group(), "tp"),
+                (parallel_state.get_expert_model_parallel_group(), "exp"),
+                (parallel_state.get_expert_tensor_parallel_group(), "tp"),
+                (parallel_state.get_expert_tensor_and_model_parallel_group(), "exp"),
+            ):
+                if candidate is not None and id(candidate) not in cached_group_ranks:
+                    cached_group_ranks[id(candidate)] = (kind, torch.distributed.get_process_group_ranks(candidate))
+        info = cached_group_ranks.get(id(group))
+        if info is None:
+            return original(output, input_list, op=op, group=group, async_op=async_op)
+        group_kind, group_ranks = info
+        total_shape = [sum(tensor.size(0) for tensor in input_list), *input_list[0].shape[1:]]
+        summary_input = SimpleNamespace(shape=total_shape, dtype=input_list[0].dtype)
+        return recorded(
+            summary_input,
+            group_kind,
+            group_ranks,
+            async_op,
+            op,
+            None,
+            [tensor.size(0) for tensor in input_list],
+            None,
+            lambda: original(output, input_list, op=op, group=group, async_op=async_op),
+        )
+
+    with ExitStack() as patches:
+        patches.enter_context(patch.object(torch.distributed, "reduce_scatter", communicate))
+        patches.enter_context(patch.object(distributed_c10d, "reduce_scatter", communicate))
+        yield
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
@@ -180,8 +251,8 @@ def main():
     from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
     from megatron.training.argument_utils import gpt_config_from_args, pretrain_cfg_container_from_args, resolve_tokenizer_vocab_size
     from target_dense_fake_work import compare_work
-    from target_dense_replay import replay_pipeline_inputs, replay_dense_steps
-    from target_qwen_parallel_replay import replay_target_parallel_inputs
+    from target_dense_replay import replay_pipeline_inputs
+    from target_qwen_parallel_replay import replay_qwen_timed_steps, replay_target_parallel_inputs
     from compare_dense_work_audits import identity
     if not Path(entry.__file__).resolve().is_relative_to(target) or torch.cuda.device_count() != 1:
         raise ValueError("Strict Qwen fake requires the pinned entry and one visible physical GPU")
@@ -247,13 +318,14 @@ def main():
         else:
             report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
                 scope="Target Qwen coarse timing with strict original input replay; formal accuracy is separate.")
-            # Install transport replay before capture so native TP/EP calls still
-            # reach capture; restore the initial state before the captured step.
+            # Install capture outer to timed replay so pre-loading and verification
+            # stay outside wall_ms/NVTX scopes while capture still wraps collectives.
             with load_local_mock_batches(entry), \
+                    capture.installed(entry), \
                     replay_target_parallel_inputs(case_directory / "parallel", ready,
                         business["deterministic_backward"], replay_range) as parallel, \
-                    capture.installed(entry), \
-                    replay_dense_steps(case_directory, reference, replay_range, qualified) as reductions, \
+                    capture_qwen_reduce_scatter(capture), \
+                    replay_qwen_timed_steps(case_directory, reference, replay_range, qualified) as reductions, \
                     replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference, replay_range) as pipeline:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                     entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)

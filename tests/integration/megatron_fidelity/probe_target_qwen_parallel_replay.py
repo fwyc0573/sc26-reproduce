@@ -21,8 +21,7 @@ def rank_probe(rank, target, directory):
     from megatron.core.utils import GlobalMemoryBuffer
     import capture_target_qwen_parallel_inputs as capture
     from parallel_collective_replay import qualify_parallel_collectives
-    from target_qwen_parallel_replay import replay_target_parallel_inputs
-    from qwen_parallel_replay import ParallelCollectiveReplay
+    from target_qwen_parallel_replay import _TimedStepReplay, replay_target_parallel_inputs
     from probe_target_capture import load
 
     root = Path(__file__).resolve().parents[3]
@@ -131,7 +130,6 @@ def rank_probe(rank, target, directory):
                        for item in replayed for check in item["checks"])
             intervals = []
             replay_depth = 0
-            reconstruct = ParallelCollectiveReplay.reconstruct
 
             @contextmanager
             def replay_range():
@@ -145,15 +143,17 @@ def rank_probe(rank, target, directory):
                         intervals.append("exit")
                         replay_depth -= 1
 
-            def timed_reconstruct(self, *args, **kwargs):
+            original_replay_into = _TimedStepReplay.replay_into
+
+            def timed_replay_into(self, *args, **kwargs):
                 assert replay_depth == 1
-                return reconstruct(self, *args, **kwargs)
+                return original_replay_into(self, *args, **kwargs)
 
             meter = capture_type(Command, 0, "on")
             meter.rank, meter.stage = rank, 0
             meter.cmd_args.is_scaling_mode = True
             with patch.object(torch.cuda, "synchronize", lambda: None), \
-                    patch.object(ParallelCollectiveReplay, "reconstruct", timed_reconstruct), \
+                    patch.object(_TimedStepReplay, "replay_into", timed_replay_into), \
                     replay_target_parallel_inputs(directory / "operands", readiness, True, replay_range) as timed:
                 with meter.parallel_collectives():
                     for value in range(2):

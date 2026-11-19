@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import sqlite3
 
+import pytest
+
 
 root = Path(__file__).resolve().parents[3]
 spec = importlib.util.spec_from_file_location(
@@ -527,3 +529,72 @@ def test_observed_profile_skips_warmup_provenance_serialization_and_preserves_me
     assert summary["complete_steps"] is True
     assert not summary["qualified_compute"]
     assert len(summary["ranks"][0]["samples"]) == 10
+
+
+def test_c10d_reduce_scatter_launch_scopes_separate_comm_in_forward_and_autograd_backward():
+    active_spec = importlib.util.spec_from_file_location(
+        "active_trace_for_rs_test",
+        root / "tests/integration/megatron_fidelity/build_active_compute_trace.py",
+    )
+    active_trace = importlib.util.module_from_spec(active_spec)
+    active_spec.loader.exec_module(active_trace)
+
+    with sqlite3.connect(":memory:") as conn:
+        conn.execute("CREATE TABLE NVTX_EVENTS (start, end, globalTid, text)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start, globalTid, correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start, end, streamId, globalPid, correlationId)")
+        pid = 1 << 24
+        main_tid = pid + 1
+        bwd_tid = pid + 2
+        fwd_label = "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=fwd-1"
+        bwd_label = "cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=bwd-1"
+        conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?)", [
+            (0, 2000, main_tid, "dense_native_sample|rank=0|sample=5"),
+            (100, 500, main_tid, fwd_label),
+            (110, 490, main_tid, fwd_label + "|phase=compute"),
+            (200, 300, main_tid, "c10d::reduce_scatter_, op_id = 1"),
+            (600, 1500, main_tid, bwd_label),
+            (610, 1490, main_tid, bwd_label + "|phase=compute"),
+            (700, 1300, bwd_tid, "autograd::engine::evaluate_function: MmBackward0"),
+            (710, 1290, bwd_tid, bwd_label + "|autograd_node=MmBackward0"),
+            (720, 1280, bwd_tid, bwd_label + "|phase=compute|autograd_node=MmBackward0"),
+            (800, 1000, bwd_tid, "c10d::reduce_scatter_, op_id = 2"),
+        ])
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?)", [
+            (150, main_tid, 101),
+            (250, main_tid, 102),
+            (750, bwd_tid, 103),
+            (850, bwd_tid, 104),
+        ])
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?)", [
+            (100_000, 1_100_000, 7, pid, 101),
+            (1_200_000, 4_200_000, 7, pid, 102),
+            (5_000_000, 7_000_000, 7, pid, 103),
+            (7_100_000, 12_100_000, 7, pid, 104),
+        ])
+        report = oracle.analyze(conn, "dense_native_sample")
+    step = report["steps"][0]
+    assert step["qualified"] is True
+    assert step["compute"]["active_ms"] == pytest.approx(3.0)
+    assert step["communication"]["active_ms"] == pytest.approx(8.0)
+    assert step["phases"]["forward_step"]["active_ms"] == pytest.approx(1.0)
+    assert step["phases"]["backward_step"]["active_ms"] == pytest.approx(2.0)
+
+    subop = (
+        "trace_src_func=reduce_scatter,duration=0.0,timestamp=97.0,"
+        "input__shape=[256, 1024],input__dtype=torch.bfloat16,group=tp,comm_func=reducescatter"
+    )
+    lines = [
+        "rank:0:forward_step(stage_id=0,batch_id=0,mg_state=steady,duration=1.0,"
+        "cmd_uid=fwd-1,timestamp=100.0,sub_operations=[])",
+        "rank:0:backward_step(stage_id=0,batch_id=0,mg_state=steady,duration=2.0,"
+        f"cmd_uid=bwd-1,timestamp=200.0,sub_operations=[{subop!r}])",
+    ]
+    # Add placeholder phase=comm range inside backward_step matching the sub_operation.
+    step_with_comm = dict(step, phase_ranges=[
+        dict(r) for r in step["phase_ranges"]
+    ] + [{"start": 800, "end": 1000, "fields": {"op": "backward_step", "phase": "comm", "cmd_uid": "bwd-1"}}])
+    corrected, converted = active_trace.convert_trace(lines, step_with_comm)
+    assert converted["compute_active_ms"] == pytest.approx(3.0)
+    assert [row["sub_operation_count"] for row in converted["commands"]] == [0, 1]
+    assert len(corrected) == 2

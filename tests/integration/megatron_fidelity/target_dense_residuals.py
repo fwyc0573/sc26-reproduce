@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 import hashlib
+import json
 from pathlib import Path
 import re
 
@@ -175,6 +176,7 @@ def explain_fake(step, rank, policy=None, capture_kind="fake"):
         sources[group["group"]] = group["source"]
     for activity in step["unknown_activities"]:
         names = provenance_names(activity, step)
+        non_step_names = names - {step["label"]}
         candidates = []
         for group in policy["groups"]:
             selector = group["selector"]
@@ -186,8 +188,12 @@ def explain_fake(step, rank, policy=None, capture_kind="fake"):
                       position == "before_forward" and forwards and launch < forwards[0][0] or
                       position == "before_optimizer" and optimizer and launch < optimizer[0] or
                       position == "after_optimizer" and optimizer and launch >= optimizer[1])
-            if (names and placed and activity["activity"] == selector["activity"]
-                    and selector.get("required_ranges") and set(selector["required_ranges"]) <= names):
+            required = selector.get("required_ranges")
+            if selector.get("exact_ranges"):
+                ranges_match = bool(required) and non_step_names == set(required)
+            else:
+                ranges_match = bool(required) and set(required) <= names
+            if names and placed and activity["activity"] == selector["activity"] and ranges_match:
                 candidates.append(group["group"])
         if len(candidates) == 1:
             assigned[activity["activity"], activity["activity_id"]] = candidates[0]
@@ -207,6 +213,8 @@ def explain_case(step, rank, case, capture_kind, policy=None):
         result = residual_report(step, {}, {}, {}, "No accepted case-specific residual policy.")
         result.update(policy_applied=False, qualified=False, case=case.name, capture_kind=capture_kind)
         return result
+    if isinstance(selected, Path):
+        selected = json.loads(selected.read_text())
     if not isinstance(selected, dict) or selected.get("case") != case.name:
         raise ValueError("Residual policy must be bound to this case")
     result = explain_fake(step, rank, selected, capture_kind)

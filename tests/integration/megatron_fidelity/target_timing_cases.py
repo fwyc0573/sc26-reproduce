@@ -64,10 +64,12 @@ CASES = {
         DENSE_PHASES, {"native": "dense", "fake": None}),
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261118d",
-        "20261120qwenformal2", DENSE_PHASES, {"native": None, "fake": None}, True),
+        "20261120qwenformal3", DENSE_PHASES,
+        {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True),
     "tensor_parallel": TimingCase("tensor_parallel", "qwen", 8, 2, 2, 2, 8, 16,
         "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261118v",
-        "20261120qwenformal2", DENSE_PHASES, {"native": None, "fake": None}, True),
+        "20261120qwenformal3", DENSE_PHASES,
+        {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True),
 }
 
 

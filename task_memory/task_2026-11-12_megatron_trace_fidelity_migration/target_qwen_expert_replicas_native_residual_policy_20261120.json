@@ -1,0 +1,720 @@
+{
+  "case": "expert_replicas",
+  "capture_kind": "native",
+  "evidence": "target_qwen_expert_replicas_q6_analysis_20261120qwennativeq6_expert_det.json native_reference launch-provenance audit across all 240 measured rank-samples + pinned target and core020_capture.py source inspection",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8"
+  },
+  "groups": [
+    {
+      "group": "token_or_step_zeros_empty",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2357 (total_num_tokens / step scalar zeros allocation)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 1
+        },
+        "2": {
+          "kernel": 1
+        },
+        "3": {
+          "kernel": 1
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "position": "before_forward",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::empty",
+          "aten::fill_",
+          "aten::zeros"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "token_or_step_zeros_zero",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2357 (total_num_tokens / step scalar zero_ fill)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 1
+        },
+        "2": {
+          "kernel": 1
+        },
+        "3": {
+          "kernel": 1
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "position": "before_forward",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::zero_",
+          "aten::zeros"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "stage0_moe_loss_scale_ones_alloc",
+      "source": "megatron/core/pipeline_parallel/schedules.py:261,361 (_compute_loss_scale torch.ones on stage 0)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::empty",
+          "aten::fill_",
+          "aten::ones"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "stage0_moe_loss_scale_ones_fill",
+      "source": "megatron/core/pipeline_parallel/schedules.py:261,361 (_compute_loss_scale ones fill_ on stage 0)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::ones"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "stage0_moe_loss_scale_mul",
+      "source": "megatron/core/pipeline_parallel/schedules.py:367 (MoEAuxLossAutoScaler scale multiply on stage 0)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 16
+        },
+        "1": {
+          "kernel": 16
+        },
+        "2": {
+          "kernel": 16
+        },
+        "3": {
+          "kernel": 16
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::mul"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "stage0_moe_loss_scale_div",
+      "source": "megatron/core/pipeline_parallel/schedules.py:367 (MoEAuxLossAutoScaler / num_microbatches on stage 0)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::div"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "stage0_moe_loss_scale_copy",
+      "source": "megatron/core/pipeline_parallel/schedules.py:367 (stage 0 MoE loss scale copy_)",
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 8
+        },
+        "1": {
+          "memcpy": 8
+        },
+        "2": {
+          "memcpy": 8
+        },
+        "3": {
+          "memcpy": 8
+        },
+        "4": {
+          "memcpy": 0
+        },
+        "5": {
+          "memcpy": 0
+        },
+        "6": {
+          "memcpy": 0
+        },
+        "7": {
+          "memcpy": 0
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "memcpy",
+        "required_ranges": [
+          "aten::copy_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "token_accumulation",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2397,2444 (8 microbatches total_num_tokens += num_tokens)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 8
+        },
+        "6": {
+          "kernel": 8
+        },
+        "7": {
+          "kernel": 8
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::add_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "microbatch_scalar_buffer_fill",
+      "source": "megatron/core/pipeline_parallel/schedules.py:329 (8 microbatches per-microbatch scalar fill)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 8
+        },
+        "6": {
+          "kernel": 8
+        },
+        "7": {
+          "kernel": 8
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::empty",
+          "aten::fill_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "pre_optimizer_scalar_construct_kernel",
+      "source": "megatron/core/rerun_state_machine.py:268; megatron/training/training.py:3287",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 2
+        },
+        "1": {
+          "kernel": 2
+        },
+        "2": {
+          "kernel": 2
+        },
+        "3": {
+          "kernel": 2
+        },
+        "4": {
+          "kernel": 2
+        },
+        "5": {
+          "kernel": 2
+        },
+        "6": {
+          "kernel": 2
+        },
+        "7": {
+          "kernel": 2
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::_to_copy",
+          "aten::empty_strided",
+          "aten::fill_",
+          "aten::to"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "pre_optimizer_scalar_construct_memcpy",
+      "source": "megatron/core/rerun_state_machine.py:268; megatron/training/training.py:3287",
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 2
+        },
+        "1": {
+          "memcpy": 2
+        },
+        "2": {
+          "memcpy": 2
+        },
+        "3": {
+          "memcpy": 2
+        },
+        "4": {
+          "memcpy": 2
+        },
+        "5": {
+          "memcpy": 2
+        },
+        "6": {
+          "memcpy": 2
+        },
+        "7": {
+          "memcpy": 2
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "memcpy",
+        "required_ranges": [
+          "aten::_to_copy",
+          "aten::copy_",
+          "aten::to"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "pre_optimizer_scalar_read",
+      "source": "megatron/core/rerun_state_machine.py:270; megatron/training/training.py:3294",
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 2
+        },
+        "1": {
+          "memcpy": 2
+        },
+        "2": {
+          "memcpy": 2
+        },
+        "3": {
+          "memcpy": 2
+        },
+        "4": {
+          "memcpy": 2
+        },
+        "5": {
+          "memcpy": 2
+        },
+        "6": {
+          "memcpy": 2
+        },
+        "7": {
+          "memcpy": 2
+        }
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "memcpy",
+        "required_ranges": [
+          "aten::_local_scalar_dense",
+          "aten::item"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "post_optimizer_scalar_construct_kernel",
+      "source": "megatron/training/utils/common_utils.py:379,402",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 2
+        },
+        "1": {
+          "kernel": 2
+        },
+        "2": {
+          "kernel": 2
+        },
+        "3": {
+          "kernel": 2
+        },
+        "4": {
+          "kernel": 2
+        },
+        "5": {
+          "kernel": 2
+        },
+        "6": {
+          "kernel": 2
+        },
+        "7": {
+          "kernel": 2
+        }
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::_to_copy",
+          "aten::empty_strided",
+          "aten::fill_",
+          "aten::to"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "post_optimizer_scalar_construct_memcpy",
+      "source": "megatron/training/utils/common_utils.py:379,402",
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 2
+        },
+        "1": {
+          "memcpy": 2
+        },
+        "2": {
+          "memcpy": 2
+        },
+        "3": {
+          "memcpy": 2
+        },
+        "4": {
+          "memcpy": 2
+        },
+        "5": {
+          "memcpy": 2
+        },
+        "6": {
+          "memcpy": 2
+        },
+        "7": {
+          "memcpy": 2
+        }
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "memcpy",
+        "required_ranges": [
+          "aten::_to_copy",
+          "aten::copy_",
+          "aten::to"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "post_optimizer_scalar_read",
+      "source": "megatron/profiler/core020_capture.py:345; megatron/training/utils/common_utils.py:381,385,404",
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 3
+        },
+        "1": {
+          "memcpy": 3
+        },
+        "2": {
+          "memcpy": 3
+        },
+        "3": {
+          "memcpy": 3
+        },
+        "4": {
+          "memcpy": 3
+        },
+        "5": {
+          "memcpy": 3
+        },
+        "6": {
+          "memcpy": 3
+        },
+        "7": {
+          "memcpy": 3
+        }
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "memcpy",
+        "required_ranges": [
+          "aten::_local_scalar_dense",
+          "aten::item"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "last_stage_loss_reporting_vstack",
+      "source": "megatron/training/training.py:3601 (torch.vstack loss reduction on stage 1)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::cat",
+          "aten::vstack"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "last_stage_loss_reporting_sum",
+      "source": "megatron/training/training.py:3601 (torch.vstack(...).sum(dim=0) on stage 1)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::sum"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "last_stage_loss_reporting_div",
+      "source": "megatron/training/training.py:3603 (val[0] / val[1] on stage 1)",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::div"
+        ],
+        "exact_ranges": true
+      }
+    }
+  ]
+}

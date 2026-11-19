@@ -50,7 +50,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
     forward_calls = []
     native_calls = []
     native_collectives = []
-    coalesced_collectives = []
+    c10d_nccl_collectives = []
     steps = []
     provenance_ranges = defaultdict(list)
     columns = {row[1] for row in conn.execute("PRAGMA table_info(NVTX_EVENTS)")}
@@ -73,12 +73,14 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
         if re.fullmatch(r"(?:c10d::allreduce_|nccl:all_reduce)(?:,.*)?", text):
             native_collectives.append(row)
         if re.fullmatch(
-            r"(?:c10d::(?:allreduce_coalesced|allgather_coalesced|allgather_into_tensor_coalesced|reduce_scatter_tensor_coalesced)_"
-            r"|nccl:(?:all_reduce|allreduce_coalesced|all_gather_into_tensor_coalesced|reduce_scatter_tensor_coalesced|coalesced))"
+            r"(?:c10d::(?:allreduce|allgather|_allgather_base|reduce_scatter|_reduce_scatter_base|alltoall|alltoall_base|broadcast"
+            r"|(?:allreduce|allgather|allgather_into_tensor|reduce_scatter_tensor)_coalesced)_"
+            r"|nccl:(?:all_reduce|all_gather|_all_gather_base|reduce_scatter|_reduce_scatter_base|all_to_all|broadcast"
+            r"|allreduce_coalesced|all_gather_into_tensor_coalesced|reduce_scatter_tensor_coalesced|coalesced))"
             r"(?:,.*)?",
             text,
         ):
-            coalesced_collectives.append(row)
+            c10d_nccl_collectives.append(row)
         if text.startswith("autograd::engine::evaluate_function: "):
             engine_ranges.append(row)
         if text.startswith("scaling_replay_io|"):
@@ -93,21 +95,6 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
             if (collective["tid"] == call["tid"] and call["start"] <= collective["start"]
                     and collective["end"] <= call["end"]):
                 ranges.append(dict(collective, fields=dict(call["fields"], phase="comm")))
-    dp_commands = defaultdict(list)
-    for row in ranges:
-        if row["fields"].get("op") == "dp_allreduce" and "phase" not in row["fields"]:
-            dp_commands[row["tid"]].append(row)
-    for tid, commands in dp_commands.items():
-        for collective in coalesced_collectives:
-            if collective["tid"] != tid:
-                continue
-            enclosing_dp = [cmd for cmd in commands
-                            if cmd["start"] <= collective["start"] and collective["end"] <= cmd["end"]]
-            command_ids = {cmd["fields"].get("cmd_uid") for cmd in enclosing_dp}
-            if len(command_ids) == 1 and None not in command_ids:
-                # Omit cmd_uid and native_call so explicit comm beats phase=compute
-                # without adding an extra boundary to fake sub_operations conversion.
-                ranges.append(dict(collective, fields={"op": "dp_allreduce", "phase": "comm"}))
     forward_commands = defaultdict(list)
     for row in ranges:
         if row["fields"].get("op") == "forward_step" and "phase" not in row["fields"]:
@@ -138,6 +125,37 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
             fields = children[0]["fields"]
             ranges.append(dict(engine, fields=dict(fields)))
             ranges.append(dict(engine, fields=dict(fields, phase="compute")))
+    parent_ops = ("get_batch", "forward_step", "backward_step", "loss_func", "dp_allreduce", "optimizer_step")
+    parent_commands_by_tid = defaultdict(list)
+    for row in ranges:
+        if ("phase" not in row["fields"]
+                and row["fields"].get("op") in parent_ops
+                and row["fields"].get("cmd_uid") is not None):
+            parent_commands_by_tid[row["tid"]].append(row)
+    parent_index = {}
+    for tid, thread_cmds in parent_commands_by_tid.items():
+        ordered = sorted(thread_cmds, key=lambda cmd: cmd["start"])
+        max_ends = []
+        max_end = 0
+        for cmd in ordered:
+            max_end = max(max_end, cmd["end"])
+            max_ends.append(max_end)
+        parent_index[tid] = ([cmd["start"] for cmd in ordered], max_ends, ordered)
+    for collective in c10d_nccl_collectives:
+        tid = collective["tid"]
+        starts, max_ends, ordered = parent_index.get(tid, ([], [], []))
+        idx = bisect_right(starts, collective["start"]) - 1
+        enclosing_identities = set()
+        while idx >= 0 and max_ends[idx] >= collective["end"]:
+            cmd = ordered[idx]
+            if cmd["start"] <= collective["start"] and collective["end"] <= cmd["end"]:
+                enclosing_identities.add((cmd["fields"]["op"], cmd["fields"]["cmd_uid"]))
+            idx -= 1
+        if len(enclosing_identities) == 1:
+            op, _ = next(iter(enclosing_identities))
+            # Omit cmd_uid and native_call so explicit comm beats phase=compute
+            # without adding an extra boundary to fake sub_operations conversion.
+            ranges.append(dict(collective, fields={"op": op, "phase": "comm"}))
     ranges_by_thread = defaultdict(list)
     for row in ranges:
         ranges_by_thread[row["tid"]].append(row)

@@ -655,7 +655,7 @@ def get_across_comm_type_and_comm_func(comm_group:list, comm_func:str):
         else:
             comm_func = "allreduce_tree"
 
-    elif "reduce_scatter" in comm_func:
+    elif "reduce_scatter" in comm_func or "reducescatter" in comm_func:
         # The checked-in analytical database contains ring/tree allreduce
         # measurements but no standalone reduce-scatter table.  A ring
         # reduce-scatter transfers exactly half of the allreduce volume for

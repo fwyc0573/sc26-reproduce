@@ -206,7 +206,8 @@ def test_shared_eight_gpu_limit(modules, tmp_path, requested, committed, blocked
 
 
 @pytest.mark.parametrize("case", QWEN)
-def test_qwen_unknown_residuals_keep_all_launch_provenance_unqualified(modules, case):
+def test_qwen_unknown_residuals_keep_all_launch_provenance_unqualified(modules, monkeypatch, case):
+    monkeypatch.setitem(modules.cases.get_case(case).residual_policies, "native", None)
     activities = [{"activity": "kernel", "activity_id": index, "start_ns": 10 * index,
         "end_ns": 10 * index + 5, "launch_ns": 10 * index, "name": f"unknown-{index}",
         "enclosing_nvtx": [{"text": "dense_native_sample|rank=0|sample=5"}, {"text": "aten::add"}]} for index in range(12)]
@@ -527,6 +528,110 @@ def test_qwen_policy_is_independent_and_added_through_one_registry_entry(modules
         specification.residual_policies["native"] = before
 
 
+def test_qwen_fake_work_captures_reduce_scatter_suboperations_without_editing_frozen_profiler(modules):
+    import importlib
+    from types import SimpleNamespace
+    import torch
+    from torch.distributed import distributed_c10d
+
+    fake_work = importlib.import_module("target_qwen_fake_work")
+    recorded = []
+
+    class DummyCmd:
+        _current = None
+
+        def __init__(self, name_cmd):
+            self.name_cmd = name_cmd
+            self.sub_operations = []
+            self.use_cuda = False
+            self.args = SimpleNamespace(do_trace=True, trace_kernel_ground_truth_phase=False, is_scaling_mode=True)
+
+        @staticmethod
+        def get_current_cmd():
+            return DummyCmd._current
+
+        def _is_timing_enabled(self):
+            return True
+
+        def phase_range(self, phase):
+            return __import__("contextlib").nullcontext()
+
+        def add_sub_operation(self, op_name, duration, attr_info, timestamp_ms=None):
+            recorded.append((op_name, duration, dict(attr_info)))
+
+        @staticmethod
+        def get_trace_decorator(attrs=None, group_type=None, comm_func=None, overlap_op=None, dynamic_attrs=None):
+            def deco(fn):
+                def wrapped(*a, **kw):
+                    duration = 0.0
+                    attr_info = {
+                        "input__shape": list(a[0].shape),
+                        "input__dtype": a[0].dtype,
+                        "group": a[1],
+                        "group_ranks": a[2],
+                        "async_op": a[3],
+                        "reduce_op": a[4],
+                        "source_rank": a[5],
+                        "input_split_sizes": a[6],
+                        "output_split_sizes": a[7],
+                        "comm_func": comm_func,
+                    }
+                    DummyCmd._current.add_sub_operation(fn.__name__, duration, attr_info)
+                    return a[8]()
+                return wrapped
+            return deco
+
+    fake_capture = SimpleNamespace(
+        cmd_type=DummyCmd,
+        cmd_args=SimpleNamespace(do_trace=True, trace_kernel_ground_truth_phase=False),
+    )
+    tp_group = object()
+    original_rs = torch.distributed.reduce_scatter
+    original_c10d_rs = distributed_c10d.reduce_scatter
+    fake_parallel_state = SimpleNamespace(
+        get_tensor_model_parallel_group=lambda: tp_group,
+        get_expert_model_parallel_group=lambda: None,
+        get_expert_tensor_parallel_group=lambda: None,
+        get_expert_tensor_and_model_parallel_group=lambda: None,
+    )
+    fake_megatron = SimpleNamespace(core=SimpleNamespace(parallel_state=fake_parallel_state))
+    try:
+        DummyCmd._current = DummyCmd("backward_step")
+        with __import__("unittest.mock").mock.patch.object(
+            torch.distributed, "reduce_scatter", lambda output, input_list, op=None, group=None, async_op=False: "ok"
+        ), __import__("unittest.mock").mock.patch.object(
+            distributed_c10d, "reduce_scatter", torch.distributed.reduce_scatter
+        ), __import__("unittest.mock").mock.patch.object(
+            torch.distributed, "get_process_group_ranks", lambda g: [0, 1]
+        ), __import__("unittest.mock").mock.patch.dict(
+            sys.modules,
+            {
+                "megatron": fake_megatron,
+                "megatron.core": fake_megatron.core,
+                "megatron.core.parallel_state": fake_parallel_state,
+            },
+        ):
+            with fake_work.capture_qwen_reduce_scatter(fake_capture):
+                assert torch.distributed.reduce_scatter is distributed_c10d.reduce_scatter
+                out = torch.zeros(128, 1024)
+                inp = [torch.zeros(100, 1024), torch.zeros(156, 1024)]
+                assert torch.distributed.reduce_scatter(out, inp, op=torch.distributed.ReduceOp.SUM, group=tp_group) == "ok"
+    finally:
+        DummyCmd._current = None
+        assert torch.distributed.reduce_scatter is original_rs
+        assert distributed_c10d.reduce_scatter is original_c10d_rs
+    assert len(recorded) == 1
+    op_name, duration, attrs = recorded[0]
+    assert op_name == "reduce_scatter"
+    assert duration == 0.0
+    assert attrs["comm_func"] == "reducescatter"
+    assert attrs["group"] == "tp"
+    assert attrs["group_ranks"] == [0, 1]
+    assert attrs["input__shape"] == [256, 1024]
+    assert attrs["input_split_sizes"] == [100, 156]
+
+
+
 def test_further_qwen_case_needs_one_registry_entry_not_caller_changes(modules, monkeypatch, capsys, tmp_path):
     specification = replace(modules.cases.get_case("expert_replicas"), name="additional_qwen",
         native_stem="additional_native", operand_stem="additional_operand", residual_policies={"native": None, "fake": None})
@@ -638,3 +743,288 @@ def test_native_timing_wrapper_enforces_deterministic_backward_and_rejects_audit
             "--audit-work",
         ])
     assert failure.value.code == 2
+
+
+def test_replay_qwen_timed_steps_preloads_uses_non_nested_ranges_and_refuses_mismatch(modules, monkeypatch, tmp_path):
+    from contextlib import contextmanager
+    import types
+    import torch
+
+    reductions_mod = importlib.import_module("dense_reduction_replay")
+    dense_replay_mod = importlib.import_module("target_dense_replay")
+    qwen_replay_mod = importlib.import_module("target_qwen_parallel_replay")
+    audit_mod = importlib.import_module("audit_old_dense_work")
+
+    native_dir = tmp_path / "native"
+    reductions_dir = native_dir / "samples/audit/reductions"
+
+    # Build step 0 operands for ranks 0..3:
+    # 0) 2-rank SUM on tensor([1.0, 2.0, 3.0, 4.0]) and peer tensor([10.0, 20.0, 30.0, 40.0])
+    # 1) 4-rank scalar FP32 SUM requiring a qualified scalar_schedule
+    rank_inputs = {
+        0: (torch.tensor([1.0, 2.0, 3.0, 4.0]), torch.tensor([1.0])),
+        1: (torch.tensor([10.0, 20.0, 30.0, 40.0]), torch.tensor([2.0])),
+        2: (None, torch.tensor([4.0])),
+        3: (None, torch.tensor([8.0])),
+    }
+    expected_vec = rank_inputs[0][0] + rank_inputs[1][0]
+    expected_scalar = ((rank_inputs[0][1] + rank_inputs[1][1]) + rank_inputs[2][1]) + rank_inputs[3][1]
+    for rank in range(4):
+        cap = reductions_mod.DenseReductionCapture(reductions_dir, rank, 0)
+        if rank in (0, 1):
+            vec = rank_inputs[rank][0].clone()
+            cap.all_reduce(vec, "SUM", [0, 1], lambda v=vec: v.copy_(expected_vec))
+        scalar = rank_inputs[rank][1].clone()
+        cap.all_reduce(scalar, "SUM", [0, 1, 2, 3], lambda s=scalar: s.copy_(expected_scalar))
+        cap.finish()
+
+    scalar_schedule = {
+        "passed": True,
+        "execution_completed": True,
+        "native_input_directory": str(reductions_dir),
+        "groups": [{"members": [0, 1, 2, 3], "shape": [1], "steps": [0], "tree": "(((0+1)+2)+3)"}],
+    }
+    qualification = {"scalar_schedule": scalar_schedule}
+    audit = {"logical_rank": 0, "steps": [{"ordinal": 0}], "initial_state": {"path": str(tmp_path / "init.pt")}}
+
+    observed_restore = []
+    monkeypatch.setattr(
+        dense_replay_replay := dense_replay_mod,
+        "restore_initial_state",
+        lambda model, opt, sched, path, ref: observed_restore.append(("init", path, ref["logical_rank"])) or "rng-token",
+    )
+    monkeypatch.setattr(dense_replay_mod, "restore_rng_state", lambda rng: observed_restore.append(("rng", rng)))
+    monkeypatch.setattr(torch.distributed, "get_backend", lambda: "fake")
+    monkeypatch.setattr(torch.distributed, "get_process_group_ranks", lambda group: list(group))
+    monkeypatch.setattr(torch.distributed, "all_reduce", lambda *a, **kw: None)
+    monkeypatch.setattr(
+        audit_mod,
+        "deterministic_backward",
+        lambda enabled: __import__("contextlib").nullcontext(),
+    )
+
+    fake_training = types.ModuleType("megatron.training.training")
+
+    def native_train_step(model, optimizer, opt_param_scheduler, corrupt_first=False):
+        vec = rank_inputs[0][0].clone()
+        if corrupt_first:
+            vec[0] += 99.0
+        torch.distributed.all_reduce(vec, group=[0, 1])
+        scalar = rank_inputs[0][1].clone()
+        torch.distributed.all_reduce(scalar, group=[0, 1, 2, 3])
+        return vec, scalar
+
+    fake_training.train_step = native_train_step
+    for name, mod in (
+        ("megatron", types.ModuleType("megatron")),
+        ("megatron.training", types.ModuleType("megatron.training")),
+        ("megatron.training.training", fake_training),
+    ):
+        monkeypatch.setitem(sys.modules, name, mod)
+
+    range_events = []
+    depth = 0
+
+    @contextmanager
+    def replay_range():
+        nonlocal depth
+        depth += 1
+        assert depth == 1, "Nested replay_range double-subtracts CMD intervals"
+        range_events.append("enter")
+        try:
+            yield
+        finally:
+            range_events.append("exit")
+            depth -= 1
+
+    with qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, replay_range, qualification) as reductions:
+        vec_out, scalar_out = fake_training.train_step("m", "o", "s")
+        assert torch.equal(vec_out, expected_vec)
+        assert torch.equal(scalar_out, expected_scalar)
+
+    assert observed_restore == [("init", str(tmp_path / "init.pt"), 0), ("rng", "rng-token")]
+    assert range_events == ["enter", "exit"] * 4
+    assert len(reductions) == 1 and len(reductions[0]["collectives"]) == 2
+    assert all(row["local_input_exact"] and row["output_exact"] for row in reductions[0]["collectives"])
+
+    range_events.clear()
+    with pytest.raises(ValueError, match="Fake local collective input differs from native"):
+        with qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, replay_range, qualification):
+            fake_training.train_step("m", "o", "s", corrupt_first=True)
+
+
+def test_qwen_fake_work_capture_outer_to_timed_replay_excludes_preload_and_verify(modules, monkeypatch, tmp_path):
+    from contextlib import ExitStack, contextmanager, nullcontext
+    from functools import wraps
+    import types
+    import torch
+    from torch.distributed import distributed_c10d
+
+    fake_work = importlib.import_module("target_qwen_fake_work")
+    dense_replay_mod = importlib.import_module("target_dense_replay")
+    qwen_replay_mod = importlib.import_module("target_qwen_parallel_replay")
+    capture_qwen_mod = importlib.import_module("capture_target_qwen_parallel_inputs")
+    parallel_mod = importlib.import_module("parallel_collective_replay")
+    reductions_mod = importlib.import_module("dense_reduction_replay")
+    audit_mod = importlib.import_module("audit_old_dense_work")
+
+    native_dir = tmp_path / "native"
+    red_dir = native_dir / "samples/audit/reductions"
+    par_dir = native_dir / "parallel"
+
+    # Populate 1 collective for _TimedReductionReplay (world=[0, 1]) and 1 parallel collective (tp=[0, 1]).
+    for rank in range(2):
+        cap = reductions_mod.DenseReductionCapture(red_dir, rank, 0)
+        t = torch.tensor([float(rank + 1), float(rank + 2)])
+        cap.all_reduce(t, "SUM", [0, 1], lambda tensor=t: tensor.copy_(torch.tensor([3.0, 5.0])))
+        cap.finish()
+
+        p_dir = par_dir / f"rank{rank}/step0"
+        p_dir.mkdir(parents=True, exist_ok=True)
+        pt_path = p_dir / "collective0.pt"
+        pt_path.write_text("stub")
+        meta = {
+            "rank": rank, "step": 0, "ordinal": 0, "group_ordinal": 0, "members": [0, 1],
+            "kind": "all_gather", "op": "SUM",
+            "input_identity": audit_mod.tensor_identity(torch.tensor([float(rank + 1)])),
+            "output_identity": audit_mod.tensor_identity(torch.tensor([1.0, 2.0])),
+            "bytes": pt_path.stat().st_size, "mtime_ns": pt_path.stat().st_mtime_ns,
+        }
+        (p_dir / "collectives.json").write_text(json.dumps({"completed": True, "records": [meta]}))
+
+    readiness = tmp_path / "parallel_ready.json"
+    readiness.write_text(json.dumps({"passed": True, "completed": True}))
+
+    class StubParallelVerifier:
+        def __init__(self, directory, rank, step, ready):
+            self.directory = Path(directory)
+            self.rank = rank
+            self.step = step
+            self.indexes = {
+                r: {((0, 1), 0): json.loads((self.directory / f"rank{r}/step{step}/collectives.json").read_text())["records"][0]}
+                for r in range(2)
+            }
+
+    monkeypatch.setattr(qwen_replay_mod, "ParallelCollectiveReplay", StubParallelVerifier)
+    monkeypatch.setattr(qwen_replay_mod, "assemble_collective", lambda record, inputs, peers: torch.tensor([1.0, 2.0]))
+    orig_torch_load = torch.load
+
+    def selective_load(path, **kwargs):
+        if "parallel" in str(path):
+            rank_num = int(Path(path).parts[-3][4:])
+            return {
+                "rank": rank_num, "step": 0, "ordinal": 0, "group_ordinal": 0,
+                "members": [0, 1], "kind": "all_gather", "op": "SUM",
+                "input": torch.tensor([float(rank_num + 1)]),
+            }
+        return orig_torch_load(path, **kwargs)
+
+    monkeypatch.setattr(torch, "load", selective_load)
+    tp_group = [0, 1]
+    world_group = [0, 1]
+    monkeypatch.setattr(dense_replay_mod, "restore_initial_state", lambda *a: "rng")
+    monkeypatch.setattr(dense_replay_mod, "restore_rng_state", lambda rng: None)
+    monkeypatch.setattr(torch.distributed, "get_backend", lambda: "fake")
+    monkeypatch.setattr(torch.distributed, "get_process_group_ranks", lambda group: list(group))
+    monkeypatch.setattr(torch.distributed, "all_reduce", lambda *a, **kw: None)
+    monkeypatch.setattr(distributed_c10d, "all_reduce", lambda *a, **kw: None)
+    monkeypatch.setattr(qwen_replay_mod, "deterministic_backward", lambda enabled: nullcontext())
+    monkeypatch.setattr(qwen_replay_mod, "target_parallel_groups", lambda: (tp_group,))
+    monkeypatch.setattr(qwen_replay_mod, "patch_target_tp_collective_aliases", lambda d: nullcontext())
+    monkeypatch.setattr(fake_work, "capture_qwen_reduce_scatter", lambda c: nullcontext())
+
+    events = []
+    capture_active = False
+
+    fake_training = types.ModuleType("megatron.training.training")
+
+    def native_train_step(model, optimizer, opt_param_scheduler):
+        assert capture_active is True
+        events.append("train_step_body")
+        t_red = torch.tensor([1.0, 2.0])
+        torch.distributed.all_reduce(t_red, group=world_group)
+        out_ag = torch.empty(2)
+        torch.distributed.all_gather_into_tensor(out_ag, torch.tensor([1.0]), group=tp_group)
+        return t_red, out_ag
+
+    fake_training.train_step = native_train_step
+    fake_megatron_training = types.ModuleType("megatron.training")
+    fake_megatron_training.get_args = lambda: SimpleNamespace(rank=0)
+    fake_megatron_training.training = fake_training
+    for name, mod in (
+        ("megatron", types.ModuleType("megatron")),
+        ("megatron.training", fake_megatron_training),
+        ("megatron.training.training", fake_training),
+    ):
+        monkeypatch.setitem(sys.modules, name, mod)
+
+    orig_step_init = qwen_replay_mod._TimedStepReplay.__init__
+    orig_step_finish = qwen_replay_mod._TimedStepReplay.finish
+    orig_red_init = qwen_replay_mod._TimedReductionReplay.__init__
+    orig_red_finish = qwen_replay_mod._TimedReductionReplay.finish
+
+    def spy(name, fn):
+        def wrapped(*a, **kw):
+            events.append((name, capture_active))
+            return fn(*a, **kw)
+        return wrapped
+
+    monkeypatch.setattr(qwen_replay_mod._TimedStepReplay, "__init__", spy("parallel_preload", orig_step_init))
+    monkeypatch.setattr(qwen_replay_mod._TimedStepReplay, "finish", spy("parallel_verify", orig_step_finish))
+    monkeypatch.setattr(qwen_replay_mod._TimedReductionReplay, "__init__", spy("reduction_preload", orig_red_init))
+    monkeypatch.setattr(qwen_replay_mod._TimedReductionReplay, "finish", spy("reduction_verify", orig_red_finish))
+
+    @contextmanager
+    def fake_capture_installed():
+        orig = fake_training.train_step
+
+        @wraps(orig)
+        def wrapped_step(*a, **kw):
+            nonlocal capture_active
+            orig_ar = torch.distributed.all_reduce
+            orig_ag = torch.distributed.all_gather_into_tensor
+
+            def cap_ar(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+                events.append(("capture_all_reduce", capture_active))
+                return orig_ar(tensor, op=op, group=group, async_op=async_op)
+
+            def cap_ag(out, inp, group=None, async_op=False):
+                events.append(("capture_all_gather", capture_active))
+                return orig_ag(out, inp, group=group, async_op=async_op)
+
+            capture_active = True
+            events.append(("capture_step_enter", capture_active))
+            try:
+                with __import__("unittest.mock").mock.patch.object(torch.distributed, "all_reduce", cap_ar), \
+                        __import__("unittest.mock").mock.patch.object(torch.distributed, "all_gather_into_tensor", cap_ag):
+                    return orig(*a, **kw)
+            finally:
+                events.append(("capture_step_exit", capture_active))
+                capture_active = False
+
+        with __import__("unittest.mock").mock.patch.object(fake_training, "train_step", wrapped_step):
+            yield
+
+    audit = {"logical_rank": 0, "steps": [{"ordinal": 0}], "initial_state": {"path": str(tmp_path / "init.pt")}}
+    with fake_capture_installed(), \
+            qwen_replay_mod.replay_target_parallel_inputs(par_dir, readiness, False, lambda: nullcontext()) as par_res, \
+            qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, lambda: nullcontext(), None) as red_res:
+        t_red, out_ag = fake_training.train_step("m", "o", "s")
+        assert torch.equal(t_red, torch.tensor([3.0, 5.0]))
+        assert torch.equal(out_ag, torch.tensor([1.0, 2.0]))
+
+    assert len(par_res) == 1 and len(red_res) == 1
+    assert events == [
+        ("reduction_preload", False),
+        ("parallel_preload", False),
+        ("capture_step_enter", True),
+        "train_step_body",
+        ("capture_all_reduce", True),
+        ("capture_all_gather", True),
+        ("capture_step_exit", True),
+        ("parallel_verify", False),
+        ("reduction_verify", False),
+    ]
+    source_text = Path(fake_work.__file__).read_text()
+    assert source_text.index("capture.installed(entry)") < source_text.rindex("replay_target_parallel_inputs(case_directory")
+    assert source_text.rindex("replay_target_parallel_inputs(case_directory") < source_text.index("replay_qwen_timed_steps(case_directory")
