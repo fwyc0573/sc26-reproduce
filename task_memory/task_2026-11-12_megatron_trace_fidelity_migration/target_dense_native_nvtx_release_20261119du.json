@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-19T11:01:08.067252+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-185220-271313",
+      "uid": "9681cc58-ead0-4547-8afc-3fda4e36b0ce",
+      "creator": "i-fengyicheng",
+      "live_phase": "Succeeded",
+      "saved_phase": "Succeeded",
+      "owner_exit_code": 0,
+      "container_exit_codes": [
+        0
+      ],
+      "source_count": 1826,
+      "source_mount_verified": true,
+      "image_verified": true
+    }
+  ]
+}
