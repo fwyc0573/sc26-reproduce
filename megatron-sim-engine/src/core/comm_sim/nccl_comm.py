@@ -239,6 +239,16 @@ NCCL_COMM_DB = {
         },
     },
     INTRA_COMM:{
+        'broadcast': {
+            2: {
+                # H800/Torch 2.11/NCCL 2.28.9 synchronized slower-rank medians,
+                # 3 x (5 warmup + 10 measured), source rank 0, one node.
+                # Evidence: target_qwen_tp_broadcast_business_20261119ds.json.
+                1024: 39.0079990029335,
+                2048: 41.152000427246094,
+                65536: 39.56799954175949,
+            },
+        },
         'send_recv': {
             2: {
                 2048: 101.07,
@@ -518,6 +528,12 @@ def _find_best_matching_config(gpu_num: int, across_comm_type: str, comm_func: s
     Returns:
         Tuple of (best_matching_gpu_num, correction_factor)
     """
+    if comm_func == "broadcast" and not NCCL_COMM_DB[across_comm_type].get(comm_func, {}).get(gpu_num):
+        raise ValueError(
+            f"No measured broadcast profile for {across_comm_type}, group size {gpu_num}; "
+            "broadcast requires an exact measured configuration"
+        )
+
     available_configs = list(NCCL_COMM_DB[across_comm_type][comm_func].keys())
 
     if gpu_num in available_configs:
@@ -657,6 +673,7 @@ def get_across_comm_type_and_comm_func(comm_group:list, comm_func:str):
         "reduce_scatter_tree",
         "reduce_scatter_ring",
         "send_recv",
+        "broadcast",
     ]:
         raise ValueError(f"comm_func:{comm_func} not supported")
 
@@ -710,7 +727,7 @@ def get_comm_op_exc_time(comm_group: List[int], data_size: int, comm_func: str) 
         reduce_scatter_factor = 0.5
 
     # Validate communication function exists
-    if profile_comm_func not in NCCL_COMM_DB[across_comm_type]:
+    if profile_comm_func != "broadcast" and profile_comm_func not in NCCL_COMM_DB[across_comm_type]:
         raise ValueError(f"{profile_comm_func} not in NCCL_COMM_DB for {across_comm_type}")
 
     # Find best matching GPU configuration and get correction factor
