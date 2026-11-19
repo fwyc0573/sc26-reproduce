@@ -57,6 +57,9 @@ def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="de
 
 
 def source_files(kind, task, matrix, fake_policy=None, case="dense", native_marker=None):
+    task = Path(task).resolve()
+    matrix = Path(matrix).resolve()
+    fake_policy = Path(fake_policy).resolve() if fake_policy else None
     case = get_case(case)
     scripts = ROOT / "tests/integration/megatron_fidelity"
     files = {scripts / name for name in (
@@ -85,8 +88,9 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
             if isinstance(policy, dict):
                 files.update(Path(filename) for filename in policy["source_sha256"])
             elif isinstance(policy, Path):
+                policy = policy.resolve()
                 files.add(policy)
-                files.update(Path(filename) for filename in read_json(policy)["source_sha256"])
+                files.update(Path(filename).resolve() for filename in read_json(policy)["source_sha256"])
         return sorted(files)
     files.add(task / "target_dense_native_nvtx_compute_submission_20261119dl.json")
     files.add(task / "test_report_2026-11-19_target_native_attribution.md")
@@ -106,14 +110,16 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
         files.update(task / name for name in ("target_dense_native_off_business_20261118ac.json", "target_dense_native_off_verified_20261118af.json"))
     if fake_policy:
         files.add(fake_policy)
-        files.update(Path(filename) for filename in read_json(fake_policy)["source_sha256"])
+        files.update(Path(filename).resolve() for filename in read_json(fake_policy)["source_sha256"])
     return sorted(files)
 
 
 def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
+    task = Path(task).resolve()
     matrix = Path(matrix).resolve()
+    fake_policy = Path(fake_policy).resolve() if fake_policy else None
     matrix_data = read_json(matrix)
     case = get_case(matrix_data.get("case", "dense"))
     case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}

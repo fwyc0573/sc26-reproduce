@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Qualified `20261120nativeq6` (`120/120` native rank-samples qualified, `backward` `53.534–54.546 ms` within `<1%` of fake); recorded `20261120formalq6` relative `--fake-residual-policy` failure RCA and fixed path `.resolve()` in `submit_target_dense_q6_analysis.py` (`214 passed`, `formalq6_v2` dry-run PASS). |
 | 2026-11-20 | Merged `trace-fidelity-qwen-formal` (`eb2470e`), fixed coalesced `dp_allreduce` launch-provenance attribution in `analyze_nsys_launches.py`, created Dense fake residual policy `target_dense_fake_residual_policy_20261120.json`, generated Qwen formal timing plans (`20261119qwenformal`), verified `453 passed` + 6 dry-runs, and ran `check-progress`. |
 | 2026-11-20 | Released `formal2` ranks 0–3 (48/48 PASS, 1,678 unchanged sources) and completed `20261119formalq6` (step `event_on` 3/3 PASS; fake out-of-CMD residual pattern verified across 240/240 samples; native `dp_allreduce` `_coalescing_manager` kernel inclusion isolated as the ~42 ms backward discrepancy). |
 | 2026-11-19 | Recorded user authorization (A1) to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session and verified live `Running` status of `formal2` jobs. |
@@ -6445,3 +6446,17 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
     - `20261119qwenformal` `expert_replicas` & `tensor_parallel` rank 0 (`gpu=1`, `cpu=8`, `128000Mi`, `H800`, `cmds=12`, `sources=1,682`, `blockers=[]`)
 - **self-check & doc refresh:** updated `plan.md` (`Current Integration` + `Modification History`) and wrote `check_progress_2026-11-20_dense_q6_and_qwen_merge.md` (`PASS 3｜TODO 6`, D1–D7 `CLEAR`, S1–S6 sound).
 - **next:** commit this slice, then submit 0-GPU `20261120nativeq6`, followed by parallel 0-GPU `20261120formalq6` + Qwen Wave 1 (`expert_replicas` native 8 H800).
+
+### 2026-11-20 01:03 HKT — `20261120nativeq6` PASS (`120/120` qualified, `backward` `53.5–54.5 ms`); `20261120formalq6` relative-path RCA & fix (`214 passed`)
+
+- **completed (`20261120nativeq6` 0-GPU CPU attribution):** `exp-1120-005104-442357` on `cpu-0125.host.platform.basemind.com` (`16:51:07–16:57:10Z`) finished `Succeeded`, `owner_exit_code=0`, `container_exit_codes=[0]`, `restartCount=0`, `freeze_released=True`, `source_hashes_unchanged=True`.
+  - Analysis `target_dense_q6_analysis_20261120nativeq6.json` (`cloud /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_q6_20261120nativeq6/`): `native_compute_qualified=True`, `complete_steps=True` on all 3 repetitions, `0` orphan correlations, `120/120` measured rank-samples `qualified=True` with `0` unexplained activities.
+  - Corrected `native_dw` GPU-active medians (`rep 0..2` × `ranks 0..3`):
+    - `total`: `151.979–154.095 ms` (`rep0: 152.000/152.045/153.565/154.074`, `rep1: 151.979/152.072/153.536/154.095`, `rep2: 152.015/152.057/153.562/154.056`)
+    - `forward`: `15.961–17.603 ms` (`rank0/1: 15.961–15.979`, `rank2/3: 17.561–17.603`)
+    - `backward`: `53.534–54.546 ms` (`rank0: 53.551/53.561/53.581`, `rank1: 53.556/53.585/53.590`, `rank2: 53.987/53.950/53.962`, `rank3: 54.546/54.534/54.512`) — matching `20261119formalq6` `fake_on_nvtx` (`53.533–54.087 ms`) within `<1%`; the DP rank-skew spread (`124.501–144.134 ms` communication union median) now cleanly lands in `communication` rather than `backward` compute.
+    - `optimizer`: `81.957–82.515 ms`.
+- **failed (first attempt `20261120formalq6`, 0 GPUs):** `exp-1120-005752-290762` on `cpu-0121.host.platform.shaipower.com` (`16:57:53–16:58:02Z`) failed with `container_exit_codes=[1]`, `restartCount=0`, `owner_exit_code=1`, `freeze_released=True` (`source_hashes_unchanged=True`).
+  - *RCA (`/data/ycfeng/tmp/rca-exp-1120-005752-290762/incident-logs.json` lines 146–150):* worker raised `FileNotFoundError: [Errno 2] No such file or directory: 'task_memory/.../target_dense_fake_residual_policy_20261120.json'` inside `verify_sources`, because `submit_target_dense_q6_analysis.py:108` inserted unresolved relative `fake_policy` into `plan["source_sha256"]`, while the container runs outside `ROOT`. Preserved `target_dense_q6_{plan,submission}_20261120formalq6.json` intact.
+- **fixed & verified (Step 4A):** updated `submit_target_dense_q6_analysis.py` (`source_files` and `prepare_plan`) to `.resolve()` `task`, `matrix`, `fake_policy`, and policy-bound paths; added `test_relative_fake_policy_resolves_to_absolute_source_keys` in `tests/unit_tests/profiler/test_target_dense_q6_launcher.py`. Re-ran `test_target_dense_q6_launcher.py` + `test_target_timing_cases.py` (`214 passed in 1.99s`) and `20261120formalq6_v2 --dry-run` (`sources=166`, all absolute keys, `dry_run=True`). Verified neither `target_qwen_*_timing_plan_20261119qwenformal.json` nor `qwen_*_native` plans bind `submit_target_dense_q6_analysis.py`.
+- **next:** commit this slice, then submit 0-GPU `20261120formalq6_v2` in parallel with Qwen Wave 1 (`expert_replicas` native timing, 8 H800).

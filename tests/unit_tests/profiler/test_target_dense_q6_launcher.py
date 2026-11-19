@@ -228,3 +228,36 @@ def test_release_refuses_false_terminal_resource_or_identity_evidence(launcher, 
         replicas[0]["status"]["containerStatuses"][0]["state"]["terminated"]["exitCode"] = 1
     with pytest.raises(ValueError):
         launcher.release_check(None, receipt, 0, lambda *args: (job, replicas))
+
+
+def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_path):
+    directory = Path(__file__).resolve().parents[3] / "tests/integration/megatron_fidelity"
+    monkeypatch.syspath_prepend(str(directory))
+    module = importlib.reload(importlib.import_module("submit_target_dense_q6_analysis"))
+    tmp_path.chmod(0o755)
+    matrix = setup_task(module, tmp_path)
+    (tmp_path / "target_dense_native_off_business_20261118ac.json").write_text("{}")
+    (tmp_path / "target_dense_native_off_verified_20261118af.json").write_text("{}")
+    (tmp_path / "test_report_2026-11-19_target_native_attribution.md").write_text("report")
+    source = tmp_path / "bound_source.py"
+    source.write_text("bound")
+    source.chmod(0o644)
+    policy = tmp_path / "relative_policy.json"
+    policy.write_text(json.dumps({"source_sha256": {str(source): module.sha256(source)}}))
+    policy.chmod(0o644)
+    monkeypatch.chdir(tmp_path)
+    fake_rel = Path("relative_policy.json")
+    native_receipt = json.loads((directory.parents[2] / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_nvtx_submission_20261119dw.json").read_text())
+    dw_path = tmp_path / "target_dense_native_nvtx_submission_20261119dw.json"
+    dw_data = json.loads(dw_path.read_text())
+    dw_data["source_sha256"] = native_receipt["source_sha256"]
+    dw_path.write_text(json.dumps(dw_data))
+    files = module.source_files("formal", Path("."), Path("matrix.json"), fake_rel)
+    assert all(path.is_absolute() for path in files)
+    assert policy.resolve() in files and source.resolve() in files
+    monkeypatch.setattr(module, "verify_sources", lambda hashes: None)
+    monkeypatch.setattr(module, "require_prerequisites", lambda *args, **kwargs: [])
+    # Verify prepare_plan preserves absolute paths in source_sha256 even when given relative Paths.
+    plan = module.prepare_plan("formal", "rel", Path("matrix.json"), Path("."), fake_rel)
+    assert all(Path(key).is_absolute() for key in plan["source_sha256"])
+    assert str(policy.resolve()) in plan["source_sha256"]
