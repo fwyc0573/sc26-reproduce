@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Merged `trace-fidelity-qwen-formal` (`eb2470e`), fixed coalesced `dp_allreduce` launch-provenance attribution in `analyze_nsys_launches.py`, created Dense fake residual policy `target_dense_fake_residual_policy_20261120.json`, generated Qwen formal timing plans (`20261119qwenformal`), verified `453 passed` + 6 dry-runs, and ran `check-progress`. |
 | 2026-11-20 | Released `formal2` ranks 0–3 (48/48 PASS, 1,678 unchanged sources) and completed `20261119formalq6` (step `event_on` 3/3 PASS; fake out-of-CMD residual pattern verified across 240/240 samples; native `dp_allreduce` `_coalescing_manager` kernel inclusion isolated as the ~42 ms backward discrepancy). |
 | 2026-11-19 | Recorded user authorization (A1) to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session and verified live `Running` status of `formal2` jobs. |
 | 2026-11-19 | Reviewed, corrected (`cpu: 16 -> 64`, per-rank threads `16 -> 8`), verified (447 passed) and committed Qwen formal Q6 preparation on `trace-fidelity-qwen-formal` (`b3bbdb6`); verified `formal2` local status (10/12 PASS per rank, 1,678 frozen hashes intact); paused RJob/cloud actions on Antigravity `/ds4-exec` route authorization. |
@@ -6426,3 +6427,21 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
   - **Root cause verified (`dx` + `param_and_grad_buffer.py:769-793` + `core020_capture.py:193-210,383`):** `_ParamAndGradBucketGroup.start_grad_sync` wraps `torch.distributed.all_reduce` in `with _coalescing_manager(communication_group, async_ops=async_op) as cm:`; inside the `with` block `all_reduce` only queues the work and exits `CMD.phase_range("comm")`, so `_coalescing_manager.__exit__()` launches the coalesced `ncclDevKernel_AllReduce_Sum_f16_RING_LL` (~`41.70–43.10 ms`) outside `"comm"` and directly under `dp_allreduce|phase=compute`. Subtracting the `dx`-measured NCCL all-reduce kernel leaves native pure backward compute at `53.54–54.55 ms`, matching fake `53.53–54.09 ms`.
 
 - **next:** hand back to planning model to review (a) source-bound fake residual policy (`--fake-residual-policy`), (b) handling of the `dp_allreduce` `_coalescing_manager` communication-vs-compute boundary / two-way backward reporting for `test_report_2026-11-19_target_dense_formal_q6.md`, and (c) merging `trace-fidelity-qwen-formal` (`b3bbdb6`) into MAIN.
+
+### 2026-11-20 00:50 HKT — Consolidated Qwen preparation (`eb2470e`), fixed coalesced `dp_allreduce` launch attribution, and qualified dry-runs (`453 passed`)
+
+- **completed (Step 1 merge):** verified clean tracked status on `MAIN` and `0` live task GPUs via personal StepMind API (`account_gpus`); merged `trace-fidelity-qwen-formal` (`b3bbdb6`) into `MAIN` with `--no-ff` (`eb2470e`, zero conflicts, 21 files).
+- **completed (Step 2 `dp_allreduce` coalesced collective launch attribution):**
+  - *Reason:* `param_and_grad_buffer.py:769` flushes coalesced DP bucket all-reduces inside `_coalescing_manager.__exit__()` (`c10d::allreduce_coalesced_` / `nccl:allreduce_coalesced`), outside `CMD.phase_range("comm")` and inside `dp_allreduce|phase=compute`.
+  - *Method:* updated `tests/integration/megatron_fidelity/analyze_nsys_launches.py` to record coalesced c10d/nccl collective NVTX ranges enclosed by a single launch-thread `dp_allreduce` CMD (`len(command_ids) == 1`) with `fields={"op": "dp_allreduce", "phase": "comm"}` (omitting `cmd_uid` and `native_call` so explicit `comm` beats `dp_allreduce|phase=compute` without disturbing `build_active_compute_trace.py`'s `scopes[cmd_uid]` sub-op count); no kernel-name classification used.
+  - *Verification:* added `test_coalesced_dp_allreduce_launch_scope_separates_comm_from_local_scaling_without_kernel_name` and `test_empty_fake_coalesced_dp_scope_preserves_active_trace_subop_conversion` in `tests/unit_tests/performance/test_nsys_launch_oracle.py`.
+- **completed (Step 3 Dense fake residual policy & Qwen matrix generation):**
+  - Created `target_dense_fake_residual_policy_20261120.json` (`0644`), binding 6 inspected target/capture files and 9 unique `(position, activity, required_ranges)` provenance groups matching all `240/240` measured fake rank-samples from `20261119formalq6`; added 4-rank regression `test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage` in `tests/unit_tests/profiler/test_target_dense_residuals.py`.
+  - Generated `target_qwen_expert_replicas_timing_plan_20261119qwenformal.json` and `target_qwen_tensor_parallel_timing_plan_20261119qwenformal.json` (`96` commands / `1,682` sources each, `"status": "prepared_not_submitted"`, `0644`).
+  - Verified full 23-file pytest suite (`453 passed in 5.47s`, `--basetemp=/data/ycfeng/tmp/pytest-main-20261120`) and all 6 StepMind `--dry-run` checks (`/data/ycfeng/tmp/sc26-dryruns-20261120/*.json`, `0` blockers, `0` active task GPUs):
+    - `20261120nativeq6` (`gpu=0`, `cpu=4`, `sources=157`, `prereq=1`)
+    - `20261120formalq6` (`gpu=0`, `cpu=4`, `sources=166`, `prereq=5`)
+    - `20261120qwennative` `expert_replicas` & `tensor_parallel` (`gpu=8`, `cpu=64`, `mem_gb=256`, `cmds=6`, `sources=1,686`, `blockers=[]`)
+    - `20261119qwenformal` `expert_replicas` & `tensor_parallel` rank 0 (`gpu=1`, `cpu=8`, `128000Mi`, `H800`, `cmds=12`, `sources=1,682`, `blockers=[]`)
+- **self-check & doc refresh:** updated `plan.md` (`Current Integration` + `Modification History`) and wrote `check_progress_2026-11-20_dense_q6_and_qwen_merge.md` (`PASS 3｜TODO 6`, D1–D7 `CLEAR`, S1–S6 sound).
+- **next:** commit this slice, then submit 0-GPU `20261120nativeq6`, followed by parallel 0-GPU `20261120formalq6` + Qwen Wave 1 (`expert_replicas` native 8 H800).

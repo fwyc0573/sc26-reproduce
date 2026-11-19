@@ -256,3 +256,93 @@ def test_explicit_cmd_phase_keeps_identity_inside_native_finalization():
     assert rows[625925]["op"] == "dp_allreduce"
     assert rows[625927]["cmd_uid"] is None
     assert rows[54709]["cmd_uid"] is None
+
+
+def test_coalesced_dp_allreduce_launch_scope_separates_comm_from_local_scaling_without_kernel_name():
+    with sqlite3.connect(":memory:") as conn:
+        conn.execute("CREATE TABLE StringIds (id INTEGER PRIMARY KEY, value TEXT)")
+        conn.execute("CREATE TABLE NVTX_EVENTS (start, end, globalTid, text)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start, globalTid, correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start, end, streamId, globalPid, correlationId, demangledName)")
+        pid = 1 << 24
+        tid = pid + 1
+        label = "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=dp-cmd-1"
+        conn.executemany("INSERT INTO StringIds VALUES (?, ?)", [
+            (1, "nccl_misleading_local_scale"),
+            (2, "aten_misleading_comm_kernel"),
+        ])
+        conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?)", [
+            (0, 1000, tid, "dense_native_sample|rank=0|sample=5"),
+            (100, 900, tid, label),
+            (105, 895, tid, label + "|phase=compute"),
+            (300, 800, tid, "c10d::allreduce_coalesced_, seq = 1, op_id = 2"),
+            (310, 790, tid, "nccl:allreduce_coalesced, op_id = 3"),
+        ])
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?)", [
+            (150, tid, 101),
+            (400, tid, 102),
+        ])
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?, ?)", [
+            (1_000_000, 3_000_000, 7, pid, 101, 1),
+            (4_000_000, 44_000_000, 22, pid, 102, 2),
+        ])
+        report = oracle.analyze(conn, "dense_native_sample")
+    assert report["qualified"]
+    step = report["steps"][0]
+    assert step["unknown_activities"] == []
+    assert step["compute"]["active_ms"] == 2.0
+    assert step["communication"]["active_ms"] == 40.0
+    by_corr = {row["correlation_id"]: row for row in step["activities"]}
+    assert by_corr[101]["kind"] == "compute"
+    assert by_corr[101]["op"] == "dp_allreduce"
+    assert by_corr[101]["cmd_uid"] == "dp-cmd-1"
+    assert by_corr[102]["kind"] == "comm"
+    assert by_corr[102]["op"] == "dp_allreduce"
+    assert by_corr[102]["cmd_uid"] is None
+
+
+def test_empty_fake_coalesced_dp_scope_preserves_active_trace_subop_conversion():
+    active_spec = importlib.util.spec_from_file_location(
+        "active_trace_for_coalesced_test",
+        root / "tests/integration/megatron_fidelity/build_active_compute_trace.py",
+    )
+    active_trace = importlib.util.module_from_spec(active_spec)
+    active_spec.loader.exec_module(active_trace)
+
+    with sqlite3.connect(":memory:") as conn:
+        conn.execute("CREATE TABLE NVTX_EVENTS (start, end, globalTid, text)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start, globalTid, correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start, end, streamId, globalPid, correlationId)")
+        pid = 1 << 24
+        tid = pid + 1
+        label = "cmd_trace|rank=0|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=dp-cmd-1"
+        conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?)", [
+            (0, 1000, tid, "dense_native_sample|rank=0|sample=5"),
+            (100, 900, tid, label),
+            (105, 895, tid, label + "|phase=compute"),
+            (200, 210, tid, label + "|phase=comm"),
+            (220, 230, tid, label + "|phase=comm"),
+            (300, 800, tid, "c10d::allreduce_coalesced_, op_id = 9"),
+        ])
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?)", (150, tid, 201))
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?)", (1_000_000, 3_000_000, 7, pid, 201))
+        report = oracle.analyze(conn, "dense_native_sample")
+    step = report["steps"][0]
+    assert step["qualified"]
+    subops = [
+        "trace_src_func=all_reduce,duration=0.0,timestamp=97.0,input__shape=[2048],input__dtype=torch.float16,group=dp,comm_func=allreduce",
+        "trace_src_func=all_reduce,duration=0.0,timestamp=98.0,input__shape=[2048],input__dtype=torch.float16,group=dp,comm_func=allreduce",
+    ]
+    line = (
+        "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,"
+        "duration=5.0,group_kind=dp,cmd_uid=dp-cmd-1,op_semantics=None,"
+        "finalize_base_duration_ms=5.0,input__shape=[4096],"
+        f"input__dtype=torch.float16,timestamp=100.0,sub_operations={subops})"
+    )
+    corrected, result = active_trace.convert_trace([line], step)
+    assert result["compute_active_ms"] == 2.0
+    assert result["commands"][0]["sub_operation_count"] == 2
+    _, _, fields = active_trace.trace_utils.parse_trace_line(corrected[0])
+    assert fields["duration"] == 2.0
+    assert fields["finalize_base_duration_ms"] == 2.0
+    assert len(fields["sub_operations"]) == 2

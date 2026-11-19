@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Consolidated `trace-fidelity-qwen-formal` (`eb2470e`); fixed `dp_allreduce` coalesced collective launch attribution (`c10d::*coalesced_`/`nccl:*` -> `comm`); created Dense 9-group fake residual policy and both Qwen formal matrices; verified 453 pytest checks and 6 StepMind dry-runs. |
 | 2026-11-19 | Dense get_batch recapture and four-rank admission pass; sample 11 outlier diagnosed as Nsight perturbation (formal inputs from `on` mode); TP2 broadcast measurement running. |
 | 2026-11-19 | get_batch capture and steady P2P partner fix pass company CPU admission zzdg (41 regressions, PP2/PP8 all-rank replay complete); next P3 loss-scale provenance, then Dense CUDA get_batch recapture. |
 | 2026-11-19 | Released first batch CPU failure, corrected broadcast source rank parsing, and verified39 local regressions; full native schedule proof remains pending. |
@@ -115,7 +116,14 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-19 18:45 HKT
+## Current Integration — 2026-11-20 00:50 HKT
+
+- Dense formal matrix `20261119formal2` finished `48/48 PASS` across all four ranks (`exp-1119-202327-672382`, `exp-1119-202457-299938`, `exp-1119-202537-232480`, `exp-1119-202617-531871`), all `Succeeded`, owner/container `0/[0]`, `0` restarts, and all `1,678` frozen hashes released. Currently `0` live task GPUs are active.
+- Initial Dense Q6 run `20261119formalq6` (`exp-1120-000001-326951`, 0-GPU CPU) completed: formal `event_on` step simulation PASSES all 3 repetitions (`5.725665%`, `9.363542%`, `4.797494%` vs `<= 10%` against native trace-off `ac`), `forward` (`0.05%–1.50%`) and `optimizer` (`0.0005%–0.34%`) match within `5%`, all `240/240` fake measured rank-samples share one deterministic 9-group out-of-CMD provenance sequence, and the `43.4%–47.7%` backward discrepancy was traced to `_ParamAndGradBucketGroup.start_grad_sync` flushing coalesced DP collectives inside `_coalescing_manager.__exit__()` (`c10d::allreduce_coalesced_` / `nccl:allreduce_coalesced`) outside `CMD.phase_range("comm")`.
+- Merged `trace-fidelity-qwen-formal` (`b3bbdb6`) cleanly into `MAIN` (`eb2470e`), fixed coalesced DP collective launch attribution in `analyze_nsys_launches.py`, created source-bound `target_dense_fake_residual_policy_20261120.json` (`0644`), and generated both 96-command Qwen formal plans (`20261119qwenformal`).
+- Verification: `453 passed in 5.47s` across 23 unit/performance/profiler files; all 6 StepMind `--dry-run` checks (`nativeq6`, `formalq6`, Qwen expert/TP native, Qwen expert/TP rank-0 fake) pass cleanly (`0` blockers, `0` active GPUs). Ready to launch `20261120nativeq6` -> parallel `20261120formalq6` + Qwen 8-H800 waves under the 8-GPU limit.
+
+## Previous Integration — 2026-11-19 18:45 HKT
 
 - Dense get_batch is now captured (zzdj, ranks 0-3, released in dn) and the four-rank simulator admission do passes all 10 samples with get_batch 4 per rank; this closes the zzcm refusal. Its step values are diagnostic only.
 - The sample 11 outlier (1213.95 ms) is Nsight perturbation: every on_nvtx capture has a 300-350 ms host stall near iteration 12 (Qwen: every 1-2 iterations), the native NVTX run is slow at the same iteration, while native trace-off and fake `on` are flat. Formal simulator inputs therefore come from fake `on` captures and the reference from native trace-off; Nsight modes serve attribution only. No code change, no sample trimming.

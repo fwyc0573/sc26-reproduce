@@ -43,6 +43,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
     forward_calls = []
     native_calls = []
     native_collectives = []
+    coalesced_collectives = []
     steps = []
     provenance_ranges = defaultdict(list)
     columns = {row[1] for row in conn.execute("PRAGMA table_info(NVTX_EVENTS)")}
@@ -64,6 +65,13 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             native_calls.append(dict(row, fields={"op": "finalize_model_grads", "native_call": text}))
         if re.fullmatch(r"(?:c10d::allreduce_|nccl:all_reduce)(?:,.*)?", text):
             native_collectives.append(row)
+        if re.fullmatch(
+            r"(?:c10d::(?:allreduce_coalesced|allgather_coalesced|allgather_into_tensor_coalesced|reduce_scatter_tensor_coalesced)_"
+            r"|nccl:(?:all_reduce|allreduce_coalesced|all_gather_into_tensor_coalesced|reduce_scatter_tensor_coalesced|coalesced))"
+            r"(?:,.*)?",
+            text,
+        ):
+            coalesced_collectives.append(row)
         if text.startswith("autograd::engine::evaluate_function: "):
             engine_ranges.append(row)
         if text.startswith("scaling_replay_io|"):
@@ -78,6 +86,21 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             if (collective["tid"] == call["tid"] and call["start"] <= collective["start"]
                     and collective["end"] <= call["end"]):
                 ranges.append(dict(collective, fields=dict(call["fields"], phase="comm")))
+    dp_commands = defaultdict(list)
+    for row in ranges:
+        if row["fields"].get("op") == "dp_allreduce" and "phase" not in row["fields"]:
+            dp_commands[row["tid"]].append(row)
+    for tid, commands in dp_commands.items():
+        for collective in coalesced_collectives:
+            if collective["tid"] != tid:
+                continue
+            enclosing_dp = [cmd for cmd in commands
+                            if cmd["start"] <= collective["start"] and collective["end"] <= cmd["end"]]
+            command_ids = {cmd["fields"].get("cmd_uid") for cmd in enclosing_dp}
+            if len(command_ids) == 1 and None not in command_ids:
+                # Omit cmd_uid and native_call so explicit comm beats phase=compute
+                # without adding an extra boundary to fake sub_operations conversion.
+                ranges.append(dict(collective, fields={"op": "dp_allreduce", "phase": "comm"}))
     forward_commands = defaultdict(list)
     for row in ranges:
         if row["fields"].get("op") == "forward_step" and "phase" not in row["fields"]:

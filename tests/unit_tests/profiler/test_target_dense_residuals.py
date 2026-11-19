@@ -166,3 +166,31 @@ def test_sqlite_provenance_is_on_launch_thread_and_not_gpu_execution_window(modu
     activity = step["unknown_activities"][0]
     assert activity["start_ns"] > step["end_ns"]
     assert {scope["text"] for scope in activity["enclosing_nvtx"]} == {"dense_native_sample|rank=0|sample=5", "aten::add_, op_id = 3"}
+
+
+@pytest.mark.parametrize("rank", range(4))
+def test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage(modules, rank):
+    import json
+
+    residuals, _ = modules
+    policy_path = (
+        Path(__file__).resolve().parents[3]
+        / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
+        / "target_dense_fake_residual_policy_20261120.json"
+    )
+    policy = json.loads(policy_path.read_text())
+    step = native_step(rank)
+    direct = residuals.explain_fake(step, rank, policy)
+    by_case = residuals.explain_case(step, rank, "dense", "fake", policy)
+    assert direct["qualified"] and by_case["qualified"]
+    assert direct["unexplained_activity_count"] == 0
+    assert len(direct["groups"]) == 9
+    assert all(row["exact_counts"] for row in direct["groups"])
+    missing = copy.deepcopy(step)
+    missing["unknown_activities"].pop()
+    assert not residuals.explain_fake(missing, rank, policy)["qualified"]
+    extra = copy.deepcopy(step)
+    extra_row = copy.deepcopy(extra["unknown_activities"][0])
+    extra_row["activity_id"] = 999
+    extra["unknown_activities"].append(extra_row)
+    assert not residuals.explain_fake(extra, rank, policy)["qualified"]

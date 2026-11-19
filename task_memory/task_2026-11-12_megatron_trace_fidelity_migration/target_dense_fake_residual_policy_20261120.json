@@ -1,0 +1,150 @@
+{
+  "case": "dense",
+  "capture_kind": "fake",
+  "evidence": "target_dense_q6_analysis_20261119formalq6.json fake_nvtx and fake_on_nvtx launch-provenance audit across all 240 measured rank-samples + pinned target and fake capture source inspection",
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_fake_work.py": "0238af74aee115f8fd43036e89fd02ef699dce891fe66ca3a1868f6ff383ee3f"
+  },
+  "groups": [
+    {
+      "group": "fake_token_initialization",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2357",
+      "counts_by_rank": {
+        "0": {"kernel": 1},
+        "1": {"kernel": 1},
+        "2": {"kernel": 1},
+        "3": {"kernel": 1}
+      },
+      "selector": {
+        "position": "before_forward",
+        "activity": "kernel",
+        "required_ranges": ["aten::zeros", "aten::zero_", "aten::fill_"]
+      }
+    },
+    {
+      "group": "fake_token_accumulation",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2397,2444",
+      "counts_by_rank": {
+        "0": {"kernel": 4},
+        "1": {"kernel": 4},
+        "2": {"kernel": 4},
+        "3": {"kernel": 4}
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "kernel",
+        "required_ranges": ["aten::add_"]
+      }
+    },
+    {
+      "group": "fake_pre_optimizer_scalar_construct",
+      "source": "megatron/core/rerun_state_machine.py:268; megatron/training/training.py:3287",
+      "counts_by_rank": {
+        "0": {"memcpy": 2},
+        "1": {"memcpy": 2},
+        "2": {"memcpy": 2},
+        "3": {"memcpy": 2}
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "memcpy",
+        "required_ranges": ["aten::to", "aten::_to_copy", "aten::copy_"]
+      }
+    },
+    {
+      "group": "fake_pre_optimizer_scalar_read",
+      "source": "megatron/core/rerun_state_machine.py:270; megatron/training/training.py:3294",
+      "counts_by_rank": {
+        "0": {"memcpy": 2},
+        "1": {"memcpy": 2},
+        "2": {"memcpy": 2},
+        "3": {"memcpy": 2}
+      },
+      "selector": {
+        "position": "before_optimizer",
+        "activity": "memcpy",
+        "required_ranges": ["aten::item", "aten::_local_scalar_dense"]
+      }
+    },
+    {
+      "group": "fake_post_optimizer_scalar_construct",
+      "source": "megatron/training/utils/common_utils.py:381,402",
+      "counts_by_rank": {
+        "0": {"memcpy": 2},
+        "1": {"memcpy": 2},
+        "2": {"memcpy": 2},
+        "3": {"memcpy": 2}
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "memcpy",
+        "required_ranges": ["aten::to", "aten::_to_copy", "aten::copy_"]
+      }
+    },
+    {
+      "group": "fake_post_optimizer_scalar_read",
+      "source": "megatron/profiler/core020_capture.py:345; megatron/training/utils/common_utils.py:379,385,404",
+      "counts_by_rank": {
+        "0": {"memcpy": 5},
+        "1": {"memcpy": 5},
+        "2": {"memcpy": 5},
+        "3": {"memcpy": 5}
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "memcpy",
+        "required_ranges": ["aten::item", "aten::_local_scalar_dense"]
+      }
+    },
+    {
+      "group": "fake_loss_reporting_cat",
+      "source": "megatron/training/training.py:3601",
+      "counts_by_rank": {
+        "0": {"kernel": 0},
+        "1": {"kernel": 0},
+        "2": {"kernel": 1},
+        "3": {"kernel": 1}
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": ["aten::cat"]
+      }
+    },
+    {
+      "group": "fake_loss_reporting_sum",
+      "source": "megatron/training/training.py:3601",
+      "counts_by_rank": {
+        "0": {"kernel": 0},
+        "1": {"kernel": 0},
+        "2": {"kernel": 1},
+        "3": {"kernel": 1}
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": ["aten::sum"]
+      }
+    },
+    {
+      "group": "fake_loss_reporting_div",
+      "source": "megatron/training/training.py:3603",
+      "counts_by_rank": {
+        "0": {"kernel": 0},
+        "1": {"kernel": 0},
+        "2": {"kernel": 1},
+        "3": {"kernel": 1}
+      },
+      "selector": {
+        "position": "after_optimizer",
+        "activity": "kernel",
+        "required_ranges": ["aten::div"]
+      }
+    }
+  ]
+}
