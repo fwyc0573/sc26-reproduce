@@ -12,7 +12,7 @@ import sqlite3
 import subprocess
 import sys
 
-from analyze_nsys_launches import analyze
+from analyze_nsys_launches import analyze, step_ordinal
 from analyze_old_dense_native_controls import PHASE_OPERATIONS, export_commands, summarize_steps
 from build_active_compute_trace import convert_trace, trace_utils
 from prepare_old_dense_simulation import rebase_step_trace
@@ -122,7 +122,7 @@ def native_steps(inputs, business_path, verified_path, case="dense"):
                      "repetition_medians_ms": medians, "descriptive": spread(medians)}
 
 
-def observed_profile(inputs, profile, database, destination):
+def observed_profile(inputs, profile, database, destination, warmup_steps=5):
     destination.parent.mkdir(parents=True, exist_ok=True)
     scratch_sqlite = None
     try:
@@ -138,26 +138,34 @@ def observed_profile(inputs, profile, database, destination):
             with destination.with_suffix(".export.log").open("x") as output:
                 subprocess.run(command, check=True, stdout=output, stderr=subprocess.STDOUT)
         with sqlite3.connect("file:" + str(Path(database).resolve()) + "?mode=ro", uri=True) as connection:
-            result = analyze(connection, "dense_native_sample")
+            result = analyze(connection, "dense_native_sample", warmup_steps=warmup_steps)
     finally:
         if scratch_sqlite is not None:
             scratch_sqlite.unlink(missing_ok=True)
+    base_omitted = ("activities", "kernels", "replay_activities", "phase_ranges", "unknown_kernels")
+    compact_steps = []
+    for step in result["steps"]:
+        ordinal = step_ordinal(step["label"])
+        is_warmup = warmup_steps > 0 and ordinal is not None and ordinal < warmup_steps
+        omitted = base_omitted + (("unknown_activities",) if is_warmup else ())
+        summary = {
+            key: value for key, value in step.items() if key not in omitted
+        } | {
+            "activity_count": len(step["activities"]),
+            "kernel_count": len(step["kernels"]),
+            "replay_activity_count": len(step["replay_activities"]),
+            "phase_range_count": len(step["phase_ranges"]),
+            "unknown_activity_count": len(step["unknown_activities"]),
+            "unknown_kernel_count": len(step["unknown_kernels"]),
+        }
+        if is_warmup:
+            summary["warmup"] = True
+        compact_steps.append(summary)
     compact = {
         "qualified": result["qualified"],
         "activity_tables": result["activity_tables"],
         "orphan_correlations": result["orphan_correlations"],
-        "steps": [
-            {
-                key: value for key, value in step.items()
-                if key not in ("activities", "kernels", "replay_activities", "phase_ranges")
-            } | {
-                "activity_count": len(step["activities"]),
-                "kernel_count": len(step["kernels"]),
-                "replay_activity_count": len(step["replay_activities"]),
-                "phase_range_count": len(step["phase_ranges"]),
-            }
-            for step in result["steps"]
-        ],
+        "steps": compact_steps,
     }
     write_json(destination.with_suffix(".launches.json"), compact)
     return result

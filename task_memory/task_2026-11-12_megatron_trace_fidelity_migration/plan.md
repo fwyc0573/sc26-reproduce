@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Matched `deterministic_backward=True` Qwen native Waves 1B & 2B PASS (`20261120qwennativedet`); `20261120qwennativeq6_expert_det` & `20261120qwenadmission_expert` PASS (`10/10`); `expert_replicas` `20261120qwenformal2` ranks 0–3 released, 4–7 running; warmup `.launches.json` serialization optimized (`720 passed`). |
 | 2026-11-20 | Dense formal Q6 PASS (`20261120formalq6_v2`, `48/48` compute `<=1.50%`, `3/3` steps `4.80%–9.36%`); Qwen Wave 1/2 baseline controls PASS (`20261120qwennative`); fixed `20261119qwenformal` `deterministic_backward=True` mismatch and JuiceFS SQLite export bottleneck (`457 passed`, `20` dry-runs OK). |
 | 2026-11-20 | Consolidated `trace-fidelity-qwen-formal` (`eb2470e`); fixed `dp_allreduce` coalesced collective launch attribution (`c10d::*coalesced_`/`nccl:*` -> `comm`); created Dense 9-group fake residual policy and both Qwen formal matrices; verified 453 pytest checks and 6 StepMind dry-runs. |
 | 2026-11-19 | Dense get_batch recapture and four-rank admission pass; sample 11 outlier diagnosed as Nsight perturbation (formal inputs from `on` mode); TP2 broadcast measurement running. |
@@ -117,7 +118,14 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-20 03:15 HKT
+## Current Integration — 2026-11-20 05:40 HKT
+
+- **Qwen Waves 1B & 2B (`20261120qwennativedet`, matched `deterministic_backward=True`) COMPLETE & RELEASED:** `expert_replicas` (`exp-1120-031355-148926`) and `tensor_parallel` (`exp-1120-035245-340183`) both `Succeeded` (`6/6` windows `rc=0`, `0` restarts, `1,687` sources unchanged, `verified.passed=True`).
+- **Qwen `expert_replicas` attribution & early admission COMPLETE (`0` GPUs):** `20261120qwennativeq6_expert_det` (`exp-1120-035227-415763`, `execution_completed=True`, `complete_steps=True`, `0` orphans) and `20261120qwenadmission_expert` (`exp-1120-053236-400836`, `simulation_admission_completed=True`, `10/10` measured samples, `0` failures) both `Succeeded` and released (`freeze_released=True`).
+- **Qwen `expert_replicas` `20261120qwenformal2` (4/8 H800 active):** Ranks `0..3` `Succeeded` (`12/12 PASS` each, `freeze_released=True`), Ranks `4..7` running cleanly on 4 distinct H800 nodes (`11/12`, `8/12`, `6/12`, `4/12` done, `0` failures).
+- **Warmup serialization optimized (`720 passed in 22.03s`):** skipped warmup `launch_provenance` / `explain_*` / `.launches.json` `unknown_activities` & `unknown_kernels` serialization while preserving all `0..14` step counts and measured-sample provenance. Ready to launch `20261120qwennativeq6_tp_det`, finish `expert_replicas` + `formalq6_expert_raw`, and run Wave 4B `tensor_parallel` `20261120qwenformal2`.
+
+## Previous Integration — 2026-11-20 03:15 HKT
 
 - **Dense GPT-6.7B formal Q6 COMPLETE & PASSED (`57eee4e`):** `20261120nativeq6` (`exp-1120-005104-442357`, `120/120` qualified) and `20261120formalq6_v2` (`exp-1120-010353-430436`, `360/360` qualified) pass every Q6 criterion (`48/48` compute cells `<= 5%`, worst `1.499494%`; `3/3` `event_on` step repetitions `<= 10%`: `5.725665%`, `9.363542%`, `4.797494%`), published in [test_report_2026-11-19_target_dense_formal_q6.md](test_report_2026-11-19_target_dense_formal_q6.md).
 - **Qwen3 MoE baseline controls & RCA resolved:** Wave 1 (`expert_replicas` `20261120qwennative`, `exp-1120-010436-136139`) and Wave 2 (`tensor_parallel` `20261120qwennative`, `exp-1120-014202-578917`) both `Succeeded` (`6/6` windows `rc=0`) as `deterministic_backward=False` controls. Wave 3 `20261119qwenformal` ranks 0 & 1 (`exp-1120-023127-187868`, `exp-1120-023228-330727`) exposed a `deterministic=False` MoE routing drift against `20261117x` (`deterministic=True`) operands (`qwen_parallel_replay.py:104`, released), and superseded CPU jobs `20261120qwennativeq6_{expert,tp}` were stopped and released after exposing JuiceFS SQLite export & Python linear-scan bottlenecks.

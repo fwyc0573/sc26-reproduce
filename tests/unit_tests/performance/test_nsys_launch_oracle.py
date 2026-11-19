@@ -455,5 +455,75 @@ def test_observed_profile_exports_to_tmpdir_cleans_sqlite_and_writes_compact_lau
     assert step_summary["activity_count"] == 1
     assert step_summary["kernel_count"] == 1
     assert step_summary["phase_range_count"] == 1
-    for omitted in ("activities", "kernels", "replay_activities", "phase_ranges"):
+    for omitted in ("activities", "kernels", "replay_activities", "phase_ranges", "unknown_kernels"):
         assert omitted not in step_summary
+
+
+def test_observed_profile_skips_warmup_provenance_serialization_and_preserves_measured(monkeypatch, tmp_path):
+    q6_spec = importlib.util.spec_from_file_location(
+        "analyze_target_dense_q6_for_warmup_test",
+        root / "tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+    )
+    q6_mod = importlib.util.module_from_spec(q6_spec)
+    monkeypatch.syspath_prepend(str(root / "tests/integration/megatron_fidelity"))
+    q6_spec.loader.exec_module(q6_mod)
+
+    controls_spec = importlib.util.spec_from_file_location(
+        "analyze_old_dense_native_controls_for_warmup_test",
+        root / "tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+    )
+    controls_mod = importlib.util.module_from_spec(controls_spec)
+    controls_spec.loader.exec_module(controls_mod)
+
+    scratch = tmp_path / "worker_tmp"
+    scratch.mkdir()
+    monkeypatch.setenv("TMPDIR", str(scratch))
+    inputs = q6_mod.Inputs(tmp_path)
+    db_path = tmp_path / "profile.sqlite"
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("CREATE TABLE NVTX_EVENTS (start, end, globalTid, text)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start, globalTid, correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start, end, streamId, globalPid, correlationId)")
+        pid = 1 << 24
+        tid = pid + 1
+        nvtx_rows = []
+        runtime_rows = []
+        kernel_rows = []
+        for ordinal in range(15):
+            base = ordinal * 1000
+            nvtx_rows.append((base, base + 900, tid, f"dense_native_sample|rank=0|sample={ordinal}"))
+            if ordinal in (0, 5):
+                nvtx_rows.append((base + 100, base + 400, tid, "aten::add_, op_id = 1"))
+                corr = ordinal + 1
+                runtime_rows.append((base + 200, tid, corr))
+                kernel_rows.append((1_000_000 + base, 1_000_500 + base, 7, pid, corr))
+        conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?)", nvtx_rows)
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?)", runtime_rows)
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?)", kernel_rows)
+
+    destination = tmp_path / "exports" / "rep0.sqlite"
+    result = q6_mod.observed_profile(inputs, None, db_path, destination)
+    assert len(result["steps"]) == 15
+    assert result["steps"][0]["unknown_activities"][0]["enclosing_nvtx"] == []
+    assert [row["text"] for row in result["steps"][5]["unknown_activities"][0]["enclosing_nvtx"]]
+
+    launches = json.loads(destination.with_suffix(".launches.json").read_text())
+    warmup_step = launches["steps"][0]
+    assert warmup_step["warmup"] is True
+    assert warmup_step["unknown_activity_count"] == 1
+    assert warmup_step["unknown_kernel_count"] == 1
+    assert "unknown_activities" not in warmup_step
+    assert "unknown_kernels" not in warmup_step
+
+    measured_step = launches["steps"][5]
+    assert "warmup" not in measured_step
+    assert measured_step["unknown_activity_count"] == 1
+    assert measured_step["unknown_kernel_count"] == 1
+    assert "unknown_kernels" not in measured_step
+    assert len(measured_step["unknown_activities"]) == 1
+    assert any("aten::add_" in row["text"] for row in measured_step["unknown_activities"][0]["enclosing_nvtx"])
+
+    summary = controls_mod.summarize_steps(result, 5, 10, 1)
+    assert summary["complete_steps"] is True
+    assert not summary["qualified_compute"]
+    assert len(summary["ranks"][0]["samples"]) == 10

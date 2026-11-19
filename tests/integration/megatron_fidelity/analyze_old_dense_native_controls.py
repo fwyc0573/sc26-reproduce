@@ -28,11 +28,12 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual
     for step in analysis["steps"]:
         fields = dict(part.split("=", 1) for part in step["label"].split("|")[1:])
         ordinal = int(fields["sample"])
+        measured = ordinal >= warmup_steps
         phase_operations = set().union(*phase_membership.values())
         unclassified_compute = [row for row in step["activities"]
             if row["kind"] == "compute" and row["op"] not in phase_operations]
         residual = None
-        if residual_kind is not None:
+        if residual_kind is not None and measured:
             from target_dense_residuals import explain_case, explain_fake, explain_native
 
             if configuration.family == "dense":
@@ -44,15 +45,15 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual
                                  if residual is not None else step["qualified"])
         results.append({
             "rank": int(fields["rank"]), "ordinal": ordinal,
-            "measured": ordinal >= warmup_steps, "host_ms": step["host_ms"],
+            "measured": measured, "host_ms": step["host_ms"],
             "compute": step["compute"], "communication": step["communication"],
             "phases": {phase: summarize([row for row in step["activities"]
                 if row["kind"] == "compute" and row["op"] in operations])
                 for phase, operations in phase_membership.items()},
             "unknown_activity_count": len(step["unknown_activities"]),
             "unknown_kernel_count": len(step["unknown_kernels"]),
-            "unknown_activity_examples": step["unknown_activities"][:8],
-            "out_of_cmd_activities": step["unknown_activities"],
+            "unknown_activity_examples": step["unknown_activities"][:8] if measured else [],
+            "out_of_cmd_activities": step["unknown_activities"] if measured else [],
             "unclassified_compute_count": len(unclassified_compute),
             "unclassified_compute_examples": unclassified_compute[:8],
             "qualified": attribution_qualified and not unclassified_compute,

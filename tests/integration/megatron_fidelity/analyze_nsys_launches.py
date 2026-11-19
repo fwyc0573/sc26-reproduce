@@ -37,7 +37,14 @@ def summarize(activities):
     }
 
 
-def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
+def step_ordinal(label):
+    for part in label.split("|")[1:]:
+        if part.startswith("sample="):
+            return int(part.split("=", 1)[1])
+    return None
+
+
+def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
     ranges = []
     engine_ranges = []
     forward_calls = []
@@ -222,6 +229,8 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         phase_range_index[pid] = ([entry[0] for entry in items], items)
     results = []
     for step in steps:
+        ordinal = step_ordinal(step["text"])
+        is_warmup = warmup_steps > 0 and ordinal is not None and ordinal < warmup_steps
         activities = []
         phase_intervals = defaultdict(list)
         compute = []
@@ -266,7 +275,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             elif kind == "replay_io":
                 replay.append(record)
             else:
-                record["enclosing_nvtx"] = launch_provenance(tid, launch)
+                record["enclosing_nvtx"] = [] if is_warmup else launch_provenance(tid, launch)
                 unknown.append(record)
         phase_starts, phase_items = phase_range_index.get(step_pid, ([], []))
         step_phase_ranges = [
