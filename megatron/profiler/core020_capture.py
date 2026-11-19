@@ -2,6 +2,7 @@
 
 from contextlib import ExitStack, contextmanager, nullcontext
 from functools import wraps
+from importlib import import_module
 import inspect
 import math
 import time
@@ -16,6 +17,8 @@ from megatron.core.pipeline_parallel.p2p_communication import P2PCommunicator
 import megatron.training.training as training
 from megatron.core.num_microbatches_calculator import get_num_microbatches
 from megatron.training import get_args
+
+gradient_finalization = import_module("megatron.core.distributed.finalize_model_grads")
 
 
 class CoarseCapture:
@@ -176,6 +179,29 @@ class CoarseCapture:
                 return function(bucket_group, *args, **kwargs)
         return synchronize
 
+    def finalization_allreduce(self, function, group_type):
+        """Retain native TP or embedding reductions within their own call scope."""
+        @wraps(function)
+        def synchronize(*args, **kwargs):
+            current = self.cmd_type.get_current_cmd()
+            if current is None or current.name_cmd != "dp_allreduce":
+                return function(*args, **kwargs)
+            transport = torch.distributed.all_reduce
+
+            @self.cmd_type.get_trace_decorator(
+                attrs={"input_": ["shape", "dtype"]}, group_type=group_type, comm_func="allreduce",
+                dynamic_attrs={"group_ranks": "group_ranks", "reduce_op": "op"})
+            def all_reduce(input_, op, group, async_op, group_ranks):
+                return transport(input_, op=op, group=group, async_op=async_op)
+
+            def communicate(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+                return all_reduce(tensor, op, group, async_op,
+                    torch.distributed.get_process_group_ranks(group))
+
+            with patch.object(torch.distributed, "all_reduce", communicate):
+                return function(*args, **kwargs)
+        return synchronize
+
     @contextmanager
     def installed(self):
         original_step = training.train_step
@@ -262,6 +288,10 @@ class CoarseCapture:
                             self.pipeline(P2PCommunicator._communicate)))
                         stack.enter_context(patch.object(_ParamAndGradBucketGroup, "start_grad_sync",
                             self.gradient_buckets(_ParamAndGradBucketGroup.start_grad_sync)))
+                        for name, group in (("_allreduce_non_tensor_model_parallel_grads", "tp"),
+                                            ("_allreduce_embedding_grad", "ep")):
+                            stack.enter_context(patch.object(gradient_finalization, name,
+                                self.finalization_allreduce(getattr(gradient_finalization, name), group)))
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))

@@ -1,0 +1,733 @@
+{
+  "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_gradient_finalization_20261119zzaq/business.json",
+  "business_sha256": "a6605e32cec666b115d85130fc68dfe5e3189444881144220bba1fdd04a2e3e9",
+  "business_result": {
+    "passed": true,
+    "outputs": {
+      "finalization": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_gradient_finalization_20261119zzaq/finalization.json",
+        "sha256": "067a1518d1af171368895a46389fcb2b9c2862bc9401a98e4cac6599e7300815",
+        "result": {
+          "passed": true,
+          "execution_completed": true,
+          "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+          "torch": "2.11.0+cu130",
+          "cases": [
+            {
+              "metadata_only": false,
+              "sequence_parallel": false,
+              "qk_layernorm": true,
+              "rank": 0,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                16,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                0,
+                1
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=7.31,description=None,group_kind=None,cmd_uid=cmd-254496d90016,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604057971.39,sub_operations=['trace_src_func=all_reduce,duration=3.54,timestamp=26604057964.47,input__shape=[4],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.02,timestamp=26604057971.09,input__shape=[3],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.04,timestamp=26604057971.26,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "sequence_parallel": false,
+              "qk_layernorm": true,
+              "rank": 4,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                16,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                4,
+                5
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:4:dp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=0.42,description=None,group_kind=None,cmd_uid=cmd-4502a7acf89a,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604057974.69,sub_operations=['trace_src_func=all_reduce,duration=0.03,timestamp=26604057974.32,input__shape=[4],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604057974.47,input__shape=[3],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.03,timestamp=26604057974.58,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "sequence_parallel": true,
+              "qk_layernorm": false,
+              "rank": 0,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                8,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                0,
+                1
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.4,description=None,group_kind=None,cmd_uid=cmd-a46cef0e5130,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604057975.92,sub_operations=['trace_src_func=all_reduce,duration=0.03,timestamp=26604057975.57,input__shape=[2],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604057975.71,input__shape=[3],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.02,timestamp=26604057975.81,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "sequence_parallel": true,
+              "qk_layernorm": false,
+              "rank": 4,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                8,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                4,
+                5
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:4:dp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=0.37,description=None,group_kind=None,cmd_uid=cmd-5b18dda304a4,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604057977.13,sub_operations=['trace_src_func=all_reduce,duration=0.03,timestamp=26604057976.8,input__shape=[2],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604057976.93,input__shape=[3],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.02,timestamp=26604057977.03,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "sequence_parallel": false,
+              "qk_layernorm": true,
+              "rank": 0,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                16,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                0,
+                1
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.38,description=None,group_kind=None,cmd_uid=cmd-759f5ef6158c,op_semantics=None,finalize_base_duration_ms=0.38,input__shape=None,input__dtype=None,timestamp=26604057978.54,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26604057978.22,input__shape=[4],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057978.35,input__shape=[3],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057978.45,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "sequence_parallel": false,
+              "qk_layernorm": true,
+              "rank": 4,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                16,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                4,
+                5
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:4:dp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=0.38,description=None,group_kind=None,cmd_uid=cmd-1648e99b08c8,op_semantics=None,finalize_base_duration_ms=0.38,input__shape=None,input__dtype=None,timestamp=26604057979.75,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26604057979.42,input__shape=[4],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057979.56,input__shape=[3],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057979.66,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "sequence_parallel": true,
+              "qk_layernorm": false,
+              "rank": 0,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                8,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                0,
+                1
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.37,description=None,group_kind=None,cmd_uid=cmd-410605d64910,op_semantics=None,finalize_base_duration_ms=0.37,input__shape=None,input__dtype=None,timestamp=26604057980.91,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26604057980.59,input__shape=[2],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057980.72,input__shape=[3],input__dtype=torch.float32,group_ranks=[0, 1],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057980.83,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "sequence_parallel": true,
+              "qk_layernorm": false,
+              "rank": 4,
+              "native_collectives": 3,
+              "prediction_bytes": [
+                8,
+                12,
+                24
+              ],
+              "group_kinds": [
+                "tp",
+                "tp",
+                "ep"
+              ],
+              "tp_group": [
+                4,
+                5
+              ],
+              "embedding_group": [
+                0,
+                4
+              ],
+              "gradients_and_copy_back_exact": true,
+              "gradient_tensor_identity_preserved": true,
+              "trace": "rank:4:dp_allreduce(stage_id=1,batch_id=0,mg_state=finalize,duration=0.36,description=None,group_kind=None,cmd_uid=cmd-ecfeabf1579e,op_semantics=None,finalize_base_duration_ms=0.36,input__shape=None,input__dtype=None,timestamp=26604057982.08,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26604057981.77,input__shape=[2],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.SUM,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057981.89,input__shape=[3],input__dtype=torch.float32,group_ranks=[4, 5],reduce_op=RedOpType.AVG,group=tp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604057981.99,input__shape=[2, 3],input__dtype=torch.float32,group_ranks=[0, 4],reduce_op=RedOpType.SUM,group=ep,comm_func=allreduce'])"
+            }
+          ],
+          "scope": "Actual pinned TP and shared-word-embedding CPU gradient finalization with transport fixtures, exact local gradients/copy-back and parser/group/prediction/matching. Distributed numerical reduction, GPU timing, target overlap and complete simulator accuracy remain unqualified."
+        }
+      },
+      "buckets": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_gradient_finalization_20261119zzaq/buckets.json",
+        "sha256": "88b7df4727b0c77f6d192529bc2c34d7ce9eb1eeb6bcfe1fc6525ad2d0f805e2",
+        "result": {
+          "execution_completed": true,
+          "passed": true,
+          "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+          "torch": "2.11.0+cu130",
+          "cases": [
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": false,
+              "average_in_collective": false,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.94,description=None,group_kind=None,cmd_uid=cmd-ebf87ea03ae8,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066748.97,sub_operations=['trace_src_func=all_reduce,duration=0.04,timestamp=26604066748.67,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.02,timestamp=26604066748.86,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": false,
+              "average_in_collective": false,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.28,description=None,group_kind=None,cmd_uid=cmd-c65c9b63688f,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066750.39,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=26604066750.19,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604066750.3,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": false,
+              "average_in_collective": true,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.26,description=None,group_kind=None,cmd_uid=cmd-821ad04e1c9e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066751.34,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=26604066751.15,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604066751.26,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": false,
+              "average_in_collective": true,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.24,description=None,group_kind=None,cmd_uid=cmd-7424587dab77,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066752.25,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=26604066752.07,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604066752.17,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": true,
+              "average_in_collective": false,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.08,description=None,group_kind=None,cmd_uid=cmd-39ce564b4298,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066752.98,sub_operations=[])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": true,
+              "average_in_collective": false,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.07,description=None,group_kind=None,cmd_uid=cmd-5c31e7e73fb3,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066753.36,sub_operations=[])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": true,
+              "average_in_collective": true,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.07,description=None,group_kind=None,cmd_uid=cmd-906096a4139b,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066753.71,sub_operations=[])"
+            },
+            {
+              "metadata_only": false,
+              "overlap_grad_reduce": true,
+              "average_in_collective": true,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.06,description=None,group_kind=None,cmd_uid=cmd-2444cf439db5,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604066754.03,sub_operations=[])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": false,
+              "average_in_collective": false,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-7742afa2ce6d,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": false,
+              "average_in_collective": false,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-4a2992fead2e,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": false,
+              "average_in_collective": true,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-1056ad8ddee7,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": false,
+              "average_in_collective": true,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 2,
+              "prediction_bytes": [
+                24,
+                40
+              ],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-1d0561076e52,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": true,
+              "average_in_collective": false,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-c3a919e1d146,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": true,
+              "average_in_collective": false,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-60d95a658692,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": true,
+              "average_in_collective": true,
+              "group_ranks": [
+                0
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-8dfb5801ff8e,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+            },
+            {
+              "metadata_only": true,
+              "overlap_grad_reduce": true,
+              "average_in_collective": true,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 2,
+              "coalescing_waits": 1,
+              "native_scaling_and_ready_wait_preserved": true,
+              "captured_bucket_records": 0,
+              "prediction_bytes": [],
+              "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-8b75d1d7882b,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+            }
+          ],
+          "scope": "Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap native calls, scaling and wait behavior are preserved; overlap metadata and timing are not qualified. Other finalization collectives, distributed reduction numerics, GPU timing and complete simulator accuracy remain unqualified."
+        }
+      },
+      "coarse": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_gradient_finalization_20261119zzaq/coarse.json",
+        "sha256": "38ed91fd86f7ae62aa1fe2d8bd8da3b9da710358c30de050529506699e723bb2",
+        "result": {
+          "execution_completed": true,
+          "passed": true,
+          "cases": [
+            {
+              "timing_mode": "off",
+              "rank": 0,
+              "stage": 0,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 0,
+              "nvtx_ranges": 0,
+              "native_p2p_calls": 6,
+              "pipeline_records": 0
+            },
+            {
+              "timing_mode": "off",
+              "rank": 2,
+              "stage": 1,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 0,
+              "nvtx_ranges": 0,
+              "native_p2p_calls": 6,
+              "pipeline_records": 0
+            },
+            {
+              "timing_mode": "on",
+              "rank": 0,
+              "stage": 0,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 10,
+              "nvtx_ranges": 0,
+              "native_p2p_calls": 6,
+              "pipeline_records": 8
+            },
+            {
+              "timing_mode": "on",
+              "rank": 2,
+              "stage": 1,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 14,
+              "nvtx_ranges": 0,
+              "native_p2p_calls": 6,
+              "pipeline_records": 8
+            },
+            {
+              "timing_mode": "nvtx",
+              "rank": 0,
+              "stage": 0,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 0,
+              "nvtx_ranges": 57,
+              "native_p2p_calls": 6,
+              "pipeline_records": 0
+            },
+            {
+              "timing_mode": "nvtx",
+              "rank": 2,
+              "stage": 1,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 0,
+              "nvtx_ranges": 89,
+              "native_p2p_calls": 6,
+              "pipeline_records": 0
+            },
+            {
+              "timing_mode": "on_nvtx",
+              "rank": 0,
+              "stage": 0,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 10,
+              "nvtx_ranges": 59,
+              "native_p2p_calls": 6,
+              "pipeline_records": 8
+            },
+            {
+              "timing_mode": "on_nvtx",
+              "rank": 2,
+              "stage": 1,
+              "forward": 4,
+              "backward": 4,
+              "optimizer": 1,
+              "trace_operations": 14,
+              "nvtx_ranges": 91,
+              "native_p2p_calls": 6,
+              "pipeline_records": 8
+            }
+          ],
+          "scope": "Native CPU forward/loss/backward seam execution, root optimizer count and hook restoration. Actual target P2P public methods preserve no-op behavior, tensor identity and combined send/receive order over a CPU transport fixture. CUDA events/NVTX are mocked; GPU timing, real transport and complete distributed schedules remain unqualified."
+        }
+      },
+      "optimizer": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_gradient_finalization_20261119zzaq/optimizer.json",
+        "sha256": "3c698912cb41fb0babb05c101383a5c62023b245ea73dc5a1914ecd1bb801b5a",
+        "result": {
+          "execution_completed": true,
+          "passed": true,
+          "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+          "torch": "2.11.0+cu130",
+          "cases": [
+            {
+              "metadata_only": false,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 3,
+              "grad_norm": 2.0,
+              "num_zeros": 1,
+              "async_work_identity_preserved": true,
+              "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=5.17,description=None,group_kind=None,cmd_uid=cmd-de9f2f9b4cd1,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604081190.84,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=26604081187.79,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604081190.62,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 2],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604081190.75,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+              "parser_comm_records": 3,
+              "prediction_request_bytes": [
+                4,
+                8,
+                4
+              ],
+              "parser_prediction_and_matching_groups_exact": true
+            },
+            {
+              "metadata_only": false,
+              "group_ranks": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "native_calls": 3,
+              "grad_norm": 2.0,
+              "num_zeros": 1,
+              "async_work_identity_preserved": true,
+              "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=0.44,description=None,group_kind=None,cmd_uid=cmd-960a84cf275d,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604081192.43,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=26604081192.07,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604081192.27,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=26604081192.36,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+              "parser_comm_records": 3,
+              "prediction_request_bytes": [
+                4,
+                8,
+                4
+              ],
+              "parser_prediction_and_matching_groups_exact": true
+            },
+            {
+              "metadata_only": true,
+              "group_ranks": [
+                0,
+                2
+              ],
+              "native_calls": 3,
+              "grad_norm": 2.0,
+              "num_zeros": 1,
+              "async_work_identity_preserved": true,
+              "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=0.41,description=None,group_kind=None,cmd_uid=cmd-0d666a6becad,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604081193.48,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26604081193.14,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604081193.33,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 2],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604081193.42,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+              "parser_comm_records": 3,
+              "prediction_request_bytes": [
+                4,
+                8,
+                4
+              ],
+              "parser_prediction_and_matching_groups_exact": true
+            },
+            {
+              "metadata_only": true,
+              "group_ranks": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "native_calls": 3,
+              "grad_norm": 2.0,
+              "num_zeros": 1,
+              "async_work_identity_preserved": true,
+              "trace": "rank:0:optimizer_step(stage_id=0,batch_id=0,mg_state=finalize,duration=0.54,description=None,group_kind=None,cmd_uid=cmd-d9eadad5732d,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=26604081194.65,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=26604081194.17,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604081194.34,input__shape=[1],input__dtype=torch.int64,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.SUM,group=mp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=26604081194.58,input__shape=[1],input__dtype=torch.float32,group_ranks=[0, 1, 2, 3],reduce_op=RedOpType.MAX,group=mp,comm_func=allreduce'])",
+              "parser_comm_records": 3,
+              "prediction_request_bytes": [
+                4,
+                8,
+                4
+              ],
+              "parser_prediction_and_matching_groups_exact": true
+            }
+          ],
+          "scope": "Actual target gradient infinity norm and zero-count functions on CPU, with transport and CUDA factories as fixtures. Actual native groups survive CMD capture, parser, prediction requests and participant matching. Distributed numerical reduction, GPU timing and complete DP/MP simulator accuracy remain unqualified."
+        }
+      }
+    },
+    "pytest": {
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_ep_exp_semantics.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_gradient_finalize_compute.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_tp_finalization_compute.py",
+        "tests/unit_tests/performance/test_cmd_subop_compute_timestamps.py"
+      ],
+      "returncode": 0,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_gradient_finalization_20261119zzaq/pytest.log",
+      "stdout": "......................................                                   [100%]\n38 passed in 1.79s\n"
+    },
+    "complete_simulator_admitted": false,
+    "remaining_gate": "Target overlap capture and complete actual GPU trace/simulator admission and formal timing accuracy; token normalization remains outside the current calculate_per_token_loss=False matrix."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-19T06:11:03.409662+00:00",
+  "files": [
+    {
+      "path": "/data/ycfeng/tmp/sc26-target-finalization-20261119zzan.log",
+      "sha256": "a6a26f560c5dcb2e20a59968a54c92e213ff094ed042d704f9dbe769ed53b189",
+      "size_bytes": 1458
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-target-finalization-20261119zzao.json",
+      "sha256": "cc18009a3e0bb2129ba616fbe57e04110f5d6e513cf7ef2e1497e8d3daed10ca",
+      "size_bytes": 11046
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-target-finalization-20261119zzao.log",
+      "sha256": "9957d8433dc531cd28315454e4a66de3f9f7da3c930230fac44c3eabd2bc358c",
+      "size_bytes": 548
+    },
+    {
+      "path": "/data/ycfeng/tmp/sc26-target-finalization-regressions-20261119zzap.log",
+      "sha256": "20a0139f6e71dd5ea21c96d91db43a13ecc5a5abf5d31360678aec114e66c6ce",
+      "size_bytes": 99
+    }
+  ],
+  "local_probe": {
+    "passed": true,
+    "cases": 8
+  },
+  "local_pytest": "38 passed in 2.18s",
+  "initial_fixture_failure": "Native get_pg_rank returns None unless distributed is initialized; fixture omitted is_initialized=True. Failed before reduction; no production code changed for this fixture correction."
+}

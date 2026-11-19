@@ -13,7 +13,7 @@
 | P3 original RCA | TODO | native 归因已缩小到5,100未知活动；完整归因未通过。 |
 | P4 corrections | TODO | 具体修正有CPU/GPU证据；正式计时未通过。 |
 | P5a compatibility | PASS | 固定目标兼容映射完成。 |
-| P5b integration | TODO | 20ranks/300state steps及PP2/PP8通过；optimizer与DP已汇入，完整GPU trace/simulator待做。 |
+| P5b integration | TODO | 20ranks/300state steps及PP2/PP8通过；PP/optimizer/DP已汇入；TP/embedding已通过38项并释放744源码，完整GPU trace/simulator待做。 |
 | P6B smaller accuracy/full fake | TODO | 48-command正式矩阵未提交，全规格GPU功能与overlap待验收。 |
 | P6A full accuracy | TODO | B未完成，A资源未确定。 |
 | P7 delivery/archive | TODO | 最终skill、English archive与分支汇总待全部验收。 |
@@ -21,7 +21,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** e2380b0与port7d52b78至2026-11-19 14:08 HKT｜**当前前沿：** P5b整合已验证metadata后实际trace/simulator准入；并行P3/P4归因。
+**检测窗口：** e2380b0与port7d52b78至2026-11-19 14:14 HKT｜**当前前沿：** P5b整合已验证metadata后实际trace/simulator准入；并行P3/P4归因。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -47,7 +47,7 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. P5b：汇入已释放的PP、optimizer、DP步骤及证据；核验TP/embedding独立release后提交并汇入 → 完成标志：active源码一致、相关回归通过。
+1. P5b：汇入已释放的PP、optimizer、DP步骤及证据；TP/embedding独立release已通过，提交并汇入 → 完成标志：active源码一致、相关回归通过。
 2. 并行：P3/P4从已有native profile定位剩余5,100活动 ‖ P5b实际trace/parser/simulator准入；完成标志分别为完整归因与所有实际通信参与者/字节/顺序可模拟。
 3. P6B：准入后刷新48-command的source/count绑定，再执行3×5warmup/10measure正式矩阵、overlap与全规格GPU功能；B通过后推进A与P7。
 
@@ -55,4 +55,4 @@
 
 1. 300个target严格state步骤已通过；后续复用，不重复采集。
 2. native未知activity从22,080降为5,100但qualified_compute仍false；607.057685ms Nsight中位数受65.027559%扰动。
-3. 已验证PP/DP/MP源码正在汇入active；TP/embedding CPU38项通过，仍不代表完整GPU simulator或正式5%/10%通过。
+3. 已验证PP/DP/MP源码正在汇入active；TP/embedding CPU38项通过且744-source release完成，仍不代表完整GPU simulator或正式5%/10%通过。

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | TP/embedding CPU slice verified and released; active PP/optimizer/DP integrated; actual trace/simulator is next. |
 | 2026-11-19 | Verified synchronous native DP bucket capture and full CPU parser/timeline regression; retained finalizer/overlap/GPU gates. |
 | 2026-11-19 | Verified optimizer actual group capture/parser/prediction/matching; DP/finalization remains the next slice. |
 | 2026-11-19 | Committed-source PP integration verified on actual PP2/PP8 CPU schedules and parser; existing state evidence is retained. |
@@ -122,7 +123,13 @@
 | 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
 | 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
 
-## Current Integration — 2026-11-19 14:08 HKT
+## Current Integration — 2026-11-19 14:14 HKT
+
+PP (7d52b78), optimizer (58f4c29) and synchronous DP bucket (a3d950e) are independently verified and now integrated on active as75eb850/a16849d/42fae24. This TP/shared-embedding slice passes8 actual-method CPU cases,16 bucket/8 capture/4 optimizer regressions and38 semantic tests in company exp-1119-140132-687608. Owner/container0/restart0 and744 unchanged sources are independently released in [release](target_gradient_finalization_release_20261119zzar.json); see [TP/embedding report](test_report_2026-11-19_target_gradient_finalization.md). Active merged37-test verification passes. No runtime readers now freeze either branch's capture sources.
+
+Native four-H800 exp-1119-010223-262756 completed its three repetitions; active independent release checks1826 sources. Completed CPU attribution exp-1119-135805-733478 retains120 measured rank-steps,5100 unknown activities/0 orphan correlations/0 unclassified compute; qualified_compute=False. Profiled607.057685ms is65.027559% above unprofiled367.852308ms, so it is a diagnostic. Current task GPU allocation is0. Accepted20ranks/300 strict-state steps remain complete. Next P5b is actual Dense trace/simulator admission, Qwen TP/EP forward/backward metadata and supported overlap. Current matrix does not enable per-token loss; do not add unsupported token communication. The48-command formal matrix remains unsubmitted/stale. P3/P4/P5b/P6B/P6A/P7 remain unfinished; fixedtarget, B-before-A,8H800 and5%/10% remain unchanged.
+
+## Previous Integration — 2026-11-19 02:49 HKT
 
 Completed and independently released: 20 logical ranks / 300 strict-state steps; PP2/PP8 metadata/parser (7d52b78); optimizer actual MP members (58f4c29); same-GPU Dense off/on controls in active e2380b0. This continuation adds synchronous native DP bucket metadata and actual-group parser/timeline integration: company CPU exp-1119-024417-357322 passes16 bucket cases,8 coarse mode/rank cases,4 optimizer cases and37 regressions; owner2414/container0/restart0 and743 unchanged sources released. See [DP report](test_report_2026-11-19_target_gradient_bucket_metadata.md).
 
@@ -6094,3 +6101,15 @@ Only plan/progress/checkpoint prose conflicted. Both branches' control results a
 - Scope limit: overlap and distributed optimizer native execution stay unchanged and remain unqualified by this synchronous slice. TP/embedding/token finalization communication remains a separate integration gate; no full finalizer/simulator admission follows from bucket-only PASS. This prevents assigning non-DP collectives the DP label.
 - Hypothesis before changes: parser currently does not split `dp_allreduce` CMD, so actual bucket sub-operations cannot reach the engine; its later coarse-finalizer insertion would duplicate local compute if splitting were added alone. Explicit group membership must also govern DP participant matching, just as for optimizer MP.
 - Native reference exp-1119-010223-262756 remains Starting/assigned0 under fresh personal API inspection; retain owner90802, exact node and 1826-source freeze. Task GPU reservation remains4/8H800.
+
+### 2026-11-19 13:59 HKT — P5b TP/embedding finalization and completed native profile
+
+- Completed synchronous DP slice: commit a3d950e,16 bucket scenarios/8 coarse/4 optimizer/37 regressions, company0GPU RJob and743-source release. Stop extending DP fixtures.
+- Native exp-1119-010223-262756 completed09:33HKT after its exact-node queue. Owner90802 consumedexit0; platform/containerSucceeded/exit0. Three5/10 repetitions and4ranks completed; independent1826-source release and prepared CPU attribution analysis are the active parallel P3/P4 work. Previous queue statements above are historical.
+- In progress P5b: observe the pinned `_allreduce_non_tensor_model_parallel_grads` and `_allreduce_embedding_grad` call scopes using existing CMD sub-operations. Those functions expose TP and shared-embedding group meaning directly, so there is no reason to infer it from ambiguous group membership or label every finalizer call DP.
+- Gain: Qwen TP sequence-parallel/qk-layernorm gradient reductions and Dense tied embeddings remain absent from the coarse finalizer trace. Retain native flatten/all-reduce/copy-back and exact calls; actual participant lists drive existing parser/prediction/matching. No schema/config/interface change.
+- Before implementation, verify native CPU SUM/AVG behavior, exact group/shape/dtype and copy-back across native/fake timing modes, then mixed DP/TP/embedding finalizer timelines. Stop once this slice is verifiable. Per-token finalization communication is conditional on calculate_per_token_loss in actual schedule call sites; establish actual matrix config before expanding to it. Full simulator and overlap acceptance remain pending.
+
+### 2026-11-19 14:14 HKT — TP/embedding slice completion
+
+completed:8 actual pinned native-method cases and mixed8-rank simulator regression pass locally/company,38 related tests pass,744 sources independently released. Native transport/copy-back unchanged. Do not extend fixture coverage after this acceptance. Native GPU and CPU analysis independently completed in active; previous queue/freeze statements are historical. Next P5b actual Dense trace/parser/simulator fit and Qwen TP/EP F/B metadata; full integration/overlap/formal accuracy remain pending.

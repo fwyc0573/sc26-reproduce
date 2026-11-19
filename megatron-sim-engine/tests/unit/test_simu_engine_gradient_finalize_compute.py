@@ -205,3 +205,65 @@ def test_actual_bucket_suboperations_preserve_groups_compute_and_padded_bytes(tm
     for rank, timeline in manager.stages_timeline_process_dict.items():
         assert not timeline.waiting_queue and not timeline.is_comm_blocked
         assert sum(op.duration for op in timeline.comp_timeline) == pytest.approx(3.0 + rank)
+
+
+def test_mixed_dp_tp_embedding_finalization_keeps_actual_participants_and_compute(tmp_path, monkeypatch):
+    from src.core import simu_engine
+
+    pp_groups = [[0, 2], [1, 3], [4, 6], [5, 7]]
+    ranks = {rank: SimpleNamespace(world_rank=rank,
+        _get_pp_local_rank=lambda rank=rank: rank // 2 % 2,
+        dp_groups=[rank % 4, rank % 4 + 4],
+        tp_groups=[rank // 2 * 2, rank // 2 * 2 + 1],
+        ep_groups=[rank // 4 * 4 + rank % 2, rank // 4 * 4 + rank % 2 + 2])
+        for rank in range(8)}
+    mpu = SimpleNamespace(world_size=8, pp_size=2, tp_size=2, dp_size=2,
+        exp_size=1, ep_size=2, pp_groups=pp_groups)
+    profiles_path, schedules_path = tmp_path / 'profile', tmp_path / 'schedule'
+    profiles_path.mkdir()
+    schedules_path.mkdir()
+    monkeypatch.setattr(simu_engine, 'get_comm_op_exc_time', lambda **kwargs: 0.25)
+    for rank, groups in ranks.items():
+        subops = [f'trace_src_func=all_reduce,duration=0.0,timestamp={101.0 + index},'
+            f'input__shape=[{size}],input__dtype=torch.float32,group={kind},comm_func=allreduce,group_ranks={members}'
+            for index, (kind, size, members) in enumerate((
+                ('dp', 6, groups.dp_groups), ('tp', 3, groups.tp_groups), ('ep', 10, groups.ep_groups)))]
+        (profiles_path / f'rank{rank}.txt').write_text(
+            f'rank:{rank}:dp_allreduce(duration={4.0 + rank},timestamp={104.0 + rank},'
+            f'batch_id=0,mg_state=finalize,cmd_uid=finalize-{rank},'
+            f'finalize_base_duration_ms={4.0 + rank},sub_operations={subops!r})\n')
+    for stage in range(2):
+        (schedules_path / f'stage{stage}.txt').write_text(
+            f'stage:{stage}:dp_allreduce(batch_id=0,mg_state=finalize,group_kind=dp)\n')
+    profiles = simu_engine.process_mg_profile_files(str(profiles_path), mpu, ranks)
+    traces = simu_engine.process_mg_files(str(profiles_path), ranks, MODE_SIMULATE, profiles, True, mpu, 8)
+    schedules = simu_engine.process_mg_files(str(schedules_path), ranks, MODE_SIMULATE, profiles, False, mpu, 2)
+    engine = SimulatorEngine.__new__(SimulatorEngine)
+    engine.running_mode, engine.optimization_enabled, engine.moe_rank_selection = MODE_SIMULATE, False, 'all'
+    engine.mpu = mpu
+    engine.simulator_config = SimpleNamespace(slowdown=SimpleNamespace(enabled=False))
+    complete, _ = engine._init_3d_parallel_all_ranks(schedules, ranks, traces, profiles)
+
+    class Backend:
+        def __init__(self):
+            self.requests = []
+        def predict(self, request):
+            self.requests.append(request)
+            return 0.25
+
+    backend = Backend()
+    manager = TimelinesManager(dependency_relationship={'FirstStage': {}, 'LastStage': {}},
+        comm_matching_relationship={}, compelete_wranks_list=complete,
+        running_mode=MODE_SIMULATE, mpu_info=mpu,
+        global_waiting_pool={}, global_finished_operations={}, cc_backend=backend,
+        simulator_config=SimpleNamespace(slowdown=SimpleNamespace(enabled=False)),
+        optimization_enabled=False)
+    manager.start_pop_operators()
+    assert len(backend.requests) == 12
+    assert {(request.group_kind, request.comm_group, request.data_size_bytes) for request in backend.requests} == {
+        (kind, tuple(getattr(rank, kind + '_groups')), size)
+        for rank in ranks.values() for kind, size in [('dp', 24), ('tp', 12), ('ep', 40)]}
+    for rank, timeline in manager.stages_timeline_process_dict.items():
+        assert not timeline.waiting_queue and not timeline.is_comm_blocked
+        assert sum(op.duration for op in timeline.comp_timeline) == pytest.approx(4.0 + rank)
+        assert [op.group_kind for op in timeline.comm_timeline] == ['dp', 'tp', 'ep']

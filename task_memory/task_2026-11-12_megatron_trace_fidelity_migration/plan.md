@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | TP/embedding CPU slice verified and released; active PP/optimizer/DP integrated; actual trace/simulator is next. |
 | 2026-11-19 | Verified synchronous native DP bucket capture and full CPU parser/timeline regression; retained finalizer/overlap/GPU gates. |
 | 2026-11-19 | Verified optimizer actual group capture/parser/prediction/matching; DP/finalization remains the next slice. |
 | 2026-11-19 | PP2/PP8 metadata and parser verified; DP/MP metadata is the next P5b slice. |
@@ -107,7 +108,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-19 14:08 HKT
+## Current Integration — 2026-11-19 14:14 HKT
+
+PP (7d52b78), optimizer (58f4c29) and synchronous DP bucket (a3d950e) are independently verified and now integrated on active as75eb850/a16849d/42fae24. This TP/shared-embedding slice passes8 actual-method CPU cases,16 bucket/8 capture/4 optimizer regressions and38 semantic tests in company exp-1119-140132-687608. Owner/container0/restart0 and744 unchanged sources are independently released in [release](target_gradient_finalization_release_20261119zzar.json); see [TP/embedding report](test_report_2026-11-19_target_gradient_finalization.md). Active merged37-test verification passes. No runtime readers now freeze either branch's capture sources.
+
+Native four-H800 exp-1119-010223-262756 completed its three repetitions; active independent release checks1826 sources. Completed CPU attribution exp-1119-135805-733478 retains120 measured rank-steps,5100 unknown activities/0 orphan correlations/0 unclassified compute; qualified_compute=False. Profiled607.057685ms is65.027559% above unprofiled367.852308ms, so it is a diagnostic. Current task GPU allocation is0. Accepted20ranks/300 strict-state steps remain complete. Next P5b is actual Dense trace/simulator admission, Qwen TP/EP forward/backward metadata and supported overlap. Current matrix does not enable per-token loss; do not add unsupported token communication. The48-command formal matrix remains unsubmitted/stale. P3/P4/P5b/P6B/P6A/P7 remain unfinished; fixedtarget, B-before-A,8H800 and5%/10% remain unchanged.
+
+## Previous Integration — 2026-11-19 02:49 HKT
 
 Completed and independently released: 20 logical ranks / 300 strict-state steps; PP2/PP8 metadata/parser (7d52b78); optimizer actual MP members (58f4c29); same-GPU Dense off/on controls in active e2380b0. This continuation adds synchronous native DP bucket metadata and actual-group parser/timeline integration: company CPU exp-1119-024417-357322 passes16 bucket cases,8 coarse mode/rank cases,4 optimizer cases and37 regressions; owner2414/container0/restart0 and743 unchanged sources released. See [DP report](test_report_2026-11-19_target_gradient_bucket_metadata.md).
 
