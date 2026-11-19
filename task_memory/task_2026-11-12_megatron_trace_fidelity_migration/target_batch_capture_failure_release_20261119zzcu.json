@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-11-19T07:27:49.052491+00:00",
+  "name": "exp-1119-152135-385327",
+  "creator": "i-fengyicheng",
+  "phase": "Failed",
+  "owner_exit_code": 1,
+  "source_mount_verified": true,
+  "image_verified": true,
+  "source_count": 935,
+  "source_hashes_unchanged": true,
+  "replicas": [
+    {
+      "name": "exp-1119-152135-385327-cfcd2084",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-19T07:21:39Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-19T07:25:03Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-19T07:25:03Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-19T07:21:39Z"
+          }
+        ],
+        "hostIP": "10.130.19.131",
+        "podIP": "10.130.19.131",
+        "podIPs": [
+          {
+            "ip": "10.130.19.131"
+          }
+        ],
+        "startTime": "2026-11-19T07:21:39Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "message": "user command: exit status 1",
+                "startedAt": "2026-11-19T07:24:45Z",
+                "finishedAt": "2026-11-19T07:24:53Z",
+                "containerID": "containerd://e3a254424b117a26faefbecf8c7c32ccc5a2835b674168dc8fbb518bfab2654b"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://e3a254424b117a26faefbecf8c7c32ccc5a2835b674168dc8fbb518bfab2654b",
+            "started": false
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Failed",
+        "nodeName": "cpu-0132.host.platform.basemind.com",
+        "finishTimestamp": "2026-11-19T07:25:04Z"
+      },
+      "log": "  File \"/data/ycfeng/tmp/sc26-qwen-timing-cpu-20261119zzcr.py\", line 15, in <module>\n=================================== FAILURES ===================================\n____ test_batch_broadcast_preserves_compute_and_waits_for_every_participant ____\n\ntmp_path = PosixPath('/workspace/tmp/target_qwen_timing_replay_20261119zzcr/pytest-of-root/pytest-0/test_batch_broadcast_preserves0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc11113e6f0>\n\n    def test_batch_broadcast_preserves_compute_and_waits_for_every_participant(tmp_path, monkeypatch):\n        predictions = []\n        monkeypatch.setattr(engine_module, \"get_comm_op_exc_time\",\n            lambda **kwargs: predictions.append(kwargs) or 2.5)\n        ranks = {rank: SimpleNamespace(world_rank=rank, _get_pp_local_rank=lambda: 0,\n            tp_groups=[0, 1], dp_groups=[rank]) for rank in (0, 1)}\n        mpu = SimpleNamespace(world_size=2, pp_size=1, tp_size=2, dp_size=1, exp_size=1)\n        for rank in ranks:\n            subop = (f\"trace_src_func=broadcast,duration=0.0,timestamp={102.0 + rank},\"\n                     \"input__shape=[2],input__dtype=torch.int64,group=tp,comm_func=broadcast,\"\n                     \"group_ranks=[0, 1],source_rank=0\")\n            (tmp_path / f\"rank{rank}.txt\").write_text(\n                f\"rank:{rank}:get_batch(duration={5.0 + rank},timestamp={105.0 + rank},\"\n                f\"batch_id=0,mg_state=steady,sub_operations={[subop]!r})\\n\")\n        profiles = engine_module.process_mg_profile_files(str(tmp_path), mpu, ranks)\n        assert len(predictions) == 2\n        assert all(row == {\"comm_group\": [0, 1], \"data_size\": 16, \"comm_func\": \"broadcast\"}\n                   for row in predictions)\n        stages = []\n        for rank in ranks:\n            operation = engine_module.Operation(name=\"get_batch\", op_kind=\"comp\", batch_id=0,\n                mg_state=\"steady\", wrank_id=rank)\n            stage = engine_module.Stage(rank, ranks[rank], rank, framework=\"megatron-lm\")\n            stage.operations_list, _ = engine_module.add_sub_ops_according_to_profile_dict(\n                profiles, operation, rank, engine_module.MODE_SIMULATE, None)\n            stage.operations_list.append(engine_module.Operation(name=\"forward_step\", duration=1.0,\n                op_kind=\"comp\", batch_id=0, mg_state=\"steady\", wrank_id=rank))\n            stages.append(stage)\n        requests = []\n        manager = engine_module.TimelinesManager(\n            dependency_relationship={\"SingleStage\": {\"forward_step\": [\"get_batch\", 0]}},\n            comm_matching_relationship={}, compelete_wranks_list=stages,\n            running_mode=engine_module.MODE_SIMULATE, mpu_info=mpu,\n            global_waiting_pool={}, global_finished_operations={},\n            cc_backend=SimpleNamespace(predict=lambda request: requests.append(request) or 2.5),\n    assert tested.returncode==0 and '39 passed' in tested.stdout\n            simulator_config=SimpleNamespace(slowdown=SimpleNamespace(enabled=False)),\n            optimization_enabled=False)\n        manager.start_pop_operators()\n        assert len(requests) == 1\n        assert requests[0].comm_group == (0, 1) and requests[0].data_size_bytes == 16\n>       assert requests[0].metadata[\"source_rank\"] == 0\nE       AssertionError: assert '0' == 0\n\nmegatron-sim-engine/tests/unit/test_simu_engine_batch_compute.py:53: AssertionError\n----------------------------- Captured stdout call -----------------------------\n\u5f53\u524d\u5904\u7406\u7684 operation: Operation(name=get_batch, duration=0.0, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: SingleStage\nlast_operation-> None\nlast_operation_time-> 0\n\u8ba1\u7b97\u64cd\u4f5c\uff1a0_get_batch_0\u65e0\u4f9d\u8d56\u64cd\u4f5c, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: Operation(name=get_batch, duration=0.0, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: SingleStage\nlast_operation-> None\nlast_operation_time-> 0\n\u8ba1\u7b97\u64cd\u4f5c\uff1a1_get_batch_0\u65e0\u4f9d\u8d56\u64cd\u4f5c, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: SubOperation(name=sub_comp, op_kind=comp, duration=2.0, wrank_id=0, group_kind=None, description=Generated comp op, start_time=100.0, pt_start_time=100.0, pt_duration=5.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_0_0_get_batch), wrank_id: 0, stage_kind: SingleStage\nlast_operation-> Operation(name=get_batch, duration=0.0, waiting_time=0, waiting_acc=0, join_time=0, finish_time=0.0, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)\nlast_operation_time-> 0.0\n\u8ba1\u7b97\u64cd\u4f5c\uff1a0_sub_comp_0\u65e0\u4f9d\u8d56\u64cd\u4f5c, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: SubOperation(name=sub_comp, op_kind=comp, duration=3.0, wrank_id=1, group_kind=None, description=Generated comp op, start_time=100.0, pt_start_time=100.0, pt_duration=6.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_0_0_get_batch), wrank_id: 1, stage_kind: SingleStage\nlast_operation-> Operation(name=get_batch, duration=0.0, waiting_time=0, waiting_acc=0, join_time=0, finish_time=0.0, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)\nlast_operation_time-> 0.0\n\u8ba1\u7b97\u64cd\u4f5c\uff1a1_sub_comp_0\u65e0\u4f9d\u8d56\u64cd\u4f5c, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: SubOperation(name=tp_broadcast, op_kind=comm, duration=2.5, wrank_id=0, group_kind=tp, description=None|shape=[2]|dtype=torch.int64, start_time=102.0, pt_start_time=100.0, pt_duration=5.0, tensor_shape=[2], tensor_dtype=torch.int64, trace_src_func=broadcast, comm_func=broadcast, name_with_id=tp_broadcast_0_0_get_batch), wrank_id: 0, stage_kind: SingleStage\nlast_operation-> SubOperation(name=sub_comp, op_kind=comp, duration=2.0, wrank_id=0, group_kind=None, description=Generated comp op, start_time=100.0, pt_start_time=100.0, pt_duration=5.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_0_0_get_batch)\nlast_operation_time-> 2.0\n\u901a\u4fe1\u64cd\u4f5c: broadcast_tp | 0_tp_broadcast_0_0_get_batch\u6ce8\u518c\u5e76\u7b49\u5f85.\n\u5f53\u524d\u5904\u7406\u7684 operation: SubOperation(name=tp_broadcast, op_kind=comm, duration=2.5, wrank_id=1, group_kind=tp, description=None|shape=[2]|dtype=torch.int64, start_time=103.0, pt_start_time=100.0, pt_duration=6.0, tensor_shape=[2], tensor_dtype=torch.int64, trace_src_func=broadcast, comm_func=broadcast, name_with_id=tp_broadcast_0_0_get_batch), wrank_id: 1, stage_kind: SingleStage\nlast_operation-> SubOperation(name=sub_comp, op_kind=comp, duration=3.0, wrank_id=1, group_kind=None, description=Generated comp op, start_time=100.0, pt_start_time=100.0, pt_duration=6.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_0_0_get_batch)\nlast_operation_time-> 3.0\n\u901a\u4fe1\u64cd\u4f5c: broadcast_tp |  1_tp_broadcast_0_0_get_batch\u8fdb\u884c\u6536\u5c3e\u64cd\u4f5c.\n\u5f53\u524d\u5904\u7406\u7684 operation: SubOperation(name=sub_comp, op_kind=comp, duration=3.0, wrank_id=0, group_kind=None, description=Generated comp op, start_time=102.0, pt_start_time=100.0, pt_duration=5.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_1_0_get_batch), wrank_id: 0, stage_kind: SingleStage\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nlast_operation-> SubOperation(name=tp_broadcast, op_kind=comm, duration=2.5, wrank_id=0, group_kind=tp, description=None|shape=[2]|dtype=torch.int64, start_time=102.0, pt_start_time=100.0, pt_duration=5.0, tensor_shape=[2], tensor_dtype=torch.int64, trace_src_func=broadcast, comm_func=broadcast, name_with_id=tp_broadcast_0_0_get_batch)\nlast_operation_time-> 5.5\n\u8ba1\u7b97\u64cd\u4f5c\uff1a0_sub_comp_0\u65e0\u4f9d\u8d56\u64cd\u4f5c, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: SubOperation(name=sub_comp, op_kind=comp, duration=3.0, wrank_id=1, group_kind=None, description=Generated comp op, start_time=103.0, pt_start_time=100.0, pt_duration=6.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_1_0_get_batch), wrank_id: 1, stage_kind: SingleStage\nlast_operation-> SubOperation(name=tp_broadcast, op_kind=comm, duration=2.5, wrank_id=1, group_kind=tp, description=None|shape=[2]|dtype=torch.int64, start_time=103.0, pt_start_time=100.0, pt_duration=6.0, tensor_shape=[2], tensor_dtype=torch.int64, trace_src_func=broadcast, comm_func=broadcast, name_with_id=tp_broadcast_0_0_get_batch)\nAssertionError\nlast_operation_time-> 5.5\n\u8ba1\u7b97\u64cd\u4f5c\uff1a1_sub_comp_0\u65e0\u4f9d\u8d56\u64cd\u4f5c, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: Operation(name=forward_step, duration=1.0, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: SingleStage\nlast_operation-> SubOperation(name=sub_comp, op_kind=comp, duration=3.0, wrank_id=0, group_kind=None, description=Generated comp op, start_time=102.0, pt_start_time=100.0, pt_duration=5.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_1_0_get_batch)\nlast_operation_time-> 8.5\n\u8ba1\u7b97\u64cd\u4f5c\uff1a0_forward_step_0\u7684\u4f9d\u8d56\u64cd\u4f5c\u5df2\u5b8c\u6210, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n\u5f53\u524d\u5904\u7406\u7684 operation: Operation(name=forward_step, duration=1.0, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: SingleStage\nlast_operation-> SubOperation(name=sub_comp, op_kind=comp, duration=3.0, wrank_id=1, group_kind=None, description=Generated comp op, start_time=103.0, pt_start_time=100.0, pt_duration=6.0, tensor_shape=None, tensor_dtype=None, trace_src_func=None, comm_func=None, name_with_id=sub_comp_1_0_get_batch)\nlast_operation_time-> 8.5\n\u8ba1\u7b97\u64cd\u4f5c\uff1a1_forward_step_0\u7684\u4f9d\u8d56\u64cd\u4f5c\u5df2\u5b8c\u6210, \u8be5operation\u5df2\u7ecf\u5b8c\u6210\u5c5e\u6027\u66f4\u65b0,\u5e76\u52a0\u5165\u5230\u6570\u636e\u7ed3\u6784\u4e2d\n=========================== short test summary info ============================\nFAILED megatron-sim-engine/tests/unit/test_simu_engine_batch_compute.py::test_batch_broadcast_preserves_compute_and_waits_for_every_participant\n1 failed, 38 passed in 3.37s\n\nExitCode= 1\n"
+    }
+  ]
+}

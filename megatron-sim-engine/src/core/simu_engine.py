@@ -39,7 +39,7 @@ P2P_COMM_COLLECTIVE = ['recv_forward', 'send_forward', 'recv_backward', 'send_ba
                         'SendGrad', 'RecvGrad', 'SendActivation', 'RecvActivation']
 ALLREDUCE_COMM_COLLECTIVE = ['dp_allreduce', 'tp_allreduce', 'ep_allreduce', 'exp_dp_allreduce', 'ep_dp_allreduce', 'ReduceGrads', 'ReduceTiedGrads']
 MOE_COMM_COLLECTIVE = ['exp_all_to_all', 'exp_allgather', 'exp_dp_allreduce', 'ep_dp_allreduce']
-COLLECTIVE_COMM_KINDS = {'allreduce', 'all_to_all', 'allgather', 'reducescatter'}
+COLLECTIVE_COMM_KINDS = {'allreduce', 'all_to_all', 'allgather', 'reducescatter', 'broadcast'}
 
 # DS可以被模拟以及未支持模拟的op
 GLOBAL_DS_DIRECT_MAPPING_LIST = ['ForwardPass', 'BackwardPass', 'SendGrad', 'RecvGrad', 'SendActivation', 'RecvActivation','OptimizerStep']
@@ -57,6 +57,7 @@ GLOBAL_MG_NOT_SUPPORTED_LIST = ['get_batch', 'tp_allreduce', 'tp_load_batch_broa
 # GET_BATCH写入到json的为什么不包含comm time？
 GLOBAL_CMD_HAVE_SUBOP_LIST = ['get_batch', 'forward_step', 'backward_step', 'loss_func']
 CMD_SUBOP_PARALLELISM = {
+    "get_batch": ("tp",),
     "forward_step": ("tp", "exp"),
     "backward_step": ("tp", "exp"),
     "optimizer_step": ("mp",),
@@ -1649,7 +1650,15 @@ class TimelinesManager:
             # is_p2p_fused_comm_operation: bool = self._is_p2p_fused_comm_operation(operation)
             comm_kind, parallel_kind = self._get_comm_operation_kind_and_parallel_dimension(operation)
             # next_dependency_operation: Operation = None # p2p_fused情况
-            if operation.mg_state == "steady" and parallel_kind == "pp":
+            if comm_kind == "p2p_fused" and operation.name in MG_COMM_OPERATION:
+                next_queued_operation = timeline.waiting_queue[0] if timeline.waiting_queue else None
+                fused_pairs = (("send_forward", "recv_backward"), ("recv_backward", "send_forward"),
+                               ("send_backward", "recv_forward"), ("recv_forward", "send_backward"))
+                if (next_queued_operation is not None and next_queued_operation.mg_state == "steady"
+                        and (next_queued_operation.op_kind != "comm"
+                             or (operation.name, next_queued_operation.name) not in fused_pairs)):
+                    comm_kind = "p2p"
+            if comm_kind == "p2p_fused" and parallel_kind == "pp":
                 # P2P通信的特殊情况(该操作在实际过程中的一个算子被拆成2个，其余op都与实际相同为1个)
                 # megatron的stready阶段的通信op是2个,检查另外一个op,如果未完成,返回等待队列
                 print(f"operation.wrank_id: {operation.wrank_id}, operation.name: {operation.name}, operation_type: {type(operation)}, operation.batch_id: {operation.batch_id}")
@@ -2177,9 +2186,6 @@ class TimelinesManager:
             assert return_value >= 0
             return return_value
             
-        elif comm_kind == "broadcast":
-            raise 0
-        
         else:
             raise ValueError(f"Invalid comm_kind name: {comm_kind}")
         
@@ -2254,6 +2260,8 @@ class TimelinesManager:
         comm_kind: str,
     ) -> dict:
         metadata = {"mg_state": getattr(first_operation, "mg_state", None)}
+        if comm_kind == "broadcast":
+            metadata["source_rank"] = first_operation.trace_metadata["source_rank"]
 
         if comm_kind not in {"p2p", "p2p_fused"}:
             return metadata
@@ -2339,6 +2347,9 @@ class TimelinesManager:
             )
 
         comm_kind, parallel_kind = self._get_comm_operation_kind_and_parallel_dimension(first_operation)
+        if (comm_kind == "p2p_fused" and first_operation.name in MG_COMM_OPERATION
+                and len(comm_op_list) == 2):
+            comm_kind = "p2p"
         domain_dims = ()
         if parallel_kind == "tp":
             domain_dims = ("TP",)
@@ -2414,14 +2425,12 @@ class TimelinesManager:
 
         elif parallel_kind == "tp":
             # 获取 tp group wrank_id list
-            if comm_kind in {"allreduce", "allgather", "all_to_all", "reducescatter"}:
+            if comm_kind in COLLECTIVE_COMM_KINDS:
                 tp_group_ranks = [rank_id for rank_id in timeline.stage_rank.tp_groups if rank_id != timeline.wrank_id]
                 # Dense优化路径可跳过TP barrier；MoE simulate必须保留完整TP peer列表。
                 if self.optimization_enabled and not (self.is_moe_model and self.running_mode == MODE_SIMULATE):
                     tp_group_ranks = []
                 return matching_operation_name, tp_group_ranks, None
-            elif comm_kind == "broadcast":
-                 raise ValueError(f"broadcast is not supported...")
             else:
                 raise ValueError(f"Invalid comm_kind name: {comm_kind}")
         
@@ -5109,6 +5118,8 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
             comm_op.trace_metadata['group_ranks'] = recorded_group
         if 'reduce_op' in each_comm_subop:
             comm_op.trace_metadata['reduce_op'] = each_comm_subop['reduce_op']
+        if sub_op_comm_func == 'broadcast':
+            comm_op.trace_metadata['source_rank'] = int(each_comm_subop['source_rank'])
         all_sub_ops.append(comm_op)
 
         current_start_time = sub_op_timestamp

@@ -157,6 +157,54 @@ def rank_probe(rank, target, directory):
                             'native_calls': 9, 'captured_parallel_calls': 8,
                             'prediction_bytes': expected_bytes, 'exact_outputs_and_work_identity': True,
                             'trace': command['trace']})
+                    from megatron.core.utils import get_batch_on_this_tp_rank
+                    for stage in (0, 1):
+                        start = len(calls)
+                        tokens = torch.arange(2, dtype=torch.int64).reshape(1, 2)
+                        labels = tokens + 11
+                        positions = tokens + 5
+                        loss_mask = torch.full((1, 2), 0.75)
+                        batch = {'tokens': tokens.clone(), 'labels': labels.clone(),
+                            'loss_mask': loss_mask.clone(), 'position_ids': positions.clone(),
+                            'attention_mask': None} if rank == 0 else {}
+                        with meter.operation('get_batch', 'steady'):
+                            actual = get_batch_on_this_tp_rank(batch, has_cu_seqlens=False,
+                                is_hybrid_cp=False, create_attention_mask_in_dataloader=False,
+                                broadcast_src_rank=0, broadcast_group=tp, cp_size=1, tp_rank=rank,
+                                micro_batch_size=1, seq_length=2, mtp_on_this_rank=False,
+                                pipeline_model_parallel_size=2, is_pipeline_first_stage=stage == 0,
+                                is_pipeline_last_stage=stage == 1)
+                        for key, expected in ({'tokens': tokens, 'position_ids': positions} if stage == 0
+                                else {'labels': labels, 'loss_mask': loss_mask}).items():
+                            assert torch.equal(actual[key], expected)
+                        assert len(calls) - start == 2 and all(result is None for _, result in calls[start:])
+                        command = meter.current['commands'][-1]
+                        assert len(command['sub_operations']) == 2
+                        if metadata_only:
+                            assert all('duration=0.0,' in row for row in command['sub_operations'])
+                        _, fields = simu_engine.parse_megatron_cmd(command['trace'].split(':', 2)[2])
+                        predicted = []
+                        with patch.object(simu_engine, 'get_comm_op_exc_time',
+                                lambda **kwargs: predicted.append(kwargs) or 0.1):
+                            operations = simu_engine.extract_sub_operations(fields['sub_operations'],
+                                float(fields['timestamp']) - float(fields['duration']), float(fields['timestamp']),
+                                float(fields['duration']), rank, False, SimpleNamespace(tp_groups=[rank]))
+                        comms = [operation for operation in operations if operation.op_kind == 'comm']
+                        assert len(comms) == 2 and all(row['comm_group'] == [0, 1] for row in predicted)
+                        requests = []
+                        for operation in comms:
+                            assert operation.comm_func == 'broadcast'
+                            assert operation.trace_metadata['source_rank'] == 0
+                            assert manager._get_comm_matching_operation_name_and_wrank_id(
+                                operation, operation.comm_func, operation.group_kind, timeline)[1] == [1 - rank]
+                            manager._calculate_comm_duration([operation])
+                        expected_bytes = [16, 16] if stage == 0 else [16, 8]
+                        assert [request.data_size_bytes for request in requests] == expected_bytes
+                        assert all(request.metadata['source_rank'] == 0 for request in requests)
+                        cases.append({'rank': rank, 'metadata_only': metadata_only, 'phase': 'get_batch',
+                            'stage': stage, 'native_calls': 2, 'captured_parallel_calls': 2,
+                            'prediction_bytes': expected_bytes, 'source_rank': 0,
+                            'native_batch_tensors_exact': True, 'trace': command['trace']})
                 assert all(getattr(distributed, name) is function for name, function in observed.items())
                 assert all(getattr(distributed_c10d, name) is function for name, function in c10d_originals.items())
                 assert all(getattr(module, name) is function for (module, name), function in aliases.items())
@@ -187,10 +235,10 @@ def main():
     import torch
     torch.multiprocessing.spawn(rank_probe, args=(options.target_source, options.output_directory), nprocs=2, join=True)
     ranks = [json.loads((options.output_directory / f'rank{rank}.json').read_text()) for rank in range(2)]
-    assert all(len(row['cases']) == 4 and row['native_calls'] == 36 for row in ranks)
+    assert all(len(row['cases']) == 8 and row['native_calls'] == 44 for row in ranks)
     result = {'execution_completed': True, 'passed': True, 'python': sys.version, 'torch': torch.__version__,
-        'cases': [case for row in ranks for case in row['cases']], 'native_calls': 72,
-        'captured_parallel_calls': 64, 'native_sequence_parallel_autograd_exact': True,
+        'cases': [case for row in ranks for case in row['cases']], 'native_calls': 88,
+        'captured_parallel_calls': 80, 'native_sequence_parallel_autograd_exact': True,
         'normal_and_exception_restoration': True,
         'scope': 'Actual CPU Gloo2 TP/EP calls, unequal all-to-all splits, async work identity and target sequence-parallel autograd. Cached native aliases and parser/prediction/participants pass. CUDA timing, unequal-exchange backend fidelity and complete actual Qwen GPU simulator accuracy remain unqualified.',
         'source_sha256': {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [
@@ -199,7 +247,7 @@ def main():
             options.target_source / 'megatron/core/tensor_parallel/mappings.py']}}
     with options.report.open('x') as stream:
         json.dump(result, stream, indent=2)
-    print('TARGET_PARALLEL_METADATA_PASS', 8, 72, 64, flush=True)
+    print('TARGET_PARALLEL_METADATA_PASS', 16, 88, 80, flush=True)
 
 
 if __name__ == '__main__':

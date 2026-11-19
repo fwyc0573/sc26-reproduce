@@ -56,7 +56,11 @@ def main():
             self.child.step()
             return True, 1.0, None
 
+    entry = SimpleNamespace(get_batch=lambda iterator: None)
+    original_batch = entry.get_batch
+
     def forward(iterator, model):
+        assert entry.get_batch(iterator) is None
         return model(), lambda tensor: (tensor.sum(), {'loss': tensor.sum().detach()})
 
     def cpu_transport(communicator, **kwargs):
@@ -115,14 +119,16 @@ def main():
                 stack.enter_context(patch.object(P2PCommunicator, '_communicate', cpu_transport))
                 stack.enter_context(patch.object(torch, 'zeros', cpu_zeros))
                 stack.enter_context(patch.object(torch.cuda, 'synchronize', lambda: None))
-                with meter.installed():
+                with meter.installed(entry):
                     training.train_step(forward, None, [model], optimizer, None, config, None,
                         iteration=1, pg_collection=groups, p2p_communicator=communicator)
             sample = meter.samples[0]
             assert (sample['forward_count'], sample['backward_count'], sample['optimizer_count']) == (microbatches, microbatches, 1)
             assert finalized == [1] and calls
             assert cmd.CMD.get_current_cmd() is None
+            assert entry.get_batch is original_batch
             lines = meter.traces[rank]
+            assert sum(':get_batch(' in line for line in lines) == microbatches
             pipeline = [line for line in lines if 'group_kind=pp' in line]
             assert len(pipeline) == 2 * microbatches * ((stage > 0) + (stage < stages - 1))
             assert all('input__shape=[2, 1, 4]' in line and 'input__dtype=torch.float32' in line for line in pipeline)

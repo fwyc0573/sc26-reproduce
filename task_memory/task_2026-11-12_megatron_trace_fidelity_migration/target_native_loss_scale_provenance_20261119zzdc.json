@@ -1,0 +1,26 @@
+{
+  "execution_completed": true,
+  "hypothesis_confirmed_on_cpu": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/cmd.py": "78f6af9a1cc10cb01d8ef134113f0c9673ec386f59c633ff8b0d448d7e8252ba",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/sc26-native-loss-scale-provenance-20261119zzdc.py": "ef74845fa0c12297f5015070414cb172d3e96c9b31f9f2c4baafbf150395be33"
+  },
+  "new_node_observation": [
+    {
+      "new_native_node": "MulBackward0",
+      "active_cmd_labels": []
+    }
+  ],
+  "actual_input_gradients": [
+    32.0,
+    48.0
+  ],
+  "expected_input_gradients": [
+    32.0,
+    48.0
+  ],
+  "scope": "Pinned native CPU backward confirms a loss-scale root created after current traversal is unannotated. No CUDA attribution, kernel counts or timing accuracy claimed."
+}

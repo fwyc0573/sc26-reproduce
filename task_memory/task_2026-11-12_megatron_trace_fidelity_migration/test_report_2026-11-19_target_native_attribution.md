@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Corrected sample5 residual counts from the retained raw per-rank report; marked the old GPU status as historical. |
 | 2026-11-19 | Archived completed native three-repetition attribution, residual activity diagnosis and consolidated 38-test result. |
 
 Native measurement and CPU attribution completed; complete compute attribution remains FAILED. Actual fake/simulator accuracy remains TODO. Four verified metadata slices are integrated through91c8356, and the merged38-test regression suite passes (2.44s, completed tool session2180).
@@ -16,7 +17,7 @@ Native measurement and CPU attribution completed; complete compute attribution r
 | Complete attribution | Zero unknown activities | 5100:1260 kernels +3840 memory activities | FAIL |
 | Launch provenance | Zero orphan correlations and unclassified compute activities | Both0 | PASS |
 | Original observer correction hypothesis | Fewer than historical22080 unknown activities | 5100, reduction76.902173913% | PASS |
-| Residual diagnosis | Read exact native SQLite for repetition0/sample5/all4 ranks | Each rank5 kernels +32 memcpy | PASS, diagnosis only |
+| Residual diagnosis | Read exact native SQLite for repetition0/sample5/all4 ranks | Rank0/1 each5 kernels; rank2/3 each16 kernels; each rank32 memcpy | PASS, diagnosis only |
 | Independent CPU source releases | Attribution5 sources; residual diagnosis3 sources; exact terminals/container0/owner0 | Verified | PASS |
 | Active code consolidation | PP/optimizer/synchronousDP/TP+embedding changes integrated; related38 regressions pass | 75eb850/a16849d/42fae24/91c8356;38 passed2.44s | PASS |
 
@@ -39,4 +40,4 @@ The original native launch identity isexp-1119-010223-262756; CPU attribution id
 
 [Native business](target_dense_native_nvtx_business_20261119d.json), [selected attribution](target_dense_native_attribution_20261119zzav.json), [native release](target_dense_native_nvtx_release_20261119zzam.json), [CPU attribution release](target_dense_native_nvtx_compute_release_20261119zzar.json), [residual selected evidence](target_dense_native_unknown_selected_20261119zzbe.json) and [residual reader release](target_dense_native_unknown_release_20261119zzaz.json) bind exact identities and source/report hashes. Large SQLite/Nsight/launches reports remain at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_nvtx_20261119d`.
 
-Current independent GPU validationexp-1119-141407-484522 reads1669 frozen active sources and uses1/8H800. Its updated fake trace, actual sub-operations and complete simulator admission are still pending. The formal48-command matrix remains unsubmitted/stale; accepted20 logical ranks/300 strict-state steps are preserved.
+Historical snapshot at initial report publication: exp-1119-141407-484522 read1669 frozen active sources and used1/8H800. It has since completed and released its sources; actual Dense four-rank metadata passed. The complete simulator then proved missing get_batch capture. See current plan.md/progress.md and the batch capture report for live work. The formal48-command matrix remains unsubmitted/stale; accepted20 logical ranks/300 strict-state steps are preserved.

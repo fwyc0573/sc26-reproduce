@@ -104,8 +104,13 @@ def main():
                 finalized.append(1)
             config.finalize_model_grads_func = finalize
             args = SimpleNamespace(rank=rank)
+            batch = torch.ones(1, 4)
+            entry = SimpleNamespace(get_batch=lambda iterator: batch)
+            original_batch = entry.get_batch
             def forward_func(iterator, model):
-                output = model(torch.ones(1, 4))
+                inputs = entry.get_batch(iterator)
+                assert inputs is batch
+                output = model(inputs)
                 return output, lambda tensor: (tensor.sum(), {"lm loss": tensor.sum().detach()})
 
             def native_step(forward_step_func, data_iterator, model, optimizer, opt_param_scheduler,
@@ -184,13 +189,14 @@ def main():
                 stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda group: [rank, rank ^ 2]))
                 stack.enter_context(patch.object(torch.distributed, "broadcast", native_broadcast))
                 stack.enter_context(patch.object(P2PCommunicator, "_communicate", native_p2p))
-                with meter.installed():
+                with meter.installed(entry):
                     result = training.train_step(forward_func, None, [model], optimizer, None, config, None, iteration=7)
                     assert result == "native_step_result"
                 assert training.train_step is native_step and config.finalize_model_grads_func is finalize
                 assert torch.distributed.all_reduce is native_all_reduce
                 assert torch.distributed.broadcast is native_broadcast
                 assert P2PCommunicator._communicate is native_p2p
+                assert entry.get_batch is original_batch
             assert optimizer.root_calls == 1 and finalized == [1]
             assert not active_labels
             assert engine_context == (["enter", "exit"] if mode in ("nvtx", "on_nvtx") else [])
@@ -205,6 +211,7 @@ def main():
             assert (sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) == (4, 4, 1)
             names = [row["name"] for row in sample["commands"]]
             if mode in ("on", "on_nvtx"):
+                assert names.count("get_batch") == 4
                 assert names.count("forward_step") == names.count("backward_step") == 4
                 assert names.count("loss_func") == (4 if stage == 1 else 0)
                 assert names.count("dp_allreduce") == names.count("optimizer_step") == 1

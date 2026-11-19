@@ -61,7 +61,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     result = []
     for rank, timeline in sorted(timelines.items()):
         counts = Counter(operation.name for operation in timeline.comp_timeline)
-        if (counts["forward_step"] != microbatches
+        if (counts["get_batch"] != microbatches or counts["forward_step"] != microbatches
                 or counts["backward_step"] != microbatches
                 or counts["optimizer_step"] != 1 or timeline.waiting_queue):
             raise ValueError(f"Incomplete simulated step for rank {rank}: {counts}")

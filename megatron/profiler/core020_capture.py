@@ -23,6 +23,7 @@ gradient_finalization = import_module("megatron.core.distributed.finalize_model_
 
 
 PARALLEL_COLLECTIVES = {
+    "broadcast": ("broadcast", "tensor"),
     "all_reduce": ("allreduce", "tensor"),
     "all_gather": ("allgather", "tensor"),
     "all_gather_into_tensor": ("allgather", "input_tensor"),
@@ -47,7 +48,7 @@ class CoarseCapture:
         self.samples = []
         self.traces = {}
         self.batch_ids = dict.fromkeys(
-            ("forward_step", "backward_step", "loss_func", "dp_allreduce", "optimizer_step",
+            ("get_batch", "forward_step", "backward_step", "loss_func", "dp_allreduce", "optimizer_step",
              "send_forward", "recv_forward", "send_backward", "recv_backward"), -1)
         self.current = None
         self.state = None
@@ -215,7 +216,7 @@ class CoarseCapture:
         """Record native TP/EP calls without changing arguments or work objects."""
         signature = inspect.signature(function)
 
-        def transport(input_, group_kind, group_ranks, async_op, reduce_op,
+        def transport(input_, group_kind, group_ranks, async_op, reduce_op, source_rank,
                       input_split_sizes, output_split_sizes, execute):
             return execute()
 
@@ -223,13 +224,13 @@ class CoarseCapture:
         recorded = self.cmd_type.get_trace_decorator(
             attrs={"input_": ["shape", "dtype"]}, comm_func=comm_func,
             dynamic_attrs={"group": "group_kind", "group_ranks": "group_ranks",
-                "async_op": "async_op", "reduce_op": "reduce_op",
+                "async_op": "async_op", "reduce_op": "reduce_op", "source_rank": "source_rank",
                 "input_split_sizes": "input_split_sizes", "output_split_sizes": "output_split_sizes"})(transport)
 
         @wraps(function)
         def communicate(*args, **kwargs):
             current = self.cmd_type.get_current_cmd()
-            if current is None or current.name_cmd not in ("forward_step", "backward_step", "loss_func"):
+            if current is None or current.name_cmd not in ("get_batch", "forward_step", "backward_step", "loss_func"):
                 return function(*args, **kwargs)
             bound = signature.bind(*args, **kwargs)
             bound.apply_defaults()
@@ -243,7 +244,7 @@ class CoarseCapture:
                 return function(*args, **kwargs)
             return recorded(bound.arguments[input_name], group_kind,
                 torch.distributed.get_process_group_ranks(group), bound.arguments.get("async_op", False),
-                bound.arguments.get("op"), bound.arguments.get("input_split_sizes"),
+                bound.arguments.get("op"), bound.arguments.get("src"), bound.arguments.get("input_split_sizes"),
                 bound.arguments.get("output_split_sizes"), lambda: function(*args, **kwargs))
         return communicate
 
@@ -263,7 +264,7 @@ class CoarseCapture:
             yield
 
     @contextmanager
-    def installed(self):
+    def installed(self, entry):
         original_step = training.train_step
         signature = inspect.signature(original_step)
         original_forward = schedules.forward_step
@@ -331,6 +332,7 @@ class CoarseCapture:
 
             try:
                 with ExitStack() as stack:
+                    stack.enter_context(patch.object(entry, "get_batch", self.timed(entry.get_batch, "get_batch")))
                     if self.cmd_args.trace_kernel_ground_truth_phase:
                         stack.enter_context(torch.autograd.profiler.emit_nvtx())
                         for model in bound.arguments["model"]:

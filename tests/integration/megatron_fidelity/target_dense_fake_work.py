@@ -192,7 +192,7 @@ def main():
         else:
             report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
                 scope="Target Dense coarse timing with strict native input replay; accuracy comparison is separate.")
-            with capture.installed(), replay_dense_steps(native, reference, replay_range) as reductions, \
+            with capture.installed(entry), replay_dense_steps(native, reference, replay_range) as reductions, \
                     replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)

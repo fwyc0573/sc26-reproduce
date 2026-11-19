@@ -119,7 +119,8 @@ def main():
         capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
     entry.train_valid_test_datasets_provider.is_distributed = True
     try:
-        with capture.installed():
+        observation = capture.installed() if options.audit_work else capture.installed(entry)
+        with observation:
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
         report["execution_completed"] = True

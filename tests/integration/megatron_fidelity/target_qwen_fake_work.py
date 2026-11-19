@@ -248,7 +248,7 @@ def main():
             with load_local_mock_batches(entry), \
                     replay_target_parallel_inputs(case_directory / "parallel", ready,
                         business["deterministic_backward"], replay_range) as parallel, \
-                    capture.installed(), \
+                    capture.installed(entry), \
                     replay_dense_steps(case_directory, reference, replay_range, qualified) as reductions, \
                     replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference, replay_range) as pipeline:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
