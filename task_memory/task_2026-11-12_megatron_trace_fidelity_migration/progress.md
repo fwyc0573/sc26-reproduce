@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Native Dense compute reference qualified under the explained-residual rule (nativeq6); Qwen formal Q6 preparation delegated in worktree trace-fidelity-qwen-formal. |
 | 2026-11-19 | Formal Q6 analysis (Codex b538918a) reviewed, corrected and committed; formal2 ranks 0-3 running on distinct nodes; native Q6 re-attribution job submitted. |
 | 2026-11-19 | Formal matrix 20261119formal failed (AF_UNIX socket path, multi-value NotIn) and was stopped; worker temp dir and node exclusion fixed; matrix 20261119formal2 prepared. |
 | 2026-11-19 | Formal Dense ranks 0-2 submitted on distinct nodes; dl unknown counts match the predicted out-of-CMD groups; formal Q6 analysis delegated to Codex b538918a. |
@@ -6324,3 +6325,18 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 - verification: Codex combined selection plus the lead's regression additions -> 262 passed; local native plan preparation lists 156 sources; the formal kind refuses while the formal2 receipts are not terminal and released. Committed 1ee4deb.
 - in-progress (ds4-exec label dense-formal-matrix-1119fm turn 3): formal2 rank 0 exp-1119-202327-672382 on gpu-h800-0042, rank 1 exp-1119-202457-299938 on gpu-h800-0036, rank 2 exp-1119-202537-232480 on gpu-h800-0133 (two single-value NotIn requirements accepted by the platform), rank 3 exp-1119-202617-531871 on gpu-h800-0180. Waiting for the first command PASS and 0 AF_UNIX lines per rank; each rank job is expected to take about 3.1-3.4 h.
 - in-progress (ds4-exec label dense-native-reroute-1119dw turn 2, prompt dense-native-reroute-1119dw.2.md): native Q6 re-attribution `submit_target_dense_q6_analysis.py --kind native --marker 20261119nativeq6`; dry-run 156 sources, 0 GPU; job exp-1119-202926-819358 on cpu-0131. Expected: every repetition `qualified_compute` true with exact group counts and compute medians equal to dl.
+
+### 2026-11-19 20:45 HKT — Native Dense compute reference qualified (nativeq6); Qwen formal Q6 preparation delegated
+
+- completed (ds4-exec label dense-native-reroute-1119dw turn 2, prompt dense-native-reroute-1119dw.2.md; evidence /data/ycfeng/tmp/ds4_runs/dense-native-reroute-1119dw/scratch/evidence_q6_nativeq6.md): `submit_target_dense_q6_analysis.py --kind native --marker 20261119nativeq6`; dry-run 156 sources, 0 GPU; job exp-1119-202926-819358 on cpu-0131, 4 CPU / 64 GB, Succeeded in about 7 min, LAUNCHER_EXIT 0, receipt `freeze_released` true, source hashes unchanged. Analysis `target_dense_q6_analysis_20261119nativeq6.json` (5.9 MB, kept untracked; cloud copy under CLOUD/target_dense_q6_20261119nativeq6/).
+- lead verification (read from the analysis JSON): `native_compute_qualified` true; every repetition `qualified_compute` true, `complete_steps` true, 0 orphan correlations; 120/120 rank-samples qualified with exact group counts (ranks 0/1: token_initialization 1 kernel, token_accumulation 4 kernels, rerun_decision 2 + samples_seen 2 + observer_norm 1 + update_success 2 + norm_statistic 4 memcpy; ranks 2/3 additionally loss_reporting 3 kernels). Residual GPU time per sample 0.027 ms (ranks 0/1) and 0.032 ms (ranks 2/3), reported separately. Pi compared all 12 rank compute medians, 36 phase medians and every per-sample compute/communication/phase field with dl at 1e-9: 0 differences, so the rule changes qualification only.
+- native GPU-active compute medians (ms; total, forward/backward/optimizer):
+
+  | Rep | Rank 0 | Rank 1 | Rank 2 | Rank 3 |
+  | --- | --- | --- | --- | --- |
+  | 0 | 194.36 (15.96/95.91/82.48) | 193.78 (15.97/95.31/82.51) | 196.33 (17.60/96.75/81.99) | 197.14 (17.57/97.59/81.96) |
+  | 1 | 201.03 (15.97/102.62/82.47) | 193.86 (15.98/95.36/82.51) | 202.62 (17.58/103.02/81.99) | 197.27 (17.57/97.81/81.98) |
+  | 2 | 193.98 (15.96/95.53/82.48) | 195.88 (15.98/97.41/82.50) | 196.28 (17.58/96.71/82.01) | 198.47 (17.56/98.89/81.98) |
+
+- observation: native backward medians vary by up to 7.6% between repetitions (rank 0: 95.91 / 102.62 / 95.53 ms; rank 2: 96.75 / 103.02 / 96.71 ms), while forward and optimizer stay within 0.3%. This run-to-run spread is comparable to the 5% compute threshold; the formal comparison pairs repetitions and must report it, not average it away. Cause not yet investigated.
+- in-progress (Codex a01c629a-b858-4010-a1cc-9f724379b7cf, brief codex_assignment_2026-11-19_qwen_formal_q6.md in worktree `.worktrees/trace-fidelity-qwen-formal`, branch `trace-fidelity-qwen-formal` from ae4ea27): case registry for the formal timing matrix (Dense + Qwen expert_replicas + Qwen tensor_parallel, 8 ranks each, repetition-0 `on` first), reusable native timing launcher (8 H800 per case, off then nvtx, 5+10×3), configuration matching (deterministic backward, fusion, routing) and Q6 analysis per case with unknown Qwen residuals reported by provenance until the lead accepts a policy. Separate worktree because the Dense matrix and analysis files in this worktree are bound by live jobs; merge after formal2 is released; Qwen GPU submission only from this worktree after the merge so the 8-H800 accounting sees all receipts.
