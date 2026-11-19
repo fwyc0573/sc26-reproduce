@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Dense get_batch recapture and four-rank admission pass; sample 11 outlier diagnosed as Nsight perturbation (formal inputs from `on` mode); TP2 broadcast measurement running. |
 | 2026-11-19 | get_batch capture and steady P2P partner fix pass company CPU admission zzdg (41 regressions, PP2/PP8 all-rank replay complete); next P3 loss-scale provenance, then Dense CUDA get_batch recapture. |
 | 2026-11-19 | Released first batch CPU failure, corrected broadcast source rank parsing, and verified39 local regressions; full native schedule proof remains pending. |
 | 2026-11-19 | Verified four-rank actual Dense metadata and Qwen timing CPU admission; released completed readers and recorded explicit-H800 CPU successors. |
@@ -114,7 +115,16 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-19 15:10 HKT
+## Current Integration — 2026-11-19 18:45 HKT
+
+- Dense get_batch is now captured (zzdj, ranks 0-3, released in dn) and the four-rank simulator admission do passes all 10 samples with get_batch 4 per rank; this closes the zzcm refusal. Its step values are diagnostic only.
+- The sample 11 outlier (1213.95 ms) is Nsight perturbation: every on_nvtx capture has a 300-350 ms host stall near iteration 12 (Qwen: every 1-2 iterations), the native NVTX run is slow at the same iteration, while native trace-off and fake `on` are flat. Formal simulator inputs therefore come from fake `on` captures and the reference from native trace-off; Nsight modes serve attribution only. No code change, no sample trimming.
+- Qwen expert rank0 and TP rank4 CUDA timing (dq, on_nvtx) pass functionally; their durations are diagnostic for the same reason.
+- TP2 get_batch broadcast: workload, cases and launcher committed in e748468; measurement exp-1119-183117-874688 (2 H800) is running. Next: Codex adds the measured `broadcast` row and routing in the analytical NCCL table (brief codex_assignment_2026-11-19_tp_broadcast_profile.md); unmeasured broadcast group sizes must fail clearly.
+- Native observer dk (4 H800, pinned to gpu-h800-0246) still waits for GPUs. After it ends: release du (/data/ycfeng/tmp/sc26-release-dense-native-20261119du.py), attribution analysis dl, residual reader dm; expected unexplained activity 2100 = 780 kernels + 1320 memcpy.
+- Then: Qwen all-rank `on` timing and admission (8 ranks x 2 cases), formal refresh of the 48 Dense commands plus native references with node isolation through `node_selectors`, supported overlap, full-size GPU, stage A, P7.
+
+## Previous Integration — 2026-11-19 15:10 HKT
 
 Five native metadata slices are consolidated through eb43513; actual Dense rank0 evidence is committed in b1065b0. All20 logical ranks /300 accepted strict-state steps remain valid and are not repeated. Fullsize CPU fake construction passes; fullsize GPU/functionality remains pending.
 
