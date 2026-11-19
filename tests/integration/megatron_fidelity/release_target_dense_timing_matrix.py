@@ -8,6 +8,7 @@ from pathlib import Path
 
 from submit_target_dense_timing_matrix import container_evidence, inspect_job
 import target_dense_timing_matrix as timing
+from target_timing_cases import CASES, get_case
 
 
 def verify_release(client, receipt, owner_exit_code, reader=inspect_job):
@@ -33,16 +34,21 @@ def verify_release(client, receipt, owner_exit_code, reader=inspect_job):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    parser.add_argument("--case", choices=CASES, default="dense")
+    parser.add_argument("--marker")
+    parser.add_argument("--rank", type=int, choices=range(8), required=True)
     parser.add_argument("--owner-exit-code", type=int, required=True)
     options = parser.parse_args()
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use the StepMind RJob environment")
     from steptron.utils.stepmind import get_rjob_client
 
-    path = timing.TASK / f"target_dense_timing_submission_{timing.MARKER}_rank{options.rank}.json"
+    case = get_case(options.case)
+    timing.require(options.rank in range(case.world), "Rank outside case")
+    marker = options.marker or case.marker
+    path = timing.TASK / f"{case.prefix}_timing_submission_{marker}_rank{options.rank}.json"
     receipt = json.loads(path.read_text())
     evidence = verify_release(get_rjob_client(), receipt, options.owner_exit_code)
-    business = json.loads((timing.TASK / f"target_dense_timing_business_{timing.MARKER}_rank{options.rank}.json").read_text())
+    business = json.loads((timing.TASK / f"{case.prefix}_timing_business_{marker}_rank{options.rank}.json").read_text())
     if options.owner_exit_code == 0:
         timing.require(business["passed"] and business["execution_completed"] and len(business["commands"]) == 12
                        and all(row["verdict"] == "PASS" for row in business["commands"]), "Complete rank business PASS required")

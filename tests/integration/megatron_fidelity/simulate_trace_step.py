@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,27 @@ from src.core.simu_engine import MODE_SIMULATE, SimulatorEngine
 from src.core.simulator_config import OverlapConfig
 from src.core.static_graphs.parallel_group_manager import ParallelGroupManager
 from src.core.static_graphs.rank_manager import RankManager
+
+
+def exact_measured_configuration(gpu_num, across_comm_type, comm_func):
+    profiles = nccl_comm.NCCL_COMM_DB.get(across_comm_type, {}).get(comm_func, {})
+    if gpu_num not in profiles or not profiles[gpu_num]:
+        raise ValueError(f"No measured collective profile for {across_comm_type}, {comm_func}, group size {gpu_num}; configuration adaptation is forbidden")
+    return gpu_num, 1.0
+
+
+@contextmanager
+def measured_profiles(required):
+    original = nccl_comm._find_best_matching_config
+    if required:
+        nccl_comm._find_best_matching_config = exact_measured_configuration
+        nccl_comm._comm_time_cache.clear()
+    try:
+        yield
+    finally:
+        if required:
+            nccl_comm._find_best_matching_config = original
+            nccl_comm._comm_time_cache.clear()
 
 
 def operation_record(operation):
@@ -93,13 +115,17 @@ def main():
     parser.add_argument("--trace-directory", type=Path, required=True)
     parser.add_argument("--schedule-directory", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--require-measured-collectives", action="store_true")
     for name in ("world-size", "local-size", "pp-size", "tp-size", "exp-size", "microbatches"):
         parser.add_argument("--" + name, type=int, required=True)
     options = parser.parse_args()
-    result = simulate(options.trace_directory, options.schedule_directory,
-        world_size=options.world_size, local_size=options.local_size,
-        pp_size=options.pp_size, tp_size=options.tp_size, exp_size=options.exp_size,
-        microbatches=options.microbatches)
+    with measured_profiles(options.require_measured_collectives):
+        result = simulate(options.trace_directory, options.schedule_directory,
+            world_size=options.world_size, local_size=options.local_size,
+            pp_size=options.pp_size, tp_size=options.tp_size, exp_size=options.exp_size,
+            microbatches=options.microbatches)
+    if options.require_measured_collectives:
+        result["require_measured_collectives"] = True
     options.report.parent.mkdir(parents=True, exist_ok=True)
     with options.report.open("x") as output:
         output.write(json.dumps(result, indent=2, default=str) + "\n")

@@ -1,5 +1,10 @@
 # Target Dense Q6 analysis
 
+The shared case registry now also drives Qwen timing matrices, native references,
+attribution and eight-rank simulation assembly. See `TARGET_TIMING_CASES.md` for
+the Qwen entries, unknown-residual qualification rule and lead-owned dry-runs.
+Dense formal2 commands, protocol, arithmetic and residual policy remain intact.
+
 This executor reproduces the old formal Dense active-compute and complete-step
 comparison on target captures. It does not modify the simulator, capture sources,
 thresholds, scaling, or any existing receipt. It allocates no GPU.

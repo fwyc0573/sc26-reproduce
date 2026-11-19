@@ -10,6 +10,8 @@ from pathlib import Path
 import sys
 from unittest.mock import patch
 
+from target_timing_cases import CASES, get_case
+
 
 def replay_audit(entry, directory, reference, native, qualification):
     """Reuse target work hooks and compare actual MoE gradients without tensor dumps."""
@@ -131,11 +133,13 @@ def main():
     parser.add_argument("--native-directory", type=Path, required=True)
     parser.add_argument("--qualification-report", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"), required=True)
-    parser.add_argument("--rank", type=int, choices=range(8), required=True)
+    parser.add_argument("--case", choices=tuple(name for name, case in CASES.items() if case.family == "qwen"), required=True)
+    parser.add_argument("--rank", type=int, required=True)
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int, default=5)
     options = parser.parse_args()
+    if options.rank not in range(get_case(options.case).world):
+        parser.error("Rank outside registered Qwen case")
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     output = options.output_directory.resolve()
@@ -247,7 +251,7 @@ def main():
             # reach capture; restore the initial state before the captured step.
             with load_local_mock_batches(entry), \
                     replay_target_parallel_inputs(case_directory / "parallel", ready,
-                        business["deterministic_backward"], replay_range) as parallel, \
+                        False, replay_range) as parallel, \
                     capture.installed(entry), \
                     replay_dense_steps(case_directory, reference, replay_range, qualified) as reductions, \
                     replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference, replay_range) as pipeline:
@@ -258,7 +262,12 @@ def main():
                        ("iteration", "forward_count", "backward_count", "optimizer_count")):
                     raise ValueError("Fake Qwen timing work counts or iteration differ from native")
             report.update(pipeline_receives=len(pipeline), parallel_replay=parallel,
-                          reductions=reductions, recorded_steps=len(capture.samples))
+                          reductions=reductions, recorded_steps=len(capture.samples),
+                          timing_deterministic_backward=False, training_arguments=arguments,
+                          routing_steps=[{"ordinal": ordinal, "native_rank_audit": str(audit_path),
+                              "native_moe_snapshot": reference["steps"][ordinal]["native_moe_snapshot"],
+                              "parallel_checks": parallel[ordinal]["checks"]}
+                              for ordinal in range(options.warmup_steps, len(capture.samples))])
         report.update(execution_completed=True, passed=True)
     except Exception as error:
         report.update(error_type=type(error).__name__, error=str(error))

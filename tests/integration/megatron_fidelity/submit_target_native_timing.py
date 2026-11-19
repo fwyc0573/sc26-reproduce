@@ -1,0 +1,203 @@
+"""Source-bound native off/NVTX timing with shared receipt accounting and isolation."""
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import shlex
+import socket
+
+from release_target_dense_timing_matrix import verify_release
+from submit_target_dense_timing_matrix import (
+    account_gpus, container_evidence, excluded_node_templates, exclusions_serialized,
+    inspect_job, require_admission, serialize_job,
+)
+import target_dense_timing_matrix as timing
+from target_timing_cases import CASES, IMAGE, get_case, socket_path, training_arguments, worker_recipe
+
+
+MOUNTS = ["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"]
+
+
+def native_commands(case, business, cloud):
+    case = get_case(case)
+    arguments = training_arguments(case, business)
+    commands = []
+    for mode in ("off", "nvtx"):
+        for repetition in range(3):
+            tag = f"repetition{repetition}_{mode}"
+            directory = Path(cloud) / (tag + "_samples")
+            command = [timing.PYTHON, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", str(case.world),
+                str(Path(__file__).with_name("capture_target_native.py")), "--target-source", str(timing.TARGET),
+                "--output-directory", str(directory), "--warmup-steps", "5", "--timing-mode", mode, *arguments]
+            profile = Path(cloud) / (tag + ".nsys-rep") if mode == "nvtx" else None
+            if profile:
+                command = ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none", "--cpuctxsw=none",
+                    "--output=" + str(Path(cloud) / tag), *command]
+            commands.append({"case": case.name, "mode": mode, "repetition": repetition, "tag": tag,
+                "world_size": case.world, "directory": str(directory), "command": command,
+                "profile": str(profile) if profile else None})
+    return commands
+
+
+def prepare_plan(case, marker, task=None):
+    case = get_case(case)
+    task = Path(task or timing.TASK)
+    timing.require(case.family == "qwen", "Dense retains its existing native references")
+    timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid native marker")
+    paths = timing.source_paths(case, task)
+    evidence = timing.prerequisites(paths, case, task)
+    business = json.loads(case.evidence(task)["native_business"].read_text())
+    prior = json.loads(case.evidence(task)["native_submission"].read_text())
+    cloud = timing.CLOUD / f"{case.prefix}_native_timing_{marker}"
+    paths.extend(timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_target_native_timing.py")]))
+    paths = sorted(set(paths))
+    timing.verify_readable(paths)
+    plan = {"case": case.name, "marker": marker, "image": IMAGE, "gpu": case.world,
+        "cpu": 8 * case.world, "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
+        "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3},
+        "commands": native_commands(case, business, cloud), "configuration_matching": evidence,
+        "source_sha256": {str(path): timing.sha256(path) for path in paths},
+        "plan_path": str(task / f"{case.prefix}_native_timing_plan_{marker}.json"),
+        "receipt_path": str(task / f"{case.prefix}_native_timing_submission_{marker}.json"),
+        "local_report": str(task / f"{case.prefix}_native_timing_business_{marker}.json"),
+        "verified_path": str(task / f"{case.prefix}_native_timing_verified_{marker}.json"),
+        "recipe": worker_recipe(prior, f"/tmp/q6-n{case.tp}", cloud, 8),
+        "routing_observability": {
+            "fake": "exact per-step native MoE snapshot references and original parallel operand checks",
+            "native": "configuration, step/rank labels and enclosing aten/NVTX launch ranges; no per-step routing tensors/counts are captured without the work audit",
+            "exact_native_timing_routes_available": False}}
+    timing.require(len(socket_path(f"/tmp/q6-n{case.tp}/00").encode()) <= 107, "Native AF_UNIX path too long")
+    for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
+        timing.require(not Path(plan[key]).exists(), "Native marker already exists: " + plan[key])
+    return plan
+
+
+def release_native(client, receipt, owner_exit_code, reader=inspect_job):
+    evidence = verify_release(client, receipt, owner_exit_code, reader)
+    job, _ = reader(client, receipt["name"], replicas=True)
+    payload = job["spec"]["taskSpecs"]["default"]
+    resources = payload["template"]["spec"]["containers"][0]["resources"]
+    timing.require(payload["replicas"] == 1 and all(float(values.get("nvidia.com/gpu", 0)) == receipt["gpu"]
+        for values in resources.values()), "Native release GPU allocation changed")
+    timing.require("/mnt/codesign-exp" in json.dumps(job["spec"]), "Native cloud mount absent")
+    if owner_exit_code == 0:
+        business = json.loads(Path(receipt["local_report"]).read_text())
+        timing.require(business["execution_completed"] and business["source_hashes_unchanged"] and len(business["commands"]) == 6
+            and all(row["returncode"] == 0 and row["results"]["qualified_work"] for row in business["commands"]),
+            "Native release needs six complete work-qualified windows")
+        verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
+            "release_evidence": evidence, "step_rule": "maximum corresponding rank completion"}
+        if Path(receipt["verified_path"]).exists():
+            existing = json.loads(Path(receipt["verified_path"]).read_text())
+            timing.require(existing["passed"] and existing["business_sha256"] == verified["business_sha256"],
+                "Existing native verification differs from current business")
+        else:
+            timing.write_json(receipt["verified_path"], verified, exclusive=True)
+    receipt.update(freeze_released=True, owner_exit_code=owner_exit_code, source_release_evidence=evidence,
+        source_release_checked_at=datetime.now(timezone.utc).isoformat())
+    return evidence
+
+
+def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spawn, client, reader=inspect_job):
+    timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+    timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native timing sources changed")
+    timing.verify_readable(plan["source_sha256"])
+    audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader)
+    command = ["/bin/bash", "-c", plan["recipe"] + "exec " + shlex.join([
+        timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_native_timing.py")), "--plan", plan["plan_path"]])]
+    config = resource_type(cpu=plan["cpu"], gpu=plan["gpu"], mem_gb=plan["memory_gb"], replica=1,
+        image=plan["image"], positive_tags=["H800"], extra_requirements=[], custom_resources=[],
+        mounts=plan["mounts"], envs={}, command="{COMMAND}", pull_code=False, preemptible=False,
+        task_specs={"default": {"is_critical": True}})
+    with excluded_node_templates(task_type, audit["excluded_nodes"]):
+        serialized = serialize_job(job_type, config, command)
+    payload = serialized["spec"]["taskSpecs"]["default"]
+    affinity = payload["template"]["spec"].get("affinity", {})
+    timing.require(exclusions_serialized(affinity, audit["excluded_nodes"]), "Native serialized exclusions missing")
+    timing.require(payload["replicas"] == 1 and "H800" in payload.get("positiveTags", []), "Native resources/tags changed")
+    resources = payload["template"]["spec"]["containers"][0]["resources"]
+    timing.require(all(float(values.get("nvidia.com/gpu", 0)) == plan["gpu"] for values in resources.values()),
+        "Native serialized GPU count changed")
+    if dry_run:
+        return {"dry_run": True, "job_created": False, "plan": plan, "serialized_task": payload,
+            "command": command, "gpu_admission": audit}
+    require_admission(audit)
+    timing.write_json(plan["plan_path"], plan, exclusive=True)
+    receipt = dict(plan, created_at=datetime.now(timezone.utc).isoformat(), command=command,
+        matrix=plan["plan_path"], matrix_sha256=timing.sha256(plan["plan_path"]), gpu_admission=audit,
+        excluded_nodes=audit["excluded_nodes"], workers=1,
+        expected_nfs=f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng", freeze_released=False)
+    timing.write_json(plan["receipt_path"], receipt, exclusive=True)
+    original_wait = workers_type.wait
+
+    def wait(workers):
+        receipt["name"] = workers.rjob.meta.name
+        timing.write_json(plan["receipt_path"], receipt)
+        return original_wait(workers)
+
+    workers_type.wait = wait
+    previous_cwd, previous_exp = Path.cwd(), os.environ.get("EXP_ID")
+    owner_exit_code = 0
+    try:
+        os.chdir("/data/ycfeng")
+        os.environ["EXP_ID"] = "target-native-timing"
+        with excluded_node_templates(task_type, audit["excluded_nodes"]):
+            result = spawn(config, command=shlex.join(command), charged_group="codesign", use_image=True, code_mount_point="/data/ycfeng")
+        if isinstance(result, int):
+            owner_exit_code = result
+    except BaseException:
+        owner_exit_code = 1
+        raise
+    finally:
+        workers_type.wait = original_wait
+        os.chdir(previous_cwd)
+        if previous_exp is None:
+            os.environ.pop("EXP_ID", None)
+        else:
+            os.environ["EXP_ID"] = previous_exp
+        receipt["owner_exit_code"] = owner_exit_code
+        receipt["source_hashes_unchanged"] = all(timing.verify_hashes(receipt["source_sha256"]).values())
+        if "name" in receipt:
+            try:
+                job, replicas = reader(client, receipt["name"], replicas=True)
+                phase = job["status"]["phase"]
+                if phase in timing.TERMINAL_PHASES:
+                    receipt["terminal"] = {"phase": phase, "replicas": replicas, **container_evidence(replicas)}
+                release_native(client, receipt, owner_exit_code, reader)
+            except Exception as failure:
+                receipt["release_error"] = {"type": type(failure).__name__, "message": str(failure)}
+        timing.write_json(plan["receipt_path"], receipt)
+    timing.require(owner_exit_code == 0 and receipt["freeze_released"], "Native owner/release failed; inspect receipt")
+    return {"job_created": True, "receipt": plan["receipt_path"], "name": receipt["name"], "freeze_released": True}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=CASES, required=True)
+    parser.add_argument("--marker", required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--release-owner-exit-code", type=int)
+    options = parser.parse_args()
+    timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+    from brainpp.rjob.struct import Task
+    from steptron.exp.base_exp import ResourceConfig
+    from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
+    from steptron.utils.stepmind_control import RJobWorkers
+
+    if options.release_owner_exit_code is not None:
+        case = get_case(options.case)
+        path = timing.TASK / f"{case.prefix}_native_timing_submission_{options.marker}.json"
+        receipt = json.loads(path.read_text())
+        result = release_native(get_rjob_client(), receipt, options.release_owner_exit_code)
+        timing.write_json(path, receipt)
+    else:
+        plan = prepare_plan(options.case, options.marker)
+        result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks, get_rjob_client())
+    print(json.dumps(result, indent=2))
+    return 2 if result.get("gpu_admission", {}).get("blockers") else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

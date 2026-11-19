@@ -151,11 +151,11 @@ def explain_native(step, rank):
     return residual_report(step, expected, assigned, NATIVE_SOURCES, NATIVE_EVIDENCE)
 
 
-def explain_fake(step, rank, policy=None):
+def explain_fake(step, rank, policy=None, capture_kind="fake"):
     if policy is None:
         return residual_report(step, {}, {}, {},
             "No fake residual allowance: source/provenance evidence must be provided separately.")
-    if (policy.get("capture_kind") != "fake" or not policy.get("evidence")
+    if (policy.get("capture_kind") != capture_kind or not policy.get("evidence")
             or not policy.get("source_sha256") or not policy.get("groups")):
         raise ValueError("Fake policy needs independent evidence, bound sources and explicit groups")
     for filename, wanted in policy["source_sha256"].items():
@@ -192,3 +192,23 @@ def explain_fake(step, rank, policy=None):
         if len(candidates) == 1:
             assigned[activity["activity"], activity["activity_id"]] = candidates[0]
     return residual_report(step, expected, assigned, sources, policy["evidence"])
+
+
+def explain_case(step, rank, case, capture_kind, policy=None):
+    from target_timing_cases import get_case
+
+    case = get_case(case)
+    selected = policy if policy is not None else case.residual_policies[capture_kind]
+    if selected == "dense":
+        if case.family != "dense" or capture_kind != "native":
+            raise ValueError("Dense native residual groups cannot qualify another case/capture")
+        return explain_native(step, rank)
+    if selected is None:
+        result = residual_report(step, {}, {}, {}, "No accepted case-specific residual policy.")
+        result.update(policy_applied=False, qualified=False, case=case.name, capture_kind=capture_kind)
+        return result
+    if not isinstance(selected, dict) or selected.get("case") != case.name:
+        raise ValueError("Residual policy must be bound to this case")
+    result = explain_fake(step, rank, selected, capture_kind)
+    result.update(policy_applied=True, case=case.name, capture_kind=capture_kind)
+    return result

@@ -1,0 +1,529 @@
+"""Registry, native platform serialization and fail-closed Qwen timing checks."""
+
+import importlib
+import json
+from dataclasses import replace
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+
+QWEN = ("expert_replicas", "tensor_parallel")
+
+
+@pytest.fixture
+def modules(monkeypatch):
+    directory = Path(__file__).resolve().parents[3] / "tests/integration/megatron_fidelity"
+    monkeypatch.syspath_prepend(str(directory))
+    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
+    result = SimpleNamespace(**{name: importlib.import_module(module) for name, module in (
+        ("cases", "target_timing_cases"), ("timing", "target_dense_timing_matrix"),
+        ("submit", "submit_target_dense_timing_matrix"), ("native", "submit_target_native_timing"),
+        ("worker", "run_target_native_timing"), ("analysis", "analyze_target_dense_q6"),
+        ("q6", "target_dense_q6"), ("attribution", "analyze_old_dense_native_controls"),
+        ("residuals", "target_dense_residuals"), ("cpu", "submit_target_dense_q6_analysis"))})
+    verify_readable = result.timing.verify_readable
+    monkeypatch.setattr(result.timing, "verify_readable", lambda paths: verify_readable(
+        [path for path in paths if Path(path).is_relative_to(result.timing.ROOT)]))
+    return result
+
+
+def native_fixture(modules, case, task):
+    task.chmod(0o755)
+    task.parent.chmod(0o755)
+    specification = modules.cases.get_case(case)
+    arguments = ["--tensor-model-parallel-size", str(specification.tp), "--pipeline-model-parallel-size", "2",
+        "--expert-model-parallel-size", "2", "--global-batch-size", str(specification.global_batch),
+        "--train-iters", "15", "--transformer-impl", "transformer_engine", "--moe-router-topk", "4"]
+    configuration = task / "configuration.json"
+    configuration.write_text(json.dumps({"cases": [{"case": case, "arguments": arguments}]}))
+    business = {"execution_completed": True, "qualified_native_operands": True,
+        "configuration_report": str(configuration), "configuration_report_sha256": modules.timing.sha256(configuration),
+        "deterministic_backward": True, "commands": [{"case": case, "world_size": 8, "steps": 15,
+            "command": ["python", "capture_target_qwen_parallel_inputs.py", "--target-source", "target",
+                "--parallel-input-directory", "parallel", "--output-directory", "samples",
+                "--warmup-steps", "5", "--timing-mode", "off", "--audit-work", "--deterministic-backward", *arguments]}]}
+    evidence = specification.evidence(task)
+    prior = {"image": modules.cases.IMAGE, "freeze_released": True, "owner_exit_code": 0,
+        "terminal": {"phase": "Succeeded"}, "source_sha256": {},
+        "command": ["/bin/bash", "-c", "export PYTHONPATH=target\nexport TMPDIR=/very/long/path\nexec python native"]}
+    for key in ("native_submission", "qualification_submission"):
+        evidence[key].write_text(json.dumps(prior))
+    evidence["native_business"].write_text(json.dumps(business))
+    evidence["qualification"].write_text(json.dumps({"passed": True, "execution_completed": True,
+        "case": case, "ranks": 8, "steps": 15, "native_business_sha256": modules.timing.sha256(evidence["native_business"]),
+        "native_directory": str(specification.native_directory()), "source_sha256": {}}))
+    core = modules.timing.ROOT / "megatron/profiler/core020_capture.py"
+    evidence["readiness"].write_text(json.dumps({"passed": True, "execution_completed": True,
+        "dense_replay": {"passed": True}, "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40,
+            "timed_parallel_metadata_records": 40}, "source_sha256": {str(core): modules.timing.sha256(core)}}))
+    for path in task.glob("*.json"):
+        path.chmod(0o644)
+    return business
+
+
+@pytest.mark.parametrize("case", QWEN)
+@pytest.mark.parametrize("rank", range(8))
+def test_all_rank_commands_counts_order_and_short_socket(modules, monkeypatch, tmp_path, case, rank):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    native_fixture(modules, case, tmp_path)
+    specification = modules.cases.get_case(case)
+    rows = modules.timing.rank_commands(modules.timing.CLOUD / "new", rank, case)
+    assert len(rows) == 12 and (rows[0]["repetition"], rows[0]["mode"]) == (0, "on")
+    assert len({row["output_directory"] for row in rows}) == 12
+    assert {(row["repetition"], row["mode"]) for row in rows} == {(rep, mode) for rep in range(3) for mode in modules.timing.MODES}
+    for row in rows:
+        expected = row["expected"]
+        assert expected["pipeline_receives"] == 120 and expected["strict_reductions"] == 15
+        timed = row["mode"] in ("on", "on_nvtx")
+        assert expected["coarse_records"] == ((260 if rank < 4 else 340) if timed else 0)
+        assert expected["pp_records"] == (160 if timed else 0)
+        assert expected["raw_records"] == ((420 if rank < 4 else 500) if timed else 0)
+        assert row["command"][row["command"].index("--case") + 1] == case
+        assert expected["profile_required"] == (row["mode"] in ("nvtx", "on_nvtx"))
+    _, command = modules.submit.worker_command(tmp_path / "matrix.json", {"case": case, "marker": "fresh", "cloud_directory": "new"}, rank)
+    temporary = f"/tmp/q6-{specification.tp}-r{rank}"
+    assert f"export TMPDIR={temporary}\n" in command[2]
+    assert all(len(modules.cases.socket_path(temporary + f"/{index:02d}").encode()) <= 107 for index in range(12))
+
+
+def test_dense_registry_preserves_default_protocol_and_command_order(modules):
+    specification = modules.cases.get_case("dense")
+    assert (specification.world, specification.tp, specification.pp, specification.ep,
+            specification.global_batch, specification.microbatches) == (4, 1, 2, 1, 8, 4)
+    assert modules.timing.MARKER == specification.marker == "20261119formal2"
+    rows = [row for rank in range(4) for row in modules.timing.rank_commands(modules.timing.CLOUD / "dense", rank)]
+    assert len(rows) == 48
+    assert [(row["repetition"], row["mode"]) for row in rows[:12]] == [(rep, mode) for rep in range(3) for mode in modules.timing.MODES]
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_registry_matrix_preparation_with_qualified_fixtures(modules, monkeypatch, tmp_path, case):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    native_fixture(modules, case, tmp_path)
+    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
+    plan = modules.timing.prepare_matrix(case)
+    modules.timing.validate_matrix(plan)
+    assert len(plan["commands"]) == 96 and len(plan["formal_simulator_inputs"]) == 24
+    assert plan["resources"]["gpu"] == 1 and plan["resources"]["aggregate_gpu_limit"] == 8
+    assert plan["prerequisite_evidence"]["timing_deterministic_backward"] is False
+    assert plan["prerequisite_evidence"]["audit_deterministic_backward"] is True
+
+
+class Resources(SimpleNamespace):
+    pass
+
+
+class Task:
+    def to_k8s_template(self):
+        return {"template": {"spec": {"affinity": {"nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {"nodeSelectorTerms": [{}, {}]}}}}}}
+
+
+class Job:
+    def __init__(self, name, charged_group, cfg, exp_id):
+        self.cfg = cfg
+        self.job = self
+
+    def add(self, command, **kwargs):
+        self.command = command
+
+    def to_k8s_template(self, namespace):
+        payload = Task().to_k8s_template()
+        payload.update(replicas=self.cfg.replica, positiveTags=self.cfg.positive_tags)
+        payload["template"]["spec"]["containers"] = [{"image": self.cfg.image, "mounts": self.cfg.mounts,
+            "resources": {"requests": {"cpu": self.cfg.cpu, "nvidia.com/gpu": self.cfg.gpu},
+                "limits": {"cpu": self.cfg.cpu, "nvidia.com/gpu": self.cfg.gpu}}}]
+        return {"spec": {"taskSpecs": {"default": payload}}}
+
+
+class Workers:
+    def wait(self):
+        return 0
+
+
+def platform_reader(client, name, replicas=False):
+    return {"status": {"phase": "Running"}}, [{"status": {"nodeName": "active-node"}}] if replicas else []
+
+
+@pytest.mark.parametrize("case", QWEN)
+@pytest.mark.parametrize("committed", [0, 1, 8])
+def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monkeypatch, tmp_path, case, committed):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    business = native_fixture(modules, case, tmp_path)
+    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
+    plan = modules.native.prepare_plan(case, "fresh", tmp_path)
+    (tmp_path / "live.json").write_text(json.dumps({"name": "active", "gpu": committed}))
+    forbidden = lambda *args, **kwargs: pytest.fail("dry-run must not submit")
+    result = modules.native.execute(plan, True, Resources, Job, Task, Workers, forbidden, None, platform_reader)
+    assert result["dry_run"] and not result["job_created"]
+    payload = result["serialized_task"]
+    assert payload["replicas"] == 1 and payload["positiveTags"] == ["H800"]
+    assert payload["template"]["spec"]["containers"][0]["resources"]["requests"] == {"cpu": 64, "nvidia.com/gpu": 8}
+    assert payload["template"]["spec"]["containers"][0]["mounts"] == modules.native.MOUNTS
+    assert "export OMP_NUM_THREADS=8\n" in plan["recipe"] and "export MKL_NUM_THREADS=8\n" in plan["recipe"]
+    assert plan["image"] == modules.cases.IMAGE and not Path(plan["plan_path"]).exists()
+    assert len(plan["source_sha256"]) > 1 and all(modules.timing.verify_hashes(plan["source_sha256"]).values())
+    commands = plan["commands"]
+    assert [row["mode"] for row in commands] == ["off"] * 3 + ["nvtx"] * 3
+    assert [row["repetition"] for row in commands] == [0, 1, 2] * 2
+    for row in commands:
+        argv = row["command"]
+        assert "--audit-work" not in argv and "--deterministic-backward" not in argv
+        assert argv[argv.index("--nproc-per-node") + 1] == "8"
+        assert argv[argv.index("--timing-mode") + 2:] == modules.cases.training_arguments(case, business)
+    assert bool(result["gpu_admission"]["blockers"]) is bool(committed)
+    if committed:
+        with pytest.raises(ValueError, match="Eight-GPU"):
+            modules.native.execute(plan, False, Resources, Job, Task, Workers, forbidden, None, platform_reader)
+        for term in payload["template"]["spec"]["affinity"]["nodeAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"]["nodeSelectorTerms"]:
+            assert term["matchFields"] == [{"key": "metadata.name", "operator": "NotIn", "values": ["active-node"]}]
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_native_changed_source_is_rejected_before_platform(modules, monkeypatch, tmp_path, case):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    native_fixture(modules, case, tmp_path)
+    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
+    plan = modules.native.prepare_plan(case, "hash", tmp_path)
+    (tmp_path / "configuration.json").write_text("changed")
+    with pytest.raises(ValueError, match="sources changed"):
+        modules.native.execute(plan, True, Resources, Job, Task, Workers, None, None)
+
+
+@pytest.mark.parametrize("requested,committed,blocked", [(1, 7, False), (1, 8, True), (8, 0, False), (8, 1, True)])
+def test_shared_eight_gpu_limit(modules, tmp_path, requested, committed, blocked):
+    (tmp_path / "receipt.json").write_text(json.dumps({"name": "live", "gpu": committed}))
+    audit = modules.submit.account_gpus(None, tmp_path, requested, platform_reader)
+    assert bool(audit["blockers"]) == blocked
+    if blocked:
+        with pytest.raises(ValueError):
+            modules.submit.require_admission(audit)
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_qwen_unknown_residuals_keep_all_launch_provenance_unqualified(modules, case):
+    activities = [{"activity": "kernel", "activity_id": index, "start_ns": 10 * index,
+        "end_ns": 10 * index + 5, "launch_ns": 10 * index, "name": f"unknown-{index}",
+        "enclosing_nvtx": [{"text": "dense_native_sample|rank=0|sample=5"}, {"text": "aten::add"}]} for index in range(12)]
+    step = {"label": "dense_native_sample|rank=0|sample=5", "host_ms": 1, "start_ns": 0, "end_ns": 200,
+        "activities": [], "unknown_activities": activities, "unknown_kernels": activities,
+        "compute": {"active_ms": 0}, "communication": {"active_ms": 0}, "phase_ranges": [], "qualified": False}
+    result = modules.attribution.summarize_steps({"steps": [step], "orphan_correlations": []}, 5, 10, 8, "native", case=case)
+    sample = result["ranks"][0]["samples"][0]
+    assert not sample["qualified"] and not result["qualified_compute"]
+    assert len(sample["out_of_cmd_activities"]) == 12 and len(sample["residual"]["unexplained_activities"]) == 12
+    assert sum(row["count"] for row in sample["residual"]["unexplained_by_provenance"]) == 12
+    assert sample["residual"]["unexplained_by_provenance"][0]["enclosing_ranges"] == ["aten::add"]
+    assert sample["residual"]["groups"] == [] and not sample["residual"]["policy_applied"]
+    empty = dict(step, unknown_activities=[], unknown_kernels=[])
+    assert not modules.residuals.explain_case(empty, 0, case, "native")["qualified"]
+    assert not modules.residuals.explain_case(empty, 0, case, "fake")["qualified"]
+
+
+def capture_reference():
+    return {"repetitions": [{"repetition": rep, "complete_steps": True, "orphan_correlation_count": 0,
+        "ranks": [{"rank": rank, "samples": [{"ordinal": ordinal, "qualified": True, "compute": {"active_ms": 300},
+            "phases": {phase: {"active_ms": 100} for phase in ("forward", "backward", "optimizer")}}
+            for ordinal in range(5, 15)]} for rank in range(8)]} for rep in range(3)]}
+
+
+@pytest.mark.parametrize("case", QWEN)
+@pytest.mark.parametrize("rank", range(8))
+@pytest.mark.parametrize("phase", ("total", "forward", "backward", "optimizer"))
+def test_qwen_q6_no_rank_phase_repetition_cancellation(modules, case, rank, phase):
+    native, fake = capture_reference(), capture_reference()
+    for sample in fake["repetitions"][1]["ranks"][rank]["samples"]:
+        target = sample["compute"] if phase == "total" else sample["phases"][phase]
+        target["active_ms"] *= 1.06
+    result = modules.q6.compare_compute(native, fake, case=case)
+    assert len(result["rows"]) == 96 and not result["passed"]
+    assert [(row["rank"], row["phase"], row["repetition"]) for row in result["rows"] if row["verdict"] == "FAIL"] == [(rank, phase, 1)]
+    assert all(row["case"] == case for row in result["rows"])
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_qwen_formal_pairs_all_eight_ranks_and_repetition_samples(modules, monkeypatch, tmp_path, case):
+    matrix = {"case": case, "commands": [{"repetition": rep, "rank": rank, "mode": mode,
+        "rank_business": (rep, rank, mode), "trace": "unused", "profile": (rep, rank, mode)}
+        for rep in range(3) for rank in range(8) for mode in ("on", "nvtx", "on_nvtx")]}
+    def capture(inputs, identity, trace, rank, mode, **kwargs):
+        assert kwargs["case"] == case
+        return {"samples": [{"ordinal": ordinal} for ordinal in range(15)]}, {ordinal: [str(rank)] for ordinal in range(5, 15)}
+    def profile(inputs, identity, database, destination):
+        return {"steps": [{"label": f"dense_native_sample|rank={identity[1]}|sample={ordinal}"} for ordinal in range(15)]}
+    def summarize(analysis, *args, **kwargs):
+        assert args[2] == 8 and kwargs["case"] == case
+        rank = int(analysis["steps"][0]["label"].split("rank=")[1].split("|")[0])
+        return {"ranks": [capture_reference()["repetitions"][0]["ranks"][rank]], "orphan_correlation_count": 0}
+    calls = []
+    actual = {(rep, ordinal): rep * 100 + ordinal for rep in range(3) for ordinal in range(5, 15)}
+    def simulate(mode, rep, ordinal, ranks, value, output, **kwargs):
+        assert set(ranks) == set(range(8)) and value == actual[rep, ordinal] and kwargs["case"] == case
+        calls.append((mode, rep, ordinal))
+        return {"mode": mode, "repetition": rep, "ordinal": ordinal, "actual_ms": value, "predicted_ms": value}
+    monkeypatch.setattr(modules.analysis, "capture_samples", capture)
+    monkeypatch.setattr(modules.analysis, "observed_profile", profile)
+    monkeypatch.setattr(modules.analysis, "summarize_steps", summarize)
+    monkeypatch.setattr(modules.analysis, "event_totals", lambda *args, **kwargs: {phase: 300 if phase == "total" else 100 for phase in modules.analysis.PHASES})
+    monkeypatch.setattr(modules.analysis, "convert_trace", lambda lines, step: (lines, {}))
+    monkeypatch.setattr(modules.analysis, "simulate_sample", simulate)
+    result = modules.analysis.analyze_formal(None, matrix, capture_reference(), actual, tmp_path)
+    assert len(calls) == 90 and len(result["compute"]["rows"]) == 96
+    assert result["compute"]["passed"] and result["steps"]["passed"]
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_qwen_native_steps_are_rank_maxima_and_not_cross_repetition(modules, tmp_path, case):
+    commands = []
+    inputs = modules.analysis.Inputs(tmp_path)
+    for mode in ("off", "nvtx"):
+        for rep in range(3):
+            hashes = {}
+            for rank in range(8):
+                path = tmp_path / f"{mode}-{rep}-{rank}.json"
+                path.write_text(json.dumps({"rank": rank, "execution_completed": True, "timing_mode": mode,
+                    "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": 8,
+                        "backward_count": 8, "optimizer_count": 1, "wall_ms": rep * 100 + ordinal + rank} for ordinal in range(15)]}))
+                hashes[str(path)] = modules.timing.sha256(path)
+            commands.append({"mode": mode, "repetition": rep, "returncode": 0, "command": ["--timing-mode", mode],
+                "rank_report_sha256": hashes, "distributed_step_ms": [rep * 100 + ordinal + 7 for ordinal in range(5, 15)]})
+    business = tmp_path / "business.json"
+    business.write_text(json.dumps({"execution_completed": True, "warmup_steps": 5, "measured_steps": 10,
+        "repetitions": 3, "commands": commands}))
+    verified = tmp_path / "verified.json"
+    verified.write_text(json.dumps({"passed": True, "business_sha256": modules.timing.sha256(business)}))
+    values, _ = modules.analysis.native_steps(inputs, business, verified, case)
+    assert values == {(rep, ordinal): rep * 100 + ordinal + 7 for rep in range(3) for ordinal in range(5, 15)}
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_native_release_verifies_bound_plan_terminal_resources_and_business(modules, monkeypatch, tmp_path, case):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    native_fixture(modules, case, tmp_path)
+    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [])
+    plan = modules.native.prepare_plan(case, "release", tmp_path)
+    Path(plan["plan_path"]).write_text(json.dumps(plan))
+    Path(plan["local_report"]).write_text(json.dumps({"execution_completed": True, "source_hashes_unchanged": True,
+        "commands": [{"returncode": 0, "results": {"qualified_work": True}} for index in range(6)]}))
+    config = Resources(cpu=64, gpu=8, mem_gb=256, replica=1, image=plan["image"], positive_tags=["H800"], mounts=plan["mounts"])
+    job = {"metadata": {"uid": "native", "labels": {"kubebrain.brainpp.cn/creator": "i-fengyicheng"}},
+        "status": {"phase": "Succeeded"}, "spec": Job("native", "codesign", config, "native").to_k8s_template("shai-core")["spec"]}
+    job["spec"]["nfs"] = "expected-nfs"
+    replicas = [{"status": {"containerStatuses": [{"restartCount": 0, "state": {"terminated": {"exitCode": 0}}}]}}]
+    receipt = dict(plan, name="native", matrix=plan["plan_path"], matrix_sha256=modules.timing.sha256(plan["plan_path"]),
+        terminal={"phase": "Succeeded"}, expected_nfs="expected-nfs", source_hashes_unchanged=True)
+    reader = lambda *args, **kwargs: (job, replicas)
+    modules.native.release_native(None, receipt, 0, reader)
+    assert receipt["freeze_released"] and json.loads(Path(plan["verified_path"]).read_text())["passed"]
+    modules.native.release_native(None, receipt, 0, reader)
+    job["status"]["phase"] = "Running"
+    with pytest.raises(ValueError, match="terminal phases"):
+        modules.native.release_native(None, receipt, 0, reader)
+
+
+@pytest.mark.parametrize("case", QWEN)
+@pytest.mark.parametrize("kind", ["native", "formal", "admission"])
+def test_qwen_cpu_launcher_prepares_case_bound_zero_gpu_dry_run(modules, monkeypatch, tmp_path, case, kind):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    native_fixture(modules, case, tmp_path)
+    specification = modules.cases.get_case(case)
+    native_receipt = {"image": modules.cases.IMAGE, "terminal": {"phase": "Succeeded"},
+        "freeze_released": True, "owner_exit_code": 0, "source_hashes_unchanged": True, "case": case}
+    (tmp_path / f"{specification.prefix}_native_timing_submission_native.json").write_text(json.dumps(native_receipt))
+    for rank in range(8):
+        (tmp_path / f"{specification.prefix}_timing_submission_matrix_rank{rank}.json").write_text(json.dumps(dict(native_receipt, rank=rank)))
+    matrix = tmp_path / "matrix.json"
+    matrix.write_text(json.dumps({"case": case, "marker": "matrix", "protocol": {
+        "warmup_steps": 5, "measured_steps": 10, "repetitions": 3, "compute_error_limit": .05,
+        "simulated_step_error_limit": .1, "trimming": False, "scaling": False}}))
+    source = modules.timing.ROOT / "tests/integration/megatron_fidelity/target_timing_cases.py"
+    monkeypatch.setattr(modules.cpu, "source_files", lambda *args, **kwargs: [source])
+    plan = modules.cpu.prepare_plan(kind, "cpu", matrix, tmp_path, native_marker="native")
+    assert plan["case"] == case and plan["native_marker"] == "native" and plan["gpu"] == 0
+    assert len(plan["prerequisites"]) == {"native": 1, "formal": 9, "admission": 0}[kind]
+    forbidden = lambda *args, **kwargs: pytest.fail("CPU dry-run cannot query or submit")
+    result = modules.cpu.execute(plan, True, Resources, Job, forbidden, Workers, forbidden)
+    assert result["dry_run"] and not result["job_created"]
+    assert result["serialized_task"]["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] == 0
+
+    def stop_before_submission(path, value):
+        assert str(path) == plan["plan_path"]
+        raise RuntimeError("Reached pre-platform boundary with Qwen prerequisites")
+
+    monkeypatch.setattr(modules.cpu, "write_json", stop_before_submission)
+    with pytest.raises(RuntimeError, match="Reached pre-platform boundary with Qwen prerequisites"):
+        modules.cpu.execute(plan, False, Resources, Job, forbidden, Workers, forbidden)
+    if kind != "admission":
+        native_receipt["terminal"] = {"phase": "Running"}
+        (tmp_path / f"{specification.prefix}_native_timing_submission_native.json").write_text(json.dumps(native_receipt))
+        with pytest.raises(ValueError, match="Capture reader is not terminal and released"):
+            modules.cpu.execute(plan, False, Resources, Job, forbidden, Workers, forbidden)
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_early_admission_uses_only_repetition_zero_on_and_all_eight_ranks(modules, monkeypatch, tmp_path, case):
+    cloud = modules.timing.CLOUD / f"{modules.cases.get_case(case).prefix}_timing_fresh"
+    matrix = {"case": case, "marker": "fresh", "cloud_directory": str(cloud), "status": "prepared_not_submitted", "submitted": False,
+        "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3, "preserve_all_samples": True,
+            "trimming": False, "scaling": False, "compute_error_limit": .05, "simulated_step_error_limit": .10},
+        "commands": [row for rank in range(8) for row in modules.timing.rank_commands(cloud, rank, case)]}
+    calls = []
+    def capture(inputs, business, trace, rank, mode, **kwargs):
+        assert mode == "on" and "repetition0_" in str(business)
+        return {}, {ordinal: [str(rank)] for ordinal in range(5, 15)}
+    def simulate(mode, rep, ordinal, ranks, actual, output, **kwargs):
+        assert mode == "event_on" and rep == 0 and actual is None and set(ranks) == set(range(8))
+        calls.append(ordinal)
+        return {"mode": mode, "repetition": rep, "ordinal": ordinal, "predicted_ms": 1}
+    monkeypatch.setattr(modules.analysis, "capture_samples", capture)
+    monkeypatch.setattr(modules.analysis, "simulate_sample", simulate)
+    result = modules.analysis.analyze_admission(None, matrix, tmp_path)
+    assert result["simulation_admission_completed"] and calls == list(range(5, 15))
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_simulator_assembly_rebases_all_ranks_with_registry_stage_membership(modules, tmp_path, case):
+    traces = {rank: [f"rank:{rank}:get_batch(batch_id=40,mg_state=steady,duration=0.1)",
+        f"rank:{rank}:get_batch(batch_id=41,mg_state=steady,duration=0.1)"] for rank in range(8)}
+    directory, schedule = modules.analysis.prepare_sample(traces, tmp_path, case)
+    assert {path.name for path in directory.glob("*.txt")} == {f"rank{rank}.txt" for rank in range(8)}
+    assert "batch_id=0" in (directory / "rank7.txt").read_text()
+    assert len(list(schedule.glob("stage*_scheduling_plan.txt"))) == 2
+    with pytest.raises(ValueError, match="every case rank"):
+        modules.analysis.prepare_sample({rank: traces[rank] for rank in range(7)}, tmp_path / "missing", case)
+
+
+def test_unmeasured_broadcast_configuration_fails_without_fallback(modules):
+    simulator = importlib.import_module("simulate_trace_step")
+    communication = simulator.nccl_comm
+    for scope, size in ((communication.INTRA_COMM, 4), (communication.INTER_COMM, 2)):
+        with pytest.raises(ValueError, match="No measured broadcast profile"):
+            communication._find_best_matching_config(size, scope, "broadcast")
+    original = communication._find_best_matching_config
+    with simulator.measured_profiles(True):
+        assert communication._find_best_matching_config(2, communication.INTRA_COMM, "broadcast") == (2, 1.0)
+        with pytest.raises(ValueError, match="configuration adaptation is forbidden"):
+            communication._find_best_matching_config(3, communication.INTRA_COMM, "allreduce_ring")
+    assert communication._find_best_matching_config is original
+
+
+@pytest.mark.parametrize("case", QWEN)
+@pytest.mark.parametrize("rank", range(8))
+@pytest.mark.parametrize("mode", ("off", "on", "nvtx", "on_nvtx"))
+def test_qwen_capture_validation_requires_every_step_and_exact_route_replay(modules, case, rank, mode):
+    row = next(candidate for candidate in modules.timing.rank_commands(modules.timing.CLOUD / "test", rank, case)
+               if candidate["mode"] == mode)
+    expected = row["expected"]
+    business = {"case": case, "rank": rank, "passed": True, "execution_completed": True,
+        "timing_mode": mode, "timing_deterministic_backward": False, "warmup_steps": 5,
+        "recorded_steps": 15, "pipeline_receives": 120,
+        "routing_steps": [{"ordinal": ordinal} for ordinal in range(5, 15)],
+        "parallel_replay": [{"step": ordinal, "deterministic_graph_scope": None,
+            "checks": [{"local_input_exact": True, "input_only_output_exact": True}]} for ordinal in range(15)],
+        "reductions": [{"ordinal": ordinal, "collectives": [{"local_input_exact": True, "output_exact": True}]} for ordinal in range(15)],
+        "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": 8,
+            "backward_count": 8, "optimizer_count": 1,
+            "commands": [{"name": name, "duration_ms": 1} for name, count in expected["coarse_per_measured_step"].items()
+                         for index in range(count)] if ordinal >= 5 else []} for ordinal in range(15)]}
+    lines = [f"rank:{rank}:{name}(batch_id={index},duration=1)"
+             for name, count in {**expected["coarse_per_measured_step"], **expected["pp_per_measured_step"]}.items()
+             for index in range(count * 10)]
+    result = modules.timing.validate_capture(business, row, lines)
+    assert result["coarse_records"] == expected["coarse_records"] and result["raw_records"] == expected["raw_records"]
+    business["parallel_replay"][14]["checks"][0]["input_only_output_exact"] = False
+    with pytest.raises(ValueError, match="Qwen parallel replay"):
+        modules.timing.validate_capture(business, row, lines)
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(modules, monkeypatch, tmp_path, case):
+    cloud = tmp_path / "cloud"
+    cloud.mkdir()
+    business = native_fixture(modules, case, tmp_path)
+    commands = modules.native.native_commands(case, business, cloud)
+    arguments = modules.cases.training_arguments(case, business)
+    plan = {"case": case, "commands": commands, "cloud_directory": str(cloud),
+        "configuration_matching": {"training_arguments": arguments}}
+    monkeypatch.setenv("TMPDIR", str(tmp_path / "temporary"))
+    monkeypatch.setattr(modules.worker, "socket_path", lambda *args: "mock-socket")
+    calls = []
+    def run(command, **kwargs):
+        mode = command[command.index("--timing-mode") + 1]
+        directory = Path(command[command.index("--output-directory") + 1])
+        directory.mkdir()
+        assert kwargs["cwd"] == modules.timing.TARGET and "--audit-work" not in command
+        calls.append(kwargs["env"]["TMPDIR"])
+        for rank in range(8):
+            (directory / f"rank{rank}.json").write_text(json.dumps({"rank": rank, "execution_completed": True,
+                "timing_mode": mode, "arguments": arguments, "samples": [{"ordinal": ordinal,
+                    "measured": ordinal >= 5, "forward_count": 8, "backward_count": 8, "optimizer_count": 1,
+                    "commands": [], "wall_ms": rank + ordinal, "optimizer": {"update_successful": True, "grad_norm_finite": True}}
+                    for ordinal in range(15)]}))
+        if mode == "nvtx":
+            profile = next(argument.split("=", 1)[1] for argument in command if argument.startswith("--output="))
+            Path(profile + ".nsys-rep").write_bytes(b"profile")
+        return SimpleNamespace(returncode=0)
+    report = {"commands": []}
+    modules.worker.run_windows(plan, report, lambda: None, run)
+    assert report["execution_completed"] and report["total_rank_steps"] == 720 and report["measured_rank_steps"] == 480
+    assert len(calls) == len(set(calls)) == 6
+    assert all(row["distributed_step_ms"] == list(range(12, 22)) and len(row["rank_report_sha256"]) == 8 for row in report["commands"])
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_qwen_policy_is_independent_and_added_through_one_registry_entry(modules, tmp_path, case):
+    specification = modules.cases.get_case(case)
+    source = tmp_path / "source.py"
+    source.write_text("evidence")
+    policy = {"case": case, "capture_kind": "native", "evidence": "lead-accepted Qwen evidence",
+        "source_sha256": {str(source): modules.timing.sha256(source)}, "groups": [{"group": "case-specific",
+            "source": "bound Qwen source", "counts_by_rank": {str(rank): {} for rank in range(8)},
+            "selector": {"position": "step", "activity": "kernel", "required_ranges": ["aten::add"]}}]}
+    step = {"label": "dense_native_sample|rank=0|sample=5", "unknown_activities": [], "activities": [], "phase_ranges": []}
+    before = specification.residual_policies["native"]
+    try:
+        specification.residual_policies["native"] = policy
+        assert modules.residuals.explain_case(step, 0, case, "native")["qualified"]
+        assert not modules.residuals.explain_case(step, 0, case, "fake")["qualified"]
+        wrong = dict(policy, case="dense")
+        with pytest.raises(ValueError, match="bound to this case"):
+            modules.residuals.explain_case(step, 0, case, "native", wrong)
+    finally:
+        specification.residual_policies["native"] = before
+
+
+def test_further_qwen_case_needs_one_registry_entry_not_caller_changes(modules, monkeypatch, capsys, tmp_path):
+    specification = replace(modules.cases.get_case("expert_replicas"), name="additional_qwen",
+        native_stem="additional_native", operand_stem="additional_operand", residual_policies={"native": None, "fake": None})
+    monkeypatch.setitem(modules.cases.CASES, specification.name, specification)
+    business = native_fixture(modules, specification.name, tmp_path)
+    rows = modules.timing.rank_commands(modules.timing.CLOUD / "additional", 7, specification.name)
+    assert len(rows) == 12 and rows[0]["mode"] == "on" and rows[0]["case"] == specification.name
+    assert len(modules.native.native_commands(specification.name, business, modules.timing.CLOUD / "additional")) == 6
+    assert modules.q6.compare_compute(capture_reference(), capture_reference(), case=specification.name)["passed"]
+    monkeypatch.setattr(sys, "argv", ["target_qwen_fake_work.py", "--help"])
+    fake = importlib.import_module("target_qwen_fake_work")
+    with pytest.raises(SystemExit) as result:
+        fake.main()
+    assert result.value.code == 0 and specification.name in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("case", QWEN)
+def test_qwen_simulator_command_uses_registry_and_exact_profile_admission(modules, monkeypatch, tmp_path, case):
+    traces = {rank: [f"rank:{rank}:get_batch(batch_id=40,mg_state=steady,duration=0.1)"] for rank in range(8)}
+    specification = modules.cases.get_case(case)
+    def runner(command, **kwargs):
+        assert command[-1] == "--require-measured-collectives"
+        for option, expected in (("--world-size", 8), ("--local-size", 8), ("--pp-size", 2),
+                                 ("--tp-size", specification.tp), ("--exp-size", 2), ("--microbatches", 8)):
+            assert command[command.index(option) + 1] == str(expected)
+        assert kwargs["env"]["SIMULATOR_HARDWARE_TYPE"] == "H800_SXM" and kwargs["env"]["CUDA_VISIBLE_DEVICES"] == ""
+        Path(command[command.index("--report") + 1]).write_text(json.dumps({"execution_completed": True,
+            "backend": "analytical", "distributed_step_ms": 1}))
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(modules.analysis.subprocess, "run", runner)
+    result = modules.analysis.simulate_sample("event_on", 1, 5, traces, 1, tmp_path, case=case)
+    assert result["predicted_ms"] == 1 and result["repetition"] == 1 and result["ordinal"] == 5

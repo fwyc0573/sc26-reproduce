@@ -18,21 +18,28 @@ PHASE_OPERATIONS = {
 }
 
 
-def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual_kind=None, residual_policy=None):
+def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual_kind=None, residual_policy=None, case="dense"):
     """Preserve every step and refuse to qualify incomplete launch attribution."""
     results = []
+    from target_timing_cases import get_case
+
+    configuration = get_case(case)
+    phase_membership = PHASE_OPERATIONS if configuration.family == "dense" else configuration.phases
     for step in analysis["steps"]:
         fields = dict(part.split("=", 1) for part in step["label"].split("|")[1:])
         ordinal = int(fields["sample"])
-        phase_operations = set().union(*PHASE_OPERATIONS.values())
+        phase_operations = set().union(*phase_membership.values())
         unclassified_compute = [row for row in step["activities"]
             if row["kind"] == "compute" and row["op"] not in phase_operations]
         residual = None
         if residual_kind is not None:
-            from target_dense_residuals import explain_fake, explain_native
+            from target_dense_residuals import explain_case, explain_fake, explain_native
 
-            residual = (explain_native(step, int(fields["rank"])) if residual_kind == "native"
-                        else explain_fake(step, int(fields["rank"]), residual_policy))
+            if configuration.family == "dense":
+                residual = (explain_native(step, int(fields["rank"])) if residual_kind == "native"
+                            else explain_fake(step, int(fields["rank"]), residual_policy))
+            else:
+                residual = explain_case(step, int(fields["rank"]), configuration, residual_kind, residual_policy)
         attribution_qualified = (residual["qualified"] and bool(step["activities"]) and not analysis["orphan_correlations"]
                                  if residual is not None else step["qualified"])
         results.append({
@@ -41,10 +48,11 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual
             "compute": step["compute"], "communication": step["communication"],
             "phases": {phase: summarize([row for row in step["activities"]
                 if row["kind"] == "compute" and row["op"] in operations])
-                for phase, operations in PHASE_OPERATIONS.items()},
+                for phase, operations in phase_membership.items()},
             "unknown_activity_count": len(step["unknown_activities"]),
             "unknown_kernel_count": len(step["unknown_kernels"]),
             "unknown_activity_examples": step["unknown_activities"][:8],
+            "out_of_cmd_activities": step["unknown_activities"],
             "unclassified_compute_count": len(unclassified_compute),
             "unclassified_compute_examples": unclassified_compute[:8],
             "qualified": attribution_qualified and not unclassified_compute,
@@ -63,7 +71,7 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual
             "compute_active_median_ms": median(step["compute"]["active_ms"] for step in samples)
                 if samples else None,
             "phase_active_medians_ms": {phase: median(step["phases"][phase]["active_ms"]
-                for step in samples) if samples else None for phase in PHASE_OPERATIONS}})
+                for step in samples) if samples else None for phase in phase_membership}})
     return {"complete_steps": complete, "qualified_compute": qualified, "ranks": ranks,
             "orphan_correlation_count": len(analysis["orphan_correlations"]),
             "scope": "Launch attribution only; unexplained work prevents compute acceptance."}

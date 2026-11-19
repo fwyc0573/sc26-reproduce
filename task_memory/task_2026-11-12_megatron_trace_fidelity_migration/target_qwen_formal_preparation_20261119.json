@@ -1,0 +1,1936 @@
+{
+  "checked_at": "2026-11-19T15:24:04.391803+00:00",
+  "working_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-formal",
+  "read_only_receipt_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+  "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "python_version": "3.12.13",
+  "platform_operations": false,
+  "cloud_operations": false,
+  "plans_written": false,
+  "cases": {
+    "expert_replicas": {
+      "passed": true,
+      "world": 8,
+      "matrix_commands": 96,
+      "matrix_source_bindings": 1684,
+      "native_commands": 6,
+      "native_source_bindings": 1688,
+      "native_training_arguments": [
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "32",
+        "--train-iters",
+        "15",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "15",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16"
+      ],
+      "argument_tokens": 96,
+      "configuration_matching": {
+        "operands_qualified_and_released": true,
+        "timing_deterministic_backward": false,
+        "audit_deterministic_backward": true,
+        "training_arguments": [
+          "--kv-channels",
+          "128",
+          "--qk-layernorm",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "transformer_engine",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "49152",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "2",
+          "--context-parallel-size",
+          "1",
+          "--expert-model-parallel-size",
+          "2",
+          "--sequence-parallel",
+          "--num-layers",
+          "12",
+          "--hidden-size",
+          "1024",
+          "--ffn-hidden-size",
+          "3072",
+          "--num-attention-heads",
+          "16",
+          "--group-query-attention",
+          "--num-query-groups",
+          "4",
+          "--position-embedding-type",
+          "rope",
+          "--rotary-percent",
+          "1.0",
+          "--rotary-base",
+          "1000000",
+          "--max-position-embeddings",
+          "8192",
+          "--normalization",
+          "RMSNorm",
+          "--norm-epsilon",
+          "1e-6",
+          "--swiglu",
+          "--untie-embeddings-and-output-weights",
+          "--disable-bias-linear",
+          "--num-experts",
+          "32",
+          "--moe-layer-freq",
+          "1",
+          "--moe-ffn-hidden-size",
+          "512",
+          "--moe-router-load-balancing-type",
+          "aux_loss",
+          "--moe-router-topk",
+          "4",
+          "--moe-grouped-gemm",
+          "--moe-aux-loss-coeff",
+          "1e-3",
+          "--moe-token-dispatcher-type",
+          "alltoall",
+          "--seq-length",
+          "256",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "32",
+          "--train-iters",
+          "15",
+          "--lr",
+          "1.2e-4",
+          "--min-lr",
+          "1.2e-5",
+          "--lr-decay-style",
+          "cosine",
+          "--lr-decay-iters",
+          "15",
+          "--lr-warmup-iters",
+          "1",
+          "--attention-dropout",
+          "0.0",
+          "--hidden-dropout",
+          "0.0",
+          "--weight-decay",
+          "0.1",
+          "--clip-grad",
+          "1.0",
+          "--log-interval",
+          "1",
+          "--eval-interval",
+          "10000",
+          "--bf16"
+        ],
+        "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"
+      },
+      "receipt_sha256": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_submission_20261117x.json": "10bbd2fe532213a75e7ca6894e0428a92b201ded9a23ec6e3a2bab46270255b4",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_business_20261117x.json": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operand_submission_20261118d.json": "373d6f34bd845f80eb77d3dbcd0056e34f35744122c3130934c38311b22fae63",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261118d.json": "81eed5e3ba9b8b9ea6628e0eca0f40b9d77acfe25f350286170f6dba8aa6f191",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_timing_replay_cpu_20261119zzdi.json": "2bb786e02a7d3d8c6ac2ad289ae5fee0d71f58b82006a63eea544141f9c34ad1"
+      },
+      "native_worker_recipe": "set -euo pipefail\numask 022\nexport PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING\nmkdir -p /tmp/q6-n1\nexport TMPDIR=/tmp/q6-n1\nexport TRITON_CACHE_DIR=/tmp/q6-n1/triton\nexport TORCHINDUCTOR_CACHE_DIR=/tmp/q6-n1/inductor\nexport NCCL_DEBUG_FILE=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261119qwennative/nccl.%h.%p.log\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\n",
+      "expected_rank_counts": {
+        "0": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "1": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "2": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "3": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "4": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        },
+        "5": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        },
+        "6": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        },
+        "7": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        }
+      }
+    },
+    "tensor_parallel": {
+      "passed": true,
+      "world": 8,
+      "matrix_commands": 96,
+      "matrix_source_bindings": 1684,
+      "native_commands": 6,
+      "native_source_bindings": 1688,
+      "native_training_arguments": [
+        "--kv-channels",
+        "128",
+        "--qk-layernorm",
+        "--use-mcore-models",
+        "--transformer-impl",
+        "transformer_engine",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "49152",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--tensor-model-parallel-size",
+        "2",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--context-parallel-size",
+        "1",
+        "--expert-model-parallel-size",
+        "2",
+        "--sequence-parallel",
+        "--num-layers",
+        "12",
+        "--hidden-size",
+        "1024",
+        "--ffn-hidden-size",
+        "3072",
+        "--num-attention-heads",
+        "16",
+        "--group-query-attention",
+        "--num-query-groups",
+        "4",
+        "--position-embedding-type",
+        "rope",
+        "--rotary-percent",
+        "1.0",
+        "--rotary-base",
+        "1000000",
+        "--max-position-embeddings",
+        "8192",
+        "--normalization",
+        "RMSNorm",
+        "--norm-epsilon",
+        "1e-6",
+        "--swiglu",
+        "--untie-embeddings-and-output-weights",
+        "--disable-bias-linear",
+        "--num-experts",
+        "32",
+        "--moe-layer-freq",
+        "1",
+        "--moe-ffn-hidden-size",
+        "512",
+        "--moe-router-load-balancing-type",
+        "aux_loss",
+        "--moe-router-topk",
+        "4",
+        "--moe-grouped-gemm",
+        "--moe-aux-loss-coeff",
+        "1e-3",
+        "--moe-token-dispatcher-type",
+        "alltoall",
+        "--seq-length",
+        "256",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "16",
+        "--train-iters",
+        "15",
+        "--lr",
+        "1.2e-4",
+        "--min-lr",
+        "1.2e-5",
+        "--lr-decay-style",
+        "cosine",
+        "--lr-decay-iters",
+        "15",
+        "--lr-warmup-iters",
+        "1",
+        "--attention-dropout",
+        "0.0",
+        "--hidden-dropout",
+        "0.0",
+        "--weight-decay",
+        "0.1",
+        "--clip-grad",
+        "1.0",
+        "--log-interval",
+        "1",
+        "--eval-interval",
+        "10000",
+        "--bf16"
+      ],
+      "argument_tokens": 96,
+      "configuration_matching": {
+        "operands_qualified_and_released": true,
+        "timing_deterministic_backward": false,
+        "audit_deterministic_backward": true,
+        "training_arguments": [
+          "--kv-channels",
+          "128",
+          "--qk-layernorm",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "transformer_engine",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "49152",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--tensor-model-parallel-size",
+          "2",
+          "--pipeline-model-parallel-size",
+          "2",
+          "--context-parallel-size",
+          "1",
+          "--expert-model-parallel-size",
+          "2",
+          "--sequence-parallel",
+          "--num-layers",
+          "12",
+          "--hidden-size",
+          "1024",
+          "--ffn-hidden-size",
+          "3072",
+          "--num-attention-heads",
+          "16",
+          "--group-query-attention",
+          "--num-query-groups",
+          "4",
+          "--position-embedding-type",
+          "rope",
+          "--rotary-percent",
+          "1.0",
+          "--rotary-base",
+          "1000000",
+          "--max-position-embeddings",
+          "8192",
+          "--normalization",
+          "RMSNorm",
+          "--norm-epsilon",
+          "1e-6",
+          "--swiglu",
+          "--untie-embeddings-and-output-weights",
+          "--disable-bias-linear",
+          "--num-experts",
+          "32",
+          "--moe-layer-freq",
+          "1",
+          "--moe-ffn-hidden-size",
+          "512",
+          "--moe-router-load-balancing-type",
+          "aux_loss",
+          "--moe-router-topk",
+          "4",
+          "--moe-grouped-gemm",
+          "--moe-aux-loss-coeff",
+          "1e-3",
+          "--moe-token-dispatcher-type",
+          "alltoall",
+          "--seq-length",
+          "256",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "16",
+          "--train-iters",
+          "15",
+          "--lr",
+          "1.2e-4",
+          "--min-lr",
+          "1.2e-5",
+          "--lr-decay-style",
+          "cosine",
+          "--lr-decay-iters",
+          "15",
+          "--lr-warmup-iters",
+          "1",
+          "--attention-dropout",
+          "0.0",
+          "--hidden-dropout",
+          "0.0",
+          "--weight-decay",
+          "0.1",
+          "--clip-grad",
+          "1.0",
+          "--log-interval",
+          "1",
+          "--eval-interval",
+          "10000",
+          "--bf16"
+        ],
+        "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"
+      },
+      "receipt_sha256": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_native_work_submission_20261118r.json": "f11e62386408e0d1d673fceacb59ae51f1ba0fb2431a79868b22842a08416599",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_native_work_business_20261118r.json": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operand_submission_20261118v.json": "5917982bbddbedd313c9a2391684722a89069e57c6b2f2a4c1f9d70d28428103",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261118v.json": "89ed2ab960cba4f0179300a85979c458e242f8be352cccf06c52a9bb109f5be9",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_timing_replay_cpu_20261119zzdi.json": "2bb786e02a7d3d8c6ac2ad289ae5fee0d71f58b82006a63eea544141f9c34ad1"
+      },
+      "native_worker_recipe": "set -euo pipefail\numask 022\nexport PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING\nmkdir -p /tmp/q6-n2\nexport TMPDIR=/tmp/q6-n2\nexport TRITON_CACHE_DIR=/tmp/q6-n2/triton\nexport TORCHINDUCTOR_CACHE_DIR=/tmp/q6-n2/inductor\nexport NCCL_DEBUG_FILE=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261119qwennative/nccl.%h.%p.log\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\n",
+      "expected_rank_counts": {
+        "0": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "1": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "2": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "3": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1
+            },
+            "pp_per_measured_step": {
+              "send_forward": 8,
+              "recv_backward": 8
+            },
+            "coarse_records": 260,
+            "pp_records": 160,
+            "raw_records": 420,
+            "profile_required": true
+          }
+        },
+        "4": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        },
+        "5": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        },
+        "6": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        },
+        "7": {
+          "off": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": false
+          },
+          "on": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": false
+          },
+          "nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {},
+            "pp_per_measured_step": {},
+            "coarse_records": 0,
+            "pp_records": 0,
+            "raw_records": 0,
+            "profile_required": true
+          },
+          "on_nvtx": {
+            "recorded_steps": 15,
+            "warmup_steps": 5,
+            "measured_steps": 10,
+            "pipeline_receives": 120,
+            "strict_reductions": 15,
+            "coarse_per_measured_step": {
+              "get_batch": 8,
+              "forward_step": 8,
+              "backward_step": 8,
+              "dp_allreduce": 1,
+              "optimizer_step": 1,
+              "loss_func": 8
+            },
+            "pp_per_measured_step": {
+              "recv_forward": 8,
+              "send_backward": 8
+            },
+            "coarse_records": 340,
+            "pp_records": 160,
+            "raw_records": 500,
+            "profile_required": true
+          }
+        }
+      }
+    }
+  },
+  "dense_equivalence": {
+    "passed": true,
+    "commands": 48,
+    "compared_fields": [
+      "commands",
+      "protocol"
+    ],
+    "normalization": "only working-root strings rebased to MAIN",
+    "retained_plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_plan_20261119formal2.json",
+    "retained_plan_sha256": "efe0bfbd52340cf607f854a36f99b9860789c9e8d079459aed807f0e594cd905"
+  },
+  "syntax": {
+    "passed": true,
+    "python_files": 15
+  },
+  "implementation_sha256": {
+    "tests/integration/megatron_fidelity/target_timing_cases.py": "0adec1e3f0c605f0f2544bb6f3fdadcd81310c65ee11aaa611d1a1feab82f01d",
+    "tests/integration/megatron_fidelity/submit_target_native_timing.py": "355117fe92ca4109acdc1dcc696e9c3bb7293179c8d168622ecd1a61fe9ae5ec",
+    "tests/integration/megatron_fidelity/run_target_native_timing.py": "358658860f2d4f13cde3dace8e3c317008a5f05508b1c645e46b1d90c098f697",
+    "tests/integration/megatron_fidelity/TARGET_TIMING_CASES.md": "19fa91d078b26b10f4d1da398cca264629f0007da056cb1759cfe171fa44046c",
+    "tests/unit_tests/profiler/test_target_timing_cases.py": "3f45537a3ef8f5c3e9d7b5bac6f17083060cf6510c7cf4ba2beaf6426276775f",
+    "tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "547af79f83ec61ddba107cb960476f6f0ab43cd73ecffc1d211096b82b846c07",
+    "tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": "5caa2d7a7a6e3299a2a574364e3b7b90ce8a5d174648acdee1e752ea974c4bf1",
+    "tests/integration/megatron_fidelity/run_target_dense_timing_matrix.py": "a98a876d71fcc7933771cb3155dd301d5ff064a4aba4314605b1eecb44a5f859",
+    "tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py": "c6a4579bafec2e8f27ac3ca810f32d5eef3f923fe473801be3c47d430bb09adc",
+    "tests/integration/megatron_fidelity/target_qwen_fake_work.py": "187676ccc392bb9e09cdd29421e22f8d744e76ae228bd09b30550ccab2f84c0d",
+    "tests/integration/megatron_fidelity/target_dense_residuals.py": "2e3925a0f430a7d3d16815facb9404ef7c30a656e03436b6d510a7b4124604c2",
+    "tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "9c4b774373c94ccd21da54a784e86e4d2e1111ad0b2bb9afd9c44b3260117619",
+    "tests/integration/megatron_fidelity/target_dense_q6.py": "d73f9ddef4b39b4e02514bf4c0cf93b956ff865a959bd632d0294ce45dc633df",
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "f2f03c49d854462c1fb41e57900f73881a309edeabbee172272942c52878acc1",
+    "tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py": "ad17295a8785de46e0c4dbb706c66622856225ccb39af5fb9908698b43b19dd2",
+    "tests/integration/megatron_fidelity/simulate_trace_step.py": "2fe7d1e12d9a50dcf51644609ab6d67a08f8629387538af7e6577c23ea1b8831",
+    "tests/integration/megatron_fidelity/TARGET_DENSE_Q6.md": "639abff4be500e544b79d990af5eded9b2a713390b5ee95a96e3d733bf81bbb4"
+  },
+  "world_readability": {
+    "passed": true,
+    "files": 17
+  },
+  "status": "implemented_preparation_only_not_submitted_not_accepted",
+  "assignment": {
+    "objective": "Prepare shared case-registry fake timing matrices, native timing references and Q6 analysis for the two mandatory Qwen3 MoE cases.",
+    "writable_project_paths": [
+      "tests/",
+      "new JSON or markdown files under task_memory/task_2026-11-12_megatron_trace_fidelity_migration/"
+    ],
+    "scratch_directory": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf",
+    "frozen_code_edited": false,
+    "git_operations": false,
+    "gpu_operations": false,
+    "remote_lark_writes": false,
+    "acceptance_owner": "Claude Code main agent"
+  },
+  "q6": {
+    "warmup_steps": 5,
+    "measured_steps": 10,
+    "repetitions": 3,
+    "compute_error_limit": 0.05,
+    "simulated_step_error_limit": 0.1,
+    "compute_reference": "fake on_nvtx versus native nvtx GPU-active union, independent total/forward/backward/optimizer per case/rank/repetition",
+    "step_reference": "simulation of fake on CUDA-event traces versus max native off rank completion time per sample",
+    "repetition_pairing": "r with r; ordinal s from all eight ranks forms one simulation",
+    "aggregation": "unchanged Dense methodology: ten-sample within-repetition medians; all sample errors and spreads retained; no cross-case/rank/phase/repetition acceptance cancellation",
+    "relative_error_at_actual_zero": null,
+    "trimming": false,
+    "post_hoc_scaling": false
+  },
+  "limitations": {
+    "gpu_functional_or_timing_acceptance": "NOT_RUN; fresh timing disables the diagnostic deterministic-backward wrapper on fake to match native; old dq is not qualification of this context",
+    "real_platform_dry_run": "NOT_RUN; forbidden in executor session; lead-owned command lines in TARGET_TIMING_CASES.md",
+    "actual_eight_rank_qwen_simulator_admission": "NOT_RUN; no complete accepted Qwen trace set available locally; existing dq evidence is expert rank0 and TP rank4, with cloud-bound outputs",
+    "readiness_simulation8": "Synthetic PP8/TP1/EP1; not PP2/EP2 Qwen admission",
+    "native_route_identity": "Unobserved: unchanged native capture has no per-step routing indices, tokens_per_expert or all-to-all split tensors without the work audit",
+    "qwen_compute_qualification": "Both native and fake residual policies are unknown and independently UNQUALIFIED until the lead accepts evidence-bound registry policy entries",
+    "simulator_support": "Qwen uses exact measured collective group configurations; missing profiles fail explicitly. No engine/data/threshold changes were made."
+  },
+  "resource_plan": {
+    "aggregate_h800_limit": 8,
+    "zero_gpu_receipts_count": false,
+    "native_job": {
+      "gpu": 8,
+      "cpu": 64,
+      "memory_gb": 256,
+      "replicas": 1,
+      "commands": 6,
+      "order": [
+        "off repetition0",
+        "off repetition1",
+        "off repetition2",
+        "nvtx repetition0",
+        "nvtx repetition1",
+        "nvtx repetition2"
+      ],
+      "admission": "refuse whenever any other task GPU is committed"
+    },
+    "fake_rank_job": {
+      "gpu": 1,
+      "cpu": 8,
+      "memory_mi": 128000,
+      "replicas": 1,
+      "commands": 12,
+      "first": "on repetition0",
+      "per_case_jobs": 8
+    },
+    "simultaneous_gpu_jobs": "different nodes; one single-value metadata.name NotIn requirement per excluded node in every existing selector term",
+    "tmpdir": {
+      "fake": "/tmp/q6-{tp}-r{rank}/{00..11}",
+      "native": "/tmp/q6-n{tp}/{00..05}",
+      "socket_path_max_bytes": 107
+    },
+    "suggested_order": [
+      "wait for Dense readers to be terminal/released and merge to MAIN",
+      "native expert",
+      "native tensor_parallel",
+      "fake expert eight-node wave",
+      "fake tensor_parallel eight-node wave"
+    ],
+    "early_cpu_admission": "after first repetition0 on command completes on all eight ranks; CPU jobs consume zero GPUs",
+    "duration_estimate": {
+      "fake_expert_minutes": 64,
+      "fake_tensor_parallel_minutes": 84,
+      "basis": "12 x dq on_nvtx container durations of about 5.3 and 7 minutes; extrapolation only, not measured formal duration",
+      "native_minutes": null,
+      "overall": "about 148 fake-wave minutes + six native invocation durations for each case + queue/release overhead"
+    }
+  },
+  "phase_membership": {
+    "forward": [
+      "get_batch",
+      "forward_step",
+      "loss_func"
+    ],
+    "backward": [
+      "backward_step",
+      "dp_allreduce",
+      "ep_allreduce",
+      "tp_allreduce",
+      "finalize_model_grads"
+    ],
+    "optimizer": [
+      "optimizer_step"
+    ],
+    "moe_notes": "Expert all-to-all and TP gather/scatter/reductions stay under enclosing coarse CMD; communication is excluded from compute unions. Routing/permutation/TE compute stays forward/backward. DP/expert-replica and TP/embedding gradient finalization compute stays backward; optimizer communication is excluded from optimizer compute."
+  },
+  "dq_evidence": {
+    "target_qwen_expert_timing_business_20261119dq_rank0.json": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_timing_business_20261119dq_rank0.json",
+      "sha256": "2bdb287bc62aa4f1f5ee2cd6e63f935366828397dae9ee3094a01362932ffee1",
+      "passed": true,
+      "execution_completed": true,
+      "case": "expert_replicas",
+      "rank": 0,
+      "timing_mode": "on_nvtx",
+      "coarse_records": 260,
+      "recorded_steps": 15,
+      "warmup_steps": 5,
+      "measured_steps": 10,
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_timing_20261119dq_rank0/rank0/business.json",
+      "rank_business_sha256": "9545b5b0d9768084aa1cea0d97f03663a2d19ae5f1689828a0d04b8a799717dd",
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_timing_20261119dq_rank0/rank0.nsys-rep",
+      "profile_bytes": 85766664
+    },
+    "target_qwen_tp_timing_business_20261119dq_rank4.json": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_timing_business_20261119dq_rank4.json",
+      "sha256": "3d2f9af44b56ea4a232a4b03ba9c63c85856c96a8373f3279cdfd42e0df99957",
+      "passed": true,
+      "execution_completed": true,
+      "case": "tensor_parallel",
+      "rank": 4,
+      "timing_mode": "on_nvtx",
+      "coarse_records": 340,
+      "recorded_steps": 15,
+      "warmup_steps": 5,
+      "measured_steps": 10,
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_timing_20261119dq_rank4/rank4/business.json",
+      "rank_business_sha256": "f5fd67e34e5b86edb8a5e51f21a25576e21d679a8b835db3595e24fcdc363081",
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_timing_20261119dq_rank4/rank4.nsys-rep",
+      "profile_bytes": 146018052
+    }
+  },
+  "verification": {
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/tmp",
+      "TORCHINDUCTOR_CACHE_DIR": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/torchinductor",
+      "SIMULATOR_HARDWARE_TYPE": "H800_SXM",
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONPATH": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-formal/megatron-sim-engine"
+    },
+    "final_combined": {
+      "status": "PASS",
+      "expected": "all selected tests pass",
+      "observed": "447 passed in 5.11s",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "megatron-sim-engine/tests/unit/test_simu_engine_batch_compute.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_pipeline_batch_compute.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_ep_exp_semantics.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_gradient_finalize_compute.py",
+        "megatron-sim-engine/tests/unit/test_simu_engine_tp_finalization_compute.py",
+        "tests/unit_tests/performance/test_cmd_subop_compute_timestamps.py",
+        "tests/unit_tests/profiler/test_core020_backward_provenance.py",
+        "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+        "tests/unit_tests/profiler/test_cmd_kernel_ground_truth_nvtx.py",
+        "tests/unit_tests/profiler/test_native_compute_scopes.py",
+        "tests/unit_tests/profiler/test_native_cmd_activity.py",
+        "tests/unit_tests/profiler/test_native_event_activity.py",
+        "tests/unit_tests/profiler/test_target_dense_timing_matrix.py",
+        "tests/unit_tests/performance/test_nsys_launch_oracle.py",
+        "tests/unit_tests/performance/test_analyze_nsys_cmd_kernel_breakdown.py",
+        "tests/unit_tests/performance/test_active_compute_trace.py",
+        "tests/unit_tests/performance/test_dense_simulation_modes.py",
+        "tests/unit_tests/performance/test_target_dense_q6.py",
+        "tests/unit_tests/performance/test_target_dense_q6_pipeline.py",
+        "tests/unit_tests/profiler/test_target_dense_q6_launcher.py",
+        "tests/unit_tests/profiler/test_target_dense_residuals.py",
+        "tests/unit_tests/profiler/test_target_timing_cases.py",
+        "--basetemp=/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/pytest/all-handoff-final"
+      ],
+      "log": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/all-handoff-final.log",
+      "log_sha256": "7a295d371819a69962b189f6054e432511dd05992b5c5b76d7c8fb2fa1fdae3b"
+    },
+    "earlier_required_checks": [
+      {
+        "status": "PASS",
+        "selection": "existing Dense matrix suite",
+        "observed": "50 passed"
+      },
+      {
+        "status": "PASS",
+        "selection": "existing Q6/residual/CPU launcher suites",
+        "observed": "83 passed"
+      },
+      {
+        "status": "PASS",
+        "selection": "report 339e008f required simulator set (first seven paths of final command)",
+        "observed": "41 passed",
+        "log": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/simulator-41.log"
+      },
+      {
+        "status": "PASS",
+        "selection": "report 339e008f exact combined selection (first fourteen paths of final command)",
+        "observed": "147 passed; historical 143 increased by the four pre-existing formal2 corrections",
+        "log": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/combined-143.log"
+      },
+      {
+        "status": "PASS",
+        "selection": "final required selection plus new Qwen tests, before documentation-only refinement",
+        "observed": "415 passed in 5.13s",
+        "log": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/all-final.log"
+      }
+    ],
+    "read_only_real_receipt_and_syntax_check": {
+      "status": "PASS",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/verify_preparation.py"
+      ],
+      "observed": "both matrices 96 commands/1684 sources; both native plans 6 commands/1688 sources; Dense 48 commands and protocol equal after root-only rebase; 15 Python ASTs valid; 17 implementation files world-readable",
+      "plans_written": false
+    },
+    "initial_fixture_failures": "New tests initially failed on private scratch ancestor traversal/world-readability. New implementation files were made 0644, fixture-only traversal checks mocked, real project-source traversal checks retained. No outside-scope permissions changed. Final checks pass.",
+    "launch_recheck_regression": {
+      "status": "PASS",
+      "observed": "213 passed in 2.08s",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit_tests/profiler/test_target_timing_cases.py",
+        "tests/unit_tests/profiler/test_target_dense_q6_launcher.py",
+        "--basetemp=/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/pytest/launch-recheck"
+      ],
+      "log": "/data/ycfeng/tmp/codex-implement/a01c629a-b858-4010-a1cc-9f724379b7cf/launch-recheck.log",
+      "finding": "Final review found that the CPU launcher non-dry-run prerequisite recheck still defaulted to Dense, although preparation and workers already used Qwen.",
+      "correction": "Propagate the registered case and native marker at the submission boundary; tests execute the non-dry-run pre-platform boundary for both cases and all three CPU kinds, and reject changed nonterminal Qwen native receipts.",
+      "platform_operations": false
+    }
+  },
+  "review_handoff": [
+    "Review deterministic-backward timing-only correction and require fresh GPU functional success without fallback.",
+    "Review runtime exact measured-profile guard, registry topology, source-bound plans and unknown residual provenance.",
+    "Merge and regenerate plans from MAIN only after Dense GPU/CPU reader releases; do not submit worktree-bound plans.",
+    "Run all rank/case platform dry-runs using documented personal StepMind environment; preserve receipt admission and node isolation.",
+    "Run actual eight-rank CPU admission using repetition0 on as soon as available; report unsupported profiles rather than adaptation.",
+    "Run native/fake residual attribution and accept separate source-bound Qwen policy entries before any compute pass.",
+    "If MoE load identity is needed, authorize a separately measured route observer or frozen-capture proposal; no implicit instrumentation was added."
+  ],
+  "lead_review": {
+    "reviewed_at": "2026-11-19T15:24:04.391803+00:00",
+    "codex_request_id": "a01c629a-b858-4010-a1cc-9f724379b7cf",
+    "verdict": "accepted_with_correction",
+    "corrections": [
+      "submit_target_native_timing.py: set 8-GPU Qwen native worker cpu=8*case.world (64, matching accepted 20261117x/20261118r) instead of 16, and set per-rank worker_recipe threads to 8 instead of 16 to prevent 128-thread oversubscription across 8 torchrun processes.",
+      "TARGET_TIMING_CASES.md: updated 8-H800 native worker CPU count documentation from 16-CPU to 64-CPU.",
+      "test_target_timing_cases.py: updated mocked native CPU assertions to 64 and added explicit OMP_NUM_THREADS=8 / MKL_NUM_THREADS=8 recipe assertions.",
+      "Normalized Codex artifact directory and report file permissions to 0755/0644."
+    ],
+    "rerun_pytest_status": "PASS",
+    "rerun_pytest_observed": "447 passed in 5.75s",
+    "rerun_basetemp": "/data/ycfeng/tmp/agy-review-3def12a4/pytest-post-fix",
+    "verify_preparation_status": "PASS"
+  }
+}
