@@ -44,6 +44,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
     native_calls = []
     native_collectives = []
     steps = []
+    provenance_ranges = defaultdict(list)
     columns = {row[1] for row in conn.execute("PRAGMA table_info(NVTX_EVENTS)")}
     text_column = "COALESCE(n.text,s.value)" if "textId" in columns else "n.text"
     text_join = " LEFT JOIN StringIds s ON n.textId=s.id" if "textId" in columns else ""
@@ -54,6 +55,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         if text is None:
             continue
         row = {"start": start, "end": end, "tid": tid, "text": text}
+        provenance_ranges[tid].append(row)
         if text.startswith(step_prefix + "|"):
             steps.append(row)
         if re.fullmatch(r"\d+_(?:wm|sd)_mixed_forward_step_-?\d+", text):
@@ -130,6 +132,26 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
 
     if not steps:
         raise ValueError("No complete step NVTX ranges for " + step_prefix)
+    provenance_index = {}
+    for tid, thread_ranges in provenance_ranges.items():
+        ordered = sorted(thread_ranges, key=lambda row: row["start"])
+        maximum_end = 0
+        ends = []
+        for row in ordered:
+            maximum_end = max(maximum_end, row["end"])
+            ends.append(maximum_end)
+        provenance_index[tid] = ([row["start"] for row in ordered], ends, ordered)
+
+    def launch_provenance(tid, launch):
+        starts, ends, ordered = provenance_index.get(tid, ([], [], []))
+        index = bisect_right(starts, launch) - 1
+        enclosing = []
+        while index >= 0 and ends[index] > launch:
+            row = ordered[index]
+            if launch < row["end"]:
+                enclosing.append(row)
+            index -= 1
+        return sorted(enclosing, key=lambda row: row["end"] - row["start"])
     pids = {breakdown.derive_global_pid(step["tid"]) for step in steps}
     placeholders = ",".join("?" for _ in pids)
     available = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -203,9 +225,11 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             elif kind == "replay_io":
                 replay.append(record)
             else:
+                record["enclosing_nvtx"] = launch_provenance(tid, launch)
                 unknown.append(record)
         results.append({
             "label": step["text"], "host_ms": (step["end"] - step["start"]) / 1e6,
+            "start_ns": step["start"], "end_ns": step["end"], "global_tid": step["tid"],
             "phase_ranges": [row for row in ranges if "phase" in row["fields"]
                 and step["start"] <= row["start"] < step["end"]
                 and breakdown.derive_global_pid(row["tid"]) == breakdown.derive_global_pid(step["tid"])],

@@ -1,0 +1,230 @@
+"""Mocked-platform CPU owner, source freeze, prerequisite and release checks."""
+
+import importlib
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+
+@pytest.fixture
+def launcher(monkeypatch):
+    directory = Path(__file__).resolve().parents[3] / "tests/integration/megatron_fidelity"
+    monkeypatch.syspath_prepend(str(directory))
+    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
+    module = importlib.import_module("submit_target_dense_q6_analysis")
+    monkeypatch.setattr(module, "source_files", lambda *args: [directory / "target_dense_q6.py"])
+    return module
+
+
+def setup_task(launcher, directory):
+    receipt = {"name": "native", "terminal": {"phase": "Succeeded"}, "freeze_released": True,
+               "owner_exit_code": 0, "source_hashes_unchanged": True}
+    (directory / "target_dense_native_nvtx_submission_20261119dw.json").write_text(json.dumps(receipt))
+    (directory / "target_dense_native_nvtx_compute_submission_20261119dl.json").write_text(json.dumps({"image": launcher.IMAGE}))
+    for rank in range(4):
+        (directory / f"target_dense_timing_submission_20261119formal_rank{rank}.json").write_text(json.dumps({**receipt, "name": f"rank{rank}", "rank": rank}))
+    matrix = directory / "matrix.json"
+    matrix.write_text(json.dumps({"marker": "20261119formal", "protocol": {"warmup_steps": 5, "measured_steps": 10,
+        "repetitions": 3, "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10, "trimming": False, "scaling": False}}))
+    return matrix
+
+
+class Resources:
+    def __init__(self, **values):
+        self.__dict__.update(values)
+
+
+class Job:
+    def __init__(self, name, charged, cfg, exp_id):
+        self.cfg = cfg
+        self.job = self
+
+    def add(self, command, **kwargs):
+        self.command = command
+
+    def to_k8s_template(self, namespace):
+        return {"spec": {"taskSpecs": {"default": {"replicas": self.cfg.replica,
+            "positiveTags": self.cfg.positive_tags,
+            "template": {"spec": {"containers": [{"image": self.cfg.image,
+                "resources": {"requests": {"cpu": self.cfg.cpu, "nvidia.com/gpu": self.cfg.gpu},
+                              "limits": {"cpu": self.cfg.cpu, "nvidia.com/gpu": self.cfg.gpu}},
+                "mounts": self.cfg.mounts}]}}}}}}
+
+
+class Workers:
+    def wait(self):
+        return None
+
+
+def terminal_platform(receipt, phase="Succeeded", code=0):
+    config = Resources(cpu=4, gpu=0, mem_gb=64, replica=1, image=receipt["image"], positive_tags=[], mounts=receipt["mounts"])
+    spec = Job("cpu", "codesign", config, "cpu").to_k8s_template("shai-core")["spec"]
+    spec["nfs"] = receipt["expected_nfs"]
+    job = {"metadata": {"uid": "cpu-id", "labels": {"kubebrain.brainpp.cn/creator": "i-fengyicheng"}},
+           "status": {"phase": phase}, "spec": spec}
+    replicas = [{"status": {"containerStatuses": [{"restartCount": 0, "state": {"terminated": {"exitCode": code}}}]}}]
+    return job, replicas
+
+
+def test_cpu_dry_run_serializes_resources_mounts_and_hashes_without_queries(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    plan = launcher.prepare_plan("native", "dry", matrix, tmp_path)
+    forbidden = lambda *args, **kwargs: pytest.fail("dry-run must not query or submit")
+    result = launcher.execute(plan, True, Resources, Job, forbidden, Workers, forbidden)
+    assert result["dry_run"] and not result["job_created"]
+    task = result["serialized_task"]
+    assert task["replicas"] == 1 and task["positiveTags"] == []
+    assert task["template"]["spec"]["containers"][0]["resources"]["requests"] == {"cpu": 4, "nvidia.com/gpu": 0}
+    assert (plan["gpu"], plan["cpu"], plan["mem_gb"]) == (0, 4, 64)
+    assert plan["image"] == launcher.IMAGE
+    assert plan["mounts"] == launcher.MOUNTS
+    assert plan["source_sha256"] and not Path(plan["plan_path"]).exists()
+    assert "--plan-sha256" in result["command"][2]
+    assert "H800_SXM" in result["command"][2] and "CUDA_VISIBLE_DEVICES=" in result["command"][2]
+    assert plan["output_directory"].startswith(str(launcher.CLOUD_BASE) + "/target_dense_q6_")
+
+
+@pytest.mark.parametrize("rank", range(4))
+@pytest.mark.parametrize("phase,released", [("Running", False), ("Succeeded", False), ("Running", True)])
+def test_formal_refuses_until_every_rank_is_terminal_and_released(launcher, tmp_path, rank, phase, released):
+    matrix = setup_task(launcher, tmp_path)
+    path = tmp_path / f"target_dense_timing_submission_20261119formal_rank{rank}.json"
+    data = json.loads(path.read_text())
+    data.update(terminal={"phase": phase}, freeze_released=released)
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="terminal and released"):
+        launcher.prepare_plan("formal", "refuse", matrix, tmp_path)
+
+
+def test_formal_missing_rank_receipt_refuses(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    (tmp_path / "target_dense_timing_submission_20261119formal_rank3.json").rename(tmp_path / "hidden.json")
+    with pytest.raises(FileNotFoundError):
+        launcher.prepare_plan("formal", "missing", matrix, tmp_path)
+
+
+def test_released_failed_capture_still_refuses_formal_accuracy(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    path = tmp_path / "target_dense_timing_submission_20261119formal_rank1.json"
+    data = json.loads(path.read_text())
+    data.update(terminal={"phase": "Failed"}, owner_exit_code=1)
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="successfully completed"):
+        launcher.prepare_plan("formal", "failed", matrix, tmp_path)
+
+
+def test_image_and_q6_changes_refuse(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    (tmp_path / "target_dense_native_nvtx_compute_submission_20261119dl.json").write_text(json.dumps({"image": "unapproved"}))
+    with pytest.raises(ValueError, match="company digest"):
+        launcher.prepare_plan("native", "image", matrix, tmp_path)
+    data = json.loads(matrix.read_text())
+    data["protocol"]["compute_error_limit"] = 0.06
+    matrix.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Q6 protocol"):
+        launcher.prepare_plan("native", "limits", matrix, tmp_path)
+
+
+def test_mutated_source_is_rejected(launcher, tmp_path):
+    path = tmp_path / "source.py"
+    path.write_text("original")
+    wanted = launcher.sha256(path)
+    path.write_text("changed")
+    with pytest.raises(ValueError, match="source changed"):
+        launcher.verify_sources({str(path): wanted})
+
+
+def test_new_plan_is_world_readable_even_with_private_umask(launcher, tmp_path):
+    previous = os.umask(0o077)
+    try:
+        launcher.write_json(tmp_path / "new_plan.json", {"new": True})
+    finally:
+        os.umask(previous)
+    assert (tmp_path / "new_plan.json").stat().st_mode & 0o777 == 0o644
+
+
+def test_serialized_gpu_default_is_refused_before_submission(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    plan = launcher.prepare_plan("native", "bad_serializer", matrix, tmp_path)
+
+    class WrongJob(Job):
+        def to_k8s_template(self, namespace):
+            result = super().to_k8s_template(namespace)
+            result["spec"]["taskSpecs"]["default"]["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] = 1
+            return result
+
+    with pytest.raises(ValueError, match="zero-GPU"):
+        launcher.execute(plan, True, Resources, WrongJob, None, Workers, None)
+
+
+def test_existing_analysis_marker_never_overwrites_evidence(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    (tmp_path / "target_dense_q6_submission_existing.json").write_text("retained evidence")
+    with pytest.raises(ValueError, match="already has local evidence"):
+        launcher.prepare_plan("native", "existing", matrix, tmp_path)
+    assert (tmp_path / "target_dense_q6_submission_existing.json").read_text() == "retained evidence"
+
+
+def test_nonpersonal_backend_is_rejected(launcher, tmp_path, monkeypatch):
+    matrix = setup_task(launcher, tmp_path)
+    plan = launcher.prepare_plan("native", "backend", matrix, tmp_path)
+    monkeypatch.setenv("STEPMIND_BACKEND", "local")
+    with pytest.raises(ValueError, match="personal StepMind"):
+        launcher.execute(plan, True, Resources, Job, None, Workers, None)
+
+
+def test_mocked_submission_blocks_then_checks_release(launcher, tmp_path):
+    matrix = setup_task(launcher, tmp_path)
+    plan = launcher.prepare_plan("native", "submit", matrix, tmp_path)
+    calls = []
+    original_wait = Workers.wait
+
+    def spawn(config, **kwargs):
+        calls.append("spawn")
+        assert config.gpu == 0 and kwargs["code_mount_point"] == "/data/ycfeng"
+        assert kwargs["charged_group"] == "codesign" and kwargs["use_image"] is True
+        worker = Workers()
+        worker.rjob = SimpleNamespace(meta=SimpleNamespace(name="cpu-job"))
+        worker.wait()
+        calls.append("terminal")
+        Path(plan["local_report"]).write_text(json.dumps({"execution_completed": True, "source_hashes_unchanged": True}))
+
+    def reader(client, name):
+        calls.append("release-query")
+        assert calls[-2] == "terminal"
+        receipt = json.loads(Path(plan["receipt_path"]).read_text())
+        return terminal_platform(receipt)
+
+    result = launcher.execute(plan, False, Resources, Job, spawn, Workers, lambda: "client", reader)
+    assert result["freeze_released"] and calls == ["spawn", "terminal", "release-query"]
+    assert Workers.wait is original_wait
+    receipt = json.loads(Path(plan["receipt_path"]).read_text())
+    assert receipt["terminal"]["container_exit_codes"] == [0]
+    assert receipt["expected_nfs"].endswith(":/data/ycfeng:/data/ycfeng")
+    assert receipt["plan_sha256"] == launcher.sha256(plan["plan_path"])
+
+
+@pytest.mark.parametrize("fault", ["running", "restart", "creator", "gpu", "mount", "exit"])
+def test_release_refuses_false_terminal_resource_or_identity_evidence(launcher, tmp_path, fault):
+    matrix = setup_task(launcher, tmp_path)
+    plan = launcher.prepare_plan("native", "release", matrix, tmp_path)
+    launcher.write_json(plan["plan_path"], plan)
+    receipt = {**plan, "name": "cpu", "expected_nfs": "local:/data/ycfeng:/data/ycfeng", "plan_sha256": launcher.sha256(plan["plan_path"])}
+    job, replicas = terminal_platform(receipt)
+    if fault == "running":
+        job["status"]["phase"] = "Running"
+    elif fault == "restart":
+        replicas[0]["status"]["containerStatuses"][0]["restartCount"] = 1
+    elif fault == "creator":
+        job["metadata"]["labels"]["kubebrain.brainpp.cn/creator"] = "someone_else"
+    elif fault == "gpu":
+        job["spec"]["taskSpecs"]["default"]["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] = 1
+    elif fault == "mount":
+        job["spec"].pop("nfs")
+    else:
+        replicas[0]["status"]["containerStatuses"][0]["state"]["terminated"]["exitCode"] = 1
+    with pytest.raises(ValueError):
+        launcher.release_check(None, receipt, 0, lambda *args: (job, replicas))

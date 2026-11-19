@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-11-19T12:17:46.553663+00:00",
+  "status": "implementation_available_prerequisites_pending",
+  "platform_operations_performed": false,
+  "working_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions",
+  "analysis_script": "tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+  "launcher_script": "tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+  "job_kinds": {
+    "native": "Re-attribute dw with source/provenance and exact residual counts.",
+    "formal": "Require all four successful terminal, source-released formal rank receipts; compare on_nvtx active compute and event_on steps."
+  },
+  "settled_protocol": {
+    "warmup_steps": 5,
+    "measured_steps": 10,
+    "repetitions": 3,
+    "preserve_all_samples": true,
+    "trimming": false,
+    "scaling": false,
+    "compute_error_limit": 0.05,
+    "simulated_step_error_limit": 0.1
+  },
+  "phase_mapping": {
+    "forward": [
+      "get_batch",
+      "forward_step",
+      "loss_func"
+    ],
+    "backward": [
+      "backward_step",
+      "dp_allreduce",
+      "ep_allreduce",
+      "tp_allreduce",
+      "finalize_model_grads"
+    ],
+    "optimizer": [
+      "optimizer_step"
+    ]
+  },
+  "compute_total_scope": "Preserve the existing independently formed CMD-owned complete-step union; residual source attribution changes qualification, not ownership or phase/total times. A scoped-plus-explained-residual union is retained as a separate diagnostic.",
+  "resources": {
+    "gpu": 0,
+    "cpu": 4,
+    "mem_gb": 64,
+    "replicas": 1
+  },
+  "lead_commands": [
+    [
+      "/data/ycfeng/tmp/stepmind-env/bin/python",
+      "-B",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+      "--kind",
+      "native",
+      "--marker",
+      "20261119nativeq6",
+      "--dry-run"
+    ],
+    [
+      "/data/ycfeng/tmp/stepmind-env/bin/python",
+      "-B",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+      "--kind",
+      "formal",
+      "--marker",
+      "20261119formalq6",
+      "--dry-run"
+    ]
+  ],
+  "new_or_changed_source_sha256": {
+    "tests/integration/megatron_fidelity/analyze_nsys_launches.py": "70ddf8f5c0840fe4ef414412faac4888e5d67a7a125a8d02fc7520931bbab30a",
+    "tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "9be564e296f92f7e64f167ef9e1e4653c6f62e2d4b17b84e05c261d5944499d1",
+    "tests/integration/megatron_fidelity/target_dense_residuals.py": "87855528c068c374a22ed097ab38820b52879865959411bd7b11d93db0496be6",
+    "tests/integration/megatron_fidelity/target_dense_q6.py": "d660e52776d9e8b1711ed2191e00e99f70597e0560662a1b7d69759378bd4b24",
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "5d7221794abf02af41d6591d88aaf021808b2392db943d7a6cbdfe900b42d472",
+    "tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py": "09ea06d1013da3e9196bfa18071ed82a7603de1a4fb003f716e2e21fe88f79b3",
+    "tests/integration/megatron_fidelity/TARGET_DENSE_Q6.md": "752d23900cdf309690c74240cc47fa9502f1d80be878bf21156bb5fed02f0d1c",
+    "tests/unit_tests/profiler/test_target_dense_residuals.py": "0fe115b01b34cfca66848dd5cfd9d2025f6c37aed4388c42c8f4203155a72dd3",
+    "tests/unit_tests/profiler/test_target_dense_q6_launcher.py": "82b9e167f365067a66471a1bef5a8fdddd7817807bb169a5f814a21af8efc6a2",
+    "tests/unit_tests/performance/test_target_dense_q6.py": "08f99023d5976dab2345ed857408b42d397fe13f21bb2d3ffcee3f8386443c6c",
+    "tests/unit_tests/performance/test_target_dense_q6_pipeline.py": "60b4402dc22917a38ac0632994482299bc6efb419e064a4139da63815dc09921"
+  },
+  "formal_frozen_sources_verified": {
+    "count": 1678,
+    "all_unchanged": true
+  },
+  "blockers_and_limitations": [
+    "Pre-existing target_dense_native_nvtx_submission_20261119dw.json and target_dense_native_nvtx_compute_submission_20261119dl.json are mode 0600; lead must authorize/perform permission correction before the worker-readability guard can pass. Existing receipts remain unchanged.",
+    "No staged dw SQLite/profile or fake Nsight profiles; full native re-attribution and fake residual source identification must execute on the lead-owned CPU worker. dm evidence was not present locally.",
+    "Fake residual groups are not inherited from native. Any fake residual remains unqualified until independently source-bound exact-count policy evidence is supplied.",
+    "Unfiltered profiler collection fails in the unchanged scaling_replay_cache_paths test/import path; import-order bootstrap also exposes missing six. No dependency installation or unrelated source fix was attempted."
+  ],
+  "verification": {
+    "new_tests": {
+      "passed": 83
+    },
+    "required_simulator_set": {
+      "passed": 41
+    },
+    "required_combined_set": {
+      "passed": 143
+    },
+    "final_combined_with_new_and_analyzer_tests": {
+      "passed": 258
+    },
+    "analyzer_selection": {
+      "passed": 32
+    },
+    "profiler_without_existing_cache_path_collection_blocker": {
+      "passed": 455
+    }
+  }
+}

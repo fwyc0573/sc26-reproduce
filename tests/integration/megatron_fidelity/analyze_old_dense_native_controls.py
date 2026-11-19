@@ -18,7 +18,7 @@ PHASE_OPERATIONS = {
 }
 
 
-def summarize_steps(analysis, warmup_steps, measured_steps, world_size):
+def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual_kind=None, residual_policy=None):
     """Preserve every step and refuse to qualify incomplete launch attribution."""
     results = []
     for step in analysis["steps"]:
@@ -27,6 +27,14 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size):
         phase_operations = set().union(*PHASE_OPERATIONS.values())
         unclassified_compute = [row for row in step["activities"]
             if row["kind"] == "compute" and row["op"] not in phase_operations]
+        residual = None
+        if residual_kind is not None:
+            from target_dense_residuals import explain_fake, explain_native
+
+            residual = (explain_native(step, int(fields["rank"])) if residual_kind == "native"
+                        else explain_fake(step, int(fields["rank"]), residual_policy))
+        attribution_qualified = (residual["qualified"] and bool(step["activities"]) and not analysis["orphan_correlations"]
+                                 if residual is not None else step["qualified"])
         results.append({
             "rank": int(fields["rank"]), "ordinal": ordinal,
             "measured": ordinal >= warmup_steps, "host_ms": step["host_ms"],
@@ -39,7 +47,8 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size):
             "unknown_activity_examples": step["unknown_activities"][:8],
             "unclassified_compute_count": len(unclassified_compute),
             "unclassified_compute_examples": unclassified_compute[:8],
-            "qualified": step["qualified"] and not unclassified_compute,
+            "qualified": attribution_qualified and not unclassified_compute,
+            **({"residual": residual} if residual is not None else {}),
         })
     expected = {(rank, ordinal) for rank in range(world_size)
                 for ordinal in range(warmup_steps + measured_steps)}
@@ -57,7 +66,7 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size):
                 for step in samples) if samples else None for phase in PHASE_OPERATIONS}})
     return {"complete_steps": complete, "qualified_compute": qualified, "ranks": ranks,
             "orphan_correlation_count": len(analysis["orphan_correlations"]),
-            "scope": "Native launch attribution only; unknown work prevents compute acceptance."}
+            "scope": "Launch attribution only; unexplained work prevents compute acceptance."}
 
 
 def export_commands(native, cloud):

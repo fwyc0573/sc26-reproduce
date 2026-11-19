@@ -1,0 +1,168 @@
+"""Source/provenance and exact-count regressions for explained Dense residuals."""
+
+import copy
+import hashlib
+import importlib
+from pathlib import Path
+import sqlite3
+
+import pytest
+
+
+INTEGRATION = Path(__file__).resolve().parents[3] / "tests/integration/megatron_fidelity"
+
+
+@pytest.fixture
+def modules(monkeypatch):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    return importlib.import_module("target_dense_residuals"), importlib.import_module("analyze_old_dense_native_controls")
+
+
+def native_step(rank):
+    label = f"dense_native_sample|rank={rank}|sample=5"
+    step = {"label": label, "start_ns": 0, "end_ns": 1000, "global_tid": 100,
+            "phase_ranges": [], "unknown_activities": [], "unknown_kernels": [],
+            "activities": [], "qualified": False, "host_ms": 0.001,
+            "compute": {"active_ms": 0}, "communication": {"active_ms": 0}}
+    for index in range(4):
+        step["phase_ranges"].append({"start": 50 + 100 * index, "end": 80 + 100 * index,
+            "fields": {"phase": "compute", "op": "forward_step", "cmd_uid": f"forward{index}"}})
+    step["phase_ranges"].append({"start": 700, "end": 800, "fields": {"phase": "compute", "op": "optimizer_step"}})
+
+    def activity(kind, launch, names):
+        row = {"activity": kind, "activity_id": len(step["unknown_activities"]) + 1,
+               "kind": None, "op": None, "cmd_uid": None, "launch_ns": launch, "launch_tid": 100,
+               "start_ns": 10000 + launch, "end_ns": 10010 + launch,
+               "kernel_name": "deliberately misleading nccl kernel",
+               "enclosing_nvtx": [{"start": launch - 1, "end": launch + 1, "tid": 100, "text": name + ", op_id = 99"} for name in names]
+                    + [{"start": 0, "end": 1000, "tid": 100, "text": label}]}
+        step["unknown_activities"].append(row)
+        step["activities"].append(row)
+        if kind == "kernel":
+            step["unknown_kernels"].append(row)
+
+    activity("kernel", 10, ["aten::zeros", "aten::zero_", "aten::fill_"])
+    for index in range(4):
+        activity("kernel", 90 + 100 * index, ["aten::add_"])
+    if rank >= 2:
+        for launch, name in ((940, "aten::cat"), (950, "aten::sum"), (960, "aten::div")):
+            activity("kernel", launch, [name])
+    pattern = [(500, False), (510, True), (520, False), (530, True), (810, True),
+               (820, False), (830, True), (840, True), (850, False), (860, True), (870, True)]
+    for launch, read in pattern:
+        activity("memcpy", launch, ["aten::item", "aten::_local_scalar_dense"] if read
+                 else ["aten::to", "aten::_to_copy", "aten::copy_"])
+    return step
+
+
+@pytest.mark.parametrize("rank", range(4))
+def test_exact_source_groups_qualify_without_kernel_names(modules, rank):
+    residuals, _ = modules
+    result = residuals.explain_native(native_step(rank), rank)
+    assert result["qualified"]
+    assert result["out_of_cmd_count"] == (16 if rank < 2 else 19)
+    assert result["unexplained_activity_count"] == 0
+    assert all(row["exact_counts"] for row in result["groups"])
+    assert sum(row["gpu_activity_ms"] for row in result["groups"]) > 0
+
+
+@pytest.mark.parametrize("mutation", ["missing", "extra", "wrong_source", "wrong_thread", "wrong_scope_thread", "wrong_position", "wrong_group", "nested_autograd", "nested_cmd", "no_provenance"])
+def test_missing_extra_and_wrongly_placed_work_fails(modules, mutation):
+    residuals, _ = modules
+    step = native_step(2)
+    selected = step["unknown_activities"][1]
+    if mutation == "missing":
+        step["unknown_activities"].remove(selected)
+    elif mutation == "extra":
+        added = copy.deepcopy(selected)
+        added["activity_id"] = 200
+        step["unknown_activities"].append(added)
+    elif mutation == "wrong_source":
+        selected["enclosing_nvtx"][0]["text"] = "aten::mul"
+    elif mutation == "wrong_thread":
+        selected["launch_tid"] = 101
+    elif mutation == "wrong_scope_thread":
+        selected["enclosing_nvtx"][0]["tid"] = 101
+    elif mutation == "wrong_position":
+        selected["launch_ns"] = 60
+        selected["enclosing_nvtx"][0].update(start=59, end=61)
+    elif mutation == "wrong_group":
+        selected["enclosing_nvtx"][0]["text"] = "aten::cat"
+    elif mutation in ("nested_autograd", "nested_cmd"):
+        added = dict(selected["enclosing_nvtx"][0])
+        added["text"] = "autograd::engine::evaluate_function: MulBackward0" if mutation == "nested_autograd" else "cmd_trace|op=backward_step"
+        selected["enclosing_nvtx"].append(added)
+    else:
+        selected.pop("enclosing_nvtx")
+    assert not residuals.explain_native(step, 2)["qualified"]
+
+
+def test_scalar_signature_or_order_is_not_a_count_only_allowance(modules):
+    residuals, _ = modules
+    step = native_step(0)
+    rows = [row for row in step["unknown_activities"] if row["activity"] == "memcpy"]
+    rows[0]["enclosing_nvtx"], rows[1]["enclosing_nvtx"] = rows[1]["enclosing_nvtx"], rows[0]["enclosing_nvtx"]
+    assert not residuals.explain_native(step, 0)["qualified"]
+
+
+def test_residual_gpu_time_never_enters_phases_or_total(modules):
+    _, native = modules
+    step = native_step(0)
+    before = copy.deepcopy(step["compute"])
+    summary = native.summarize_steps({"steps": [step], "orphan_correlations": []}, 5, 1, 1, residual_kind="native")
+    sample = summary["ranks"][0]["samples"][0]
+    assert sample["qualified"]
+    assert sample["compute"] == before
+    assert all(row["active_ms"] == 0 for row in sample["phases"].values())
+    assert sum(group["active_ms"] for group in sample["residual"]["groups"]) > 0
+
+
+def test_native_allowance_is_not_automatically_applied_to_fake(modules):
+    residuals, _ = modules
+    assert not residuals.explain_fake(native_step(0), 0)["qualified"]
+    empty = native_step(0)
+    empty["unknown_activities"] = []
+    assert residuals.explain_fake(empty, 0)["qualified"]
+
+
+def test_independently_bound_fake_policy_requires_exact_counts(modules, tmp_path):
+    residuals, _ = modules
+    source = tmp_path / "fake_source.py"
+    source.write_text("source identified by the fake capture investigation")
+    policy = {"capture_kind": "fake", "evidence": "separate fake launch-thread/source investigation",
+        "source_sha256": {str(source): hashlib.sha256(source.read_bytes()).hexdigest()},
+        "groups": [{"group": "fake_scalar_init", "source": "fake_source.py:1",
+            "counts_by_rank": {str(rank): {"kernel": 1} for rank in range(4)},
+            "selector": {"activity": "kernel", "required_ranges": ["aten::zeros", "aten::zero_", "aten::fill_"], "position": "before_forward"}}]}
+    step = native_step(0)
+    step["unknown_activities"] = step["unknown_activities"][:1]
+    assert residuals.explain_fake(step, 0, policy)["qualified"]
+    step["unknown_activities"] = []
+    assert not residuals.explain_fake(step, 0, policy)["qualified"]
+    source.write_text("changed source")
+    with pytest.raises(ValueError, match="source changed"):
+        residuals.explain_fake(step, 0, policy)
+
+
+def test_orphan_still_disqualifies_explained_residuals(modules):
+    _, native = modules
+    summary = native.summarize_steps({"steps": [native_step(0)], "orphan_correlations": [123]}, 5, 1, 1, residual_kind="native")
+    assert not summary["ranks"][0]["samples"][0]["qualified"]
+
+
+def test_sqlite_provenance_is_on_launch_thread_and_not_gpu_execution_window(modules):
+    _, native = modules
+    with sqlite3.connect(":memory:") as connection:
+        connection.execute("CREATE TABLE NVTX_EVENTS(start,end,globalTid,text)")
+        connection.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME(start,globalTid,correlationId)")
+        connection.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL(start,end,streamId,globalPid,correlationId)")
+        thread = 16777216
+        connection.executemany("INSERT INTO NVTX_EVENTS VALUES (?,?,?,?)", [
+            (0, 100, thread, "dense_native_sample|rank=0|sample=5"),
+            (10, 20, thread, "aten::add_, op_id = 3"), (10, 20, thread + 1, "aten::mul")])
+        connection.execute("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (15,?,1)", (thread,))
+        connection.execute("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (200,210,7,?,1)", (thread,))
+        step = native.analyze(connection, "dense_native_sample")["steps"][0]
+    activity = step["unknown_activities"][0]
+    assert activity["start_ns"] > step["end_ns"]
+    assert {scope["text"] for scope in activity["enclosing_nvtx"]} == {"dense_native_sample|rank=0|sample=5", "aten::add_, op_id = 3"}
