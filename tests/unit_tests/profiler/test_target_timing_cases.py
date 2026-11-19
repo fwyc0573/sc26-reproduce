@@ -93,6 +93,7 @@ def test_dense_registry_preserves_default_protocol_and_command_order(modules):
     specification = modules.cases.get_case("dense")
     assert (specification.world, specification.tp, specification.pp, specification.ep,
             specification.global_batch, specification.microbatches) == (4, 1, 2, 1, 8, 4)
+    assert specification.deterministic_backward is False
     assert modules.timing.MARKER == specification.marker == "20261119formal2"
     rows = [row for rank in range(4) for row in modules.timing.rank_commands(modules.timing.CLOUD / "dense", rank)]
     assert len(rows) == 48
@@ -108,7 +109,7 @@ def test_registry_matrix_preparation_with_qualified_fixtures(modules, monkeypatc
     modules.timing.validate_matrix(plan)
     assert len(plan["commands"]) == 96 and len(plan["formal_simulator_inputs"]) == 24
     assert plan["resources"]["gpu"] == 1 and plan["resources"]["aggregate_gpu_limit"] == 8
-    assert plan["prerequisite_evidence"]["timing_deterministic_backward"] is False
+    assert plan["prerequisite_evidence"]["timing_deterministic_backward"] is True
     assert plan["prerequisite_evidence"]["audit_deterministic_backward"] is True
 
 
@@ -171,7 +172,8 @@ def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monk
     assert [row["repetition"] for row in commands] == [0, 1, 2] * 2
     for row in commands:
         argv = row["command"]
-        assert "--audit-work" not in argv and "--deterministic-backward" not in argv
+        assert "--audit-work" not in argv and "--deterministic-backward" in argv
+        assert Path(argv[argv.index("--nproc-per-node") + 2]).name == "capture_target_native_timing.py"
         assert argv[argv.index("--nproc-per-node") + 1] == "8"
         assert argv[argv.index("--timing-mode") + 2:] == modules.cases.training_arguments(case, business)
     assert bool(result["gpu_admission"]["blockers"]) is bool(committed)
@@ -418,10 +420,10 @@ def test_qwen_capture_validation_requires_every_step_and_exact_route_replay(modu
                if candidate["mode"] == mode)
     expected = row["expected"]
     business = {"case": case, "rank": rank, "passed": True, "execution_completed": True,
-        "timing_mode": mode, "timing_deterministic_backward": False, "warmup_steps": 5,
+        "timing_mode": mode, "timing_deterministic_backward": True, "warmup_steps": 5,
         "recorded_steps": 15, "pipeline_receives": 120,
         "routing_steps": [{"ordinal": ordinal} for ordinal in range(5, 15)],
-        "parallel_replay": [{"step": ordinal, "deterministic_graph_scope": None,
+        "parallel_replay": [{"step": ordinal, "deterministic_graph_scope": "train_step",
             "checks": [{"local_input_exact": True, "input_only_output_exact": True}]} for ordinal in range(15)],
         "reductions": [{"ordinal": ordinal, "collectives": [{"local_input_exact": True, "output_exact": True}]} for ordinal in range(15)],
         "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": 8,
@@ -433,6 +435,13 @@ def test_qwen_capture_validation_requires_every_step_and_exact_route_replay(modu
              for index in range(count * 10)]
     result = modules.timing.validate_capture(business, row, lines)
     assert result["coarse_records"] == expected["coarse_records"] and result["raw_records"] == expected["raw_records"]
+    mismatched_mode = dict(business, timing_deterministic_backward=False)
+    with pytest.raises(ValueError, match="algorithm context mismatch"):
+        modules.timing.validate_capture(mismatched_mode, row, lines)
+    mismatched_scope = dict(business, parallel_replay=[
+        {**item, "deterministic_graph_scope": None} for item in business["parallel_replay"]])
+    with pytest.raises(ValueError, match="Qwen parallel replay"):
+        modules.timing.validate_capture(mismatched_scope, row, lines)
     business["parallel_replay"][14]["checks"][0]["input_only_output_exact"] = False
     with pytest.raises(ValueError, match="Qwen parallel replay"):
         modules.timing.validate_capture(business, row, lines)
@@ -458,7 +467,9 @@ def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(module
         calls.append(kwargs["env"]["TMPDIR"])
         for rank in range(8):
             (directory / f"rank{rank}.json").write_text(json.dumps({"rank": rank, "execution_completed": True,
-                "timing_mode": mode, "arguments": arguments, "samples": [{"ordinal": ordinal,
+                "timing_mode": mode, "arguments": arguments,
+                "timing_deterministic_backward": True, "deterministic_graph_scope": "train_step",
+                "samples": [{"ordinal": ordinal,
                     "measured": ordinal >= 5, "forward_count": 8, "backward_count": 8, "optimizer_count": 1,
                     "commands": [], "wall_ms": rank + ordinal, "optimizer": {"update_successful": True, "grad_norm_finite": True}}
                     for ordinal in range(15)]}))
@@ -471,6 +482,27 @@ def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(module
     assert report["execution_completed"] and report["total_rank_steps"] == 720 and report["measured_rank_steps"] == 480
     assert len(calls) == len(set(calls)) == 6
     assert all(row["distributed_step_ms"] == list(range(12, 22)) and len(row["rank_report_sha256"]) == 8 for row in report["commands"])
+
+    bad_cloud = tmp_path / "bad_cloud"
+    bad_cloud.mkdir()
+    monkeypatch.setenv("TMPDIR", str(tmp_path / "bad_temporary"))
+    bad_commands = modules.native.native_commands(case, business, bad_cloud)
+    bad_plan = {"case": case, "commands": bad_commands, "cloud_directory": str(bad_cloud),
+        "configuration_matching": {"training_arguments": arguments}}
+    def run_nondet(command, **kwargs):
+        mode = command[command.index("--timing-mode") + 1]
+        directory = Path(command[command.index("--output-directory") + 1])
+        directory.mkdir()
+        for rank in range(8):
+            (directory / f"rank{rank}.json").write_text(json.dumps({"rank": rank, "execution_completed": True,
+                "timing_mode": mode, "arguments": arguments,
+                "timing_deterministic_backward": False, "deterministic_graph_scope": None,
+                "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": 8,
+                    "backward_count": 8, "optimizer_count": 1, "commands": [], "wall_ms": 1.0}
+                    for ordinal in range(15)]}))
+        return SimpleNamespace(returncode=0)
+    with pytest.raises(ValueError, match="Native algorithm/mode/time differs from plan"):
+        modules.worker.run_windows(bad_plan, {"commands": []}, lambda: None, run_nondet)
 
 
 @pytest.mark.parametrize("case", QWEN)
@@ -527,3 +559,82 @@ def test_qwen_simulator_command_uses_registry_and_exact_profile_admission(module
     monkeypatch.setattr(modules.analysis.subprocess, "run", runner)
     result = modules.analysis.simulate_sample("event_on", 1, 5, traces, 1, tmp_path, case=case)
     assert result["predicted_ms"] == 1 and result["repetition"] == 1 and result["ordinal"] == 5
+
+
+def test_native_timing_wrapper_enforces_deterministic_backward_and_rejects_audit(modules, monkeypatch, tmp_path):
+    import types
+    import torch
+
+    wrapper = importlib.import_module("capture_target_native_timing")
+    output_dir = tmp_path / "native_out"
+    output_dir.mkdir()
+    target_dir = tmp_path / "target"
+    target_dir.mkdir()
+
+    fake_schedules = types.ModuleType("megatron.core.pipeline_parallel.schedules")
+    fake_training = types.ModuleType("megatron.training.training")
+    observed_backward_modes = []
+    observed_outside_modes = []
+
+    def backward_step():
+        observed_backward_modes.append(torch.are_deterministic_algorithms_enabled())
+
+    def train_step():
+        fake_schedules.backward_step()
+        fake_schedules.backward_step()
+
+    fake_schedules.backward_step = backward_step
+    fake_training.train_step = train_step
+
+    fake_capture = types.ModuleType("capture_target_native")
+    fake_capture.__file__ = str(tmp_path / "capture_target_native.py")
+
+    def fake_capture_main():
+        assert "--audit-work" not in sys.argv
+        assert "--deterministic-backward" not in sys.argv
+        for _ in range(2):
+            observed_outside_modes.append(torch.are_deterministic_algorithms_enabled())
+            fake_training.train_step()
+        observed_outside_modes.append(torch.are_deterministic_algorithms_enabled())
+        (output_dir / "rank0.json").write_text(json.dumps({"rank": 0, "execution_completed": True}))
+        return 0
+
+    fake_capture.main = fake_capture_main
+
+    for name, mod in (
+        ("megatron", types.ModuleType("megatron")),
+        ("megatron.core", types.ModuleType("megatron.core")),
+        ("megatron.core.pipeline_parallel", types.ModuleType("megatron.core.pipeline_parallel")),
+        ("megatron.core.pipeline_parallel.schedules", fake_schedules),
+        ("megatron.training", types.ModuleType("megatron.training")),
+        ("megatron.training.training", fake_training),
+        ("capture_target_native", fake_capture),
+    ):
+        monkeypatch.setitem(sys.modules, name, mod)
+    monkeypatch.setenv("RANK", "0")
+    previous = torch.are_deterministic_algorithms_enabled()
+    try:
+        torch.use_deterministic_algorithms(False)
+        code = wrapper.run_capture([
+            "--target-source", str(target_dir),
+            "--output-directory", str(output_dir),
+            "--deterministic-backward",
+            "--timing-mode", "off",
+        ])
+    finally:
+        torch.use_deterministic_algorithms(previous)
+    assert code == 0
+    assert observed_backward_modes == [True, True, True, True]
+    assert observed_outside_modes == [False, False, False]
+    saved = json.loads((output_dir / "rank0.json").read_text())
+    assert saved["timing_deterministic_backward"] is True
+    assert saved["deterministic_graph_scope"] == "train_step"
+    assert saved["backward_deterministic_steps"] == 2
+    assert (output_dir / "rank0.json").stat().st_mode & 0o777 == 0o644
+    with pytest.raises(SystemExit) as failure:
+        wrapper.run_capture([
+            "--target-source", str(target_dir),
+            "--output-directory", str(output_dir),
+            "--audit-work",
+        ])
+    assert failure.value.code == 2

@@ -32,6 +32,7 @@ class TimingCase:
     marker: str
     phases: dict
     residual_policies: dict
+    deterministic_backward: bool = False
 
     @property
     def prefix(self):
@@ -63,10 +64,10 @@ CASES = {
         DENSE_PHASES, {"native": "dense", "fake": None}),
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261118d",
-        "20261119qwenformal", DENSE_PHASES, {"native": None, "fake": None}),
+        "20261120qwenformal2", DENSE_PHASES, {"native": None, "fake": None}, True),
     "tensor_parallel": TimingCase("tensor_parallel", "qwen", 8, 2, 2, 2, 8, 16,
         "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261118v",
-        "20261119qwenformal", DENSE_PHASES, {"native": None, "fake": None}),
+        "20261120qwenformal2", DENSE_PHASES, {"native": None, "fake": None}, True),
 }
 
 

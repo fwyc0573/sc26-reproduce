@@ -124,17 +124,42 @@ def native_steps(inputs, business_path, verified_path, case="dense"):
 
 def observed_profile(inputs, profile, database, destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if database is not None and inputs.resolve(database).is_file():
-        database = inputs.bind(database)
-    else:
-        profile = inputs.bind(profile)
-        database = destination
-        command = ["nsys", "export", "--type=sqlite", "--output=" + str(database), str(profile)]
-        with destination.with_suffix(".export.log").open("x") as output:
-            subprocess.run(command, check=True, stdout=output, stderr=subprocess.STDOUT)
-    with sqlite3.connect("file:" + str(Path(database).resolve()) + "?mode=ro", uri=True) as connection:
-        result = analyze(connection, "dense_native_sample")
-    write_json(destination.with_suffix(".launches.json"), result)
+    scratch_sqlite = None
+    try:
+        if database is not None and inputs.resolve(database).is_file():
+            database = inputs.bind(database)
+        else:
+            profile = inputs.bind(profile)
+            scratch_dir = Path(os.environ.get("TMPDIR", "/tmp")) / "nsys_sqlite"
+            scratch_dir.mkdir(parents=True, exist_ok=True)
+            scratch_sqlite = scratch_dir / f"{os.getpid()}_{destination.parent.name}_{destination.name}"
+            database = scratch_sqlite
+            command = ["nsys", "export", "--type=sqlite", "--force-overwrite=true", "--output=" + str(database), str(profile)]
+            with destination.with_suffix(".export.log").open("x") as output:
+                subprocess.run(command, check=True, stdout=output, stderr=subprocess.STDOUT)
+        with sqlite3.connect("file:" + str(Path(database).resolve()) + "?mode=ro", uri=True) as connection:
+            result = analyze(connection, "dense_native_sample")
+    finally:
+        if scratch_sqlite is not None:
+            scratch_sqlite.unlink(missing_ok=True)
+    compact = {
+        "qualified": result["qualified"],
+        "activity_tables": result["activity_tables"],
+        "orphan_correlations": result["orphan_correlations"],
+        "steps": [
+            {
+                key: value for key, value in step.items()
+                if key not in ("activities", "kernels", "replay_activities", "phase_ranges")
+            } | {
+                "activity_count": len(step["activities"]),
+                "kernel_count": len(step["kernels"]),
+                "replay_activity_count": len(step["replay_activities"]),
+                "phase_range_count": len(step["phase_ranges"]),
+            }
+            for step in result["steps"]
+        ],
+    }
+    write_json(destination.with_suffix(".launches.json"), compact)
     return result
 
 

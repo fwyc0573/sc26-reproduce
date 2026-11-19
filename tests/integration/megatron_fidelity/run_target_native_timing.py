@@ -31,7 +31,10 @@ def run_windows(plan, report, save, runner=subprocess.run):
         paths = [Path(row["directory"]) / f"rank{rank}.json" for rank in range(case.world)]
         ranks = [json.loads(path.read_text()) for path in paths]
         arguments = plan["configuration_matching"]["training_arguments"]
+        expected_scope = "train_step" if case.deterministic_backward else None
         timing.require(all(rank["timing_mode"] == row["mode"] and rank["arguments"] == arguments
+            and rank.get("timing_deterministic_backward", False) is case.deterministic_backward
+            and rank.get("deterministic_graph_scope") == expected_scope
             and all(not sample["commands"] and math.isfinite(sample["wall_ms"]) and sample["wall_ms"] >= 0
                     for sample in rank["samples"]) for rank in ranks), "Native algorithm/mode/time differs from plan")
         row["results"] = summarize_ranks(ranks, 5, 10, case.world, case.microbatches)
@@ -66,7 +69,7 @@ def main():
     cloud.mkdir(parents=True, exist_ok=False)
     report = {"execution_completed": False, "case": case.name, "cases": [case.name], "commands": [],
         "python": sys.version, "warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
-        "worker_node": node, "worker_h800": gpu, "timing_deterministic_backward": False,
+        "worker_node": node, "worker_h800": gpu, "timing_deterministic_backward": case.deterministic_backward,
         "routing_observability": plan["routing_observability"]}
 
     def save():

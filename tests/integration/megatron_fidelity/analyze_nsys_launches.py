@@ -56,7 +56,7 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         if text is None:
             continue
         row = {"start": start, "end": end, "tid": tid, "text": text}
-        provenance_ranges[tid].append(row)
+        provenance_ranges[tid].append((start, end, text))
         if text.startswith(step_prefix + "|"):
             steps.append(row)
         if re.fullmatch(r"\d+_(?:wm|sd)_mixed_forward_step_-?\d+", text):
@@ -157,22 +157,22 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         raise ValueError("No complete step NVTX ranges for " + step_prefix)
     provenance_index = {}
     for tid, thread_ranges in provenance_ranges.items():
-        ordered = sorted(thread_ranges, key=lambda row: row["start"])
+        ordered = sorted(thread_ranges, key=lambda entry: entry[0])
         maximum_end = 0
         ends = []
-        for row in ordered:
-            maximum_end = max(maximum_end, row["end"])
+        for _, end, _ in ordered:
+            maximum_end = max(maximum_end, end)
             ends.append(maximum_end)
-        provenance_index[tid] = ([row["start"] for row in ordered], ends, ordered)
+        provenance_index[tid] = ([entry[0] for entry in ordered], ends, ordered)
 
     def launch_provenance(tid, launch):
         starts, ends, ordered = provenance_index.get(tid, ([], [], []))
         index = bisect_right(starts, launch) - 1
         enclosing = []
         while index >= 0 and ends[index] > launch:
-            row = ordered[index]
-            if launch < row["end"]:
-                enclosing.append(row)
+            start, end, text = ordered[index]
+            if launch < end:
+                enclosing.append({"start": start, "end": end, "tid": tid, "text": text})
             index -= 1
         return sorted(enclosing, key=lambda row: row["end"] - row["start"])
     pids = {breakdown.derive_global_pid(step["tid"]) for step in steps}
@@ -204,6 +204,22 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
     if len(ids) != len(set(ids)):
         raise ValueError("Ambiguous CUDA launch correlation within a process")
     orphans = [row[6] for row in rows if row[7] is None]
+    rows_by_pid = defaultdict(list)
+    for order, item in enumerate(rows):
+        if item[7] is not None:
+            rows_by_pid[item[5]].append((item[7], order, item))
+    launch_index = {}
+    for pid, items in rows_by_pid.items():
+        items.sort(key=lambda entry: entry[0])
+        launch_index[pid] = ([entry[0] for entry in items], items)
+    phase_ranges_by_pid = defaultdict(list)
+    for order, row in enumerate(ranges):
+        if "phase" in row["fields"]:
+            phase_ranges_by_pid[breakdown.derive_global_pid(row["tid"])].append((row["start"], order, row))
+    phase_range_index = {}
+    for pid, items in phase_ranges_by_pid.items():
+        items.sort(key=lambda entry: entry[0])
+        phase_range_index[pid] = ([entry[0] for entry in items], items)
     results = []
     for step in steps:
         activities = []
@@ -212,11 +228,13 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
         communication = []
         unknown = []
         replay = []
-        for activity, activity_id, start, end, stream, pid, correlation, launch, tid in rows:
-            if launch is None or pid != breakdown.derive_global_pid(step["tid"]):
-                continue
-            if not step["start"] <= launch < step["end"]:
-                continue
+        step_pid = breakdown.derive_global_pid(step["tid"])
+        launch_starts, launch_items = launch_index.get(step_pid, ([], []))
+        matched_rows = sorted(
+            launch_items[bisect_left(launch_starts, step["start"]):bisect_left(launch_starts, step["end"])],
+            key=lambda entry: entry[1],
+        )
+        for _, _, (activity, activity_id, start, end, stream, pid, correlation, launch, tid) in matched_rows:
             enclosing = enclosing_ranges(tid, launch)
             parents = [r for r in enclosing if "phase" not in r["fields"]]
             parent = min(parents, key=lambda r: r["end"] - r["start"]) if parents else None
@@ -250,12 +268,18 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace"):
             else:
                 record["enclosing_nvtx"] = launch_provenance(tid, launch)
                 unknown.append(record)
+        phase_starts, phase_items = phase_range_index.get(step_pid, ([], []))
+        step_phase_ranges = [
+            entry[2]
+            for entry in sorted(
+                phase_items[bisect_left(phase_starts, step["start"]):bisect_left(phase_starts, step["end"])],
+                key=lambda entry: entry[1],
+            )
+        ]
         results.append({
             "label": step["text"], "host_ms": (step["end"] - step["start"]) / 1e6,
             "start_ns": step["start"], "end_ns": step["end"], "global_tid": step["tid"],
-            "phase_ranges": [row for row in ranges if "phase" in row["fields"]
-                and step["start"] <= row["start"] < step["end"]
-                and breakdown.derive_global_pid(row["tid"]) == breakdown.derive_global_pid(step["tid"])],
+            "phase_ranges": step_phase_ranges,
             "compute": summarize(compute), "communication": summarize(communication),
             "replay_io": summarize(replay), "replay_activities": replay,
             "phases": {op: summarize(intervals) for op, intervals in phase_intervals.items()},

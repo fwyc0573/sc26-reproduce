@@ -346,3 +346,114 @@ def test_empty_fake_coalesced_dp_scope_preserves_active_trace_subop_conversion()
     assert fields["duration"] == 2.0
     assert fields["finalize_base_duration_ms"] == 2.0
     assert len(fields["sub_operations"]) == 2
+
+
+def test_multi_pid_multi_step_analyze_preserves_exact_order_and_provenance():
+    with sqlite3.connect(":memory:") as conn:
+        conn.execute("CREATE TABLE NVTX_EVENTS (start, end, globalTid, text)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start, globalTid, correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start, end, streamId, globalPid, correlationId)")
+        conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_MEMCPY (start, end, streamId, globalPid, correlationId)")
+        pid0, pid1 = 1 << 24, 2 << 24
+        tid0, tid1 = pid0 + 1, pid1 + 1
+        cmd0 = "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=c0"
+        cmd1 = "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=0|iter=0|cmd_uid=c1"
+        conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?)", [
+            (0, 1000, tid0, "multi_probe|rank=0|sample=0"),
+            (1000, 2000, tid0, "multi_probe|rank=0|sample=1"),
+            (100, 300, tid0, cmd0),
+            (110, 290, tid0, cmd0 + "|phase=compute"),
+            (350, 450, tid0, "scaling_replay_io|rank=0"),
+            (1100, 1300, tid0, "aten::add_"),
+            (1120, 1280, tid0, "aten::scalar"),
+            (0, 2000, tid1, "multi_probe|rank=1|sample=0"),
+            (200, 400, tid1, cmd1),
+            (210, 390, tid1, cmd1 + "|phase=compute"),
+        ])
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?)", [
+            (150, tid0, 11),
+            (380, tid0, 12),
+            (1150, tid0, 13),
+            (250, tid1, 21),
+        ])
+        conn.executemany("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?)", [
+            (200_000, 500_000, 7, pid0, 11),
+            (1_200_000, 1_400_000, 7, pid0, 13),
+            (300_000, 700_000, 8, pid1, 21),
+        ])
+        conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_MEMCPY VALUES (?, ?, ?, ?, ?)", (400_000, 500_000, 7, pid0, 12))
+        report = oracle.analyze(conn, "multi_probe")
+    assert [row["label"] for row in report["steps"]] == [
+        "multi_probe|rank=0|sample=0",
+        "multi_probe|rank=1|sample=0",
+        "multi_probe|rank=0|sample=1",
+    ]
+    s0, s2, s1 = report["steps"]
+    assert [row["correlation_id"] for row in s0["activities"]] == [11, 12]
+    assert s0["compute"]["active_ms"] == 0.3
+    assert s0["replay_io"]["active_ms"] == 0.1
+    assert [row["fields"]["op"] for row in s0["phase_ranges"] if "op" in row["fields"]] == ["forward_step"]
+    assert len(s1["unknown_activities"]) == 1
+    assert [row["text"] for row in s1["unknown_activities"][0]["enclosing_nvtx"]] == [
+        "aten::scalar", "aten::add_", "multi_probe|rank=0|sample=1",
+    ]
+    assert [row["correlation_id"] for row in s2["activities"]] == [21]
+    assert s2["compute"]["active_ms"] == 0.4
+
+
+def test_observed_profile_exports_to_tmpdir_cleans_sqlite_and_writes_compact_launches(monkeypatch, tmp_path):
+    q6_spec = importlib.util.spec_from_file_location(
+        "analyze_target_dense_q6_for_profile_test",
+        root / "tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+    )
+    q6_mod = importlib.util.module_from_spec(q6_spec)
+    fidelity_dir = str(root / "tests/integration/megatron_fidelity")
+    monkeypatch.syspath_prepend(fidelity_dir)
+    q6_spec.loader.exec_module(q6_mod)
+
+    scratch = tmp_path / "worker_tmp"
+    scratch.mkdir()
+    monkeypatch.setenv("TMPDIR", str(scratch))
+    inputs_root = tmp_path / "cloud"
+    inputs_root.mkdir()
+    rep = inputs_root / "sample.nsys-rep"
+    rep.write_bytes(b"nsys")
+    inputs = q6_mod.Inputs(inputs_root)
+    destination = tmp_path / "exports" / "rep0.sqlite"
+    export_commands = []
+
+    def fake_run(command, check, stdout, stderr):
+        export_commands.append(command)
+        output_arg = next(item.split("=", 1)[1] for item in command if item.startswith("--output="))
+        output_path = Path(output_arg)
+        assert output_path.is_relative_to(scratch / "nsys_sqlite")
+        with sqlite3.connect(output_path) as conn:
+            conn.execute("CREATE TABLE NVTX_EVENTS (start, end, globalTid, text)")
+            conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start, globalTid, correlationId)")
+            conn.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start, end, streamId, globalPid, correlationId)")
+            pid = 1 << 24
+            tid = pid + 1
+            conn.executemany("INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?)", [
+                (0, 500, tid, "dense_native_sample|rank=0|sample=5"),
+                (100, 400, tid, "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=f1"),
+                (110, 390, tid, "cmd_trace|rank=0|op=forward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=f1|phase=compute"),
+            ])
+            conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?)", (150, tid, 1))
+            conn.execute("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?)", (200_000, 1_200_000, 7, pid, 1))
+        stdout.write("exported\n")
+
+    monkeypatch.setattr(q6_mod.subprocess, "run", fake_run)
+    result = q6_mod.observed_profile(inputs, rep, None, destination)
+    assert len(export_commands) == 1
+    assert "--force-overwrite=true" in export_commands[0]
+    assert not destination.exists()
+    assert list((scratch / "nsys_sqlite").iterdir()) == []
+    assert result["steps"][0]["activities"]
+    launches = json.loads(destination.with_suffix(".launches.json").read_text())
+    assert launches["qualified"] is True
+    step_summary = launches["steps"][0]
+    assert step_summary["activity_count"] == 1
+    assert step_summary["kernel_count"] == 1
+    assert step_summary["phase_range_count"] == 1
+    for omitted in ("activities", "kernels", "replay_activities", "phase_ranges"):
+        assert omitted not in step_summary

@@ -204,6 +204,8 @@ def prerequisites(paths, case="dense", task=None):
         configuration = json.loads(Path(business["configuration_report"]).read_text())
         accepted = next(row["arguments"] for row in configuration["cases"] if row["case"] == case.name)
         require(arguments == accepted, "Native timing and fake replay training arguments differ")
+        require(business["deterministic_backward"] is case.deterministic_backward,
+                "Native operand deterministic_backward differs from case registry")
         ready = json.loads(files["readiness"].read_text())
         require(ready["passed"] and ready["execution_completed"] and ready["dense_replay"]["passed"]
                 and ready["parallel_replay"]["timed_parallel_replay_boundaries_exact"] == 40
@@ -211,7 +213,7 @@ def prerequisites(paths, case="dense", task=None):
         capture_hashes = {str(ROOT / "megatron/profiler" / Path(path).name): digest
             for path, digest in ready["source_sha256"].items() if "/megatron/profiler/" in path}
         require(capture_hashes and all(verify_hashes(capture_hashes).values()), "CPU-qualified frozen capture changed")
-        return {"operands_qualified_and_released": True, "timing_deterministic_backward": False,
+        return {"operands_qualified_and_released": True, "timing_deterministic_backward": case.deterministic_backward,
                 "audit_deterministic_backward": business["deterministic_backward"], "training_arguments": arguments,
                 "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"}
     prior = json.loads((ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
@@ -364,12 +366,13 @@ def validate_capture(verdict, row, trace_lines):
             "Fake mode/window/receive count mismatch")
     require("comparison" not in verdict and "recorded_state_steps" not in verdict, "Unexpected audit instrumentation in timing mode")
     if case.family != "dense":
-        require(verdict["case"] == case.name and verdict["timing_deterministic_backward"] is False,
+        expected_scope = "train_step" if case.deterministic_backward else None
+        require(verdict["case"] == case.name and verdict["timing_deterministic_backward"] is case.deterministic_backward,
                 "Qwen case/algorithm context mismatch")
         parallel = verdict["parallel_replay"]
         require(len(parallel) == 15 and [item["step"] for item in parallel] == list(range(15))
                 and all(item["checks"] and all(check["local_input_exact"] and check["input_only_output_exact"] for check in item["checks"])
-                        and item["deterministic_graph_scope"] is None for item in parallel), "Incomplete/non-exact Qwen parallel replay")
+                        and item["deterministic_graph_scope"] == expected_scope for item in parallel), "Incomplete/non-exact Qwen parallel replay")
         require([item["ordinal"] for item in verdict["routing_steps"]] == list(range(5, 15)), "Missing measured routing provenance")
     reductions = verdict["reductions"]
     require(len(reductions) == 15 and [item["ordinal"] for item in reductions] == list(range(15)), "Incomplete strict reduction window")

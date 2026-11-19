@@ -251,7 +251,7 @@ def main():
             # reach capture; restore the initial state before the captured step.
             with load_local_mock_batches(entry), \
                     replay_target_parallel_inputs(case_directory / "parallel", ready,
-                        False, replay_range) as parallel, \
+                        business["deterministic_backward"], replay_range) as parallel, \
                     capture.installed(entry), \
                     replay_dense_steps(case_directory, reference, replay_range, qualified) as reductions, \
                     replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference, replay_range) as pipeline:
@@ -263,7 +263,7 @@ def main():
                     raise ValueError("Fake Qwen timing work counts or iteration differ from native")
             report.update(pipeline_receives=len(pipeline), parallel_replay=parallel,
                           reductions=reductions, recorded_steps=len(capture.samples),
-                          timing_deterministic_backward=False, training_arguments=arguments,
+                          timing_deterministic_backward=business["deterministic_backward"], training_arguments=arguments,
                           routing_steps=[{"ordinal": ordinal, "native_rank_audit": str(audit_path),
                               "native_moe_snapshot": reference["steps"][ordinal]["native_moe_snapshot"],
                               "parallel_checks": parallel[ordinal]["checks"]}

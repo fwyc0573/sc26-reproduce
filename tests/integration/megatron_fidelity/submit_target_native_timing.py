@@ -29,7 +29,9 @@ def native_commands(case, business, cloud):
             tag = f"repetition{repetition}_{mode}"
             directory = Path(cloud) / (tag + "_samples")
             command = [timing.PYTHON, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", str(case.world),
-                str(Path(__file__).with_name("capture_target_native.py")), "--target-source", str(timing.TARGET),
+                str(Path(__file__).with_name("capture_target_native_timing.py")),
+                *(["--deterministic-backward"] if case.deterministic_backward else []),
+                "--target-source", str(timing.TARGET),
                 "--output-directory", str(directory), "--warmup-steps", "5", "--timing-mode", mode, *arguments]
             profile = Path(cloud) / (tag + ".nsys-rep") if mode == "nvtx" else None
             if profile:
@@ -51,7 +53,11 @@ def prepare_plan(case, marker, task=None):
     business = json.loads(case.evidence(task)["native_business"].read_text())
     prior = json.loads(case.evidence(task)["native_submission"].read_text())
     cloud = timing.CLOUD / f"{case.prefix}_native_timing_{marker}"
-    paths.extend(timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_target_native_timing.py")]))
+    paths.extend(timing.task_module_sources([
+        Path(__file__),
+        Path(__file__).with_name("run_target_native_timing.py"),
+        Path(__file__).with_name("capture_target_native_timing.py"),
+    ]))
     paths = sorted(set(paths))
     timing.verify_readable(paths)
     plan = {"case": case.name, "marker": marker, "image": IMAGE, "gpu": case.world,

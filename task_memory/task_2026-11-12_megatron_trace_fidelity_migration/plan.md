@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Dense formal Q6 PASS (`20261120formalq6_v2`, `48/48` compute `<=1.50%`, `3/3` steps `4.80%–9.36%`); Qwen Wave 1/2 baseline controls PASS (`20261120qwennative`); fixed `20261119qwenformal` `deterministic_backward=True` mismatch and JuiceFS SQLite export bottleneck (`457 passed`, `20` dry-runs OK). |
 | 2026-11-20 | Consolidated `trace-fidelity-qwen-formal` (`eb2470e`); fixed `dp_allreduce` coalesced collective launch attribution (`c10d::*coalesced_`/`nccl:*` -> `comm`); created Dense 9-group fake residual policy and both Qwen formal matrices; verified 453 pytest checks and 6 StepMind dry-runs. |
 | 2026-11-19 | Dense get_batch recapture and four-rank admission pass; sample 11 outlier diagnosed as Nsight perturbation (formal inputs from `on` mode); TP2 broadcast measurement running. |
 | 2026-11-19 | get_batch capture and steady P2P partner fix pass company CPU admission zzdg (41 regressions, PP2/PP8 all-rank replay complete); next P3 loss-scale provenance, then Dense CUDA get_batch recapture. |
@@ -116,7 +117,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-20 00:50 HKT
+## Current Integration — 2026-11-20 03:15 HKT
+
+- **Dense GPT-6.7B formal Q6 COMPLETE & PASSED (`57eee4e`):** `20261120nativeq6` (`exp-1120-005104-442357`, `120/120` qualified) and `20261120formalq6_v2` (`exp-1120-010353-430436`, `360/360` qualified) pass every Q6 criterion (`48/48` compute cells `<= 5%`, worst `1.499494%`; `3/3` `event_on` step repetitions `<= 10%`: `5.725665%`, `9.363542%`, `4.797494%`), published in [test_report_2026-11-19_target_dense_formal_q6.md](test_report_2026-11-19_target_dense_formal_q6.md).
+- **Qwen3 MoE baseline controls & RCA resolved:** Wave 1 (`expert_replicas` `20261120qwennative`, `exp-1120-010436-136139`) and Wave 2 (`tensor_parallel` `20261120qwennative`, `exp-1120-014202-578917`) both `Succeeded` (`6/6` windows `rc=0`) as `deterministic_backward=False` controls. Wave 3 `20261119qwenformal` ranks 0 & 1 (`exp-1120-023127-187868`, `exp-1120-023228-330727`) exposed a `deterministic=False` MoE routing drift against `20261117x` (`deterministic=True`) operands (`qwen_parallel_replay.py:104`, released), and superseded CPU jobs `20261120qwennativeq6_{expert,tp}` were stopped and released after exposing JuiceFS SQLite export & Python linear-scan bottlenecks.
+- **Matched `deterministic_backward=True` Qwen timing & fast attribution ready (`0` active GPUs):** added [capture_target_native_timing.py](../../tests/integration/megatron_fidelity/capture_target_native_timing.py), enabled matched `deterministic_backward=True` (`train_step` scope) on both Qwen native (`20261120qwennativedet`) and fake (`20261120qwenformal2`) cases, and moved Nsight SQLite exports to worker-local `$TMPDIR/nsys_sqlite` with `bisect_left` launch/phase indexing. All 23 test files (`457 passed in 7.43s`) and all `20` StepMind `--dry-run` checks pass (`0` blockers). Next: execute Qwen matched Waves 1B–4B and 0-GPU Q6 attribution.
+
+## Previous Integration — 2026-11-20 00:50 HKT
 
 - Dense formal matrix `20261119formal2` finished `48/48 PASS` across all four ranks (`exp-1119-202327-672382`, `exp-1119-202457-299938`, `exp-1119-202537-232480`, `exp-1119-202617-531871`), all `Succeeded`, owner/container `0/[0]`, `0` restarts, and all `1,678` frozen hashes released. Currently `0` live task GPUs are active.
 - Initial Dense Q6 run `20261119formalq6` (`exp-1120-000001-326951`, 0-GPU CPU) completed: formal `event_on` step simulation PASSES all 3 repetitions (`5.725665%`, `9.363542%`, `4.797494%` vs `<= 10%` against native trace-off `ac`), `forward` (`0.05%–1.50%`) and `optimizer` (`0.0005%–0.34%`) match within `5%`, all `240/240` fake measured rank-samples share one deterministic 9-group out-of-CMD provenance sequence, and the `43.4%–47.7%` backward discrepancy was traced to `_ParamAndGradBucketGroup.start_grad_sync` flushing coalesced DP collectives inside `_coalescing_manager.__exit__()` (`c10d::allreduce_coalesced_` / `nccl:allreduce_coalesced`) outside `CMD.phase_range("comm")`.
