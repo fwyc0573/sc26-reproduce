@@ -1,0 +1,122 @@
+"""Run one formal Dense rank's twelve fresh processes and retain strict verdicts."""
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import target_dense_timing_matrix as timing
+
+
+def run_commands(rows, report, save, runner=subprocess.run):
+    for ordinal, row in enumerate(rows):
+        result = report["commands"][ordinal]
+        directory = Path(row["directory"])
+        try:
+            directory.mkdir(parents=True, exist_ok=False)
+            temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / row["tag"]
+            temporary.mkdir(parents=True, exist_ok=False)
+            env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
+                       TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")
+            result["started_at"] = datetime.now(timezone.utc).isoformat()
+            with Path(row["log"]).open("x") as output:
+                completed = runner(row["command"], cwd=timing.TARGET, env=env,
+                                   stdout=output, stderr=subprocess.STDOUT)
+            result["returncode"] = completed.returncode
+            result["execution_completed"] = completed.returncode == 0
+            profile = Path(row["profile"]) if row["profile"] else None
+            result["profile_bytes"] = profile.stat().st_size if profile and profile.exists() else 0
+            business = Path(row["rank_business"])
+            trace = Path(row["trace"])
+            if business.exists():
+                verdict = json.loads(business.read_text())
+                samples = verdict.get("samples", [])
+                result.update(recorded_steps=verdict.get("recorded_steps"),
+                              measured_steps=sum(bool(sample.get("measured")) for sample in samples),
+                              coarse_records=sum(len(sample.get("commands", [])) for sample in samples),
+                              pipeline_receives=verdict.get("pipeline_receives"),
+                              strict_reductions=len(verdict.get("reductions", [])))
+                result["rank_business_sha256"] = timing.sha256(business)
+            if trace.exists():
+                names = Counter(match.group(1) for line in trace.read_text().splitlines()
+                                if (match := re.match(r"rank:\d+:([a-z_]+)\(", line)))
+                result.update(raw_records=sum(names.values()), pp_records=sum(
+                    names[name] for name in ("send_forward", "recv_forward", "send_backward", "recv_backward")))
+            timing.require(completed.returncode == 0, f"Fake command exited {completed.returncode}; log={row['log']}")
+            timing.require(business.is_file() and trace.is_file(), "Fake command did not publish business/trace outputs")
+            result.update(timing.validate_capture(verdict, row, trace.read_text().splitlines()))
+            timing.require(not row["expected"]["profile_required"] or result["profile_bytes"] > 0, "Missing/empty Nsight profile")
+            result.update(verdict="PASS", passed=True)
+        except Exception as error:
+            result.update(verdict="FAIL", passed=False, error_type=type(error).__name__, error=str(error))
+            report.update(passed=False, execution_completed=False, failed_command=row["tag"])
+            save()
+            return result.get("returncode") or 1
+        finally:
+            result["finished_at"] = datetime.now(timezone.utc).isoformat()
+            save()
+    report.update(passed=True, execution_completed=True)
+    save()
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--matrix", type=Path, default=timing.DEFAULT_MATRIX)
+    parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    options = parser.parse_args()
+    matrix_path = options.matrix.resolve()
+    matrix = json.loads(matrix_path.read_text())
+    timing.validate_matrix(matrix)
+    rank = options.rank
+    directory = Path(matrix["cloud_directory"]) / f"rank{rank}"
+    directory.mkdir(parents=True, exist_ok=False)
+    business_path = timing.TASK / f"target_dense_timing_business_{matrix['marker']}_rank{rank}.json"
+    receipt_path = timing.TASK / f"target_dense_timing_submission_{matrix['marker']}_rank{rank}.json"
+    rows = [row for row in matrix["commands"] if row["rank"] == rank]
+    report = {"rank": rank, "python": sys.version, "matrix": str(matrix_path), "receipt": str(receipt_path),
+              "worker_node": os.environ.get("KUBEBRAIN_NODE_NAME"), "passed": False, "execution_completed": False,
+              "scope": "Formal fake timing inputs and attribution controls; not a Q6 accuracy verdict.",
+              "commands": [dict(row, verdict="NOT_RUN", passed=False, returncode=None, profile_bytes=0,
+                                recorded_steps=None, measured_steps=None, coarse_records=None,
+                                pp_records=None, raw_records=None, pipeline_receives=None, strict_reductions=None)
+                           for row in rows]}
+    timing.write_json(business_path, report, exclusive=True)
+
+    def save():
+        timing.write_json(directory / "business.json", report)
+        timing.write_json(business_path, report)
+
+    try:
+        receipt = json.loads(receipt_path.read_text())
+        timing.require(receipt["matrix_sha256"] == timing.sha256(matrix_path)
+                       and receipt["source_sha256"] == matrix["source_sha256"], "Worker matrix/receipt mismatch")
+        report["source_hash_verdict"] = timing.verify_hashes(receipt["source_sha256"])
+        timing.require(all(report["source_hash_verdict"].values()), "Worker start source hashes changed")
+        for alias, original in matrix["source_aliases"].items():
+            timing.require(timing.sha256(alias) == receipt["source_sha256"][original], f"Published operand/qualification changed: {alias}")
+        timing.require(report["worker_node"], "Missing KUBEBRAIN_NODE_NAME")
+        timing.require(report["worker_node"] not in receipt["excluded_nodes"], "Worker scheduled on an excluded task node")
+        gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,uuid,driver_version", "--format=csv,noheader"],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        report["gpu"] = gpu
+        timing.require(len(gpu.splitlines()) == 1 and "H800" in gpu, "Worker requires exactly one H800")
+        save()
+        code = run_commands(rows, report, save)
+    except Exception as error:
+        report.update(passed=False, execution_completed=False, error_type=type(error).__name__, error=str(error))
+        code = 1
+    finally:
+        save()
+    if code == 0:
+        print("TARGET_DENSE_TIMING_MATRIX_WORKER_PASS", rank, 12, flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
