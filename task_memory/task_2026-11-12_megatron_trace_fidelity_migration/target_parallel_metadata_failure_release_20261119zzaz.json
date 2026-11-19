@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-11-19T06:26:02.675297+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-142145-801332",
+      "uid": "15e286bc-fe5e-4c3a-8c31-6b5a010bbe47",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 745,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-142145-801332-cfcd2084",
+          "node": "cpu-0121.host.platform.shaipower.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 128,
+                  "reason": "StartError",
+                  "message": "failed to create containerd task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting \"/opt/kubebrain/client-tools\" to rootfs at \"/kubebrain\": mkdir /run/containerd/io.containerd.runtime.v1.linux/k8s.io/897f4a6ef4527438fbd3764ceebd2ff330e518b4b04451f1feba2997e7d50ea3/rootfs/kubebrain: read-only file system: unknown",
+                  "startedAt": "1970-01-01T00:00:00Z",
+                  "finishedAt": "2026-11-19T06:21:53Z",
+                  "containerID": "containerd://897f4a6ef4527438fbd3764ceebd2ff330e518b4b04451f1feba2997e7d50ea3"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://897f4a6ef4527438fbd3764ceebd2ff330e518b4b04451f1feba2997e7d50ea3",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "OCI container startup mount failed on cpu-0121: read-only root filesystem; no business process started.",
+      "upstream_node_filesystem_cause": "UNKNOWN",
+      "rjob_events": [
+        {
+          "reason": "Failed",
+          "message": "Error: failed to create containerd task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting \"/opt/kubebrain/client-tools\" to rootfs at \"/kubebrain\": mkdir /run/containerd/io.containerd.runtime.v1.linux/k8s.io/default/rootfs/kubebrain: read-only file system: unknown",
+          "first_timestamp": "2026-11-19 06:21:53+00:00",
+          "last_timestamp": "2026-11-19 06:21:53+00:00"
+        },
+        {
+          "reason": "Start replica",
+          "message": "Start replica/exp-1119-142145-801332-cfcd2084",
+          "first_timestamp": "2026-11-19 06:21:47+00:00",
+          "last_timestamp": "2026-11-19 06:21:47+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Consolidated verified TP/EP F/B metadata after1669-source GPU release; Dense actual metadata analysis continues onCPU. |
 | 2026-11-19 | Archived native attribution and residual diagnosis; all four metadata slices integrated and38 regressions pass; actual Dense trace remains running. |
 | 2026-11-19 | TP/embedding CPU slice verified and released; active PP/optimizer/DP integrated; actual trace/simulator is next. |
 | 2026-11-19 | Verified synchronous native DP bucket capture and full CPU parser/timeline regression; retained finalizer/overlap/GPU gates. |
@@ -124,13 +125,13 @@
 | 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
 | 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
 
-## Current Integration — 2026-11-19 14:34 HKT
+## Current Integration — 2026-11-19 14:36 HKT
 
-All four verified metadata slices are integrated: PP75eb850, optimizer a16849d, synchronous DP42fae24 and TP/shared embedding91c8356. Merged38 regressions pass in2.44s. Port TP/EP F/B metadata also passes actual company Gloo2 exp-1119-142630-809274 (8cases/56 native calls/48 metadata,38 regressions),745 sources independently released; merge awaits current active reader release.
+All five verified metadata slices are consolidated: PP75eb850, optimizer a16849d, synchronous DP42fae24, TP/shared embedding91c8356 and native TP/EP F/B fromportc3bf8c9. TP/EP company exp-1119-142630-809274 passes8Gloo2 cases/56native calls/48metadata,8capture/16bucket/8finalization/4optimizer cases and38regressions;745sources independently released. See [TP/EP report](test_report_2026-11-19_target_parallel_metadata.md).
 
-Native three-repetition GPU and both CPU analyses have completed/released. There are120 measured native rank-steps; attribution retains5100 unknown activities/zero orphans/zero unclassified compute, qualified_compute=False. Residual repetition0/sample5 onall4ranks has5kernels+32memcpy perrank. See [native attribution report](test_report_2026-11-19_target_native_attribution.md). Profiled step607.057685ms versus unprofiled367.852308ms is a65.027559% diagnostic perturbation, not formal accuracy.
+Dense exp-1119-141407-484522 completedSucceeded/container0/owner0,15steps/60PP receives/106exact collectives/100coarseCMD. All1669sources independently released before integration. Auxiliary CPU canonical exp-1119-143153-677017 failed because its script expecteddicts fromexistingstring sub-operation records;6unchanged sources released. Product/GPUoutput unchanged. Corrected CPU reader usesexistinganalysis_sub_ops_list_str, validated on48actual retainedGloo records; actualDense canonical/metadata/simulator admission remains pending. NoGPU is currentlyallocated. Native attribution stillhas5100unknown activities, qualified_compute=False; see [native report](test_report_2026-11-19_target_native_attribution.md).
 
-Active Dense exp-1119-141407-484522 / owner93294 remainsRunning,1/8H800,1669 active source hashes frozen. Next: consume actual updated trace, verify real PP/DP/embedding/optimizer metadata and simulator admission; release then consolidate the verified TP/EP port. Qwen timing entry/actual GPU TP+EP trace and supported overlap follow. Preserve20 ranks/300 accepted strict-state steps and fullsize CPU admission; do not repeat them. P3/P4/P5b/P6B/P6A/P7 remain TODO. Formal48 commands are unsubmitted and need new source/count bindings. Fixedtarget, B-before-A, aggregate8H800 and5%compute/10%step criteria are unchanged.
+Next: consumeactualDense trace metadata, completeall-rank simulatoradmission, buildQwen timing entry fromacceptedreplayinputs, andverify supportedoverlap. Preserve20ranks/300acceptedstrict-state steps andfullsizeCPUadmission. Formal48commands remainunsubmitted/stale. P3/P4/P5b/P6B/P6A/P7 remainTODO; fixedtarget/B-before-A/aggregate8H800/5%compute/10%step unchanged.
 
 ## Previous Integration — 2026-11-19 02:49 HKT
 
@@ -6116,3 +6117,21 @@ Only plan/progress/checkpoint prose conflicted. Both branches' control results a
 ### 2026-11-19 14:14 HKT — TP/embedding slice completion
 
 completed:8 actual pinned native-method cases and mixed8-rank simulator regression pass locally/company,38 related tests pass,744 sources independently released. Native transport/copy-back unchanged. Do not extend fixture coverage after this acceptance. Native GPU and CPU analysis independently completed in active; previous queue/freeze statements are historical. Next P5b actual Dense trace/parser/simulator fit and Qwen TP/EP F/B metadata; full integration/overlap/formal accuracy remain pending.
+
+
+### 2026-11-19 14:21 HKT — P5b native TP/EP forward/backward metadata
+
+- In progress in the existing port only; active Dense GPU exp-1119-141407-484522 reads frozen active sources. Capture native TP/EP collectives inside actual forward/backward/loss CMD scopes, preserving original tensors, work handles and native calls. Reuse the existing five Torch collective boundaries and target cached mappings aliases already established by target parallel replay.
+- Gain: the current target capture records no F/B TP/EP sub-operations, so Qwen's actual communication cannot reach the simulator. Existing optimizer/finalizer scopes do not cover these calls. The native process-group identities from parallel_state define tp versus exp; equal member lists alone cannot distinguish them. Put API semantics/input argument classification in one table. No new schema/config/public interface.
+- Hypothesis before implementation: native Torch and cached mappings alias calls produce no TP/EP sub-operations in a coarse CMD. First verify this on actual CPU Gloo2 with separate TP/expert process groups, then preserve exact outputs, asynchronous work identity, target sequence-parallel autograd gradients, parser groups/bytes and restoration on normal/exception exits. Store all-to-all split sizes in the existing trace attributes; prediction of unequal exchanges remains unqualified until actual complete trace/backend admission.
+- Stop once this native metadata slice is verifiable; do not expand the five supported APIs to unrelated features. Existing target strict state and operand capture remain accepted and are not repeated. Qwen timing entry and full actual-trace simulator admission remain separate next steps.
+
+
+### 2026-11-19 14:32 HKT — native TP/EP metadata slice complete
+
+completed: actual Gloo2 company exp-1119-142630-809274 passes8 cases/56 native calls/48 metadata records, exact outputs/work identity/sequence-parallel autograd/restoration; prior8 capture/16 bucket/8 finalization/4 optimizer probes and38 regressions pass. Owner12768 consumedexit0; independent creator/image/localNFS/container0/restart0 and745 unchanged hashes released. First company CPU0121 OCI StartError/container128 and local Gloo socket permission failures were diagnosed before the single unchanged-source successor. See [report](test_report_2026-11-19_target_parallel_metadata.md). Stop expanding passed API fixtures. Active Dense exp-1119-141407-484522 remainsRunning with1669 active hashes frozen; do not merge into its sources until independent release. Native residual attribution diagnosis completed onCPU; full formal timing stays unqualified.
+
+Next actions: (1) commit this verified slice; (2) consume existing Dense trace and admit actual PP/DP/embedding/optimizer metadata through the simulator, then consolidate after source release; (3) add Qwen timing entry using accepted replay inputs, actual TP/EP traces and supported overlap. No repeated strict-state/operand collection, no formal48-command submission before current source/count/readiness bindings are valid.
+
+
+2026-11-19 integration update: the preceding Running/source-freeze paragraphs are historical. DenseGPU nowSucceeded/owner0 and1669sources independentlyreleased in target_dense_metadata_gpu_release_20261119zzbh.json. TP/EPc3bf8c9 isconsolidatedafterrelease. ActualCPUmetadata reader follows existingparser; no repeatedGPU/state/operandcapture.

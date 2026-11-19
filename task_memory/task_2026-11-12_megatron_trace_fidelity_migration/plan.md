@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Consolidated verified TP/EP F/B metadata after1669-source GPU release; Dense actual metadata analysis continues onCPU. |
 | 2026-11-19 | Archived native attribution and residual diagnosis; all four metadata slices integrated and38 regressions pass; actual Dense trace remains running. |
 | 2026-11-19 | TP/embedding CPU slice verified and released; active PP/optimizer/DP integrated; actual trace/simulator is next. |
 | 2026-11-19 | Verified synchronous native DP bucket capture and full CPU parser/timeline regression; retained finalizer/overlap/GPU gates. |
@@ -109,13 +110,13 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-19 14:34 HKT
+## Current Integration — 2026-11-19 14:36 HKT
 
-All four verified metadata slices are integrated: PP75eb850, optimizer a16849d, synchronous DP42fae24 and TP/shared embedding91c8356. Merged38 regressions pass in2.44s. Port TP/EP F/B metadata also passes actual company Gloo2 exp-1119-142630-809274 (8cases/56 native calls/48 metadata,38 regressions),745 sources independently released; merge awaits current active reader release.
+All five verified metadata slices are consolidated: PP75eb850, optimizer a16849d, synchronous DP42fae24, TP/shared embedding91c8356 and native TP/EP F/B fromportc3bf8c9. TP/EP company exp-1119-142630-809274 passes8Gloo2 cases/56native calls/48metadata,8capture/16bucket/8finalization/4optimizer cases and38regressions;745sources independently released. See [TP/EP report](test_report_2026-11-19_target_parallel_metadata.md).
 
-Native three-repetition GPU and both CPU analyses have completed/released. There are120 measured native rank-steps; attribution retains5100 unknown activities/zero orphans/zero unclassified compute, qualified_compute=False. Residual repetition0/sample5 onall4ranks has5kernels+32memcpy perrank. See [native attribution report](test_report_2026-11-19_target_native_attribution.md). Profiled step607.057685ms versus unprofiled367.852308ms is a65.027559% diagnostic perturbation, not formal accuracy.
+Dense exp-1119-141407-484522 completedSucceeded/container0/owner0,15steps/60PP receives/106exact collectives/100coarseCMD. All1669sources independently released before integration. Auxiliary CPU canonical exp-1119-143153-677017 failed because its script expecteddicts fromexistingstring sub-operation records;6unchanged sources released. Product/GPUoutput unchanged. Corrected CPU reader usesexistinganalysis_sub_ops_list_str, validated on48actual retainedGloo records; actualDense canonical/metadata/simulator admission remains pending. NoGPU is currentlyallocated. Native attribution stillhas5100unknown activities, qualified_compute=False; see [native report](test_report_2026-11-19_target_native_attribution.md).
 
-Active Dense exp-1119-141407-484522 / owner93294 remainsRunning,1/8H800,1669 active source hashes frozen. Next: consume actual updated trace, verify real PP/DP/embedding/optimizer metadata and simulator admission; release then consolidate the verified TP/EP port. Qwen timing entry/actual GPU TP+EP trace and supported overlap follow. Preserve20 ranks/300 accepted strict-state steps and fullsize CPU admission; do not repeat them. P3/P4/P5b/P6B/P6A/P7 remain TODO. Formal48 commands are unsubmitted and need new source/count bindings. Fixedtarget, B-before-A, aggregate8H800 and5%compute/10%step criteria are unchanged.
+Next: consumeactualDense trace metadata, completeall-rank simulatoradmission, buildQwen timing entry fromacceptedreplayinputs, andverify supportedoverlap. Preserve20ranks/300acceptedstrict-state steps andfullsizeCPUadmission. Formal48commands remainunsubmitted/stale. P3/P4/P5b/P6B/P6A/P7 remainTODO; fixedtarget/B-before-A/aggregate8H800/5%compute/10%step unchanged.
 
 ## Previous Integration — 2026-11-19 02:49 HKT
 

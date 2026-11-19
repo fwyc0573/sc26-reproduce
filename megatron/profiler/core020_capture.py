@@ -14,12 +14,21 @@ from megatron.core import parallel_state
 import megatron.core.pipeline_parallel.schedules as schedules
 from megatron.core.distributed.param_and_grad_buffer import _ParamAndGradBucketGroup
 from megatron.core.pipeline_parallel.p2p_communication import P2PCommunicator
+from megatron.core.tensor_parallel import mappings
 import megatron.training.training as training
 from megatron.core.num_microbatches_calculator import get_num_microbatches
 from megatron.training import get_args
 
 gradient_finalization = import_module("megatron.core.distributed.finalize_model_grads")
 
+
+PARALLEL_COLLECTIVES = {
+    "all_reduce": ("allreduce", "tensor"),
+    "all_gather": ("allgather", "tensor"),
+    "all_gather_into_tensor": ("allgather", "input_tensor"),
+    "reduce_scatter_tensor": ("reducescatter", "input"),
+    "all_to_all_single": ("all_to_all", "input"),
+}
 
 class CoarseCapture:
     """Record native model, loss, backward, finalization and root optimizer work.
@@ -202,6 +211,54 @@ class CoarseCapture:
                 return function(*args, **kwargs)
         return synchronize
 
+    def parallel_collective(self, function, comm_func, input_name):
+        """Record native TP/EP calls without changing arguments or work objects."""
+        signature = inspect.signature(function)
+
+        def transport(input_, group_kind, group_ranks, async_op, reduce_op,
+                      input_split_sizes, output_split_sizes, execute):
+            return execute()
+
+        transport.__name__ = function.__name__
+        recorded = self.cmd_type.get_trace_decorator(
+            attrs={"input_": ["shape", "dtype"]}, comm_func=comm_func,
+            dynamic_attrs={"group": "group_kind", "group_ranks": "group_ranks",
+                "async_op": "async_op", "reduce_op": "reduce_op",
+                "input_split_sizes": "input_split_sizes", "output_split_sizes": "output_split_sizes"})(transport)
+
+        @wraps(function)
+        def communicate(*args, **kwargs):
+            current = self.cmd_type.get_current_cmd()
+            if current is None or current.name_cmd not in ("forward_step", "backward_step", "loss_func"):
+                return function(*args, **kwargs)
+            bound = signature.bind(*args, **kwargs)
+            bound.apply_defaults()
+            group = bound.arguments["group"]
+            groups = ((parallel_state.get_tensor_model_parallel_group(), "tp"),
+                      (parallel_state.get_expert_model_parallel_group(), "exp"))
+            group_kind = next((kind for native, kind in groups if group is native), None)
+            if group_kind is None:
+                return function(*args, **kwargs)
+            return recorded(bound.arguments[input_name], group_kind,
+                torch.distributed.get_process_group_ranks(group), bound.arguments.get("async_op", False),
+                bound.arguments.get("op"), bound.arguments.get("input_split_sizes"),
+                bound.arguments.get("output_split_sizes"), lambda: function(*args, **kwargs))
+        return communicate
+
+    @contextmanager
+    def parallel_collectives(self):
+        """Install the actual Torch boundaries and the pinned mappings aliases."""
+        from torch.distributed import distributed_c10d
+
+        with ExitStack() as stack:
+            for name, (comm_func, input_name) in PARALLEL_COLLECTIVES.items():
+                function = self.parallel_collective(getattr(torch.distributed, name), comm_func, input_name)
+                stack.enter_context(patch.object(torch.distributed, name, function))
+                stack.enter_context(patch.object(distributed_c10d, name, function))
+            stack.enter_context(patch.object(mappings, "dist_all_gather_func", torch.distributed.all_gather_into_tensor))
+            stack.enter_context(patch.object(mappings, "dist_reduce_scatter_func", torch.distributed.reduce_scatter_tensor))
+            yield
+
     @contextmanager
     def installed(self):
         original_step = training.train_step
@@ -282,6 +339,7 @@ class CoarseCapture:
                             stack.enter_context(patch.object(torch.distributed, name,
                                 self.observed(getattr(torch.distributed, name), name, "comm")))
                     if self.cmd_args.do_trace or self.cmd_args.trace_kernel_ground_truth_phase:
+                        stack.enter_context(self.parallel_collectives())
                         stack.enter_context(patch.object(torch.distributed, "all_reduce",
                             self.optimizer_collective(torch.distributed.all_reduce)))
                         stack.enter_context(patch.object(P2PCommunicator, "_communicate",
