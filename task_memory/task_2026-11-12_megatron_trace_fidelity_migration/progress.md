@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Native backward spread traced to the DP all-reduce kernel (dx); handoff recorded for other sessions. |
 | 2026-11-19 | Formal2 first command PASS on all four ranks with 0 AF_UNIX errors; native backward-spread diagnosis dx submitted. |
 | 2026-11-19 | Native Dense compute reference qualified under the explained-residual rule (nativeq6); Qwen formal Q6 preparation delegated in worktree trace-fidelity-qwen-formal. |
 | 2026-11-19 | Formal Q6 analysis (Codex b538918a) reviewed, corrected and committed; formal2 ranks 0-3 running on distinct nodes; native Q6 re-attribution job submitted. |
@@ -6354,3 +6355,23 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
   | 3 | exp-1119-202617-531871 | gpu-h800-0180 | 12:26:33-12:43:16 |
 
 - in-progress (ds4-exec label dense-native-reroute-1119dw turn 3, prompt dense-native-reroute-1119dw.3.md): read-only CPU diagnosis dx (/data/ycfeng/tmp/sc26-{dense-native-backward-spread,submit-dense-native-backward-spread}-20261119dx.py, written by the lead from the dm pattern; 4 CPU / 32 GB / 0 GPU). Per measured native sample it groups backward compute kernels by name, measures their overlap with communication kernels, and compares each sample with the fastest backward sample of the same repetition and rank, to explain the native backward spread (repetition 1 rank 0 samples 95.3-113.1 ms).
+
+### 2026-11-19 23:10 HKT — Native backward spread is the DP all-reduce kernel, not compute drift (dx)
+
+- completed (ds4-exec label dense-native-reroute-1119dw turn 3; evidence /data/ycfeng/tmp/ds4_runs/dense-native-reroute-1119dw/scratch/evidence_backward_spread_dx.md): CPU job on gpu-h800-0104 (0 GPU requested and none allocated; the scheduler simply placed the pod on a GPU node), Succeeded, hashes unchanged. Output `target_dense_native_backward_spread_20261119dx.json`.
+- finding (lead, from the dx JSON): across all 120 measured native rank-samples the backward GPU-active spread is carried by one kernel, `ncclDevKernel_AllReduce_Sum_f16_RING_LL`. It is the largest single contributor in 98 of 120 samples, with a median share of 99.4% of the whole backward kernel-time delta against the fastest sample of the same repetition and rank. Its launch count is always 1 and identical to the fastest sample; only its duration changes (mean ratio 1.34-1.43 in the three slowest samples: +17.79 ms, +15.71 ms, +14.84 ms). Every other backward kernel name matches the fastest sample within 1% at identical counts, and `delta_overlap_comm_ms` is exactly 0 everywhere, so no concurrency change is involved. `delta_active_ms` equals `delta_kernel_ms` within 0.006 ms.
+- interpretation: an all-reduce kernel's own duration absorbs the arrival skew of the other ranks, so this is rank synchronization time, not compute drift. The accepted phase mapping (`analyze_old_dense_native_controls.PHASE_OPERATIONS`) puts `dp_allreduce` in the backward phase and the capture marks that CMD as phase `compute`, so the skew lands inside the backward compute quantity on both the native and the fake side. Nsight recorded no metric or clock tables (`metric_tables` empty for all three repetitions), so a clock or power explanation cannot be read from these profiles and is not needed.
+- decision (lead): keep the accepted phase mapping and thresholds unchanged, and make the formal report state the backward phase twice: as accepted (collectives included) and with the `dp_allreduce`/`tp_allreduce`/`ep_allreduce` kernels listed separately, so a backward failure caused by rank skew is distinguishable from a compute error. This adds reporting only; it changes no verdict rule, no tolerance and no sample.
+
+### 2026-11-19 23:10 HKT — Handoff state for other sessions
+
+- **Code state:** worktree MAIN = `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions`, branch `trace-fidelity-target-reductions`, HEAD `c575e00`. Second worktree `.worktrees/trace-fidelity-qwen-formal` (branch `trace-fidelity-qwen-formal`, from `ae4ea27`) holds the Qwen formal preparation and must be merged into MAIN before any Qwen GPU submission.
+- **Live GPU work:** formal2 ranks 0-3 (exp-1119-202327-672382 / exp-1119-202457-299938 / exp-1119-202537-232480 / exp-1119-202617-531871), 1 H800 each, 4 H800 committed of the accepted 8. At 23:05 HKT every rank had 9 of 12 commands finished, all PASS; expect the last command to end about 00:00 HKT. The four local launcher processes (PIDs 4017804 / 4041735 / 4051241 / 4062402) must stay alive; their exit handler can stop the worker.
+- **Owners:** ds4-exec label `dense-formal-matrix-1119fm` owns the four formal2 jobs (cwd MAIN, mode write). Label `dense-native-reroute-1119dw` is free again. Codex request `a01c629a-b858-4010-a1cc-9f724379b7cf` is implementing the Qwen formal Q6 preparation in the Qwen worktree.
+- **Unfinished work, in order:**
+  1. Watch formal2 to completion, then release each rank: `release_target_dense_timing_matrix.py --rank N --owner-exit-code <code>`.
+  2. Run the formal Q6 analysis: `submit_target_dense_q6_analysis.py --kind formal --marker <fresh>`, dry-run first. It refuses until all four formal2 receipts are terminal and released.
+  3. If the fake captures show out-of-CMD activities, write a source-bound fake residual policy before qualifying fake compute; never reuse the native groups for the fake side.
+  4. Produce the Q6 verdict tables and `test_report_2026-11-19_target_dense_formal_q6.md`, including the two-way backward breakdown decided above.
+  5. Review the Codex Qwen deliverable, merge the Qwen worktree into MAIN, then run the Qwen formal GPU work from MAIN so the 8-H800 accounting sees every receipt.
+  6. Remaining after that: supported overlap (`--overlap-grad-reduce`), full-size GPU functional runs, stage A, P7 skills and archive, cleanup of large artifacts, and the `plan.md` "Current Integration" refresh.
