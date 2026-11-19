@@ -5,6 +5,7 @@ import math
 from statistics import median
 
 from analyze_old_dense_native_controls import PHASE_OPERATIONS
+from target_timing_cases import get_case
 
 
 PHASES = ("total", *PHASE_OPERATIONS)
@@ -47,12 +48,16 @@ def descriptive(rows, keys):
     return result
 
 
-def compare_compute(native, fake, repetitions=(0, 1, 2)):
+def compare_compute(native, fake, repetitions=(0, 1, 2), case="dense"):
+    case = get_case(case)
     rows = []
     for repetition in repetitions:
         actual = next(row for row in native["repetitions"] if row["repetition"] == repetition)
         predicted = next(row for row in fake["repetitions"] if row["repetition"] == repetition)
-        for rank in range(4):
+        for capture in (actual, predicted):
+            if sorted(row["rank"] for row in capture["ranks"]) != list(range(case.world)):
+                raise ValueError("Compute comparison needs exactly every case rank")
+        for rank in range(case.world):
             native_rank = next(row for row in actual["ranks"] if row["rank"] == rank)
             fake_rank = next(row for row in predicted["ranks"] if row["rank"] == rank)
             samples_actual = {row["ordinal"]: row for row in native_rank["samples"]}
@@ -71,6 +76,8 @@ def compare_compute(native, fake, repetitions=(0, 1, 2)):
                 row = {"repetition": repetition, "rank": rank, "phase": phase, **comparison,
                        "qualified": qualified, "actual_spread": spread(values_actual),
                        "predicted_spread": spread(values_predicted), "samples": []}
+                if case.family != "dense":
+                    row["case"] = case.name
                 for ordinal in range(5, 15):
                     actual_sample, predicted_sample = samples_actual[ordinal], samples_predicted[ordinal]
                     actual_ms = actual_sample["compute"]["active_ms"] if phase == "total" else actual_sample["phases"][phase]["active_ms"]
@@ -84,7 +91,8 @@ def compare_compute(native, fake, repetitions=(0, 1, 2)):
             "passed": tuple(repetitions) == (0, 1, 2) and all(row["verdict"] == "PASS" for row in rows)}
 
 
-def compare_steps(samples, repetitions=(0, 1, 2)):
+def compare_steps(samples, repetitions=(0, 1, 2), case="dense"):
+    case = get_case(case)
     grouped = defaultdict(list)
     for sample in samples:
         grouped[sample["mode"], sample["repetition"]].append(sample)
@@ -99,6 +107,8 @@ def compare_steps(samples, repetitions=(0, 1, 2)):
                "samples": [{**sample, **error(sample["actual_ms"], sample["predicted_ms"], 0.10)} for sample in values],
                "diagnostic": mode != "event_on"}
         row["samples_above_limit"] = sum(not sample["within_tolerance"] for sample in row["samples"])
+        if case.family != "dense":
+            row["case"] = case.name
         rows.append(row)
     formal = [row for row in rows if row["mode"] == "event_on"]
     complete = sorted(row["repetition"] for row in formal) == [0, 1, 2] and tuple(repetitions) == (0, 1, 2)
@@ -113,11 +123,13 @@ def render_markdown(report):
     def percentage(value):
         return "undefined" if value is None else f"{value:.6f}%"
 
-    lines = ["# Target Dense Q6 Analysis", "", report["scope"], "",
+    case = get_case(report.get("case", "dense"))
+    title = "Dense" if case.family == "dense" else case.name
+    lines = [f"# Target {title} Q6 Analysis", "", report["scope"], "",
              "Verdicts use ten-sample within-repetition medians, separately for every rank and phase. All sample errors and spreads remain in JSON; no sample is trimmed. Across-repetition medians are descriptive only.", "",
              "## Phase Membership", "", "| Phase | CMD operations (identical on fake and native) |",
              "| --- | --- |"]
-    lines.extend(f"| {phase} | {', '.join(sorted(operations))} |" for phase, operations in PHASE_OPERATIONS.items())
+    lines.extend(f"| {phase} | {', '.join(sorted(operations))} |" for phase, operations in case.phases.items())
     lines.extend(["", "Total is the independent complete-step compute interval union, not the sum of phase medians. Out-of-CMD work never enters phases or total.", "", "## Residual Attribution", "",
                   "| Capture | Rep | Rank | Group/source | Count | GPU sum ms | GPU union ms | Exact |",
                   "| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |"])

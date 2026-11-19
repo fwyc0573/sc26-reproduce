@@ -13,6 +13,7 @@ import stat
 
 from analyze_target_dense_q6 import CLOUD_BASE, PYTHON, ROOT, TASK, read_json, sha256, write_json
 import target_dense_timing_matrix as timing
+from target_timing_cases import CASES, get_case
 
 
 IMAGE = "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
@@ -29,10 +30,17 @@ def verify_sources(hashes):
             raise ValueError("CPU worker source is not world-readable/traversable: " + filename)
 
 
-def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER):
+def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="dense", native_marker=None):
+    case = get_case(case)
+    if kind == "admission":
+        return []
     filenames = [task / "target_dense_native_nvtx_submission_20261119dw.json"]
+    if case.family != "dense":
+        if not native_marker:
+            raise ValueError("Qwen analysis needs the native timing marker")
+        filenames = [task / f"{case.prefix}_native_timing_submission_{native_marker}.json"]
     if kind == "formal":
-        filenames.extend(task / f"target_dense_timing_submission_{matrix_marker}_rank{rank}.json" for rank in range(4))
+        filenames.extend(task / f"{case.prefix}_timing_submission_{matrix_marker}_rank{rank}.json" for rank in range(case.world))
     elif kind != "native":
         raise ValueError("CPU job kind must be native or formal")
     for filename in filenames:
@@ -41,28 +49,45 @@ def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER):
             raise ValueError("Capture reader is not terminal and released: " + str(filename))
         if receipt["terminal"]["phase"] != "Succeeded" or receipt.get("owner_exit_code") != 0:
             raise ValueError("Analysis requires successfully completed capture inputs: " + str(filename))
-        if filename.name.startswith("target_dense_timing_submission_"):
+        if filename.name.startswith(case.prefix + "_timing_submission_"):
             rank = int(filename.stem.rsplit("rank", 1)[1])
             if receipt.get("rank") != rank or receipt.get("source_hashes_unchanged") is not True:
                 raise ValueError("Formal capture rank/released source evidence is inconsistent: " + str(filename))
     return filenames
 
 
-def source_files(kind, task, matrix, fake_policy=None):
+def source_files(kind, task, matrix, fake_policy=None, case="dense", native_marker=None):
+    case = get_case(case)
     scripts = ROOT / "tests/integration/megatron_fidelity"
     files = {scripts / name for name in (
         "analyze_target_dense_q6.py", "submit_target_dense_q6_analysis.py", "target_dense_q6.py",
         "target_dense_residuals.py", "analyze_nsys_launches.py", "analyze_old_dense_native_controls.py",
         "build_active_compute_trace.py", "prepare_old_dense_simulation.py", "compare_old_dense_simulation.py",
         "analyze_old_dense_controls.py", "run_old_dense_native_controls.py", "simulate_trace_step.py",
-        "target_dense_timing_matrix.py", "submit_qwen_parallel_capture.py")}
+        "target_dense_timing_matrix.py", "submit_qwen_parallel_capture.py", "target_timing_cases.py")}
     files.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
     simulator = ROOT / "megatron-sim-engine"
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):
         files.update(path for path in simulator.rglob(suffix) if not any(
             part in ("__pycache__", ".pytest_cache", ".git", "tests", "examples") for part in path.relative_to(simulator).parts))
-    files.update(require_prerequisites(kind, task, read_json(matrix)["marker"]))
+    case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}
+    files.update(require_prerequisites(kind, task, read_json(matrix)["marker"], **case_options))
     files.add(matrix)
+    if kind == "admission":
+        files.update(Path(filename) for filename in read_json(matrix)["source_sha256"])
+        return sorted(files)
+    if case.family != "dense":
+        for suffix in ("plan", "business", "verified"):
+            files.add(task / f"{case.prefix}_native_timing_{suffix}_{native_marker}.json")
+        native_receipt = read_json(task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+        files.update(Path(filename) for filename in native_receipt["source_sha256"] if Path(filename).is_relative_to(timing.TARGET))
+        for policy in (*case.residual_policies.values(), fake_policy):
+            if isinstance(policy, dict):
+                files.update(Path(filename) for filename in policy["source_sha256"])
+            elif isinstance(policy, Path):
+                files.add(policy)
+                files.update(Path(filename) for filename in read_json(policy)["source_sha256"])
+        return sorted(files)
     files.add(task / "target_dense_native_nvtx_compute_submission_20261119dl.json")
     files.add(task / "test_report_2026-11-19_target_native_attribution.md")
     native_receipt = read_json(task / "target_dense_native_nvtx_submission_20261119dw.json")
@@ -85,30 +110,37 @@ def source_files(kind, task, matrix, fake_policy=None):
     return sorted(files)
 
 
-def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None):
+def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
     matrix = Path(matrix).resolve()
     matrix_data = read_json(matrix)
+    case = get_case(matrix_data.get("case", "dense"))
+    case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}
     protocol = matrix_data["protocol"]
     if ((protocol["warmup_steps"], protocol["measured_steps"], protocol["repetitions"]) != (5, 10, 3)
             or protocol["compute_error_limit"] != 0.05 or protocol["simulated_step_error_limit"] != 0.10
             or protocol["trimming"] is not False or protocol["scaling"] is not False):
         raise ValueError("Analysis cannot change the accepted Q6 protocol")
-    prerequisites = require_prerequisites(kind, task, matrix_data["marker"])
-    prior = read_json(task / "target_dense_native_nvtx_compute_submission_20261119dl.json")
+    prerequisites = require_prerequisites(kind, task, matrix_data["marker"], **case_options)
+    prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.family == "dense"
+                  else task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+    if kind == "admission" and case.family != "dense":
+        prior_path = case.evidence(task)["native_submission"]
+    prior = read_json(prior_path)
     if prior["image"] != IMAGE:
         raise ValueError("Analysis image differs from the company digest used by dl")
-    output = CLOUD_BASE / ("target_dense_q6_" + marker)
-    plan_path = task / f"target_dense_q6_plan_{marker}.json"
-    receipt_path = task / f"target_dense_q6_submission_{marker}.json"
-    local_report = task / f"target_dense_q6_analysis_{marker}.json"
+    output = CLOUD_BASE / (case.prefix + "_q6_" + marker)
+    plan_path = task / f"{case.prefix}_q6_plan_{marker}.json"
+    receipt_path = task / f"{case.prefix}_q6_submission_{marker}.json"
+    local_report = task / f"{case.prefix}_q6_analysis_{marker}.json"
     for path in (plan_path, receipt_path, local_report):
         if path.exists():
             raise ValueError("Analysis marker already has local evidence; use a new marker: " + str(path))
-    hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy)}
+    hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy, **case_options)}
     verify_sources(hashes)
     return {"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
+            "case": case.name, "native_marker": native_marker,
             "kind": kind, "marker": marker, "matrix": str(matrix), "matrix_marker": matrix_data["marker"],
             "task_directory": str(task), "data_root": str(CLOUD_BASE), "output_directory": str(output),
             "local_report": str(local_report), "plan_path": str(plan_path), "receipt_path": str(receipt_path),
@@ -202,7 +234,9 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
     if dry_run:
         return result
     verify_sources(plan["source_sha256"])
-    require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"])
+    case = get_case(plan.get("case", "dense"))
+    case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": plan["native_marker"]}
+    require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], **case_options)
     write_json(plan["plan_path"], plan)
     receipt = {**plan, "plan_sha256": plan_hash, "command": command,
                "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
@@ -256,13 +290,17 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("native", "formal"), required=True)
+    parser.add_argument("--kind", choices=("native", "formal", "admission"), required=True)
     parser.add_argument("--marker", required=True)
-    parser.add_argument("--matrix", type=Path, default=timing.DEFAULT_MATRIX)
+    parser.add_argument("--case", choices=CASES, default="dense")
+    parser.add_argument("--native-marker")
+    parser.add_argument("--matrix", type=Path)
     parser.add_argument("--fake-residual-policy", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
-    plan = prepare_plan(options.kind, options.marker, options.matrix, fake_policy=options.fake_residual_policy)
+    case = get_case(options.case)
+    matrix = options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
+    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker)
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
     from steptron.utils.stepmind_control import RJobWorkers

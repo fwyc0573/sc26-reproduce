@@ -11,6 +11,7 @@ import subprocess
 import sys
 
 import target_dense_timing_matrix as timing
+from target_timing_cases import get_case, socket_path
 
 
 def run_commands(rows, report, save, runner=subprocess.run):
@@ -20,6 +21,8 @@ def run_commands(rows, report, save, runner=subprocess.run):
         try:
             directory.mkdir(parents=True, exist_ok=False)
             temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / f"{ordinal:02d}"
+            if row.get("case"):
+                timing.require(len(socket_path(temporary).encode()) <= 107, "Worker AF_UNIX socket path too long")
             temporary.mkdir(parents=True, exist_ok=False)
             env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
                        TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")
@@ -68,16 +71,18 @@ def run_commands(rows, report, save, runner=subprocess.run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matrix", type=Path, default=timing.DEFAULT_MATRIX)
-    parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    parser.add_argument("--rank", type=int, choices=range(8), required=True)
     options = parser.parse_args()
     matrix_path = options.matrix.resolve()
     matrix = json.loads(matrix_path.read_text())
     timing.validate_matrix(matrix)
+    case = get_case(matrix.get("case", "dense"))
     rank = options.rank
+    timing.require(rank in range(case.world), "Rank outside case")
     directory = Path(matrix["cloud_directory"]) / f"rank{rank}"
     directory.mkdir(parents=True, exist_ok=False)
-    business_path = timing.TASK / f"target_dense_timing_business_{matrix['marker']}_rank{rank}.json"
-    receipt_path = timing.TASK / f"target_dense_timing_submission_{matrix['marker']}_rank{rank}.json"
+    business_path = timing.TASK / f"{case.prefix}_timing_business_{matrix['marker']}_rank{rank}.json"
+    receipt_path = timing.TASK / f"{case.prefix}_timing_submission_{matrix['marker']}_rank{rank}.json"
     rows = [row for row in matrix["commands"] if row["rank"] == rank]
     report = {"rank": rank, "python": sys.version, "matrix": str(matrix_path), "receipt": str(receipt_path),
               "worker_node": os.environ.get("KUBEBRAIN_NODE_NAME"), "passed": False, "execution_completed": False,

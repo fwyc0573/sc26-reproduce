@@ -10,6 +10,7 @@ import shlex
 import socket
 
 import target_dense_timing_matrix as timing
+from target_timing_cases import CASES, IMAGE, get_case, socket_path, worker_recipe
 
 
 def inspect_job(client, name, replicas=False):
@@ -101,6 +102,16 @@ def require_admission(audit):
 
 
 def worker_command(matrix_path, matrix, rank):
+    case = get_case(matrix.get("case", "dense"))
+    if case.family != "dense":
+        prior = json.loads(case.evidence(timing.TASK)["native_submission"].read_text())
+        temporary = f"/tmp/q6-{case.tp}-r{rank}"
+        timing.require(len(socket_path(temporary + "/00").encode()) <= 107, "Worker AF_UNIX socket path too long")
+        recipe = worker_recipe(prior, temporary, Path(matrix["cloud_directory"]) / f"rank{rank}")
+        recipe += "exec " + shlex.join([timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
+            "--matrix", str(matrix_path), "--rank", str(rank)])
+        timing.require(prior["image"] == IMAGE, "Timing image is not the accepted digest")
+        return prior, ["/bin/bash", "-c", recipe]
     prior = json.loads((timing.ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
     recipe = prior["command"][2].split("exec ", 1)[0].replace(
         "target_dense_operands_1115fk", f"target_dense_timing_{matrix['marker']}_rank{rank}")
@@ -159,13 +170,18 @@ def exclusions_serialized(affinity, excluded_nodes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--matrix", type=Path, default=timing.DEFAULT_MATRIX)
-    parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    parser.add_argument("--case", choices=CASES, default="dense")
+    parser.add_argument("--marker")
+    parser.add_argument("--matrix", type=Path)
+    parser.add_argument("--rank", type=int, choices=range(8), required=True)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
-    matrix_path = options.matrix.resolve()
+    case = get_case(options.case)
+    matrix_path = (options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{options.marker or case.marker}.json").resolve()
     matrix = json.loads(matrix_path.read_text())
     timing.validate_matrix(matrix)
+    case = get_case(matrix.get("case", "dense"))
+    timing.require(options.rank in range(case.world), "Rank outside timing case")
     timing.require(all(timing.verify_hashes(matrix["source_sha256"]).values()), "Prepared matrix source hashes changed; refresh before submission")
     timing.verify_readable([matrix_path, *matrix["source_sha256"]])
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use the real StepMind RJob environment")
@@ -208,7 +224,7 @@ def main():
                          indent=2), flush=True)
         return 2 if audit["blockers"] else 0
     require_admission(audit)
-    receipt_path = timing.TASK / f"target_dense_timing_submission_{matrix['marker']}_rank{options.rank}.json"
+    receipt_path = timing.TASK / f"{case.prefix}_timing_submission_{matrix['marker']}_rank{options.rank}.json"
     report = {"created_at": datetime.now(timezone.utc).isoformat(), "rank": options.rank, "gpu": 1,
               "workers": 1, "cpu_per_worker": 8, "mem_gb_per_worker": 128,
               "image": prior["image"], "charged_group": "codesign", "command": command,
@@ -219,6 +235,8 @@ def main():
               "node_exclusion_check": exclusion_check,
               "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
               "source_sha256": matrix["source_sha256"], "freeze_released": False}
+    if case.family != "dense":
+        report["case"] = case.name
     timing.write_json(receipt_path, report, exclusive=True)
     previous_wait = RJobWorkers.wait
 

@@ -18,6 +18,7 @@ from build_active_compute_trace import convert_trace, trace_utils
 from prepare_old_dense_simulation import rebase_step_trace
 from target_dense_q6 import PHASES, compare_compute, compare_steps, error, render_markdown, spread
 import target_dense_timing_matrix as timing
+from target_timing_cases import CASES, get_case
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -79,17 +80,19 @@ class Inputs:
         return {"manifest": str(path), "verified_files": len(manifest["files"])}
 
 
-def native_steps(inputs, business_path, verified_path):
+def native_steps(inputs, business_path, verified_path, case="dense"):
+    case = get_case(case)
     verified = inputs.json(verified_path)
     if not verified.get("passed"):
         raise ValueError("Native trace-off reference must be independently verified")
     business = inputs.json(business_path, verified["business_sha256"])
+    commands = business["commands"] if case.family == "dense" else [row for row in business["commands"] if row["mode"] == "off"]
     if (not business.get("execution_completed")
             or (business["warmup_steps"], business["measured_steps"], business["repetitions"]) != (5, 10, 3)
-            or sorted(row["repetition"] for row in business["commands"]) != [0, 1, 2]):
+            or sorted(row["repetition"] for row in commands) != [0, 1, 2]):
         raise ValueError("Native trace-off reference is not the complete accepted protocol")
     samples = {}
-    for run in business["commands"]:
+    for run in commands:
         argv = run["command"]
         if run["returncode"] != 0 or argv[argv.index("--timing-mode") + 1] != "off":
             raise ValueError("Native step reference must be successful trace-off work")
@@ -101,15 +104,15 @@ def native_steps(inputs, business_path, verified_path):
                 raise ValueError("Duplicate/incomplete native trace-off rank")
             if len(report["samples"]) != 15 or any(
                 sample["ordinal"] != ordinal or sample["measured"] is not (ordinal >= 5)
-                or (sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) != (4, 4, 1)
+                or (sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) != (case.microbatches, case.microbatches, 1)
                 for ordinal, sample in enumerate(report["samples"])):
                 raise ValueError("Native step sample membership or work counts changed")
             rank_samples[rank] = report["samples"]
-        if set(rank_samples) != set(range(4)):
-            raise ValueError("Native step reference needs all four ranks")
+        if set(rank_samples) != set(range(case.world)):
+            raise ValueError("Native step reference needs every case rank")
         values = []
         for ordinal in range(5, 15):
-            value = max(rank_samples[rank][ordinal]["wall_ms"] for rank in range(4))
+            value = max(rank_samples[rank][ordinal]["wall_ms"] for rank in range(case.world))
             samples[run["repetition"], ordinal] = value
             values.append(value)
         if values != run["distributed_step_ms"]:
@@ -131,33 +134,36 @@ def observed_profile(inputs, profile, database, destination):
             subprocess.run(command, check=True, stdout=output, stderr=subprocess.STDOUT)
     with sqlite3.connect("file:" + str(Path(database).resolve()) + "?mode=ro", uri=True) as connection:
         result = analyze(connection, "dense_native_sample")
+    write_json(destination.with_suffix(".launches.json"), result)
     return result
 
 
-def attribute_native(inputs, directory, output):
+def attribute_native(inputs, directory, output, case="dense"):
+    case = get_case(case)
     native = inputs.json(Path(directory) / "native_controls.json")
     if (native["warmup_steps"], native["measured_steps"]) != (5, 10):
         raise ValueError("Native compute reference must preserve the five/ten window")
     commands = export_commands(native, Path(directory))
-    if any(row["world_size"] != 4 for row in commands) or len(commands) != 3:
-        raise ValueError("Native Dense compute reference must be three four-rank repetitions")
+    if any(row["world_size"] != case.world for row in commands) or len(commands) != 3:
+        raise ValueError("Native compute reference must be three complete case repetitions")
     repetitions = []
     for command in commands:
         tag = command["tag"]
         analysis = observed_profile(inputs, Path(directory) / (tag + ".nsys-rep"),
                                     Path(directory) / (tag + ".sqlite"), output / (tag + ".sqlite"))
-        summary = summarize_steps(analysis, 5, 10, 4, residual_kind="native")
+        summary = summarize_steps(analysis, 5, 10, case.world, residual_kind="native", case=case.name)
         summary.update(repetition=command["repetition"], tag=tag)
         repetitions.append(summary)
         print("TARGET_DENSE_NATIVE_ATTRIBUTED", tag, summary["qualified_compute"], flush=True)
     return {"repetitions": repetitions, "qualified_compute": all(row["qualified_compute"] for row in repetitions)}
 
 
-def capture_samples(inputs, business_path, trace_path, rank, mode):
+def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense"):
+    case = get_case(case)
     business = inputs.json(business_path)
     trace = inputs.bind(trace_path)
     lines = trace.read_text().splitlines()
-    row = {"rank": rank, "mode": mode, "expected": timing.expected_counts(rank, mode)}
+    row = {"rank": rank, "mode": mode, "expected": timing.expected_counts(rank, mode, case), "case": case.name}
     timing.validate_capture(business, row, lines)
     grouped = defaultdict(list)
     if mode in ("on", "on_nvtx"):
@@ -165,7 +171,7 @@ def capture_samples(inputs, business_path, trace_path, rank, mode):
         offsets = {name: min(fields["batch_id"] for _, operation, fields in parsed if operation == name)
                    for _, name, _ in parsed}
         for line, name, fields in parsed:
-            width = 1 if name in ("dp_allreduce", "optimizer_step") else 4
+            width = 1 if name in ("dp_allreduce", "optimizer_step") else case.microbatches
             ordinal = 5 + (fields["batch_id"] - offsets[name]) // width
             if ordinal not in range(5, 15):
                 raise ValueError("Trace command is outside the measured window")
@@ -177,38 +183,43 @@ def capture_samples(inputs, business_path, trace_path, rank, mode):
     return business, grouped
 
 
-def event_totals(sample):
+def event_totals(sample, case="dense"):
+    case = get_case(case)
     operations = defaultdict(float)
     for command in sample["commands"]:
         _, name, fields = trace_utils.parse_trace_line(command["trace"])
         if name != command["name"] or fields["duration"] != command["duration_ms"]:
             raise ValueError("CMD event duration differs from its trace record")
         operations[command["name"]] += command["duration_ms"]
-    unclassified = set(operations) - set().union(*PHASE_OPERATIONS.values())
+    unclassified = set(operations) - set().union(*case.phases.values())
     if unclassified:
         raise ValueError("Unclassified event compute operations: " + str(unclassified))
-    phases = {phase: sum(operations[name] for name in names) for phase, names in PHASE_OPERATIONS.items()}
+    phases = {phase: sum(operations[name] for name in names) for phase, names in case.phases.items()}
     return {"total": sum(operations.values()), **phases}
 
 
-def prepare_sample(lines_by_rank, directory):
+def prepare_sample(lines_by_rank, directory, case="dense"):
+    case = get_case(case)
+    if set(lines_by_rank) != set(range(case.world)):
+        raise ValueError("Simulation assembly needs exactly every case rank")
     traces = directory / "traces"
     schedule = directory / "schedule"
     traces.mkdir(parents=True, exist_ok=False)
     schedule.mkdir()
     rebased = {}
-    for rank in range(4):
+    for rank in range(case.world):
         rebased[rank], _ = rebase_step_trace(lines_by_rank[rank])
         with (traces / f"rank{rank}.txt").open("x") as output:
             output.write("\n".join(rebased[rank]) + "\n")
-    for stage in (0, 1):
+    for stage in range(case.pp):
+        stage_ranks = list(case.stage_ranks(stage))
         signatures = [[(name, fields["batch_id"], fields["mg_state"])
                        for _, name, fields in map(trace_utils.parse_trace_line, rebased[rank])]
-                      for rank in (2 * stage, 2 * stage + 1)]
-        if signatures[0] != signatures[1]:
+                      for rank in stage_ranks]
+        if any(signature != signatures[0] for signature in signatures[1:]):
             raise ValueError("Same-stage rank schedules differ")
         stage_lines = []
-        for line in rebased[2 * stage]:
+        for line in rebased[stage_ranks[0]]:
             _, name, fields = trace_utils.parse_trace_line(line)
             keys = ("batch_id", "mg_state", "description", "group_kind", "input__shape", "input__dtype")
             values = ",".join(f"{key}={fields.get(key)}" for key in keys)
@@ -218,13 +229,17 @@ def prepare_sample(lines_by_rank, directory):
     return traces, schedule
 
 
-def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON):
+def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense"):
+    case = get_case(case)
     directory = output / mode / f"repetition{repetition}_sample{ordinal}"
-    traces, schedule = prepare_sample(lines_by_rank, directory)
+    traces, schedule = prepare_sample(lines_by_rank, directory, case)
     destination = directory / "simulation.json"
     command = [python, "-B", str(Path(__file__).with_name("simulate_trace_step.py")),
                "--trace-directory", str(traces), "--schedule-directory", str(schedule), "--report", str(destination),
-               "--world-size", "4", "--local-size", "4", "--pp-size", "2", "--tp-size", "1", "--exp-size", "1", "--microbatches", "4"]
+               "--world-size", str(case.world), "--local-size", str(case.world), "--pp-size", str(case.pp),
+               "--tp-size", str(case.tp), "--exp-size", str(case.ep), "--microbatches", str(case.microbatches)]
+    if case.family != "dense":
+        command.append("--require-measured-collectives")
     env = dict(os.environ, SIMULATOR_HARDWARE_TYPE="H800_SXM", CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1")
     with (directory / "simulation.log").open("x") as stream:
         completed = subprocess.run(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)
@@ -239,26 +254,28 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
 
 
 def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2)):
+    case = get_case(matrix.get("case", "dense"))
+    case_options = {} if case.family == "dense" else {"case": case.name}
     by_mode = {mode: {"repetitions": []} for mode in ("nvtx", "on_nvtx")}
     traces, active_traces, events = {}, {}, {}
     limitations = []
     for repetition in repetitions:
         summaries = {mode: [] for mode in by_mode}
-        for rank in range(4):
+        for rank in range(case.world):
             for mode in ("on", "nvtx", "on_nvtx"):
                 item = next(row for row in matrix["commands"] if (row["repetition"], row["rank"], row["mode"]) == (repetition, rank, mode))
-                business, lines = capture_samples(inputs, item["rank_business"], item["trace"], rank, mode)
+                business, lines = capture_samples(inputs, item["rank_business"], item["trace"], rank, mode, **case_options)
                 if mode in ("on", "on_nvtx"):
                     for ordinal, values in lines.items():
                         traces.setdefault(("event_" + mode, repetition, ordinal), {})[rank] = values
-                    events[mode, repetition, rank] = [event_totals(sample) for sample in business["samples"][5:]]
+                    events[mode, repetition, rank] = [event_totals(sample, **case_options) for sample in business["samples"][5:]]
                 if mode == "on":
                     continue
                 analysis = observed_profile(inputs, item["profile"], None,
                     output / "exports" / f"repetition{repetition}_rank{rank}_{mode}.sqlite")
                 if any(f"|rank={rank}|" not in step["label"] for step in analysis["steps"]):
                     raise ValueError("Fake profile rank differs from the matrix identity")
-                summary = summarize_steps(analysis, 5, 10, 4, residual_kind="fake", residual_policy=fake_policy)
+                summary = summarize_steps(analysis, 5, 10, case.world, residual_kind="fake", residual_policy=fake_policy, **case_options)
                 selected = next(row for row in summary["ranks"] if row["rank"] == rank)
                 if len(analysis["steps"]) != 15 or sorted(int(step["label"].split("sample=")[1]) for step in analysis["steps"]) != list(range(15)):
                     raise ValueError("Fake profile does not cover all fifteen capture samples")
@@ -282,10 +299,10 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
                 "complete_steps": all(len(rank["samples"]) == 10 for rank in ranks),
                 "orphan_correlation_count": sum(row["orphans"] for row in values),
                 "qualified_compute": all(sample["qualified"] for rank in ranks for sample in rank["samples"])})
-    compute = compare_compute(native, by_mode["on_nvtx"], repetitions)
+    compute = compare_compute(native, by_mode["on_nvtx"], repetitions, **case_options)
     explanatory = []
     for repetition in repetitions:
-        for rank in range(4):
+        for rank in range(case.world):
             for phase in PHASES:
                 active = {}
                 for mode, capture in by_mode.items():
@@ -300,17 +317,17 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
     simulations = []
     failures = []
     incomplete_active = {repetition for repetition in repetitions if any(
-        set(active_traces.get(("active_on_nvtx", repetition, ordinal), {})) != set(range(4))
+        set(active_traces.get(("active_on_nvtx", repetition, ordinal), {})) != set(range(case.world))
         for ordinal in range(5, 15))}
     for (mode, repetition, ordinal), ranks in sorted({**traces, **active_traces}.items()):
         if mode == "active_on_nvtx" and repetition in incomplete_active:
             limitations.append(f"{mode} rep{repetition} sample{ordinal} NOT_RUN: diagnostic repetition has incomplete qualified conversion; no partial-window median")
             continue
-        if set(ranks) != set(range(4)):
+        if set(ranks) != set(range(case.world)):
             limitations.append(f"{mode} rep{repetition} sample{ordinal} NOT_RUN: not every rank has qualified active conversion")
             continue
         try:
-            simulations.append(simulate_sample(mode, repetition, ordinal, ranks, actual_steps[repetition, ordinal], output / "simulations"))
+            simulations.append(simulate_sample(mode, repetition, ordinal, ranks, actual_steps[repetition, ordinal], output / "simulations", **case_options))
         except (ValueError, RuntimeError) as failure:
             failures.append({"mode": mode, "repetition": repetition, "ordinal": ordinal,
                 "actual_ms": actual_steps[repetition, ordinal], "error": str(failure)})
@@ -318,10 +335,36 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
     complete_windows = {identity for identity in {(row["mode"], row["repetition"]) for row in simulations}
                         if sorted(row["ordinal"] for row in simulations if (row["mode"], row["repetition"]) == identity) == list(range(5, 15))}
     completed = [row for row in simulations if (row["mode"], row["repetition"]) in complete_windows]
-    return {"attribution": {"native_dw": native, "fake_nvtx": by_mode["nvtx"], "fake_on_nvtx": by_mode["on_nvtx"]},
+    native_label = "native_dw" if case.family == "dense" else "native_reference"
+    return {"attribution": {native_label: native, "fake_nvtx": by_mode["nvtx"], "fake_on_nvtx": by_mode["on_nvtx"]},
             "compute": compute, "explanatory_compute": explanatory,
-            "steps": compare_steps(completed, repetitions), "simulation_samples": simulations,
+            "steps": compare_steps(completed, repetitions, **case_options), "simulation_samples": simulations,
             "simulation_failures": failures, "limitations": limitations}
+
+
+def analyze_admission(inputs, matrix, output):
+    timing.validate_matrix(matrix)
+    case = get_case(matrix.get("case", "dense"))
+    options = {} if case.family == "dense" else {"case": case.name}
+    selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
+    if sorted(row["rank"] for row in selected) != list(range(case.world)):
+        raise ValueError("Admission requires repetition-0 on from every case rank")
+    samples = defaultdict(dict)
+    for row in selected:
+        _, traces = capture_samples(inputs, row["rank_business"], row["trace"], row["rank"], "on", **options)
+        for ordinal, lines in traces.items():
+            samples[ordinal][row["rank"]] = lines
+    if set(samples) != set(range(5, 15)):
+        raise ValueError("Admission must retain all ten measured samples")
+    simulations, failures = [], []
+    for ordinal, ranks in sorted(samples.items()):
+        try:
+            simulations.append(simulate_sample("event_on", 0, ordinal, ranks, None, output / "simulations", **options))
+        except (ValueError, RuntimeError) as failure:
+            failures.append({"repetition": 0, "ordinal": ordinal, "error": str(failure)})
+    return {"simulation_samples": simulations, "simulation_failures": failures,
+        "simulation_admission_completed": len(simulations) == 10 and not failures,
+        "limitations": ["Admission tests simulator support only. Native timing and Q6 verdicts are not inferred; no native step reference is substituted."]}
 
 
 def preview(inputs, actual_steps, native_compute, output):
@@ -350,7 +393,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-plan", type=Path)
     parser.add_argument("--plan-sha256")
-    parser.add_argument("--kind", choices=("native", "formal", "preview"), default="preview")
+    parser.add_argument("--kind", choices=("native", "formal", "preview", "admission"), default="preview")
+    parser.add_argument("--case", choices=CASES, default="dense")
+    parser.add_argument("--native-marker")
+    parser.add_argument("--matrix", type=Path)
     parser.add_argument("--data-root", type=Path, default=Path("/data/ycfeng/tmp/sc26-dense-compare-inputs-20261119"))
     parser.add_argument("--output-directory", type=Path)
     parser.add_argument("--fake-residual-policy", type=Path)
@@ -359,45 +405,67 @@ def main():
     if options.job_plan and (not options.plan_sha256 or sha256(options.job_plan) != options.plan_sha256):
         raise ValueError("CPU analysis requires the exact source-bound job plan")
     plan = read_json(options.job_plan) if options.job_plan else None
+    case = get_case(plan.get("case", "dense") if plan else options.case)
+    native_marker = plan.get("native_marker") if plan else options.native_marker
+    case_options = {} if case.family == "dense" else {"case": case.name}
+    prerequisite_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}
     if plan:
         from submit_target_dense_q6_analysis import require_prerequisites, verify_sources
 
         verify_sources(plan["source_sha256"])
-        require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"])
+        require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], **prerequisite_options)
         options.kind = plan["kind"]
         options.data_root = Path(plan["data_root"])
         options.output_directory = Path(plan["output_directory"])
         options.fake_residual_policy = Path(plan["fake_residual_policy"]) if plan.get("fake_residual_policy") else None
     if options.output_directory is None:
         parser.error("--output-directory or --job-plan is required")
-    if not plan and options.kind in ("native", "formal"):
+    if not plan and options.kind in ("native", "formal", "admission"):
         from submit_target_dense_q6_analysis import require_prerequisites
 
-        require_prerequisites(options.kind)
+        matrix_path = options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
+        require_prerequisites(options.kind, TASK, read_json(matrix_path)["marker"], **prerequisite_options)
+    if case.family != "dense" and options.kind == "preview":
+        raise ValueError("Dense diagnostic preview cannot be reused for Qwen")
     output = options.output_directory.resolve()
     if plan:
         output.relative_to(CLOUD_BASE)
     output.mkdir(parents=True, exist_ok=False)
     inputs = Inputs(options.data_root)
     report = {"schema_version": 1, "kind": options.kind, "python": sys.version,
-              "created_at": datetime.now(timezone.utc).isoformat(), "phase_mapping": {phase: sorted(names) for phase, names in PHASE_OPERATIONS.items()},
-              "scope": "Target Dense formal Q6 comparison; final acceptance remains with the lead.",
+              "case": case.name,
+              "created_at": datetime.now(timezone.utc).isoformat(), "phase_mapping": {phase: sorted(names) for phase, names in case.phases.items()},
+              "scope": f"Target {case.name} formal Q6 comparison; final acceptance remains with the lead.",
               "compute_total_scope": "Existing CMD-owned compute union over the complete step, formed independently of phases; residuals remain a separate audited quantity. The residual rule changes qualification, not attribution.",
               "q6_complete": False, "q6_passed": False, "limitations": []}
     try:
         if options.kind == "preview":
             report["scope"] = "DIAGNOSTIC ONLY: zzdj on_nvtx is Nsight-perturbed, not a formal event_on input. dl compute is not residual-qualified."
             report["manifest"] = inputs.verify_manifest()
-        if options.kind != "native":
-            actual, reference = native_steps(inputs, TASK / "target_dense_native_off_business_20261118ac.json",
-                                              TASK / "target_dense_native_off_verified_20261118af.json")
+        if options.kind not in ("native", "admission"):
+            business_path = TASK / "target_dense_native_off_business_20261118ac.json"
+            verified_path = TASK / "target_dense_native_off_verified_20261118af.json"
+            if case.family != "dense":
+                business_path = TASK / f"{case.prefix}_native_timing_business_{native_marker}.json"
+                verified_path = TASK / f"{case.prefix}_native_timing_verified_{native_marker}.json"
+            actual, reference = native_steps(inputs, business_path, verified_path, **case_options)
             report["native_step_reference"] = reference
         if options.kind in ("native", "formal"):
-            native = attribute_native(inputs, CLOUD_BASE / "target_dense_native_nvtx_20261119dw", output / "native")
-            report["attribution"] = {"native_dw": native}
+            directory = CLOUD_BASE / "target_dense_native_nvtx_20261119dw"
+            if case.family != "dense":
+                directory = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}"
+            native = attribute_native(inputs, directory, output / "native", **case_options)
+            report["attribution"] = {"native_dw" if case.family == "dense" else "native_reference": native}
             report["native_compute_qualified"] = native["qualified_compute"]
-        if options.kind == "formal":
-            matrix = inputs.json(Path(plan["matrix"]) if plan else timing.DEFAULT_MATRIX)
+        if options.kind == "admission":
+            matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
+            if matrix.get("case", "dense") != case.name:
+                raise ValueError("Admission case differs from timing matrix")
+            report.update(analyze_admission(inputs, matrix, output))
+        elif options.kind == "formal":
+            matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
+            if matrix.get("case", "dense") != case.name:
+                raise ValueError("Analysis case differs from timing matrix")
             if sorted(row["trace"] for row in matrix["commands"] if row["mode"] == "on") != sorted(matrix["formal_simulator_inputs"]):
                 raise ValueError("Formal simulator inputs differ from the settled on-only matrix")
             policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
@@ -406,7 +474,7 @@ def main():
             report["q6_passed"] = report["compute"]["passed"] and report["steps"]["passed"]
             if policy is None:
                 report["limitations"].append("Fake residual allowances are not inherited from native; any fake out-of-CMD work stays unexplained until independently source-bound policy evidence is supplied.")
-        elif options.kind == "preview":
+        if options.kind == "preview":
             native_compute = inputs.json(TASK / "target_dense_native_nvtx_compute_20261119dl.json")
             report["attribution"] = {"native_dl_diagnostic_unqualified": native_compute}
             report.update(preview(inputs, actual, native_compute, output))
@@ -425,7 +493,12 @@ def main():
                     simulations = [simulate_sample("event_on", 0, ordinal, ranks, actual[0, ordinal], output / "partial_formal")
                                    for ordinal, ranks in sorted(ranks_by_sample.items())]
                     report["partial_formal_preview"] = compare_steps(simulations, (0,))
-        report["execution_completed"] = True
+        if case.family != "dense":
+            report["residual_policy_status"] = {"native": case.residual_policies["native"] is not None,
+                "fake": case.residual_policies["fake"] is not None or options.fake_residual_policy is not None}
+            if not all(report["residual_policy_status"].values()):
+                report["limitations"].append("Qwen compute cannot qualify without independent accepted native and fake case policies. Complete per-sample out-of-CMD launch provenance is retained in attribution and .launches.json files.")
+        report["execution_completed"] = (report["simulation_admission_completed"] if options.kind == "admission" else True)
     except Exception as failure:
         report.update(execution_completed=False, failure={"type": type(failure).__name__, "message": str(failure)})
         raise
