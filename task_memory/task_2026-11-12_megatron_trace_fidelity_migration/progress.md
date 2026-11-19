@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Formal2 first command PASS on all four ranks with 0 AF_UNIX errors; native backward-spread diagnosis dx submitted. |
 | 2026-11-19 | Native Dense compute reference qualified under the explained-residual rule (nativeq6); Qwen formal Q6 preparation delegated in worktree trace-fidelity-qwen-formal. |
 | 2026-11-19 | Formal Q6 analysis (Codex b538918a) reviewed, corrected and committed; formal2 ranks 0-3 running on distinct nodes; native Q6 re-attribution job submitted. |
 | 2026-11-19 | Formal matrix 20261119formal failed (AF_UNIX socket path, multi-value NotIn) and was stopped; worker temp dir and node exclusion fixed; matrix 20261119formal2 prepared. |
@@ -6340,3 +6341,16 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 
 - observation: native backward medians vary by up to 7.6% between repetitions (rank 0: 95.91 / 102.62 / 95.53 ms; rank 2: 96.75 / 103.02 / 96.71 ms), while forward and optimizer stay within 0.3%. This run-to-run spread is comparable to the 5% compute threshold; the formal comparison pairs repetitions and must report it, not average it away. Cause not yet investigated.
 - in-progress (Codex a01c629a-b858-4010-a1cc-9f724379b7cf, brief codex_assignment_2026-11-19_qwen_formal_q6.md in worktree `.worktrees/trace-fidelity-qwen-formal`, branch `trace-fidelity-qwen-formal` from ae4ea27): case registry for the formal timing matrix (Dense + Qwen expert_replicas + Qwen tensor_parallel, 8 ranks each, repetition-0 `on` first), reusable native timing launcher (8 H800 per case, off then nvtx, 5+10×3), configuration matching (deterministic backward, fusion, routing) and Q6 analysis per case with unknown Qwen residuals reported by provenance until the lead accepts a policy. Separate worktree because the Dense matrix and analysis files in this worktree are bound by live jobs; merge after formal2 is released; Qwen GPU submission only from this worktree after the merge so the 8-H800 accounting sees all receipts.
+
+### 2026-11-19 20:55 HKT — Formal2 first command PASS on every rank; native backward-spread diagnosis dx
+
+- completed (ds4-exec label dense-formal-matrix-1119fm turn 3, prompt dense-formal-matrix-1119fm.3.md; evidence /data/ycfeng/tmp/ds4_runs/dense-formal-matrix-1119fm/scratch/first_command_summary_formal2.txt): four dry-runs (ranks 1-3 showed one single-value `metadata.name NotIn` per excluded node in every term) and four submissions; no pod rejection (rank 0 had one transient `FailedScheduling` while the scheduler preempted another tenant's preemptible pod on gpu-h800-0042, then Running within a minute). `repetition0_rank<N>_off` PASS on every rank: returncode 0, 15 recorded / 10 measured steps, 0 coarse records (off mode), 60 pipeline receives, 15 strict reductions, H800 in the worker `gpu` field; `grep -c 'AF_UNIX path too long'` = 0 on every rank (4 per rank in 20261119formal). Command duration 16.5-17.5 min, so the jobs should end about 23:50 HKT. Launcher PIDs 4017804 / 4041735 / 4051241 / 4062402 alive.
+
+  | Rank | Job | Node | First command window (UTC) |
+  | --- | --- | --- | --- |
+  | 0 | exp-1119-202327-672382 | gpu-h800-0042 | 12:23:50-12:41:24 |
+  | 1 | exp-1119-202457-299938 | gpu-h800-0036 | 12:29:42-12:46:34 |
+  | 2 | exp-1119-202537-232480 | gpu-h800-0133 | 12:25:49-12:43:02 |
+  | 3 | exp-1119-202617-531871 | gpu-h800-0180 | 12:26:33-12:43:16 |
+
+- in-progress (ds4-exec label dense-native-reroute-1119dw turn 3, prompt dense-native-reroute-1119dw.3.md): read-only CPU diagnosis dx (/data/ycfeng/tmp/sc26-{dense-native-backward-spread,submit-dense-native-backward-spread}-20261119dx.py, written by the lead from the dm pattern; 4 CPU / 32 GB / 0 GPU). Per measured native sample it groups backward compute kernels by name, measures their overlap with communication kernels, and compares each sample with the fastest backward sample of the same repetition and rank, to explain the native backward spread (repetition 1 rank 0 samples 95.3-113.1 ms).
