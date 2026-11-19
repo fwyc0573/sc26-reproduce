@@ -1,0 +1,43 @@
+{
+  "group_size": 2,
+  "cases": [
+    {
+      "comm_func": "broadcast",
+      "domain_dim": "TP",
+      "tensor_shape": [
+        1,
+        256
+      ],
+      "tensor_dtype": "torch.int64",
+      "data_size_bytes": 2048,
+      "source_rank": 0
+    },
+    {
+      "comm_func": "broadcast",
+      "domain_dim": "TP",
+      "tensor_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "tensor_dtype": "torch.bool",
+      "data_size_bytes": 65536,
+      "source_rank": 0
+    },
+    {
+      "comm_func": "broadcast",
+      "domain_dim": "TP",
+      "tensor_shape": [
+        1,
+        256
+      ],
+      "tensor_dtype": "torch.float32",
+      "data_size_bytes": 1024,
+      "source_rank": 0
+    }
+  ],
+  "source_cases_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_batch_broadcast_cases_20261119zzcw.json",
+  "source_cases_sha256": "e28e23d5d926aca97c00837ac927a2bbf3b78196f7bdbce2e5669f5ccd6edf02",
+  "scope": "Actual accepted TP2 get_batch payload identities; target-runtime broadcast cost is not yet measured."
+}
