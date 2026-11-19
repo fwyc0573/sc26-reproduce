@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Formal Dense ranks 0-2 submitted on distinct nodes; dl unknown counts match the predicted out-of-CMD groups; formal Q6 analysis delegated to Codex b538918a. |
 | 2026-11-19 | Formal Dense matrix prepared (9dbdf5f) after node-exclusion and absent-job corrections; submission delegated to Pi dense-formal-matrix-1119fm. |
 | 2026-11-19 | Measured TP2 broadcast entry in the analytical NCCL profile accepted after a singleton-rule correction; dw Succeeded and released. |
 | 2026-11-19 | TP2 broadcast measured (39.0-41.2 µs); dk rerouted unpinned as dw; broadcast pricing delegated to Codex. |
@@ -6281,3 +6282,13 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 - estimate (inference from zzdj container durations of 921-1019 s per single command): about 3.1-3.4 h per rank job; not yet measured.
 - in-progress (ds4-exec label dense-formal-matrix-1119fm, prompt /data/ycfeng/tmp/ds4_runs/prompts/dense-formal-matrix-1119fm.md): rank 0..3 dry-run then submission, one at a time, each after the previous job is bound; confirm first command PASS on every rank.
 - in-progress (ds4-exec label dense-native-reroute-1119dw): dl exp-1119-190116-533934 Succeeded with qualified_compute=false and 2100 unknown activities (780 kernels; the rest memory activities), 0 unclassified compute, as expected; dm exp-1119-191212-812691 running on cpu-0113.
+
+### 2026-11-19 20:00 HKT — Formal matrix running; native residual counts explained; formal Q6 analysis delegated
+
+- in-progress (ds4-exec label dense-formal-matrix-1119fm): rank 0 exp-1119-194124-243881 on gpu-h800-0180, rank 1 exp-1119-194204-666846 on gpu-h800-0298, both Running with H800 visible in the worker business file; rank 2 exp-1119-194326-694979 submitted 19:43 and waiting for a node; rank 3 pending. The worker saves `started_at` only when a command ends, so the first visible progress appears after repetition0 off.
+- finding (lead, from the dl JSON and the 17:30 decision): dl's 2100 unknown activities = 30 samples × (2×16 + 2×19), 780 kernels = 30 × (5+5+8+8) and 1320 memory = 30 × 44, exactly the predicted out-of-CMD groups of test_report_2026-11-19_target_native_attribution.md (ranks 0/1: 5 kernels + 11 memcpy; ranks 2/3: 8 kernels + 11 memcpy). `qualified_compute=false` comes from the analyzer still applying "zero unknown" instead of the accepted "zero unexplained" rule; no new capture defect is indicated. dm (still running at 2 CPU / 16 GB, one SQLite query per kernel on JuiceFS) confirms names and enclosing ranges for repetition 0.
+- correction to the 19:45 record: dm binds only its own two scripts and the dl JSON, so the native analyzers are not frozen by a live job.
+- decision (lead): the formal comparison reuses the old Dense formal methodology (test_report_2026-11-14_dense_formal_comparison.md): compute verdict = fake on_nvtx GPU-active union vs native dw GPU-active union per rank/phase/total; CMD toggle and CMD elapsed vs active are explanatory; step verdict = simulator on formal `on` event inputs vs native trace-off ac, each repetition separately; active_on_nvtx and event_on_nvtx simulations are diagnostic.
+- in-progress (ds4-exec label dense-compare-inputs-1119ci, prompt /data/ycfeng/tmp/ds4_runs/prompts/dense-compare-inputs-1119ci.md): task 1 copied the small ac, zzdj and do cloud files to /data/ycfeng/tmp/sc26-dense-compare-inputs-20261119 (125 files, every sha256 equal on both sides, profiles excluded); task 2 copies formal repetition0 `on` directories when all four ranks finish them.
+- in-progress (Codex b538918a-dc60-4670-8a65-eb99861681eb, brief codex_assignment_2026-11-19_dense_formal_analysis.md): explained-residual rule in the native/fake attribution, formal compute and step comparison, and a CPU job launcher with `native` (dw re-attribution, runnable now) and `formal` (after matrix release) kinds; no platform or cloud access, no simulator or frozen-source edits.
+
