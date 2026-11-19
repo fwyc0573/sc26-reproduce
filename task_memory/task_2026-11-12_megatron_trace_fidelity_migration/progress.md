@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Released `formal2` ranks 0–3 (48/48 PASS, 1,678 unchanged sources) and completed `20261119formalq6` (step `event_on` 3/3 PASS; fake out-of-CMD residual pattern verified across 240/240 samples; native `dp_allreduce` `_coalescing_manager` kernel inclusion isolated as the ~42 ms backward discrepancy). |
 | 2026-11-19 | Recorded user authorization (A1) to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session and verified live `Running` status of `formal2` jobs. |
 | 2026-11-19 | Reviewed, corrected (`cpu: 16 -> 64`, per-rank threads `16 -> 8`), verified (447 passed) and committed Qwen formal Q6 preparation on `trace-fidelity-qwen-formal` (`b3bbdb6`); verified `formal2` local status (10/12 PASS per rank, 1,678 frozen hashes intact); paused RJob/cloud actions on Antigravity `/ds4-exec` route authorization. |
 | 2026-11-19 | Native backward spread traced to the DP all-reduce kernel (dx); handoff recorded for other sessions. |
@@ -6393,3 +6394,35 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 - **authorized (user answer A1):** run StepMind Python `RJobBackend` operations (`STEPMIND_BACKEND=rjob` with `i-fengyicheng` personal auth) directly from this Antigravity HOST session (`net:[4026531992]`), keeping `/mnt/codesign-exp/ycfeng` cloud-volume access inside RJob / 0-GPU CPU workers and leaving `/data/ycfeng/codex-home/skills/ds4-exec/` unchanged. Recorded in `requirements.md`.
 - **verified (personal StepMind API from HOST):** `exp-1119-202327-672382` (rank 0), `exp-1119-202457-299938` (rank 1), `exp-1119-202537-232480` (rank 2), and `exp-1119-202617-531871` (rank 3) all report `creator: "i-fengyicheng"` and live `phase: "Running"`; all four wrapper/launcher PIDs (`4017803`/`4017804`, `4041734`/`4041735`, `4051240`/`4051241`, `4062401`/`4062402`) remain alive with `10/12 PASS` per rank.
 - **next:** reactively await `formal2` launcher completion, run `release_target_dense_timing_matrix.py` on ranks 0–3, and submit 0-GPU CPU job `submit_target_dense_q6_analysis.py --kind formal --marker 20261119formalq6`.
+
+### 2026-11-20 00:28 HKT — `formal2` released (48/48 PASS); `20261119formalq6` completed (`event_on` step PASS; fake residuals and `dp_allreduce` coalescing gap diagnosed)
+
+- **completed (`formal2` completion and source release):** all four local launchers exited `0` (`LAUNCHER_EXIT 0`) between `23:51:17` and `23:58:42` HKT; `release_target_dense_timing_matrix.py --rank N --owner-exit-code 0` succeeded for ranks `0..3`, freeing all 1,678 source bindings (`source_hashes_unchanged=True`, `freeze_released=True`, `image_verified=True`, `source_mount_verified=True`).
+
+  | Rank | Job | Node | Terminal phase | Owner / Container exit | Restarts | Frozen sources | Commands |
+  | ---: | --- | --- | --- | --- | ---: | ---: | --- |
+  | 0 | `exp-1119-202327-672382` | `gpu-h800-0042.host.platform.shaipower.com` | `Succeeded` | `0` / `[0]` | `0` | 1,678 (`unchanged=True`) | `12/12 PASS` (`off`/`nvtx`: `0/0/0`, `on`/`on_nvtx`: `140/80/220` coarse/PP/raw; `nvtx`/`on_nvtx` profiles `18.95–19.06 MB`) |
+  | 1 | `exp-1119-202457-299938` | `gpu-h800-0036.host.platform.shaipower.com` | `Succeeded` | `0` / `[0]` | `0` | 1,678 (`unchanged=True`) | `12/12 PASS` (`off`/`nvtx`: `0/0/0`, `on`/`on_nvtx`: `140/80/220` coarse/PP/raw; `nvtx`/`on_nvtx` profiles `18.90–18.98 MB`) |
+  | 2 | `exp-1119-202537-232480` | `gpu-h800-0133.host.platform.shaipower.com` | `Succeeded` | `0` / `[0]` | `0` | 1,678 (`unchanged=True`) | `12/12 PASS` (`off`/`nvtx`: `0/0/0`, `on`/`on_nvtx`: `180/80/260` coarse/PP/raw; `nvtx`/`on_nvtx` profiles `19.74–19.89 MB`) |
+  | 3 | `exp-1119-202617-531871` | `gpu-h800-0180.host.platform.shaipower.com` | `Succeeded` | `0` / `[0]` | `0` | 1,678 (`unchanged=True`) | `12/12 PASS` (`off`/`nvtx`: `0/0/0`, `on`/`on_nvtx`: `180/80/260` coarse/PP/raw; `nvtx`/`on_nvtx` profiles `19.74–19.92 MB`) |
+
+  All 48 commands recorded `15` recorded steps, `60` pipeline receives, and `15` strict reductions (`48/48 PASS`, `0` failed).
+
+- **completed (`20261119formalq6` 0-GPU CPU analysis):** dry-run exited `0` (`0` GPU / `4` CPU / `64000Mi`, `1` replica, `162` bound sources, `5` prerequisites); submitted `exp-1120-000001-326951` on `cpu-0119.host.platform.basemind.com`, `Succeeded` (`00:00:01–00:25:34` HKT), `owner_exit_code=0`, `container_exit_codes=[0]`, `restartCount=0`, `source_hashes_unchanged=True`, `freeze_released=True`, `execution_completed=True`, `native_compute_qualified=True`, `q6_complete=True`, `q6_passed=False`, `simulation_failures=[]`. Output `target_dense_q6_analysis_20261119formalq6.json` (cloud `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_q6_20261119formalq6/`).
+
+- **step simulation results (`event_on` vs native trace-off `ac`):** all three formal repetitions PASS `<=10%` (`simulation_failures=[]`):
+  - `rep=0`: predicted `390.340000 ms` vs actual `369.200800 ms`, abs `21.139200 ms`, rel `5.725665%`, `PASS` (`0/10` samples `>10%`).
+  - `rep=1`: predicted `395.645000 ms` vs actual `361.770470 ms`, abs `33.874530 ms`, rel `9.363542%`, `PASS` (`1/10` samples `>10%`).
+  - `rep=2`: predicted `385.500000 ms` vs actual `367.852308 ms`, abs `17.647692 ms`, rel `4.797494%`, `PASS` (`1/10` samples `>10%`).
+  - Diagnostic `event_on_nvtx` FAIL (`57.15%` / `61.14%` / `56.72%`, Nsight perturbation); `active_on_nvtx` `NOT_RUN` (`120/120` rank-samples refused conversion because fake compute is `UNQUALIFIED` without a fake residual policy).
+
+- **fake out-of-CMD residual provenance:** across all `240/240` fake measured rank-samples (`fake_on_nvtx` and `fake_nvtx`, `60/60` per rank-pair/mode), every sample has the exact same deterministic ordered launch sequence (`16` activities on ranks 0/1 = 5 kernels + 11 memcpy; `19` on ranks 2/3 = 8 kernels + 11 memcpy): `zeros/zero_/fill_` (1 kernel), `add_` (4 kernels), `to/_to_copy/copy_` + `item/_local_scalar_dense` in order `(construct, read, construct, read, read, construct, read, read, construct, read, read)` (11 memcpy), and on ranks 2/3 `cat/vstack` (1), `sum` (1), `div` (1). Unqualified solely because no source-bound fake residual policy was supplied yet.
+
+- **compute comparison (`fake_on_nvtx` vs `native_dw`) and root cause:** all 48 cells have `verdict=UNQUALIFIED` (missing fake policy); numerically:
+  - `forward` (12/12 cells within `5%`): `0.047389%` – `1.499494%` (`15.84–17.44 ms` vs `15.96–17.60 ms`).
+  - `optimizer` (12/12 cells within `5%`): `0.000482%` – `0.337589%` (`82.20–82.55 ms` vs `81.96–82.51 ms`).
+  - `backward` (0/12 within `5%`): fake `53.532804–54.086979 ms` vs native `95.310254–103.023400 ms` (`43.384592%` – `47.675560%`).
+  - `total` (0/12 within `5%`): fake `151.892226–153.567867 ms` vs native `193.782560–202.622782 ms` (`21.369491%` – `24.239858%`).
+  - **Root cause verified (`dx` + `param_and_grad_buffer.py:769-793` + `core020_capture.py:193-210,383`):** `_ParamAndGradBucketGroup.start_grad_sync` wraps `torch.distributed.all_reduce` in `with _coalescing_manager(communication_group, async_ops=async_op) as cm:`; inside the `with` block `all_reduce` only queues the work and exits `CMD.phase_range("comm")`, so `_coalescing_manager.__exit__()` launches the coalesced `ncclDevKernel_AllReduce_Sum_f16_RING_LL` (~`41.70–43.10 ms`) outside `"comm"` and directly under `dp_allreduce|phase=compute`. Subtracting the `dx`-measured NCCL all-reduce kernel leaves native pure backward compute at `53.54–54.55 ms`, matching fake `53.53–54.09 ms`.
+
+- **next:** hand back to planning model to review (a) source-bound fake residual policy (`--fake-residual-policy`), (b) handling of the `dp_allreduce` `_coalescing_manager` communication-vs-compute boundary / two-way backward reporting for `test_report_2026-11-19_target_dense_formal_q6.md`, and (c) merging `trace-fidelity-qwen-formal` (`b3bbdb6`) into MAIN.
