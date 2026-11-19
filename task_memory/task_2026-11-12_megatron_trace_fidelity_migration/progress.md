@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Archived native attribution and residual diagnosis; all four metadata slices integrated and38 regressions pass; actual Dense trace remains running. |
 | 2026-11-19 | TP/embedding CPU slice verified and released; active PP/optimizer/DP integrated; actual trace/simulator is next. |
 | 2026-11-19 | Verified synchronous native DP bucket capture and full CPU parser/timeline regression; retained finalizer/overlap/GPU gates. |
 | 2026-11-19 | Verified optimizer actual group capture/parser/prediction/matching; DP/finalization remains the next slice. |
@@ -123,11 +124,13 @@
 | 2026-11-13 | Clarified coarse timing and independent attribution semantics; corrected diagnostic labels and checked existing launchers. |
 | 2026-11-13 | Qualified all native input steps, collected the applied observation correction, and prepared strict matched compute comparison. |
 
-## Current Integration — 2026-11-19 14:14 HKT
+## Current Integration — 2026-11-19 14:34 HKT
 
-PP (7d52b78), optimizer (58f4c29) and synchronous DP bucket (a3d950e) are independently verified and now integrated on active as75eb850/a16849d/42fae24. This TP/shared-embedding slice passes8 actual-method CPU cases,16 bucket/8 capture/4 optimizer regressions and38 semantic tests in company exp-1119-140132-687608. Owner/container0/restart0 and744 unchanged sources are independently released in [release](target_gradient_finalization_release_20261119zzar.json); see [TP/embedding report](test_report_2026-11-19_target_gradient_finalization.md). Active merged37-test verification passes. No runtime readers now freeze either branch's capture sources.
+All four verified metadata slices are integrated: PP75eb850, optimizer a16849d, synchronous DP42fae24 and TP/shared embedding91c8356. Merged38 regressions pass in2.44s. Port TP/EP F/B metadata also passes actual company Gloo2 exp-1119-142630-809274 (8cases/56 native calls/48 metadata,38 regressions),745 sources independently released; merge awaits current active reader release.
 
-Native four-H800 exp-1119-010223-262756 completed its three repetitions; active independent release checks1826 sources. Completed CPU attribution exp-1119-135805-733478 retains120 measured rank-steps,5100 unknown activities/0 orphan correlations/0 unclassified compute; qualified_compute=False. Profiled607.057685ms is65.027559% above unprofiled367.852308ms, so it is a diagnostic. Current task GPU allocation is0. Accepted20ranks/300 strict-state steps remain complete. Next P5b is actual Dense trace/simulator admission, Qwen TP/EP forward/backward metadata and supported overlap. Current matrix does not enable per-token loss; do not add unsupported token communication. The48-command formal matrix remains unsubmitted/stale. P3/P4/P5b/P6B/P6A/P7 remain unfinished; fixedtarget, B-before-A,8H800 and5%/10% remain unchanged.
+Native three-repetition GPU and both CPU analyses have completed/released. There are120 measured native rank-steps; attribution retains5100 unknown activities/zero orphans/zero unclassified compute, qualified_compute=False. Residual repetition0/sample5 onall4ranks has5kernels+32memcpy perrank. See [native attribution report](test_report_2026-11-19_target_native_attribution.md). Profiled step607.057685ms versus unprofiled367.852308ms is a65.027559% diagnostic perturbation, not formal accuracy.
+
+Active Dense exp-1119-141407-484522 / owner93294 remainsRunning,1/8H800,1669 active source hashes frozen. Next: consume actual updated trace, verify real PP/DP/embedding/optimizer metadata and simulator admission; release then consolidate the verified TP/EP port. Qwen timing entry/actual GPU TP+EP trace and supported overlap follow. Preserve20 ranks/300 accepted strict-state steps and fullsize CPU admission; do not repeat them. P3/P4/P5b/P6B/P6A/P7 remain TODO. Formal48 commands are unsubmitted and need new source/count bindings. Fixedtarget, B-before-A, aggregate8H800 and5%compute/10%step criteria are unchanged.
 
 ## Previous Integration — 2026-11-19 02:49 HKT
 

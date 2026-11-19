@@ -1,0 +1,105 @@
+{
+  "checked_at": "2026-11-19T06:30:25.954162+00:00",
+  "full_report_sha256": "22024b282b064d79c4f6142846ce96d6c43fa31c6d4c2d43a2be81c9f630da8e",
+  "cloud_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_unknown_20261119zzau/analysis.json",
+  "scope": "Read-only diagnosis of corrected native repetition0/sample5 on all four ranks; names are diagnostic only, not an attribution rule or accuracy pass.",
+  "ranks": [
+    {
+      "rank": 0,
+      "sample": 5,
+      "unknown_by_kind": {
+        "kernel": 5,
+        "memcpy": 32
+      },
+      "unknown_kernel_names": {
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)": 1,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)": 4
+      },
+      "known_kernel_count_by_operation": {
+        "optimizer_step": 1046,
+        "forward_step": 1168,
+        "_communicate": 5,
+        "backward_step": 2652,
+        "dp_allreduce": 5,
+        "all_reduce": 6,
+        "broadcast": 1
+      }
+    },
+    {
+      "rank": 1,
+      "sample": 5,
+      "unknown_by_kind": {
+        "kernel": 5,
+        "memcpy": 32
+      },
+      "unknown_kernel_names": {
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)": 1,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>>(int, T2, T3)": 4
+      },
+      "known_kernel_count_by_operation": {
+        "optimizer_step": 1046,
+        "forward_step": 1168,
+        "_communicate": 5,
+        "backward_step": 2652,
+        "dp_allreduce": 5,
+        "all_reduce": 6,
+        "broadcast": 1
+      }
+    },
+    {
+      "rank": 2,
+      "sample": 5,
+      "unknown_by_kind": {
+        "kernel": 16,
+        "memcpy": 32
+      },
+      "unknown_kernel_names": {
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)": 1,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<int>, std::array<char *, (unsigned long)3>>(int, T2, T3)": 4,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)": 4,
+        "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)": 4,
+        "void at::native::<unnamed>::CatArrayBatchedCopy_alignedK_contig<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)2, (int)128, (int)1, (int)16>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)": 1,
+        "void at::native::reduce_kernel<(int)256, (int)2, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)": 1,
+        "void at::native::unrolled_elementwise_kernel<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float>>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)": 1
+      },
+      "known_kernel_count_by_operation": {
+        "optimizer_step": 1035,
+        "_communicate": 5,
+        "forward_step": 1224,
+        "loss_func": 32,
+        "backward_step": 2704,
+        "dp_allreduce": 5,
+        "all_reduce": 7,
+        "broadcast": 1
+      }
+    },
+    {
+      "rank": 3,
+      "sample": 5,
+      "unknown_by_kind": {
+        "kernel": 16,
+        "memcpy": 32
+      },
+      "unknown_kernel_names": {
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)": 1,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<int>, std::array<char *, (unsigned long)3>>(int, T2, T3)": 4,
+        "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)": 4,
+        "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)": 4,
+        "void at::native::<unnamed>::CatArrayBatchedCopy_alignedK_contig<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)2, (int)128, (int)1, (int)16>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)": 1,
+        "void at::native::reduce_kernel<(int)256, (int)2, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)": 1,
+        "void at::native::unrolled_elementwise_kernel<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float>>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)": 1
+      },
+      "known_kernel_count_by_operation": {
+        "optimizer_step": 1035,
+        "_communicate": 5,
+        "forward_step": 1224,
+        "loss_func": 32,
+        "backward_step": 2704,
+        "dp_allreduce": 5,
+        "all_reduce": 7,
+        "broadcast": 1
+      }
+    }
+  ],
+  "source_inference": "Five integer kernels are consistent with native schedule total_num_tokens initialization plus four microbatch additions at schedules.py:2357,2397,2444. This is source inference; no new attribution rule was applied. The 32 memcpy sites remain unproven."
+}
