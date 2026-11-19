@@ -1,0 +1,50 @@
+{
+  "execution_completed": true,
+  "started_at": "2026-11-19T10:36:26.947538+00:00",
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py",
+    "--cases",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_cases_20261119ds.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_broadcast_20261119ds",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10",
+    "--repetitions",
+    "3"
+  ],
+  "scope": "Independent synchronized target-runtime TP2 broadcasts of actual get_batch payloads; not model, compute, overlap or whole-step acceptance.",
+  "source_hash_verdict_before": {
+    "/data/ycfeng/tmp/megatron-target-broadcast-launch-20261119ds.py": true,
+    "/data/ycfeng/tmp/megatron-target-broadcast-worker-20261119ds.py": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_cases_20261119ds.json": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_batch_broadcast_cases_20261119zzcw.json": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115fk.json": true
+  },
+  "returncode": 0,
+  "source_hash_verdict_after": {
+    "/data/ycfeng/tmp/megatron-target-broadcast-launch-20261119ds.py": true,
+    "/data/ycfeng/tmp/megatron-target-broadcast-worker-20261119ds.py": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_cases_20261119ds.json": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_batch_broadcast_cases_20261119zzcw.json": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115fk.json": true
+  },
+  "source_hashes_unchanged": true,
+  "measurements_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_broadcast_20261119ds/measurements.json",
+  "measurements_sha256": "dd04a1743dc95c4417adc16b98a1e8b2abe4f7a4992b2bf07f8a47e2931fe86e",
+  "profile_table": {
+    "broadcast|TP|2|2048": 0.041152000427246094,
+    "broadcast|TP|2|65536": 0.03956799954175949,
+    "broadcast|TP|2|1024": 0.0390079990029335
+  },
+  "finished_at": "2026-11-19T10:37:56.904752+00:00"
+}

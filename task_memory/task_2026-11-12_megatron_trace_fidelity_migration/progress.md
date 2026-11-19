@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | TP2 broadcast measured (39.0-41.2 µs); dk rerouted unpinned as dw; broadcast pricing delegated to Codex. |
 | 2026-11-19 | Dense get_batch recapture zzdj PASS; four-rank simulator admission do PASS (10 samples); Qwen expert/TP CUDA timing dq PASS; native observer dk waiting for GPUs; TP2 broadcast measurement preparation delegated. |
 | 2026-11-19 | Released first batch CPU failure, corrected broadcast source rank parsing, and verified39 local regressions; full native schedule proof remains pending. |
 | 2026-11-19 | Verified four-rank actual Dense metadata and Qwen timing CPU admission; released completed readers and recorded explicit-H800 CPU successors. |
@@ -6250,3 +6251,11 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 - housekeeping: Pi turn 3 wrote an early 682-byte draft `q2_report.md` into the worktree root (its final 3364-byte version is in scratch); the lead deleted the stray draft.
 - in-progress (ds4-exec label broadcast-measure-1119dt, prompt broadcast-measure-1119dt.md): dry-run PASS (2 GPU/8 CPU/64000Mi, replicas 1, aggregate 6); TP2 broadcast measurement exp-1119-183117-874688 submitted, node gpu-h800-0368.
 - prepared: dk release script /data/ycfeng/tmp/sc26-release-dense-native-20261119du.py (zzam template with only the business, receipt and release-file names changed to dk/du).
+
+### 2026-11-19 19:05 HKT — TP2 broadcast measured on H800; native observer dk rerouted unpinned as dw
+
+- completed (ds4-exec label broadcast-measure-1119dt; report /data/ycfeng/tmp/ds4_runs/broadcast-measure-1119dt/scratch/report_broadcast_measure_20261119dt.md): exp-1119-183117-874688, 2 H800 on gpu-h800-0368 (NV8 topology), Torch 2.11.0+cu130, NCCL 2.28.9; Succeeded/exit0/restart0, source hashes unchanged. Business target_qwen_tp_broadcast_business_20261119ds.json (measurements_sha256 dd04a174…): `broadcast|TP|2|1024` 0.039008 ms (repetition medians 0.041984/0.039008/0.037984), `broadcast|TP|2|2048` 0.041152 ms (0.041152/0.041568/0.040624), `broadcast|TP|2|65536` 0.039568 ms (0.039568/0.039152/0.041824). Per-rank measured sample maxima 0.051-0.065 ms. The three sizes are latency-bound, so their values are nearly equal.
+- in-progress (Codex a5a83f37-e5e0-4dbc-a33d-0d87aec3f927, brief codex_assignment_2026-11-19_tp_broadcast_profile.md): measured `broadcast` INTRA_COMM group-size-2 entry in NCCL_COMM_DB and routing of get_batch broadcast sub-operations; unmeasured group sizes and cross-node broadcasts must fail clearly.
+- evidence (ds4-exec label zzdj-release-admission-1119dr, turn 4, read-only): dk exp-1119-172827-388339 stayed Starting/Unschedulable since 17:28 because its required node gpu-h800-0246 has 8/8 GPUs held by another user's non-preemptible interactive job without an end time, and the node carries offboard reason GPU_CARD_LOSS; 12 other H800 nodes had free capacity.
+- decision (lead): stop dk (never started, nothing lost) and submit the same native NVTX attribution work without the node pin as dw. The node pin only served the Nsight-perturbation comparison against trace-off reference ac, which is diagnostic and not a gate; dw records `worker_node` and `off_reference_node` instead. Prepared /data/ycfeng/tmp/sc26-target-dense-nvtx-{launch,worker}-20261119dw.py from the dk pair (node pin and node assertion removed; dk, dq and ds receipts counted in the 8-H800 limit) and retargeted release du, analysis dl and residual reader dm from dk to dw.
+- in-progress (ds4-exec label dense-native-reroute-1119dw, prompt /data/ycfeng/tmp/ds4_runs/prompts/dense-native-reroute-1119dw.md): stop dk through rjob_stop.sh, dry-run and submit dw, then du -> dl -> dm.

@@ -1,0 +1,170 @@
+{
+  "created_at": "2026-11-19T10:31:17.873465+00:00",
+  "gpu": 2,
+  "workers": 1,
+  "cpu_per_worker": 8,
+  "mem_gb_per_worker": 64,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "command": [
+    "/bin/bash",
+    "-c",
+    "export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nmkdir -p /workspace/tmp/target_qwen_tp_broadcast_20261119ds\nexport TMPDIR=/workspace/tmp/target_qwen_tp_broadcast_20261119ds\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport TRITON_CACHE_DIR=/workspace/tmp/target_qwen_tp_broadcast_20261119ds/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/target_qwen_tp_broadcast_20261119ds/inductor\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/tmp/megatron-target-broadcast-worker-20261119ds.py"
+  ],
+  "measurement_command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc-per-node",
+    "2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py",
+    "--cases",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_cases_20261119ds.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_broadcast_20261119ds",
+    "--warmup-steps",
+    "5",
+    "--measured-steps",
+    "10",
+    "--repetitions",
+    "3"
+  ],
+  "cloud_output": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_broadcast_20261119ds",
+  "business_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_business_20261119ds.json",
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "repetitions": 3,
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "aggregate_committed_gpus_including_this": 6,
+  "resource_jobs": {
+    "exp-1119-172827-388339": {
+      "phase": "Starting",
+      "gpu": 4,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_nvtx_submission_20261119dk.json"
+    },
+    "exp-1119-175805-112107": {
+      "phase": "Succeeded",
+      "gpu": 1,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_timing_submission_20261119dq_rank0.json"
+    },
+    "exp-1119-175836-450815": {
+      "phase": "Succeeded",
+      "gpu": 1,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_timing_submission_20261119dq_rank4.json"
+    },
+    "exp-1119-172856-896045": {
+      "phase": "Succeeded",
+      "gpu": 1,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_fit_submission_20261119zzdj_rank0.json"
+    },
+    "exp-1119-173041-951684": {
+      "phase": "Succeeded",
+      "gpu": 1,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_fit_submission_20261119zzdj_rank1.json"
+    },
+    "exp-1119-173107-760910": {
+      "phase": "Succeeded",
+      "gpu": 1,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_fit_submission_20261119zzdj_rank2.json"
+    },
+    "exp-1119-173116-431808": {
+      "phase": "Succeeded",
+      "gpu": 1,
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_fit_submission_20261119zzdj_rank3.json"
+    }
+  },
+  "freeze_released": false,
+  "source_sha256": {
+    "/data/ycfeng/tmp/megatron-target-broadcast-launch-20261119ds.py": "c2b2625f493418872a29bfdedabbed068aee480901f21f804a1a940c176cee3b",
+    "/data/ycfeng/tmp/megatron-target-broadcast-worker-20261119ds.py": "f2fae0d3130931e70ed811fbd5aa2c980fe2f660750d58bbce46934e25c16efe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py": "27bb9c143f9beef7c2b14253f54cb45e9158be632316fadaaef4f3f6e064aa6d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_cases_20261119ds.json": "d27a3dc318c98a891a51420481c727e44eb3a6a98cd8ffcacef5469c465d7dc6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_batch_broadcast_cases_20261119zzcw.json": "e28e23d5d926aca97c00837ac927a2bbf3b78196f7bdbce2e5669f5ccd6edf02",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115fk.json": "d54da1c4719805ff9434146a12695ca43983f4bb6bfacaefb8be64c7a327dc0d"
+  },
+  "scope": "Independent synchronized target-runtime TP2 broadcasts of actual get_batch payloads; not model, compute, overlap or whole-step acceptance.",
+  "name": "exp-1119-183117-874688",
+  "source_hash_verdict": {
+    "/data/ycfeng/tmp/megatron-target-broadcast-launch-20261119ds.py": true,
+    "/data/ycfeng/tmp/megatron-target-broadcast-worker-20261119ds.py": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_broadcast_cases_20261119ds.json": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_batch_broadcast_cases_20261119zzcw.json": true,
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115fk.json": true
+  },
+  "source_hashes_unchanged": true,
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1119-183117-874688-cfcd2084",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-19T10:31:35Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-19T10:37:58Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-19T10:37:58Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-11-19T10:31:25Z"
+            }
+          ],
+          "hostIP": "10.191.0.41",
+          "podIP": "10.191.0.41",
+          "podIPs": [
+            {
+              "ip": "10.191.0.41"
+            }
+          ],
+          "startTime": "2026-11-19T10:31:35Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-19T10:36:25Z",
+                  "finishedAt": "2026-11-19T10:37:56Z",
+                  "containerID": "containerd://80ae7f154101e4ea88ab09b66f1ad83d1a98b86e356b307e774026df1a67a72e"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://80ae7f154101e4ea88ab09b66f1ad83d1a98b86e356b307e774026df1a67a72e",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0368.host.platform.shaipower.com",
+          "finishTimestamp": "2026-11-19T10:37:59Z"
+        }
+      }
+    ]
+  },
+  "terminal_observed": true
+}
