@@ -343,7 +343,7 @@ class CMD:
         if not self._is_kernel_ground_truth_phase_enabled():
             yield
             return
-        roots = output_tensors if isinstance(output_tensors, list) else [output_tensors]
+        roots = output_tensors if isinstance(output_tensors, (list, tuple)) else [output_tensors]
         nodes = [tensor.grad_fn for tensor in roots if tensor is not None and tensor.grad_fn is not None]
         visited = set()
         handles = []

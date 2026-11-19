@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Explained all residual activities by source; fixed late loss-scale root labelling and one observer norm read; defined the explained-residual check for the GPU recapture. |
 | 2026-11-19 | Corrected sample5 residual counts from the retained raw per-rank report; marked the old GPU status as historical. |
 | 2026-11-19 | Archived completed native three-repetition attribution, residual activity diagnosis and consolidated 38-test result. |
 
@@ -41,3 +42,22 @@ The original native launch identity isexp-1119-010223-262756; CPU attribution id
 [Native business](target_dense_native_nvtx_business_20261119d.json), [selected attribution](target_dense_native_attribution_20261119zzav.json), [native release](target_dense_native_nvtx_release_20261119zzam.json), [CPU attribution release](target_dense_native_nvtx_compute_release_20261119zzar.json), [residual selected evidence](target_dense_native_unknown_selected_20261119zzbe.json) and [residual reader release](target_dense_native_unknown_release_20261119zzaz.json) bind exact identities and source/report hashes. Large SQLite/Nsight/launches reports remain at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_nvtx_20261119d`.
 
 Historical snapshot at initial report publication: exp-1119-141407-484522 read1669 frozen active sources and used1/8H800. It has since completed and released its sources; actual Dense four-rank metadata passed. The complete simulator then proved missing get_batch capture. See current plan.md/progress.md and the batch capture report for live work. The formal48-command matrix remains unsubmitted/stale; accepted20 logical ranks/300 strict-state steps are preserved.
+
+## Residual activity explanation and late-root correction (2026-11-19)
+
+Codex request `08815988-244a-4fda-87b2-eea4a9914527` ([report](codex-implement-08815988-244a-4fda-87b2-eea4a9914527/implementation.md)) traced every residual activity of repetition 0/sample 5 to native source, using the retained [residual JSON](target_dense_native_unknown_20261119zzau.json), the pinned target source and CPU execution of the actual native schedule, `train_step` and reporting helpers. This is source and CPU evidence; CUDA confirmation comes from the next GPU capture.
+
+| Group (per rank, per sample) | Ranks 0/1 | Ranks 2/3 | Native source | Native CMD scope | Status |
+| --- | ---: | ---: | --- | --- | --- |
+| Batch host-to-device copies (5 fields × 4 microbatches) | 20 memcpy | 20 memcpy | `pretrain_gpt.py:147` | get_batch | Covered by the committed get_batch capture (d077820); not present in the historical capture |
+| Late loss-scale `MulBackward0` (mul + sum-reduce × 4) | 0 | 8 kernels | `schedules.py:570-571` | backward_step | Fixed now: labels follow the actual autograd entry |
+| `total_num_tokens` fill + 4 adds | 5 kernels | 5 kernels | `schedules.py:2357, 2397, 2444` | none | Native schedule bookkeeping |
+| End-of-step loss reporting (cat, sum, div) | 0 | 3 kernels | `training.py:3601, 3603` | none | Native reporting |
+| Scalar bookkeeping (rerun decision, samples-seen, update-success, grad-norm stat) | 10 memcpy | 10 memcpy | `rerun_state_machine.py:268-270`, `training.py:3287-3294`, `common_utils.py:379-404` | none | Native reporting |
+| Observer grad-norm reads | 2 memcpy | 2 memcpy | `core020_capture.py` optimizer wrapper | none (observer) | Reduced to 1 by converting the norm once |
+
+Spot check by Claude from the residual JSON: every rank has 24 `aten::to` copies (20 batch + 4 scalar constructors) and 8 `aten::item` reads; the 4 mul and 4 sum-reduce kernels on ranks 2/3 sit inside `autograd::engine::evaluate_function: MulBackward0`.
+
+Changes: `core020_capture.py` binds backward provenance to the actual graph passed to `torch.autograd.backward` / `schedules.custom_backward` inside the backward_step CMD, after native loss scaling, only when phase labelling is on; `cmd.py` accepts tuple roots; the optimizer wrapper converts the grad norm once. New regression `tests/unit_tests/profiler/test_core020_backward_provenance.py` fails 3/6 against the previous sources (Claude rerun) and passes 6/6 now; probe `tests/integration/megatron_fidelity/probe_target_loss_scale_provenance.py` runs the pinned native `backward_step`/`custom_backward`. Claude reruns: profiler suite 56 passed in 2.32s, 41-test simulator set 41 passed in 2.13s, `TARGET_LATE_ROOT_PROVENANCE_PASS 4`, `TARGET_CAPTURE_CPU_PASS 8`.
+
+Decision (Claude, within the existing scope): the attribution check for the next capture changes from "zero unknown activities" to "zero unexplained activities". Every activity must lie in a CMD scope or in one of the source-identified out-of-CMD native groups above, with exact per-sample counts: ranks 0/1 5 kernels + 11 memcpy, ranks 2/3 8 kernels + 11 memcpy. Their counts and GPU time are reported per rank, never attributed to a neighbouring CMD. Estimated GPU time from the retained sample is about 30-40 µs per rank-step, about 0.01% of the 367.85 ms reference step. Thresholds (compute ≤5%, step ≤10%) and the protocol are unchanged. Adding new CMD names for this bookkeeping would change the trace vocabulary and simulator for no measurable accuracy gain.

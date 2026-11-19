@@ -94,6 +94,27 @@ class CoarseCapture:
                 return function(*args, **kwargs)
         return measured
 
+    @contextmanager
+    def _backward_provenance(self, command):
+        if not command._is_kernel_ground_truth_phase_enabled():
+            yield
+            return
+
+        def observed_backward(function):
+            signature = inspect.signature(function)
+            output_name = next(iter(signature.parameters))
+
+            @wraps(function)
+            def observed(*args, **kwargs):
+                output = signature.bind(*args, **kwargs).arguments[output_name]
+                with command.autograd_provenance(output):
+                    return function(*args, **kwargs)
+            return observed
+
+        with patch.object(torch.autograd, "backward", observed_backward(torch.autograd.backward)), \
+                patch.object(schedules, "custom_backward", observed_backward(schedules.custom_backward)):
+            yield
+
     def observed(self, function, name, phase):
         @wraps(function)
         def observe(*args, **kwargs):
@@ -269,7 +290,6 @@ class CoarseCapture:
         signature = inspect.signature(original_step)
         original_forward = schedules.forward_step
         original_backward = schedules.backward_step
-        backward_signature = inspect.signature(original_backward)
         original_loss = schedules.forward_step_calc_loss
         loss_signature = inspect.signature(original_loss)
 
@@ -286,9 +306,9 @@ class CoarseCapture:
                 return original_backward(*args, **kwargs)
             self.state = "cooldown" if self.current["backward_count"] >= self.microbatches - self.warmup_microbatches else "steady"
             self.current["backward_count"] += 1
-            output = backward_signature.bind(*args, **kwargs).arguments["output_tensor"]
-            with self.operation("backward_step") as command, command.autograd_provenance(output):
-                return original_backward(*args, **kwargs)
+            with self.operation("backward_step") as command:
+                with self._backward_provenance(command):
+                    return original_backward(*args, **kwargs)
 
         @wraps(original_loss)
         def loss(*args, **kwargs):
@@ -322,11 +342,12 @@ class CoarseCapture:
                 with self.operation("optimizer_step", "finalize"):
                     result = original_optimizer(*opt_args, **opt_kwargs)
                 success, norm, zeros = result
+                grad_norm = None if norm is None else float(norm)
                 self.current["optimizer_count"] += 1
                 self.current["optimizer"] = {
                     "update_successful": bool(success),
-                    "grad_norm": None if norm is None else float(norm),
-                    "grad_norm_finite": norm is not None and math.isfinite(float(norm)),
+                    "grad_norm": grad_norm,
+                    "grad_norm_finite": grad_norm is not None and math.isfinite(grad_norm),
                     "num_zeros": zeros}
                 return result
 
