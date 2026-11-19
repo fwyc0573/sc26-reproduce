@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Recorded explicit authorization to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session while keeping cloud volume access inside RJob workers. |
 | 2026-11-18 | Continued existing task; prior scope, resource ceiling, acceptance and cleanup authorization remain unchanged. |
 | 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
 | 2026-11-17 | Recorded continuation; existing optimization, migration, B-before-A, commit and cleanup authorization remain unchanged. |
@@ -288,3 +289,11 @@ continue
 ```
 
 Continue the current task from completed native capture and CPU qualification results. Prior source target, equality and timing criteria, B-before-A order, eight-H800 total ceiling, source preservation, commits and task-owned cleanup authorization remain unchanged.
+
+## [Original Request] Antigravity Host RJob Execution Authorization on November 19, 2026
+
+```text
+A1: (Recommended) 在当前 Antigravity 宿主会话直接使用 StepMind Python RJobBackend 执行 RJob 操作（云卷仍由 RJob worker / 0-GPU CPU Job 挂载访问，不改动 ds4-exec 脚本）
+```
+
+The user authorizes running StepMind Python `RJobBackend` operations (`STEPMIND_BACKEND=rjob` with `i-fengyicheng` personal credentials) directly from the current Antigravity HOST session instead of routing through `/ds4-exec`, because Antigravity runs directly in the HOST network namespace (`net:[4026531992]`) and `ds4-exec` only recognizes earlier CLI session keys. Leave `/data/ycfeng/codex-home/skills/ds4-exec/` unchanged. All existing resource, placement, source-freeze, `rjob_stop.sh`, and `/mnt/codesign-exp/ycfeng` cloud-confinement rules remain unchanged.
