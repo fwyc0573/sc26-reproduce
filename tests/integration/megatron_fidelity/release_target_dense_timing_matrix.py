@@ -39,10 +39,10 @@ def main():
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use the StepMind RJob environment")
     from steptron.utils.stepmind import get_rjob_client
 
-    path = timing.TASK / f"target_dense_timing_submission_20261119formal_rank{options.rank}.json"
+    path = timing.TASK / f"target_dense_timing_submission_{timing.MARKER}_rank{options.rank}.json"
     receipt = json.loads(path.read_text())
     evidence = verify_release(get_rjob_client(), receipt, options.owner_exit_code)
-    business = json.loads((timing.TASK / f"target_dense_timing_business_20261119formal_rank{options.rank}.json").read_text())
+    business = json.loads((timing.TASK / f"target_dense_timing_business_{timing.MARKER}_rank{options.rank}.json").read_text())
     if options.owner_exit_code == 0:
         timing.require(business["passed"] and business["execution_completed"] and len(business["commands"]) == 12
                        and all(row["verdict"] == "PASS" for row in business["commands"]), "Complete rank business PASS required")

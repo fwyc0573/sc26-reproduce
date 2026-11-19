@@ -19,7 +19,7 @@ def run_commands(rows, report, save, runner=subprocess.run):
         directory = Path(row["directory"])
         try:
             directory.mkdir(parents=True, exist_ok=False)
-            temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / row["tag"]
+            temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / f"{ordinal:02d}"
             temporary.mkdir(parents=True, exist_ok=False)
             env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
                        TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")

@@ -23,7 +23,8 @@ QUALIFICATION = CLOUD / "target_dense_qualification_1115fo/qualification.json"
 MODES = ("off", "on", "nvtx", "on_nvtx")
 TERMINAL_PHASES = ("Succeeded", "Failed", "Stopped")
 LIVE_PHASES = ("Pending", "Starting", "Running")
-DEFAULT_MATRIX = TASK / "target_dense_timing_plan_20261119formal.json"
+MARKER = "20261119formal2"
+DEFAULT_MATRIX = TASK / f"target_dense_timing_plan_{MARKER}.json"
 
 
 def require(condition, message):
@@ -196,14 +197,14 @@ def prerequisites(paths):
 
 
 def prepare_matrix():
-    cloud = CLOUD / "target_dense_timing_20261119formal"
+    cloud = CLOUD / f"target_dense_timing_{MARKER}"
     paths = source_paths()
     evidence = prerequisites(paths)
     verify_readable(paths)
     commands = [row for rank in range(4) for row in rank_commands(cloud, rank)]
     return {"created_at": datetime.now(timezone.utc).isoformat(), "status": "prepared_not_submitted",
-            "submitted": False, "marker": "20261119formal", "cloud_directory": str(cloud),
-            "supersedes": str(TASK / "target_dense_timing_plan_20261119k.json"),
+            "submitted": False, "marker": MARKER, "cloud_directory": str(cloud),
+            "supersedes": str(TASK / "target_dense_timing_plan_20261119formal.json"),
             "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
                          "preserve_all_samples": True, "trimming": False, "scaling": False,
                          "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10},
@@ -214,7 +215,8 @@ def prepare_matrix():
                 "Submit through the operator one rank at a time; refuse any unresolved or unbound non-terminal task GPU job.",
                 "Discover name/gpu receipts without a terminal phase in the task directory; query live phases; deduplicate job names; aggregate including the new rank <=8.",
                 "An HTTP 404 means the RJob is absent: count zero GPUs, exclude no node, and list its name under absent_jobs in admission and submission receipts; all other query errors refuse submission. Historical receipts stay unchanged.",
-                "Exclude every occupied task GPU node by temporarily wrapping Task.to_k8s_template to append metadata.name NotIn matchFields to every existing required nodeSelectorTerm, preserving the H800 positive tag and existing expressions. Verify serialized exclusions and H800, restore the original method afterwards, and leave templates unchanged when no nodes are excluded.",
+                "Exclude every occupied task GPU node by temporarily wrapping Task.to_k8s_template to append one single-value metadata.name NotIn matchFields requirement per excluded node to every existing required nodeSelectorTerm (Kubernetes accepts one value per node field requirement; requirements within a term are ANDed), preserving the H800 positive tag and existing expressions. Verify serialized exclusions and H800, restore the original method afterwards, and leave templates unchanged when no nodes are excluded.",
+                "Give each command a short worker-local TMPDIR (<rank TMPDIR>/<two-digit ordinal>) so multiprocessing AF_UNIX socket paths stay within the 107-byte limit.",
                 "Stop the rank job after the first failed command, retaining its return code/log and marking remaining commands NOT_RUN.",
                 "Freeze source hashes before submission and verify them at worker start and job termination; release only after live terminal/container verification."],
             "submission_commands": [["/data/ycfeng/tmp/stepmind-env/bin/python", "-B",
@@ -242,9 +244,9 @@ def prepare_matrix():
 
 
 def validate_matrix(matrix):
-    require(matrix["marker"] == "20261119formal" and matrix["status"] == "prepared_not_submitted"
+    require(matrix["marker"] == MARKER and matrix["status"] == "prepared_not_submitted"
             and matrix["submitted"] is False, "Not the prepared formal matrix")
-    require(matrix["cloud_directory"] == str(CLOUD / "target_dense_timing_20261119formal"), "Unexpected matrix cloud directory")
+    require(matrix["cloud_directory"] == str(CLOUD / f"target_dense_timing_{MARKER}"), "Unexpected matrix cloud directory")
     expected = [row for rank in range(4) for row in rank_commands(matrix["cloud_directory"], rank)]
     require(matrix["commands"] == expected, "Matrix commands/counts/order differ from the fixed protocol")
 

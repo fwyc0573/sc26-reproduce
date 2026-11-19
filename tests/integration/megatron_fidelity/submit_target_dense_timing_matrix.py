@@ -135,8 +135,8 @@ def excluded_node_templates(task_type, excluded_nodes):
         affinity = result["template"]["spec"].setdefault("affinity", {}).setdefault("nodeAffinity", {})
         required = affinity.setdefault("requiredDuringSchedulingIgnoredDuringExecution", {"nodeSelectorTerms": [{}]})
         for term in required["nodeSelectorTerms"]:
-            term.setdefault("matchFields", []).append(
-                {"key": "metadata.name", "operator": "NotIn", "values": list(excluded_nodes)})
+            term.setdefault("matchFields", []).extend(
+                {"key": "metadata.name", "operator": "NotIn", "values": [node]} for node in excluded_nodes)
         return result
 
     task_type.to_k8s_template = template
@@ -150,10 +150,11 @@ def exclusions_serialized(affinity, excluded_nodes):
     if not excluded_nodes:
         return True
     terms = affinity.get("nodeAffinity", {}).get("requiredDuringSchedulingIgnoredDuringExecution", {}).get("nodeSelectorTerms", [])
-    return bool(terms) and all(any(
-        field.get("key") == "metadata.name" and field.get("operator") == "NotIn"
-        and set(field.get("values", [])) >= set(excluded_nodes)
-        for field in term.get("matchFields", [])) for term in terms)
+    names = [[field for field in term.get("matchFields", []) if field.get("key") == "metadata.name"] for term in terms]
+    return bool(terms) and all(
+        all(len(field.get("values", [])) == 1 for field in fields)
+        and {field["values"][0] for field in fields if field.get("operator") == "NotIn"} >= set(excluded_nodes)
+        for fields in names)
 
 
 def main():
@@ -185,7 +186,7 @@ def main():
         serialized = serialize_job(RJob, config, command)
     payload = serialized["spec"]["taskSpecs"]["default"]
     affinity = payload["template"]["spec"].get("affinity", {})
-    exclusion_check = {"mechanism": "Task.to_k8s_template matchFields metadata.name NotIn in every required nodeSelectorTerm",
+    exclusion_check = {"mechanism": "Task.to_k8s_template single-value matchFields metadata.name NotIn per excluded node in every required nodeSelectorTerm",
                        "excluded_nodes_enforced": exclusions_serialized(affinity, audit["excluded_nodes"]),
                        "h800_required": "H800" in (payload.get("positiveTags") or [])}
     if not exclusion_check["excluded_nodes_enforced"]:

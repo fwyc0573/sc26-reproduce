@@ -244,9 +244,21 @@ def test_worker_fresh_processes_and_failure_receipts(modules, tmp_path, monkeypa
     else:
         assert code == 0 and report["passed"] and report["execution_completed"]
         assert len(observed) == 12 and all(row["verdict"] == "PASS" for row in report["commands"])
-    assert len({directory for unused, directory in observed}) == len(observed)
+    assert [directory for unused, directory in observed] == [str(temporary / f"{ordinal:02d}") for ordinal in range(len(observed))]
     assert snapshots[-1] == report
     assert all(Path(row["log"]).is_file() for row in report["commands"] if row["verdict"] != "NOT_RUN")
+
+
+@pytest.mark.parametrize("rank", range(4))
+def test_worker_socket_paths_fit_unix_limit(modules, rank):
+    # multiprocessing listeners live at $TMPDIR/pymp-XXXXXXXX/listener-XXXXXXXX; sun_path holds 107 bytes plus NUL.
+    matrix = {"marker": modules.timing.MARKER}
+    unused, command = modules.launcher.worker_command(Path("matrix.json"), matrix, rank)
+    exports = dict(line.removeprefix("export ").split("=", 1) for line in command[2].splitlines() if line.startswith("export "))
+    last = len(modules.timing.rank_commands(modules.timing.CLOUD, rank)) - 1
+    socket = f"{exports['TMPDIR']}/{last:02d}/pymp-{'X' * 8}/listener-{'X' * 8}"
+    assert exports["TMPDIR"].endswith(f"target_dense_timing_{modules.timing.MARKER}_rank{rank}")
+    assert len(socket) <= 107
 
 
 def test_recursive_task_module_freeze(modules, tmp_path):
@@ -292,7 +304,7 @@ def test_release_verifies_live_container_and_source_freeze(modules, tmp_path):
 
 @pytest.mark.parametrize("h800_required", (True, False))
 def test_launcher_wraps_templates_preserves_h800_and_records_absent_jobs(modules, tmp_path, monkeypatch, capsys, h800_required):
-    matrix = {"marker": "20261119formal", "cloud_directory": str(modules.timing.CLOUD / "target_dense_timing_20261119formal"),
+    matrix = {"marker": modules.timing.MARKER, "cloud_directory": str(modules.timing.CLOUD / f"target_dense_timing_{modules.timing.MARKER}"),
               "status": "prepared_not_submitted", "submitted": False, "source_sha256": {}}
     matrix["commands"] = [row for rank in range(4) for row in modules.timing.rank_commands(matrix["cloud_directory"], rank)]
     path = tmp_path / "matrix.json"
@@ -386,7 +398,7 @@ def test_launcher_wraps_templates_preserves_h800_and_records_absent_jobs(modules
         monkeypatch.setattr(sys.modules["steptron.utils.stepmind"], "spawn_tasks", spawn)
         monkeypatch.setattr(modules.launcher, "inspect_job", lambda *args, **kwargs: ({"status": {"phase": "Succeeded"}}, []))
         assert modules.launcher.main() == 0
-        submitted = json.loads((tmp_path / "target_dense_timing_submission_20261119formal_rank1.json").read_text())
+        submitted = json.loads((tmp_path / f"target_dense_timing_submission_{modules.timing.MARKER}_rank1.json").read_text())
         assert submitted["absent_jobs"] == submitted["gpu_admission"]["absent_jobs"] == ["deleted"]
         assert submitted["excluded_nodes"] == ["node-a"]
         assert submitted["aggregate_committed_gpus_including_this"] == 5
@@ -421,7 +433,7 @@ def test_template_exclusions_preserve_every_term_and_restore_original(modules):
         for term, original in zip(terms, originals):
             assert term["matchExpressions"] == original["matchExpressions"]
             assert term["matchFields"] == original.get("matchFields", []) + [
-                {"key": "metadata.name", "operator": "NotIn", "values": excluded}]
+                {"key": "metadata.name", "operator": "NotIn", "values": [node]} for node in excluded]
     assert Task.to_k8s_template is original_template
     with pytest.raises(RuntimeError, match="injected"):
         with modules.launcher.excluded_node_templates(Task, excluded):
@@ -433,4 +445,6 @@ def test_template_exclusions_preserve_every_term_and_restore_original(modules):
     assert not modules.launcher.exclusions_serialized(affinity, excluded)
     terms.pop()
     terms[-1]["matchFields"][-1]["values"] = ["occupied-a"]
+    assert not modules.launcher.exclusions_serialized(affinity, excluded)
+    terms[-1]["matchFields"][-2:] = [{"key": "metadata.name", "operator": "NotIn", "values": excluded}]
     assert not modules.launcher.exclusions_serialized(affinity, excluded)
