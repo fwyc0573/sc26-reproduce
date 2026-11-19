@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Completed & released `20261120qwenformal2` (`192/192 PASS`, `0` active GPUs), `20261120qwennativeq6_tp_det` (`4.7M` launches), `20261120qwenadmission_tp` (`exit=1`, `reducescatter` RCA), and `20261120qwenformalq6_expert_raw`; isolated 4 root causes for `20261120qwenformal3` fix plan. |
 | 2026-11-20 | Matched `deterministic_backward=True` Qwen native Waves 1B & 2B PASS (`20261120qwennativedet`); `20261120qwennativeq6_expert_det` & `20261120qwenadmission_expert` PASS (`10/10`); `expert_replicas` `20261120qwenformal2` ranks 0–3 released, 4–7 running; warmup `.launches.json` serialization optimized (`720 passed`). |
 | 2026-11-20 | Dense formal Q6 PASS (`20261120formalq6_v2`, `48/48` compute `<=1.50%`, `3/3` steps `4.80%–9.36%`); Qwen Wave 1/2 baseline controls PASS (`20261120qwennative`); fixed `20261119qwenformal` `deterministic_backward=True` mismatch and JuiceFS SQLite export bottleneck (`457 passed`, `20` dry-runs OK). |
 | 2026-11-20 | Consolidated `trace-fidelity-qwen-formal` (`eb2470e`); fixed `dp_allreduce` coalesced collective launch attribution (`c10d::*coalesced_`/`nccl:*` -> `comm`); created Dense 9-group fake residual policy and both Qwen formal matrices; verified 453 pytest checks and 6 StepMind dry-runs. |
@@ -118,7 +119,15 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-20 05:40 HKT
+## Current Integration — 2026-11-20 07:35 HKT
+
+- **Qwen `20261120qwenformal2` COMPLETE & RELEASED (`192/192 PASS`, `0` active GPUs):** `expert_replicas` (`ranks 0..7`, `exp-1120-044116` .. `051951`) and `tensor_parallel` (`ranks 0..7`, `exp-1120-054128` .. `060544`) all finished `Succeeded` (`12/12 PASS` per rank, `1,682` sources unchanged, `freeze_released=True`).
+- **0-GPU Qwen Q6 Attribution & Admission Diagnostics COMPLETE (`exp-1120-054120`, `060528`, `061229`):**
+  - `20261120qwenadmission_tp`: exposed `ValueError: comm_func:reducescatter not supported` at `nccl_comm.py:658`.
+  - `20261120qwennativeq6_tp_det`: exposed `TP=2` `torch.distributed.reduce_scatter` (`144` calls/step at `mappings.py:201`) un-scoped by `PARALLEL_COLLECTIVES` (fixing via launch-thread `c10d::`/`nccl:` attribution in `analyze_nsys_launches.py` + `target_qwen_fake_work.py` wrapper).
+  - `20261120qwenformalq6_expert_raw`: exposed in-step `.cpu()` drains (`336`/`881` calls) + sequential JuiceFS `torch.load()` (`672`/`1,858` files) inside `ParallelCollectiveReplay`, inflating `event_on` step `+222 ms` (`28.9%–34.1%` FAIL) + Gen-2 GC pauses; also established the exact 14-group Qwen native/fake residual provenance across `960` samples. Next: apply approved 5-step surgical fixes (`core020_capture.py`, `cmd.py`, `qwen_parallel_replay.py`, `parallel_collective_replay.py` untouched) and verify `20261120qwenformal3`.
+
+## Previous Integration — 2026-11-20 05:40 HKT
 
 - **Qwen Waves 1B & 2B (`20261120qwennativedet`, matched `deterministic_backward=True`) COMPLETE & RELEASED:** `expert_replicas` (`exp-1120-031355-148926`) and `tensor_parallel` (`exp-1120-035245-340183`) both `Succeeded` (`6/6` windows `rc=0`, `0` restarts, `1,687` sources unchanged, `verified.passed=True`).
 - **Qwen `expert_replicas` attribution & early admission COMPLETE (`0` GPUs):** `20261120qwennativeq6_expert_det` (`exp-1120-035227-415763`, `execution_completed=True`, `complete_steps=True`, `0` orphans) and `20261120qwenadmission_expert` (`exp-1120-053236-400836`, `simulation_admission_completed=True`, `10/10` measured samples, `0` failures) both `Succeeded` and released (`freeze_released=True`).
