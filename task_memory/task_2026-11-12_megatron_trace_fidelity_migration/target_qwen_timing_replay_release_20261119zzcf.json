@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-19T07:03:59.498570+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-150140-469800",
+      "uid": "7df11119-cb52-4ae2-a19c-7881cf9bf6a7",
+      "creator": "i-fengyicheng",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "source_count": 934,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-150140-469800-cfcd2084",
+          "node": "cpu-0120.host.platform.basemind.com",
+          "phase": "Succeeded",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-19T07:01:48Z",
+                  "finishedAt": "2026-11-19T07:02:34Z",
+                  "containerID": "containerd://74b1c668ba2db004b7ca75ee8d3fc05718e61dc1d149c9fe16b80131dda1c0f5"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://74b1c668ba2db004b7ca75ee8d3fc05718e61dc1d149c9fe16b80131dda1c0f5",
+              "started": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

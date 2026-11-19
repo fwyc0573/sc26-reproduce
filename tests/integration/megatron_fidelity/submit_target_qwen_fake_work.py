@@ -36,10 +36,15 @@ def main():
     parser.add_argument("--resource-receipts", type=Path, nargs="+", required=True)
     parser.add_argument("--cpu", type=int, required=True)
     parser.add_argument("--memory-gb", type=int, required=True)
+    parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
+    parser.add_argument("--warmup-steps", type=int, default=5)
+    parser.add_argument("--timing-readiness-report", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     if min(options.cpu, options.memory_gb) <= 0:
         parser.error("CPU and memory must be positive")
+    if options.timing_mode is not None and options.timing_readiness_report is None:
+        parser.error("Timing requires the completed CPU replay/capture readiness report")
     options.submission_report = options.submission_report.resolve()
     options.local_report = options.local_report.resolve()
     cloud = options.cloud_directory.resolve()
@@ -78,7 +83,21 @@ def main():
             and qualification_owner["case"] == options.case and qualified["native_directory"] == str(native_directory)
             and qualified["native_business_sha256"] == hashlib.sha256(options.native_work_report.read_bytes()).hexdigest()):
         raise ValueError("Complete source-bound native Qwen operand qualification is required")
-    verify_hashes(native["source_sha256"])
+    native_sources = native["source_sha256"]
+    if options.timing_mode is not None:
+        readiness = json.loads(options.timing_readiness_report.read_text())
+        if not (readiness["passed"] and readiness["execution_completed"]
+                and readiness["parallel_replay"]["timed_parallel_replay_boundaries_exact"] == 40
+                and readiness["parallel_replay"]["timed_parallel_metadata_records"] == 40
+                and readiness["dense_replay"]["passed"]):
+            raise ValueError("Qwen timing replay/capture CPU admission is incomplete")
+        verify_hashes(readiness["source_sha256"])
+        # Original observer versions remain provenance of the accepted capture.
+        # Execution uses the CPU-qualified current observer and immutable target.
+        target_source = Path(business["target_source"]).resolve()
+        native_sources = {name: digest for name, digest in native_sources.items()
+                          if Path(name).is_relative_to(target_source)}
+    verify_hashes(native_sources)
     verify_hashes(qualified["source_sha256"])
     if os.environ["STEPMIND_BACKEND"] != "rjob":
         raise ValueError("Strict Qwen fake requires the personal Python backend")
@@ -100,7 +119,7 @@ def main():
             committed += receipt["gpu"]
     if committed + 1 > 8:
         raise ValueError("Strict Qwen fake would exceed the accepted eight-H800 B ceiling")
-    sources = dict(native["source_sha256"])
+    sources = dict(native_sources)
     sources.update(qualified["source_sha256"])
     for name in ("run_target_qwen_fake_work.py", "submit_target_qwen_fake_work.py", "target_qwen_fake_work.py",
                  "target_qwen_parallel_replay.py", "parallel_collective_replay.py", "target_dense_fake_work.py",
@@ -111,6 +130,12 @@ def main():
     for path in (options.native_work_report.resolve(), options.qualification_report.resolve()):
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
     row = next(row for row in business["commands"] if row["case"] == options.case)
+    if options.timing_mode is not None:
+        if not 0 <= options.warmup_steps < row["steps"]:
+            raise ValueError("Timing warmup must leave at least one measured native step")
+        for path in (ROOT / "megatron/profiler/core020_capture.py", ROOT / "megatron/profiler/cmd.py",
+                     options.timing_readiness_report.resolve()):
+            sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
     qualification_command = shlex.split(qualification_owner["command"][2])
     qualification_directory = Path(qualification_command[qualification_command.index("--output") + 1]).parent
     qualification_directory.relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -128,6 +153,11 @@ def main():
         "source_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
         "source_sha256": sources, "freeze_released": False,
         "scope": "Actual one-rank target Qwen strict fake work/state; no timing acceptance."}
+    if options.timing_mode is not None:
+        report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
+            timing_readiness_report=str(options.timing_readiness_report.resolve()),
+            native_submission=str(options.native_submission.resolve()),
+            scope="Target Qwen timing replay after CPU admission; accepted native inputs reused, formal accuracy is separate.")
     with options.submission_report.open("x") as output:
         json.dump(report, output, indent=2)
 

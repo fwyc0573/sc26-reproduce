@@ -145,7 +145,7 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
 
 
 @contextmanager
-def replay_dense_steps(native_directory, audit, replay_range):
+def replay_dense_steps(native_directory, audit, replay_range, qualification=None):
     """Restore native initialization and replay reductions without the work audit.
 
     The existing strict reduction replay still verifies every local input and
@@ -166,6 +166,17 @@ def replay_dense_steps(native_directory, audit, replay_range):
     def all_reduce(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
         if active is not None:
             group = group if group is not None else torch.distributed.group.WORLD
+            if qualification is not None:
+                with replay_range():
+                    local = tensor.detach().clone()
+                # TP replay must see the original send before independent
+                # DP/optimizer replay writes the reconstructed result.
+                result = original_reduce(tensor, op=op, group=group, async_op=async_op)
+                with replay_range(), torch.no_grad():
+                    active.all_reduce(local, str(op).split(".")[-1],
+                                      torch.distributed.get_process_group_ranks(group))
+                    tensor.copy_(local)
+                return result
             with replay_range():
                 active.all_reduce(tensor, str(op).split(".")[-1],
                                   torch.distributed.get_process_group_ranks(group))
@@ -183,8 +194,11 @@ def replay_dense_steps(native_directory, audit, replay_range):
             rng = restore_initial_state(bound.arguments["model"], bound.arguments["optimizer"],
                 bound.arguments["opt_param_scheduler"], audit["initial_state"]["path"], audit)
             restore_rng_state(rng)
+        schedules = {} if qualification is None else {
+            "ring_schedule": qualification.get("ring_schedule"),
+            "scalar_schedule": qualification["scalar_schedule"]}
         active = DenseReductionReplay(Path(native_directory) / "samples/audit/reductions",
-                                      audit["logical_rank"], ordinal)
+                                      audit["logical_rank"], ordinal, **schedules)
         try:
             result = original_step(*args, **kwargs)
             results.append({"ordinal": ordinal, "collectives": active.finish()})

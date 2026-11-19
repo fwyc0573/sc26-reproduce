@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-19T07:13:52.570164+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-150824-775760",
+      "uid": "4a4cf25f-e65a-431a-bc1f-d58672f320f9",
+      "creator": "i-fengyicheng",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "source_count": 934,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-150824-775760-cfcd2084",
+          "node": "gpu-h800-0072.host.platform.shaipower.com",
+          "phase": "Succeeded",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-19T07:12:24Z",
+                  "finishedAt": "2026-11-19T07:13:06Z",
+                  "containerID": "containerd://973863f0efba16b08d7bbc603d744e88c3a327bbfd52ff5309f37109f43fa0b7"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://973863f0efba16b08d7bbc603d744e88c3a327bbfd52ff5309f37109f43fa0b7",
+              "started": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

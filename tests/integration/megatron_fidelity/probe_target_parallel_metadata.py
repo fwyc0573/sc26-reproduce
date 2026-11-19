@@ -19,7 +19,7 @@ def rank_probe(rank, target, directory):
     import torch.distributed as distributed
     from torch.distributed import distributed_c10d
     from megatron.core import parallel_state
-    from megatron.core.tensor_parallel import mappings
+    from megatron.core.tensor_parallel import layers, mappings
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(root / 'megatron-sim-engine'))
     from src.core import simu_engine
@@ -35,10 +35,13 @@ def rank_probe(rank, target, directory):
     try:
         tp = distributed.group.WORLD
         expert = distributed.new_group([0, 1], backend='gloo')
+        expert_tp = distributed.new_group([0, 1], backend='gloo')
+        joint = distributed.new_group([0, 1], backend='gloo')
         foreign = distributed.new_group([0, 1], backend='gloo')
         originals = {name: getattr(distributed, name) for name in capture.PARALLEL_COLLECTIVES}
         c10d_originals = {name: getattr(distributed_c10d, name) for name in originals}
-        aliases = {name: getattr(mappings, name) for name in ('dist_all_gather_func', 'dist_reduce_scatter_func')}
+        aliases = {(module, name): getattr(module, name) for module in (layers, mappings)
+            for name in ('dist_all_gather_func', 'dist_reduce_scatter_func')}
         calls = []
 
         def observe(name, function):
@@ -55,6 +58,8 @@ def rank_probe(rank, target, directory):
             fixtures.enter_context(patch.object(torch.cuda, 'current_device', lambda: 'cpu'))
             fixtures.enter_context(patch.object(parallel_state, 'get_tensor_model_parallel_group', lambda: tp))
             fixtures.enter_context(patch.object(parallel_state, 'get_expert_model_parallel_group', lambda: expert))
+            fixtures.enter_context(patch.object(parallel_state, 'get_expert_tensor_parallel_group', lambda: expert_tp))
+            fixtures.enter_context(patch.object(parallel_state, 'get_expert_tensor_and_model_parallel_group', lambda: joint))
             for name, function in originals.items():
                 fixtures.enter_context(patch.object(distributed, name, observe(name, function)))
             observed = {name: getattr(distributed, name) for name in originals}
@@ -101,16 +106,22 @@ def rank_probe(rank, target, directory):
                             else:
                                 output.sum().backward()
                                 assert torch.equal(operand.grad, torch.full_like(operand, 2.0))
+                            expert_reduced = send.clone()
+                            distributed.all_reduce(expert_reduced, group=expert_tp)
+                            assert torch.equal(expert_reduced, reduced)
+                            joint_gathered = torch.empty_like(gathered)
+                            distributed.all_gather_into_tensor(joint_gathered, send, group=joint)
+                            assert torch.equal(joint_gathered, gathered)
                             unclassified = torch.tensor([float(rank)])
                             distributed.all_reduce(unclassified, group=foreign)
                             assert unclassified.item() == 1.0
-                        assert len(calls) - start == 7
+                        assert len(calls) - start == 9
                         command = meter.current['commands'][-1]
-                        assert len(command['sub_operations']) == 6
+                        assert len(command['sub_operations']) == 8
                         if metadata_only:
                             assert all('duration=0.0,' in row for row in command['sub_operations'])
-                        assert sum('group=exp,' in row for row in command['sub_operations']) == 1
-                        assert sum('group=tp,' in row for row in command['sub_operations']) == 5
+                        assert sum('group=exp,' in row for row in command['sub_operations']) == 2
+                        assert sum('group=tp,' in row for row in command['sub_operations']) == 6
                         exchange_record = command['sub_operations'][4]
                         assert f'input_split_sizes={splits}' in exchange_record
                         assert f'output_split_sizes={splits}' in exchange_record
@@ -123,7 +134,7 @@ def rank_probe(rank, target, directory):
                                 float(fields['duration']), rank, False,
                                 SimpleNamespace(tp_groups=[rank], exp_groups=[rank]))
                         comms = [operation for operation in operations if operation.op_kind == 'comm']
-                        assert len(comms) == len(predicted) == 6
+                        assert len(comms) == len(predicted) == 8
                         assert all(row['comm_group'] == [0, 1] for row in predicted)
                         requests = []
                         manager = simu_engine.TimelinesManager.__new__(simu_engine.TimelinesManager)
@@ -140,15 +151,15 @@ def rank_probe(rank, target, directory):
                             assert manager._get_comm_matching_operation_name_and_wrank_id(
                                 operation, operation.comm_func, operation.group_kind, timeline)[1] == [1 - rank]
                             manager._calculate_comm_duration([operation])
-                        expected_bytes = [16, 16, 16, 16, 24, 16 if phase == 'forward_step' else 32]
+                        expected_bytes = [16, 16, 16, 16, 24, 16 if phase == 'forward_step' else 32, 16, 16]
                         assert [request.data_size_bytes for request in requests] == expected_bytes
                         cases.append({'rank': rank, 'metadata_only': metadata_only, 'phase': phase,
-                            'native_calls': 7, 'captured_parallel_calls': 6,
+                            'native_calls': 9, 'captured_parallel_calls': 8,
                             'prediction_bytes': expected_bytes, 'exact_outputs_and_work_identity': True,
                             'trace': command['trace']})
                 assert all(getattr(distributed, name) is function for name, function in observed.items())
                 assert all(getattr(distributed_c10d, name) is function for name, function in c10d_originals.items())
-                assert all(getattr(mappings, name) is function for name, function in aliases.items())
+                assert all(getattr(module, name) is function for (module, name), function in aliases.items())
                 assert cmd.CMD.get_current_cmd() is None
                 try:
                     with meter.parallel_collectives():
@@ -157,7 +168,7 @@ def rank_probe(rank, target, directory):
                     assert str(error) == 'Injected native-scope failure'
                 assert all(getattr(distributed, name) is function for name, function in observed.items())
                 assert all(getattr(distributed_c10d, name) is function for name, function in c10d_originals.items())
-                assert all(getattr(mappings, name) is function for name, function in aliases.items())
+                assert all(getattr(module, name) is function for (module, name), function in aliases.items())
         assert all(getattr(distributed, name) is function for name, function in originals.items())
         with (directory / f'rank{rank}.json').open('x') as stream:
             json.dump({'rank': rank, 'cases': cases, 'native_calls': len(calls),
@@ -176,10 +187,10 @@ def main():
     import torch
     torch.multiprocessing.spawn(rank_probe, args=(options.target_source, options.output_directory), nprocs=2, join=True)
     ranks = [json.loads((options.output_directory / f'rank{rank}.json').read_text()) for rank in range(2)]
-    assert all(len(row['cases']) == 4 and row['native_calls'] == 28 for row in ranks)
+    assert all(len(row['cases']) == 4 and row['native_calls'] == 36 for row in ranks)
     result = {'execution_completed': True, 'passed': True, 'python': sys.version, 'torch': torch.__version__,
-        'cases': [case for row in ranks for case in row['cases']], 'native_calls': 56,
-        'captured_parallel_calls': 48, 'native_sequence_parallel_autograd_exact': True,
+        'cases': [case for row in ranks for case in row['cases']], 'native_calls': 72,
+        'captured_parallel_calls': 64, 'native_sequence_parallel_autograd_exact': True,
         'normal_and_exception_restoration': True,
         'scope': 'Actual CPU Gloo2 TP/EP calls, unequal all-to-all splits, async work identity and target sequence-parallel autograd. Cached native aliases and parser/prediction/participants pass. CUDA timing, unequal-exchange backend fidelity and complete actual Qwen GPU simulator accuracy remain unqualified.',
         'source_sha256': {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in [
@@ -188,7 +199,7 @@ def main():
             options.target_source / 'megatron/core/tensor_parallel/mappings.py']}}
     with options.report.open('x') as stream:
         json.dump(result, stream, indent=2)
-    print('TARGET_PARALLEL_METADATA_PASS', 8, 56, 48, flush=True)
+    print('TARGET_PARALLEL_METADATA_PASS', 8, 72, 64, flush=True)
 
 
 if __name__ == '__main__':

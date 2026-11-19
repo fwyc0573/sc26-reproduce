@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-11-19T07:11:06.300914+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-150824-720899",
+      "uid": "8b46ac86-21e4-4915-9463-20fd559b1275",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 69,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-150824-720899-cfcd2084",
+          "node": "gpu-h800-0083.host.platform.shaipower.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T07:08:39Z",
+                  "finishedAt": "2026-11-19T07:08:42Z",
+                  "containerID": "containerd://0e1f16083067d281b6da37e5a70af591a86f2ef2f15b3310ec3ecdd75719004f"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://0e1f16083067d281b6da37e5a70af591a86f2ef2f15b3310ec3ecdd75719004f",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "Explicit H800 configuration starts simulator; first actual scheduling pass deadlocks with all initial forward/recv operations waiting. Actual four-rank metadata checks pass; preserve first schedule refusal.",
+      "business_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_trace_admission_20261119zzch.json"
+    }
+  ]
+}

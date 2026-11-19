@@ -176,7 +176,9 @@ def main():
                     assert torch.equal(torch.get_rng_state(), rng[0]["torch_rng_state"])
                 timing_calls.append(1)
                 result = native_step()
-                assert torch.distributed.all_reduce(torch.tensor(float(stage + 1))) is handle
+                reduced = torch.tensor(float(stage + 1))
+                assert torch.distributed.all_reduce(reduced) is handle
+                assert reduced.item() == stage + 1
                 return result
 
             with ExitStack() as stack:
@@ -194,12 +196,38 @@ def main():
             assert all(row["collectives"][0]["local_input_exact"] and
                        row["collectives"][0]["output_exact"] for row in reductions)
             assert intervals == ["enter", "exit"] * 18
+            timing_calls.clear()
+            intervals.clear()
+
+            def parallel_reduce(tensor, **kwargs):
+                assert tensor.item() == stage + 1
+                result = fake_reduce(tensor, **kwargs)
+                tensor.fill_(-19)
+                return result
+
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(torch.cuda, "set_rng_state", torch.set_rng_state))
+                stack.enter_context(patch.object(torch.distributed, "get_backend", lambda: "fake"))
+                stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda group: [stage]))
+                stack.enter_context(patch.object(torch.distributed, "all_reduce", parallel_reduce))
+                stack.enter_context(patch.object(training, "train_step", timing_step))
+                with replay_dense_steps(native, audit, replay_range, {"scalar_schedule": None}) as qualified, \
+                        replay_pipeline_inputs(directory, audit, replay_range) as qualified_receives:
+                    for _ in range(2):
+                        assert training.train_step([model], optimizer, scheduler) == "native_result"
+                assert training.train_step is timing_step and torch.distributed.all_reduce is parallel_reduce
+            assert len(qualified) == 2 and len(qualified_receives) == 8
+            assert all(row["collectives"][0]["local_input_exact"] and
+                       row["collectives"][0]["output_exact"] for row in qualified)
+            assert intervals == ["enter", "exit"] * 20
             report["cases"].append({"stage": stage, "initial_model_optimizer_scheduler_rng_exact": True,
                 "native_steps": 2, "native_forward_backward_pairs": len(replayed),
                 "receives_preserved": len(replayed), "native_functions_restored": True,
                 "timing_replay_steps": len(reductions), "timing_replay_receives": len(timed_receives),
                 "timing_forward_backward_pairs": len(timed_receives),
-                "replay_intervals": len(intervals) // 2, "native_fake_handle_preserved": True})
+                "replay_intervals": 18, "native_fake_handle_preserved": True,
+                "qualified_replay_steps": len(qualified), "qualified_replay_intervals": len(intervals) // 2,
+                "parallel_delegate_received_original_send": True})
             bad_receives = [("missing receive", None),
                             ("wrong receive dtype", torch.ones(1, 4, dtype=torch.float64))] if stage else [
                             ("unexpected terminal receive", torch.ones(1, 4))]

@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-11-19T07:03:25.131394+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-150151-918056",
+      "uid": "f795de61-c69d-4f0f-bf1c-6c73a16bc458",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 69,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-150151-918056-cfcd2084",
+          "node": "cpu-0120.host.platform.basemind.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T07:01:54Z",
+                  "finishedAt": "2026-11-19T07:01:54Z",
+                  "containerID": "containerd://4a60d91c76e95d4e9c7ef38fac815ed8a31dfcf6f7aee8aa8b52a911e00ca0f9"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://4a60d91c76e95d4e9c7ef38fac815ed8a31dfcf6f7aee8aa8b52a911e00ca0f9",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "The temporary all-rank consumer copied rank0 total106 collective count to every rank. Successor must compare each rank/step against its original native audit, not a rank0 constant. Failure occurred before any simulator run.",
+      "log_tail": [
+        "b'{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-19T07:01:54.108Z\"}\\n2026/11/19 07:01:54 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/tmp/sc26-admit-dense-all-ranks-20261119zzcc.py\", line 47, in <module>\\n    assert sum(len(row[\\'collectives\\']) for row in report[\\'reductions\\'])==106\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\nExitCode= 1\\n'"
+      ]
+    }
+  ]
+}

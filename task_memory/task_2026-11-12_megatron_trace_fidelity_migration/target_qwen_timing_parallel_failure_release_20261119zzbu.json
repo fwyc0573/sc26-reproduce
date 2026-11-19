@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-19T06:53:35.381544+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-144951-521813",
+      "uid": "2f57d0dd-be65-4af2-9e44-f2f89c66cd2d",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 741,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-144951-521813-cfcd2084",
+          "node": "cpu-0121.host.platform.shaipower.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T06:50:23Z",
+                  "finishedAt": "2026-11-19T06:50:40Z",
+                  "containerID": "containerd://5f4f3b196ca5219e403a26a8582bc919d6f10db77ee5e0ad92813600c719156e"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://5f4f3b196ca5219e403a26a8582bc919d6f10db77ee5e0ad92813600c719156e",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "CPU replay/capture integration probe found fewer than10 TP metadata records despite exact reconstructed transport. Inspected target Linear cached aliases bypass the capture wrappers; expected missing3 boundaries is a source inference pending successor verification.",
+      "scope": "CPU fixture failure; no GPU allocation, no modification or repetition of accepted native input/state artifacts.",
+      "log_tail": [
+        "b'{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-19T06:50:23.308Z\"}\\n2026/11/19 06:50:23 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server\\nPARALLEL_CPU_RETURN 1\\nW1119 06:50:35.212000 72 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME=\\'/usr/local/cuda\\'\\nW1119 06:50:35.212000 71 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME=\\'/usr/local/cuda\\'\\n/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/hyper_comm_grid.py:20: UserWarning: absl.logging is not installed. Using logging.getLogger(__name__) instead. Please install absl.logging with `pip install absl-py` to use absl.logging.\\n  warnings.warn(\\n/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/hyper_comm_grid.py:20: UserWarning: absl.logging is not installed. Using logging.getLogger(__name__) instead. Please install absl.logging with `pip install absl-py` to use absl.logging.\\n  warnings.warn(\\n/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.\\n  class MimoModelConfig:\\n/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.\\n  class MimoModelConfig:\\nTARGET_QWEN_NATIVE_PARALLEL_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_timing_parallel_20261119zzbr/fixture/operands/rank1/step0/collectives.json\\nTARGET_QWEN_NATIVE_PARALLEL_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_timing_parallel_20261119zzbr/fixture/operands/rank0/step0/collectives.json\\nTARGET_QWEN_NATIVE_PARALLEL_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_timing_parallel_20261119zzbr/fixture/operands/rank1/step1/collectives.json\\nTARGET_QWEN_NATIVE_PARALLEL_INPUTS /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_timing_parallel_20261119zzbr/fixture/operands/rank0/step1/collectives.json\\nW1119 06:50:39.878000 68 torch/multiprocessing/spawn.py:165] Terminating process 72 via signal SIGTERM\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py\", line 232, in <module>\\n    raise SystemExit(main())\\n                     ^^^^^^\\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py\", line 198, in main\\n    torch.multiprocessing.spawn(rank_probe, args=(options.target_source, options.output_directory), nprocs=2, join=True)\\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/multiprocessing/spawn.py\", line 340, in spawn\\n    return start_processes(fn, args, nprocs, join, daemon, start_method=\"spawn\")\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/multiprocessing/spawn.py\", line 296, in start_processes\\n    while not context.join():\\n              ^^^^^^^^^^^^^^\\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/multiprocessing/spawn.py\", line 211, in join\\n    raise ProcessRaisedException(msg, error_index, failed_process.pid)\\ntorch.multiprocessing.spawn.ProcessRaisedException: \\n\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/tmp/sc26-qwen-timing-cpu-20261119zzbr.py\", line 10, in <module>\\n-- Process 0 terminated with the following error:\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/multiprocessing/spawn.py\", line 87, in _wrap\\n    fn(i, *args)\\n  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py\", line 163, in rank_probe\\n    assert len(meter.current[\"commands\"][0][\"sub_operations\"]) == 10\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\n\\n    if r.returncode:raise RuntimeError(\\'Target Qwen timing parallel CPU prerequisite failed\\')\\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: Target Qwen timing parallel CPU prerequisite failed\\nExitCode= 1\\n'"
+      ]
+    }
+  ]
+}

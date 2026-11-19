@@ -1,4 +1,4 @@
-"""Audit target Qwen fake work against CPU-qualified original native operands."""
+"""Audit or time target Qwen fake work with qualified original native operands."""
 
 import argparse
 from contextlib import contextmanager
@@ -133,6 +133,8 @@ def main():
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"), required=True)
     parser.add_argument("--rank", type=int, choices=range(8), required=True)
+    parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
+    parser.add_argument("--warmup-steps", type=int, default=5)
     options = parser.parse_args()
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -174,7 +176,7 @@ def main():
     from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
     from megatron.training.argument_utils import gpt_config_from_args, pretrain_cfg_container_from_args, resolve_tokenizer_vocab_size
     from target_dense_fake_work import compare_work
-    from target_dense_replay import replay_pipeline_inputs
+    from target_dense_replay import replay_pipeline_inputs, replay_dense_steps
     from target_qwen_parallel_replay import replay_target_parallel_inputs
     from compare_dense_work_audits import identity
     if not Path(entry.__file__).resolve().is_relative_to(target) or torch.cuda.device_count() != 1:
@@ -202,37 +204,80 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     ready = output / "parallel_ready.json"
     ready.write_text(json.dumps(qualified["parallel"], indent=2))
-    audit = replay_audit(entry, output / "audit", reference, case_directory, qualified)
+    audit = None
+    capture = None
+    if options.timing_mode is None:
+        audit = replay_audit(entry, output / "audit", reference, case_directory, qualified)
+    else:
+        from capture_target_native import load_module
+        root = Path(__file__).resolve().parents[3]
+        cmd = load_module("target_qwen_timing_cmd", root / "megatron/profiler/cmd.py").CMD
+        capture_type = load_module("target_qwen_timing_capture", root / "megatron/profiler/core020_capture.py").CoarseCapture
+        if not 0 <= options.warmup_steps < len(reference["steps"]):
+            raise ValueError("Timing warmup must leave at least one measured native step")
+        capture = capture_type(cmd, options.warmup_steps, options.timing_mode)
+        capture.cmd_args.fake_current_rank_id = options.rank
+        capture.cmd_args.is_scaling_mode = True
+        replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "passed": False, "case": options.case, "rank": options.rank,
         "python": sys.version, "torch": torch.__version__, "native_nan_check": native_nan_check,
         "eval_iters": args.eval_iters, "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
         "scope": "Native fake transport with strict original inputs, MoE gradients and state; no timing acceptance."}
     try:
-        with load_local_mock_batches(entry), \
-                replay_target_parallel_inputs(case_directory / "parallel", ready, business["deterministic_backward"]) as parallel, \
-                audit.installed(), replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference) as pipeline:
-            entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
-                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
-        candidate_path = output / "audit" / f"rank{options.rank}.json"
-        candidate = json.loads(candidate_path.read_text())
-        verdict = compare_work(reference, candidate)
-        moe = [identity(expected["moe"]) == identity(actual["moe"])
-               for expected, actual in zip(reference["steps"], candidate["steps"], strict=True)]
-        report.update(comparison=verdict, moe_forward_fields_equal=moe, moe_operand_checks=audit.moe_checks,
-                pipeline_receives=len(pipeline), parallel_replay=parallel, recorded_state_steps=len(audit.report["steps"]))
-        if not verdict["exact"] or not all(moe) or len(audit.moe_checks) != len(reference["steps"]):
-            raise ValueError("Target fake Qwen work or recorded state differs from native")
+        if capture is None:
+            with load_local_mock_batches(entry), \
+                    replay_target_parallel_inputs(case_directory / "parallel", ready, business["deterministic_backward"]) as parallel, \
+                    audit.installed(), replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference) as pipeline:
+                entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
+                    entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
+            candidate_path = output / "audit" / f"rank{options.rank}.json"
+            candidate = json.loads(candidate_path.read_text())
+            verdict = compare_work(reference, candidate)
+            moe = [identity(expected["moe"]) == identity(actual["moe"])
+                   for expected, actual in zip(reference["steps"], candidate["steps"], strict=True)]
+            report.update(comparison=verdict, moe_forward_fields_equal=moe, moe_operand_checks=audit.moe_checks,
+                    pipeline_receives=len(pipeline), parallel_replay=parallel, recorded_state_steps=len(audit.report["steps"]))
+            if not verdict["exact"] or not all(moe) or len(audit.moe_checks) != len(reference["steps"]):
+                raise ValueError("Target fake Qwen work or recorded state differs from native")
+        else:
+            report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
+                scope="Target Qwen coarse timing with strict original input replay; formal accuracy is separate.")
+            # Install transport replay before capture so native TP/EP calls still
+            # reach capture; restore the initial state before the captured step.
+            with load_local_mock_batches(entry), \
+                    replay_target_parallel_inputs(case_directory / "parallel", ready,
+                        business["deterministic_backward"], replay_range) as parallel, \
+                    capture.installed(), \
+                    replay_dense_steps(case_directory, reference, replay_range, qualified) as reductions, \
+                    replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference, replay_range) as pipeline:
+                entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
+                    entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
+            for sample, expected in zip(capture.samples, reference["steps"], strict=True):
+                if any(sample[name] != expected[name] for name in
+                       ("iteration", "forward_count", "backward_count", "optimizer_count")):
+                    raise ValueError("Fake Qwen timing work counts or iteration differ from native")
+            report.update(pipeline_receives=len(pipeline), parallel_replay=parallel,
+                          reductions=reductions, recorded_steps=len(capture.samples))
         report.update(execution_completed=True, passed=True)
     except Exception as error:
-        report.update(error_type=type(error).__name__, error=str(error), moe_operand_checks=audit.moe_checks)
+        report.update(error_type=type(error).__name__, error=str(error))
+        if audit is not None:
+            report["moe_operand_checks"] = audit.moe_checks
         raise
     finally:
+        if capture is not None:
+            report["samples"] = capture.samples
+            with (output / f"rank{options.rank}.txt").open("x") as stream:
+                stream.write("\n".join(capture.traces.get(options.rank, [])) + "\n")
         report["source_sha256"] = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in (Path(__file__), audit_path, options.qualification_report, ready)}
         with (output / "business.json").open("x") as stream:
             json.dump(report, stream, indent=2)
-    print("TARGET_QWEN_STRICT_FAKE_PASS", options.case, options.rank, len(audit.report["steps"]), flush=True)
+    if capture is None:
+        print("TARGET_QWEN_STRICT_FAKE_PASS", options.case, options.rank, len(audit.report["steps"]), flush=True)
+    else:
+        print("TARGET_QWEN_TIMING_CAPTURED", options.case, options.rank, options.timing_mode, len(capture.samples), flush=True)
     return 0
 
 

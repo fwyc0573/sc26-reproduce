@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-11-19T07:07:51.374397+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-150358-265295",
+      "uid": "c44efd53-f5d2-4980-9363-6a5da4152cf9",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 69,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-150358-265295-cfcd2084",
+          "node": "cpu-0120.host.platform.basemind.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T07:04:03Z",
+                  "finishedAt": "2026-11-19T07:04:06Z",
+                  "containerID": "containerd://9e06f1f635893c4f1bae014b60c4e7b36b0110ed8eff0193c9ac777de191902f"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://9e06f1f635893c4f1bae014b60c4e7b36b0110ed8eff0193c9ac777de191902f",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "CPU simulator startup omitted existing SIMULATOR_HARDWARE_TYPE; nvidia-smi raised OSError Exec format error. Actual four-rank metadata checks passed before simulator.",
+      "business_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_trace_admission_20261119zzce.json"
+    }
+  ]
+}

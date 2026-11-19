@@ -1,6 +1,7 @@
 """Verify target strict parallel replay through actual Gloo and cached native aliases."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -21,6 +22,16 @@ def rank_probe(rank, target, directory):
     import capture_target_qwen_parallel_inputs as capture
     from parallel_collective_replay import qualify_parallel_collectives
     from target_qwen_parallel_replay import replay_target_parallel_inputs
+    from qwen_parallel_replay import ParallelCollectiveReplay
+    from probe_target_capture import load
+
+    root = Path(__file__).resolve().parents[3]
+    capture_type = load("qwen_replay_capture", root / "megatron/profiler/core020_capture.py").CoarseCapture
+    command_type = load("qwen_replay_cmd", root / "megatron/profiler/cmd.py").CMD
+
+    class Command(command_type):
+        def __init__(self, **kwargs):
+            super().__init__(use_cuda=False, **kwargs)
 
     distributed.init_process_group("gloo", init_method=(directory / "rendezvous").as_uri(), rank=rank, world_size=2)
     try:
@@ -118,6 +129,40 @@ def rank_probe(rank, target, directory):
             assert sum(len(item["checks"]) for item in replayed) == 20
             assert all(check["local_input_exact"] and check["input_only_output_exact"]
                        for item in replayed for check in item["checks"])
+            intervals = []
+            replay_depth = 0
+            reconstruct = ParallelCollectiveReplay.reconstruct
+
+            @contextmanager
+            def replay_range():
+                nonlocal replay_depth
+                with command_type.replay_io_range(meter.cmd_args):
+                    replay_depth += 1
+                    intervals.append("enter")
+                    try:
+                        yield
+                    finally:
+                        intervals.append("exit")
+                        replay_depth -= 1
+
+            def timed_reconstruct(self, *args, **kwargs):
+                assert replay_depth == 1
+                return reconstruct(self, *args, **kwargs)
+
+            meter = capture_type(Command, 0, "on")
+            meter.rank, meter.stage = rank, 0
+            meter.cmd_args.is_scaling_mode = True
+            with patch.object(torch.cuda, "synchronize", lambda: None), \
+                    patch.object(ParallelCollectiveReplay, "reconstruct", timed_reconstruct), \
+                    replay_target_parallel_inputs(directory / "operands", readiness, True, replay_range) as timed:
+                with meter.parallel_collectives():
+                    for value in range(2):
+                        meter.current = {"ordinal": value, "commands": []}
+                        with meter.operation("forward_step", "steady"):
+                            assert training.train_step(value) == (value, rank)
+                        assert len(meter.current["commands"][0]["sub_operations"]) == 10, meter.current["commands"]
+            assert replay_depth == 0 and intervals == ["enter", "exit"] * 20
+            assert sum(len(item["checks"]) for item in timed) == 20
             with (directory / f"replay_rank{rank}.json").open("x") as output:
                 json.dump(replayed, output)
             assert training.train_step is step
@@ -165,6 +210,8 @@ def main():
         "normal_and_exception_restoration": True, "deterministic_graph_scope": "train_step",
         "actual_compiled_cpu_gradients_exact": 8, "actual_sequence_parallel_linear_forward_and_backward_exact": True,
         "backward_modes_recorded_exact": 8, "all_gather_list_work_handles_preserved": True,
+        "timed_parallel_replay_boundaries_exact": 40, "timed_parallel_metadata_records": 40,
+        "reconstruction_inside_replay_ranges": True,
         "scope": "Actual CPU Gloo2 and target training wrapper orchestration; no CUDA/native Qwen/state/timing acceptance.",
         "source_sha256": {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
             Path(__file__), Path(__file__).with_name("capture_target_qwen_parallel_inputs.py"),
@@ -172,6 +219,8 @@ def main():
             Path(__file__).with_name("audit_old_dense_work.py"),
             Path(__file__).with_name("target_qwen_parallel_replay.py"),
             Path(__file__).with_name("qwen_parallel_replay.py"),
+            Path(__file__).resolve().parents[3] / "megatron/profiler/core020_capture.py",
+            Path(__file__).resolve().parents[3] / "megatron/profiler/cmd.py",
             options.target_source / "megatron/core/tensor_parallel/mappings.py",
             options.target_source / "megatron/core/tensor_parallel/layers.py")}}
     with options.report.open("x") as stream:

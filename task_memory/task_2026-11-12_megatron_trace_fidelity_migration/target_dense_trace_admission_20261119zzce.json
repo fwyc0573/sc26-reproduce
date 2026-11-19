@@ -1,0 +1,180 @@
+{
+  "checked_at": "2026-11-19T07:04:06.243862+00:00",
+  "execution_completed": false,
+  "scope": "Actual four-rank target Dense trace metadata and overlap-off scheduler admission. Raw event times are diagnostic; no formal accuracy or active-time conversion claim.",
+  "ranks": [
+    {
+      "rank": 0,
+      "stage": 0,
+      "job": "exp-1119-141407-484522",
+      "saved_phase": "Succeeded",
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzat_rank0/rank0/business.json",
+      "report_sha256": "d7a6e001751297e8c5a2a37ceebcf313535c1565afafe38a2cd960de2de43d39",
+      "expected_collectives": 106,
+      "actual_collectives": 106,
+      "raw_records": 180,
+      "coarse_records": 100,
+      "pp_records": 80,
+      "suboperation_counts": {
+        "dp_allreduce": 20,
+        "optimizer_step": 20
+      },
+      "suboperation_groups": {
+        "dp": 10,
+        "ep": 10,
+        "mp": 20
+      },
+      "source_count": 1669,
+      "capture_source_release": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_metadata_gpu_release_20261119zzbh.json",
+      "capture_core_sha256": "a9f0209efc3580a90052fb0e5995bf385fc4e162b3051a46454236b7a25db48c"
+    },
+    {
+      "rank": 1,
+      "stage": 0,
+      "job": "exp-1119-143600-546291",
+      "saved_phase": "Succeeded",
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzbn_rank1/rank1/business.json",
+      "report_sha256": "704abef1a82c63c972cd613abe95cf83d6f043ac13c54f79294fa76137782768",
+      "expected_collectives": 106,
+      "actual_collectives": 106,
+      "raw_records": 180,
+      "coarse_records": 100,
+      "pp_records": 80,
+      "suboperation_counts": {
+        "dp_allreduce": 20,
+        "optimizer_step": 20
+      },
+      "suboperation_groups": {
+        "dp": 10,
+        "ep": 10,
+        "mp": 20
+      },
+      "source_count": 1670,
+      "capture_source_release": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_metadata_remaining_release_20261119zzcb.json",
+      "capture_core_sha256": "bfb634d339336fb076e006a97ac27ad82ec2ba30176367030975ed4b39c1ee06"
+    },
+    {
+      "rank": 2,
+      "stage": 1,
+      "job": "exp-1119-143623-284184",
+      "saved_phase": "Failed",
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzbn_rank2/rank2/business.json",
+      "report_sha256": "5002fe73cb0ec25c46e59bb4c6127ace3fb49b6626ee97b4b27024d008fc7961",
+      "expected_collectives": 301,
+      "actual_collectives": 301,
+      "raw_records": 220,
+      "coarse_records": 140,
+      "pp_records": 80,
+      "suboperation_counts": {
+        "forward_step": 120,
+        "dp_allreduce": 20,
+        "optimizer_step": 20
+      },
+      "suboperation_groups": {
+        "tp": 120,
+        "dp": 10,
+        "ep": 10,
+        "mp": 20
+      },
+      "source_count": 1670,
+      "capture_source_release": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_rank2_metadata_failure_release_20261119zzbx.json",
+      "capture_core_sha256": "bfb634d339336fb076e006a97ac27ad82ec2ba30176367030975ed4b39c1ee06"
+    },
+    {
+      "rank": 3,
+      "stage": 1,
+      "job": "exp-1119-143645-612570",
+      "saved_phase": "Failed",
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzbn_rank3/rank3/business.json",
+      "report_sha256": "26a7662226d7e756ae7f7cda53ee5334bc53002b300cfa1afc83c43640c92b95",
+      "expected_collectives": 301,
+      "actual_collectives": 301,
+      "raw_records": 220,
+      "coarse_records": 140,
+      "pp_records": 80,
+      "suboperation_counts": {
+        "forward_step": 120,
+        "dp_allreduce": 20,
+        "optimizer_step": 20
+      },
+      "suboperation_groups": {
+        "tp": 120,
+        "dp": 10,
+        "ep": 10,
+        "mp": 20
+      },
+      "source_count": 1670,
+      "capture_source_release": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_metadata_remaining_release_20261119zzcb.json",
+      "capture_core_sha256": "bfb634d339336fb076e006a97ac27ad82ec2ba30176367030975ed4b39c1ee06"
+    }
+  ],
+  "samples": [
+    {
+      "ordinal": 5,
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_trace_admission_20261119zzce/sample5/traces",
+        "--schedule-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_trace_admission_20261119zzce/sample5/schedule",
+        "--report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_trace_admission_20261119zzce/sample5/simulation.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "returncode": 1,
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_trace_admission_20261119zzce/sample5/simulation.log",
+      "execution_completed": false,
+      "log_tail": [
+        "[2026-11-19 07:04:06,194] [COMM] INFO: Communication cache cleared (0 entries removed)",
+        "[2026-11-19 07:04:06,194] [COMM] INFO: GPUs per machine updated to: 4",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/static_graphs/sim_parallel_state.py:29: SyntaxWarning: invalid escape sequence '\\i'",
+        "  tp_rank \\in [0, tp_size)",
+        "Traceback (most recent call last):",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/simulate_trace_step.py\", line 111, in <module>",
+        "    raise SystemExit(main())",
+        "                     ^^^^^^",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/simulate_trace_step.py\", line 99, in main",
+        "    result = simulate(options.trace_directory, options.schedule_directory,",
+        "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/simulate_trace_step.py\", line 45, in simulate",
+        "    engine = SimulatorEngine(",
+        "             ^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/simu_engine.py\", line 5318, in __init__",
+        "    self._initialize_cc_backend()",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/simu_engine.py\", line 5324, in _initialize_cc_backend",
+        "    self.simulator_config = load_config_from_env()",
+        "                            ^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/simulator_config.py\", line 303, in load_config_from_env",
+        "    hardware_type = _detect_local_hardware_type()",
+        "                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/simulator_config.py\", line 251, in _detect_local_hardware_type",
+        "    raw_output = subprocess.check_output(",
+        "                 ^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 466, in check_output",
+        "    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 548, in run",
+        "    with Popen(*popenargs, **kwargs) as process:",
+        "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 1026, in __init__",
+        "    self._execute_child(args, executable, preexec_fn, close_fds,",
+        "  File \"/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 1955, in _execute_child",
+        "    raise child_exception_type(errno_num, err_msg, err_filename)",
+        "OSError: [Errno 8] Exec format error: 'nvidia-smi'"
+      ]
+    }
+  ],
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]"
+}

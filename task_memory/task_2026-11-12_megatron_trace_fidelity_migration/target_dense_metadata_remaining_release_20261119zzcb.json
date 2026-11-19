@@ -1,0 +1,129 @@
+{
+  "checked_at": "2026-11-19T07:00:58.496810+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-143600-546291",
+      "uid": "225bdd62-c149-43d2-9038-fe8eff06ae2e",
+      "creator": "i-fengyicheng",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "source_count": 1670,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-143600-546291-cfcd2084",
+          "node": "gpu-h800-0329.host.platform.shaipower.com",
+          "phase": "Succeeded",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-19T06:40:09Z",
+                  "finishedAt": "2026-11-19T06:57:14Z",
+                  "containerID": "containerd://cfa65bdeb5e0a9ead4bcdc1247791743b37f9783ab307413ed39571c47f8aa1d"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://cfa65bdeb5e0a9ead4bcdc1247791743b37f9783ab307413ed39571c47f8aa1d",
+              "started": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exp-1119-143645-612570",
+      "uid": "709bc283-c9d8-46f6-839e-2c0ad0169e5d",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 1670,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-143645-612570-cfcd2084",
+          "node": "gpu-h800-0133.host.platform.shaipower.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T06:41:11Z",
+                  "finishedAt": "2026-11-19T06:58:07Z",
+                  "containerID": "containerd://a0f9619ab05a4d771c15c677c2b8be10cb318a60087f2c98c97de7f267e998b7"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://a0f9619ab05a4d771c15c677c2b8be10cb318a60087f2c98c97de7f267e998b7",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "Auxiliary parent expected10 coarse CMD at the last PP stage, which has4 additional loss_func CMD; actual rank capture exited0 and retained its own business report.",
+      "log_tail": [
+        "b'{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-19T06:41:11.416Z\"}\\n2026-11-19 06:41:11: DEBUG: Calling worker_init, DISTRIBUTED_JOB_ENVS_INITIALIZED=\\n2026-11-19 06:41:11: DEBUG: worker_init() function called\\n2026-11-19 06:41:11: DEBUG: SCRIPT_PATH=/jobutils/scripts, BASE_DIR=/jobutils\\nSOCKET_IP=10.191.8.21\\n0 reranked to 0\\nMASTER_NODE_NAME=gpu-h800-0133.host.platform.shaipower.com, LAST_NODE_NAME=gpu-h800-0133.host.platform.shaipower.com\\nMASTER_SOCKET_ADDR=10.191.8.21, LAST_SOCKET_ADDR=10.191.8.21\\nNODE_NAME=gpu-h800-0133.host.platform.shaipower.com\\nGPU_TYPE=H800\\nGPU_VENDOR=NVIDIA\\nNODE_RANK=0\\nNODE_COUNT=1\\nMASTER_ADDR=10.191.8.21\\nPROC_PER_NODE=1\\nJOB_ID=exp-1119-143645-612570\\nRDMA_NETWORK_LINK_TYPE=RoCE\\n\\x1b[33mWarning: Not a full machine job, skipped IB HCA auto detection\\x1b[0m\\nNCCL_SOCKET_IFNAME=ens20np0\\nNVSHMEM_BOOTSTRAP_UID_SOCK_IFNAME=ens20np0\\nNCCL_IB_HCA=\\nNCCL_IB_GID_INDEX=\\nNVSHMEM_HCA_PE_MAPPING=\\n2026-11-19 06:41:11: Ready to go.\\n2026/11/19 06:41:11 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/tmp/sc26-target-dense-timing-worker-20261119zzbn.py\", line 42, in <module>\\n    assert all(len(row[\\'commands\\']) == (10 if row[\\'measured\\'] else 0) for row in verdict[\\'samples\\'])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\nExitCode= 1\\n'"
+      ]
+    },
+    {
+      "name": "exp-1119-144203-643603",
+      "uid": "e7599dff-c0e4-47f1-a50b-bb940d9bbda7",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 69,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-144203-643603-cfcd2084",
+          "node": "cpu-0128.host.platform.basemind.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T06:42:07Z",
+                  "finishedAt": "2026-11-19T06:59:11Z",
+                  "containerID": "containerd://8143efb28ace344a0c0b40ae98576ed11ceb6a81d7e84928121ec9a06a42180d"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://8143efb28ace344a0c0b40ae98576ed11ceb6a81d7e84928121ec9a06a42180d",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "The all-rank auxiliary consumer compared released rank0 historical capture source against current metadata integration; expected old core observer differs after authorized integration. Original rank0 capture/release and actual trace remain intact; no simulator was attempted.",
+      "log_tail": [
+        "b'5220\\n814] iteration        9/      15 | consumed samples:           72 | elapsed time per iteration (ms): 62539.5 | learning rate: 4.218750E-07 | global batch size:     8 | lm loss: 1.147527E+01 | loss scale: 128.0 | grad norm: 29.163 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:52:48.199556] iteration       10/      15 | consumed samples:           80 | elapsed time per iteration (ms): 60337.7 | learning rate: 4.687500E-07 | global batch size:     8 | lm loss: 1.144060E+01 | loss scale: 128.0 | grad norm: 26.583 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:53:50.230763] iteration       11/      15 | consumed samples:           88 | elapsed time per iteration (ms): 62031.2 | learning rate: 5.156250E-07 | global batch size:     8 | lm loss: 1.140849E+01 | loss scale: 128.0 | grad norm: 26.212 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:54:51.962875] iteration       12/      15 | consumed samples:           96 | elapsed time per iteration (ms): 61732.1 | learning rate: 5.625000E-07 | global batch size:     8 | lm loss: 1.123935E+01 | loss scale: 128.0 | grad norm: 24.955 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:55:52.733774] iteration       13/      15 | consumed samples:          104 | elapsed time per iteration (ms): 60770.9 | learning rate: 6.093750E-07 | global batch size:     8 | lm loss: 1.119850E+01 | loss scale: 128.0 | grad norm: 24.169 | number of skipped iterations:   0 | number of nan iterations:   0 |\\nWAIT_ORIGINAL_DENSE 2026-11-19T06:56:40.487911+00:00 [1, 3]\\nDENSE_RANK_PROGRESS\\n1\\n5487\\n------------------------------------------------------\\n------------------------------------------------\\n validation loss at iteration 15 on test set | \\n------------------------------------------------\\nTARGET_DENSE_TIMING_CAPTURED 1 on_nvtx 15\\nDENSE_RANK_PROGRESS\\n3\\n5545\\n556] iteration       10/      15 | consumed samples:           80 | elapsed time per iteration (ms): 60337.7 | learning rate: 4.687500E-07 | global batch size:     8 | lm loss: 1.144060E+01 | loss scale: 128.0 | grad norm: 26.583 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:53:50.230763] iteration       11/      15 | consumed samples:           88 | elapsed time per iteration (ms): 62031.2 | learning rate: 5.156250E-07 | global batch size:     8 | lm loss: 1.140849E+01 | loss scale: 128.0 | grad norm: 26.212 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:54:51.962875] iteration       12/      15 | consumed samples:           96 | elapsed time per iteration (ms): 61732.1 | learning rate: 5.625000E-07 | global batch size:     8 | lm loss: 1.123935E+01 | loss scale: 128.0 | grad norm: 24.955 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:55:52.733774] iteration       13/      15 | consumed samples:          104 | elapsed time per iteration (ms): 60770.9 | learning rate: 6.093750E-07 | global batch size:     8 | lm loss: 1.119850E+01 | loss scale: 128.0 | grad norm: 24.169 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:56:55.761934] iteration       14/      15 | consumed samples:          112 | elapsed time per iteration (ms): 63028.1 | learning rate: 6.562500E-07 | global batch size:     8 | lm loss: 1.104299E+01 | loss scale: 128.0 | grad norm: 25.357 | number of skipped iterations:   0 | number of nan iterations:   0 |\\nWAIT_ORIGINAL_DENSE 2026-11-19T06:57:10.501998+00:00 [1, 3]\\nDENSE_RANK_PROGRESS\\n1\\n9728\\n[1/1] [==================77%       ] rank1.nsys-rep\\n[1/1] [========================100%] rank1.nsys-rep\\n[1/1] [========================100%] rank1.nsys-rep\\nGenerated:\\n    /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzbn_rank1/rank1.nsys-rep\\nDENSE_RANK_PROGRESS\\n3\\n5545\\n556] iteration       10/      15 | consumed samples:           80 | elapsed time per iteration (ms): 60337.7 | learning rate: 4.687500E-07 | global batch size:     8 | lm loss: 1.144060E+01 | loss scale: 128.0 | grad norm: 26.583 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:53:50.230763] iteration       11/      15 | consumed samples:           88 | elapsed time per iteration (ms): 62031.2 | learning rate: 5.156250E-07 | global batch size:     8 | lm loss: 1.140849E+01 | loss scale: 128.0 | grad norm: 26.212 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:54:51.962875] iteration       12/      15 | consumed samples:           96 | elapsed time per iteration (ms): 61732.1 | learning rate: 5.625000E-07 | global batch size:     8 | lm loss: 1.123935E+01 | loss scale: 128.0 | grad norm: 24.955 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:55:52.733774] iteration       13/      15 | consumed samples:          104 | elapsed time per iteration (ms): 60770.9 | learning rate: 6.093750E-07 | global batch size:     8 | lm loss: 1.119850E+01 | loss scale: 128.0 | grad norm: 24.169 | number of skipped iterations:   0 | number of nan iterations:   0 |\\n [2026-11-19 06:56:55.761934] iteration       14/      15 | consumed samples:          112 | elapsed time per iteration (ms): 63028.1 | learning rate: 6.562500E-07 | global batch size:     8 | lm loss: 1.104299E+01 | loss scale: 128.0 | grad norm: 25.357 | number of skipped iterations:   0 | number of nan iterations:   0 |\\nWAIT_ORIGINAL_DENSE 2026-11-19T06:57:40.515786+00:00 [1, 3]\\nDENSE_RANK_PROGRESS\\n3\\n10971\\n[1/1] [==================77%       ] rank3.nsys-rep\\n[1/1] [========================100%] rank3.nsys-rep\\n[1/1] [========================100%] rank3.nsys-rep\\nGenerated:\\n    /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzbn_rank3/rank3.nsys-rep\\nWAIT_ORIGINAL_DENSE 2026-11-19T06:58:10.525967+00:00 [3]\\nDENSE_RANK_PROGRESS\\n3\\n10971\\n[1/1] [==================77%       ] rank3.nsys-rep\\n[1/1] [========================100%] rank3.nsys-rep\\n[1/1] [========================100%] rank3.nsys-rep\\nGenerated:\\n    /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_timing_fit_20261119zzbn_rank3/rank3.nsys-rep\\nWAIT_ORIGINAL_DENSE 2026-11-19T06:58:40.539645+00:00 [3]\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/tmp/sc26-admit-dense-all-ranks-20261119zzbo.py\", line 37, in <module>\\n    for source,expected in receipt[\\'source_sha256\\'].items():assert hashlib.sha256(Path(source).read_bytes()).hexdigest()==expected,source\\n                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py\\nExitCode= 1\\n'"
+      ]
+    }
+  ]
+}

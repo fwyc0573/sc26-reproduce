@@ -14,7 +14,7 @@ from megatron.core import parallel_state
 import megatron.core.pipeline_parallel.schedules as schedules
 from megatron.core.distributed.param_and_grad_buffer import _ParamAndGradBucketGroup
 from megatron.core.pipeline_parallel.p2p_communication import P2PCommunicator
-from megatron.core.tensor_parallel import mappings
+from megatron.core.tensor_parallel import layers, mappings
 import megatron.training.training as training
 from megatron.core.num_microbatches_calculator import get_num_microbatches
 from megatron.training import get_args
@@ -235,7 +235,9 @@ class CoarseCapture:
             bound.apply_defaults()
             group = bound.arguments["group"]
             groups = ((parallel_state.get_tensor_model_parallel_group(), "tp"),
-                      (parallel_state.get_expert_model_parallel_group(), "exp"))
+                      (parallel_state.get_expert_model_parallel_group(), "exp"),
+                      (parallel_state.get_expert_tensor_parallel_group(), "tp"),
+                      (parallel_state.get_expert_tensor_and_model_parallel_group(), "exp"))
             group_kind = next((kind for native, kind in groups if group is native), None)
             if group_kind is None:
                 return function(*args, **kwargs)
@@ -255,8 +257,9 @@ class CoarseCapture:
                 function = self.parallel_collective(getattr(torch.distributed, name), comm_func, input_name)
                 stack.enter_context(patch.object(torch.distributed, name, function))
                 stack.enter_context(patch.object(distributed_c10d, name, function))
-            stack.enter_context(patch.object(mappings, "dist_all_gather_func", torch.distributed.all_gather_into_tensor))
-            stack.enter_context(patch.object(mappings, "dist_reduce_scatter_func", torch.distributed.reduce_scatter_tensor))
+            for module in (layers, mappings):
+                stack.enter_context(patch.object(module, "dist_all_gather_func", torch.distributed.all_gather_into_tensor))
+                stack.enter_context(patch.object(module, "dist_reduce_scatter_func", torch.distributed.reduce_scatter_tensor))
             yield
 
     @contextmanager

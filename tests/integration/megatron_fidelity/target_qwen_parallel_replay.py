@@ -1,6 +1,6 @@
 """Replay qualified target TP/EP sends through the native Torch call sites."""
 
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from functools import wraps
 from unittest.mock import patch
 
@@ -10,7 +10,7 @@ from qwen_parallel_replay import ParallelCollectiveReplay
 
 
 @contextmanager
-def replay_target_parallel_inputs(directory, readiness, deterministic):
+def replay_target_parallel_inputs(directory, readiness, deterministic, replay_range=None):
     """Preserve native buffers/work handles and reconstruct results from peer sends."""
     import torch
     from torch.distributed import distributed_c10d
@@ -31,10 +31,11 @@ def replay_target_parallel_inputs(directory, readiness, deterministic):
         # Strict input replay supplies communication results itself. Torch's
         # FakeProcessGroup allgather copies the local send into every peer slot,
         # which fails for the native dispatcher's unequal receive sizes.
-        value = active.reconstruct(kind, input_.detach().clone(),
-                                   distributed.get_process_group_ranks(group), **details)
-        with torch.no_grad():
-            write(value)
+        with replay_range() if replay_range is not None else nullcontext():
+            value = active.reconstruct(kind, input_.detach().clone(),
+                                       distributed.get_process_group_ranks(group), **details)
+            with torch.no_grad():
+                write(value)
         if async_op:
             future = torch.futures.Future()
             future.set_result(None)
@@ -76,7 +77,9 @@ def replay_target_parallel_inputs(directory, readiness, deterministic):
 
     @wraps(originals["reduce_scatter"])
     def reduce_scatter(output, input_list, op=distributed.ReduceOp.SUM, group=None, async_op=False):
-        return collective("reduce_scatter", torch.cat(input_list, dim=0), group,
+        with replay_range() if replay_range is not None else nullcontext():
+            input_ = torch.cat(input_list, dim=0)
+        return collective("reduce_scatter", input_, group,
             lambda: originals["reduce_scatter"](output, input_list, op=op, group=group, async_op=async_op),
             lambda value: write_tensor(output, value), async_op, op=str(op).split(".")[-1],
             input_splits=[value.size(0) for value in input_list])

@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-19T06:56:56.561566+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-143623-284184",
+      "uid": "6864b851-830c-48c9-8089-74bb768a1431",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 1670,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-143623-284184-cfcd2084",
+          "node": "gpu-h800-0346.host.platform.shaipower.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T06:36:30Z",
+                  "finishedAt": "2026-11-19T06:54:11Z",
+                  "containerID": "containerd://14f4a280879a6025522c29bda2d40e27a80efdb617fe43192cabecd52a6781d7"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://14f4a280879a6025522c29bda2d40e27a80efdb617fe43192cabecd52a6781d7",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "After the actual15-step target rank capture exited0, the auxiliary parent asserted10 coarse CMD per measured step. The last PP stage has4 additional loss_func CMD. Consumer will verify the retained rank business and14 records; no GPU successor is required for this assertion.",
+      "scope": "Auxiliary parent assertion after native input replay/capture; actual business qualification remains with CPU all-rank consumer.",
+      "log_tail": [
+        "b'{\"@caller\":\"gitlab.basemind.com/basemind/brainpp/projects/kubebrain/cmd/worker-init/app/options.(*Options).Run\",\"@file\":\"projects/kubebrain/cmd/worker-init/app/options/options.go:80\",\"@level\":\"info\",\"@msg\":\"SSHD not enabled\",\"@timestamp\":\"2026-11-19T06:36:30.626Z\"}\\n2026-11-19 06:36:30: DEBUG: Calling worker_init, DISTRIBUTED_JOB_ENVS_INITIALIZED=\\n2026-11-19 06:36:30: DEBUG: worker_init() function called\\n2026-11-19 06:36:30: DEBUG: SCRIPT_PATH=/jobutils/scripts, BASE_DIR=/jobutils\\nSOCKET_IP=10.191.0.67\\n0 reranked to 0\\nMASTER_NODE_NAME=gpu-h800-0346.host.platform.shaipower.com, LAST_NODE_NAME=gpu-h800-0346.host.platform.shaipower.com\\nMASTER_SOCKET_ADDR=10.191.0.67, LAST_SOCKET_ADDR=10.191.0.67\\nNODE_NAME=gpu-h800-0346.host.platform.shaipower.com\\nGPU_TYPE=H800\\nGPU_VENDOR=NVIDIA\\nNODE_RANK=0\\nNODE_COUNT=1\\nMASTER_ADDR=10.191.0.67\\nPROC_PER_NODE=1\\nJOB_ID=exp-1119-143623-284184\\nRDMA_NETWORK_LINK_TYPE=RoCE\\n\\x1b[33mWarning: Not a full machine job, skipped IB HCA auto detection\\x1b[0m\\nNCCL_SOCKET_IFNAME=ens20np0\\nNVSHMEM_BOOTSTRAP_UID_SOCK_IFNAME=ens20np0\\nNCCL_IB_HCA=\\nNCCL_IB_GID_INDEX=\\nNVSHMEM_HCA_PE_MAPPING=\\n2026-11-19 06:36:30: Ready to go.\\n2026/11/19 06:36:30 [DEBUG] packaging-url , packaging-dir /workdir/src/rjob, Starting packaging server\\nTraceback (most recent call last):\\n  File \"/data/ycfeng/tmp/sc26-target-dense-timing-worker-20261119zzbn.py\", line 42, in <module>\\n    assert all(len(row[\\'commands\\']) == (10 if row[\\'measured\\'] else 0) for row in verdict[\\'samples\\'])\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\nExitCode= 1\\n'"
+      ]
+    }
+  ]
+}
