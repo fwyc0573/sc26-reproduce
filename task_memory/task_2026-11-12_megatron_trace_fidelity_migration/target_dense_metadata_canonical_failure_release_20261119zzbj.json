@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-11-19T06:33:28.290531+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-143153-677017",
+      "uid": "fd181f3a-5c7d-4f43-8ae7-5c1a1d95de7c",
+      "creator": "i-fengyicheng",
+      "phase": "Failed",
+      "owner_exit_code": 1,
+      "source_count": 6,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-143153-677017-cfcd2084",
+          "node": "cpu-0128.host.platform.basemind.com",
+          "phase": "Failed",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-11-19T06:31:56Z",
+                  "finishedAt": "2026-11-19T06:32:28Z",
+                  "containerID": "containerd://24c1407729a8c357aa56baad90fded49efa890da9da3607922a07a531d73695c"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://24c1407729a8c357aa56baad90fded49efa890da9da3607922a07a531d73695c",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "initiating_cause": "Auxiliary canonical reader expected dictionaries, but the existing CMD parser returns string suboperation records. AttributeError before Nsight export; native GPU business passed. Product trace unchanged."
+    }
+  ]
+}

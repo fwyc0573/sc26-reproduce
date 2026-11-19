@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-19 | Recorded completed rank0 actual metadata admission, five consolidated slices, three live H800 captures and the frozen CPU simulator reader. |
 | 2026-11-19 | Consolidated verified TP/EP F/B metadata after1669-source GPU release; Dense actual metadata analysis continues onCPU. |
 | 2026-11-19 | Archived native attribution and residual diagnosis; all four metadata slices integrated and38 regressions pass; actual Dense trace remains running. |
 | 2026-11-19 | TP/embedding CPU slice verified and released; active PP/optimizer/DP integrated; actual trace/simulator is next. |
@@ -110,13 +111,15 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-19 14:36 HKT
+## Current Integration — 2026-11-19 14:48 HKT
 
-All five verified metadata slices are consolidated: PP75eb850, optimizer a16849d, synchronous DP42fae24, TP/shared embedding91c8356 and native TP/EP F/B fromportc3bf8c9. TP/EP company exp-1119-142630-809274 passes8Gloo2 cases/56native calls/48metadata,8capture/16bucket/8finalization/4optimizer cases and38regressions;745sources independently released. See [TP/EP report](test_report_2026-11-19_target_parallel_metadata.md).
+All five metadata slices are consolidated on active branch eb43513: PP75eb850, optimizer a16849d, synchronous DP42fae24, TP/shared embedding91c8356, and TP/EP F/B eb43513 from portc3bf8c9. Merged-source regression: 38 passed in 2.46s. See [TP/EP report](test_report_2026-11-19_target_parallel_metadata.md).
 
-Dense exp-1119-141407-484522 completedSucceeded/container0/owner0,15steps/60PP receives/106exact collectives/100coarseCMD. All1669sources independently released before integration. Auxiliary CPU canonical exp-1119-143153-677017 failed because its script expecteddicts fromexistingstring sub-operation records;6unchanged sources released. Product/GPUoutput unchanged. Corrected CPU reader usesexistinganalysis_sub_ops_list_str, validated on48actual retainedGloo records; actualDense canonical/metadata/simulator admission remains pending. NoGPU is currentlyallocated. Native attribution stillhas5100unknown activities, qualified_compute=False; see [native report](test_report_2026-11-19_target_native_attribution.md).
+Dense rank0 actual metadata/parser admission passes: 15 steps, 60 PP receives, 106 exact collectives, 180 trace records (100 coarse and80 PP), and40 parsed DP/shared-embedding/optimizer sub-operations. GPU exp-1119-141407-484522 and corrected CPU exp-1119-143353-978599 are Succeeded/container0/owner0;1669 and6 sources independently released. The first auxiliary CPU reader failed at an incorrect string-record assumption; failure evidence remains retained. See [Dense metadata report](test_report_2026-11-19_target_dense_metadata.md).
 
-Next: consumeactualDense trace metadata, completeall-rank simulatoradmission, buildQwen timing entry fromacceptedreplayinputs, andverify supportedoverlap. Preserve20ranks/300acceptedstrict-state steps andfullsizeCPUadmission. Formal48commands remainunsubmitted/stale. P3/P4/P5b/P6B/P6A/P7 remainTODO; fixedtarget/B-before-A/aggregate8H800/5%compute/10%step unchanged.
+Latest personal API snapshot: remaining rank1/2/3 timing captures exp-1119-143600-546291, exp-1119-143623-284184 and exp-1119-143645-612570 are Running, aggregate3/8 H800. Each freezes1670 source files. CPU exp-1119-144203-643603 is Running and will admit the actual four-rank traces into the existing overlap-off simulator;69 sources, including the engine, remain frozen. Keep all launchers alive. These captures reuse accepted inputs and do not repeat the300-step strict-state collection. Last-stage loss_func CMD records are expected; the CPU consumer checks14 coarse records per measured step on ranks2/3, versus10 on ranks0/1. GPU parent assertion still assumes10; preserve a possible auxiliary failure and recover existing rank business output without another GPU run.
+
+Native attribution still has5100 unknown activities and qualified_compute=False. Qwen timing entry and supported overlap remain unfinished. Next: consume all-rank Dense trace/simulator evidence, prepare Qwen timing with accepted replay inputs, then resolve native attribution. Formal48 commands remain unsubmitted and require refreshed source/count bindings. P3/P4/P5b/P6B/P6A/P7 remainTODO; fixedtarget, B-before-A, aggregate8H800, compute5% and step10% unchanged.
 
 ## Previous Integration — 2026-11-19 02:49 HKT
 

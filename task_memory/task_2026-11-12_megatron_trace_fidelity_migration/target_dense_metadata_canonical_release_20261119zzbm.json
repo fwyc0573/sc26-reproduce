@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-19T06:35:35.629051+00:00",
+  "jobs": [
+    {
+      "name": "exp-1119-143353-978599",
+      "uid": "9cd86359-7b8d-4490-8380-ac22a6cda7c0",
+      "creator": "i-fengyicheng",
+      "phase": "Succeeded",
+      "owner_exit_code": 0,
+      "source_count": 6,
+      "source_mount_verified": true,
+      "image_verified": true,
+      "replicas": [
+        {
+          "name": "exp-1119-143353-978599-cfcd2084",
+          "node": "cpu-0121.host.platform.shaipower.com",
+          "phase": "Succeeded",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-11-19T06:33:59Z",
+                  "finishedAt": "2026-11-19T06:34:28Z",
+                  "containerID": "containerd://853cf9ec516e04dc258961d453f5922d0d1437b1237d37463c8118b75c914f64"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://853cf9ec516e04dc258961d453f5922d0d1437b1237d37463c8118b75c914f64",
+              "started": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
