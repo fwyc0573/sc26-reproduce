@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Recorded explicit selection of Option A1 for Stage-B Qwen3 MoE Q6: preserve strict `5%`/`10%` tolerances, `5/10/3` untrimmed protocol, and default `TEGroupedMLP` path; complete the remaining `14` `20261120qwenformal3` rank jobs and report `active_ms` verdicts alongside `gpu_activity_ms` / `4`-stream overlap attribution before proceeding. |
 | 2026-11-19 | Recorded explicit authorization to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session while keeping cloud volume access inside RJob workers. |
 | 2026-11-18 | Continued existing task; prior scope, resource ceiling, acceptance and cleanup authorization remain unchanged. |
 | 2026-11-17 | Restored cross-worktree status; recorded completed native Qwen and failed CPU qualifications. |
@@ -297,3 +298,11 @@ A1: (Recommended) 在当前 Antigravity 宿主会话直接使用 StepMind Python
 ```
 
 The user authorizes running StepMind Python `RJobBackend` operations (`STEPMIND_BACKEND=rjob` with `i-fengyicheng` personal credentials) directly from the current Antigravity HOST session instead of routing through `/ds4-exec`, because Antigravity runs directly in the HOST network namespace (`net:[4026531992]`) and `ds4-exec` only recognizes earlier CLI session keys. Leave `/data/ycfeng/codex-home/skills/ds4-exec/` unchanged. All existing resource, placement, source-freeze, `rjob_stop.sh`, and `/mnt/codesign-exp/ycfeng` cloud-confinement rules remain unchanged.
+
+## [Original Request] Stage-B Qwen3 MoE Q6 Decision on November 20, 2026
+
+```text
+A1: (Recommended) 保持现有 5%/10% Q6 阈值与默认 TEGroupedMLP 执行路径不变，跑完剩余 14 个单卡 Fake 任务：主表如实保留受对端等待压缩的 Stage-0 active_ms FAIL 单元格，并附上无等待流耗时和 4-stream 重叠归因证明单卡零等待物理边界，随后继续推进 overlap、全尺寸单卡功能回归与 Stage A
+```
+
+The user explicitly selects Option A1 for Stage-B Qwen3 MoE Q6: keep the accepted `<= 5%` compute and `<= 10%` whole-step Q6 thresholds, the `5` warmup + `10` measured × `3` repetitions untrimmed/unscaled protocol, and the default `TEGroupedMLP` execution path unchanged; complete the remaining `14` `1-H800` fake rank jobs of `20261120qwenformal3`; report raw `active_ms` `PASS`/`FAIL` verdicts truthfully in the primary tables alongside `gpu_activity_ms`, unblocked-rank comparisons, and `4`-stream `nvjet_sm90` peer-wait overlap (`ov = gpu_activity_ms - active_ms`) attribution proving the `1`-GPU zero-wait `FakeProcessGroup` physical boundary; and proceed afterward to `--overlap-grad-reduce`, full-size `1`-GPU fake functional regressions, and Stage A (where unconditional `active_ms <= 5%` remains in force).

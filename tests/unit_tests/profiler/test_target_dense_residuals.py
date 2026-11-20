@@ -283,3 +283,109 @@ def test_exact_ranges_disambiguates_subset_provenance_and_supports_path_policy(m
     assert res["qualified"] is True
     assert res["unexplained_activity_count"] == 0
     assert {g["group"]: g["count"] for g in res["groups"]} == {"subset_group": 1, "superset_group": 1}
+
+
+
+def qwen_fake_step(rank):
+    """Build one synthetic step matching Qwen3 MoE's 18-group out-of-CMD provenance."""
+    label = f"dense_native_sample|rank={rank}|sample=5"
+    step = {
+        "label": label,
+        "start_ns": 0,
+        "end_ns": 20000,
+        "global_tid": 100,
+        "phase_ranges": [
+            {
+                "start": 100 + 100 * index,
+                "end": 150 + 100 * index,
+                "fields": {"phase": "compute", "op": "forward_step", "cmd_uid": f"f{index}"},
+            }
+            for index in range(8)
+        ]
+        + [{"start": 7000, "end": 8000, "fields": {"phase": "compute", "op": "optimizer_step"}}],
+        "activities": [],
+        "unknown_activities": [],
+    }
+
+    specs = [
+        (1, "kernel", ["aten::empty", "aten::fill_", "aten::zeros"], 10),
+        (1, "kernel", ["aten::fill_", "aten::zero_", "aten::zeros"], 20),
+        (8, "kernel", ["aten::add_"], 1000),
+        (8, "kernel", ["aten::empty", "aten::fill_"], 1100),
+        (2, "kernel", ["aten::_to_copy", "aten::empty_strided", "aten::fill_", "aten::to"], 1200),
+        (2, "memcpy", ["aten::_to_copy", "aten::copy_", "aten::to"], 1300),
+        (2, "memcpy", ["aten::_local_scalar_dense", "aten::item"], 1400),
+        (2, "kernel", ["aten::_to_copy", "aten::empty_strided", "aten::fill_", "aten::to"], 8100),
+        (2, "memcpy", ["aten::_to_copy", "aten::copy_", "aten::to"], 8200),
+        (3, "memcpy", ["aten::_local_scalar_dense", "aten::item"], 8300),
+    ]
+    if rank < 4:
+        specs.extend(
+            [
+                (8, "kernel", ["aten::empty", "aten::fill_", "aten::ones"], 2000),
+                (8, "kernel", ["aten::fill_", "aten::ones"], 2100),
+                (16, "kernel", ["aten::mul"], 2200),
+                (8, "kernel", ["aten::div"], 2400),
+                (8, "memcpy", ["aten::copy_"], 2500),
+            ]
+        )
+    else:
+        specs.extend(
+            [
+                (1, "kernel", ["aten::cat", "aten::vstack"], 9000),
+                (1, "kernel", ["aten::sum"], 9100),
+                (1, "kernel", ["aten::div"], 9200),
+            ]
+        )
+
+    for count, kind, ranges, base in specs:
+        for offset in range(count):
+            launch = base + offset * 2
+            step["unknown_activities"].append(
+                {
+                    "activity": kind,
+                    "activity_id": len(step["unknown_activities"]) + 1,
+                    "kind": None,
+                    "op": None,
+                    "cmd_uid": None,
+                    "launch_ns": launch,
+                    "launch_tid": 100,
+                    "start_ns": 30000 + launch,
+                    "end_ns": 30010 + launch,
+                    "enclosing_nvtx": [{"start": 0, "end": 20000, "tid": 100, "text": label}]
+                    + [{"start": launch - 1, "end": launch + 1, "tid": 100, "text": text} for text in ranges],
+                }
+            )
+    return step
+
+
+@pytest.mark.parametrize("case", ("expert_replicas", "tensor_parallel"))
+@pytest.mark.parametrize("rank", range(8))
+def test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage(modules, case, rank):
+    residuals, _ = modules
+    other_case = "tensor_parallel" if case == "expert_replicas" else "expert_replicas"
+    policy_path = (
+        Path(__file__).resolve().parents[3]
+        / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
+        / f"target_qwen_{case}_fake_residual_policy_20261120.json"
+    )
+    step = qwen_fake_step(rank)
+    report = residuals.explain_case(step, rank, case, "fake", policy_path)
+    assert report["qualified"] is True
+    assert report["unexplained_activity_count"] == 0
+    assert report["out_of_cmd_count"] == (79 if rank < 4 else 34)
+    assert len(report["groups"]) == 18
+    assert all(group["exact_counts"] for group in report["groups"])
+
+    missing = copy.deepcopy(step)
+    missing["unknown_activities"].pop()
+    assert not residuals.explain_case(missing, rank, case, "fake", policy_path)["qualified"]
+
+    extra = copy.deepcopy(step)
+    extra_row = copy.deepcopy(extra["unknown_activities"][0])
+    extra_row["activity_id"] = 999
+    extra["unknown_activities"].append(extra_row)
+    assert not residuals.explain_case(extra, rank, case, "fake", policy_path)["qualified"]
+
+    with pytest.raises(ValueError, match="bound to this case"):
+        residuals.explain_case(step, rank, other_case, "fake", policy_path)
