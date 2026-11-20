@@ -12,7 +12,7 @@ PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.core.simu_engine import Operation, TimelinesManager
+from src.core.simu_engine import MODE_PROFILE, Operation, TimelinesManager
 
 
 class _CaptureBackend:
@@ -181,6 +181,43 @@ def test_get_comm_group_supports_flat_ep_and_exp_groups() -> None:
     assert manager._get_comm_group_for_operation(exp_op) == [0, 4, 8, 12]
     assert manager._get_comm_group_for_operation(exp_dp_op) == [0, 8]
     assert manager._get_comm_group_for_operation(pp_op) == [0, 8]
+
+
+def test_ddp_overlap_parser_predicts_padded_bucket_and_dp_peers(tmp_path):
+    from src.core import simu_engine
+
+    trace = (
+        "rank:0:ddp_grad_comm(comm_uid=ddpcomm-1,iter=0,stage_id=0,mg_state=finalize,"
+        "group_kind=dp,comm_func=allreduce,buffer_id=0,bucket_id=0,bucket_offset=0,"
+        "bucket_numel=6,bucket_numel_unpadded=5,param_count=1,trigger_cmd_uid=cmd-finalize,"
+        "trigger_op=dp_allreduce,trigger_batch_id=0,trigger_timestamp_ms=100.0,"
+        "launch_timestamp_ms=100.25,launch_return_timestamp_ms=100.26,launch_source=target_start_grad_sync,"
+        "timing_domain=metadata_only,metadata_only=True,status=completed,"
+        "completion_observed_timestamp_ms=100.5,completion_source=work_future_callback,"
+        "wait_cmd_uid=cmd-finalize,wait_start_timestamp_ms=100.4,wait_end_timestamp_ms=100.55,"
+        "logical_stream_role=dp_comm,grad_dtype=torch.float32,data_parallel_world_size=2,"
+        "duration=0.0,timestamp=100.5,sub_operations=[])"
+    )
+    (tmp_path / "rank0.txt").write_text(trace + "\n")
+    mpu = SimpleNamespace(world_size=1, dp_size=1, pp_size=1, tp_size=1, ep_size=1)
+    rank = SimpleNamespace(_get_pp_local_rank=lambda: 0)
+    operation = simu_engine.process_mg_files(
+        str(tmp_path), {0: rank}, MODE_PROFILE, {}, True, mpu, 1
+    )[0].operations_list[0]
+
+    assert operation.tensor_shape == [6]
+
+    backend = _CaptureBackend()
+    manager = _build_manager_for_unit_tests(backend)
+    timeline = SimpleNamespace(wrank_id=0, stage_rank=SimpleNamespace(dp_groups=[0, 2]))
+    manager.stages_timeline_process_dict = {0: timeline}
+    manager._calculate_comm_duration([operation])
+
+    assert backend.requests[-1].comm_group == (0, 2)
+    assert backend.requests[-1].data_size_bytes == 24
+    assert manager._get_comm_matching_operation_name_and_wrank_id(
+        operation, "allreduce", "dp", timeline
+    ) == ("dp_allreduce", [2], None)
 
 
 @pytest.mark.parametrize("optimized", [False, True])

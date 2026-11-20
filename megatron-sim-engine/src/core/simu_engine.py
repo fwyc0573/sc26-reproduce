@@ -4196,7 +4196,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                         print(f"DEBUG PATH1: CC-estimator will provide sole authoritative duration prediction")
 
                         if cmd_name == 'ddp_grad_comm':
-                            bucket_numel = kwargs.get('bucket_numel_unpadded', kwargs.get('bucket_numel', None))
+                            bucket_numel = kwargs.get('bucket_numel', kwargs.get('bucket_numel_unpadded', None))
                             if bucket_numel is None:
                                 raise ValueError('ddp_grad_comm is missing bucket_numel/bucket_numel_unpadded')
                             tensor_shape = [int(bucket_numel)]
