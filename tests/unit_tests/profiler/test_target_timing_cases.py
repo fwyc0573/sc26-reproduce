@@ -476,6 +476,7 @@ def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(module
                     for ordinal in range(15)]}))
         if mode == "nvtx":
             profile = next(argument.split("=", 1)[1] for argument in command if argument.startswith("--output="))
+            assert Path(profile).parent == Path(kwargs["env"]["TMPDIR"])
             Path(profile + ".nsys-rep").write_bytes(b"profile")
         return SimpleNamespace(returncode=0)
     report = {"commands": []}
@@ -483,6 +484,11 @@ def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(module
     assert report["execution_completed"] and report["total_rank_steps"] == 720 and report["measured_rank_steps"] == 480
     assert len(calls) == len(set(calls)) == 6
     assert all(row["distributed_step_ms"] == list(range(12, 22)) and len(row["rank_report_sha256"]) == 8 for row in report["commands"])
+    assert all(
+        (Path(row["profile"]).stat().st_mode & 0o777) == 0o644 and Path(row["profile"]).read_bytes() == b"profile"
+        for row in report["commands"] if row["profile"]
+    )
+    assert all(not Path(directory).exists() for directory in calls)
 
     bad_cloud = tmp_path / "bad_cloud"
     bad_cloud.mkdir()
