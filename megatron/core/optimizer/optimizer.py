@@ -6,11 +6,26 @@ import math
 from abc import ABC, abstractmethod
 from itertools import chain
 from logging import getLogger
+from types import SimpleNamespace
+import warnings
 from typing import Callable, List, Optional
 
-import amp_C
 import torch
-from apex.multi_tensor_apply import multi_tensor_applier
+
+try:
+    import amp_C
+    from apex.multi_tensor_apply import multi_tensor_applier
+
+except ModuleNotFoundError as error:
+    if error.name not in {"amp_C", "apex", "apex.multi_tensor_apply"}:
+        raise
+    warnings.warn(
+        "Apex multi-tensor extensions are unavailable; using local optimizer tensor operations"
+    )
+    from megatron.core.utils import local_multi_tensor_applier, local_multi_tensor_scale
+
+    amp_C = SimpleNamespace(multi_tensor_scale=local_multi_tensor_scale)
+    multi_tensor_applier = local_multi_tensor_applier
 
 from .. import parallel_state, tensor_parallel
 from ..dist_checkpointing.mapping import ShardedStateDict

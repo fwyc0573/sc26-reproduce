@@ -3,11 +3,33 @@
 """Gradient clipping."""
 
 import os
+from types import SimpleNamespace
 from typing import List, Optional, Union
+import warnings
 
-import amp_C
 import torch
-from apex.multi_tensor_apply import multi_tensor_applier
+
+try:
+    import amp_C
+    from apex.multi_tensor_apply import multi_tensor_applier
+
+except ModuleNotFoundError as error:
+    if error.name not in {"amp_C", "apex", "apex.multi_tensor_apply"}:
+        raise
+    warnings.warn(
+        "Apex multi-tensor extensions are unavailable; using local gradient tensor operations"
+    )
+    from megatron.core.utils import (
+        local_multi_tensor_applier,
+        local_multi_tensor_l2_norm,
+        local_multi_tensor_scale,
+    )
+
+    amp_C = SimpleNamespace(
+        multi_tensor_l2norm=local_multi_tensor_l2_norm,
+        multi_tensor_scale=local_multi_tensor_scale,
+    )
+    multi_tensor_applier = local_multi_tensor_applier
 from torch import inf
 
 from megatron.profiler.cmd import CMD

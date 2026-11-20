@@ -406,6 +406,28 @@ def drain_embedding_wgrad_compute(config, embedding_activation_buffer, grad_outp
     input, all_gathered_input[1], grad_output = None, None, None
 
 
+def local_multi_tensor_applier(op, noop_flag_buffer, tensor_lists, *args):
+    """Apply a multi-tensor operation with the chunk-size argument expected by Apex."""
+    if any(tensor.device.type != "cpu" for tensors in tensor_lists for tensor in tensors):
+        raise RuntimeError(
+            "The local multi-tensor fallback supports CPU tensors only; install Apex amp_C for accelerator execution"
+        )
+    return op(2048 * 32, noop_flag_buffer, tensor_lists, *args)
+
+
+def local_multi_tensor_l2_norm(chunk_size, noop_flag, tensor_lists, per_tensor, *args):
+    """Compute the L2 norm using PyTorch tensors when Apex is unavailable."""
+    norms = [[torch.norm(tensor) for tensor in tensor_list] for tensor_list in tensor_lists]
+    reduced = torch.norm(torch.stack([norm for group in norms for norm in group]))
+    return reduced.reshape(1), None
+
+
+def local_multi_tensor_scale(chunk_size, noop_flag, tensor_lists, scale):
+    """Scale paired tensor lists when Apex is unavailable."""
+    for source, destination in zip(tensor_lists[0], tensor_lists[1]):
+        destination.copy_(source * scale)
+
+
 class _ValueWithRank:
     """This is an internal class, not for use outside this module
 

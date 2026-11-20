@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-20 | Recorded explicit user authorization (`授权，继续`) to archive the stopped `tensor_parallel` rank 3 receipt (`exp-1120-130053-475214`) via `mv` to `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`, resubmit rank 3 under `20261120qwenformal3`, and proceed through Stage B.2 Q6 -> B.3 -> B.4. |
 | 2026-11-20 | Recorded explicit selection of Option A1 for Stage-B Qwen3 MoE Q6: preserve strict `5%`/`10%` tolerances, `5/10/3` untrimmed protocol, and default `TEGroupedMLP` path; complete the remaining `14` `20261120qwenformal3` rank jobs and report `active_ms` verdicts alongside `gpu_activity_ms` / `4`-stream overlap attribution before proceeding. |
 | 2026-11-19 | Recorded explicit authorization to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session while keeping cloud volume access inside RJob workers. |
 | 2026-11-18 | Continued existing task; prior scope, resource ceiling, acceptance and cleanup authorization remain unchanged. |
@@ -306,3 +307,12 @@ A1: (Recommended) 保持现有 5%/10% Q6 阈值与默认 TEGroupedMLP 执行路�
 ```
 
 The user explicitly selects Option A1 for Stage-B Qwen3 MoE Q6: keep the accepted `<= 5%` compute and `<= 10%` whole-step Q6 thresholds, the `5` warmup + `10` measured × `3` repetitions untrimmed/unscaled protocol, and the default `TEGroupedMLP` execution path unchanged; complete the remaining `14` `1-H800` fake rank jobs of `20261120qwenformal3`; report raw `active_ms` `PASS`/`FAIL` verdicts truthfully in the primary tables alongside `gpu_activity_ms`, unblocked-rank comparisons, and `4`-stream `nvjet_sm90` peer-wait overlap (`ov = gpu_activity_ms - active_ms`) attribution proving the `1`-GPU zero-wait `FakeProcessGroup` physical boundary; and proceed afterward to `--overlap-grad-reduce`, full-size `1`-GPU fake functional regressions, and Stage A (where unconditional `active_ms <= 5%` remains in force).
+
+
+## [Original Request] Authorization to Archive Stopped tensor_parallel Rank 3 Receipt on November 20, 2026
+
+```text
+授权，继续
+```
+
+The user explicitly authorizes Option 1: archive the stopped `tensor_parallel` `rank 3` submission receipt (`exp-1120-130053-475214`, `terminal.phase == "Stopped"`, `0/0` commands executed) via `mv` from `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3.json` to `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`, resubmit `tensor_parallel` `rank 3` under `20261120qwenformal3`, and continue through remaining Stage B.2 Q6 analysis/reporting, Stage B.3 (`--overlap-grad-reduce`), and Stage B.4 (`GPT-175B` / `Qwen-full` 1-H800 fake functional regressions).
