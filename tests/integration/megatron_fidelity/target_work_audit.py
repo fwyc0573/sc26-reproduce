@@ -38,6 +38,46 @@ def state_identities(value):
     return value
 
 
+def _bucket_sort_key(row):
+    return (row["buffer_kind"], row["param_dtype"], row["bucket_id"],
+            row["bucket_offset"], tuple(row["parameters"]))
+
+
+def gradient_bucket_layout(model, distributed):
+    """Describe native DDP buffers and bind each exact grad-data tensor to its bucket."""
+    chunks = unwrap_model(model)
+    names_by_parameter = {}
+    for chunk in chunks:
+        for name, parameter in chunk.named_parameters():
+            names_by_parameter.setdefault(id(parameter), name)
+
+    layout, by_tensor = [], {}
+    for chunk_index, chunk in enumerate(model):
+        for buffer_kind, buffers in (("dense", chunk.buffers), ("expert", chunk.expert_parallel_buffers)):
+            for buffer_index, buffer in enumerate(buffers):
+                group = buffer.data_parallel_group
+                group_ranks = list(distributed.get_process_group_ranks(group))
+                for bucket in buffer.buckets:
+                    parameters = [names_by_parameter[id(parameter)] for parameter in bucket.params_list]
+                    row = {
+                        "buffer_kind": buffer_kind,
+                        "buffer_index": buffer_index,
+                        "chunk_index": chunk_index,
+                        "param_dtype": str(buffer.param_dtype),
+                        "grad_dtype": str(bucket.grad_data.dtype),
+                        "bucket_id": int(bucket.bucket_id),
+                        "bucket_offset": int(bucket.offset),
+                        "bucket_numel": int(bucket.grad_data.numel()),
+                        "bucket_numel_unpadded": int(bucket.numel_unpadded),
+                        "param_count": len(bucket.params_list),
+                        "parameters": parameters,
+                        "group_ranks": group_ranks,
+                    }
+                    layout.append(row)
+                    by_tensor[id(bucket.grad_data)] = row
+    return sorted(layout, key=_bucket_sort_key), by_tensor
+
+
 class NativeWorkAudit:
     """Retain initialization, pipeline operands, reductions and optimizer identities.
 
@@ -45,7 +85,7 @@ class NativeWorkAudit:
     must run separately from the coarse timing controls.
     """
 
-    def __init__(self, entry, directory):
+    def __init__(self, entry, directory, overlap_case=None):
         self.entry = entry
         self.directory = Path(directory)
         self.report = {"scope": "Native Dense work/state and original operands; not timing acceptance.",
@@ -54,6 +94,8 @@ class NativeWorkAudit:
         self.reductions = None
         self.unscale_calls = 0
         self.scaler_updates = []
+        self.overlap_case = overlap_case
+        self.allow_overlap = bool(overlap_case and overlap_case.overlap_grad_reduce)
 
     def parameters(self):
         return [(f"{index}.{name}", param) for index, chunk in enumerate(unwrap_model(self.model))
@@ -107,8 +149,24 @@ class NativeWorkAudit:
     def validate_configuration(self, resolved):
         if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != 2
                 or resolved.expert_model_parallel_size != 1 or resolved.context_parallel_size != 1
-                or resolved.overlap_grad_reduce or resolved.use_distributed_optimizer):
-            raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 without overlap or distributed optimizer")
+                or resolved.use_distributed_optimizer
+                or (resolved.overlap_grad_reduce and not self.allow_overlap)):
+            raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 and no distributed optimizer")
+        if resolved.overlap_grad_reduce and (resolved.ddp_bucket_size is None or resolved.ddp_bucket_size <= 0):
+            raise ValueError("Overlap operand capture requires an explicit positive DDP bucket size")
+        if self.overlap_case is not None:
+            case = self.overlap_case
+            actual = (resolved.world_size, resolved.tensor_model_parallel_size,
+                resolved.pipeline_model_parallel_size, resolved.expert_model_parallel_size,
+                resolved.context_parallel_size, resolved.global_batch_size,
+                resolved.overlap_grad_reduce, resolved.ddp_bucket_size)
+            expected = (case.world, case.tp, case.pp, case.ep, 1, case.global_batch,
+                case.overlap_grad_reduce, case.bucket_size)
+            if actual != expected:
+                raise ValueError("Native operand audit arguments differ from the registered case")
+        if self.allow_overlap:
+            self.report.update(case=self.overlap_case.name, overlap_grad_reduce=True,
+                ddp_bucket_size=resolved.ddp_bucket_size)
 
     def observe_work(self):
         return nullcontext()
@@ -174,6 +232,14 @@ class NativeWorkAudit:
             self.validate_configuration(resolved)
             self.rank = resolved.rank
             self.model = bound.arguments["model"]
+            if resolved.overlap_grad_reduce:
+                self.bucket_layout, bucket_by_tensor = gradient_bucket_layout(self.model, torch.distributed)
+                if "bucket_layout" in self.report and self.report["bucket_layout"] != self.bucket_layout:
+                    raise ValueError("Native DDP bucket layout changed between training steps")
+                self.report.update(bucket_layout=self.bucket_layout,
+                    bucket_layout_source="native_grad_data_tensor_identity")
+            else:
+                bucket_by_tensor = None
             optimizer = bound.arguments["optimizer"]
             scheduler = bound.arguments["opt_param_scheduler"]
             config = bound.arguments["config"]
@@ -185,6 +251,8 @@ class NativeWorkAudit:
                 "batches": [], "pipeline": [], "rng_before_step": state_identities(self.rng_state())}
             self.report["steps"].append(self.current)
             self.reductions = DenseReductionCapture(self.directory / "reductions", self.rank, self.ordinal)
+            if bucket_by_tensor is not None:
+                self.reductions.ddp_bucket_by_tensor = bucket_by_tensor
             original_finalize = config.finalize_model_grads_func
             original_optimizer = optimizer.step
 
@@ -244,6 +312,11 @@ class NativeWorkAudit:
                     manifest = self.reductions.finish()
                     self.current["native_reduction_inputs"] = str(manifest)
                     self.current["collective_count"] = len(self.reductions.records)
+                    if resolved.overlap_grad_reduce:
+                        bucket_records = [row for row in self.reductions.records if row.get("ddp_bucket")]
+                        if sorted((row["ddp_bucket_metadata"] for row in bucket_records), key=_bucket_sort_key) != self.bucket_layout:
+                            raise ValueError("Native step did not capture every registered DDP bucket reduction")
+                        self.current["ddp_bucket_collectives"] = len(bucket_records)
                     self.current["rng_after_step"] = state_identities(self.rng_state())
                     return result
             finally:

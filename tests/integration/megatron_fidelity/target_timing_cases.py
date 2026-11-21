@@ -33,12 +33,49 @@ class TimingCase:
     phases: dict
     residual_policies: dict
     deterministic_backward: bool = False
+    overlap_grad_reduce: bool = False
+    bucket_size: int | None = None
+    configuration: Path | None = None
+
+    def bucket_layout(self, rank, native_business=None):
+        """Read only hash-bound native reports; capture itself never calls this."""
+        import json
+        if not self.overlap_grad_reduce:
+            return []
+        if (native_business is None or not native_business.get("execution_completed")
+                or not native_business.get("qualified_native_operands")
+                or native_business.get("case") != self.name):
+            raise ValueError("Overlap bucket layout requires fresh native operand evidence")
+        row = next(row for row in native_business["ranks"] if row["rank"] == rank)
+        report_path = Path(row["report"]).resolve()
+        if sha256_file(report_path) != row["report_sha256"]:
+            raise ValueError("Native overlap rank report changed after publication")
+        report = json.loads(report_path.read_text())
+        if (report.get("logical_rank") != rank or report.get("case") != self.name
+                or report.get("execution_completed") is not True
+                or report.get("overlap_grad_reduce") is not True
+                or report.get("ddp_bucket_size") != self.bucket_size
+                or report.get("bucket_layout_source") != "native_grad_data_tensor_identity"
+                or not report.get("bucket_layout")):
+            raise ValueError("Native overlap report is not bound to this case and rank")
+        return report["bucket_layout"]
 
     @property
     def prefix(self):
-        return "target_dense" if self.family == "dense" else "target_qwen_" + self.name
+        if self.family == "dense":
+            return "target_dense_overlap" if self.overlap_grad_reduce else "target_dense"
+        return "target_qwen_" + self.name
 
     def evidence(self, task=TASK):
+        if self.overlap_grad_reduce:
+            return {
+                "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
+                "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
+                "qualification_submission": Path(task) / f"{self.operand_stem}_qualification_submission_{self.operand_marker}.json",
+                "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
+                "readiness": Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json",
+                "configuration": self.configuration,
+            }
         return {
             "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
             "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
@@ -72,6 +109,21 @@ CASES = {
         {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True),
 }
 
+# Each overlap case owns fresh initialization, reductions, TP/EP and PP operands.
+_OVERLAP = Path(__file__).with_name("overlap_cases")
+CASES.update({
+    "dense_overlap": TimingCase("dense_overlap", "dense", 4, 1, 2, 1, 4, 8,
+        "target_dense_overlap_native_inputs", "20261121b3inputs", "target_dense_overlap_operand", "20261121b3inputs",
+        "20261121b3formal", DENSE_PHASES, {"native": None, "fake": None},
+        overlap_grad_reduce=True, bucket_size=10_000_000, configuration=_OVERLAP / "dense_overlap.json"),
+    "expert_replicas_overlap": TimingCase("expert_replicas_overlap", "qwen", 8, 1, 2, 2, 8, 32,
+        "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputs",
+        "target_qwen_expert_replicas_overlap_operand", "20261121b3inputs", "20261121b3formal",
+        DENSE_PHASES, {"native": None, "fake": None}, True, True, 40_000_000,
+        _OVERLAP / "expert_replicas_overlap.json"),
+})
+
+
 
 def get_case(name="dense"):
     if isinstance(name, TimingCase):
@@ -82,8 +134,28 @@ def get_case(name="dense"):
         raise ValueError("Unregistered target timing case: " + str(name)) from failure
 
 
+def sha256_file(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def training_arguments(case, business):
     case = get_case(case)
+    if case.overlap_grad_reduce:
+        import json
+        configuration = json.loads(case.configuration.read_text())
+        if configuration["case"] != case.name or configuration["bucket_size"] != case.bucket_size:
+            raise ValueError("Frozen overlap configuration differs from registry")
+        arguments = configuration["arguments"]
+        if (arguments.count("--overlap-grad-reduce") != 1
+                or arguments[arguments.index("--ddp-bucket-size") + 1] != str(case.bucket_size)):
+            raise ValueError("Frozen overlap arguments omit overlap or explicit bucket size")
+        if business is not None:
+            row = next(row for row in business["commands"] if row.get("case") == case.name)
+            command = row["training_arguments"]
+            if command != arguments:
+                raise ValueError("Native overlap operands used different training arguments")
+        return list(arguments)
     row = next(row for row in business["commands"] if row.get("case") == case.name)
     command = row["command"]
     position = next(index for index, argument in enumerate(command)

@@ -106,13 +106,14 @@ def release_native(client, receipt, owner_exit_code, reader=inspect_job):
     return evidence
 
 
-def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spawn, client, reader=inspect_job):
+def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spawn, client, reader=inspect_job,
+            *, worker_entry="run_target_native_timing.py", release=release_native):
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
     timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native timing sources changed")
     timing.verify_readable(plan["source_sha256"])
     audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader)
     command = ["/bin/bash", "-c", plan["recipe"] + "exec " + shlex.join([
-        timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_native_timing.py")), "--plan", plan["plan_path"]])]
+        timing.PYTHON, "-u", str(Path(__file__).with_name(worker_entry)), "--plan", plan["plan_path"]])]
     config = resource_type(cpu=plan["cpu"], gpu=plan["gpu"], mem_gb=plan["memory_gb"], replica=1,
         image=plan["image"], positive_tags=["H800"], extra_requirements=[], custom_resources=[],
         mounts=plan["mounts"], envs={}, command="{COMMAND}", pull_code=False, preemptible=False,
@@ -171,7 +172,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                 phase = job["status"]["phase"]
                 if phase in timing.TERMINAL_PHASES:
                     receipt["terminal"] = {"phase": phase, "replicas": replicas, **container_evidence(replicas)}
-                release_native(client, receipt, owner_exit_code, reader)
+                release(client, receipt, owner_exit_code, reader)
             except Exception as failure:
                 receipt["release_error"] = {"type": type(failure).__name__, "message": str(failure)}
         timing.write_json(plan["receipt_path"], receipt)

@@ -28,6 +28,7 @@ class DenseReductionCapture:
         self.rank = rank
         self.step = step
         self.records = []
+        self.ddp_bucket_by_tensor = None
 
     def all_reduce(self, tensor, op, members, original):
         import torch
@@ -37,6 +38,13 @@ class DenseReductionCapture:
         ordinal = len(self.records)
         record = {"rank": self.rank, "step": self.step, "ordinal": ordinal,
                   "op": op, "members": list(members), "input_identity": tensor_identity(tensor)}
+        if self.ddp_bucket_by_tensor is not None:
+            bucket = self.ddp_bucket_by_tensor.get(id(tensor))
+            record["ddp_bucket"] = bucket is not None
+            if bucket is not None:
+                if list(members) != bucket["group_ranks"]:
+                    raise ValueError("Native DDP bucket reduction group differs from its bucket buffer")
+                record["ddp_bucket_metadata"] = bucket
         self.directory.mkdir(parents=True, exist_ok=True)
         destination = self.directory / f"collective{ordinal}.pt"
         with destination.open("xb") as output:

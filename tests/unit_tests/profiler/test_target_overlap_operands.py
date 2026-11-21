@@ -1,0 +1,209 @@
+"""CPU checks for native overlap layout publication, operands and launch admission."""
+
+from dataclasses import asdict
+import importlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+INTEGRATION = ROOT / "tests/integration/megatron_fidelity"
+
+
+@pytest.fixture
+def modules(monkeypatch):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
+    result = SimpleNamespace(**{name: importlib.import_module(module) for name, module in (
+        ("cases", "target_timing_cases"), ("timing", "target_dense_timing_matrix"),
+        ("submit", "submit_target_overlap_operands"), ("worker", "run_target_overlap_operands"),
+        ("native", "submit_target_native_timing"), ("reductions", "dense_reduction_replay"))})
+    monkeypatch.setattr(result.timing, "verify_readable", lambda paths: None)
+    return result
+
+
+def qualification(modules, case, tmp_path):
+    case = modules.cases.get_case(case)
+    config = {"world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
+        "global_batch_size": case.global_batch, "overlap_grad_reduce": True, "ddp_bucket_size": case.bucket_size}
+    arguments = modules.cases.training_arguments(case, None)
+    path = tmp_path / "cpu.json"
+    path.write_text(json.dumps({"passed": True, "execution_completed": True, "case": case.name,
+        "world_size": case.world, "target_commit": modules.submit.TARGET_COMMIT,
+        "target_source": str(modules.timing.TARGET), "bucket_size": case.bucket_size,
+        "native_deterministic_backward": case.deterministic_backward, "arguments": arguments,
+        "prepared_ranks": [{"rank": rank, "execution_completed": True, "arguments": arguments,
+            "microbatches": case.microbatches, "overlap_configuration": config} for rank in range(case.world)],
+        "source_sha256": {str(case.configuration.resolve()): modules.timing.sha256(case.configuration)}}))
+    return path
+
+
+class Resources(SimpleNamespace):
+    pass
+
+
+class Task:
+    def to_k8s_template(self):
+        return {"template": {"spec": {"affinity": {}}}}
+
+
+class Job:
+    def __init__(self, name, charged_group, cfg, exp_id):
+        self.cfg = cfg
+        self.job = self
+
+    def add(self, command, **kwargs):
+        self.command = command
+
+    def to_k8s_template(self, namespace):
+        payload = Task().to_k8s_template()
+        payload.update(replicas=self.cfg.replica, positiveTags=self.cfg.positive_tags)
+        payload["template"]["spec"]["containers"] = [{"image": self.cfg.image, "mounts": self.cfg.mounts,
+            "resources": {key: {"cpu": self.cfg.cpu, "nvidia.com/gpu": self.cfg.gpu}
+                          for key in ("requests", "limits")}}]
+        return {"spec": {"taskSpecs": {"default": payload}}}
+
+
+class Workers:
+    def wait(self):
+        return 0
+
+
+def reader(client, name, replicas=False):
+    return {"status": {"phase": "Running"}}, [{"status": {"nodeName": "active-node"}}] if replicas else []
+
+
+@pytest.mark.parametrize("name,world", [("dense_overlap", 4), ("expert_replicas_overlap", 8)])
+def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(modules, tmp_path, name, world):
+    path = qualification(modules, name, tmp_path)
+    plan = modules.submit.prepare_plan(name, path, tmp_path)
+    assert plan["gpu"] == world and plan["cpu"] == 8 * world and plan["memory_gb"] == 256
+    assert len(plan["commands"]) == 1 and plan["marker"] == "20261121b3inputs"
+    command = plan["commands"][0]["command"]
+    assert command[command.index("--nproc-per-node") + 1] == str(world)
+    assert command[command.index("--case") + 1] == name
+    assert command.count("--overlap-grad-reduce") == 1
+    assert command[command.index("--ddp-bucket-size") + 1] == str(modules.cases.get_case(name).bucket_size)
+    assert ("--parallel-input-directory" in command) is (world == 8)
+    assert ("--deterministic-backward" in command) is (world == 8)
+    assert ("export CUBLAS_WORKSPACE_CONFIG=:4096:8\n" in plan["recipe"]) is (world == 8)
+    (tmp_path / "live.json").write_text(json.dumps({"name": "active", "gpu": 1}))
+    forbidden = lambda *args, **kwargs: pytest.fail("must not submit")
+    result = modules.native.execute(plan, True, Resources, Job, Task, Workers, forbidden, None, reader,
+        worker_entry="run_target_overlap_operands.py", release=modules.submit.release_operands)
+    assert not result["job_created"] and result["gpu_admission"]["requested_gpu"] == world
+    assert result["gpu_admission"]["aggregate_task_gpu"] == world + 1
+    assert bool(result["gpu_admission"]["blockers"]) is (world == 8)
+    payload = result["serialized_task"]
+    assert payload["replicas"] == 1 and payload["positiveTags"] == ["H800"]
+    assert payload["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] == world
+    assert "run_target_overlap_operands.py" in result["command"][2]
+    assert "export TRITON_LIBCUDA_PATH=" in result["command"][2]
+    assert "active-node" in json.dumps(payload["template"]["spec"]["affinity"])
+    assert not Path(plan["plan_path"]).exists() and not Path(plan["receipt_path"]).exists()
+    if world == 8:
+        with pytest.raises(ValueError, match="Eight-GPU"):
+            modules.native.execute(plan, False, Resources, Job, Task, Workers, forbidden, None, reader,
+                worker_entry="run_target_overlap_operands.py", release=modules.submit.release_operands)
+
+
+@pytest.mark.parametrize("change", ["rank", "arguments", "source", "bucket"])
+def test_plan_refuses_incomplete_or_changed_admission(modules, tmp_path, change):
+    path = qualification(modules, "dense_overlap", tmp_path)
+    value = json.loads(path.read_text())
+    if change == "rank":
+        value["prepared_ranks"].pop()
+    elif change == "arguments":
+        value["arguments"].remove("--overlap-grad-reduce")
+    elif change == "source":
+        value["source_sha256"][next(iter(value["source_sha256"]))] = "stale"
+    else:
+        value["prepared_ranks"][0]["overlap_configuration"]["ddp_bucket_size"] = 1
+    path.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="CPU"):
+        modules.submit.prepare_plan("dense_overlap", path, tmp_path)
+
+
+def test_overlap_off_registry_and_commands_are_byte_identical_to_head(modules):
+    # A source snapshot avoids reading or changing released plans/receipts.
+    import subprocess
+    source = subprocess.check_output(["git", "show", "HEAD:tests/integration/megatron_fidelity/target_timing_cases.py"],
+                                     cwd=ROOT, text=True)
+    spec = importlib.util.spec_from_loader("baseline_overlap_cases", loader=None)
+    baseline = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = baseline
+    baseline.__file__ = str(INTEGRATION / "target_timing_cases.py")
+    try:
+        exec(compile(source, baseline.__file__, "exec"), baseline.__dict__)
+        for name in ("dense", "expert_replicas", "tensor_parallel"):
+            current, prior = modules.cases.get_case(name), baseline.get_case(name)
+            assert {key: asdict(current)[key] for key in asdict(prior)} == asdict(prior)
+            assert current.evidence() == prior.evidence()
+            assert current.native_directory() == prior.native_directory()
+            assert current.qualification_directory() == prior.qualification_directory()
+            assert current.prefix == prior.prefix
+            actual = json.dumps([modules.timing.rank_commands("/unused", rank, name) for rank in range(current.world)], sort_keys=True)
+            cases = modules.timing.get_case
+            modules.timing.get_case = baseline.get_case
+            try:
+                expected = json.dumps([modules.timing.rank_commands("/unused", rank, name) for rank in range(prior.world)], sort_keys=True)
+            finally:
+                modules.timing.get_case = cases
+            assert actual == expected
+    finally:
+        sys.modules.pop(spec.name, None)
+
+
+def test_pinned_native_layout_and_audit_probe(tmp_path):
+    import os
+    import subprocess
+    environment = dict(os.environ, CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1")
+    completed = subprocess.run(["/data/ycfeng/envs/megatron-core020-cu130/bin/python", "-B",
+        str(INTEGRATION / "probe_target_overlap_operands.py"), "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b", "--output-directory", str(tmp_path / "native")],
+        env=environment, text=True, capture_output=True)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert "TARGET_OVERLAP_OPERANDS_CPU_PASS" in completed.stdout
+
+
+@pytest.mark.parametrize("name", ["dense_overlap", "expert_replicas_overlap"])
+def test_operand_release_checks_terminal_source_and_published_native_layout(modules, tmp_path, name):
+    plan = modules.submit.prepare_plan(name, qualification(modules, name, tmp_path), tmp_path)
+    Path(plan["plan_path"]).write_text(json.dumps(plan))
+    case = modules.cases.get_case(name)
+    ranks = []
+    for rank in range(case.world):
+        path = tmp_path / f"rank{rank}.json"
+        path.write_text(json.dumps({"case": name, "logical_rank": rank, "execution_completed": True,
+            "overlap_grad_reduce": True, "ddp_bucket_size": case.bucket_size,
+            "bucket_layout_source": "native_grad_data_tensor_identity", "bucket_layout": [{"fixture_rank": rank}]}))
+        ranks.append({"rank": rank, "report": str(path), "report_sha256": modules.timing.sha256(path)})
+    Path(plan["local_report"]).write_text(json.dumps({"case": name, "execution_completed": True,
+        "source_hashes_unchanged": True, "qualified_native_operands": True,
+        "total_rank_steps": case.world * 15, "ranks": ranks}))
+    resources = Resources(cpu=plan["cpu"], gpu=case.world, replica=1, image=plan["image"],
+        positive_tags=["H800"], mounts=plan["mounts"])
+    job = {"metadata": {"uid": "fixture-native"}, "status": {"phase": "Succeeded"},
+        "spec": Job("native", "codesign", resources, "native").to_k8s_template("shai-core")["spec"]}
+    job["spec"]["nfs"] = "expected-nfs"
+    replicas = [{"status": {"containerStatuses": [{"restartCount": 0,
+        "state": {"terminated": {"exitCode": 0}}}]}}]
+    receipt = dict(plan, name="native", matrix=plan["plan_path"],
+        matrix_sha256=modules.timing.sha256(plan["plan_path"]), terminal={"phase": "Succeeded"},
+        expected_nfs="expected-nfs", source_hashes_unchanged=True)
+    terminal_reader = lambda *args, **kwargs: (job, replicas)
+    modules.submit.release_operands(None, receipt, 0, terminal_reader)
+    assert receipt["freeze_released"] and json.loads(Path(plan["verified_path"]).read_text())["passed"]
+    modules.submit.release_operands(None, receipt, 0, terminal_reader)
+    changed = Path(ranks[0]["report"])
+    changed.write_text(changed.read_text() + "\n")
+    with pytest.raises(ValueError, match="changed"):
+        modules.submit.release_operands(None, receipt, 0, terminal_reader)
+    job["status"]["phase"] = "Running"
+    with pytest.raises(ValueError, match="terminal phases"):
+        modules.submit.release_operands(None, receipt, 0, terminal_reader)

@@ -30,7 +30,10 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--device-capability", type=int, nargs=2)
     parser.add_argument("--audit-work", action="store_true")
+    parser.add_argument("--case")
     options, training_args = parser.parse_known_args()
+    if options.case and not options.audit_work:
+        parser.error("A timing case is only valid for native operand audit")
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
         parser.error("Work audit requires timing-mode off and actual native execution")
     if options.device_capability and not options.prepare_only:
@@ -90,6 +93,12 @@ def main():
         report["helper_calls_exact"] = 2
         report["layer_norm"] = LocalSpecProvider().layer_norm().__name__
         report["microbatches"] = get_num_microbatches()
+        if args.overlap_grad_reduce:
+            report["overlap_configuration"] = {
+                "world_size": args.world_size, "tp": args.tensor_model_parallel_size,
+                "pp": args.pipeline_model_parallel_size, "ep": args.expert_model_parallel_size,
+                "global_batch_size": args.global_batch_size,
+                "overlap_grad_reduce": args.overlap_grad_reduce, "ddp_bucket_size": args.ddp_bucket_size}
         import torch.distributed as distributed
         with tempfile.TemporaryDirectory(prefix="target-dataset-", dir=os.environ["TMPDIR"]) as scratch:
             distributed.init_process_group("gloo", init_method=Path(scratch, "rendezvous").as_uri(), rank=0, world_size=1)
@@ -124,14 +133,25 @@ def main():
     cmd_module = load_module("target_coarse_cmd", root / "megatron/profiler/cmd.py")
     capture_module = load_module("target_coarse_capture", root / "megatron/profiler/core020_capture.py")
     if options.audit_work:
+        from target_timing_cases import get_case
+        overlap_case = get_case(options.case) if options.case else None
+        if overlap_case is not None:
+            if not overlap_case.overlap_grad_reduce:
+                parser.error("Explicit native operand cases require overlap")
+            from target_timing_cases import training_arguments
+            if training_args != training_arguments(overlap_case, None):
+                parser.error("Native operand training arguments differ from the registered case")
         from target_qwen_work_audit import NATIVE_WORK_AUDITS
         if args.num_experts not in NATIVE_WORK_AUDITS:
             raise ValueError("Native work audit has no qualified model configuration for this expert count")
-        capture = NATIVE_WORK_AUDITS[args.num_experts](entry, options.output_directory / "audit")
+        audit_options = {"overlap_case": overlap_case} if overlap_case is not None else {}
+        capture = NATIVE_WORK_AUDITS[args.num_experts](entry, options.output_directory / "audit", **audit_options)
         report["scope"] = "Native work/state and operand audit; not timing acceptance."
         identity_paths.extend(root / "tests/integration/megatron_fidelity" / name for name in
             ("target_work_audit.py", "target_qwen_work_audit.py", "target_moe_work_audit.py",
              "target_reduction_capture.py", "dense_reduction_replay.py", "audit_old_dense_work.py"))
+        if overlap_case is not None:
+            identity_paths.extend((Path(__file__).with_name("target_timing_cases.py"), overlap_case.configuration))
     else:
         capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
     entry.train_valid_test_datasets_provider.is_distributed = True

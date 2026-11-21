@@ -134,58 +134,8 @@ def main():
         business["worker_returncode"] = result.returncode
         require(result.returncode == 0, "Pinned pretrain entry returned nonzero")
         report = json.loads(rank_report.read_text())
-        samples = report["samples"]
-        require(report["execution_completed"] and report["rank"] == options.rank,
-                "Pinned pretrain report is incomplete or has the wrong rank")
-        require(len(samples) == 1, "Expected exactly one full-profile training step")
-        sample = samples[0]
-        require((sample["forward_count"], sample["backward_count"])
-                == (expected["microbatches"], expected["microbatches"]),
-                "Full-profile step did not execute every admitted forward/backward microbatch")
-        require(sample["optimizer_count"] == 1 and sample.get("optimizer", {}).get("update_successful") is True,
-                "Full-profile optimizer update did not complete successfully")
-        require(sample["optimizer"].get("grad_norm_finite") is True,
-                "Full-profile optimizer gradient norm is not finite")
-        trace_path = output / f"rank{options.rank}.txt"
-        trace_counts = Counter(
-            match.group(2) for line in trace_path.read_text().splitlines()
-            if (match := re.match(r"rank:(\d+):([a-z_]+)\(", line))
-            and int(match.group(1)) == options.rank
-        )
-        require(report["timing_mode"] == "on", "Functional capture did not enable operation recording")
-        pipeline_stage = options.rank // (expected["tp"] * expected["dp"]) % expected["pp"]
-        if pipeline_stage == 0:
-            expected_pipeline = Counter(send_forward=expected["microbatches"],
-                                        recv_backward=expected["microbatches"])
-        elif pipeline_stage == expected["pp"] - 1:
-            expected_pipeline = Counter(recv_forward=expected["microbatches"],
-                                        send_backward=expected["microbatches"])
-        else:
-            expected_pipeline = Counter(recv_forward=expected["microbatches"],
-                                        send_forward=expected["microbatches"],
-                                        recv_backward=expected["microbatches"],
-                                        send_backward=expected["microbatches"])
-        observed_pipeline = Counter({name: trace_counts[name] for name in expected_pipeline})
-        require(observed_pipeline == expected_pipeline,
-                "Pipeline communication trace counts differ from the selected stage schedule")
-
-        bucket_events = sample.get("gradient_bucket_events", [])
-        require(bucket_events and all(
-            event["status"] == "completed"
-            and event["completion_observed_timestamp_ms"] is not None
-            and event["wait_end_timestamp_ms"] is not None
-            for event in bucket_events),
-            "Full-profile overlap gradient buckets did not all complete")
-        business.update(execution_completed=True, passed=True, training_report=report,
-                        step_counts={key: sample[key] for key in
-                                     ("forward_count", "backward_count", "optimizer_count")},
-                        optimizer=sample["optimizer"],
-                        pipeline_stage=pipeline_stage,
-                        pipeline_trace_counts={name: observed_pipeline[name]
-                                               for name in expected_pipeline},
-                        gradient_bucket_count=len(bucket_events),
-                        gradient_bucket_world_sizes=sorted({
-                            event["data_parallel_world_size"] for event in bucket_events}))
+        validate_capture(report, output / f"rank{options.rank}.txt", expected, options.rank, business)
+        business.update(execution_completed=True, passed=True)
     except Exception as error:
         business.update(error_type=type(error).__name__, error=str(error))
     finally:
@@ -203,6 +153,67 @@ def main():
     print("TARGET_FULL_PROFILE_FAKE_PASS", options.case, options.rank,
           business["step_counts"], flush=True)
     return 0
+
+
+def validate_capture(report, trace_path, expected, rank, business=None):
+    """Validate functional work while keeping fake gradient values observational."""
+    if business is None:
+        business = {}
+    samples = report["samples"]
+    require(report["execution_completed"] and report["rank"] == rank,
+            "Pinned pretrain report is incomplete or has the wrong rank")
+    require(len(samples) == 1, "Expected exactly one full-profile training step")
+    sample = samples[0]
+    require((sample["forward_count"], sample["backward_count"])
+            == (expected["microbatches"], expected["microbatches"]),
+            "Full-profile step did not execute every admitted forward/backward microbatch")
+    require(sample["optimizer_count"] == 1 and sample.get("optimizer", {}).get("update_successful") is True,
+            "Full-profile optimizer update did not complete successfully")
+    require(sample["optimizer"].get("grad_norm") is not None,
+            "Full-profile optimizer did not produce a gradient norm")
+    # Fake P2P/collectives leave receive/output buffers uninitialized, so gradient values are meaningless.
+    business.update(grad_norm=sample["optimizer"]["grad_norm"],
+                    grad_norm_finite=sample["optimizer"].get("grad_norm_finite"))
+    trace_counts = Counter(
+        match.group(2) for line in trace_path.read_text().splitlines()
+        if (match := re.match(r"rank:(\d+):([a-z_]+)\(", line))
+        and int(match.group(1)) == rank
+    )
+    require(report["timing_mode"] == "on", "Functional capture did not enable operation recording")
+    pipeline_stage = rank // (expected["tp"] * expected["dp"]) % expected["pp"]
+    if pipeline_stage == 0:
+        expected_pipeline = Counter(send_forward=expected["microbatches"],
+                                    recv_backward=expected["microbatches"])
+    elif pipeline_stage == expected["pp"] - 1:
+        expected_pipeline = Counter(recv_forward=expected["microbatches"],
+                                    send_backward=expected["microbatches"])
+    else:
+        expected_pipeline = Counter(recv_forward=expected["microbatches"],
+                                    send_forward=expected["microbatches"],
+                                    recv_backward=expected["microbatches"],
+                                    send_backward=expected["microbatches"])
+    observed_pipeline = Counter({name: trace_counts[name] for name in expected_pipeline})
+    require(observed_pipeline == expected_pipeline,
+            "Pipeline communication trace counts differ from the selected stage schedule")
+
+    bucket_events = sample.get("gradient_bucket_events", [])
+    require(bucket_events and all(
+        event["status"] == "completed"
+        and event["completion_observed_timestamp_ms"] is not None
+        and event["wait_end_timestamp_ms"] is not None
+        for event in bucket_events),
+        "Full-profile overlap gradient buckets did not all complete")
+    business.update(training_report=report,
+                    step_counts={key: sample[key] for key in
+                                 ("forward_count", "backward_count", "optimizer_count")},
+                    optimizer=sample["optimizer"],
+                    pipeline_stage=pipeline_stage,
+                    pipeline_trace_counts={name: observed_pipeline[name]
+                                           for name in expected_pipeline},
+                    gradient_bucket_count=len(bucket_events),
+                    gradient_bucket_world_sizes=sorted({
+                        event["data_parallel_world_size"] for event in bucket_events}))
+    return business
 
 
 def collect_worker_runtime(target_source):

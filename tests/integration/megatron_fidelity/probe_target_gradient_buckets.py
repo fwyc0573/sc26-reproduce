@@ -11,6 +11,94 @@ from unittest.mock import patch
 from probe_target_capture import load
 
 
+def check_first_and_later_batches(torch, buffers, config_type, capture, cmd):
+    """Run pinned readiness/start/finish/reset methods across the first-batch seam."""
+    group = object()
+    calls, waits = [], []
+    clock = {"seconds": 2000.0}
+
+    class Future:
+        def then(self, callback):
+            self.callback = callback
+            return self
+
+        def wait(self):
+            clock["seconds"] += 0.001
+            self.callback(self)
+
+    @contextmanager
+    def coalescing(candidate, async_ops):
+        assert candidate is group and async_ops
+        yield SimpleNamespace(wait=lambda: waits.append("wait"))
+
+    # Keep the real all_reduce argument names/signature; inspect.signature must
+    # bind tensor whether the target passes it positionally or by keyword.
+    def all_reduce(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+        assert group is group_object and async_op
+        clock["seconds"] += 0.001
+        calls.append(tensor)
+        return SimpleNamespace(get_future=Future)
+
+    group_object = group
+    parameters = [torch.nn.Parameter(torch.ones(4)) for _ in range(2)]
+    buckets = [buffers._ParamAndGradBucket([parameter], None, torch.ones(4), index * 4,
+        4, 1.0, index, {parameter: (index * 4, index * 4 + 4, index)}, [])
+        for index, parameter in enumerate(parameters)]
+    config = config_type(overlap_grad_reduce=True, use_distributed_optimizer=False)
+    bucket_group = buffers._ParamAndGradBucketGroup(buckets, config, group, 2)
+
+    class Command(cmd.CMD):
+        def __init__(self, **kwargs):
+            super().__init__(use_cuda=False, **kwargs)
+
+    meter = capture.CoarseCapture(Command, 0, "on")
+    meter.rank, meter.stage = 0, 0
+    rows = []
+    with ExitStack() as stack:
+        stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
+        stack.enter_context(patch.object(torch.cuda, "current_stream",
+            lambda: SimpleNamespace(wait_event=lambda event: None)))
+        stack.enter_context(patch.object(torch.distributed, "get_rank", lambda: 0))
+        stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda candidate: [0, 1]))
+        stack.enter_context(patch.object(torch.distributed, "all_reduce", all_reduce))
+        stack.enter_context(patch.object(buffers, "_coalescing_manager", coalescing))
+        stack.enter_context(patch.object(cmd.time, "perf_counter", lambda: clock["seconds"]))
+        stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, "start_grad_sync",
+            meter.gradient_buckets(buffers._ParamAndGradBucketGroup.start_grad_sync)))
+        stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, "finish_grad_sync",
+            meter.finish_gradient_buckets(buffers._ParamAndGradBucketGroup.finish_grad_sync)))
+        for ordinal in range(2):
+            meter.current = {"ordinal": ordinal, "commands": []}
+            assert bucket_group.is_first_batch == (ordinal == 0)
+            with meter.operation("backward_step", "backward"):
+                for parameter in parameters:
+                    bucket_group.register_grad_ready(parameter)
+            assert len(calls) == ordinal * 2 + (0 if ordinal == 0 else 2)
+            with meter.operation("dp_allreduce", "finalize"):
+                clock["seconds"] += 0.001
+                bucket_group.finish_grad_sync()
+                assert not meter._overlap_bucket_pending
+                bucket_group.finish_grad_sync()  # Idempotent: no duplicate events.
+            events = meter.current["gradient_bucket_events"]
+            assert len(events) == 2
+            for event in events:
+                assert event["status"] == "completed"
+                assert event["completion_source"] == "work_future_callback"
+                assert event["launch_timestamp_ms"] <= event["completion_observed_timestamp_ms"] <= event["wait_end_timestamp_ms"]
+                if ordinal == 0:
+                    assert event["wait_start_timestamp_ms"] <= event["launch_timestamp_ms"] <= event["launch_return_timestamp_ms"] <= event["wait_end_timestamp_ms"]
+                    assert event["trigger_op"] == "dp_allreduce"
+                else:
+                    assert event["launch_return_timestamp_ms"] <= event["wait_start_timestamp_ms"]
+                    assert event["trigger_op"] == "backward_step"
+            rows.append({"first_batch": ordinal == 0, "events": events, "pending_after_finish": 0})
+            bucket_group.reset()
+    assert len(calls) == 4 and len(waits) == 2
+    assert len([line for line in meter.traces[0] if ":ddp_grad_comm(" in line]) == 4
+    assert cmd.CMD.get_current_cmd() is None
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--target-source', type=Path, required=True)
@@ -196,7 +284,9 @@ def main():
                         'captured_overlap_events': len(overlap_events), 'prediction_bytes': predicted_bytes,
                         'overlap_events': overlap_events, 'overlap_trace_lines': event_lines,
                         'trace': command['trace']})
-    result = {'execution_completed': True, 'passed': True, 'python': sys.version,
+    first_and_later = check_first_and_later_batches(
+        torch, buffers, DistributedDataParallelConfig, capture, cmd)
+    result = {'first_and_later_batches': first_and_later, 'execution_completed': True, 'passed': True, 'python': sys.version,
         'torch': torch.__version__, 'cases': cases,
         'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
     with options.output.open('x') as stream:

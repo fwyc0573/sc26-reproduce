@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | Accepted Codex `264078b7` (B.3 milestone 1 plus both B.4 fixes) after lead review and reruns (bucket probe incl. first/later batch PASS, 79 + 308 tests PASS); gloo-based CPU qualification cannot run in the lead namespace and moves to the HOST executor. |
+| 2026-11-21 | Stopped the cycling B.3 Codex request `111c5888` and resubmitted a narrower milestone-1 assignment (`264078b7`): Dense overlap native operand capture readiness plus the two B.4 fixes. |
 | 2026-11-21 | Ran both B.4 rank-0 pilots through the restored ds4-exec route. Both completed every microbatch and the optimizer step, then failed the runner gate on a non-finite gradient norm, and recorded zero overlap bucket events. Recorded both root causes and the fix route. |
 | 2026-11-21 | CPU-qualified the GPT-175B recompute profile (`40/40`, worker interpreter); isolated B.4 runs in worktree `trace-fidelity-b4-full-profile`; ds4-exec blocked by model HTTP 403, so B.4 GPU pilots wait for the user to restore it. |
 | 2026-11-21 | Committed the B.3 overlap observer and padded-bucket parser evidence; recorded the B.4 GPT-175B one-H800 out-of-memory root cause and pending memory-route decision; refined B.3 to Dense first, then Qwen `expert_replicas`. |
@@ -6770,3 +6772,37 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
   - The observer must emit the bucket events that are launched inside `finish_grad_sync` on the first batch, with a CPU regression test for the first batch.
   - Both changes go to Codex after the B.3 request finishes, because B.3 is editing `core020_capture.py`. B.4 then reruns from the committed main branch.
 
+### 2026-11-21 — B.3 Codex request redirected to a narrower milestone
+
+- **Observation:** Codex `111c5888` ran 4.2 hours in one turn: 2,438 commands and 10 file edits.
+  - After event 1682 of its log, it reported "resuming from the existing worktree state" about 15 times. Each time it re-derived the same findings and made one file edit in total.
+  - Its working tree grew from 207 to 323 diff lines over the last two hours. No report was produced.
+- **Action:** stopped it through the client (`stopped`; partial edits preserved). Submitted `264078b7-5ece-4ad3-b850-410a68fefaf4` with brief `codex_assignment_2026-11-21_b3m1_b4_fixes.md`. Its scope:
+  1. the first-batch bucket observer, with one code path and the real `all_reduce` signature;
+  2. the B.4 gradient-norm gate decision;
+  3. a Dense overlap native operand capture in which the native capture publishes the bucket layout, with CPU qualification and a dry-run-capable 4-H800 launcher;
+  4. `expert_replicas_overlap` the same way, or a report of the gap.
+  - Native timing plans, fake matrices, the Q6 overlap extension and simulator overlap mode (`simulate_trace_step.py` hard-codes overlap off) are deferred to milestone 2, after native evidence exists.
+  - Codex keeps a checkpoint note so it can recover after context resets.
+- **Partial-state review notes for acceptance:**
+  - `finish_gradient_buckets` repeats the inner pending pop in both `try` and `finally`.
+  - The fallback chain of `all_reduce` argument names exists only to satisfy a generic mock in the new test.
+  - `overlap_cases/dense_overlap.json` holds a meta-derived bucket layout that must not be trusted as evidence.
+- **Superseded:** the unsent draft `codex_assignment_2026-11-21_b4_gate_first_batch.md` now points to the new brief.
+
+
+### 2026-11-21 — Codex `264078b7` accepted (B.3 milestone 1 and the B.4 fixes)
+
+- **Report:** `codex-implement-264078b7-5ece-4ad3-b850-410a68fefaf4/implementation.md` (outcome `implemented`); Codex checkpoint `codex_checkpoint_2026-11-21_b3m1.md`.
+- **Lead review (full diff and every new file):**
+  - `core020_capture.py::finish_gradient_buckets` pops pending records once, after the original call, so launches made inside `finish_grad_sync` on the first batch and launches from backward hooks on later batches use one emission path (`_emit_finished_gradient_buckets`). The bucket tensor comes from the real `all_reduce` parameter `tensor`; the fallback argument chain is gone.
+  - `run_target_full_profile_fake.py::validate_capture` still requires one optimizer step, `update_successful`, a gradient-norm value, microbatch counts, the stage pipeline trace and completed bucket events; `grad_norm` and `grad_norm_finite` are recorded only.
+  - `target_work_audit.py::gradient_bucket_layout` binds each DDP bucket `grad_data` tensor to its layout row; each step must capture exactly one collective per layout bucket, and the layout must stay the same across steps. Native rank reports publish it with `bucket_layout_source=native_grad_data_tensor_identity`. `TimingCase.bucket_layout` reads only hash-bound native reports. `overlap_cases/*.json` carry arguments, bucket size and provenance, with no layout.
+  - Overlap-off paths keep their defaults: `NativeWorkAudit(entry, directory)`, `execute(...)` with default `worker_entry`/`release`, and `DenseReductionCapture` adds no record fields when no bucket map is set.
+  - `submit_target_overlap_operands.py` reuses the Dense native lifecycle (`execute`, `account_gpus`, `verify_release`), the released `target_dense_operand_submission_1115fk.json` runtime recipe, one replica, 4 or 8 H800, and marker `20261121b3inputs`.
+- **Lead reruns** (`/data/ycfeng/envs/megatron-core020-cu130/bin/python -B`, `CUDA_VISIBLE_DEVICES=`, scratch `/data/ycfeng/tmp/b3m1-review-1121`):
+  - `probe_target_gradient_buckets.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b` -> `TARGET_GRADIENT_BUCKETS_PASS 16`; `first_and_later_batches` shows two `completed` events per batch, and the first-batch launches lie inside the wait window. PASS.
+  - Overlap/profiler selection (10 files, same list as the report) -> `79 passed`. PASS.
+  - Target/replay/B.4/operand selection (7 files) -> `308 passed`. PASS.
+  - `prepare_target_overlap_cpu.py` for both cases -> FAIL in the lead namespace only: gloo `init_process_group` raises `device.cc:186 ... Operation not permitted`, and a one-line gloo init fails the same way with the sandbox disabled. Codex ran these on HOST and reported PASS for both. The CPU qualification, the coalesced-reduction probe and the two-rank work-audit probe are therefore part of the HOST executor assignment, which needs the qualification before it can submit anyway.
+- **Next:** commit this slice; ds4-exec runs the Dense CPU qualification, dry-run and 4-H800 native operand capture, and both B.4 pilots from this commit (1 H800 each, at most 8 H800 in total); `expert_replicas_overlap` (8 H800) follows once Dense is released.

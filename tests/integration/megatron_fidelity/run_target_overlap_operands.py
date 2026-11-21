@@ -1,0 +1,155 @@
+"""Publish native overlap operands and authoritative per-rank DDP bucket layouts."""
+
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from run_target_qwen_native_work import inspect_case as inspect_qwen_case
+import target_dense_timing_matrix as timing
+from target_timing_cases import get_case, training_arguments
+
+
+def capture_command(case, target, directory):
+    """Reuse Dense's torchrun/native audit and Qwen's existing parallel wrapper."""
+    case = get_case(case)
+    entry = Path(__file__).with_name("capture_target_native.py")
+    extra = []
+    if case.family == "qwen":
+        entry = entry.with_name("capture_target_qwen_parallel_inputs.py")
+        extra = ["--parallel-input-directory", str(Path(directory) / "parallel")]
+        if case.deterministic_backward:
+            extra.append("--deterministic-backward")
+    return [timing.PYTHON, "-B", "-m", "torch.distributed.run", "--standalone",
+        "--nproc-per-node", str(case.world), str(entry), *extra,
+        "--target-source", str(target), "--output-directory", str(Path(directory) / "samples"),
+        "--warmup-steps", "5", "--timing-mode", "off", "--audit-work", "--case", case.name,
+        *training_arguments(case, None)]
+
+
+def inspect_rank(case, directory, rank):
+    """Validate complete native work and one exact reduction for every bucket/step."""
+    case = get_case(case)
+    directory = Path(directory)
+    path = directory / "samples/audit" / f"rank{rank}.json"
+    audit = json.loads(path.read_text())
+    timing.require(audit["execution_completed"] and audit["optimizer_norms_finite"]
+        and audit["logical_rank"] == rank and audit["case"] == case.name
+        and audit["overlap_grad_reduce"] is True and audit["ddp_bucket_size"] == case.bucket_size
+        and audit["bucket_layout_source"] == "native_grad_data_tensor_identity"
+        and len(audit["steps"]) == 15 and audit["parameter_shapes"] and audit["initial_rng_state"],
+        "Incomplete native overlap rank work: " + str(path))
+    layout = audit["bucket_layout"]
+    timing.require(layout and all(rank in row["group_ranks"] for row in layout),
+                   "Native bucket layout is empty or has incorrect participants")
+    identity = lambda row: json.dumps(row, sort_keys=True)
+    expected_buckets = Counter(map(identity, layout))
+    timing.require(all(count == 1 for count in expected_buckets.values()), "Duplicate native layout bucket")
+    initial = Path(audit["initial_state"]["path"])
+    timing.require(initial.stat().st_size == audit["initial_state"]["bytes"], "Incomplete native initialization")
+    steps = []
+    for ordinal, step in enumerate(audit["steps"]):
+        timing.require([step[name] for name in ("forward_count", "backward_count", "finalization_count", "optimizer_count")]
+            == [case.microbatches, case.microbatches, 1, 1]
+            and len(step["pipeline"]) == len(step["batches"]) == case.microbatches,
+            "Incomplete native overlap step")
+        timing.require(step["optimizer"]["update_successful"] and step["optimizer"]["grad_norm_finite"],
+                       "Native overlap optimizer did not complete a finite update")
+        if case.family == "dense":
+            timing.require(step["optimizer"]["unscale_calls_total"] == ordinal + 1
+                and step["optimizer"]["scaler_updates"] == [False] * (ordinal + 1),
+                "Native Dense loss scaling differs from the original operand capture")
+        for field in ("pre_dp_grads", "post_dp_grads", "grads_before_optimizer", "optimizer_state",
+                      "model_weights_after_optimizer", "rng_before_step", "rng_after_step"):
+            timing.require(step[field], "Missing native state boundary: " + field)
+        reduction = json.loads(Path(step["native_reduction_inputs"]).read_text())
+        timing.require(reduction["completed"] and (reduction["rank"], reduction["step"]) == (rank, ordinal)
+            and len(reduction["records"]) == step["collective_count"] and reduction["records"],
+            "Incomplete native reduction manifest")
+        buckets = []
+        for index, record in enumerate(reduction["records"]):
+            timing.require((record["ordinal"], record["rank"], record["step"]) == (index, rank, ordinal)
+                and rank in record["members"] and record["input_identity"] and record["output_identity"]
+                and Path(record["path"]).stat().st_size == record["bytes"], "Incomplete native reduction operand")
+            if record.get("ddp_bucket"):
+                metadata = record["ddp_bucket_metadata"]
+                timing.require(record["members"] == metadata["group_ranks"], "Bucket collective participants differ")
+                buckets.append(identity(metadata))
+        timing.require(Counter(buckets) == expected_buckets
+            and step["ddp_bucket_collectives"] == len(layout), "Missing, duplicate or changed native bucket reduction")
+        pipeline_count = 0
+        for microbatch, boundary in enumerate(step["pipeline"]):
+            timing.require(boundary["microbatch"] == microbatch and boundary["output"] is not None,
+                           "Incomplete native pipeline boundary")
+            for prefix, field in (("activation", "input"), ("grad", "output_gradient")):
+                operand = directory / "samples/audit/pipeline" / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
+                timing.require(operand.is_file() == (boundary[field] is not None), "Missing native pipeline operand")
+                pipeline_count += int(operand.is_file())
+        steps.append({"ordinal": ordinal, "reductions": len(reduction["records"]),
+            "ddp_bucket_collectives": len(buckets), "pipeline_operands": pipeline_count})
+    return {"rank": rank, "report": str(path), "report_sha256": timing.sha256(path),
+        "bucket_layout": layout, "initial_state": audit["initial_state"], "steps": steps}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    options = parser.parse_args()
+    plan = json.loads(options.plan.read_text())
+    receipt = json.loads(Path(plan["receipt_path"]).read_text())
+    timing.require(timing.sha256(options.plan) == receipt["matrix_sha256"], "Operand plan/receipt binding changed")
+    timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native operand source changed")
+    case = get_case(plan["case"])
+    cloud = Path(plan["cloud_directory"])
+    cloud.relative_to(timing.CLOUD)
+    import torch
+    devices = subprocess.check_output(["nvidia-smi", "-L"], text=True).splitlines()
+    timing.require(torch.cuda.device_count() == case.world and len(devices) == case.world
+        and all("H800" in device for device in devices), "Native operand worker needs every case H800")
+    node = os.environ.get("KUBEBRAIN_NODE_NAME")
+    timing.require(node and node not in receipt["excluded_nodes"], "Native worker node missing/excluded")
+    cloud.mkdir(parents=True, exist_ok=False)
+    command = capture_command(case, plan["target_source"], cloud)
+    timing.require(command == plan["commands"][0]["command"], "Native operand command changed")
+    report = {"case": case.name, "execution_completed": False, "qualified_native_operands": False,
+        "configuration_report": plan["cpu_qualification"], "configuration_report_sha256": plan["qualification_sha256"],
+        "configuration_sha256": plan["configuration_sha256"], "target_commit": plan["target_commit"],
+        "deterministic_backward": case.deterministic_backward, "worker_node": node,
+        "python": sys.version, "torch": torch.__version__, "worker_h800": devices,
+        "commands": [dict(plan["commands"][0])], "scope": plan["scope"]}
+
+    def save():
+        for destination in (cloud / "business.json", Path(plan["local_report"])):
+            timing.write_json(destination, report)
+
+    try:
+        save()
+        with (cloud / "native.log").open("x") as log:
+            result = subprocess.run(command, cwd=plan["target_source"], stdout=log, stderr=subprocess.STDOUT)
+        report["commands"][0]["returncode"] = result.returncode
+        timing.require(result.returncode == 0, "Native operand capture failed; inspect native.log")
+        ranks = [inspect_rank(case, cloud, rank) for rank in range(case.world)]
+        if case.family == "qwen":
+            # Existing Qwen checks also qualify MoE snapshots, TP/EP operands and determinism.
+            inspect_qwen_case(plan["commands"][0], case.deterministic_backward)
+        report["commands"][0]["ranks"] = ranks
+        report.update(ranks=ranks, execution_completed=True, qualified_native_operands=True,
+                      total_rank_steps=case.world * 15)
+    except Exception as error:
+        report.update(error_type=type(error).__name__, error=str(error))
+        raise
+    finally:
+        report["source_hashes_unchanged"] = all(timing.verify_hashes(plan["source_sha256"]).values())
+        if not report["source_hashes_unchanged"]:
+            report.update(execution_completed=False, qualified_native_operands=False)
+        save()
+    timing.require(report["execution_completed"], "Native operand sources changed")
+    print("TARGET_OVERLAP_NATIVE_OPERANDS_PASS", case.name, report["total_rank_steps"], flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

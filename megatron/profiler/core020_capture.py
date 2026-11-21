@@ -318,47 +318,53 @@ class CoarseCapture:
         """Record completion and the host wait envelope for asynchronous DP buckets."""
         @wraps(function)
         def finish(bucket_group, *args, **kwargs):
-            pending = self._overlap_bucket_pending.pop(id(bucket_group), None)
-            if pending is None:
-                return function(bucket_group, *args, **kwargs)
-
             current = self.cmd_type.get_current_cmd()
-            records = pending["records"]
             wait_start = round(time.perf_counter() * 1000, 2)
-            for record in records:
-                record["wait_cmd_uid"] = getattr(current, "cmd_uid", None)
-                record["wait_start_timestamp_ms"] = wait_start
             failure = None
             try:
-                result = function(bucket_group, *args, **kwargs)
-                for future in pending["callback_futures"]:
-                    future.wait()
-                return result
+                return function(bucket_group, *args, **kwargs)
             except BaseException as error:
                 failure = error
                 raise
             finally:
-                wait_end = round(time.perf_counter() * 1000, 2)
-                for record in records:
-                    record["wait_end_timestamp_ms"] = wait_end
-                    if record["completion_observed_timestamp_ms"] is None:
-                        record["completion_observed_timestamp_ms"] = wait_end
-                        record["completion_source"] = "finish_grad_sync_return"
-                    record["status"] = "failed" if failure else "completed"
-                    completion = record["completion_observed_timestamp_ms"]
-                    record["duration"] = round(max(0.0, completion - record["launch_timestamp_ms"]), 2)
-                    record["timestamp"] = completion
-                    fields = {key: value for key, value in record.items() if not key.startswith("_")}
-                    self.cmd_type.emit_trace_event(
-                        rank_id=record["_rank_id"],
-                        stage_operations_trace_dict=record["_trace_dict"],
-                        event_name="ddp_grad_comm",
-                        fields=fields,
-                    )
-                    record["_event_emitted"] = True
-                    if self.current is not None:
-                        self.current.setdefault("gradient_bucket_events", []).append(fields)
+                # First-batch launches happen inside finish_grad_sync; later
+                # batches already have pending launches from backward hooks.
+                pending = self._overlap_bucket_pending.pop(id(bucket_group), None)
+                records = [] if pending is None else pending["records"]
+                try:
+                    if pending is not None and failure is None:
+                        for future in pending["callback_futures"]:
+                            future.wait()
+                except BaseException as error:
+                    failure = error
+                    raise
+                finally:
+                    self._emit_finished_gradient_buckets(records, current, wait_start, failure)
         return finish
+
+    def _emit_finished_gradient_buckets(self, records, current, wait_start, failure):
+        wait_end = round(time.perf_counter() * 1000, 2)
+        for record in records:
+            record["wait_cmd_uid"] = getattr(current, "cmd_uid", None)
+            record["wait_start_timestamp_ms"] = wait_start
+            record["wait_end_timestamp_ms"] = wait_end
+            if record["completion_observed_timestamp_ms"] is None:
+                record["completion_observed_timestamp_ms"] = wait_end
+                record["completion_source"] = "finish_grad_sync_return"
+            record["status"] = "failed" if failure else "completed"
+            completion = record["completion_observed_timestamp_ms"]
+            record["duration"] = round(max(0.0, completion - record["launch_timestamp_ms"]), 2)
+            record["timestamp"] = completion
+            fields = {key: value for key, value in record.items() if not key.startswith("_")}
+            self.cmd_type.emit_trace_event(
+                rank_id=record["_rank_id"],
+                stage_operations_trace_dict=record["_trace_dict"],
+                event_name="ddp_grad_comm",
+                fields=fields,
+            )
+            record["_event_emitted"] = True
+            if self.current is not None:
+                self.current.setdefault("gradient_bucket_events", []).append(fields)
 
     def finalization_allreduce(self, function, group_type):
         """Retain native TP or embedding reductions within their own call scope."""

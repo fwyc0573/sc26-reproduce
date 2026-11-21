@@ -1,0 +1,142 @@
+"""Prepare or submit source-bound native overlap operands using the Dense lifecycle."""
+
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+
+from release_target_dense_timing_matrix import verify_release
+from run_target_overlap_operands import capture_command
+from submit_target_dense_timing_matrix import inspect_job
+from submit_target_native_timing import MOUNTS, execute
+import target_dense_timing_matrix as timing
+from target_timing_cases import CASES, IMAGE, get_case, training_arguments, worker_recipe
+
+
+TARGET_COMMIT = "685fb8bd970185e9ac3283fe32a5d6667bf4b268"
+RECIPE_RECEIPT = timing.ORIGINAL / "target_dense_operand_submission_1115fk.json"
+
+
+def prepare_plan(case, qualification_path, task=None):
+    case = get_case(case)
+    timing.require(case.overlap_grad_reduce, "Native overlap operands require a registered overlap case")
+    task = Path(task or timing.TASK).resolve()
+    qualification_path = Path(qualification_path).resolve()
+    qualified = json.loads(qualification_path.read_text())
+    arguments = training_arguments(case, None)
+    timing.require(qualified["passed"] and qualified["execution_completed"]
+        and qualified["case"] == case.name and qualified["target_commit"] == TARGET_COMMIT
+        and Path(qualified["target_source"]).resolve() == timing.TARGET
+        and qualified["world_size"] == case.world and qualified["arguments"] == arguments
+        and qualified["bucket_size"] == case.bucket_size
+        and qualified["native_deterministic_backward"] is case.deterministic_backward,
+        "CPU qualification differs from the registered native operand case")
+    ranks = qualified["prepared_ranks"]
+    timing.require([row["rank"] for row in ranks] == list(range(case.world)) and all(
+        row["execution_completed"] and row["arguments"] == arguments
+        and row["microbatches"] == case.microbatches and row["overlap_configuration"] == {
+            "world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
+            "global_batch_size": case.global_batch, "overlap_grad_reduce": True,
+            "ddp_bucket_size": case.bucket_size} for row in ranks), "CPU qualification omits a case rank")
+    timing.require(all(timing.verify_hashes(qualified["source_sha256"]).values()), "CPU qualified source changed")
+    prior = json.loads(RECIPE_RECEIPT.read_text())
+    timing.require(prior["freeze_released"] and prior["owner_exit_code"] == 0
+        and prior["terminal"]["phase"] == "Succeeded" and prior["image"] == IMAGE
+        and prior["target_commit"] == TARGET_COMMIT, "Original Dense native recipe is not released/qualified")
+    # Reuse the installed native runtime, not old operands or historical observer sources.
+    runtime = {name: digest for name, digest in prior["source_sha256"].items()
+               if Path(name).is_relative_to("/data/ycfeng/envs")}
+    timing.require(all(timing.verify_hashes(runtime).values()), "Qualified Dense runtime changed")
+    paths = timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_target_overlap_operands.py")])
+    paths.update(timing.TARGET.rglob("*.py"))
+    paths.update(timing.ROOT / "megatron/profiler" / name
+                 for name in ("cmd.py", "core020_capture.py", "core020_process_groups.py"))
+    paths.update((case.configuration.resolve(), qualification_path, RECIPE_RECEIPT))
+    paths.update(Path(name) for name in qualified["source_sha256"])
+    paths.update(Path(name) for name in runtime)
+    timing.verify_readable(paths)
+    cloud = case.native_directory()
+    stem = f"{case.native_stem}_{case.native_marker}"
+    recipe = worker_recipe(prior, f"/tmp/b3-{case.world}", cloud, 8)
+    if case.deterministic_backward:
+        # Preserve the established Qwen deterministic train_step runtime.
+        recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\n"
+    plan = {"case": case.name, "marker": case.native_marker, "target_commit": TARGET_COMMIT,
+        "target_source": str(timing.TARGET), "image": IMAGE, "gpu": case.world, "cpu": 8 * case.world,
+        "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
+        "cpu_qualification": str(qualification_path), "qualification_sha256": timing.sha256(qualification_path),
+        "configuration_sha256": timing.sha256(case.configuration),
+        "commands": [{"case": case.name, "world_size": case.world, "steps": 15,
+            "microbatches": case.microbatches, "directory": str(cloud),
+            "training_arguments": arguments, "command": capture_command(case, timing.TARGET, cloud)}],
+        "source_sha256": {str(path): timing.sha256(path) for path in sorted(paths)},
+        "plan_path": str(task / f"{stem}_plan.json"),
+        "receipt_path": str(task / f"{case.native_stem}_submission_{case.native_marker}.json"),
+        "local_report": str(task / f"{case.native_stem}_business_{case.native_marker}.json"),
+        "verified_path": str(task / f"{stem}_verified.json"),
+        "recipe": recipe,
+        "scope": "Native initialization, RNG, PP/reduction and applicable TP/EP/MoE operands; native DDP layout authority. Diagnostic copies/waits; no timing or replay qualification."}
+    for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
+        timing.require(not Path(plan[key]).exists(), "Native operand marker already exists: " + plan[key])
+    return plan
+
+
+def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
+    evidence = verify_release(client, receipt, owner_exit_code, reader)
+    job, _ = reader(client, receipt["name"], replicas=True)
+    payload = job["spec"]["taskSpecs"]["default"]
+    resources = payload["template"]["spec"]["containers"][0]["resources"]
+    timing.require(payload["replicas"] == 1 and all(
+        float(values.get("nvidia.com/gpu", 0)) == receipt["gpu"] for values in resources.values()),
+        "Native operand GPU allocation changed")
+    timing.require("/mnt/codesign-exp" in json.dumps(job["spec"]), "Native operand cloud mount absent")
+    if owner_exit_code == 0:
+        business = json.loads(Path(receipt["local_report"]).read_text())
+        case = get_case(receipt["case"])
+        timing.require(business["execution_completed"] and business["qualified_native_operands"]
+            and business["source_hashes_unchanged"] and business["case"] == case.name
+            and business["total_rank_steps"] == case.world * 15
+            and [row["rank"] for row in business["ranks"]] == list(range(case.world)),
+            "Native operand release requires all case rank-steps")
+        for rank in range(case.world):
+            case.bucket_layout(rank, business)
+        verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
+            "release_evidence": evidence, "bucket_layout_source": "native_grad_data_tensor_identity"}
+        destination = Path(receipt["verified_path"])
+        if destination.exists():
+            timing.require(json.loads(destination.read_text()) == verified, "Native operand verification changed")
+        else:
+            timing.write_json(destination, verified, exclusive=True)
+    receipt.update(freeze_released=True, owner_exit_code=owner_exit_code, source_release_evidence=evidence,
+                   source_release_checked_at=datetime.now(timezone.utc).isoformat())
+    return evidence
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=[name for name, case in CASES.items() if case.overlap_grad_reduce], required=True)
+    parser.add_argument("--cpu-qualification", type=Path, required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--release-owner-exit-code", type=int)
+    options = parser.parse_args()
+    from brainpp.rjob.struct import Task
+    from steptron.exp.base_exp import ResourceConfig
+    from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
+    from steptron.utils.stepmind_control import RJobWorkers
+
+    if options.release_owner_exit_code is not None:
+        case = get_case(options.case)
+        path = case.evidence()["native_submission"]
+        receipt = json.loads(path.read_text())
+        result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
+        timing.write_json(path, receipt)
+    else:
+        plan = prepare_plan(options.case, options.cpu_qualification)
+        result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks,
+            get_rjob_client(), worker_entry="run_target_overlap_operands.py", release=release_operands)
+    print(json.dumps(result, indent=2))
+    return 2 if result.get("gpu_admission", {}).get("blockers") else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
