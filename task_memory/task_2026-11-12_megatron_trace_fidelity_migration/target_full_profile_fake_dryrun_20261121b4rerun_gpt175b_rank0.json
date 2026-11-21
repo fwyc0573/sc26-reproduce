@@ -1,0 +1,550 @@
+{
+  "dry_run": true,
+  "job_created": false,
+  "gpu_admission": {
+    "known_active_task_gpu": 4,
+    "requested_gpu": 1,
+    "aggregate_task_gpu": 5,
+    "gpu_limit": 8,
+    "resource_jobs": {
+      "exp-1112-205901-316857": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/autograd_node_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-210017-855427": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/autograd_node_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-203336-451018": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/autograd_sequence_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-192445-539525": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/baseline_regressions_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1115-020941-715401": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_cmd_gpu_submission_1115as.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-233310-179776": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/dense_formal_submission_1113al.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-213218-624360": {
+        "gpu": 2,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/global_norm_corrected_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-212345-058213": {
+        "gpu": 2,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/global_norm_original_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-221217-950958": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_complete_controls_1112c_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-195840-687430": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_controls_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-200939-008355": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_controls_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-214723-250070": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_finalization_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-193954-713351": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_fit_1112c_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-003119-326045": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_matched_inputs_1113a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-214608-486217": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_model_nvtx_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-215429-462576": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_model_nvtx_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-001906-468817": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_controls_1112a_start.json",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_native_controls_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-230128-180401": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_reduction_inputs_1112a_start.json",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_reduction_inputs_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-211529-053082": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_replay_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-224742-549175": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_state_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-222228-752127": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_timer_nvtx_1112d_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-194701-226668": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_work_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-200544-974918": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_work_1112b_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-201951-282928": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_work_1112d_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-203202-589310": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_dense_work_1112e_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-140114-427555": {
+        "gpu": 2,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_fixed_routing_submission_1113a.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-162740-083100": {
+        "gpu": 8,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_native_off_controls_submission_1113a.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-125007-491543": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_tp2_corrected_fit_submission_1113a.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1113-133727-836985": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/old_qwen_tp2_te_fixed_trace_fit_submission_1113a.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1112-191356-660772": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/runtime_submission_megatron_env.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      },
+      "exp-1121-185703-082865": {
+        "gpu": 4,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_overlap_native_inputs_submission_20261121b3inputs.json"
+        ],
+        "phase": "Starting",
+        "active": true,
+        "nodes": [
+          "gpu-h800-0618.host.platform.shaipower.com"
+        ]
+      },
+      "exp-1117-002331-014194": {
+        "gpu": 8,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_platform_1117d.json",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_terminal_1117h.json"
+        ],
+        "phase": "Stopped",
+        "active": false
+      },
+      "exp-1117-003755-085426": {
+        "gpu": 8,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_platform_1117m.json",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_terminal_1117v.json"
+        ],
+        "phase": "Succeeded",
+        "active": false
+      },
+      "exp-1112-211837-709477": {
+        "gpu": 1,
+        "receipts": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_runtime_gpu_1112a_submission.json"
+        ],
+        "active": false,
+        "absent": true,
+        "phase": "absent",
+        "nodes": [],
+        "query_status": 404
+      }
+    },
+    "excluded_nodes": [
+      "gpu-h800-0618.host.platform.shaipower.com"
+    ],
+    "absent_jobs": [
+      "exp-1112-191356-660772",
+      "exp-1112-192445-539525",
+      "exp-1112-193954-713351",
+      "exp-1112-194701-226668",
+      "exp-1112-195840-687430",
+      "exp-1112-200544-974918",
+      "exp-1112-200939-008355",
+      "exp-1112-201951-282928",
+      "exp-1112-203202-589310",
+      "exp-1112-203336-451018",
+      "exp-1112-205901-316857",
+      "exp-1112-210017-855427",
+      "exp-1112-211529-053082",
+      "exp-1112-211837-709477",
+      "exp-1112-212345-058213",
+      "exp-1112-213218-624360",
+      "exp-1112-214608-486217",
+      "exp-1112-214723-250070",
+      "exp-1112-215429-462576",
+      "exp-1112-221217-950958",
+      "exp-1112-222228-752127",
+      "exp-1112-224742-549175",
+      "exp-1112-230128-180401",
+      "exp-1113-001906-468817",
+      "exp-1113-003119-326045",
+      "exp-1113-125007-491543",
+      "exp-1113-133727-836985",
+      "exp-1113-140114-427555",
+      "exp-1113-162740-083100",
+      "exp-1113-233310-179776",
+      "exp-1115-020941-715401"
+    ],
+    "blockers": [],
+    "ignored_malformed_nonreceipt_json": [
+      "dense_allreduce_profile_red_1115in.json",
+      "target_full_profile_fake_dryrun_20261121b4rerun_gpt175b_rank0.json"
+    ]
+  },
+  "resource_template": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "kubebrain.brainpp.cn/resourcetype": "rjob",
+        "rjob.brainpp.cn/rjob-name": "exp-1121-190122-763659",
+        "rjob.brainpp.cn/rjob-task-type": "default"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "brainpp.cn/restartable": "false",
+          "kubebrain.brainpp.cn/resourcetype": "rjob",
+          "quotagroup.brainpp.cn/quotagroup": "codesign",
+          "quotagroup.brainpp.cn/preemptible": "no",
+          "workspace.brainpp.cn/workspace-namspace": "shai-core",
+          "stepmind.com/gang-group": "true",
+          "privatemachine.brainpp.cn/privatemachine": "group",
+          "rjob.brainpp.cn/rjob-task-id": "exp-1121-190122-763659-default",
+          "rjob.brainpp.cn/task-fail-policy": "any"
+        },
+        "annotations": {
+          "stepboard.stepfun.com/enabled": "false",
+          "stepboard.stepfun.com/steptron_commit": "7358300783ed27233652a1aead898658eaa2e860",
+          "stepboard.stepfun.com/project": "default_project",
+          "kubebrain.brainpp.cn/auto-port-num": "2",
+          "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+        }
+      },
+      "spec": {
+        "initContainers": [],
+        "containers": [
+          {
+            "name": "default",
+            "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "command": [
+              "/bin/bash",
+              "-c",
+              "set -euo pipefail\numask 022\nexport PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING\nmkdir -p /tmp/megatron-full-profile-b4rerun_gpt\nexport TMPDIR=/tmp/megatron-full-profile-b4rerun_gpt\nexport TRITON_CACHE_DIR=/tmp/megatron-full-profile-b4rerun_gpt/triton\nexport TORCHINDUCTOR_CACHE_DIR=/tmp/megatron-full-profile-b4rerun_gpt/inductor\nexport NCCL_DEBUG_FILE=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261121/rerun_gpt175b_rank0/nccl.%h.%p.log\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\nexport PYTHONPATH=\"${PYTHONPATH}:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions\"\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -u /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/run_target_full_profile_fake.py --configuration /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/full_model_target_configuration_20261121recompute.json --cpu-qualification /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_full_profile_cpu_qualification_20261121recompute.json --case gpt175b --rank 0 --output-directory /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261121/rerun_gpt175b_rank0 --submission-report /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_full_profile_fake_submission_20261121b4rerun_gpt_rank0.json"
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "32",
+                "nvidia.com/gpu": "1",
+                "memory": "256000Mi"
+              },
+              "requests": {
+                "cpu": "32",
+                "nvidia.com/gpu": "1",
+                "memory": "256000Mi"
+              }
+            },
+            "env": [
+              {
+                "name": "MC_DISABLE_METACACHE",
+                "value": "1"
+              },
+              {
+                "name": "EXP_ID",
+                "value": "target-dense-timing-matrix/default"
+              },
+              {
+                "name": "KUBEBRAIN_CLUSTER_ENTRY",
+                "value": "https://platform.shaipower.com"
+              },
+              {
+                "name": "KUBEBRAIN_WORKSPACE_NAME",
+                "value": "ws-7fb014dfb4e3d7fe"
+              },
+              {
+                "name": "KUBEBRAIN_NAMESPACE",
+                "value": "shai-core"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "exp-1121-190122-763659-default"
+                }
+              }
+            ],
+            "workingDir": null,
+            "imagePullPolicy": "IfNotPresent"
+          }
+        ],
+        "restartPolicy": "Never",
+        "hostNetwork": true,
+        "dnsPolicy": "ClusterFirstWithHostNet",
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchFields": [
+                    {
+                      "key": "metadata.name",
+                      "operator": "NotIn",
+                      "values": [
+                        "gpu-h800-0618.host.platform.shaipower.com"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "positiveTags": [
+      "H800"
+    ],
+    "negativeTags": null,
+    "qos": {
+      "gpuQos": "guaranteed",
+      "localStorageQos": "guaranteed"
+    },
+    "updatePolicy": "Active"
+  },
+  "source_bound": true,
+  "configuration_sha256": "907d4e20d3f541ac8319261b9fe4c2028a4200d39748f017a90990dc01f7f4d4",
+  "qualification_sha256": "dcdcbb18ac60ac7c2680b14980c9aa732b9393e546684d31f200d273faf9e332",
+  "submission_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_full_profile_fake_submission_20261121b4rerun_gpt_rank0.json",
+  "worker_submission_report_argument": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_full_profile_fake_submission_20261121b4rerun_gpt_rank0.json"
+}

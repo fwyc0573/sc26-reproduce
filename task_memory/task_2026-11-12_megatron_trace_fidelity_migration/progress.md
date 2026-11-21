@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | B.4 both full profiles PASS on real workers; Dense overlap native capture attempt 1 captured everything then died in NCCL teardown (root cause and fix recorded); merged milestone 2a as `4cebcb3` after review with four corrections; submitted attempt 2 `exp-1121-231253-873972` at marker `20261121b3inputsb`. |
+| 2026-11-21 | HOST CPU checks passed (both overlap CPU qualifications, coalesced and work-audit probes); submitted Dense overlap native operand capture `exp-1121-185703-082865` (4 H800) through ds4-exec `b3m1-gpu-1121a`; started milestone 2a in worktree `trace-fidelity-overlap-timing` (Codex `ed3c6ab7`). |
 | 2026-11-21 | Accepted Codex `264078b7` (B.3 milestone 1 plus both B.4 fixes) after lead review and reruns (bucket probe incl. first/later batch PASS, 79 + 308 tests PASS); gloo-based CPU qualification cannot run in the lead namespace and moves to the HOST executor. |
 | 2026-11-21 | Stopped the cycling B.3 Codex request `111c5888` and resubmitted a narrower milestone-1 assignment (`264078b7`): Dense overlap native operand capture readiness plus the two B.4 fixes. |
 | 2026-11-21 | Ran both B.4 rank-0 pilots through the restored ds4-exec route. Both completed every microbatch and the optimizer step, then failed the runner gate on a non-finite gradient norm, and recorded zero overlap bucket events. Recorded both root causes and the fix route. |
@@ -6806,3 +6808,52 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
   - Target/replay/B.4/operand selection (7 files) -> `308 passed`. PASS.
   - `prepare_target_overlap_cpu.py` for both cases -> FAIL in the lead namespace only: gloo `init_process_group` raises `device.cc:186 ... Operation not permitted`, and a one-line gloo init fails the same way with the sandbox disabled. Codex ran these on HOST and reported PASS for both. The CPU qualification, the coalesced-reduction probe and the two-rank work-audit probe are therefore part of the HOST executor assignment, which needs the qualification before it can submit anyway.
 - **Next:** commit this slice; ds4-exec runs the Dense CPU qualification, dry-run and 4-H800 native operand capture, and both B.4 pilots from this commit (1 H800 each, at most 8 H800 in total); `expert_replicas_overlap` (8 H800) follows once Dense is released.
+
+### 2026-11-21 — HOST checks, Dense native overlap capture submitted, milestone 2a started
+
+- **ds4-exec label `b3m1-gpu-1121a`** (prompt `/data/ycfeng/tmp/ds4_runs/prompts/b3m1-gpu-1121a.md`). Pi runs on HOST, where gloo can bind sockets. Logs are in `/data/ycfeng/tmp/b3m1-gpu-20261121/`.
+  - `prepare_target_overlap_cpu.py --case dense_overlap` -> `TARGET_OVERLAP_ARGUMENTS_CPU_PASS dense_overlap`; output `target_dense_overlap_operand_cpu_20261121b3inputs.json`.
+  - `--case expert_replicas_overlap` -> `TARGET_OVERLAP_ARGUMENTS_CPU_PASS expert_replicas_overlap`; output `target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputs.json`.
+  - `probe_target_coalesced_reductions.py` -> `TARGET_COALESCED_REDUCTION_CAPTURE PASS`.
+  - Two-rank `probe_target_work_audit.py` -> `TARGET_WORK_AUDIT_CPU_PASS 0 2` and `TARGET_WORK_AUDIT_CPU_PASS 1 2`.
+  - Dense dry-run `target_dense_overlap_native_inputs_dryrun_20261121b3inputs.json`: 4 H800, 32 CPU, 256 GB, 1,796 frozen sources, `blockers=[]`, aggregate task GPUs 4 of 8.
+  - Submitted at 10:57:03 UTC as `exp-1121-185703-082865`; receipt `target_dense_overlap_native_inputs_submission_20261121b3inputs.json`.
+  - The two B.4 reruns (`b4rerun_gpt`, `b4rerun_qwen`, 1 H800 each) follow once Dense is bound to a node.
+- **Frozen sources:** the live plan freezes 1,796 sources from this worktree, including `megatron/profiler/*` and `tests/integration/megatron_fidelity/*`, but no task records. Code in this worktree must stay unchanged until every job is released.
+- **Milestone 2a development is therefore isolated** in the new worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-overlap-timing` (branch `trace-fidelity-overlap-timing`, from `7358300`).
+  - Codex request `ed3c6ab7-5395-4c94-a500-d399764b4b63`; brief `codex_assignment_2026-11-21_b3m2a_dense_overlap_timing.md`, in that worktree's task directory.
+  - Scope: exact fake replay of the native overlap operands, real-operand qualification path, `dense_overlap` fake timing matrix (4 × 1 H800), native timing plan (4 H800), and CPU readiness.
+  - Q6 overlap analysis and simulator overlap mode are milestone 2b.
+  - The branch merges back once this worktree's jobs are released.
+
+### 2026-11-21 — B.4 reruns PASS, Dense overlap native capture attempt 1 failed in teardown, milestone 2a merged, attempt 2 submitted
+
+Full evidence: [test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attempt1.md](test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attempt1.md).
+
+- **completed — B.4 both full profiles.** `exp-1121-190146-702587` (GPT-175B) and `exp-1121-190406-296757` (Qwen3-A30B), 1 H800 each on `gpu-h800-0108`, both Succeeded with `owner_exit_code 0`, `freeze_released true`, `source_hashes_unchanged true`, `restart_counts [0]`. GPT: forward/backward 48, optimizer 1, 38 completed bucket events (all `iter 0`), world sizes `[16]`, `grad_norm Infinity`. Qwen: forward/backward 32, optimizer 1, 4 completed bucket events, world sizes `[1, 4]`, `grad_norm NaN`. Both non-finite norms are the expected consequence of fake process groups, which is why the gate records the norm instead of asserting it. Receipts: `target_full_profile_fake_submission_20261121b4rerun_{gpt,qwen}_rank0.json`.
+  - Limit: the Qwen log again carries no peak-memory line, so Qwen3-A30B peak memory stays unmeasured. Not a new regression.
+
+- **completed — attempt 1 diagnosis (`exp-1121-185703-082865`, marker `20261121b3inputs`).** The capture itself succeeded: 4 rank reports, 60 rank-steps, `optimizer_norms_finite true`, `bucket_layout_source native_grad_data_tensor_identity`, 485 GB of operands written, and all four ranks printed their final `TARGET_NATIVE_CAPTURE` line at 12:40:59 UTC. The process then died in NCCL teardown: `destroy_process_group() was not called before program exit`, two `Future for ProcessGroup abort timed out after 600000 ms`, `watchdog got stuck for 480 seconds`, SIGABRT, container exit 1. Because the owner exit code is non-zero the job published no `_verified.json` and set `qualified_native_operands false`, so those operands are unusable.
+  - Reason: Megatron's `pretrain` hands its NCCL groups back to the caller and `capture_target_native.py` never released them. The overlap case makes it reachable — 65 asynchronous bucket reductions per step leave far more communicator state at exit than the single coalesced reduction of the overlap-off capture, which exits cleanly.
+  - Fix: `capture_target_native.py::shut_down_distributed()` runs `torch.cuda.synchronize()`, `parallel_state.destroy_model_parallel()` and `torch.distributed.destroy_process_group()` at the end of the capture's `finally`. `destroy_model_parallel()` first, because it releases the NCCL expert-parallel context that must go before the communicators — which the Qwen expert capture will need. Regression: `test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups` (call order plus the uninitialized no-op).
+
+- **completed — native DDP bucket layout finding (keep for the simulator).** Ranks 0–1 (DP group `[0,1]`) published 65 bucket rows and 65 `ddp_bucket_collectives` per step; ranks 2–3 published 1 row of 3,431,800,832 elements and 1 collective per step. Cause: `megatron/core/distributed/distributed_data_parallel.py:176` sets `self.bucket_size = None` when `disable_bucketing or pp_rank > 0`, so `--ddp-bucket-size 10000000` only applies to the first pipeline stage. This is native semantics, so the simulator's overlap mode must model non-first stages as one whole-stage gradient collective with no bucket-level overlap.
+
+- **completed — milestone 2a accepted and merged as `4cebcb3`.** Codex `ed3c6ab7-5395-4c94-a500-d399764b4b63` (outcome `partial`, blocked only on the missing native release). Reviewed as the complete diff of 18 modified and 3 new files; `79 passed` and `322 passed` on independent reruns; `git diff --check` clean. Four lead corrections before the merge:
+  1. `qualify_target_dense_operands.py` applied its new scalar-tree reconstruction to every case, which would have changed the semantics of the already-released overlap-off `dense` qualification. Now gated on `case.overlap_grad_reduce`.
+  2. Its four-member fixed-ring branch and the `--ring-schedule` option are removed: no Dense topology reaches them (TP1/PP2/DP2 gives two-member DP and PP groups, and the only four-rank collectives are scalars), and four-member large buffers appear only in Qwen `expert_replicas`. An unexpected four-member buffer now fails loudly.
+  3. Two unit tests hardcoded the marker literal; they now read `native_marker`/`operand_marker` from the registry.
+  4. `submit_target_dense_overlap_qualification.py` used an inline `__import__`; replaced with a normal import.
+  - Carried-forward limit, unchanged by the review: the released overlap-off `dense` matrix cannot be regenerated from current source, because its admission evidence `target_dense_trace_admission_20261119do.json` pins an older `core020_capture.py` digest. Its formal Q6 is complete and released, and no released evidence was altered.
+
+- **completed — attempt-2 prerequisites at marker `20261121b3inputsb`** (ds4-exec label `b3m1b-gpu-1121b`, prompt `/data/ycfeng/tmp/ds4_runs/prompts/b3m1b-gpu-1121b.md`, logs `/data/ycfeng/tmp/b3m1b-gpu-20261121/`). Both markers were bumped so this run binds today's sources.
+  - `target_dense_overlap_operand_cpu_20261121b3inputsb.json`: `passed true`, world 4, one `--overlap-grad-reduce`, `--ddp-bucket-size 10000000`.
+  - `target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputsb.json`: `passed true`, world 8, one `--overlap-grad-reduce`, `--ddp-bucket-size 40000000`.
+  - HOST readiness of the edited capture entry (`prepare_target_dense_overlap_timing_cpu.py`, written to scratch, not to the task directory): `passed true`, 3 probes (`native_cpu_preparation`, `gradient_bucket_fixture`, `dense_state_replay_fixture`), no traceback.
+  - Dry-run: 4 H800, 32 CPU, 256 GB, 1,796 frozen sources, `blockers=[]`.
+
+- **in-progress — attempt 2.** Submitted 15:12:53 UTC as `exp-1121-231253-873972`, receipt `target_dense_overlap_native_inputs_submission_20261121b3inputsb.json` (`gpu_admission.aggregate_task_gpu 4` of 8). Expected about 1 h 50 min of container time. Acceptance: `total_rank_steps 60`, 65/65/1/1 bucket rows, `TARGET_OVERLAP_NATIVE_OPERANDS_PASS dense_overlap 60`, `_verified.json` with `passed true`, `owner_exit_code 0`, and a native log free of the three teardown messages above.
+
+- **pending — lead decision for the user.** The 485 GB of unqualified attempt-1 operands remain at `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_inputs_20261121b3inputs`. Deleting them is destructive and needs explicit approval, so they are kept for now.
+
+- **pending — after the Dense release,** in Codex's documented dependency order: real-operand CPU qualification (0 GPU), registry-bound CPU readiness (`target_dense_overlap_timing_cpu_20261121b3formal.json`), native timing (1 × 4 H800) and the fake matrix (4 × 1 H800) at marker `20261121b3formal`, keeping native and fake submissions non-overlapping inside the 8-H800 ceiling. Then `expert_replicas_overlap` (8 H800, needs every other job terminal), which Codex reports is **not** reachable from registry data alone: the overlap matrix routes to the Dense GPT replay, operand qualification accepts only `dense`/`dense_overlap`, and CPU readiness is Dense-only.
