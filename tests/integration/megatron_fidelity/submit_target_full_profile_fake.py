@@ -27,8 +27,8 @@ from target_timing_cases import IMAGE, worker_recipe
 
 ROOT = Path(__file__).resolve().parents[3]
 TASK = ROOT / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
-CONFIGURATION = TASK / "full_model_target_configuration_20261118w.json"
-QUALIFICATION = TASK / "target_full_profile_cpu_qualification_20261121.json"
+CONFIGURATION = TASK / "full_model_target_configuration_20261121recompute.json"
+QUALIFICATION = TASK / "target_full_profile_cpu_qualification_20261121recompute.json"
 TARGET_IDENTITY = TASK / "target_source.json"
 WORKER_ENV_SUBMISSION = TASK / "target_qwen_tp_native_work_submission_20261118r.json"
 TARGET = Path("/data/ycfeng/tmp/megatron-target-685fb8b")
@@ -91,7 +91,8 @@ def prepare(case, rank, marker, output_directory, submission_report):
     profile = configuration["cases"][case]
     expected = profile["expected"]
     for field in ("world_size", "dp", "tp", "pp", "ep", "layers", "hidden", "experts",
-                  "seq", "batch", "microbatches"):
+                  "seq", "batch", "microbatches", "recompute_granularity",
+                  "recompute_method", "recompute_num_layers"):
         require(qualified_rank[field] == expected[field],
                 "CPU qualification differs from configuration for " + field)
     require(rank in expected["ranks"], "Rank is not one of the admitted representatives")

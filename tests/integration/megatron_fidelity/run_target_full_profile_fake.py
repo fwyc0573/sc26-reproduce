@@ -86,7 +86,8 @@ def main():
             and qualified_rank is not None,
             "Selected case/rank is not covered by the completed CPU admission")
     for field in ("world_size", "dp", "tp", "pp", "ep", "layers", "hidden", "experts",
-                  "seq", "batch", "microbatches"):
+                  "seq", "batch", "microbatches", "recompute_granularity",
+                  "recompute_method", "recompute_num_layers"):
         require(qualified_rank[field] == expected[field],
                 "CPU admission differs from configuration for " + field)
     require(expected["world_size"] == expected["tp"] * expected["dp"] * expected["pp"],

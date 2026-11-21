@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | Recorded the resume request and the B.4 GPT-175B decision: add full uniform activation recompute (one layer per checkpoint) to the GPT-175B profile only. |
 | 2026-11-21 | Preserved the original worktree decision and recorded the active continuation checkout, branch, and HEAD after resumption. |
 | 2026-11-20 | Recorded explicit user authorization (`授权，继续`) to archive the stopped `tensor_parallel` rank 3 receipt (`exp-1120-130053-475214`) via `mv` to `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`, resubmit rank 3 under `20261120qwenformal3`, and proceed through Stage B.2 Q6 -> B.3 -> B.4. |
 | 2026-11-20 | Recorded explicit selection of Option A1 for Stage-B Qwen3 MoE Q6: preserve strict `5%`/`10%` tolerances, `5/10/3` untrimmed protocol, and default `TEGroupedMLP` path; complete the remaining `14` `20261120qwenformal3` rank jobs and report `active_ms` verdicts alongside `gpu_activity_ms` / `4`-stream overlap attribution before proceeding. |
@@ -318,3 +319,21 @@ The user explicitly selects Option A1 for Stage-B Qwen3 MoE Q6: keep the accepte
 ```
 
 The user explicitly authorizes Option 1: archive the stopped `tensor_parallel` `rank 3` submission receipt (`exp-1120-130053-475214`, `terminal.phase == "Stopped"`, `0/0` commands executed) via `mv` from `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3.json` to `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`, resubmit `tensor_parallel` `rank 3` under `20261120qwenformal3`, and continue through remaining Stage B.2 Q6 analysis/reporting, Stage B.3 (`--overlap-grad-reduce`), and Stage B.4 (`GPT-175B` / `Qwen-full` 1-H800 fake functional regressions).
+
+## [Original Request] Resume on November 21, 2026
+
+```text
+resume the task. 如果当前的执行已经偏离主线，则回到主线继续推进。调用codex-implement to help you.
+```
+
+Resume the main line (B.3 overlap GPU validation, B.4 full-model fake functional regressions, then Stage A and P7) and delegate implementation through `codex-implement`. Prior decisions, thresholds, resource ceiling and authorizations remain unchanged.
+
+## [Decision] B.4 GPT-175B Memory Route on November 21, 2026
+
+Question: the GPT-175B one-H800 fake pilot (`exp-1121-035916-441410`) ran out of memory in the first backward because pipeline stage 0 holds eight in-flight microbatches of activations (about `55 GB`) in addition to about `28 GB` of weights and gradients. How should the profile change?
+
+```text
+Full recompute (Recommended)
+```
+
+The user selects full activation recompute for the GPT-175B profile only: add `--recompute-granularity full --recompute-method uniform --recompute-num-layers 1`. Model dimensions, PP8/TP8/DP16 topology, precision, microbatch count and the remaining arguments stay unchanged. The Qwen-full profile is not changed by this decision.

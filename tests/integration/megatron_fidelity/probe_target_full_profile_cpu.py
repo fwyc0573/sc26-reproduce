@@ -154,9 +154,14 @@ def main():
                             "mock_data": args.mock_data,
                             "fake_process_group": args.fake_process_group,
                             "overlap_grad_reduce": args.overlap_grad_reduce,
+                            "recompute_granularity": args.recompute_granularity,
+                            "recompute_method": args.recompute_method,
+                            "recompute_num_layers": args.recompute_num_layers,
                         }
                         for field in ("world_size", "dp", "tp", "pp", "ep", "layers", "hidden",
-                                      "experts", "seq", "batch", "microbatches"):
+                                      "experts", "seq", "batch", "microbatches",
+                                      "recompute_granularity", "recompute_method",
+                                      "recompute_num_layers"):
                             require(actual[field] == expected[field],
                                     f"{name} rank {rank} {field}: {actual[field]} != {expected[field]}")
                         case_result["ranks"].append(actual)
