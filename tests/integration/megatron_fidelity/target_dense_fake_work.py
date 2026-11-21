@@ -10,28 +10,37 @@ import sys
 from unittest.mock import patch
 
 
-def compare_work(reference, candidate):
+def compare_work(reference, candidate, case="dense"):
     """Compare all recorded arithmetic and state boundaries without copying results."""
     from compare_dense_work_audits import identity
 
     initial_fields = ("parameter_shapes", "optimizer_initial_state", "scheduler_initial_state",
                       "gradient_scaling_factors", "shared_weights", "initial_rng_state")
     step_fields = ("iteration", "forward_count", "backward_count", "finalization_count",
-                   "optimizer_count", "batches", "pipeline", "rng_before_step", "pre_dp_grads",
+                   "optimizer_count", "batches", "pipeline", "rng_before_step",
                    "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
                    "model_weights_after_optimizer", "scheduler_before_step", "collective_count",
                    "rng_after_step")
+    from target_timing_cases import get_case
+    case = get_case(case)
+    if not case.overlap_grad_reduce:
+        step_fields = step_fields[:8] + ("pre_dp_grads",) + step_fields[8:]
     initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
     steps = []
     for ordinal, (expected, actual) in enumerate(zip(reference["steps"], candidate["steps"], strict=True)):
         fields = {field: identity(expected[field]) == identity(actual[field]) for field in step_fields}
         steps.append({"ordinal": ordinal, "fields_equal": fields, "exact": all(fields.values())})
-    return {"initial_fields_equal": initial, "steps": steps,
-            "exact": reference["execution_completed"] and candidate["execution_completed"]
-                     and all(initial.values()) and bool(steps) and all(row["exact"] for row in steps)}
+    result = {"initial_fields_equal": initial, "steps": steps,
+              "exact": reference["execution_completed"] and candidate["execution_completed"]
+                       and all(initial.values()) and bool(steps) and all(row["exact"] for row in steps)}
+    if case.overlap_grad_reduce:
+        result.update(state_comparison_policy=
+            "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions",
+            excluded_state_fields=["pre_dp_grads"])
+    return result
 
 
-def replay_audit(entry, directory, reference, native_directory):
+def replay_audit(entry, directory, reference, native_directory, case, native_business, qualification):
     """Reuse native work observers and retain identities without duplicate tensor dumps."""
     import torch
     import target_work_audit as audit_module
@@ -43,13 +52,20 @@ def replay_audit(entry, directory, reference, native_directory):
 
     class OperandReplay:
         def __init__(self, directory, rank, step):
-            self.replay = DenseReductionReplay(native_directory / "samples/audit/reductions", rank, step)
+            bucket_layout = case.bucket_layout(rank, native_business) if case.overlap_grad_reduce else None
+            schedules = {} if qualification is None else {
+                "ring_schedule": qualification.get("ring_schedule"),
+                "scalar_schedule": qualification.get("scalar_schedule")}
+            self.replay = DenseReductionReplay(native_directory / "samples/audit/reductions", rank, step,
+                bucket_layout=bucket_layout, **schedules)
             self.records = []
+            self.ddp_bucket_by_tensor = None
 
         def all_reduce(self, tensor, op, members, original):
             if torch.distributed.get_backend() != "fake":
                 raise ValueError("Strict fake operands require the native fake transport backend")
             ordinal = self.replay.ordinal
+            self.replay.bucket_by_tensor = self.ddp_bucket_by_tensor or {}
             self.replay.all_reduce(tensor, op, members)
             # Native fake transport preserves work handles and coalescing metadata.
             result = original()
@@ -88,7 +104,7 @@ def replay_audit(entry, directory, reference, native_directory):
             with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed():
                 yield self
 
-    return WorkAudit(entry, directory)
+    return WorkAudit(entry, directory, overlap_case=case if case.overlap_grad_reduce else None)
 
 
 def main():
@@ -98,6 +114,7 @@ def main():
     parser.add_argument("--qualification-report", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--rank", type=int, choices=range(4), required=True)
+    parser.add_argument("--case", choices=("dense", "dense_overlap"), default="dense")
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int, default=5)
     options = parser.parse_args()
@@ -118,6 +135,13 @@ def main():
     if hashlib.sha256(audit_path.read_bytes()).hexdigest() != row["report_sha256"]:
         raise ValueError("Native rank audit changed after publication")
     reference = json.loads(audit_path.read_text())
+    from target_timing_cases import get_case
+    case = get_case(options.case)
+    if case.overlap_grad_reduce and business.get("case") != case.name:
+        raise ValueError("Native operands belong to another overlap case")
+    if case.overlap_grad_reduce and (len(business.get("ranks", [])) != case.world
+            or any(len(item.get("steps", [])) != 15 for item in business["ranks"])):
+        raise ValueError("Native overlap business report does not cover every rank and step")
     initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
     initial_path = Path(initial["path"])
     stat = initial_path.stat()
@@ -138,7 +162,11 @@ def main():
     if torch.cuda.device_count() != 1:
         raise ValueError("Target Dense strict fake work requires one physical GPU")
     command = business["command"]
-    training_args = command[command.index("--audit-work") + 1:]
+    if case.overlap_grad_reduce:
+        from target_timing_cases import training_arguments
+        training_args = training_arguments(case, business)
+    else:
+        training_args = command[command.index("--audit-work") + 1:]
     os.environ.update(RANK=str(options.rank), WORLD_SIZE=str(len(business["ranks"])), LOCAL_RANK="0")
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
     args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
@@ -160,7 +188,8 @@ def main():
     audit = None
     capture = None
     if options.timing_mode is None:
-        audit = replay_audit(entry, options.output_directory / "audit", reference, native)
+        audit = replay_audit(entry, options.output_directory / "audit", reference, native,
+                             case, business, qualified if case.overlap_grad_reduce else None)
     else:
         from capture_target_native import load_module
         root = Path(__file__).resolve().parents[3]
@@ -177,6 +206,8 @@ def main():
               "torch": torch.__version__, "native_nan_check": native_nan_check,
               "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
+    if case.overlap_grad_reduce:
+        report["case"] = case.name
     try:
         if capture is None:
             with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received:
@@ -184,7 +215,7 @@ def main():
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
             candidate = json.loads(candidate_path.read_text())
-            verdict = compare_work(reference, candidate)
+            verdict = compare_work(reference, candidate, case)
             report.update(comparison=verdict, pipeline_receives=len(received),
                           recorded_state_steps=len(audit.report["steps"]))
             if not verdict["exact"]:
@@ -192,7 +223,9 @@ def main():
         else:
             report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
                 scope="Target Dense coarse timing with strict native input replay; accuracy comparison is separate.")
-            with capture.installed(entry), replay_dense_steps(native, reference, replay_range) as reductions, \
+            with capture.installed(entry), replay_dense_steps(native, reference, replay_range,
+                    qualification=qualified if case.overlap_grad_reduce else None,
+                    case=case, native_business=business) as reductions, \
                     replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)

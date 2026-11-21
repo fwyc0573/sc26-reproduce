@@ -31,7 +31,11 @@ def main():
     parser.add_argument("--device-capability", type=int, nargs=2)
     parser.add_argument("--audit-work", action="store_true")
     parser.add_argument("--case")
+    parser.add_argument("--record-overlap-events", action="store_true")
     options, training_args = parser.parse_known_args()
+    if options.record_overlap_events and not any(
+            argument == "--overlap-grad-reduce" for argument in training_args):
+        parser.error("Overlap event observation requires --overlap-grad-reduce")
     if options.case and not options.audit_work:
         parser.error("A timing case is only valid for native operand audit")
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
@@ -154,6 +158,7 @@ def main():
             identity_paths.extend((Path(__file__).with_name("target_timing_cases.py"), overlap_case.configuration))
     else:
         capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
+        capture.record_overlap_events = options.record_overlap_events
     entry.train_valid_test_datasets_provider.is_distributed = True
     try:
         observation = capture.installed() if options.audit_work else capture.installed(entry)
@@ -173,7 +178,29 @@ def main():
             with (options.output_directory / f"rank{args.rank}.txt").open("x") as stream:
                 stream.write("\n".join(capture.traces.get(args.rank, [])) + "\n")
         print("TARGET_NATIVE_CAPTURE", options.output_directory, args.rank, flush=True)
+        shut_down_distributed()
     return 0
+
+
+def shut_down_distributed():
+    """Release the target's process groups while the interpreter is still running.
+
+    Megatron's pretrain leaves its NCCL groups to the caller. Letting the
+    interpreter exit with them alive makes ProcessGroupNCCL abort them during
+    finalization, which hung the overlap operand capture after every report was
+    written: the abort future timed out after 600 s and the watchdog aborted the
+    process. destroy_model_parallel runs first because it releases the NCCL
+    expert-parallel context that must go before the communicators.
+    """
+    import torch
+    import torch.distributed as distributed
+    from megatron.core import parallel_state
+
+    if not distributed.is_initialized():
+        return
+    torch.cuda.synchronize()
+    parallel_state.destroy_model_parallel()
+    distributed.destroy_process_group()
 
 
 if __name__ == "__main__":

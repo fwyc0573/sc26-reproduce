@@ -14,6 +14,51 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import get_case, socket_path
 
 
+def run_strict_state_replay(matrix, rank, rows, report, save, runner=subprocess.run):
+    """Require one untimed exact state replay before overlap timing windows."""
+    case = get_case(matrix["case"])
+    timing.require(case.overlap_grad_reduce, "Strict state preflight is overlap-only")
+    first = rows[0]
+    command = list(first["command"])
+    timing.require(command[0] == timing.PYTHON and "--timing-mode" in command,
+                   "Overlap strict replay must derive from the registered fake worker command")
+    del command[command.index("--timing-mode"):command.index("--timing-mode") + 2]
+    strict_directory = Path(matrix["cloud_directory"]) / f"rank{rank}" / "strict_state_replay"
+    output_directory = strict_directory / "samples"
+    command[command.index("--output-directory") + 1] = str(output_directory)
+    strict_directory.mkdir(parents=True, exist_ok=False)
+    temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / "strict-state"
+    timing.require(len(socket_path(temporary).encode()) <= 107, "Strict replay AF_UNIX socket path too long")
+    temporary.mkdir(parents=True, exist_ok=False)
+    env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
+               TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")
+    log = strict_directory / "strict.log"
+    with log.open("x") as stream:
+        completed = runner(command, cwd=timing.TARGET, env=env, stdout=stream, stderr=subprocess.STDOUT)
+    timing.require(completed.returncode == 0, f"Overlap strict state replay failed; log={log}")
+    business_path = output_directory / "business.json"
+    audit_path = output_directory / "audit" / f"rank{rank}.json"
+    timing.require(business_path.is_file() and audit_path.is_file(),
+                   "Overlap strict state replay did not publish its business and audit reports")
+    verdict = json.loads(business_path.read_text())
+    comparison = verdict.get("comparison", {})
+    timing.require(verdict.get("case") == case.name and verdict.get("passed")
+                   and verdict.get("execution_completed") and comparison.get("exact")
+                   and len(comparison.get("steps", [])) == 15
+                   and all(step.get("exact") for step in comparison["steps"])
+                   and comparison.get("state_comparison_policy") ==
+                       "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions"
+                   and comparison.get("excluded_state_fields") == ["pre_dp_grads"],
+                   "Overlap strict replay did not exactly match native per-step state under the registered policy")
+    result = {"passed": True, "execution_completed": True, "case": case.name, "rank": rank,
+        "comparison": comparison, "business": str(business_path), "audit": str(audit_path),
+        "business_sha256": timing.sha256(business_path), "audit_sha256": timing.sha256(audit_path),
+        "command": command, "returncode": completed.returncode}
+    report["strict_state_replay"] = result
+    save()
+    return result
+
+
 def run_commands(rows, report, save, runner=subprocess.run):
     for ordinal, row in enumerate(rows):
         result = report["commands"][ordinal]
@@ -112,6 +157,8 @@ def main():
         report["gpu"] = gpu
         timing.require(len(gpu.splitlines()) == 1 and "H800" in gpu, "Worker requires exactly one H800")
         save()
+        if case.overlap_grad_reduce:
+            run_strict_state_replay(matrix, rank, rows, report, save)
         code = run_commands(rows, report, save)
     except Exception as error:
         report.update(passed=False, execution_completed=False, error_type=type(error).__name__, error=str(error))

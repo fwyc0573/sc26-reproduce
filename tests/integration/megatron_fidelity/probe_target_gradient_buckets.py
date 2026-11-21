@@ -5,6 +5,7 @@ from contextlib import ExitStack, contextmanager
 import json
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -97,6 +98,127 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd):
     assert len([line for line in meter.traces[0] if ":ddp_grad_comm(" in line]) == 4
     assert cmd.CMD.get_current_cmd() is None
     return rows
+
+
+def check_bucket_replay_handles(torch, buffers, config_type):
+    """Run production overlap replay through the target's real DDP wait path."""
+    import hashlib
+    import importlib
+    from contextlib import nullcontext
+    from dense_reduction_replay import DenseReductionCapture
+    from target_timing_cases import get_case
+
+    group = object()
+    parameter = torch.nn.Parameter(torch.zeros(4))
+    layout = [{"buffer_kind": "dense", "buffer_index": 0, "chunk_index": 0,
+        "param_dtype": "torch.float32", "grad_dtype": "torch.float32", "bucket_id": 0,
+        "bucket_offset": 0, "bucket_numel": 4, "bucket_numel_unpadded": 4,
+        "param_count": 1, "parameters": ["weight"], "group_ranks": [0, 1]}]
+    config = config_type(overlap_grad_reduce=True, use_distributed_optimizer=False)
+    bucket = buffers._ParamAndGradBucket([parameter], None, torch.zeros(4), 0, 4, 1.0, 0,
+        {parameter: (0, 4, 0)}, [])
+    bucket_group = buffers._ParamAndGradBucketGroup([bucket], config, group, 2)
+    calls, works, waits = [], [], []
+
+    class Work:
+        def __init__(self, ordinal):
+            self.ordinal = ordinal
+            self.wait_count = 0
+
+        def wait(self):
+            self.wait_count += 1
+
+    @contextmanager
+    def coalescing(candidate, async_ops):
+        assert candidate is group and async_ops is True
+        handle = SimpleNamespace(wait=lambda: (waits.append("wait"), [work.wait() for work in works]))
+        yield handle
+
+    def transport(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
+        assert group is group_object and async_op is True
+        work = Work(len(calls))
+        calls.append({"tensor": tensor, "async_op": async_op, "work": work})
+        works.append(work)
+        return work
+
+    group_object = group
+    case = get_case("dense_overlap")
+    fixture_temporary = tempfile.TemporaryDirectory()
+    native_directory = Path(fixture_temporary.name) / "native"
+    reduction_directory = native_directory / "samples/audit/reductions"
+    report_path = native_directory / "rank0.json"
+    report = {"logical_rank": 0, "case": case.name, "execution_completed": True,
+        "overlap_grad_reduce": True, "ddp_bucket_size": case.bucket_size,
+        "bucket_layout_source": "native_grad_data_tensor_identity", "bucket_layout": layout}
+    report_path.parent.mkdir(parents=True)
+    report_path.write_text(json.dumps(report))
+    business = {"execution_completed": True, "qualified_native_operands": True,
+        "case": case.name, "ranks": [{"rank": 0, "report": str(report_path),
+            "report_sha256": hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            "bucket_layout": layout}]}
+    for step in range(2):
+        local = torch.arange(1, 5, dtype=torch.float32) + step
+        peer = local + 10
+        for rank, value in ((0, local), (1, peer)):
+            capture = DenseReductionCapture(reduction_directory, rank, step)
+            capture.ddp_bucket_by_tensor = {id(value): layout[0]}
+            reduced = local + peer
+            capture.all_reduce(value, "SUM", [0, 1], lambda value=value, reduced=reduced:
+                value.copy_(reduced))
+            capture.finish()
+
+    audit = {"logical_rank": 0, "initial_state": {"path": "fixture-initial-state.pt"},
+        "steps": [{}, {}]}
+    replay_module = importlib.import_module("target_dense_replay")
+    audit_module = importlib.import_module("target_work_audit")
+    training = importlib.import_module("megatron.training.training")
+
+    def train_step(model, optimizer, opt_param_scheduler):
+        del model, optimizer, opt_param_scheduler
+        works.clear()
+        bucket_group.register_grad_ready(parameter)
+        bucket_group.finish_grad_sync()
+        bucket_group.reset()
+
+    def runtime_layout(model, distributed):
+        del model, distributed
+        return layout, {id(bucket.grad_data): layout[0]}
+
+    with tempfile.TemporaryDirectory() as temporary:
+        model = [torch.nn.Linear(4, 1, bias=False)]
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(replay_module, "restore_initial_state", lambda *args: []))
+            stack.enter_context(patch.object(replay_module, "restore_rng_state", lambda state: None))
+            stack.enter_context(patch.object(audit_module, "gradient_bucket_layout", runtime_layout))
+            stack.enter_context(patch.object(training, "train_step", train_step))
+            stack.enter_context(patch.object(torch.cuda, "current_stream",
+                lambda: SimpleNamespace(wait_event=lambda event: None)))
+            stack.enter_context(patch.object(torch.distributed, "get_backend", lambda: "fake"))
+            stack.enter_context(patch.object(torch.distributed, "get_rank", lambda: 0))
+            stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda value: [0, 1]))
+            stack.enter_context(patch.object(torch.distributed, "all_reduce", transport))
+            stack.enter_context(patch.object(buffers, "_coalescing_manager", coalescing))
+            with replay_module.replay_dense_steps(native_directory, audit, nullcontext,
+                    qualification={"scalar_schedule": None}, case=case, native_business=business) as reductions:
+                for step in range(2):
+                    local = torch.arange(1, 5, dtype=torch.float32) + step
+                    bucket.grad_data.copy_(local)
+                    training.train_step(model, None, None)
+                    assert len(calls) == step + 1
+                    assert calls[-1]["async_op"] is True and calls[-1]["work"].wait_count == 1
+                    assert waits == ["wait"] * (step + 1)
+                    assert torch.equal(bucket.grad_data, local + local + 10)
+            assert len(reductions) == 2
+            assert all(row["collectives"][0]["local_input_exact"]
+                       and row["collectives"][0]["output_exact"]
+                       and row["collectives"][0]["ddp_bucket_metadata"] == layout[0]
+                       for row in reductions)
+    fixture_temporary.cleanup()
+    return {"passed": True, "steps": 2, "production_replay_patch_installed": True,
+        "first_batch_finish_launched": True,
+        "later_backward_hook_launched": True, "async_work_handle_preserved": True,
+        "ddp_wait_completed_each_reduction": True,
+        "bucket_identity_from_native_layout": True}
 
 
 def main():
@@ -286,8 +408,9 @@ def main():
                         'trace': command['trace']})
     first_and_later = check_first_and_later_batches(
         torch, buffers, DistributedDataParallelConfig, capture, cmd)
+    replay_fixture = check_bucket_replay_handles(torch, buffers, DistributedDataParallelConfig)
     result = {'first_and_later_batches': first_and_later, 'execution_completed': True, 'passed': True, 'python': sys.version,
-        'torch': torch.__version__, 'cases': cases,
+        'torch': torch.__version__, 'cases': cases, 'bucket_replay_fixture': replay_fixture,
         'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
     with options.output.open('x') as stream:
         json.dump(result, stream, indent=2)

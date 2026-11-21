@@ -69,6 +69,73 @@ def test_wrong_remote_operand_fails_native_output_comparison(tmp_path):
         DenseReductionReplay(tmp_path, 0, 0).all_reduce(inputs[0], "SUM", [0, 1])
 
 
+def test_overlap_replay_binds_native_bucket_identity_and_requires_every_bucket(tmp_path):
+    layout = [
+        {"buffer_kind": "dense", "buffer_index": 0, "chunk_index": 0,
+         "param_dtype": "torch.float32", "grad_dtype": "torch.float32", "bucket_id": bucket,
+         "bucket_offset": bucket * 2, "bucket_numel": 2, "bucket_numel_unpadded": 2,
+         "param_count": 1, "parameters": [f"weight{bucket}"], "group_ranks": [0, 1]}
+        for bucket in range(2)
+    ]
+    values = [(torch.tensor([1.0 + bucket, 2.0]), torch.tensor([10.0, 20.0]))
+              for bucket in range(2)]
+    for rank in range(2):
+        capture = DenseReductionCapture(tmp_path, rank, 0)
+        for bucket, pair in enumerate(values):
+            value = pair[rank].clone()
+            peer = pair[1 - rank]
+            capture.ddp_bucket_by_tensor = {id(value): layout[bucket]}
+            reduced = pair[0] + pair[1]
+            capture.all_reduce(value, "SUM", [0, 1], lambda value=value, reduced=reduced:
+                value.copy_(reduced))
+        capture.finish()
+
+    local = values[0][0].clone()
+    replay = DenseReductionReplay(tmp_path, 0, 0, bucket_layout=layout,
+        bucket_by_tensor={id(local): layout[0]})
+    replay.all_reduce(local, "SUM", [0, 1])
+    with pytest.raises(ValueError, match="Fake did not consume every native collective"):
+        replay.finish()
+
+    first, second = values[0][0].clone(), values[1][0].clone()
+    complete = DenseReductionReplay(tmp_path, 0, 0, bucket_layout=layout,
+        bucket_by_tensor={id(first): layout[0]})
+    # The second collective has identical numeric shape, so only the explicit
+    # bucket mapping can distinguish it from bucket zero.
+    complete.all_reduce(first, "SUM", [0, 1])
+    complete.bucket_by_tensor = {id(second): layout[1]}
+    complete.all_reduce(second, "SUM", [0, 1])
+    assert [row["ddp_bucket_metadata"] for row in complete.finish()] == layout
+
+
+def test_overlap_replay_refuses_bucket_order_or_participant_mismatch(tmp_path):
+    layout = {"buffer_kind": "dense", "buffer_index": 0, "chunk_index": 0,
+        "param_dtype": "torch.float32", "grad_dtype": "torch.float32", "bucket_id": 0,
+        "bucket_offset": 0, "bucket_numel": 2, "bucket_numel_unpadded": 2,
+        "param_count": 1, "parameters": ["weight"], "group_ranks": [0, 1]}
+    inputs = [torch.tensor([1.0, 2.0]), torch.tensor([3.0, 4.0])]
+    for rank, value in enumerate(inputs):
+        capture = DenseReductionCapture(tmp_path, rank, 0)
+        observed = value.clone()
+        capture.ddp_bucket_by_tensor = {id(observed): layout}
+        reduced = inputs[0] + inputs[1]
+        capture.all_reduce(observed, "SUM", [0, 1], lambda: observed.copy_(reduced))
+        capture.finish()
+
+    local = inputs[0].clone()
+    wrong = dict(layout, bucket_id=1)
+    replay = DenseReductionReplay(tmp_path, 0, 0, bucket_layout=[layout],
+        bucket_by_tensor={id(local): wrong})
+    with pytest.raises(ValueError, match="absent from the native published layout"):
+        replay.all_reduce(local, "SUM", [0, 1])
+
+    local = inputs[0].clone()
+    replay = DenseReductionReplay(tmp_path, 0, 0, bucket_layout=[layout],
+        bucket_by_tensor={id(local): layout})
+    with pytest.raises(ValueError, match="group/order/op"):
+        replay.all_reduce(local, "SUM", [0, 2])
+
+
 @pytest.mark.parametrize("group_name,scalar,captured", [("dp", False, True),
     ("dp_cp", False, True), ("expert_dp", False, True), ("embedding", False, True), ("model", True, True),
     ("dp", True, False), ("model", False, False)])

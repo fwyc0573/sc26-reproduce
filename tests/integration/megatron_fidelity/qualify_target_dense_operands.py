@@ -9,7 +9,10 @@ import sys
 import torch
 
 from audit_old_dense_work import tensor_identity
-from dense_reduction_replay import REDUCTIONS, exact_scalar_reduction, peer_collective
+from dense_reduction_replay import (
+    REDUCTIONS, exact_scalar_reduction, peer_collective, scalar_sum_trees,
+    tree_sum_reduction,
+)
 from compare_dense_work_audits import identity
 
 
@@ -55,6 +58,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--native-directory", type=Path, required=True)
+    parser.add_argument("--case", choices=("dense", "dense_overlap"), default="dense")
     parser.add_argument("--chunk-elements", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
@@ -66,8 +70,12 @@ def main():
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business = json.loads((native / "business.json").read_text())
+    from target_timing_cases import get_case
+    case = get_case(options.case)
     if not business.get("execution_completed") or not business.get("qualified_native_operands"):
         raise ValueError("Target native operand capture is incomplete")
+    if case.overlap_grad_reduce and business.get("case") != case.name:
+        raise ValueError("Native overlap operand business belongs to another case")
     audits = {}
     for row in business["ranks"]:
         path = Path(row["report"])
@@ -77,6 +85,15 @@ def main():
         audits[row["rank"]] = json.loads(path.read_text())
     if sorted(audits) != list(range(4)):
         raise ValueError("Target Dense native publication must contain all four ranks")
+    layouts = {}
+    if case.overlap_grad_reduce:
+        if business.get("total_rank_steps") != case.world * 15:
+            raise ValueError("Native overlap publication has an incomplete rank-step window")
+        for rank, audit in audits.items():
+            layout = case.bucket_layout(rank, business)
+            if audit.get("bucket_layout") != layout:
+                raise ValueError("Native audit layout differs from the published rank layout")
+            layouts[rank] = layout
     steps = {len(audit["steps"]) for audit in audits.values()}
     if len(steps) != 1 or next(iter(steps)) == 0:
         raise ValueError("Target native ranks have unequal or empty step windows")
@@ -86,6 +103,7 @@ def main():
         "torch": torch.__version__, "chunk_elements": options.chunk_elements,
         "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
         "initial_states": [], "reductions": [], "pipeline": []}
+    scalar_candidates = {}
     for rank, audit in audits.items():
         initial_path = Path(audit["initial_state"]["path"])
         initial_path.resolve().relative_to(native)
@@ -125,6 +143,20 @@ def main():
             records = json.loads(manifest.read_text())
             if not records["completed"] or (records["rank"], records["step"]) != (rank, ordinal):
                 raise ValueError("Target native reduction manifest is incomplete or mismatched")
+            if case.overlap_grad_reduce:
+                expected = {json.dumps(row, sort_keys=True) for row in layouts[rank]}
+                observed = []
+                for record in records["records"]:
+                    is_bucket = record.get("ddp_bucket") is True
+                    metadata = record.get("ddp_bucket_metadata")
+                    if is_bucket != (metadata is not None):
+                        raise ValueError("Native overlap bucket flag/metadata disagree")
+                    if is_bucket:
+                        if metadata not in layouts[rank] or record["members"] != metadata["group_ranks"]:
+                            raise ValueError("Native overlap bucket metadata/participants differ from layout")
+                        observed.append(json.dumps(metadata, sort_keys=True))
+                if len(observed) != len(set(observed)) or set(observed) != expected:
+                    raise ValueError("Native overlap step omits, duplicates or changes a DDP bucket")
             for index, row in enumerate(records["records"]):
                 members = row["members"]
                 if len(members) not in (1, 2, 4) or rank not in members:
@@ -140,6 +172,10 @@ def main():
                     peer_record = peer_collective(records["records"], index, peer_manifest["records"])
                     if any(peer_record[key] != row[key] for key in ("step", "members", "op")):
                         raise ValueError("Native peer collective order/group/op differs")
+                    if case.overlap_grad_reduce and (
+                            peer_record.get("ddp_bucket") != row.get("ddp_bucket")
+                            or peer_record.get("ddp_bucket_metadata") != row.get("ddp_bucket_metadata")):
+                        raise ValueError("Native peer DDP bucket identity/layout differs")
                     path = Path(peer_record["path"])
                     path.resolve().relative_to(native)
                     if path.stat().st_size != peer_record["bytes"]:
@@ -152,13 +188,43 @@ def main():
                         raise ValueError("Native original collective input changed")
                     inputs.append(payload["input"])
                     peers.append(peer_record)
-                reconstructed = reduction_identity(inputs, row["op"], options.chunk_elements)
-                if any(any(reconstructed[key] != peer["output_identity"][key] for key in reconstructed) for peer in peers):
+                # The released overlap-off report reconstructed every record through
+                # reduction_identity; only the overlap case publishes a scalar schedule,
+                # which its replay path requires.
+                scalar_sum = (case.overlap_grad_reduce
+                              and tree_sum_reduction(inputs[0], row["op"], members)
+                              and not exact_scalar_reduction(inputs[0], row["op"]))
+                if scalar_sum:
+                    if row["op"] != "SUM" or inputs[0].dtype != torch.float32:
+                        raise ValueError("Dense overlap scalar-tree qualification requires FP32 SUM")
+                    expected = identity(peers[0]["output_identity"])
+                    matching = [name for name, value in scalar_sum_trees(inputs)
+                                if identity(tensor_identity(value)) == expected]
+                    key = (tuple(members), tuple(inputs[0].shape))
+                    group = scalar_candidates.setdefault(key, {
+                        "members": list(members), "shape": list(inputs[0].shape),
+                        "steps": [], "matching_trees": None,
+                    })
+                    group["matching_trees"] = (set(matching) if group["matching_trees"] is None
+                        else group["matching_trees"] & set(matching))
+                    if ordinal not in group["steps"]:
+                        group["steps"].append(ordinal)
+                    reconstructed = {"shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype)}
+                    completed_exact = bool(matching)
+                else:
+                    reconstructed = reduction_identity(inputs, row["op"], options.chunk_elements)
+                    completed_exact = all(all(reconstructed[key] == peer["output_identity"][key]
+                                              for key in reconstructed) for peer in peers)
+                if not completed_exact:
                     raise ValueError("Input-only native reduction differs from a completed native output")
-                report["reductions"].append({"step": ordinal, "ordinal": index, "members": members,
+                reduction_result = {"step": ordinal, "ordinal": index, "members": members,
                     "op": row["op"], "peer_ordinals": [peer["ordinal"] for peer in peers],
-                    "shape": reconstructed["shape"], "dtype": reconstructed["dtype"],
-                    "original_inputs_exact": True, "completed_outputs_exact": True})
+                    "shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype),
+                    "original_inputs_exact": True, "completed_outputs_exact": True}
+                if case.overlap_grad_reduce:
+                    reduction_result.update(rank=rank,
+                        ddp_bucket_metadata=row.get("ddp_bucket_metadata"))
+                report["reductions"].append(reduction_result)
                 del inputs, peers, payload
             for microbatch, boundary in enumerate(step["pipeline"]):
                 peer = rank + 2 if rank < 2 else rank - 2
@@ -183,8 +249,30 @@ def main():
         raise ValueError("Target native pipeline publication has missing operands")
     report.update(execution_completed=True, passed=True, ranks=4, steps=step_count,
         total_rank_steps=4 * step_count, pipeline_operands=len(report["pipeline"]),
-        input_only_reductions=len(report["reductions"]),
-        source_sha256={str(Path(__file__).resolve()): hashlib.sha256(Path(__file__).read_bytes()).hexdigest()})
+        input_only_reductions=len(report["reductions"]))
+    if case.overlap_grad_reduce:
+        scalar_groups = []
+        for group in scalar_candidates.values():
+            trees = group.pop("matching_trees") or set()
+            if not trees:
+                raise ValueError("No single FP32 scalar tree matches every native Dense call")
+            scalar_groups.append({"members": group["members"], "shape": group["shape"],
+                "steps": sorted(group["steps"]), "tree": sorted(trees)[0]})
+        reduction_directory = str(native / "samples/audit/reductions")
+        report["scalar_schedule"] = {
+            "passed": True, "execution_completed": True,
+            "native_input_directory": reduction_directory, "groups": scalar_groups,
+            "scope": "One fixed arithmetic tree per captured scalar group, exact for every occurrence; no NCCL protocol claim.",
+        }
+        report.update(case=case.name,
+            state_comparison_policy="collective_inputs_and_reconstructed_outputs_authoritative_pre_dp_grads_observational",
+            bucket_layouts={str(rank): layouts[rank] for rank in sorted(layouts)},
+            source_sha256={str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
+                Path(__file__).resolve(), Path(__file__).with_name("dense_reduction_replay.py"),
+                Path(__file__).with_name("target_work_audit.py"), Path(__file__).with_name("target_timing_cases.py"),
+                Path(__file__).with_name("audit_old_dense_work.py"), Path(__file__).with_name("compare_dense_work_audits.py"))})
+    else:
+        report["source_sha256"] = {str(Path(__file__).resolve()): hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     for path in (options.output, options.local_report):
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x") as stream:

@@ -55,6 +55,7 @@ class CoarseCapture:
         self.state = None
         self._overlap_bucket_buffer_ids = {}
         self._overlap_bucket_pending = {}
+        self.record_overlap_events = False
         self.cmd_args = SimpleNamespace(
             do_trace=timing_mode in ("on", "on_nvtx"), is_scaling_mode=False,
             trace_kernel_ground_truth=timing_mode in ("nvtx", "on_nvtx"),
@@ -216,7 +217,8 @@ class CoarseCapture:
         return synchronize
 
     def _overlap_gradient_buckets(self, bucket_group, function, args, kwargs, current):
-        if (current is None or self.current is None or not current._is_timing_enabled()
+        if (current is None or self.current is None
+                or not (current._is_timing_enabled() or self.record_overlap_events)
                 or bucket_group.ddp_config.use_distributed_optimizer):
             return function(bucket_group, *args, **kwargs)
 
@@ -241,6 +243,7 @@ class CoarseCapture:
                 "bucket_numel": int(bucket.grad_data.numel()),
                 "bucket_numel_unpadded": bucket.numel_unpadded,
                 "param_count": len(bucket.params_list),
+                "group_ranks": group_ranks,
                 "trigger_cmd_uid": getattr(current, "cmd_uid", None),
                 "trigger_op": getattr(current, "name_cmd", None),
                 "trigger_batch_id": getattr(current, "batch_id", None),
@@ -535,6 +538,11 @@ class CoarseCapture:
                                             ("_allreduce_embedding_grad", "ep")):
                             stack.enter_context(patch.object(gradient_finalization, name,
                                 self.finalization_allreduce(getattr(gradient_finalization, name), group)))
+                    elif self.record_overlap_events:
+                        stack.enter_context(patch.object(_ParamAndGradBucketGroup, "start_grad_sync",
+                            self.gradient_buckets(_ParamAndGradBucketGroup.start_grad_sync)))
+                        stack.enter_context(patch.object(_ParamAndGradBucketGroup, "finish_grad_sync",
+                            self.finish_gradient_buckets(_ParamAndGradBucketGroup.finish_grad_sync)))
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))

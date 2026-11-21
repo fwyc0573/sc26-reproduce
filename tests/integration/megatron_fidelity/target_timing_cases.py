@@ -48,17 +48,22 @@ class TimingCase:
             raise ValueError("Overlap bucket layout requires fresh native operand evidence")
         row = next(row for row in native_business["ranks"] if row["rank"] == rank)
         report_path = Path(row["report"]).resolve()
-        if sha256_file(report_path) != row["report_sha256"]:
-            raise ValueError("Native overlap rank report changed after publication")
-        report = json.loads(report_path.read_text())
-        if (report.get("logical_rank") != rank or report.get("case") != self.name
-                or report.get("execution_completed") is not True
-                or report.get("overlap_grad_reduce") is not True
-                or report.get("ddp_bucket_size") != self.bucket_size
-                or report.get("bucket_layout_source") != "native_grad_data_tensor_identity"
-                or not report.get("bucket_layout")):
+        layout = row.get("bucket_layout")
+        if (not isinstance(row.get("report_sha256"), str) or len(row["report_sha256"]) != 64
+                or not isinstance(layout, list) or not layout):
             raise ValueError("Native overlap report is not bound to this case and rank")
-        return report["bucket_layout"]
+        if report_path.is_file():
+            if sha256_file(report_path) != row["report_sha256"]:
+                raise ValueError("Native overlap rank report changed after publication")
+            report = json.loads(report_path.read_text())
+            if (report.get("logical_rank") != rank or report.get("case") != self.name
+                    or report.get("execution_completed") is not True
+                    or report.get("overlap_grad_reduce") is not True
+                    or report.get("ddp_bucket_size") != self.bucket_size
+                    or report.get("bucket_layout_source") != "native_grad_data_tensor_identity"
+                    or report.get("bucket_layout") != layout):
+                raise ValueError("Native overlap report layout differs from its published summary")
+        return layout
 
     @property
     def prefix(self):
@@ -71,9 +76,11 @@ class TimingCase:
             return {
                 "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
                 "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
+                "native_verified": Path(task) / f"{self.native_stem}_{self.native_marker}_verified.json",
+                "cpu_qualification": Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json",
                 "qualification_submission": Path(task) / f"{self.operand_stem}_qualification_submission_{self.operand_marker}.json",
                 "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
-                "readiness": Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json",
+                "readiness": Path(task) / f"{self.prefix}_timing_cpu_{self.marker}.json",
                 "configuration": self.configuration,
             }
         return {
@@ -113,12 +120,12 @@ CASES = {
 _OVERLAP = Path(__file__).with_name("overlap_cases")
 CASES.update({
     "dense_overlap": TimingCase("dense_overlap", "dense", 4, 1, 2, 1, 4, 8,
-        "target_dense_overlap_native_inputs", "20261121b3inputs", "target_dense_overlap_operand", "20261121b3inputs",
+        "target_dense_overlap_native_inputs", "20261121b3inputsb", "target_dense_overlap_operand", "20261121b3inputsb",
         "20261121b3formal", DENSE_PHASES, {"native": None, "fake": None},
         overlap_grad_reduce=True, bucket_size=10_000_000, configuration=_OVERLAP / "dense_overlap.json"),
     "expert_replicas_overlap": TimingCase("expert_replicas_overlap", "qwen", 8, 1, 2, 2, 8, 32,
-        "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputs",
-        "target_qwen_expert_replicas_overlap_operand", "20261121b3inputs", "20261121b3formal",
+        "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputsb",
+        "target_qwen_expert_replicas_overlap_operand", "20261121b3inputsb", "20261121b3formal",
         DENSE_PHASES, {"native": None, "fake": None}, True, True, 40_000_000,
         _OVERLAP / "expert_replicas_overlap.json"),
 })

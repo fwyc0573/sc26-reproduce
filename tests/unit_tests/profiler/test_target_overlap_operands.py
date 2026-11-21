@@ -22,6 +22,7 @@ def modules(monkeypatch):
     result = SimpleNamespace(**{name: importlib.import_module(module) for name, module in (
         ("cases", "target_timing_cases"), ("timing", "target_dense_timing_matrix"),
         ("submit", "submit_target_overlap_operands"), ("worker", "run_target_overlap_operands"),
+        ("qualification_submit", "submit_target_dense_overlap_qualification"),
         ("native", "submit_target_native_timing"), ("reductions", "dense_reduction_replay"))})
     monkeypatch.setattr(result.timing, "verify_readable", lambda paths: None)
     return result
@@ -83,7 +84,8 @@ def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(module
     path = qualification(modules, name, tmp_path)
     plan = modules.submit.prepare_plan(name, path, tmp_path)
     assert plan["gpu"] == world and plan["cpu"] == 8 * world and plan["memory_gb"] == 256
-    assert len(plan["commands"]) == 1 and plan["marker"] == "20261121b3inputs"
+    assert len(plan["commands"]) == 1
+    assert plan["marker"] == modules.cases.get_case(name).native_marker
     command = plan["commands"][0]["command"]
     assert command[command.index("--nproc-per-node") + 1] == str(world)
     assert command[command.index("--case") + 1] == name
@@ -179,10 +181,12 @@ def test_operand_release_checks_terminal_source_and_published_native_layout(modu
     ranks = []
     for rank in range(case.world):
         path = tmp_path / f"rank{rank}.json"
+        layout = [{"fixture_rank": rank}]
         path.write_text(json.dumps({"case": name, "logical_rank": rank, "execution_completed": True,
             "overlap_grad_reduce": True, "ddp_bucket_size": case.bucket_size,
-            "bucket_layout_source": "native_grad_data_tensor_identity", "bucket_layout": [{"fixture_rank": rank}]}))
-        ranks.append({"rank": rank, "report": str(path), "report_sha256": modules.timing.sha256(path)})
+            "bucket_layout_source": "native_grad_data_tensor_identity", "bucket_layout": layout}))
+        ranks.append({"rank": rank, "report": str(path), "report_sha256": modules.timing.sha256(path),
+            "bucket_layout": layout})
     Path(plan["local_report"]).write_text(json.dumps({"case": name, "execution_completed": True,
         "source_hashes_unchanged": True, "qualified_native_operands": True,
         "total_rank_steps": case.world * 15, "ranks": ranks}))
@@ -207,3 +211,56 @@ def test_operand_release_checks_terminal_source_and_published_native_layout(modu
     job["status"]["phase"] = "Running"
     with pytest.raises(ValueError, match="terminal phases"):
         modules.submit.release_operands(None, receipt, 0, terminal_reader)
+
+
+def test_dense_overlap_qualification_plan_and_dry_run_are_cpu_only(modules, monkeypatch, tmp_path):
+    case = modules.cases.get_case("dense_overlap")
+    evidence = case.evidence(tmp_path)
+    arguments = modules.cases.training_arguments(case, None)
+    ranks = []
+    for rank in range(case.world):
+        group_ranks = [rank % 2, rank % 2 + 2]
+        layout = [{"buffer_kind": "dense", "buffer_index": 0, "chunk_index": 0,
+            "param_dtype": "torch.float32", "grad_dtype": "torch.float32", "bucket_id": 0,
+            "bucket_offset": 0, "bucket_numel": 4, "bucket_numel_unpadded": 4,
+            "param_count": 1, "parameters": [f"rank{rank}.weight"], "group_ranks": group_ranks}]
+        report = tmp_path / f"native-rank{rank}.json"
+        report.write_text(json.dumps({"logical_rank": rank, "case": case.name,
+            "execution_completed": True, "overlap_grad_reduce": True,
+            "ddp_bucket_size": case.bucket_size,
+            "bucket_layout_source": "native_grad_data_tensor_identity", "bucket_layout": layout}))
+        ranks.append({"rank": rank, "report": str(report), "report_sha256": modules.timing.sha256(report),
+            "bucket_layout": layout})
+    business = {"case": case.name, "execution_completed": True,
+        "qualified_native_operands": True, "source_hashes_unchanged": True,
+        "total_rank_steps": case.world * 15, "ranks": ranks,
+        "commands": [{"case": case.name, "training_arguments": arguments}]}
+    evidence["native_business"].write_text(json.dumps(business))
+    prior = {"image": modules.cases.IMAGE, "freeze_released": True, "owner_exit_code": 0,
+        "terminal": {"phase": "Succeeded"}, "source_sha256": {},
+        "command": ["/bin/bash", "-c", "set -euo pipefail\numask 022\nexport TMPDIR=/tmp/native\nexec native"]}
+    evidence["native_submission"].write_text(json.dumps(prior))
+    evidence["native_verified"].write_text(json.dumps({"passed": True,
+        "business_sha256": modules.timing.sha256(evidence["native_business"])}))
+    evidence["cpu_qualification"].write_text(json.dumps({"case": case.name,
+        "passed": True, "execution_completed": True, "target_source": str(modules.timing.TARGET),
+        "arguments": arguments,
+        "source_sha256": {str(case.configuration): modules.timing.sha256(case.configuration)}}))
+
+    plan = modules.qualification_submit.prepare_plan(case.name, tmp_path)
+    assert plan["gpu"] == 0 and plan["cpu"] == 16 and plan["memory_gb"] == 64
+    assert plan["marker"] == case.operand_marker
+    assert "--case" in plan["command"] and plan["command"][plan["command"].index("--case") + 1] == case.name
+    assert "CUDA_VISIBLE_DEVICES=''" in plan["recipe"]
+    accounting = {"requested_gpu": 0, "aggregate_task_gpu": 0, "blockers": []}
+    observed = []
+    monkeypatch.setattr(modules.qualification_submit, "account_gpus",
+        lambda client, task, requested, reader: (observed.append((task, requested)) or accounting))
+    forbidden = lambda *args, **kwargs: pytest.fail("Dry-run must not submit or wait")
+    result = modules.qualification_submit.execute(plan, True, Resources, Job, Task, Workers,
+        forbidden, None, reader)
+    resources = result["resources"]
+    assert observed == [(tmp_path, 0)]
+    assert not result["job_created"]
+    assert resources["requests"]["nvidia.com/gpu"] == 0
+    assert resources["limits"]["nvidia.com/gpu"] == 0

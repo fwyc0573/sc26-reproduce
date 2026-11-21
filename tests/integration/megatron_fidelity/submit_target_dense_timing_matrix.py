@@ -112,6 +112,17 @@ def worker_command(matrix_path, matrix, rank):
             "--matrix", str(matrix_path), "--rank", str(rank)])
         timing.require(prior["image"] == IMAGE, "Timing image is not the accepted digest")
         return prior, ["/bin/bash", "-c", recipe]
+    if case.overlap_grad_reduce:
+        prior = json.loads(case.evidence(timing.TASK)["native_submission"].read_text())
+        temporary = f"/tmp/b3-dense-overlap-r{rank}"
+        timing.require(len(socket_path(temporary + "/00").encode()) <= 107,
+                       "Worker AF_UNIX socket path too long")
+        recipe = worker_recipe(prior, temporary, Path(matrix["cloud_directory"]) / f"rank{rank}")
+        recipe += "export OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\n"
+        recipe += "exec " + shlex.join([timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
+            "--matrix", str(matrix_path), "--rank", str(rank)])
+        timing.require(prior["image"] == IMAGE, "Timing image is not the accepted digest")
+        return prior, ["/bin/bash", "-c", recipe]
     prior = json.loads((timing.ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
     recipe = prior["command"][2].split("exec ", 1)[0].replace(
         "target_dense_operands_1115fk", f"target_dense_timing_{matrix['marker']}_rank{rank}")

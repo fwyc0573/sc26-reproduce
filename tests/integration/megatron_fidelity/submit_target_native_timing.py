@@ -30,6 +30,7 @@ def native_commands(case, business, cloud):
             directory = Path(cloud) / (tag + "_samples")
             command = [timing.PYTHON, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", str(case.world),
                 str(Path(__file__).with_name("capture_target_native_timing.py")),
+                *( ["--record-overlap-events"] if case.overlap_grad_reduce else [] ),
                 *(["--deterministic-backward"] if case.deterministic_backward else []),
                 "--target-source", str(timing.TARGET),
                 "--output-directory", str(directory), "--warmup-steps", "5", "--timing-mode", mode, *arguments]
@@ -46,8 +47,11 @@ def native_commands(case, business, cloud):
 def prepare_plan(case, marker, task=None):
     case = get_case(case)
     task = Path(task or timing.TASK)
-    timing.require(case.family == "qwen", "Dense retains its existing native references")
+    timing.require(case.family == "qwen" or case.overlap_grad_reduce,
+                   "Only registered Qwen and overlap cases have native timing plans")
     timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid native marker")
+    if case.overlap_grad_reduce:
+        timing.require(marker == case.marker, "Dense overlap uses its registry native timing marker")
     paths = timing.source_paths(case, task)
     evidence = timing.prerequisites(paths, case, task)
     business = json.loads(case.evidence(task)["native_business"].read_text())
@@ -74,7 +78,19 @@ def prepare_plan(case, marker, task=None):
             "fake": "exact per-step native MoE snapshot references and original parallel operand checks",
             "native": "configuration, step/rank labels and enclosing aten/NVTX launch ranges; no per-step routing tensors/counts are captured without the work audit",
             "exact_native_timing_routes_available": False}}
-    timing.require(len(socket_path(f"/tmp/q6-n{case.tp}/00").encode()) <= 107, "Native AF_UNIX path too long")
+    if case.overlap_grad_reduce:
+        del plan["routing_observability"]
+        temporary = "/tmp/b3-dense-native"
+        plan["recipe"] = worker_recipe(prior, temporary, cloud, 8)
+        plan["bucket_event_observability"] = {
+            "source": "native DDP grad_data bucket layout",
+            "timing_domain": "actual",
+            "records_per_rank_step": {str(rank): len(evidence["bucket_layouts"][str(rank)])
+                for rank in range(case.world)},
+            "capture_flag": "--record-overlap-events"}
+    else:
+        temporary = f"/tmp/q6-n{case.tp}"
+    timing.require(len(socket_path(temporary + "/00").encode()) <= 107, "Native AF_UNIX path too long")
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
         timing.require(not Path(plan[key]).exists(), "Native marker already exists: " + plan[key])
     return plan
@@ -90,9 +106,17 @@ def release_native(client, receipt, owner_exit_code, reader=inspect_job):
     timing.require("/mnt/codesign-exp" in json.dumps(job["spec"]), "Native cloud mount absent")
     if owner_exit_code == 0:
         business = json.loads(Path(receipt["local_report"]).read_text())
+        case = get_case(receipt["case"])
         timing.require(business["execution_completed"] and business["source_hashes_unchanged"] and len(business["commands"]) == 6
             and all(row["returncode"] == 0 and row["results"]["qualified_work"] for row in business["commands"]),
             "Native release needs six complete work-qualified windows")
+        if case.overlap_grad_reduce:
+            expected_events = sum(15 * len(case.bucket_layout(rank,
+                json.loads(case.evidence(Path(receipt["receipt_path"]).parent)["native_business"].read_text())))
+                for rank in range(case.world))
+            timing.require(all(row.get("ddp_grad_comm_timing_domain") == "actual"
+                and row.get("ddp_grad_comm_event_count") == expected_events for row in business["commands"]),
+                "Native overlap release needs exact actual-domain DDP bucket events in all six windows")
         verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
             "release_evidence": evidence, "step_rule": "maximum corresponding rank completion"}
         if Path(receipt["verified_path"]).exists():

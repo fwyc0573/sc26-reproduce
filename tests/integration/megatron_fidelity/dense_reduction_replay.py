@@ -230,23 +230,33 @@ def peer_collective(reference_records, ordinal, peer_records):
 class DenseReductionReplay:
     """Validate local work before adding an actual remote operand; never copy a result."""
 
-    def __init__(self, directory, rank, step, ring_schedule=None, scalar_schedule=None):
+    def __init__(self, directory, rank, step, ring_schedule=None, scalar_schedule=None,
+                 bucket_layout=None, bucket_by_tensor=None):
         self.directory = Path(directory)
         self.ring_schedule = ring_schedule
         self.scalar_schedule = scalar_schedule
+        self.bucket_layout = bucket_layout
+        self.bucket_by_tensor = bucket_by_tensor or {}
         self.rank = rank
         self.step = step
         self.ordinal = 0
         self.results = []
+        self.seen_buckets = []
         report = json.loads(self._report_path(rank).read_text())
         if not report.get("completed") or report["rank"] != rank or report["step"] != step:
             raise ValueError("Native collective operands are incomplete or from another step")
         self.records = report["records"]
+        if self.bucket_layout is not None:
+            identities = [json.dumps(row, sort_keys=True) for row in self.bucket_layout]
+            if not identities or len(identities) != len(set(identities)):
+                raise ValueError("Native overlap bucket layout is empty or duplicated")
+            if any(rank not in row["group_ranks"] for row in self.bucket_layout):
+                raise ValueError("Native overlap bucket layout omits this logical rank")
 
     def _report_path(self, rank):
         return self.directory / f"rank{rank}" / f"step{self.step}" / "collectives.json"
 
-    def all_reduce(self, tensor, op, members):
+    def all_reduce(self, tensor, op, members, *, bucket_metadata=None):
         import torch
 
         if self.ordinal >= len(self.records):
@@ -285,6 +295,21 @@ class DenseReductionReplay:
             schedule = dict(self.ring_schedule["parameters"], cycle=group["cycle"])
         if record["members"] != members or record["op"] != op:
             raise ValueError("Fake collective group/order/op differs from native")
+        runtime_bucket = bucket_metadata if bucket_metadata is not None else self.bucket_by_tensor.get(id(tensor))
+        native_is_bucket = bool(record.get("ddp_bucket"))
+        if self.bucket_layout is not None:
+            if native_is_bucket != (runtime_bucket is not None):
+                raise ValueError("Fake collective bucket identity differs from native")
+            if runtime_bucket is not None:
+                if runtime_bucket not in self.bucket_layout:
+                    raise ValueError("Fake DDP bucket is absent from the native published layout")
+                if record.get("ddp_bucket_metadata") != runtime_bucket:
+                    raise ValueError("Fake DDP bucket metadata/order differs from native")
+                if members != runtime_bucket["group_ranks"]:
+                    raise ValueError("Fake DDP bucket participants differ from native layout")
+                self.seen_buckets.append(runtime_bucket)
+        elif native_is_bucket:
+            raise ValueError("Native DDP bucket operands require a published bucket layout")
         local = torch.load(record["path"], map_location="cpu", weights_only=True)
         if tensor.shape != local["input"].shape or tensor.dtype != local["input"].dtype:
             raise ValueError("Fake local collective shape/dtype differs from native")
@@ -327,12 +352,24 @@ class DenseReductionReplay:
         expected = record["output_identity"]
         matches = all(actual[key] == expected[key] for key in ("shape", "dtype", "sha256"))
         self.results.append({"ordinal": self.ordinal, "op": op, "members": members,
-                             "local_input_exact": True, "output_exact": matches})
+                             "local_input_exact": True, "output_exact": matches,
+                             **({"ddp_bucket_metadata": runtime_bucket} if runtime_bucket is not None else {})})
         if not matches:
             raise ValueError("Replayed local-plus-remote reduction differs from native")
         self.ordinal += 1
 
+    def all_reduce_clone(self, tensor, op, members):
+        """Replay a cloned input while retaining its source bucket identity."""
+        bucket = self.bucket_by_tensor.get(id(tensor))
+        local = tensor.detach().clone()
+        self.all_reduce(local, op, members, bucket_metadata=bucket)
+        return local
+
     def finish(self):
         if self.ordinal != len(self.records):
             raise ValueError("Fake did not consume every native collective")
+        if self.bucket_layout is not None:
+            if sorted(map(lambda row: json.dumps(row, sort_keys=True), self.seen_buckets)) != sorted(
+                    map(lambda row: json.dumps(row, sort_keys=True), self.bucket_layout)):
+                raise ValueError("Fake did not consume every native DDP bucket exactly once")
         return self.results

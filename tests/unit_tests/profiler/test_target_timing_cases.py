@@ -512,6 +512,37 @@ def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(module
         modules.worker.run_windows(bad_plan, {"commands": []}, lambda: None, run_nondet)
 
 
+def test_dense_overlap_native_plan_commands_and_actual_bucket_event_admission(modules, tmp_path):
+    case = modules.cases.get_case("dense_overlap")
+    config = json.loads(case.configuration.read_text())
+    business = {"commands": [{"case": case.name, "training_arguments": config["arguments"]}]}
+    commands = modules.native.native_commands(case, business, tmp_path / "cloud")
+    assert len(commands) == 6
+    assert [(row["mode"], row["repetition"]) for row in commands] == [
+        (mode, repetition) for mode in ("off", "nvtx") for repetition in range(3)]
+    assert all("--record-overlap-events" in row["command"] for row in commands)
+    assert all("--overlap-grad-reduce" in row["command"] for row in commands)
+
+    layout = {"bucket_id": 0, "bucket_offset": 0, "bucket_numel": 16,
+        "bucket_numel_unpadded": 16, "param_count": 1, "grad_dtype": "torch.float32",
+        "group_ranks": [0, 2]}
+    order = {str(step): [layout] for step in range(15)}
+    sample_events = [{**layout, "timing_domain": "actual", "metadata_only": False,
+        "status": "completed", "completion_observed_timestamp_ms": 2.0,
+        "wait_start_timestamp_ms": 1.0, "wait_end_timestamp_ms": 2.0}]
+    rank_report = {"rank": 0, "samples": [{"ordinal": step,
+        "gradient_bucket_events": sample_events} for step in range(15)]}
+    trace = tmp_path / "rank0.txt"
+    trace.write_text("\n".join(f"rank:0:ddp_grad_comm(bucket_id=0)" for _ in range(15)))
+    assert modules.worker.validate_native_overlap_rank(rank_report, {"rank": 0},
+        [layout], order, trace) == 15
+
+    rank_report["samples"][0]["gradient_bucket_events"][0]["timing_domain"] = "metadata_only"
+    with pytest.raises(ValueError, match="actual-domain observation"):
+        modules.worker.validate_native_overlap_rank(rank_report, {"rank": 0},
+            [layout], order, trace)
+
+
 @pytest.mark.parametrize("case", QWEN)
 def test_qwen_policy_is_independent_and_added_through_one_registry_entry(modules, tmp_path, case):
     specification = modules.cases.get_case(case)
@@ -1034,3 +1065,27 @@ def test_qwen_fake_work_capture_outer_to_timed_replay_excludes_preload_and_verif
     source_text = Path(fake_work.__file__).read_text()
     assert source_text.index("capture.installed(entry)") < source_text.rindex("replay_target_parallel_inputs(case_directory")
     assert source_text.rindex("replay_target_parallel_inputs(case_directory") < source_text.index("replay_qwen_timed_steps(case_directory")
+
+
+def test_native_capture_shutdown_releases_target_process_groups(modules, monkeypatch):
+    """The overlap operand capture hung in exit-time NCCL abort without this teardown."""
+    import torch
+    from megatron.core import parallel_state
+
+    capture = importlib.import_module("capture_target_native")
+    observed = []
+    monkeypatch.setattr(torch.cuda, "synchronize", lambda: observed.append("synchronize"))
+    monkeypatch.setattr(parallel_state, "destroy_model_parallel",
+                        lambda: observed.append("destroy_model_parallel"))
+    monkeypatch.setattr(torch.distributed, "destroy_process_group",
+                        lambda: observed.append("destroy_process_group"))
+
+    monkeypatch.setattr(torch.distributed, "is_initialized", lambda: True)
+    capture.shut_down_distributed()
+    assert observed == ["synchronize", "destroy_model_parallel", "destroy_process_group"]
+
+    observed.clear()
+    monkeypatch.setattr(torch.distributed, "is_initialized", lambda: False)
+    capture.shut_down_distributed()
+    assert observed == []
+    assert "shut_down_distributed()" in Path(capture.__file__).read_text()

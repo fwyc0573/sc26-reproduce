@@ -15,6 +15,33 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import get_case, socket_path
 
 
+def validate_native_overlap_rank(rank, command, layout, collective_order, trace_path):
+    timing.require(rank.get("rank") == command["rank"] if "rank" in command else True,
+                   "Native overlap rank report belongs to another rank")
+    samples = rank.get("samples", [])
+    timing.require(len(samples) == 15, "Native overlap timing window must contain 15 steps")
+    keys = ("bucket_id", "bucket_offset", "bucket_numel", "bucket_numel_unpadded",
+            "param_count", "grad_dtype", "group_ranks")
+    for ordinal, sample in enumerate(samples):
+        timing.require(sample.get("ordinal") == ordinal, "Native overlap sample order changed")
+        expected = collective_order[str(ordinal)]
+        events = sample.get("gradient_bucket_events", [])
+        timing.require([tuple(event.get(key) for key in keys) for event in events]
+            == [tuple(bucket.get(key) for key in keys) for bucket in expected],
+            "Native overlap bucket events changed identity or collective order")
+        for event in events:
+            timing.require(event.get("timing_domain") == "actual" and event.get("metadata_only") is False
+                and event.get("status") == "completed" and event.get("completion_observed_timestamp_ms") is not None
+                and event.get("wait_start_timestamp_ms") is not None and event.get("wait_end_timestamp_ms") is not None,
+                "Native DDP bucket event is not a completed actual-domain observation")
+    trace = Path(trace_path).read_text().splitlines()
+    observed = [line for line in trace if ":ddp_grad_comm(" in line]
+    expected_count = sum(len(collective_order[str(ordinal)]) for ordinal in range(15))
+    timing.require(len(observed) == expected_count,
+                   "Native overlap raw trace omits or duplicates a DDP bucket event")
+    return expected_count
+
+
 def run_windows(plan, report, save, runner=subprocess.run):
     case = get_case(plan["case"])
     for index, command in enumerate(plan["commands"]):
@@ -56,6 +83,15 @@ def run_windows(plan, report, save, runner=subprocess.run):
                 and rank.get("deterministic_graph_scope") == expected_scope
                 and all(not sample["commands"] and math.isfinite(sample["wall_ms"]) and sample["wall_ms"] >= 0
                         for sample in rank["samples"]) for rank in ranks), "Native algorithm/mode/time differs from plan")
+            if case.overlap_grad_reduce:
+                orders = plan["configuration_matching"]["bucket_collective_orders"]
+                event_count = 0
+                for rank_id, rank_report in enumerate(ranks):
+                    event_count += validate_native_overlap_rank(rank_report,
+                        {"rank": rank_id}, plan["configuration_matching"]["bucket_layouts"][str(rank_id)],
+                        orders[str(rank_id)], Path(row["directory"]) / f"rank{rank_id}.txt")
+                row["ddp_grad_comm_event_count"] = event_count
+                row["ddp_grad_comm_timing_domain"] = "actual"
             row["results"] = summarize_ranks(ranks, 5, 10, case.world, case.microbatches)
             row["distributed_step_ms"] = row["results"]["distributed_step_ms"]
             del row["results"]["ranks"]
@@ -98,7 +134,10 @@ def main():
     report = {"execution_completed": False, "case": case.name, "cases": [case.name], "commands": [],
         "python": sys.version, "warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
         "worker_node": node, "worker_h800": gpu, "timing_deterministic_backward": case.deterministic_backward,
-        "routing_observability": plan["routing_observability"]}
+        "routing_observability": plan["routing_observability"] if "routing_observability" in plan else None}
+    if case.overlap_grad_reduce:
+        report.pop("routing_observability")
+        report["bucket_event_observability"] = plan["bucket_event_observability"]
 
     def save():
         timing.write_json(cloud / "native_controls.json", report)

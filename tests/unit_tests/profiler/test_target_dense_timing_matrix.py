@@ -20,6 +20,8 @@ def modules(monkeypatch):
     monkeypatch.syspath_prepend(str(INTEGRATION))
     return SimpleNamespace(
         timing=importlib.import_module("target_dense_timing_matrix"),
+        cases=importlib.import_module("target_timing_cases"),
+        fake=importlib.import_module("target_dense_fake_work"),
         launcher=importlib.import_module("submit_target_dense_timing_matrix"),
         worker=importlib.import_module("run_target_dense_timing_matrix"),
         release=importlib.import_module("release_target_dense_timing_matrix"))
@@ -79,6 +81,169 @@ def test_order_and_separate_outputs(modules):
             assert (command[0] == "nsys") == row["expected"]["profile_required"]
     assert sum(row["expected"]["coarse_records"] for row in rows) == 3840
     assert sum(row["expected"]["pp_records"] for row in rows) == 1920
+
+
+def overlap_business(case):
+    ranks = []
+    for rank in range(case.world):
+        group_ranks = [rank % 2, rank % 2 + 2]
+        ranks.append({"rank": rank, "report": f"/native/rank{rank}.json",
+            "report_sha256": "a" * 64, "bucket_layout": [{
+                "buffer_kind": "dense", "buffer_index": 0, "chunk_index": 0,
+                "param_dtype": "torch.float32", "grad_dtype": "torch.float32",
+                "bucket_id": 0, "bucket_offset": 0, "bucket_numel": 4,
+                "bucket_numel_unpadded": 4, "param_count": 1,
+                "parameters": [f"rank{rank}.weight"], "group_ranks": group_ranks}]})
+    return {"case": case.name, "execution_completed": True,
+        "qualified_native_operands": True, "ranks": ranks}
+
+
+def overlap_capture(modules, row):
+    expected = row["expected"]
+    layout = expected["ddp_bucket_layout"]
+    events = [{**bucket, "timing_domain": "metadata_only", "metadata_only": True,
+        "status": "completed"} for bucket in layout]
+    samples = []
+    for ordinal in range(15):
+        measured = ordinal >= 5
+        timed = row["mode"] in ("on", "on_nvtx")
+        samples.append({"ordinal": ordinal, "measured": measured,
+            "forward_count": 4, "backward_count": 4, "optimizer_count": 1,
+            "commands": [{"name": name, "duration_ms": 1.0}
+                for name, count in expected["coarse_per_measured_step"].items()
+                for unused in range(count)] if measured else [],
+            "gradient_bucket_events": events if measured and timed else []})
+    reductions = [{"ordinal": ordinal, "collectives": [
+        {"local_input_exact": True, "output_exact": True,
+         "ddp_bucket_metadata": bucket} for bucket in layout]}
+        for ordinal in range(15)]
+    counts = {**expected["coarse_per_measured_step"], **expected["pp_per_measured_step"]}
+    if row["mode"] in ("on", "on_nvtx"):
+        counts["ddp_grad_comm"] = expected["ddp_grad_comm_per_measured_step"]
+    traces = [f"rank:{row['rank']}:{name}(duration=0.0)"
+        for name, count in counts.items() for unused in range(count * 10)]
+    verdict = {"case": "dense_overlap", "rank": row["rank"], "passed": True,
+        "execution_completed": True, "timing_mode": row["mode"], "warmup_steps": 5,
+        "recorded_steps": 15, "pipeline_receives": 60, "reductions": reductions,
+        "samples": samples}
+    return verdict, traces
+
+
+def test_overlap_matrix_uses_published_layout_and_formal_protocol(modules, monkeypatch, tmp_path):
+    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
+    source = tmp_path / "source.py"
+    source.write_text("source-bound")
+    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [source])
+    monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
+    case = modules.cases.get_case("dense_overlap")
+    evidence = case.evidence(tmp_path)
+    business = overlap_business(case)
+    evidence["native_business"].write_text(json.dumps(business))
+    monkeypatch.setattr(modules.timing, "prerequisites", lambda paths, case: {
+        "native_operands_released": True, "bucket_layouts": {
+            str(rank): case.bucket_layout(rank, business) for rank in range(case.world)}})
+
+    matrix = modules.timing.prepare_matrix(case.name)
+    modules.timing.validate_matrix(matrix)
+    assert matrix["marker"] == "20261121b3formal"
+    assert matrix["protocol"]["warmup_steps"] == 5
+    assert matrix["protocol"]["measured_steps"] == 10
+    assert matrix["protocol"]["repetitions"] == 3
+    assert matrix["protocol"]["modes"] == list(modules.timing.MODES)
+    assert len(matrix["commands"]) == 48
+    assert matrix["verification"]["planned_strict_state_replays"] == 4
+    assert matrix["verification"]["planned_strict_state_rank_steps"] == 60
+    assert matrix["verification"]["planned_ddp_grad_comm_records"] == 240
+    for rank in range(4):
+        rows = [row for row in matrix["commands"] if row["rank"] == rank]
+        assert [(row["repetition"], row["mode"]) for row in rows] == [
+            (repetition, mode) for repetition in range(3) for mode in modules.timing.MODES]
+        assert all(row["command"][row["command"].index("--case") + 1] == case.name for row in rows)
+        assert all(row["expected"]["ddp_grad_comm_per_measured_step"] ==
+            (1 if row["mode"] in ("on", "on_nvtx") else 0) for row in rows)
+        assert all(row["expected"]["ddp_grad_comm_records"] ==
+            (10 if row["mode"] in ("on", "on_nvtx") else 0) for row in rows)
+
+
+@pytest.mark.parametrize("mode", ("off", "on", "nvtx", "on_nvtx"))
+def test_overlap_fake_capture_counts_native_bucket_events_and_rejects_mismatch(modules, mode):
+    case = modules.cases.get_case("dense_overlap")
+    business = overlap_business(case)
+    row = next(row for row in modules.timing.rank_commands("/matrix", 0, case, business)
+               if row["mode"] == mode)
+    verdict, traces = overlap_capture(modules, row)
+    result = modules.timing.validate_capture(verdict, row, traces)
+    assert result["strict_reductions"] == 15
+    assert result["trace_name_counts"].get("ddp_grad_comm", 0) == row["expected"]["ddp_grad_comm_records"]
+
+    broken = copy.deepcopy(verdict)
+    if mode in ("on", "on_nvtx"):
+        broken["samples"][5]["gradient_bucket_events"].clear()
+    else:
+        broken["reductions"][0]["collectives"][0]["ddp_bucket_metadata"]["bucket_id"] = 1
+    with pytest.raises(ValueError):
+        modules.timing.validate_capture(broken, row, traces)
+
+
+@pytest.mark.parametrize("policy", ("overlap", "dense"))
+def test_state_comparison_excludes_reduced_pre_dp_observation_only_for_overlap(modules, policy):
+    fields = ("iteration", "forward_count", "backward_count", "finalization_count",
+        "optimizer_count", "batches", "pipeline", "rng_before_step", "pre_dp_grads",
+        "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
+        "model_weights_after_optimizer", "scheduler_before_step", "collective_count", "rng_after_step")
+    initial = {"parameter_shapes": [], "optimizer_initial_state": {}, "scheduler_initial_state": {},
+        "gradient_scaling_factors": [], "shared_weights": [], "initial_rng_state": {}}
+    reference_step = {name: [] for name in fields}
+    candidate_step = copy.deepcopy(reference_step)
+    candidate_step["pre_dp_grads"] = ["reduced"]
+    reference = dict(initial, execution_completed=True, steps=[reference_step])
+    candidate = dict(initial, execution_completed=True, steps=[candidate_step])
+    case = "dense_overlap" if policy == "overlap" else "dense"
+    result = modules.fake.compare_work(reference, candidate, case)
+    assert result["exact"] is (policy == "overlap")
+    if policy == "overlap":
+        assert result["excluded_state_fields"] == ["pre_dp_grads"]
+        assert result["state_comparison_policy"] == \
+            "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions"
+
+
+@pytest.mark.parametrize("valid", (True, False))
+def test_overlap_worker_requires_exact_strict_state_preflight(modules, tmp_path, monkeypatch, valid):
+    temporary = tmp_path / "tmp"
+    temporary.mkdir()
+    monkeypatch.setenv("TMPDIR", str(temporary))
+    monkeypatch.setattr(modules.worker, "socket_path", lambda path: "short-socket")
+    row = {"command": [modules.timing.PYTHON, "target_dense_fake_work.py",
+        "--output-directory", str(tmp_path / "unused"), "--rank", "0",
+        "--timing-mode", "off", "--warmup-steps", "5"]}
+    matrix = {"case": "dense_overlap", "cloud_directory": str(tmp_path / "cloud")}
+    report = {"commands": []}
+
+    def runner(command, **kwargs):
+        output = Path(command[command.index("--output-directory") + 1])
+        output.mkdir(parents=True)
+        comparison = {"exact": valid,
+            "steps": [{"exact": True} for _ in range(15)],
+            "state_comparison_policy": "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions",
+            "excluded_state_fields": ["pre_dp_grads"]}
+        (output / "business.json").write_text(json.dumps({"case": "dense_overlap",
+            "passed": valid, "execution_completed": True, "comparison": comparison}))
+        audit = output / "audit"
+        audit.mkdir()
+        (audit / "rank0.json").write_text("{}")
+        return SimpleNamespace(returncode=0)
+
+    save_calls = []
+    def save():
+        save_calls.append(True)
+
+    if valid:
+        result = modules.worker.run_strict_state_replay(matrix, 0, [row], report, save, runner)
+        assert result["comparison"]["exact"]
+        assert len(save_calls) == 1 and report["strict_state_replay"]["passed"]
+    else:
+        with pytest.raises(ValueError, match="did not exactly match native per-step state"):
+            modules.worker.run_strict_state_replay(matrix, 0, [row], report, save, runner)
 
 
 def receipt(directory, filename, name, gpu, terminal=None):

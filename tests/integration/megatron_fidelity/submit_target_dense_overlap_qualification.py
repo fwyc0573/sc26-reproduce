@@ -1,0 +1,199 @@
+"""Prepare, dry-run or submit CPU qualification of native Dense overlap operands."""
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import shlex
+import socket
+
+from release_target_dense_timing_matrix import verify_release
+from submit_target_dense_timing_matrix import (
+    account_gpus, container_evidence, inspect_job, require_admission, serialize_job,
+)
+import target_dense_timing_matrix as timing
+from target_timing_cases import IMAGE, get_case, training_arguments, worker_recipe
+
+
+def prepare_plan(case_name="dense_overlap", task=None):
+    case = get_case(case_name)
+    timing.require(case.overlap_grad_reduce, "Operand replay qualification requires a registered overlap case")
+    task = Path(task or timing.TASK).resolve()
+    evidence = case.evidence(task)
+    native_owner = json.loads(evidence["native_submission"].read_text())
+    native = json.loads(evidence["native_business"].read_text())
+    native_verified = json.loads(evidence["native_verified"].read_text())
+    cpu = json.loads(evidence["cpu_qualification"].read_text())
+    timing.require(native_owner["freeze_released"] and native_owner["owner_exit_code"] == 0
+        and native_owner["terminal"]["phase"] == "Succeeded" and native_owner["image"] == IMAGE,
+        "Native overlap operands must be successfully released")
+    timing.require(native["execution_completed"] and native["qualified_native_operands"]
+        and native["source_hashes_unchanged"] and native["case"] == case.name
+        and native["total_rank_steps"] == case.world * 15,
+        "Native overlap capture is incomplete")
+    timing.require(native_verified["passed"]
+        and native_verified["business_sha256"] == timing.sha256(evidence["native_business"]),
+        "Native overlap release verification is stale")
+    timing.require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
+        and cpu["target_source"] == str(timing.TARGET)
+        and all(timing.verify_hashes(cpu["source_sha256"]).values())
+        and cpu["arguments"] == training_arguments(case, native),
+        "Native overlap CPU preparation is incomplete or differs from the frozen command")
+    for rank in range(case.world):
+        case.bucket_layout(rank, native)
+    prior = native_owner
+    cloud = case.qualification_directory()
+    output = evidence["qualification"]
+    receipt = evidence["qualification_submission"]
+    plan_path = task / f"{case.operand_stem}_qualification_plan_{case.operand_marker}.json"
+    command = [timing.PYTHON, "-B", str(Path(__file__).with_name("qualify_target_dense_operands.py")),
+        "--target-source", str(timing.TARGET), "--native-directory", str(case.native_directory()),
+        "--case", case.name, "--chunk-elements", "4194304", "--output", str(cloud / "qualification.json"),
+        "--local-report", str(output)]
+    paths = timing.task_module_sources([
+        Path(__file__), Path(__file__).with_name("run_target_dense_overlap_qualification.py"),
+        Path(__file__).with_name("qualify_target_dense_operands.py"),
+    ])
+    paths.update(Path(__file__).with_name(name) for name in (
+        "dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
+        "audit_old_dense_work.py", "compare_dense_work_audits.py"))
+    paths.update(timing.TARGET.rglob("*.py"))
+    paths.update((case.configuration.resolve(), *[Path(name) for name in native_owner["source_sha256"]],
+                  *[Path(name) for name in cpu["source_sha256"]]))
+    paths.update((evidence["native_submission"], evidence["native_business"], evidence["native_verified"],
+                  evidence["cpu_qualification"]))
+    paths = sorted(path.resolve() for path in paths)
+    timing.verify_readable(paths)
+    recipe = worker_recipe(prior, "/tmp/b3-dense-overlap-qualification", cloud, cpu=16)
+    recipe += "export CUDA_VISIBLE_DEVICES=''\n"
+    plan = {"case": case.name, "marker": case.operand_marker, "image": IMAGE,
+        "gpu": 0, "cpu": 16, "memory_gb": 64, "replicas": 1,
+        "cloud_directory": str(cloud), "native_directory": str(case.native_directory()),
+        "native_submission": str(evidence["native_submission"]),
+        "native_business": str(evidence["native_business"]),
+        "native_business_sha256": timing.sha256(evidence["native_business"]),
+        "native_verified": str(evidence["native_verified"]),
+        "cpu_qualification": str(evidence["cpu_qualification"]),
+        "cpu_qualification_sha256": timing.sha256(evidence["cpu_qualification"]),
+        "qualification_report": str(output), "qualification_submission": str(receipt),
+        "plan_path": str(plan_path), "command": command, "recipe": recipe,
+        "source_sha256": {str(path): timing.sha256(path) for path in paths},
+        "scope": "CPU-only input identity and local-plus-peer reduction reconstruction; no training or timing evidence."}
+    for path in (plan_path, receipt, output):
+        timing.require(not path.exists(), "Dense overlap qualification marker already exists: " + str(path))
+    return plan
+
+
+def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spawn, client, reader=inspect_job):
+    timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+    timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Qualification sources changed")
+    timing.verify_readable(plan["source_sha256"])
+    for path, digest in ((plan["native_business"], plan["native_business_sha256"]),
+                         (plan["cpu_qualification"], plan["cpu_qualification_sha256"])):
+        timing.require(timing.sha256(path) == digest, "Qualification prerequisite changed: " + path)
+    task = Path(plan["qualification_submission"]).parent
+    audit = account_gpus(client, task, requested=0, reader=reader)
+    command = ["/bin/bash", "-c", plan["recipe"] + "exec " + shlex.join([
+        timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_overlap_qualification.py")),
+        "--plan", plan["plan_path"]])]
+    config = resource_type(cpu=plan["cpu"], gpu=0, mem_gb=plan["memory_gb"], replica=1,
+        image=plan["image"], positive_tags=[], extra_requirements=[], custom_resources=[],
+        mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"], envs={},
+        command="{COMMAND}", pull_code=False, preemptible=False,
+        task_specs={"default": {"is_critical": True}})
+    serialized = serialize_job(job_type, config, command)
+    payload = serialized["spec"]["taskSpecs"]["default"]
+    resources = payload["template"]["spec"]["containers"][0]["resources"]
+    timing.require(payload["replicas"] == 1 and all(
+        float(values.get("nvidia.com/gpu", 0)) == 0 for values in resources.values()),
+        "CPU qualification worker unexpectedly requests a GPU")
+    if dry_run:
+        return {"dry_run": True, "job_created": False, "resources": resources, "command": command,
+            "serialized_task": payload, "gpu_admission": audit, "plan": plan}
+    require_admission(audit)
+    receipt_path = Path(plan["qualification_submission"])
+    receipt = dict(plan, created_at=datetime.now(timezone.utc).isoformat(), command=command,
+        matrix=plan["plan_path"], matrix_sha256=timing.sha256(plan["plan_path"]),
+        gpu_admission=audit, excluded_nodes=[], workers=1,
+        expected_nfs=f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
+        freeze_released=False)
+    timing.write_json(receipt_path, receipt, exclusive=True)
+    previous_wait = workers_type.wait
+
+    def record(workers):
+        receipt["name"] = workers.rjob.meta.name
+        timing.write_json(receipt_path, receipt)
+        return previous_wait(workers)
+
+    workers_type.wait = record
+    previous_cwd, previous_exp = Path.cwd(), os.environ.get("EXP_ID")
+    owner_exit_code = 0
+    try:
+        os.chdir("/data/ycfeng")
+        os.environ["EXP_ID"] = "target-dense-overlap-qualification"
+        spawn(config, command=shlex.join(command), charged_group="codesign", use_image=True,
+              code_mount_point="/data/ycfeng")
+    except BaseException:
+        owner_exit_code = 1
+        raise
+    finally:
+        workers_type.wait = previous_wait
+        os.chdir(previous_cwd)
+        if previous_exp is None:
+            os.environ.pop("EXP_ID", None)
+        else:
+            os.environ["EXP_ID"] = previous_exp
+        receipt["owner_exit_code"] = owner_exit_code
+        receipt["source_hashes_unchanged"] = all(timing.verify_hashes(receipt["source_sha256"]).values())
+        if "name" in receipt:
+            try:
+                job, replicas = reader(client, receipt["name"], replicas=True)
+                phase = job["status"]["phase"]
+                if phase in timing.TERMINAL_PHASES:
+                    receipt["terminal"] = {"phase": phase, "replicas": replicas, **container_evidence(replicas)}
+                if phase in timing.TERMINAL_PHASES:
+                    receipt["source_release_evidence"] = verify_release(client, receipt, owner_exit_code, reader)
+                    if owner_exit_code == 0:
+                        report = json.loads(Path(plan["qualification_report"]).read_text())
+                        timing.require(report["passed"] and report["execution_completed"]
+                            and report["native_business_sha256"] == plan["native_business_sha256"],
+                            "CPU qualification report is incomplete or bound to different operands")
+                receipt["freeze_released"] = phase in timing.TERMINAL_PHASES and receipt["source_hashes_unchanged"]
+            except Exception as error:
+                receipt["release_error"] = {"type": type(error).__name__, "message": str(error)}
+        timing.write_json(receipt_path, receipt)
+    timing.require(owner_exit_code == 0 and receipt.get("freeze_released"),
+                   "Qualification worker/release failed; inspect receipt")
+    return {"job_created": True, "receipt": str(receipt_path), "name": receipt["name"], "freeze_released": True}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", default="dense_overlap")
+    parser.add_argument("--plan", type=Path)
+    parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    options = parser.parse_args()
+    if options.prepare:
+        plan = prepare_plan(options.case)
+        timing.write_json(Path(plan["plan_path"]), plan, exclusive=True)
+        print(json.dumps({"plan": plan["plan_path"], "gpu": 0, "cpu": plan["cpu"],
+                          "output": plan["qualification_report"]}, indent=2))
+        return 0
+    plan_path = (options.plan or Path(get_case(options.case).evidence()["qualification_submission"].parent
+        / f"{get_case(options.case).operand_stem}_qualification_plan_{get_case(options.case).operand_marker}.json")).resolve()
+    plan = json.loads(plan_path.read_text())
+    timing.require(plan["plan_path"] == str(plan_path), "Qualification plan path changed")
+    from brainpp.rjob.struct import Task
+    from steptron.exp.base_exp import ResourceConfig
+    from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
+    from steptron.utils.stepmind_control import RJobWorkers
+    result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers,
+                     spawn_tasks, get_rjob_client())
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

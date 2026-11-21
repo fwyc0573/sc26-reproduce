@@ -18,6 +18,7 @@ def run_capture(argv):
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--deterministic-backward", action="store_true")
+    parser.add_argument("--record-overlap-events", action="store_true")
     options, remaining = parser.parse_known_args(argv)
     if "--audit-work" in remaining:
         parser.error("Native timing wrapper cannot enable work audit")
@@ -52,6 +53,7 @@ def run_capture(argv):
         str(Path(capture_target_native.__file__)),
         "--target-source", str(options.target_source),
         "--output-directory", str(options.output_directory),
+        *( ["--record-overlap-events"] if options.record_overlap_events else [] ),
         *remaining,
     ]
     with ExitStack() as patches:
