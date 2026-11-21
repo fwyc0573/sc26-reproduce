@@ -39,7 +39,23 @@ def main():
                     group = object()
                     calls, waits, contexts, ready_waits = [], [], [], []
                     clock = {'seconds': 1000.0}
-                    handle = SimpleNamespace(wait=lambda: waits.append('wait'))
+                    class Future:
+                        def __init__(self):
+                            self.callback = None
+
+                        def then(self, callback):
+                            self.callback = callback
+                            return self
+
+                        def complete(self):
+                            assert self.callback is not None
+                            self.callback(self)
+
+                        def wait(self):
+                            return None
+
+                    works = []
+                    handle = SimpleNamespace(works=works, wait=lambda: waits.append('wait'))
                     @contextmanager
                     def coalescing(candidate, async_ops):
                         assert candidate is group and async_ops == overlap
@@ -54,9 +70,13 @@ def main():
                             with cmd.CMD.replay_io_range(meter.cmd_args):
                                 clock['seconds'] += 1.0
                             clock['seconds'] += 0.001
+                        future = Future()
+                        work = SimpleNamespace(get_future=lambda: future, wait=future.wait)
+                        works.append(work)
                         calls.append({'tensor': tensor, 'op': op, 'group': group,
-                                      'async_op': async_op, 'values': tensor.clone()})
-                        return None
+                                      'async_op': async_op, 'values': tensor.clone(),
+                                      'future': future})
+                        return work if async_op else None
 
                     event = object()
                     buckets = []
@@ -81,18 +101,22 @@ def main():
                         stack.enter_context(patch.object(torch.distributed, 'get_process_group_ranks',
                             lambda candidate: members if candidate is group else []))
                         stack.enter_context(patch.object(torch.distributed, 'get_rank', lambda: 0))
-                        if metadata_only:
-                            stack.enter_context(patch.object(cmd.time, 'perf_counter', lambda: clock['seconds']))
+                        stack.enter_context(patch.object(cmd.time, 'perf_counter', lambda: clock['seconds']))
                         stack.enter_context(patch.object(torch.distributed, 'all_reduce', transport))
                         stack.enter_context(patch.object(buffers, '_coalescing_manager', coalescing))
                         stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, 'start_grad_sync',
                             meter.gradient_buckets(buffers._ParamAndGradBucketGroup.start_grad_sync)))
+                        stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, 'finish_grad_sync',
+                            meter.finish_gradient_buckets(buffers._ParamAndGradBucketGroup.finish_grad_sync)))
                         with meter.operation('dp_allreduce', 'finalize'):
                             clock['seconds'] += 0.001
                             if overlap:
                                 bucket_group.start_grad_sync()
                                 assert bucket_group.grad_reduce_handle is handle
                                 bucket_group.start_grad_sync()
+                                calls[1]['future'].complete()
+                                clock['seconds'] += 0.01
+                                calls[0]['future'].complete()
                             bucket_group.finish_grad_sync()
                             if overlap:
                                 bucket_group.finish_grad_sync()
@@ -109,6 +133,27 @@ def main():
                     command = meter.current['commands'][0]
                     subops = command['sub_operations']
                     assert len(subops) == (0 if overlap else 2)
+                    overlap_events = meter.current.get('gradient_bucket_events', [])
+                    event_lines = []
+                    assert len(overlap_events) == (2 if overlap else 0)
+                    if overlap:
+                        event_lines = [line for lines in meter.traces.values() for line in lines
+                                       if ':ddp_grad_comm(' in line]
+                        assert len(event_lines) == 2
+                        for record, line in zip(overlap_events, event_lines, strict=True):
+                            assert record['status'] == 'completed'
+                            assert record['completion_source'] == 'work_future_callback'
+                            assert record['launch_timestamp_ms'] <= record['launch_return_timestamp_ms']
+                            assert record['launch_timestamp_ms'] <= record['completion_observed_timestamp_ms']
+                            assert record['completion_observed_timestamp_ms'] <= record['wait_end_timestamp_ms']
+                            assert record['wait_start_timestamp_ms'] <= record['wait_end_timestamp_ms']
+                            assert record['trigger_cmd_uid'] and record['wait_cmd_uid']
+                            assert f"bucket_id={record['bucket_id']}" in line
+                            assert f"bucket_numel={record['bucket_numel']}" in line
+                            assert 'group_kind=dp' in line and 'comm_func=allreduce' in line
+                        completion_by_bucket = {record['bucket_id']: record['completion_observed_timestamp_ms']
+                                                for record in overlap_events}
+                        assert completion_by_bucket[1] < completion_by_bucket[0]
                     predicted_bytes = []
                     if not overlap:
                         for row, bucket in zip(subops, buckets, strict=True):
@@ -147,11 +192,13 @@ def main():
                         'average_in_collective': average, 'group_ranks': members,
                         'native_calls': 2, 'coalescing_waits': 1,
                         'native_scaling_and_ready_wait_preserved': True,
-                        'captured_bucket_records': len(subops), 'prediction_bytes': predicted_bytes,
+                        'captured_bucket_records': len(subops),
+                        'captured_overlap_events': len(overlap_events), 'prediction_bytes': predicted_bytes,
+                        'overlap_events': overlap_events, 'overlap_trace_lines': event_lines,
                         'trace': command['trace']})
     result = {'execution_completed': True, 'passed': True, 'python': sys.version,
         'torch': torch.__version__, 'cases': cases,
-        'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap native calls, scaling and wait behavior are preserved; overlap metadata and timing are not qualified. Other finalization collectives, distributed reduction numerics, GPU timing and complete simulator accuracy remain unqualified.'}
+        'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
     with options.output.open('x') as stream:
         json.dump(result, stream, indent=2)
     print('TARGET_GRADIENT_BUCKETS_PASS', len(cases), flush=True)

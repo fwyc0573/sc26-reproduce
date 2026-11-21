@@ -1,0 +1,281 @@
+{
+  "execution_completed": true,
+  "passed": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "cases": [
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": false,
+      "average_in_collective": false,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=58.47,description=None,group_kind=None,cmd_uid=cmd-37b69a327b2b,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183234.14,sub_operations=['trace_src_func=all_reduce,duration=12.07,timestamp=5659183221.62,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.03,timestamp=5659183233.99,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": false,
+      "average_in_collective": false,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.42,description=None,group_kind=None,cmd_uid=cmd-a3d5f71d2c03,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183268.14,sub_operations=['trace_src_func=all_reduce,duration=0.02,timestamp=5659183267.86,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=5659183268.04,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": false,
+      "average_in_collective": true,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.31,description=None,group_kind=None,cmd_uid=cmd-96e3e1951f46,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183269.3,sub_operations=['trace_src_func=all_reduce,duration=0.01,timestamp=5659183269.08,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=5659183269.21,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": false,
+      "average_in_collective": true,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.54,description=None,group_kind=None,cmd_uid=cmd-82ce680073d9,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183270.63,sub_operations=['trace_src_func=all_reduce,duration=0.02,timestamp=5659183270.42,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.01,timestamp=5659183270.54,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": true,
+      "average_in_collective": false,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.45,description=None,group_kind=None,cmd_uid=cmd-72283f13e41c,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183271.86,sub_operations=[])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": true,
+      "average_in_collective": false,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.47,description=None,group_kind=None,cmd_uid=cmd-9e6b1ef52414,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183272.78,sub_operations=[])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": true,
+      "average_in_collective": true,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.45,description=None,group_kind=None,cmd_uid=cmd-3deb522fdd5e,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183273.7,sub_operations=[])"
+    },
+    {
+      "metadata_only": false,
+      "overlap_grad_reduce": true,
+      "average_in_collective": true,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=0.37,description=None,group_kind=None,cmd_uid=cmd-01ff3f8cbf12,op_semantics=None,finalize_base_duration_ms=None,input__shape=None,input__dtype=None,timestamp=5659183274.47,sub_operations=[])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": false,
+      "average_in_collective": false,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-d690dd1247d0,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": false,
+      "average_in_collective": false,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-726838bf1ef2,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.SUM,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": false,
+      "average_in_collective": true,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-f7f706d4f32e,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": false,
+      "average_in_collective": true,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 2,
+      "captured_overlap_events": 0,
+      "prediction_bytes": [
+        24,
+        40
+      ],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-3e827c2061f6,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=['trace_src_func=all_reduce,duration=0.0,timestamp=1002001.0,input__shape=[6],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=5,async_op=False,group=dp,comm_func=allreduce', 'trace_src_func=all_reduce,duration=0.0,timestamp=1002002.0,input__shape=[10],input__dtype=torch.float32,group_ranks=[0, 2],reduce_op=RedOpType.AVG,bucket_id=1,bucket_offset=6,bucket_numel_unpadded=9,async_op=False,group=dp,comm_func=allreduce'])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": true,
+      "average_in_collective": false,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-fe6ada78b18a,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": true,
+      "average_in_collective": false,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-492221f9fb6e,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": true,
+      "average_in_collective": true,
+      "group_ranks": [
+        0
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-76ad58c0522b,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+    },
+    {
+      "metadata_only": true,
+      "overlap_grad_reduce": true,
+      "average_in_collective": true,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "native_calls": 2,
+      "coalescing_waits": 1,
+      "native_scaling_and_ready_wait_preserved": true,
+      "captured_bucket_records": 0,
+      "captured_overlap_events": 2,
+      "prediction_bytes": [],
+      "trace": "rank:0:dp_allreduce(stage_id=0,batch_id=0,mg_state=finalize,duration=4.0,description=None,group_kind=None,cmd_uid=cmd-8f7f3c42de56,op_semantics=None,finalize_base_duration_ms=4.0,input__shape=None,input__dtype=None,timestamp=1002004.0,sub_operations=[])"
+    }
+  ],
+  "scope": "Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy."
+}

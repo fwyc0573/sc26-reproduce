@@ -1,7 +1,7 @@
 """Run the pinned native GPT entry with the existing coarse trace representation."""
 
 import argparse
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 import hashlib
 import importlib.util
 import io
@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 def load_module(name, path):
@@ -26,10 +28,13 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"), required=True)
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--device-capability", type=int, nargs=2)
     parser.add_argument("--audit-work", action="store_true")
     options, training_args = parser.parse_known_args()
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
         parser.error("Work audit requires timing-mode off and actual native execution")
+    if options.device_capability and not options.prepare_only:
+        parser.error("Device capability fixtures are restricted to prepare-only qualification")
     target = options.target_source.resolve()
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(target))
@@ -42,13 +47,25 @@ def main():
     from megatron.training.argument_utils import gpt_config_from_args, pretrain_cfg_container_from_args, resolve_tokenizer_vocab_size
     if not Path(entry.__file__).resolve().is_relative_to(target):
         raise ValueError("Training entry must come from the supplied pinned target source")
-    args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
-    model_cfg = gpt_config_from_args(args, vocab_size_from_tokenizer=True)
-    full_cfg = pretrain_cfg_container_from_args(args, model_cfg)
-    set_run_config(full_cfg)
-    initialize_runtime_services(args, training=True)
-    resolve_tokenizer_vocab_size(full_cfg, args.padded_vocab_size)
-    full_cfg.validate()
+    with ExitStack() as stack:
+        if options.device_capability:
+            if torch.cuda.device_count() != 0:
+                raise ValueError("Device capability fixtures require a CPU-only host")
+            major, minor = options.device_capability
+
+            def device_properties(device=None):
+                return SimpleNamespace(major=major, minor=minor)
+
+            stack.enter_context(patch.object(torch.cuda, "get_device_properties", device_properties))
+            stack.enter_context(patch.object(
+                torch.cuda, "get_device_capability", lambda device=None: (major, minor)))
+        args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
+        model_cfg = gpt_config_from_args(args, vocab_size_from_tokenizer=True)
+        full_cfg = pretrain_cfg_container_from_args(args, model_cfg)
+        set_run_config(full_cfg)
+        initialize_runtime_services(args, training=True)
+        resolve_tokenizer_vocab_size(full_cfg, args.padded_vocab_size)
+        full_cfg.validate()
     options.output_directory.mkdir(parents=True, exist_ok=True)
     report = {"scope": "Native coarse training capture; communication attribution and fake/real accuracy remain unqualified.",
         "python": sys.version, "torch": torch.__version__, "target_source": str(target),

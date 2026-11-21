@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | Preserved the original worktree decision and recorded the active continuation checkout, branch, and HEAD after resumption. |
 | 2026-11-20 | Recorded explicit user authorization (`授权，继续`) to archive the stopped `tensor_parallel` rank 3 receipt (`exp-1120-130053-475214`) via `mv` to `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`, resubmit rank 3 under `20261120qwenformal3`, and proceed through Stage B.2 Q6 -> B.3 -> B.4. |
 | 2026-11-20 | Recorded explicit selection of Option A1 for Stage-B Qwen3 MoE Q6: preserve strict `5%`/`10%` tolerances, `5/10/3` untrimmed protocol, and default `TEGroupedMLP` path; complete the remaining `14` `20261120qwenformal3` rank jobs and report `active_ms` verdicts alongside `gpu_activity_ms` / `4`-stream overlap attribution before proceeding. |
 | 2026-11-19 | Recorded explicit authorization to execute StepMind Python RJobBackend operations directly from the Antigravity HOST session while keeping cloud volume access inside RJob workers. |
@@ -156,7 +157,8 @@ The user sent this after the concrete B-stage topology/measurement/runtime-prere
 ## Explicit Decisions and Current Authority
 
 - This is a new task. Preserve the current implementation as the investigation baseline.
-- Work in `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade` on branch `trace-fidelity-megatron-upgrade`; commit verified steps promptly.
+- Original worktree decision: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade` on branch `trace-fidelity-megatron-upgrade`; commit verified steps promptly.
+- Current continuation checkout (verified 2026-11-21): `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions`, branch `trace-fidelity-target-reductions`, HEAD `9eacf22e037f506b983fbef24e80f2757151f74d`. Continue from this checkout; do not infer that the original path is the active worktree.
 - Compare measured behavior, perform RCA, and fix demonstrated causes rather than assuming the instrumentation is incorrect.
 - Q1 accepted: use matched real distributed training as the final actual-compute reference, with the three paired comparisons above. Treat compute and end-to-end step time as separate acceptance dimensions.
 - Q2 accepted: migrate to `core_v0.20.0` at `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, validate it, and derive reusable skills from observed migration experience. Keep the target fixed during this task.

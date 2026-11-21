@@ -8,6 +8,7 @@ import math
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
+import uuid
 
 import torch
 from megatron.core import parallel_state
@@ -52,6 +53,8 @@ class CoarseCapture:
              "send_forward", "recv_forward", "send_backward", "recv_backward"), -1)
         self.current = None
         self.state = None
+        self._overlap_bucket_buffer_ids = {}
+        self._overlap_bucket_pending = {}
         self.cmd_args = SimpleNamespace(
             do_trace=timing_mode in ("on", "on_nvtx"), is_scaling_mode=False,
             trace_kernel_ground_truth=timing_mode in ("nvtx", "on_nvtx"),
@@ -187,8 +190,10 @@ class CoarseCapture:
         def synchronize(bucket_group, *args, **kwargs):
             current = self.cmd_type.get_current_cmd()
             config = bucket_group.ddp_config
+            if config.overlap_grad_reduce:
+                return self._overlap_gradient_buckets(bucket_group, function, args, kwargs, current)
             if (current is None or current.name_cmd != "dp_allreduce"
-                    or config.overlap_grad_reduce or config.use_distributed_optimizer):
+                    or config.use_distributed_optimizer):
                 return function(bucket_group, *args, **kwargs)
             transport = torch.distributed.all_reduce
 
@@ -209,6 +214,151 @@ class CoarseCapture:
             with patch.object(torch.distributed, "all_reduce", communicate):
                 return function(bucket_group, *args, **kwargs)
         return synchronize
+
+    def _overlap_gradient_buckets(self, bucket_group, function, args, kwargs, current):
+        if (current is None or self.current is None or not current._is_timing_enabled()
+                or bucket_group.ddp_config.use_distributed_optimizer):
+            return function(bucket_group, *args, **kwargs)
+
+        group = bucket_group.data_parallel_group
+        group_ranks = list(torch.distributed.get_process_group_ranks(group))
+        buffer_id = self._overlap_bucket_buffer_ids.setdefault(
+            id(bucket_group), len(self._overlap_bucket_buffer_ids))
+        trigger_timestamp = round(time.perf_counter() * 1000, 2)
+        records = []
+        by_tensor = {}
+        for bucket in bucket_group.buckets:
+            record = {
+                "comm_uid": f"ddpcomm-{uuid.uuid4().hex[:12]}",
+                "iter": getattr(current, "current_iter", None),
+                "stage_id": getattr(current, "stage_id", None),
+                "mg_state": getattr(current, "mg_state", None),
+                "group_kind": "dp",
+                "comm_func": "allreduce",
+                "buffer_id": buffer_id,
+                "bucket_id": bucket.bucket_id,
+                "bucket_offset": bucket.offset,
+                "bucket_numel": int(bucket.grad_data.numel()),
+                "bucket_numel_unpadded": bucket.numel_unpadded,
+                "param_count": len(bucket.params_list),
+                "trigger_cmd_uid": getattr(current, "cmd_uid", None),
+                "trigger_op": getattr(current, "name_cmd", None),
+                "trigger_batch_id": getattr(current, "batch_id", None),
+                "trigger_timestamp_ms": trigger_timestamp,
+                "launch_timestamp_ms": None,
+                "launch_return_timestamp_ms": None,
+                "launch_source": "target_start_grad_sync",
+                "timing_domain": "metadata_only" if self.cmd_args.is_scaling_mode else "actual",
+                "metadata_only": bool(self.cmd_args.is_scaling_mode),
+                "status": "pending",
+                "completion_observed_timestamp_ms": None,
+                "completion_source": None,
+                "wait_cmd_uid": None,
+                "wait_start_timestamp_ms": None,
+                "wait_end_timestamp_ms": None,
+                "logical_stream_role": "dp_comm",
+                "grad_dtype": str(bucket.grad_data.dtype),
+                "data_parallel_world_size": len(group_ranks),
+                "_trace_dict": current.stage_operations_trace_dict,
+                "_rank_id": current.rank_id,
+                "_event_emitted": False,
+            }
+            records.append(record)
+            by_tensor[id(bucket.grad_data)] = record
+
+        transport = torch.distributed.all_reduce
+        signature = inspect.signature(transport)
+        nvtx_enabled = self.cmd_args.trace_kernel_ground_truth and torch.cuda.is_available()
+
+        def mark_complete(future, record):
+            record["completion_observed_timestamp_ms"] = round(time.perf_counter() * 1000, 2)
+            record["completion_source"] = "work_future_callback"
+            record["status"] = "completed"
+            return future
+
+        @wraps(transport)
+        def observe_all_reduce(*collective_args, **collective_kwargs):
+            bound = signature.bind(*collective_args, **collective_kwargs)
+            record = by_tensor.get(id(bound.arguments["tensor"]))
+            if record is None:
+                return transport(*collective_args, **collective_kwargs)
+            record["launch_timestamp_ms"] = round(time.perf_counter() * 1000, 2)
+            if nvtx_enabled:
+                torch.cuda.nvtx.range_push(
+                    f"ddp_grad_bucket|rank={self.rank}|buffer={buffer_id}|bucket={record['bucket_id']}"
+                )
+            try:
+                work = transport(*collective_args, **collective_kwargs)
+                get_future = getattr(work, "get_future", None)
+                future = get_future() if callable(get_future) else None
+                if future is not None and callable(getattr(future, "then", None)):
+                    record["_callback_future"] = future.then(
+                        lambda completed, bucket_record=record: mark_complete(completed, bucket_record)
+                    )
+                return work
+            finally:
+                if nvtx_enabled:
+                    torch.cuda.nvtx.range_pop()
+                record["launch_return_timestamp_ms"] = round(time.perf_counter() * 1000, 2)
+
+        with patch.object(torch.distributed, "all_reduce", observe_all_reduce):
+            result = function(bucket_group, *args, **kwargs)
+
+        records = [record for record in records if record["launch_timestamp_ms"] is not None]
+        if not records:
+            return result
+
+        pending = {"records": records,
+                   "callback_futures": [record.pop("_callback_future") for record in records
+                                        if "_callback_future" in record]}
+        self._overlap_bucket_pending[id(bucket_group)] = pending
+        return result
+
+    def finish_gradient_buckets(self, function):
+        """Record completion and the host wait envelope for asynchronous DP buckets."""
+        @wraps(function)
+        def finish(bucket_group, *args, **kwargs):
+            pending = self._overlap_bucket_pending.pop(id(bucket_group), None)
+            if pending is None:
+                return function(bucket_group, *args, **kwargs)
+
+            current = self.cmd_type.get_current_cmd()
+            records = pending["records"]
+            wait_start = round(time.perf_counter() * 1000, 2)
+            for record in records:
+                record["wait_cmd_uid"] = getattr(current, "cmd_uid", None)
+                record["wait_start_timestamp_ms"] = wait_start
+            failure = None
+            try:
+                result = function(bucket_group, *args, **kwargs)
+                for future in pending["callback_futures"]:
+                    future.wait()
+                return result
+            except BaseException as error:
+                failure = error
+                raise
+            finally:
+                wait_end = round(time.perf_counter() * 1000, 2)
+                for record in records:
+                    record["wait_end_timestamp_ms"] = wait_end
+                    if record["completion_observed_timestamp_ms"] is None:
+                        record["completion_observed_timestamp_ms"] = wait_end
+                        record["completion_source"] = "finish_grad_sync_return"
+                    record["status"] = "failed" if failure else "completed"
+                    completion = record["completion_observed_timestamp_ms"]
+                    record["duration"] = round(max(0.0, completion - record["launch_timestamp_ms"]), 2)
+                    record["timestamp"] = completion
+                    fields = {key: value for key, value in record.items() if not key.startswith("_")}
+                    self.cmd_type.emit_trace_event(
+                        rank_id=record["_rank_id"],
+                        stage_operations_trace_dict=record["_trace_dict"],
+                        event_name="ddp_grad_comm",
+                        fields=fields,
+                    )
+                    record["_event_emitted"] = True
+                    if self.current is not None:
+                        self.current.setdefault("gradient_bucket_events", []).append(fields)
+        return finish
 
     def finalization_allreduce(self, function, group_type):
         """Retain native TP or embedding reductions within their own call scope."""
@@ -331,7 +481,8 @@ class CoarseCapture:
             ordinal = len(self.samples)
             self.current = {"ordinal": ordinal, "iteration": bound.arguments["iteration"],
                 "measured": ordinal >= self.warmup_steps, "forward_count": 0,
-                "backward_count": 0, "optimizer_count": 0, "commands": []}
+                "backward_count": 0, "optimizer_count": 0, "commands": [],
+                "gradient_bucket_events": []}
             self.samples.append(self.current)
             config = bound.arguments["config"]
             optimizer = bound.arguments["optimizer"]
@@ -372,6 +523,8 @@ class CoarseCapture:
                             self.pipeline(P2PCommunicator._communicate)))
                         stack.enter_context(patch.object(_ParamAndGradBucketGroup, "start_grad_sync",
                             self.gradient_buckets(_ParamAndGradBucketGroup.start_grad_sync)))
+                        stack.enter_context(patch.object(_ParamAndGradBucketGroup, "finish_grad_sync",
+                            self.finish_gradient_buckets(_ParamAndGradBucketGroup.finish_grad_sync)))
                         for name, group in (("_allreduce_non_tensor_model_parallel_grads", "tp"),
                                             ("_allreduce_embedding_grad", "ep")):
                             stack.enter_context(patch.object(gradient_finalization, name,
