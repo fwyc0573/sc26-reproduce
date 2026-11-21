@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | Ran both B.4 rank-0 pilots through the restored ds4-exec route. Both completed every microbatch and the optimizer step, then failed the runner gate on a non-finite gradient norm, and recorded zero overlap bucket events. Recorded both root causes and the fix route. |
 | 2026-11-21 | CPU-qualified the GPT-175B recompute profile (`40/40`, worker interpreter); isolated B.4 runs in worktree `trace-fidelity-b4-full-profile`; ds4-exec blocked by model HTTP 403, so B.4 GPU pilots wait for the user to restore it. |
 | 2026-11-21 | Committed the B.3 overlap observer and padded-bucket parser evidence; recorded the B.4 GPT-175B one-H800 out-of-memory root cause and pending memory-route decision; refined B.3 to Dense first, then Qwen `expert_replicas`. |
 | 2026-11-21 | Resumed in `trace-fidelity-target-reductions` at `9eacf22`; corrected the stale worktree reference, marked S5 in the B.3 route checkpoint, and retained D4 CLEAR for the previous read-only window. |
@@ -6746,3 +6747,26 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 - **Isolation:** created worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile` (branch `trace-fidelity-b4-full-profile`) at `a5e101c`. This keeps the 17 source files that the submitter freezes unchanged while Codex edits the main worktree for B.3. A local `prepare()` from that worktree bound both cases to source commit `a5e101c2` with 17 hashes. Its receipts must be merged back before any B.3 GPU admission, because GPU accounting counts receipts per task directory.
 - **Blocked:** ds4-exec label `b4-pilots-1121a` (prompt `/data/ycfeng/tmp/ds4_runs/prompts/b4-pilots-1121a.md`) ended at once. `events.jsonl` records HTTP 403 `model deepseek-v4.1-flash-sys is not available for user i-fengyicheng`. No dry-run, platform query or submission happened. The user will restore model access (decision in `requirements.md`). The same prompt can be relaunched under a new label once the route works.
 - **Running:** Codex request `111c5888-fc73-4a60-8aa7-074127270cb2` (B.3 overlap cases, assignment `codex_assignment_2026-11-21_b3_overlap_cases.md`) is running in the main worktree.
+
+### 2026-11-21 — B.4 pilots ran on H800; runner gate and first-batch observer defects found
+
+- **Status:** completed — both B.4 rank-0 pilots ran to terminal; in-progress — B.3 overlap cases (Codex `111c5888`); pending — B.4 fixes and reruns, Stage A, P7.
+- **Route:** ds4-exec label `b4-pilots-1121b` on `deepseek/deepseek-flash`.
+  - Turn 1 ran the dry-runs and the GPT submission.
+  - Turn 2 waited out the queue, submitted Qwen after GPT finished, and collected terminal evidence.
+  - GPT `exp-1121-151033-275125` waited 34 minutes behind `Queue remaining: H800=0` in `codesign-default`.
+  - The extra `tenant` mount in the receipt is steptron's built-in public mount (`steptron/exp/base_exp.py:4386`). Earlier receipts have it too.
+- **Result:** both jobs ended `Failed`, exit 1, with `Full-profile optimizer gradient norm is not finite`. GPT reported `inf`, Qwen `NaN`.
+  - Model construction, 48/48 (GPT) and 32/32 (Qwen) forward/backward microbatches, stage-0 pipeline messages and the optimizer step all completed.
+  - GPT peak memory was 49.0 GB allocated, so the recompute profile fixes the earlier out-of-memory failure.
+  - Overlap `ddp_grad_comm` events: 0 in both runs.
+  - Full table and evidence: [test_report_2026-11-21_b4_full_profile_pilots.md](test_report_2026-11-21_b4_full_profile_pilots.md).
+  - The receipts and `business.json` copies were merged into this task directory from the B.4 worktree.
+- **Root causes:**
+  1. Fake collectives leave the `torch.empty` receive buffers uninitialized (`p2p_communication.py:320-333`). The finite-gradient-norm gate cannot pass in fake mode.
+  2. On the first batch, Megatron starts bucket communication inside `finish_grad_sync` (`param_and_grad_buffer.py:873-877`). The observer looks up pending records before that call, so it never emits them.
+- **Decision (lead):**
+  - The B.4 runner keeps checking that the optimizer step ran and that a gradient norm was produced. It records gradient-norm finiteness as an observation and no longer fails on it, because fake mode gives no meaningful values. The reason is stated in the runner.
+  - The observer must emit the bucket events that are launched inside `finish_grad_sync` on the first batch, with a CPU regression test for the first batch.
+  - Both changes go to Codex after the B.3 request finishes, because B.3 is editing `core020_capture.py`. B.4 then reruns from the committed main branch.
+

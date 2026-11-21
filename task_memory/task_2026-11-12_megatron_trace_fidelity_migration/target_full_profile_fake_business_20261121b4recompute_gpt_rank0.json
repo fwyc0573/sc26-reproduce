@@ -1,0 +1,52 @@
+{
+  "execution_completed": false,
+  "passed": false,
+  "case": "gpt175b",
+  "rank": 0,
+  "world_size": 1024,
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "configuration_sha256": "907d4e20d3f541ac8319261b9fe4c2028a4200d39748f017a90990dc01f7f4d4",
+  "qualification_sha256": "dcdcbb18ac60ac7c2680b14980c9aa732b9393e546684d31f200d273faf9e332",
+  "worker_returncode": 0,
+  "rank_report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261121/recompute_gpt175b_rank0/rank0.json",
+  "worker_runtime": {
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "python_executable": "/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+    "torch": "2.11.0+cu130",
+    "cuda_runtime": "13.0",
+    "cuda_available": true,
+    "visible_gpu_count": 1,
+    "nvidia_smi": "NVIDIA H800, GPU-15c6971a-1ef2-8b4f-6a75-6bf837df1584, 570.124.06",
+    "nvidia_smi_list": "GPU 0: NVIDIA H800 (UUID: GPU-15c6971a-1ef2-8b4f-6a75-6bf837df1584)",
+    "target_parallel_state": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/parallel_state.py",
+    "gpu": {
+      "name": "NVIDIA H800",
+      "capability": [
+        9,
+        0
+      ]
+    }
+  },
+  "error_type": "ValueError",
+  "error": "Full-profile optimizer gradient norm is not finite",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/megatron/profiler/cmd.py": "24724f6b4930acc3582eb1706377035d33ebdb63b74cefc7bb79ecd0f275e2ba",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/megatron/profiler/core020_capture.py": "6e3cfb2b91b9f981acb60899fcc4d93b99c81d572f0655aa93641c8463364e71",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/megatron/profiler/core020_process_groups.py": "503f3d24ec5e13a41b4e1fc766f144aeee6fa4ca5dd799351af8dc149c65abaa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/full_model_target_configuration_20261121recompute.json": "907d4e20d3f541ac8319261b9fe4c2028a4200d39748f017a90990dc01f7f4d4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_full_profile_cpu_qualification_20261121recompute.json": "dcdcbb18ac60ac7c2680b14980c9aa732b9393e546684d31f200d273faf9e332",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_native_work_submission_20261118r.json": "f11e62386408e0d1d673fceacb59ae51f1ba0fb2431a79868b22842a08416599",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_source.json": "46270ffa7a28baee3166f699b797796fd9d798dbc849a1a731e2f152b49cad1c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/tests/integration/megatron_fidelity/capture_target_native.py": "af6b75d3b43da9a67e3391e87727f5ad4fe0d89b7ae7ff3cf8fd47f51c3ac843",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/tests/integration/megatron_fidelity/run_target_full_profile_fake.py": "cef487e70184e49b492808f8e608d16112a2d61f4864ca5f0cc87d87e3c5b0bd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/tests/integration/megatron_fidelity/submit_target_full_profile_fake.py": "04bbaed33a8ea61761da65e1601720bf3182c300d232af5fd06e5218962dd445",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile/tests/integration/megatron_fidelity/target_timing_cases.py": "ba40a8a59af9c301007b0332b6f8624a56cffe96204e63ae421a13dd27d78a64",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/num_microbatches_calculator.py": "a540540481321f233a23355bd5857854e3bfc86d36e69f611d1c7b66dd8d494f",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/parallel_state.py": "600bb554fa23affb2a08025a406f4379418fd83683ad407963bfca49f86c9b1d",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/argument_utils.py": "977593174e884b7ab344335c32d12f8a233290cccbca779fbfde9a205856f79c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/arguments.py": "6e17772e4c97caf2ad3ede1bbd7c14cbfc5d8f7b5c2e08d4204bdce7172ed486",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/global_vars.py": "360fdd82650b8d0b23fa12812e67e72c5a052860bb60563bae5c965cd87a2e1c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5"
+  },
+  "source_hashes_unchanged": true
+}
