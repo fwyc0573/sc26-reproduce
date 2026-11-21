@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | CPU-qualified the GPT-175B recompute profile (`40/40`, worker interpreter); isolated B.4 runs in worktree `trace-fidelity-b4-full-profile`; ds4-exec blocked by model HTTP 403, so B.4 GPU pilots wait for the user to restore it. |
 | 2026-11-21 | Committed the B.3 overlap observer and padded-bucket parser evidence; recorded the B.4 GPT-175B one-H800 out-of-memory root cause and pending memory-route decision; refined B.3 to Dense first, then Qwen `expert_replicas`. |
 | 2026-11-21 | Resumed in `trace-fidelity-target-reductions` at `9eacf22`; corrected the stale worktree reference, marked S5 in the B.3 route checkpoint, and retained D4 CLEAR for the previous read-only window. |
 | 2026-11-21 | Completed read-only B.3 overlap-on route preparation; reconciled the B.4 GPT pilot as failed with released source freeze; recorded current limits and D1/D4 checkpoint without platform queries or dry-runs. |
@@ -6739,3 +6740,9 @@ Next actions: (1) commit this verified slice; (2) consume existing Dense trace a
 - **Local prepare check:** `submit_target_full_profile_fake.prepare()` for `gpt175b` and `qwen3_a30b` rank 0 accepted the new configuration and qualification and bound 17 source hashes, without writing a receipt or querying the platform.
 - **Worker environment dependency:** committed `target_qwen_tp_native_work_submission_20261118r.json` (288 KB). The submitter hash-binds it as the worker recipe source, so an isolated B.4 worktree needs it.
 - **Next:** run the two B.4 rank-0 pilots (1 H800 each) from an isolated B.4 worktree, so that the B.3 Codex edits cannot change their frozen sources mid-run. Then merge the receipts back.
+
+### 2026-11-21 — B.4 pilots blocked by the ds4-exec model; isolated worktree ready
+
+- **Isolation:** created worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-b4-full-profile` (branch `trace-fidelity-b4-full-profile`) at `a5e101c`. This keeps the 17 source files that the submitter freezes unchanged while Codex edits the main worktree for B.3. A local `prepare()` from that worktree bound both cases to source commit `a5e101c2` with 17 hashes. Its receipts must be merged back before any B.3 GPU admission, because GPU accounting counts receipts per task directory.
+- **Blocked:** ds4-exec label `b4-pilots-1121a` (prompt `/data/ycfeng/tmp/ds4_runs/prompts/b4-pilots-1121a.md`) ended at once. `events.jsonl` records HTTP 403 `model deepseek-v4.1-flash-sys is not available for user i-fengyicheng`. No dry-run, platform query or submission happened. The user will restore model access (decision in `requirements.md`). The same prompt can be relaunched under a new label once the route works.
+- **Running:** Codex request `111c5888-fc73-4a60-8aa7-074127270cb2` (B.3 overlap cases, assignment `codex_assignment_2026-11-21_b3_overlap_cases.md`) is running in the main worktree.

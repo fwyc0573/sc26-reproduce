@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-21 | Recorded that platform operations stay on ds4-exec; the user will restore its model access after the HTTP 403. |
 | 2026-11-21 | Recorded the resume request and the B.4 GPT-175B decision: add full uniform activation recompute (one layer per checkpoint) to the GPT-175B profile only. |
 | 2026-11-21 | Preserved the original worktree decision and recorded the active continuation checkout, branch, and HEAD after resumption. |
 | 2026-11-20 | Recorded explicit user authorization (`授权，继续`) to archive the stopped `tensor_parallel` rank 3 receipt (`exp-1120-130053-475214`) via `mv` to `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`, resubmit rank 3 under `20261120qwenformal3`, and proceed through Stage B.2 Q6 -> B.3 -> B.4. |
@@ -337,3 +338,13 @@ Full recompute (Recommended)
 ```
 
 The user selects full activation recompute for the GPT-175B profile only: add `--recompute-granularity full --recompute-method uniform --recompute-num-layers 1`. Model dimensions, PP8/TP8/DP16 topology, precision, microbatch count and the remaining arguments stay unchanged. The Qwen-full profile is not changed by this decision.
+
+## [Decision] Platform Route While ds4-exec Is Unavailable on November 21, 2026
+
+Question: ds4-exec Pi turns fail with HTTP 403 `model deepseek-v4.1-flash-sys is not available for user i-fengyicheng`. Which route should StepMind dry-runs, submissions, queries and log reads use?
+
+```text
+你来修 ds4 模型
+```
+
+The user will restore the ds4-exec model access, or supply a replacement model. Platform operations stay on ds4-exec; B.4 GPU work waits until the route works again. Independent B.3 implementation continues.
