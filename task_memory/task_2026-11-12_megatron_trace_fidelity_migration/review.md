@@ -118,7 +118,7 @@ if case.overlap_grad_reduce and directory != case.native_directory():
 
 - **`dense_replay` names the Qwen overlap reduction replay.** The readiness key is misleading, but
   it is pre-existing: `target_dense_timing_matrix.py` already consumed `readiness["dense_replay"]`
-  at `d7c1fba:317,342` for the Qwen family and the F4 fix made the producer emit the key the
+  at `d7c1fba:317` for the Qwen family and the F4 fix made the producer emit the key the
   consumer reads. It belongs with the wider question of a module named `target_dense_timing_matrix`
   serving two families, not with this change.
 - **`target_timing_cases.py` is frozen only on the overlap branch** of the qualifier's source set,
@@ -175,6 +175,6 @@ Accepted with the two corrections above applied by the reviewer. Committed on
 `dense_overlap` marker `20261121b3formal2` introduced by `99a4e80` on
 `trace-fidelity-target-reductions`: the byte-identity requirement D1 pinned
 `target_timing_cases.py` to `d7c1fba` here, so this branch holds the pre-bump bytes and must not
-win that file. `tests/unit_tests/profiler/test_target_dense_timing_matrix.py:188` also still
+win that file. `tests/unit_tests/profiler/test_target_dense_timing_matrix.py::test_overlap_matrix_uses_published_layout_and_formal_protocol` also still
 asserts the literal `"20261121b3formal"`; the merge takes this branch's version of the file and
 reapplies the `case.marker` form from `99a4e80`.

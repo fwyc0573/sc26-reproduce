@@ -9,12 +9,12 @@ The `dense_overlap` native timing job `exp-1124-175500-971149` failed with
 - `megatron/profiler/cmd.py:545-558` — `CMD.set_current_cmd` stores the global current CMD only when
   `cmd._is_timing_enabled() or cmd._is_kernel_ground_truth_enabled()`. In `--timing-mode off` it stores
   `None`, so `CMD.get_current_cmd()` returns `None`.
-- `megatron/profiler/core020_capture.py:219-223` — `_overlap_gradient_buckets` returns the unobserved
+- `megatron/profiler/core020_capture.py::CoarseCapture._overlap_gradient_buckets` — `_overlap_gradient_buckets` returns the unobserved
   native call when `current is None`, so no record is ever built in `off` mode.
-- `megatron/profiler/core020_capture.py:541-545` — the `elif self.record_overlap_events:` branch already
+- `megatron/profiler/core020_capture.py::CoarseCapture.installed.step` — the `elif self.record_overlap_events:` branch already
   installs the `start_grad_sync` / `finish_grad_sync` hooks in `off` mode, so the intent is present and
   only the gate defeats it. That branch is currently dead on arrival.
-- `megatron/profiler/core020_capture.py:76-86` — `CoarseCapture.operation()` builds a real CMD through
+- `megatron/profiler/core020_capture.py::CoarseCapture.operation` — `CoarseCapture.operation()` builds a real CMD through
   `self.command(name, state)` in **every** mode (it passes `stage_operations_trace_dict=self.traces`,
   `rank_id=self.rank`, `current_iter`, `stage_id`, `mg_state`). `installed()`'s `backward` wrapper enters
   `self.operation("backward_step")` unconditionally, and `finalize_model_grads_func` is wrapped with
@@ -66,9 +66,9 @@ mechanism:
   artifact still describes this case; the registry's substantive fields are re-derived and compared
   there, which is why its file digest is redundant for substance and blocking for markers.
 - Apply the same mechanism to the non-dense branch, including the existing profiler-scoped gate at
-  `target_dense_timing_matrix.py:320-322` (`capture_hashes and all(verify_hashes(capture_hashes)...)`).
+  `target_dense_timing_matrix.py:353-356` (`capture_hashes and all(verify_hashes(capture_hashes)...)`).
   It is the same defect: the capture fix would otherwise break the already-released Qwen timing slice.
-  The existing TARGET-scoped gate at lines 276-278 and 308-309 is the precedent to follow.
+  The existing TARGET-scoped gate in `target_source_drift` is the precedent to follow.
 - Do not add a per-file exclusion list, a flag to choose strictness, or a way to refresh a recorded
   digest in place. One rule, derived from the path, with the drift reported.
 
@@ -81,7 +81,7 @@ In `megatron/profiler/core020_capture.py`, let `CoarseCapture` keep its own refe
   `self.current = None`) that `operation()` sets and restores with the same save/restore discipline it
   already uses for `self.cmd_type.set_current_cmd(...)`, so nesting stays correct.
 - In `gradient_buckets`'s `synchronize`, pass `current or self.active_command` into
-  `_overlap_gradient_buckets`. **Only** the overlap branch. The non-overlap branch at lines 196-197
+  `_overlap_gradient_buckets`. **Only** the overlap branch. The non-overlap branch at lines 198-205
   must keep using the global current CMD, so that `off`-mode non-overlap capture is bit-for-bit
   unchanged.
 - In `finish_gradient_buckets`'s `finish`, source `current` the same way, so `wait_cmd_uid` is attributed

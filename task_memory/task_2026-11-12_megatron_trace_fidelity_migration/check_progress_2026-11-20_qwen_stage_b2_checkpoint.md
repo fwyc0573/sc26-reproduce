@@ -32,7 +32,7 @@
 | D1 工具打磨 | CLEAR | 未改动任何冻结矩阵/采集/仿真脚手架，仅按检查与验证要求为两份新 Qwen fake 残差策略补充 `test_target_dense_residuals.py` 参数化回归并全部通过（`41 passed`）。 |
 | D2 细节反复重试 | CLEAR | `tp_r3`（`exp-1120-130053-475214`）持续 `>31 min` 无调度后按计划停机核验并直接进入受控改道，未盲目重复排队；`expert_v3` `rep 0 +17.158%` 一次排查即确认主机 CPU 调度波动根因。 |
 | D3 支线问题修补 | CLEAR | 所有分析均直接服务 `test_report_2026-11-20_target_qwen_formal_q6.md`（解释 `active_ms` vs `gpu_activity_ms`、`ov` 重叠及 `rep 0` 步长误差来源），未改造源码或仿真器。 |
-| D4 可并行任务停滞 | CLEAR | `expert_replicas` 8/8 GPU、双 `0`-GPU 分析（`admission_expert_v3`/`formalq6_expert_v3`）、`tensor_parallel` `ranks 0,1,2,4,5,6,7`、双 fake 残差策略（`40/40`）与残差单测均已并发推完；`admission_tp_v3` 硬依赖 `repetition0_rank3_on`，`B.3`/`B.4` 按 `plan.md:279,302,313` 排在基准 overlap-off Q6 结算及源码解冻之后，无真实并行空闲。 |
+| D4 可并行任务停滞 | CLEAR | `expert_replicas` 8/8 GPU、双 `0`-GPU 分析（`admission_expert_v3`/`formalq6_expert_v3`）、`tensor_parallel` `ranks 0,1,2,4,5,6,7`、双 fake 残差策略（`40/40`）与残差单测均已并发推完；`admission_tp_v3` 硬依赖 `repetition0_rank3_on`，`B.3`/`B.4` 按 `plan.md:165-170,356` 排在基准 overlap-off Q6 结算及源码解冻之后，无真实并行空闲。 |
 | D5 超范围镀金 | CLEAR | 严格维持 `5%/10%` Q6 阈值与 `5/10x3` 无裁剪协议；`29` 个仓库侧绑定文件哈希零变动。 |
 | D6 分析空转 | CLEAR | 对 `expert_v3` `rep 0` `+17.158%` 与 `tp` `sum_cmd_duration_median`（`741.45–772.10 ms` vs 原生 `off` `793.20–844.25 ms`）的排查仅作只读数据取证，直接服务正式 Q6 报告。 |
 | D7 路线违背 | CLEAR | 全程使用个人 `i-fengyicheng` `RJobBackend`，仅通过 `rjob_stop.sh` 停机僵死 `tp_r3`；严格遵守 `mv` 需用户明确批准的全局规则，目前 `0` 活跃任务 GPU、`0` 后台进程。 |

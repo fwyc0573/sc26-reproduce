@@ -19,23 +19,23 @@
 - Baseline commit: `f43a0510bf2468c615f53e0848041f63c1f74748`.
 - Work branch: `trace-fidelity-megatron-upgrade`.
 - Worktree: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-megatron-upgrade`.
-- `megatron/core/package_info.py:4` declares `0.7.0rc0`. This establishes the local version string, not exact upstream ancestry.
+- `megatron/core/package_info.py:4-7` declares `0.7.0rc0`. This establishes the local version string, not exact upstream ancestry.
 - No repository/ancestor `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, or glossary was found in the scoped discovery. The user-supplied instructions govern the task.
 
 ## Observed Timing and Execution Behavior
 
 | Observation | Source | Implication to test, not a measured conclusion |
 | --- | --- | --- |
-| Top-level CMD records CUDA start/stop events, synchronizes at exit, and rounds milliseconds to two decimals. | `megatron/profiler/cmd.py:317`, `:339`, `:369` | Check stream scope, launch gaps, synchronization perturbation, and rounding loss for small operations. |
-| Default sub-operation timing uses `perf_counter`, runs the function, then calls `torch.cuda.synchronize`; event timing is an existing alternative. | `megatron/profiler/cmd.py:540`, `:589`; `megatron/training/arguments.py:1877` | Mixed parent/sub-operation timing semantics may affect attribution. The actual error and its direction require measurements. |
-| Fake-mode communication sub-operations normally retain metadata and record duration `0.0`; explicitly requested metadata timing takes another existing path. | `megatron/profiler/cmd.py:499`, `:575` | A zero communication duration does not establish that all enclosing elapsed time is pure GPU compute. |
-| The scaling path sets fake-rank metadata, executes one physical rank, uses replay activations/gradients, and has its own profiling loop. | `megatron/training/training.py:438`, `:559` | Workload equivalence must be checked as well as timer overhead, especially pipeline inputs and MoE routing. |
+| Top-level CMD records CUDA start/stop events, synchronizes at exit, and rounds milliseconds to two decimals. | `megatron/profiler/cmd.py::CMD.__enter__`, `CMD.__exit__` | Check stream scope, launch gaps, synchronization perturbation, and rounding loss for small operations. |
+| Default sub-operation timing uses `perf_counter`, runs the function, then calls `torch.cuda.synchronize`; event timing is an existing alternative. | `megatron/profiler/cmd.py::CMD.get_trace_decorator`; `megatron/training/arguments.py:1877` | Mixed parent/sub-operation timing semantics may affect attribution. The actual error and its direction require measurements. |
+| Fake-mode communication sub-operations normally retain metadata and record duration `0.0`; explicitly requested metadata timing takes another existing path. | `megatron/profiler/cmd.py::CMD._is_scaling_metadata_only_comm`, `CMD.get_trace_decorator` | A zero communication duration does not establish that all enclosing elapsed time is pure GPU compute. |
+| The scaling path sets fake-rank metadata, executes one physical rank, uses replay activations/gradients, and has its own profiling loop. | `megatron/training/training.py:410`, `:522` | Workload equivalence must be checked as well as timer overhead, especially pipeline inputs and MoE routing. |
 | Fake all-reduce returns the input without executing the distributed collective. | `megatron/profiler/comm_utils/interception_comm.py:22` | The logical communication topology differs from physical execution by design. |
-| Existing kernel-ground-truth NVTX labels include command identifiers and optional compute/communication phases; boundary synchronization defaults to none. | `megatron/profiler/cmd.py:157`, `:219`; `megatron/training/arguments.py:1900` | Reuse the existing labels where appropriate. Labels alone are not an independent timer oracle. |
+| Existing kernel-ground-truth NVTX labels include command identifiers and optional compute/communication phases; boundary synchronization defaults to none. | `megatron/profiler/cmd.py::CMD._is_kernel_ground_truth_enabled`, `CMD._build_kernel_ground_truth_nvtx_label`; `megatron/training/arguments.py:1922-1925` | Reuse the existing labels where appropriate. Labels alone are not an independent timer oracle. |
 
 ## Existing Measurements and Their Limits
 
-`SC26-AE/evidence/INDEX.md:165` explicitly states that its reported values are functional workflow evidence, not accuracy/fidelity results.
+`SC26-AE/evidence/INDEX.md:183-185` explicitly states that its reported values are functional workflow evidence, not accuracy/fidelity results.
 
 | Existing report | Rank-0 simulated step (ms) | Forward sum (ms) | Backward sum (ms) | Optimizer sum (ms) |
 | --- | ---: | ---: | ---: | ---: |
@@ -75,7 +75,7 @@ The follow-up tag API query resolved `core_v0.20.0` directly to a commit object 
 
 ## Runtime and Image Facts
 
-`SC26-AE/setup-gpu.sh:16` fixes Python 3.9.18 / PyTorch 2.1.2 / CUDA 12.1 for the existing Megatron runtime, plus separate Echo dependencies. This is a repository contract. Subsequent image-config inspection below verifies matching build declarations, but runtime execution and compatibility with the migration target remain unverified.
+`SC26-AE/setup-gpu.sh:22-28` fixes Python 3.9.18 / PyTorch 2.1.2 / CUDA 12.1 for the existing Megatron runtime, plus separate Echo dependencies. This is a repository contract. Subsequent image-config inspection below verifies matching build declarations, but runtime execution and compatibility with the migration target remain unverified.
 
 The user initially supplied the registry/repository without a tag. Later scoped manifest inspection below resolves the existing tag and digest. No GPU platform operation or Docker pull/build/push has occurred.
 
@@ -121,7 +121,7 @@ This decision selects the model families that must pass acceptance. Model sizes,
 
 | Existing family or workflow | Inspected anchor | Observed scope and limit |
 | --- | --- | --- |
-| Dense GPT distributed reference | `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:19` | Existing four-GPU configuration, PP=2 / TP=1 / DP=2, 32 layers, hidden size 4096, sequence length 256, FP16; paired fake/real paths. Source existence does not prove current runtime success. |
+| Dense GPT distributed reference | `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:18-33` | Existing four-GPU configuration, PP=2 / TP=1 / DP=2, 32 layers, hidden size 4096, sequence length 256, FP16; paired fake/real paths. Source existence does not prove current runtime success. |
 | GPT-175B functional AE | `SC26-AE/lib/task1_trace.sh:96`; `SC26-AE/evidence/gpt175b/task1/artifact_manifest.json` | BF16, 1024 logical ranks, PP=8 / TP=8 / DP=16, eight representative ranks captured on one physical GPU. Existing evidence is functional, not full distributed accuracy. |
 | Qwen3 MoE | `examples/pretrain_qwen3_30b_a3b_moe.sh:79`; `SC26-AE/evidence/qwen3_a30b/task1/artifact_manifest.json` | Existing full/smoke parameter sets and distributed/scaling paths; full uses 48 layers, 128 experts, top-k 8. AE evidence uses 256 logical ranks, PP=8 / TP=8 / DP=4 / EP=4, with 32 representatives on one physical GPU. |
 | DeepSeek-V3 with MLA and shared experts | `examples/pretrain_deepseek_v3_moe.sh:77`, `:303`, `:312`; `megatron/core/transformer/transformer_config.py:104`; `megatron/core/transformer/moe/shared_experts.py` | Existing full/smoke parameter sets, low-rank attention configuration, and shared-expert implementation. These exercise paths beyond the other two model families. Runtime fidelity is unverified in this task. |
@@ -141,7 +141,7 @@ The Qwen full script sets `NUM_QUERY_GROUPS=8` and explains this as a TP=8 scali
 
 | Existing configuration | Source | What it supports as an investigation starting point |
 | --- | --- | --- |
-| GPT 6.7B configuration: 32 layers, hidden size 4096 | `examples/update_pretrain_gpt.sh:123`; `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:19` | An existing smaller dense configuration with paired fake/real entry points for early RCA. |
+| GPT 6.7B configuration: 32 layers, hidden size 4096 | `examples/update_pretrain_gpt.sh:123`; `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:24-28` | An existing smaller dense configuration with paired fake/real entry points for early RCA. |
 | GPT-175B configuration: 96 layers, hidden size 12288, sequence length 2048 | `SC26-AE/lib/task1_trace.sh:96`; `examples/update_pretrain_gpt.sh:115` | Existing full dense workload whose larger kernel shapes and schedule may need separate final validation. |
 | Qwen smoke: 12 layers, hidden size 1024, 32 experts, top-k 4 | `examples/pretrain_qwen3_30b_a3b_moe.sh:93` | Existing smaller MoE configuration for early routing/communication diagnosis. |
 | Qwen full: 48 layers, hidden size 2048, 128 experts, top-k 8 | `examples/pretrain_qwen3_30b_a3b_moe.sh:79`; `SC26-AE/lib/task1_trace.sh:115` | Existing full repository workload, with sequence length 256 in AE. This name does not certify canonical model equivalence. |
@@ -166,8 +166,8 @@ Observed source constraints:
 
 - `megatron/core/parallel_state.py:430` computes DP as `world_size / (TP * PP * CP)` and requires DP divisible by EP. EP shares ranks with DP.
 - `megatron/profiler/parallel_group_manager.py:89` applies the same world-size and EP divisibility checks to fake groups.
-- `megatron/core/parallel_state.py:270` exposes expert replica groups with `get_ranks('dp', independent_ep=True)`; each group has `DP / EP` ranks.
-- `megatron/training/training.py:1166` passes these groups to DDP. `megatron/core/distributed/distributed_data_parallel.py:194` allocates separate gradient buffers for expert parameters. A singleton expert replica group cannot demonstrate cross-rank expert-gradient synchronization.
+- `megatron/core/parallel_state.py:685` exposes expert replica groups with `get_ranks('dp', independent_ep=True)`; each group has `DP / EP` ranks.
+- `megatron/training/training.py:1053-1057` passes these groups to DDP. `megatron/core/distributed/distributed_data_parallel.py:199-203` allocates separate gradient buffers for expert parameters. A singleton expert replica group cannot demonstrate cross-rank expert-gradient synchronization.
 - `tests/e2e/test_gpt67b_ddp_slowdown_lightweight.sh:18` fixes a four-GPU reference at TP=1/PP=2/DP=2. Its device-ID defaults must be set to the allocated worker devices before execution.
 - `examples/pretrain_qwen3_30b_a3b_moe.sh:66` exposes GPU count and TP/PP/EP through environment variables, with defaults 8/1/4/2. Its real and fake batch-size calculations depend on the selected layout. Freeze matching batch and fake topology fields explicitly for each eventual paired experiment.
 
@@ -199,7 +199,7 @@ Further scoped discovery found existing compute-analysis tools beyond the DDP wo
 | Inspected component | Observed behavior | Relevance and limit |
 | --- | --- | --- |
 | `tests/performance/compare_qwen_nsys_compute_only.py:318` | Default error threshold is 5%; compares forward/backward/optimizer, supports rank totals and repeated-run summaries. | Concrete existing compute target and reporting machinery; does not prove any current workload passes. |
-| Same file, `:330`, `:362`, `:246` | Distributed samples default to trimmed mean, scaling samples to median; kernel scope defaults to shared names; rank total sums already-reduced rows. | Complete-step totals require matched samples and actual occurrence counts. Shared-only results and sums of reduced rows cannot alone qualify all computation. Existing `--kernel-scope=all` is available. |
+| Same file, `:329-338`, `:361-363`, `:246` | Distributed samples default to trimmed mean, scaling samples to median; kernel scope defaults to shared names; rank total sums already-reduced rows. | Complete-step totals require matched samples and actual occurrence counts. Shared-only results and sums of reduced rows cannot alone qualify all computation. Existing `--kernel-scope=all` is available. |
 | `tests/performance/analyze_nsys_cmd_kernel_breakdown.py:371` | Emits per-command wall time, kernel sums, all-stream unions, primary-stream unions, phase windows, and stream counts. | Reusable independent GPU execution evidence. Its `classify_kernel_name` currently identifies communication by `nccl` in a name; remaining communication-side kernels and phase attribution need inspection. |
 | `tests/performance/compare_qwen_trace_comp.py:179`, `:436` | Defaults to 5%, derives compute by subtracting communication sub-operation durations, and exposes communication scaling factors. | Useful reported-timer diagnostic. Overlapping intervals cannot be treated as additive without evidence; arbitrary communication scaling is outside the accepted RCA approach. |
 | `tests/e2e/compare_ddp_slowdown_reference.py:167`, `:314` | Compares a selected backward command and DDP launch/finish/wait fields. Nsight path is recorded but not used to derive those durations; main returns success after report writing. | Existing DDP report is not a full-step accuracy gate or an independent compute oracle. |
@@ -225,7 +225,7 @@ Both options reuse existing analysis and preserve RCA obligations for every fail
 
 ## Q6 Follow-up: Measurement Controls and Prerequisites
 
-- **Observed control defect:** `CMD.__enter__/__exit__` use `simu_start/current_iter`, but do not check `args.do_trace`; `set_current_cmd` always installs the command, and `get_trace_decorator` checks only its presence. The real loop sets `simu_start=True` unconditionally (`training.py:1841`); `do_trace` gates final file writing at `:1929`. The fake loop likewise enables tracing and unconditionally writes its file. Thus the advertised off setting is not an instrumentation-off reference.
+- **Observed control defect:** `CMD.__enter__/__exit__` use `simu_start/current_iter`, but do not check `args.do_trace`; `set_current_cmd` always installs the command, and `get_trace_decorator` checks only its presence. The real loop sets `simu_start=True` unconditionally (`training.py:1746`); `do_trace` gates final file writing at `:1834`. The fake loop likewise enables tracing and unconditionally writes its file. Thus the advertised off setting is not an instrumentation-off reference.
 - **CPU reproduction:** executing unchanged CMD against mocked CUDA calls gave identical counts with `do_trace=True/False`: two CUDA events, two event records, two global synchronizations, one parent trace, and one sub-operation. With `simu_start=False`, the parent stopped timing but its decorator still performed one global synchronization and left current CMD installed. This establishes control flow, not measured GPU overhead; details/counts are in the test report and `cmd_trace_control_check.json`.
 - **Microbatch semantics:** the fake loop calls one F/B and optimizer per iteration; real `train_step` passes `get_num_microbatches()` to its schedule. `sim_forward_step` divides last-stage loss by literal 2, whereas the real schedule divides by actual microbatch count. Existing dense reference has four microbatches per real step. Fake caches encode rank/iteration, not actual step/microbatch. Equivalent shapes cannot qualify gradient accumulation, optimizer execution, or routing.
 - **Input-path correction:** active fake forward calls `sim_get_batch`; at TP rank0 it uses the dataset iterator. `first_or_last_stage_fake_get_batch` is a separate inactive alternative here. Fake TP ranks above0 synthesize broadcast inputs, and missing pipeline activations/gradients can synthesize tensors. Qualification must inspect the active path.

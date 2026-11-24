@@ -66,7 +66,7 @@ Same-GPU off then on controls completed as exp-1119-014032-143980 / owner19810 e
 
 The earlier profiled capture used a different physical GPU. These observations do not isolate profiler causality or establish native/fake accuracy. Complete native compute attribution remains unqualified.
 
-Original CPU canonical exp-1119-014604-982729 / owner80055 failed container1 at trace line counting. Exact entry target_dense_fake_work.py:212 always appends a newline; off-mode raw text is exactly one newline, representing zero records. Before rerun, the recorded hypothesis required that exact off text and unchanged100 on records. Successor exp-1119-021742-943287 / owner97355 exits0 and passes every other unchanged assertion. Only CPU analysis was repeated; no GPU workload was repeated. Original failure pod log: `/data/ycfeng/tmp/sc26-dense-controls-canonical-failure-20261119zo.txt`; source release19zp preserves the exact failed job identity.
+Original CPU canonical exp-1119-014604-982729 / owner80055 failed container1 at trace line counting. Exact entry target_dense_fake_work.py:246 always appends a newline; off-mode raw text is exactly one newline, representing zero records. Before rerun, the recorded hypothesis required that exact off text and unchanged100 on records. Successor exp-1119-021742-943287 / owner97355 exits0 and passes every other unchanged assertion. Only CPU analysis was repeated; no GPU workload was repeated. Original failure pod log: `/data/ycfeng/tmp/sc26-dense-controls-canonical-failure-20261119zo.txt`; source release19zp preserves the exact failed job identity.
 
 ```bash
 "$STEPMIND_PYTHON" -u /data/ycfeng/tmp/sc26-submit-dense-controls-20261119p.py --dry-run

@@ -58,7 +58,7 @@ Both `business.json` files report `execution_completed=false`, `passed=false`, a
 2. **The overlap bucket observer misses the first training iteration.**
    - In the target, `register_grad_ready` launches bucket communication from the backward hooks only when `not self.is_first_batch` (`param_and_grad_buffer.py:937-945`).
    - On the first batch, `finish_grad_sync` itself calls `start_grad_sync` (`param_and_grad_buffer.py:873-877`).
-   - The observer's `finish_gradient_buckets` wrapper looks up the pending bucket records before it calls the original method (`megatron/profiler/core020_capture.py:320-324`). On the first batch, no records exist yet at that point. The records that `start_grad_sync` creates inside the call are never finished or emitted.
+   - The observer's `finish_gradient_buckets` wrapper looks up the pending bucket records before it calls the original method (`megatron/profiler/core020_capture.py::CoarseCapture.finish_gradient_buckets`). On the first batch, no records exist yet at that point. The records that `start_grad_sync` creates inside the call are never finished or emitted.
    - A one-step run therefore emits no `ddp_grad_comm` events. Multi-step runs emit none for iteration 1 and leave an unconsumed pending entry.
    - The CPU probe for this observer (`probe_target_gradient_buckets.py`) did not cover the first batch.
 

@@ -25,7 +25,7 @@ Reason: that digest is frozen inside the released CPU configuration reports
 `target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputsb.json` (1660 frozen sources each), and
 the released 485 GB 4×H800 capture `target_dense_overlap_native_inputs_business_20261121b3inputsb.json`
 binds `configuration_report_sha256` to the first of those. Changing the registry's bytes makes
-`prepare_matrix("dense_overlap")` fail at `target_dense_timing_matrix.py:248-252`
+`prepare_matrix("dense_overlap")` fail at `target_dense_timing_matrix.py:265-270`
 (`all(verify_hashes(cpu["source_sha256"]).values())`) with no repair short of re-capturing on four H800
 GPUs. The registry at `d7c1fba` already contains the `expert_replicas_overlap` entry and its evidence
 names, so nothing is lost. Dispatch metadata belongs in the callers named below.
@@ -38,11 +38,11 @@ it is the non-overlap Qwen route and must stay as released.
 `case.evidence()`, `case.native_directory()`, `case.operand_stem`, `case.operand_marker`,
 `case.qualification_directory()`), already requires `case.overlap_grad_reduce`, already reads the
 overlap business schema correctly, and already provides the `owner_exit_code` / `freeze_released` /
-`verify_release` lifecycle that `prerequisites()` demands at `target_dense_timing_matrix.py:316`.
+`verify_release` lifecycle that `prerequisites()` demands at `target_dense_timing_matrix.py:246-249`.
 `run_target_dense_overlap_qualification.py` is plan-driven and needs no change at all. The only
 family-specific thing is the hardcoded `qualify_target_dense_operands.py` at
-`submit_target_dense_overlap_qualification.py:50` and its companion entry in the frozen source list at
-line 56. Replace those two with a single per-family selection in that file, so that adding another Qwen
+`submit_target_dense_overlap_qualification.py:22` and its companion entry in the frozen source list at
+lines 65-68. Replace those two with a single per-family selection in that file, so that adding another Qwen
 overlap case costs zero edits there. Also make sure the per-family qualification program and the
 `--ring-schedule` input it needs are both reflected in the plan's command and frozen source set.
 
@@ -80,7 +80,7 @@ for exactly this, but it clones and replays in one call, whereas this caller mus
 between the clone and the replay — so reuse its lookup, not necessarily the method.
 
 **F2 (critical).** Three consumers read `business["target_source"]`, which the overlap schema does not
-have: `target_qwen_fake_work.py:250`, `qualify_target_qwen_operands.py:274`, and
+have: `target_qwen_fake_work.py::main`, `qualify_target_qwen_operands.py::main`, and
 `submit_target_qwen_operands.py:70`. The third disappears with D2. Fix the first two per D3, and make
 sure nothing else derives the native directory from `Path(business["commands"][0]["directory"]).parent`
 for an overlap case.
@@ -91,7 +91,7 @@ for an overlap case.
 receipts), but their artifacts are CPU-regenerable, so editing them is allowed and I own the
 re-generation and merge ordering. Keep those edits as small as the result allows, and keep D4.
 
-**F4 (high).** `prepare_target_dense_overlap_timing_cpu.py:105` writes
+**F4 (high).** `prepare_target_dense_overlap_timing_cpu.py::prepare` writes
 `dense_replay={"passed": True, "scope": "Qwen uses the shared DenseReductionReplay path; …"}` without
 running any probe. A readiness gate that reports its own assumption is worse than no gate: the consumer
 `target_dense_timing_matrix.py` requires `readiness["dense_replay"]["passed"]`, and
@@ -106,7 +106,7 @@ Had a real CPU probe run, it would have caught F1. So:
   transitive imports `probe_target_capture.py`, `target_dense_fake_work.py`, `target_moe_work_audit.py`
   and `target_reduction_capture.py`, so edits to those bypass the readiness freeze.
 - The new `expert_replicas_overlap` branch of `prerequisites()`
-  (`target_dense_timing_matrix.py:293-322`) is a stripped copy of the `dense_overlap` branch. It drops
+  (`target_dense_timing_matrix.py::prerequisites`) is a stripped copy of the `dense_overlap` branch. It drops
   `timed_parallel_replay_boundaries_exact == 40`, `timed_parallel_metadata_records == 40`,
   `receipt["image"] == IMAGE`, `native["source_hashes_unchanged"]`, the rank-coverage check, the
   `native_verified` and `cpu_qualification` files, the `TARGET`-scoped hash verification from
@@ -125,7 +125,7 @@ should follow `case.overlap_grad_reduce`, and the fixed-ring hypothesis should b
 case's own data-parallel group size rather than a name list. Target: adding the next Qwen overlap case
 is one registry entry plus zero caller edits.
 
-**F6 (medium).** `qualify_target_qwen_operands.py:196,205` keys `scalar_groups` by `tuple(members)`,
+**F6 (medium).** `qualify_target_qwen_operands.py::qualify_reductions` keys `scalar_groups` by `tuple(members)`,
 keeping only the first shape, while the replay lookup matches on both members and shape
 (`dense_reduction_replay.py:282-283`: `row["members"] == members and row.get("shape", [1]) ==
 list(tensor.shape)`) and the Dense qualifier already keys by `(tuple(members), tuple(inputs[0].shape))`
@@ -138,12 +138,12 @@ qualification can never pass over overlap operands.
 
 **F7 (low).** Remove the dead and unreachable code this change introduced: the unread `"qualification"`
 and `"readiness"` route keys (gone with D1), the `if case.configuration:` guard in
-`prepare_target_dense_overlap_timing_cpu.py:38` that is followed by an unconditional
-`case.configuration.read_text()` at line 109, the unreachable `overlap_case.overlap_grad_reduce` and
-`native_business is None` guards in `qualify_target_qwen_operands.py:127` and
-`target_qwen_parallel_replay.py:568,609`, the unused `native_directory` / `qualification` locals at
-`target_dense_timing_matrix.py:85-86`, and the identity dict comprehension at
-`prepare_target_dense_overlap_timing_cpu.py:112`. In `replay_qwen_timed_steps`, make `case` a required
+`prepare_target_dense_overlap_timing_cpu.py::source_paths` that is followed by an unconditional
+`case.configuration.read_text()` at line 129, the unreachable `overlap_case.overlap_grad_reduce` and
+`native_business is None` guards in `qualify_target_qwen_operands.py::qualify_reductions` and
+`target_qwen_parallel_replay.py::replay_qwen_timed_steps`, the unused `native_directory` / `qualification` locals at
+`target_dense_timing_matrix.py::rank_commands`, and the identity dict comprehension at
+`prepare_target_dense_overlap_timing_cpu.py::prepare`. In `replay_qwen_timed_steps`, make `case` a required
 argument instead of `get_case(case or "expert_replicas")` — the current default silently turns every
 overlap check off when a caller forgets the argument.
 

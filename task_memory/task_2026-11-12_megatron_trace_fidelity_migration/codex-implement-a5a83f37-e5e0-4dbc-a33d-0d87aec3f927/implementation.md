@@ -32,7 +32,7 @@ Additional changes in that file:
 
 - `_find_best_matching_config`, at `megatron-sim-engine/src/core/comm_sim/nccl_comm.py:531`, rejects broadcasts lacking a nonempty exact group-size row, including missing communication-type tables. Example: `No measured broadcast profile for mixed_comm, group size 2; broadcast requires an exact measured configuration`.
 - `get_across_comm_type_and_comm_func`, at `megatron-sim-engine/src/core/comm_sim/nccl_comm.py:676`, admits the canonical `broadcast` name without mapping it to another collective.
-- `get_comm_op_exc_time`, at `megatron-sim-engine/src/core/comm_sim/nccl_comm.py:701`, excludes broadcast from the existing singleton shortcut. Missing broadcast tables reach the measured-configuration validation at `megatron-sim-engine/src/core/comm_sim/nccl_comm.py:730`.
+- `get_comm_op_exc_time`, at `megatron-sim-engine/src/core/comm_sim/nccl_comm.py::get_comm_op_exc_time`, excludes broadcast from the existing singleton shortcut. Missing broadcast tables reach the measured-configuration validation at `megatron-sim-engine/src/core/comm_sim/nccl_comm.py:735`.
 
 No second pricing path was added. Existing all-reduce, send/recv, reduce-scatter, interpolation, and cache behavior remain intact. A executed comparison against the saved pre-edit module confirmed that every pre-existing table is identical; only the intra-node broadcast entry was added.
 

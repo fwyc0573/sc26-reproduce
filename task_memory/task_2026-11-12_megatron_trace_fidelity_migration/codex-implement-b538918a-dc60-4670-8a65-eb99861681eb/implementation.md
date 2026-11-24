@@ -23,7 +23,7 @@ Final acceptance remains with Claude. No successful native re-qualification, for
 
 | File | Status | Behavior and reason |
 | --- | --- | --- |
-| `tests/integration/megatron_fidelity/analyze_nsys_launches.py:40` | Modified | Retains enclosing NVTX ranges on the actual CUDA launch thread for unknown activities, plus step start/end and thread identity. Supplies source provenance without a kernel-name classifier or GPU-window clipping. Existing attribution/qualification behavior remains unchanged for ordinary callers. |
+| `tests/integration/megatron_fidelity/analyze_nsys_launches.py::analyze` | Modified | Retains enclosing NVTX ranges on the actual CUDA launch thread for unknown activities, plus step start/end and thread identity. Supplies source provenance without a kernel-name classifier or GPU-window clipping. Existing attribution/qualification behavior remains unchanged for ordinary callers. |
 | `tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py:21` | Modified | Adds optional native/fake residual qualification to `summarize_steps`. Keeps existing compute/phase values and legacy default qualification; preserves orphan and unclassified-compute rejection. |
 | `tests/integration/megatron_fidelity/target_dense_residuals.py:1` | New | Implements fail-closed native explained-residual accounting, independent fake-policy support, exact group counts, source hashes, positional/provenance guards, full residual evidence, and separate GPU-time summaries. |
 | `tests/integration/megatron_fidelity/target_dense_q6.py:1` | New | Implements per-repetition/rank/phase Q6 arithmetic, zero-actual undefined relative errors, descriptive median-of-repetition-medians with spread, and Markdown tables. No aggregate descriptive value controls acceptance. |
@@ -41,7 +41,7 @@ Pre-existing receipts and task records remain intact. Their untracked status/cou
 
 ## Explained-residual rule
 
-`explain_native` at `target_dense_residuals.py:89` uses activity kind, enclosing ATen/NVTX ranges, launch-thread identity, source-established order, and forward/optimizer boundaries. Kernel names are never consulted.
+`explain_native` at `target_dense_residuals.py::explain_native` uses activity kind, enclosing ATen/NVTX ranges, launch-thread identity, source-established order, and forward/optimizer boundaries. Kernel names are never consulted.
 
 Exact native groups per rank/sample:
 
@@ -62,7 +62,7 @@ Evidence is the source table in `test_report_2026-11-19_target_native_attributio
 
 Residual groups retain exact counts, summed GPU time, GPU-active union, and launch evidence. They never acquire a neighboring CMD identity or enter phase values. The existing independently formed CMD-owned complete-step compute union is retained so this re-attribution changes qualification rather than the dl timing quantity. A separate `scoped_plus_explained_residual_gpu` union is also emitted for boundary review; it is not silently substituted into verdicts.
 
-Fake handling at `target_dense_residuals.py:154` is separate and fail-closed. Without an independently source-bound fake policy, fake residuals remain unexplained. Their provenance groups/counts/GPU times are preserved for investigation. Optional policies require source hashes, explicit counts for every rank, source explanations, activity-kind/range/position selectors, and unambiguous assignment.
+Fake handling at `target_dense_residuals.py::explain_fake` is separate and fail-closed. Without an independently source-bound fake policy, fake residuals remain unexplained. Their provenance groups/counts/GPU times are preserved for investigation. Optional policies require source hashes, explicit counts for every rank, source explanations, activity-kind/range/position selectors, and unambiguous assignment.
 
 ## Phase membership and output semantics
 
@@ -80,7 +80,7 @@ The simulator path retains `rebase_step_trace`, stage schedules from rank `2 * s
 
 ## Launcher
 
-`prepare_plan` at `submit_target_dense_q6_analysis.py:87` supports native and formal kinds. Formal requires every corresponding rank receipt to be successful, terminal, released, correct-rank, and source-unchanged; native dw must also be successfully terminal/released.
+`prepare_plan` at `submit_target_dense_q6_analysis.py::prepare_plan` supports native and formal kinds. Formal requires every corresponding rank receipt to be successful, terminal, released, correct-rank, and source-unchanged; native dw must also be successfully terminal/released.
 
 Configuration: one worker, **4 CPU / 64 GB / 0 GPU**, no H800 tag, the exact dl company image digest, local `/data/ycfeng` NFS through the established StepMind source-mount path, and the dynamic personal cloud mount. Serialized CPU/GPU/replica values are checked before submission. Writes go to a fresh `target_dense_q6_<marker>` directory under the approved personal cloud root and new plan/submission/analysis JSONs in T. Markers cannot overwrite existing local evidence.
 

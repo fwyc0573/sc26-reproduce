@@ -42,7 +42,7 @@ PP8 exposes the same defect differently. Several middle-stage receives register 
 
 These are executor changes relative to the session-start files, not an inventory of all pre-existing uncommitted branch work.
 
-### `megatron-sim-engine/src/core/simu_engine.py:1653`
+### `megatron-sim-engine/src/core/simu_engine.py::TimelinesManager._add_operation_to_timeline`
 
 In `TimelinesManager._add_operation_to_timeline`, peek at the next queued steady operation before consuming it. Megatron fusion requires a communication operation with one of the actual partner combinations:
 
@@ -53,7 +53,7 @@ A following get_batch, another compute operation, or an incompatible steady P2P 
 
 This hunk directly prevents the demonstrated consumption of get_batch. The Megatron-name guard leaves DeepSpeed handling unchanged. Empty-queue/non-steady terminal handling remains in the existing path, including its last-iteration marker behavior.
 
-### `megatron-sim-engine/src/core/simu_engine.py:2349`
+### `megatron-sim-engine/src/core/simu_engine.py::TimelinesManager._calculate_comm_duration`
 
 In `_calculate_comm_duration`, classify a matched Megatron P2P list containing two records as standalone P2P, rather than inferring bidirectional fusion merely from `mg_state=steady`.
 

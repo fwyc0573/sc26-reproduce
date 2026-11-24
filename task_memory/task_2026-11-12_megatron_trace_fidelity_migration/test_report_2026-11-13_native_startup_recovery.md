@@ -11,7 +11,7 @@
 
 `exp-1113-012518-000384` failed on `gpu-h800-0102.host.platform.shaipower.com`, creator `i-fengyicheng`, group `codesign`, four H800 GPUs. Its container ran from 2026-11-12T17:29:50Z to 17:30:15Z and exited 1 with zero restarts. RJob and replica reached Failed at 17:30:17Z (2026-11-13 01:30:17 HKT). The preceding mixed-precision GPU checks passed 4 tests in 5.96s; native `repetition0_off` failed before completing its first step. No native profile or formal fake comparison ran.
 
-All four ranks reported `AttributeError: 'Namespace' object has no attribute 'simu_state'` at `megatron/training/training.py:1170`. The new initial zero-grad observation CMD read pipeline state before the schedule initialized it. Its CPU fixture had supplied the field prematurely. The correction sets `mg_state=None` for this initial gradient reset and removes the premature fixture field. This corrects observation startup; it does not change the F/B timer or demonstrate a compute accuracy improvement.
+All four ranks reported `AttributeError: 'Namespace' object has no attribute 'simu_state'` at `megatron/training/training.py:1170` (current: `megatron/training/training.py:1173-1180`). The new initial zero-grad observation CMD read pipeline state before the schedule initialized it. Its CPU fixture had supplied the field prematurely. The correction sets `mg_state=None` for this initial gradient reset and removes the premature fixture field. This corrects observation startup; it does not change the F/B timer or demonstrate a compute accuracy improvement.
 
 Original business log: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_scoped_1113a/repetition0_off.log`.
 
