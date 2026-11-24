@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-24 | Diagnosed the pipeline-bubble reduction launch on stages after the first; rejected the first un-entered-CMD fix on self-review and replaced it with the shared `reduction_phase` command; labelled the overlapped reduction command `wait_flush_only` after measuring that the simulator otherwise drops both the asynchronous wait and the command's own work; measured the two remaining simulator-side blockers for Q6 on an overlap case. |
 | 2026-11-24 | Deleted the 485 GB of superseded attempt-1 operands with the release verified unchanged before and after; rejected the Qwen overlap routing slice on review (seven findings, two critical) and dispatched the corrections; accepted and committed milestone 2b overlap simulation as `0a1767f`; recorded the stale residual-policy source binding. |
 | 2026-11-21 | B.4 both full profiles PASS on real workers; Dense overlap native capture attempt 1 captured everything then died in NCCL teardown (root cause and fix recorded); merged milestone 2a as `4cebcb3` after review with four corrections; submitted attempt 2 `exp-1121-231253-873972` at marker `20261121b3inputsb`. |
 | 2026-11-21 | HOST CPU checks passed (both overlap CPU qualifications, coalesced and work-audit probes); submitted Dense overlap native operand capture `exp-1121-185703-082865` (4 H800) through ds4-exec `b3m1-gpu-1121a`; started milestone 2a in worktree `trace-fidelity-overlap-timing` (Codex `ed3c6ab7`). |
@@ -7018,3 +7019,254 @@ Full evidence: [test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attemp
   inherit those allowances. Planned resolution: re-derive the five policies against the current capture
   from the existing released evidence after the dense_overlap frontier closes. Do not refresh the
   frozen hashes to silence the tests.
+
+- **completed — the native timing failure's cause, fixed and released as `99a4e80`.** The 2026-11-24
+  native timing job `exp-1124-175500-971149` at marker `20261121b3formal` failed with
+  `Native overlap bucket events changed identity or collective order` because its first
+  `--timing-mode off` window recorded no DDP bucket events at all. Cause, read out of the source rather
+  than guessed: `CMD.set_current_cmd` (`megatron/profiler/cmd.py:545-558`) deliberately stores no global
+  current CMD while timing is off, and `_overlap_gradient_buckets` returned early on that `None`.
+  `CoarseCapture.operation()` already builds a fully attributed CMD in every mode, so the capture now
+  keeps a reference to the command it entered and the overlap observation reads it from there; the
+  non-overlap branch still reads the global CMD, so off-mode non-overlap capture is unchanged. This
+  preserves `trigger_op`, `trigger_batch_id`, `stage_id`, `mg_state`, `current_iter`, `cmd_uid`,
+  `rank_id` and the trace dictionary in off mode. Rejected: widening `set_current_cmd` (changes CMD
+  behaviour globally) and emitting degenerate records.
+
+  Consumption-time gate口径, decided by the user ("收窄消费期校验"): `prerequisites()` verifies the
+  immutable target checkout's digests and the case configuration, reports harness files that moved as
+  `harness_source_drift`, and keeps every content-level check. Each receipt's own `source_sha256` stays
+  as historical provenance. Without this the fix could not be consumed at all, because
+  `core020_capture.py` is inside the 1,669 frozen sources of the already-released CPU readiness. The
+  narrowing is shared by all three branches, so it also releases the Qwen slices, which the old
+  `capture_hashes and all(...)` gate blocked for the same reason. Measured scope: 1,652 of 1,669 entries
+  stay enforced for Dense readiness and 729 of 943 for Qwen, because our harness and profiler files are
+  always ROOT-relative while the frozen upstream checkout is TARGET-relative.
+
+  `dense_overlap`'s `marker` is bumped to `20261121b3formal2`; `native_marker` and `operand_marker` stay
+  at `20261121b3inputsb` because they name released artifacts. One test had hardcoded the marker
+  literal and now asserts `case.marker`, which also checks the wiring.
+
+  Verified before spending GPU time: `probe_target_gradient_buckets.py` runs the first-batch/later-batch
+  fixture in off mode with `record_overlap_events` set, and `TARGET_GRADIENT_BUCKETS_PASS 16` with the
+  off-mode records identical to timed in every field the worker validates. Suites:
+  `tests/unit_tests/profiler/` 697 passed / 23 failed (the 20 residual-policy failures above, 2 gloo
+  tests this session's network namespace refuses, 1 ordering-sensitive test that passes in isolation),
+  `distributed` 17 passed, `performance` 144 passed. Scope correction during implementation: my first
+  edit also required the TARGET subset to be non-empty, which broke 12 synthetic Qwen fixtures that
+  fabricate no TARGET paths; removed, so the change is a pure narrowing as authorized.
+
+  `codex-implement` could not take this assignment — submit returned
+  `Host worker defaults changed; restart codex-implement.service from a host terminal`. The skill
+  forbids managing host services from this namespace, so I implemented it directly. The service needs
+  an operator restart before the next Codex assignment.
+
+- **in-progress — the native timing retry `b3m2-timing-retry-1124b` (Pi).** Assignment
+  `/data/ycfeng/tmp/ds4_runs/prompts/b3m2-timing-retry-1124b.md`. Step 1, CPU readiness at the new
+  marker, had to go to Pi because this session's network namespace refuses gloo's TCP device
+  (`gloo/transport/tcp/device.cc:186 Operation not permitted` from `init_process_group`). I verified its
+  output myself: `target_dense_overlap_timing_cpu_20261121b3formal2.json` has `passed true`,
+  `execution_completed true`, all three probes rc 0, 16 bucket fixture cases, 1,669 frozen sources, and
+  the off-mode rows the fix is for — 2 rows x 2 events, `trigger_op` `dp_allreduce` on the first-batch
+  row and `backward_step` after it, all `completed` / `timing_domain actual` / `metadata_only false`,
+  `wait_cmd_uid` set, `pending_after_finish 0`, and `collective_keys` identical to timed mode.
+  Step 2 dry-run verified by me from `/data/ycfeng/tmp/b3m2-gpu-20261124b/step2-dry-run.out`: GPU 4,
+  CPU 32, 256 GB, 1,690 frozen sources, `gpu_admission.blockers` empty, pinned image digest,
+  `records_per_rank_step` 65/65/1/1 with `timing_domain actual`, 6 windows (3 `off` without nsys, 3
+  `nvtx` under nsys), protocol 5 warmup / 10 measured / 3 repetitions, cloud directory
+  `…/target_dense_overlap_native_timing_20261121b3formal2` absent beforehand. Step 3 submitted as
+  `exp-1125-000856-144596`, creator `i-fengyicheng`, H800, NFS annotation matched; Pi is polling to
+  terminal. The failed attempt's cloud directory and its three consumed `…_20261121b3formal` receipts
+  are untouched as evidence.
+
+  Constraint while this runs: do not touch the frozen `.py` sources in this worktree. The submitter
+  recorded 1,690 digests that the worker re-verifies, so an edit here would fail the running job.
+
+- **completed — the Qwen overlap corrections F1-F7, accepted and committed as `45af6ce` in
+  `trace-fidelity-qwen-overlap`.** Codex `f9ee9500-f4ab-43e0-b3a3-90cf84b48cf0`, reported `partial`.
+  Review evidence is in that worktree's `review.md`. I confirmed `367 passed` on the required seven
+  files, the registry and released submission wrapper byte-identical to `d7c1fba`
+  (`f74fa0fb792c6b4a…`), `git diff --check d7c1fba` clean, every changed path under `tests/`, and the
+  Dense plans byte-identical to their baseline (dense 132,950 B `9bb4774e…`, dense_overlap 1,512,685 B
+  `0ff0e743…`, test not skipped). I reproduced the new probe independently —
+  `TARGET_QWEN_OVERLAP_REPLAY_CPU True 32 scalar_groups 5 reductions 24` — and ran both negative
+  controls against scratch copies, which reproduce the exact pre-fix errors: dropping
+  `bucket_metadata=bucket` gives `Fake collective bucket identity differs from native`, and keying
+  scalar groups by participants alone gives `Native scalar group or step is absent from the qualified
+  schedule`. Both fixes are load-bearing.
+
+  One confirmed defect, corrected by me before committing: F2 deleted the fake Qwen worker's binding of
+  `--target-source` to the native capture's checkout. The stated reason was right — the published
+  overlap schema has no top-level `target_source` — but the sibling Dense worker already solves it at
+  `target_dense_fake_work.py:151` by reading the flag out of the recorded command, and both Qwen
+  business schemas publish `--target-source` inside each per-case command row. Restored there. The same
+  removal in the qualifier is correct and kept, because the Dense qualifier has no such gate either.
+  Also rewrote a comparison that was true by construction on the qualifier's non-overlap branch.
+  Deferred: the misleading pre-existing `dense_replay` readiness key, and freezing
+  `target_timing_cases.py` unconditionally in the qualifier's source set, which is only safe together
+  with the narrowing above.
+
+  Merge constraint recorded: D1 pinned `target_timing_cases.py` to `d7c1fba` on that branch, so it holds
+  the pre-bump marker. The merge must keep `20261121b3formal2` from `99a4e80`, and must take that
+  branch's `test_target_dense_timing_matrix.py` while reapplying the `case.marker` form, since its
+  line 188 still asserts the literal. `target_dense_timing_matrix.py` conflicts for real: Codex
+  restructured `prerequisites` into one shared Dense/Qwen path while `99a4e80` narrowed that same
+  function, so the TARGET scoping has to be reapplied onto the new structure.
+
+- **completed — diagnosis of the zero DDP bucket events on pipeline stage 1 (ranks 2,3), settled from
+  the target source and the effective run arguments.** The retry `b3m2-timing-retry-1124b` failed in
+  `run_target_native_timing.validate_native_overlap_rank` on rank 2, step ordinal 0, with
+  `Native overlap bucket events changed identity or collective order`: the expected collective order
+  has one bucket per step while rank 2 observed none. Ranks 0,1 went from 0 to 65 events per step, so
+  commit `99a4e80` fixed the off-mode attribution it addressed, but only for stage 0.
+
+  The cause is where the target launches the data-parallel reduction on stages after the first.
+  `megatron/training/training.py:4844` sets `config.grad_sync_func = model_chunk.start_grad_sync`
+  whenever `overlap_grad_reduce` and `align_grad_reduce` are on; the window's own argument dump
+  confirms both (`align_grad_reduce True`, `overlap_grad_reduce True`, `pipeline_model_parallel_size 2`,
+  `use_distributed_optimizer False`). In `forward_backward_pipelining_without_interleaving`,
+  `grad_sync_first_stage = p2p_communicator.is_pp_first_stage`
+  (`megatron/core/pipeline_parallel/schedules.py:2300`), and both `enable_grad_sync()` call sites
+  (`schedules.py:2473-2474` in the 1F1B loop and `2503-2504` in the cooldown loop) are guarded by
+  `config.grad_sync_func is None or grad_sync_first_stage`. On stage 1 that guard is false, so grad
+  sync stays disabled for the whole backward, `register_grad_ready` never dispatches
+  (`param_and_grad_buffer.py:938-947` requires `is_last_microbatch`), and every reduction is launched
+  afterwards in the pipeline bubble at `schedules.py:2520-2523`:
+  `enable_grad_sync(); config.grad_sync_func(model.parameters())`. That call site sits between the
+  last `backward_step` return and the `finalize_model_grads_func` call at `schedules.py:2536`, so it is
+  inside no command the capture enters: `CMD.get_current_cmd()` is None in the off window and
+  `CoarseCapture.active_command` has already been restored by `operation()`'s `finally`. The guard at
+  `megatron/profiler/core020_capture.py:227` therefore returns early and no record is built. Stage 0
+  takes the other branch — on stage 0 `grad_sync_first_stage` is true, so `enable_grad_sync()` runs
+  before the cooldown `backward_func` and the hooks dispatch inside `operation("backward_step")`.
+
+  Two consequences worth recording. The gap is not specific to the off window: at
+  `schedules.py:2523` no command is entered in any timing mode, so stage 1 would have been empty under
+  `on` and `nvtx` as well. And the fidelity fact it hides is real — on every stage after the first the
+  reduction is not overlapped with backward compute at all; the schedule holds all of it until the
+  bubble. A simulator that assumed per-bucket overlap on all ranks would misplace the whole 3,431,800,832
+  element buffer on half the ranks of this case.
+
+- **rejected on self-review — the first bubble-attribution design minted a trigger no command carried.**
+  The first implementation added `pipeline_bubble_grad_sync`, which pointed `self.active_command` at a
+  CMD that was constructed but never entered. It gave the bucket record a `trigger_op` and a
+  `trigger_cmd_uid`, but that uid belonged to no emitted command, and every consumer resolves the
+  trigger against the emitted stream: `simu_engine.py:1339-1371` requires `trigger_cmd_uid` to be in
+  `completed_cmd_operations_by_uid` and the launch offset to fall inside the trigger's duration, and
+  `target_dense_q6.py:159-162` and `analyze_target_dense_q6.py:219-222` each require exactly one
+  matching emitted command. It also left the gradient scaling kernel
+  (`param_and_grad_buffer.py:724-728`, 3,431,800,832 elements on `dense_overlap` stage 1) and the
+  coalesced collective outside every NVTX range, so `analyze_nsys_launches.py:124-158` would not
+  classify them. The claim recorded at the time that `pipeline()` also builds un-entered CMDs was
+  wrong: `pipeline()` calls `message.no_trace_update(...)` and enters `phase_range("comm")`.
+
+- **completed — one shared reduction command across both call sites, implemented in the capture and
+  gated on CPU.** `megatron/profiler/core020_capture.py` gained `reduction_phase(config, model)`
+  (`core020_capture.py:226`), which patches both `config.grad_sync_func` and
+  `config.finalize_model_grads_func` and has whichever is reached first open the step's single
+  `dp_allreduce`/`finalize` command, closing it when finalize returns. On a stage after the first the
+  bubble launch at `schedules.py:2520-2523` enters the command and the finalize wait at
+  `schedules.py:2536` closes it, so `trigger_cmd_uid == wait_cmd_uid`, the trigger resolves to exactly
+  one emitted command, the launch offset is non-negative and inside that command's duration, and the
+  scaling kernel and collective run inside its range. The first stage never reaches the bubble call at
+  all, because `enable_grad_sync()` (`schedules.py:2292-2296`) clears the `no_sync_context` that guards
+  it, so stage 0 keeps exactly the previous hook-triggered behaviour. There is still exactly one
+  `dp_allreduce` command per step, as `target_dense_timing_matrix.py:54`, `probe_target_capture.py:230`
+  and `analyze_target_dense_q6.py:301` require, and no new CMD name or `batch_ids` registry entry.
+
+  Two alternatives were rejected. A second `dp_allreduce` command for the bubble launch breaks the
+  one-per-step count every consumer asserts. A new CMD name would need a registry entry at
+  `core020_capture.py:51-53` and would change the simulator's op vocabulary for a launch position an
+  existing op already names.
+
+  The same change deleted the superseded `elif self.record_overlap_events:` duplication in `installed()`
+  and replaced it with one condition covering `do_trace or trace_kernel_ground_truth_phase or
+  record_overlap_events`, which is what both former branches installed.
+
+- **completed — the overlapped reduction command now carries `op_semantics="wait_flush_only"`.**
+  With overlap on, the command does not reduce anything itself: it launches the buckets and waits for
+  them, and the collective is carried by the `ddp_grad_comm` records. The capture was emitting
+  `op_semantics=None` for it, which the simulator reads as an ordinary synchronous reduction. Measured
+  consequence, from the round-trip probe below: the command becomes a communication operation with no
+  tensor shape and therefore duration `0.0`, `_add_trace_driven_ddp_overlap_wait` never runs, and
+  `pending_ddp_wait_finish_times_by_uid` is never drained — so the simulated step neither waits for the
+  asynchronous reduction nor accounts for the command's own work. `reduction_phase` now reads
+  `model[0].ddp_config.overlap_grad_reduce` and labels the command `wait_flush_only` exactly when the
+  reduction is overlapped, which is the same label the repository's own producer uses at
+  `megatron/core/distributed/finalize_model_grads.py:192`. With the label the command becomes a compute
+  wait of the recorded finalize duration that also waits for the predicted collectives. Non-overlap
+  cases are unchanged, so their frozen trace bytes and receipts are untouched.
+
+  Gate: the two existing probes, so no readiness schema or gate change was needed.
+  `probe_target_gradient_buckets.py` gained `check_pipeline_bubble_launch`, which runs the stage-1
+  regime itself — grad sync withheld through the backward, one bucket group holding the whole parameter
+  set, `is_first_batch` never clearing, a data-parallel scaling factor of 0.5 so the in-place scaling
+  really runs — drives the real `reduction_phase` through the schedule's own two call sites, and asserts
+  the resulting record carries `trigger_op == "dp_allreduce"`, `stage_id == 1`,
+  `launch_source == "target_start_grad_sync"`, `trigger_cmd_uid == wait_cmd_uid`, exactly one emitted
+  `dp_allreduce` command carrying that uid with `op_semantics=wait_flush_only`, a launch that precedes
+  the finalize wait, and `grad_data == 0.5 ** 2` proving the scaling ran inside the command. Its
+  transport stand-ins were extracted into `bucket_transport` so both fixtures share one definition.
+  `probe_target_capture.py` covers the installation across all four timing modes, both
+  `record_overlap_events` settings and both `(rank, stage)` pairs, asserting that the bucket observation
+  is installed exactly for the trace windows and the overlap-event windows, that
+  `grad_sync_commands == ["dp_allreduce"]` against a really-entered command, that the emitted command's
+  `op_semantics` follows `ddp_config.overlap_grad_reduce`, and that every patched attribute is restored
+  on exit. `prepare_target_dense_overlap_timing_cpu.py` already requires
+  `bucket["passed"] and bucket["execution_completed"]`, so these asserts gate the GPU run.
+
+  Evidence, all with `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, `CUDA_VISIBLE_DEVICES=`,
+  `PYTHONDONTWRITEBYTECODE=1`, `TMPDIR=/data/ycfeng/tmp/b3m2-span-1124/sem`:
+  - `probe_target_gradient_buckets.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b`
+    -> `TARGET_GRADIENT_BUCKETS_PASS 16`
+  - `probe_target_capture.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b`
+    -> `TARGET_CAPTURE_CPU_PASS 16` (16 rather than 8 because of the new `record_overlap_events`
+    dimension)
+
+- **completed — measured what the simulator does with each trace shape, and found two blockers that do
+  not gate the GPU run.** `/data/ycfeng/tmp/b3m2-span-1124/roundtrip/probe_roundtrip.py` builds a
+  four-rank pp=2 trace in the real capture's shape and runs it through
+  `analyze_target_dense_q6.prepare_sample` and `simulate_trace_step.simulate(..., case="dense_overlap")`,
+  which is the same path `analyze_target_dense_q6.py:373` uses. Observed, with
+  `SIMULATOR_HARDWARE_TYPE=H800_SXM`:
+
+  | trace shape | result |
+  | --- | --- |
+  | hook-triggered, `wait_flush_only`, explicit base 0.2 | OK, step 49.34 ms; reduction is a compute wait of 0.2 ms after the predicted collectives |
+  | hook-triggered, `wait_flush_only`, no explicit base | OK, step 50.14 ms; base falls back to the recorded 1.0 ms |
+  | hook-triggered, `op_semantics=None` | OK, step 49.14 ms, but the reduction is a zero-duration communication operation and the asynchronous wait is dropped |
+  | bubble-triggered, `op_semantics=None` | FAILED `Unconsumed DDP overlap trace overlay remains for rank 2` |
+  | bubble-triggered, `wait_flush_only` | FAILED `Unconsumed DDP overlap trace overlay remains for rank 2` |
+  | hook-triggered, `wait_flush_only`, `metadata_only=False` | FAILED `MODE_SIMULATE expects metadata-only ddp_grad_comm overlay records` |
+
+  The third row is the measured justification for the `op_semantics` change above. The last three rows
+  are the two remaining blockers for Q6 on an overlap case, both on the consumption side only:
+  `simu_engine.py:5689` collects overlay operations for `backward_step` alone, so overlays triggered by
+  the reduction command itself are never consumed and `_validate_trace_overlay_state_consumed` rejects
+  the rank; and `_add_trace_driven_async_ddp_overlap_comm` requires `metadata_only=True`, while the
+  native capture emits `metadata_only=False` / `timing_domain="actual"` by design
+  (`core020_capture.py:302-303`, required by `analyze_target_dense_q6.py:217`). Neither depends on the
+  trace bytes, so both can be fixed from captured traces without another allocation. Recorded as the
+  next deliverable rather than folded into this change: `run_target_native_timing.py` does not invoke
+  the simulator, so the 6-window native timing matrix is not blocked by them.
+
+- **completed — corrected the recorded profiler unit suite baseline from 22 to 23 known failures.**
+  `python -m pytest -q tests/unit_tests/profiler/ -p no:randomly --continue-on-collection-errors` with
+  the bubble change gives `23 failed, 770 passed, 1 error`. The third class of failure,
+  `test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups`, was not in
+  the previously recorded baseline of 20 residual-policy plus 2 gloo failures, so it was checked for
+  causality: a detached worktree at HEAD `84a7661` under
+  `/data/ycfeng/sc26-reproduce/.worktrees/baseline-check-1124` reproduces exactly the same single
+  failure with the same deselection, so it is pre-existing and none of the three changed files caused it.
+
+  Its cause is the `sys.modules` pollution already recorded for the
+  `test_scaling_replay_cache_paths.py` collection error.
+  `tests/unit_tests/profiler/test_interception_comm_scaling_mode.py:25` runs
+  `sys.modules.setdefault("megatron", types.ModuleType("megatron"))` at module import, and a plain
+  `ModuleType` has no `__path__`, so every later `import megatron.<anything>` raises
+  `ModuleNotFoundError: ... 'megatron' is not a package`. A run-wide probe confirmed the entry becomes a
+  stub at the end of collection and never returns to the real namespace package, so both the collection
+  error and this test failure are deterministic whole-suite effects of that one line, not of the change
+  under test; each passes when its own module is run alone (`test_target_timing_cases.py` alone:
+  `191 passed`). Deferred, outside this slice: give that loader a real package stub with `__path__`, or
+  scope the injection with `mock.patch.dict`.

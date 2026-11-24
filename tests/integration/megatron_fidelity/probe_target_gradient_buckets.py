@@ -12,13 +12,8 @@ from unittest.mock import patch
 from probe_target_capture import load
 
 
-def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, timing_mode="on"):
-    """Run pinned readiness/start/finish/reset methods across the first-batch seam.
-
-    ``timing_mode="off"`` is the native operand window: CMD keeps no global current command, so
-    the same records must come from the command the capture itself entered.
-    """
-    group = object()
+def bucket_transport(torch, process_group):
+    """Build the CPU stand-ins for the native bucket transport the capture must preserve."""
     calls, waits = [], []
     clock = {"seconds": 2000.0}
 
@@ -33,18 +28,30 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, tim
 
     @contextmanager
     def coalescing(candidate, async_ops):
-        assert candidate is group and async_ops
+        assert candidate is process_group and async_ops
         yield SimpleNamespace(wait=lambda: waits.append("wait"))
 
     # Keep the real all_reduce argument names/signature; inspect.signature must
     # bind tensor whether the target passes it positionally or by keyword.
     def all_reduce(tensor, op=torch.distributed.ReduceOp.SUM, group=None, async_op=False):
-        assert group is group_object and async_op
+        assert group is process_group and async_op
         clock["seconds"] += 0.001
         calls.append(tensor)
         return SimpleNamespace(get_future=Future)
 
-    group_object = group
+    return SimpleNamespace(all_reduce=all_reduce, coalescing=coalescing, calls=calls,
+                           waits=waits, clock=clock)
+
+
+def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, timing_mode="on"):
+    """Run pinned readiness/start/finish/reset methods across the first-batch seam.
+
+    ``timing_mode="off"`` is the native operand window: CMD keeps no global current command, so
+    the same records must come from the command the capture itself entered.
+    """
+    group = object()
+    transport = bucket_transport(torch, group)
+    calls, waits, clock = transport.calls, transport.waits, transport.clock
     parameters = [torch.nn.Parameter(torch.ones(4)) for _ in range(2)]
     buckets = [buffers._ParamAndGradBucket([parameter], None, torch.ones(4), index * 4,
         4, 1.0, index, {parameter: (index * 4, index * 4 + 4, index)}, [])
@@ -66,8 +73,8 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, tim
             lambda: SimpleNamespace(wait_event=lambda event: None)))
         stack.enter_context(patch.object(torch.distributed, "get_rank", lambda: 0))
         stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda candidate: [0, 1]))
-        stack.enter_context(patch.object(torch.distributed, "all_reduce", all_reduce))
-        stack.enter_context(patch.object(buffers, "_coalescing_manager", coalescing))
+        stack.enter_context(patch.object(torch.distributed, "all_reduce", transport.all_reduce))
+        stack.enter_context(patch.object(buffers, "_coalescing_manager", transport.coalescing))
         stack.enter_context(patch.object(cmd.time, "perf_counter", lambda: clock["seconds"]))
         stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, "start_grad_sync",
             meter.gradient_buckets(buffers._ParamAndGradBucketGroup.start_grad_sync)))
@@ -111,6 +118,117 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, tim
     assert len(calls) == 4 and len(waits) == 2
     assert len([line for line in meter.traces[0] if ":ddp_grad_comm(" in line]) == 4
     assert cmd.CMD.get_current_cmd() is None
+    return rows
+
+
+def check_pipeline_bubble_launch(torch, buffers, config_type, capture, cmd, timing_mode="on"):
+    """Run the launch position that pipeline stages after the first actually use.
+
+    Those stages keep grad sync disabled for the whole backward, so no parameter hook dispatches,
+    and the schedule launches every bucket together in the pipeline bubble through
+    ``config.grad_sync_func`` before it calls ``finalize_model_grads_func``
+    (schedules.py:2473-2474, 2503-2504 and 2520-2523). One bucket group holds the whole parameter
+    set, which is the layout the target builds once it turns bucketing off past the first stage.
+    ``is_first_batch`` never clears on such a stage because no per-parameter ready count is ever
+    recorded, so every step launches from the bubble.
+    """
+    group = object()
+    transport = bucket_transport(torch, group)
+    parameters = [torch.nn.Parameter(torch.ones(4)) for _ in range(3)]
+    index_map = {parameter: (index * 4, index * 4 + 4, index)
+                 for index, parameter in enumerate(parameters)}
+    # A data-parallel size of 2 scales gradients in place before the collective, as dense_overlap
+    # does, so the kernel that needs the command's range actually runs here.
+    bucket = buffers._ParamAndGradBucket(parameters, None, torch.ones(12), 0, 12, 0.5, 0,
+                                         index_map, [])
+    config = config_type(overlap_grad_reduce=True, use_distributed_optimizer=False)
+    bucket_group = buffers._ParamAndGradBucketGroup([bucket], config, group, 2)
+
+    class Command(cmd.CMD):
+        def __init__(self, **kwargs):
+            super().__init__(use_cuda=False, **kwargs)
+
+    meter = capture.CoarseCapture(Command, 0, timing_mode)
+    meter.record_overlap_events = timing_mode == "off"
+    meter.rank, meter.stage = 2, 1
+
+    def grad_sync_func(*unused):
+        # DistributedDataParallel.start_grad_sync dispatches every bucket group.
+        bucket_group.start_grad_sync()
+
+    def finalize_model_grads_func(*unused):
+        transport.clock["seconds"] += 0.001
+        bucket_group.finish_grad_sync()
+        assert not meter._overlap_bucket_pending
+        bucket_group.finish_grad_sync()  # Idempotent: no duplicate events.
+
+    # The schedule's own two call sites, which reduction_phase joins into one command.
+    schedule = SimpleNamespace(grad_sync_func=grad_sync_func,
+                               finalize_model_grads_func=finalize_model_grads_func)
+    model = [SimpleNamespace(ddp_config=config)]
+    rows = []
+    with ExitStack() as stack:
+        stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
+        stack.enter_context(patch.object(torch.cuda, "current_stream",
+            lambda: SimpleNamespace(wait_event=lambda event: None)))
+        stack.enter_context(patch.object(torch.distributed, "get_rank", lambda: 2))
+        stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda candidate: [2, 3]))
+        stack.enter_context(patch.object(torch.distributed, "all_reduce", transport.all_reduce))
+        stack.enter_context(patch.object(buffers, "_coalescing_manager", transport.coalescing))
+        stack.enter_context(patch.object(cmd.time, "perf_counter", lambda: transport.clock["seconds"]))
+        stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, "start_grad_sync",
+            meter.gradient_buckets(buffers._ParamAndGradBucketGroup.start_grad_sync)))
+        stack.enter_context(patch.object(buffers._ParamAndGradBucketGroup, "finish_grad_sync",
+            meter.finish_gradient_buckets(buffers._ParamAndGradBucketGroup.finish_grad_sync)))
+        for ordinal in range(2):
+            # train_step seeds the event list, so an unobserved launch reads as an empty window
+            # rather than a missing key.
+            meter.current = {"ordinal": ordinal, "commands": [], "gradient_bucket_events": []}
+            assert bucket_group.is_first_batch
+            bucket_group.is_last_microbatch = False  # disable_grad_sync() holds the whole backward
+            with meter.operation("backward_step", "backward"):
+                for parameter in parameters:
+                    bucket_group.register_grad_ready(parameter)
+            assert len(transport.calls) == ordinal  # the backward dispatched nothing
+            bucket_group.is_last_microbatch = True  # enable_grad_sync() in the bubble
+            assert cmd.CMD.get_current_cmd() is None and meter.active_command is None
+            with meter.reduction_phase(schedule, model):
+                schedule.grad_sync_func(parameters)
+                assert len(transport.calls) == ordinal + 1
+                schedule.finalize_model_grads_func([object()])
+            events = meter.current["gradient_bucket_events"]
+            assert len(events) == 1
+            event = events[0]
+            assert event["trigger_op"] == "dp_allreduce" and event["stage_id"] == 1
+            assert event["status"] == "completed" and event["completion_source"] == "work_future_callback"
+            assert event["timing_domain"] == "actual" and event["metadata_only"] is False
+            assert event["param_count"] == 3 and event["bucket_numel"] == 12
+            assert event["group_ranks"] == [2, 3] and event["launch_source"] == "target_start_grad_sync"
+            # One command covers the bubble launch and the finalize wait, so the launch references a
+            # command the released stream really contains. Q6 and the simulator both resolve the
+            # bucket's trigger against emitted commands and refuse a dangling or duplicated one.
+            assert event["trigger_cmd_uid"] and event["trigger_cmd_uid"] == event["wait_cmd_uid"]
+            assert event["launch_timestamp_ms"] <= event["wait_start_timestamp_ms"]
+            assert event["launch_timestamp_ms"] <= event["completion_observed_timestamp_ms"] <= event["wait_end_timestamp_ms"]
+            commands = meter.current["commands"]
+            if timing_mode == "off":
+                # The operand window measures nothing, so it emits no command of its own.
+                assert not commands and event["trigger_batch_id"] is None
+            else:
+                assert [row["name"] for row in commands] == ["backward_step", "dp_allreduce"]
+                assert event["trigger_batch_id"] is not None
+                emitted = [row["trace"] for row in commands if f"cmd_uid={event['trigger_cmd_uid']}" in row["trace"]]
+                assert len(emitted) == 1 and ":dp_allreduce(" in emitted[0]
+                # The command launches and waits for the buckets instead of reducing them itself.
+                assert "op_semantics=wait_flush_only" in emitted[0]
+            rows.append({"ordinal": ordinal, "launched_in_backward": False,
+                         "events": events, "pending_after_finish": 0})
+            bucket_group.reset()
+    assert len(transport.calls) == 2 and len(transport.waits) == 2
+    assert len([line for line in meter.traces[2] if ":ddp_grad_comm(" in line]) == 2
+    assert cmd.CMD.get_current_cmd() is None and meter.active_command is None
+    # The scaled gradients prove the in-place scaling ran inside the command rather than outside it.
+    assert torch.equal(bucket.grad_data, torch.full((12,), 0.5 ** 2))
     return rows
 
 
@@ -428,11 +546,20 @@ def main():
         torch, buffers, DistributedDataParallelConfig, capture, cmd, timing_mode='off')
     assert [row['collective_keys'] for row in untimed] == [row['collective_keys'] for row in first_and_later]
     assert [row['events'][0]['trigger_op'] for row in untimed] == ['dp_allreduce', 'backward_step']
+    # Pipeline stages after the first never dispatch from the backward; both windows must still
+    # observe the bubble launch the schedule uses there.
+    bubble = check_pipeline_bubble_launch(
+        torch, buffers, DistributedDataParallelConfig, capture, cmd)
+    untimed_bubble = check_pipeline_bubble_launch(
+        torch, buffers, DistributedDataParallelConfig, capture, cmd, timing_mode='off')
+    assert [row['events'][0]['trigger_op'] for row in untimed_bubble] == ['dp_allreduce'] * 2
+    assert [row['events'][0]['bucket_numel'] for row in bubble] == [12, 12]
     replay_fixture = check_bucket_replay_handles(torch, buffers, DistributedDataParallelConfig)
     result = {'first_and_later_batches': first_and_later, 'untimed_first_and_later_batches': untimed,
+        'pipeline_bubble_launch': bubble, 'untimed_pipeline_bubble_launch': untimed_bubble,
         'execution_completed': True, 'passed': True, 'python': sys.version,
         'torch': torch.__version__, 'cases': cases, 'bucket_replay_fixture': replay_fixture,
-        'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
+        'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved, both when the backward hooks dispatch on the first pipeline stage and when the schedule launches from the pipeline bubble on later stages. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
     with options.output.open('x') as stream:
         json.dump(result, stream, indent=2)
     print('TARGET_GRADIENT_BUCKETS_PASS', len(cases), flush=True)

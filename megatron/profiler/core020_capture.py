@@ -75,11 +75,11 @@ class CoarseCapture:
             current_iter=self.current["ordinal"], args=self.cmd_args, **metadata)
 
     @contextmanager
-    def operation(self, name, state=None):
+    def operation(self, name, state=None, **metadata):
         if self.current is None:
             yield
             return
-        cmd = self.command(name, state)
+        cmd = self.command(name, state, **metadata)
         previous = self.cmd_type.get_current_cmd()
         previous_active = self.active_command
         self.cmd_type.set_current_cmd(cmd)
@@ -222,6 +222,54 @@ class CoarseCapture:
             with patch.object(torch.distributed, "all_reduce", communicate):
                 return function(bucket_group, *args, **kwargs)
         return synchronize
+
+    @contextmanager
+    def reduction_phase(self, config, model):
+        """Hold the step's one data-parallel reduction command across both of its call sites.
+
+        On pipeline stages after the first the schedule withholds ``enable_grad_sync()`` through the
+        whole backward (schedules.py:2473-2474 and 2503-2504 guard it with ``grad_sync_first_stage``),
+        so no backward hook dispatches and the schedule launches every bucket together in the pipeline
+        bubble through ``config.grad_sync_func`` at schedules.py:2520-2523, immediately before
+        ``config.finalize_model_grads_func`` at schedules.py:2536. The first stage never reaches the
+        bubble call at all, because ``enable_grad_sync()`` clears the ``no_sync_context`` that guards
+        it. Both calls are the same data-parallel reduction, so they share one command: the bubble
+        launch then carries a trigger the released stream actually contains, and its gradient scaling
+        and coalesced collective run inside that command's range instead of outside every range.
+
+        With overlapped reductions the command no longer performs the collective itself: it launches
+        the buckets and waits for them. ``wait_flush_only`` is the existing label for that, and the
+        simulator needs it to pair the command with the bucket records; without it the command reads
+        as a shape-less synchronous reduction, which drops both the wait and the command's own work.
+        """
+        launch_grads, finalize_grads = config.grad_sync_func, config.finalize_model_grads_func
+        overlapped = model[0].ddp_config.overlap_grad_reduce
+        span = ExitStack()
+        entered = []
+
+        def enter():
+            if not entered:
+                entered.append(span.enter_context(self.operation("dp_allreduce", "finalize",
+                    op_semantics="wait_flush_only" if overlapped else None)))
+
+        @wraps(finalize_grads)
+        def finalize(*args, **kwargs):
+            enter()
+            try:
+                return finalize_grads(*args, **kwargs)
+            finally:
+                span.close()
+
+        @wraps(launch_grads)
+        def launch(*args, **kwargs):
+            enter()
+            return launch_grads(*args, **kwargs)
+
+        with span, ExitStack() as patches:
+            patches.enter_context(patch.object(config, "finalize_model_grads_func", finalize))
+            if launch_grads is not None:
+                patches.enter_context(patch.object(config, "grad_sync_func", launch))
+            yield
 
     def _overlap_gradient_buckets(self, bucket_group, function, args, kwargs, current):
         if (current is None or self.current is None
@@ -537,15 +585,12 @@ class CoarseCapture:
                             self.optimizer_collective(torch.distributed.all_reduce)))
                         stack.enter_context(patch.object(P2PCommunicator, "_communicate",
                             self.pipeline(P2PCommunicator._communicate)))
-                        stack.enter_context(patch.object(_ParamAndGradBucketGroup, "start_grad_sync",
-                            self.gradient_buckets(_ParamAndGradBucketGroup.start_grad_sync)))
-                        stack.enter_context(patch.object(_ParamAndGradBucketGroup, "finish_grad_sync",
-                            self.finish_gradient_buckets(_ParamAndGradBucketGroup.finish_grad_sync)))
                         for name, group in (("_allreduce_non_tensor_model_parallel_grads", "tp"),
                                             ("_allreduce_embedding_grad", "ep")):
                             stack.enter_context(patch.object(gradient_finalization, name,
                                 self.finalization_allreduce(getattr(gradient_finalization, name), group)))
-                    elif self.record_overlap_events:
+                    if (self.cmd_args.do_trace or self.cmd_args.trace_kernel_ground_truth_phase
+                            or self.record_overlap_events):
                         stack.enter_context(patch.object(_ParamAndGradBucketGroup, "start_grad_sync",
                             self.gradient_buckets(_ParamAndGradBucketGroup.start_grad_sync)))
                         stack.enter_context(patch.object(_ParamAndGradBucketGroup, "finish_grad_sync",
@@ -553,8 +598,7 @@ class CoarseCapture:
                     for model in bound.arguments["model"]:
                         stack.enter_context(patch.object(model, "forward", self.timed(model.forward, "forward_step")))
                     stack.enter_context(patch.object(optimizer, "step", optimizer_step))
-                    stack.enter_context(patch.object(config, "finalize_model_grads_func",
-                        self.timed(config.finalize_model_grads_func, "dp_allreduce", "finalize")))
+                    stack.enter_context(self.reduction_phase(config, bound.arguments["model"]))
                     torch.cuda.synchronize()
                     observation = nullcontext()
                     if self.cmd_args.trace_kernel_ground_truth:

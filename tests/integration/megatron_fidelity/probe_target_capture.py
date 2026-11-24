@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack, contextmanager
 import importlib.util
+from itertools import product
 import json
 from pathlib import Path
 import sys
@@ -67,8 +68,11 @@ def main():
             return float(stop.value - self.value)
 
     class Model(torch.nn.Module):
-        def __init__(self):
+        def __init__(self, overlap_grad_reduce):
             super().__init__()
+            # train_step receives the DistributedDataParallel chunks, so the reduction command reads
+            # the real reduction configuration from here.
+            self.ddp_config = SimpleNamespace(overlap_grad_reduce=overlap_grad_reduce)
             self.linear = torch.nn.Linear(4, 1, bias=False)
         def set_input_tensor(self, tensors):
             pass
@@ -93,9 +97,11 @@ def main():
     original = {"step": training.train_step, "forward": schedules.forward_step,
                 "backward": schedules.backward_step, "loss": schedules.forward_step_calc_loss}
     cases = []
-    for mode in ("off", "on", "nvtx", "on_nvtx"):
+    # Native overlap windows pass --record-overlap-events; every other window leaves it off, so both
+    # settings of the bucket observation have to be covered against the same installation.
+    for mode, overlap_events in product(("off", "on", "nvtx", "on_nvtx"), (False, True)):
         for rank, stage in ((0, 0), (2, 1)):
-            model = Model()
+            model = Model(overlap_events)
             optimizer = Optimizer(model)
             config = TransformerConfig(num_layers=2, hidden_size=4, num_attention_heads=1,
                 gradient_accumulation_fusion=False, deallocate_pipeline_outputs=False)
@@ -103,6 +109,14 @@ def main():
             def finalize(models, *args, **kwargs):
                 finalized.append(1)
             config.finalize_model_grads_func = finalize
+            grad_sync_commands = []
+
+            def grad_sync(parameters):
+                # Pipeline stages after the first launch every bucket here, in the schedule's
+                # bubble. reduction_phase must already have entered the step's one dp_allreduce
+                # command, so the launch is attributable and its kernels carry a range.
+                grad_sync_commands.append(getattr(meter.active_command, "name_cmd", None))
+            config.grad_sync_func = grad_sync
             args = SimpleNamespace(rank=rank)
             batch = torch.ones(1, 4)
             entry = SimpleNamespace(get_batch=lambda iterator: batch)
@@ -150,11 +164,19 @@ def main():
                     output, tokens = schedules.forward_step(forward_step_func, None, model[0], 4,
                         None, store, config, 1, current_microbatch=microbatch, is_last_stage=stage == 1)
                     schedules.backward_step(None, output, None, config)
+                # The bucket observation is installed for the trace windows and for any window that
+                # was asked to record overlap events, and only for those.
+                expected_buckets = mode != "off" or overlap_events
+                patched = capture._ParamAndGradBucketGroup.start_grad_sync is not bucket_start
+                assert patched == expected_buckets, (mode, overlap_events, patched)
+                config.grad_sync_func(model[0].parameters())
                 config.finalize_model_grads_func(model)
                 optimizer.step()
                 return "native_step_result"
 
             meter = capture.CoarseCapture(cmd.CMD, 0, mode)
+            meter.record_overlap_events = overlap_events
+            bucket_start = capture._ParamAndGradBucketGroup.start_grad_sync
             labels = []
             active_labels = []
             engine_context = []
@@ -193,6 +215,8 @@ def main():
                     result = training.train_step(forward_func, None, [model], optimizer, None, config, None, iteration=7)
                     assert result == "native_step_result"
                 assert training.train_step is native_step and config.finalize_model_grads_func is finalize
+                assert config.grad_sync_func is grad_sync
+                assert grad_sync_commands == ["dp_allreduce"]
                 assert torch.distributed.all_reduce is native_all_reduce
                 assert torch.distributed.broadcast is native_broadcast
                 assert P2PCommunicator._communicate is native_p2p
@@ -215,6 +239,11 @@ def main():
                 assert names.count("forward_step") == names.count("backward_step") == 4
                 assert names.count("loss_func") == (4 if stage == 1 else 0)
                 assert names.count("dp_allreduce") == names.count("optimizer_step") == 1
+                # The label follows the reduction configuration, because an overlapped reduction only
+                # launches and waits inside this command instead of reducing within it.
+                reduction = next(row["trace"] for row in sample["commands"] if row["name"] == "dp_allreduce")
+                expected_semantics = "wait_flush_only" if overlap_events else "None"
+                assert f"op_semantics={expected_semantics}" in reduction, (overlap_events, reduction)
                 scalar = next(command for command in sample["commands"] if command["name"] == "optimizer_step")
                 assert len(scalar["sub_operations"]) == 1
                 assert 'input__shape=[]' in scalar["sub_operations"][0]
@@ -241,7 +270,9 @@ def main():
                     meter.current = None
             else:
                 assert not names and not meter.traces
-            cases.append({"timing_mode": mode, "rank": rank, "stage": stage,
+            assert capture._ParamAndGradBucketGroup.start_grad_sync is bucket_start
+            cases.append({"timing_mode": mode, "record_overlap_events": overlap_events,
+                "rank": rank, "stage": stage,
                 "forward": sample["forward_count"], "backward": sample["backward_count"],
                 "optimizer": sample["optimizer_count"], "trace_operations": len(names),
                 "nvtx_ranges": len(labels), "native_p2p_calls": len(transport_calls),
