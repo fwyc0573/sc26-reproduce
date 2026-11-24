@@ -1,6 +1,7 @@
 """Repetition-local Q6 arithmetic and descriptive Dense comparison tables."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+import json
 import math
 from statistics import median
 
@@ -116,6 +117,138 @@ def compare_steps(samples, repetitions=(0, 1, 2), case="dense"):
             "passed": complete and all(row["verdict"] == "PASS" for row in formal)}
 
 
+def _overlap_intervals(intervals):
+    merged = []
+    for start, end in sorted(intervals):
+        if not all(isinstance(value, (int, float)) and math.isfinite(value) for value in (start, end)) or end < start:
+            raise ValueError("Overlap intervals must have finite ordered boundaries")
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+
+
+def _bucket_identity(metadata):
+    """Capture UUIDs change across runs; layout and participating ranks do not."""
+    keys = ("buffer_id", "bucket_id", "comm_func", "bucket_numel", "bucket_numel_unpadded", "grad_dtype")
+    result = {key: metadata[key] for key in keys}
+    result["group_ranks"] = sorted(metadata["group_ranks"])
+    return result
+
+
+def _rank_overlap(rank, *, native):
+    intervals = rank.get("compute_intervals_ms")
+    if intervals is None:
+        intervals = [(op["join_time"], op["finish_time"]) for op in rank["compute"]
+                     if op["name"] != "dp_allreduce"]
+    compute = _overlap_intervals(intervals)
+    commands = defaultdict(list)
+    for op in rank["compute"]:
+        if op.get("cmd_uid"):
+            commands[op["cmd_uid"]].append(op)
+    buckets = []
+    for op in rank["communication"]:
+        metadata = op.get("trace_metadata", {})
+        if metadata.get("trace_event_type") != "ddp_grad_comm":
+            continue
+        if native and (metadata.get("timing_domain") != "actual" or metadata.get("metadata_only") is not False):
+            raise ValueError("Native overlap comparison requires actual bucket observations")
+        start, end = op["join_time"], op["finish_time"]
+        _overlap_intervals([(start, end)])
+        trigger_uid = metadata["trigger_cmd_uid"]
+        triggers = commands[trigger_uid]
+        if len(triggers) != 1:
+            raise ValueError(f"Bucket {metadata['comm_uid']} needs exactly one trigger {trigger_uid}")
+        trigger = triggers[0]
+        duration = end - start
+        hidden = sum(max(0.0, min(end, right) - max(start, left)) for left, right in compute)
+        record = {"identity": _bucket_identity(metadata), "comm_uid": metadata["comm_uid"],
+            "trigger_cmd_uid": trigger_uid, "trigger_name": trigger["name"],
+            "trigger_start_ms": trigger["join_time"], "start_ms": start, "finish_ms": end,
+            "launch_offset_ms": start - trigger["join_time"], "duration_ms": duration,
+            "hidden_ms": hidden, "hidden_share": hidden / duration if duration else None,
+            "exposed_ms": max(0.0, duration - hidden)}
+        if native:
+            record.update(capture_launch_timestamp_ms=metadata["launch_timestamp_ms"],
+                          capture_completion_observed_timestamp_ms=metadata["completion_observed_timestamp_ms"])
+            for field in ("launch_marker_start_ns", "profile_minus_capture_launch_ms"):
+                if field in op:
+                    record[field] = op[field]
+        buckets.append(record)
+    buckets.sort(key=lambda row: (row["start_ms"], row["comm_uid"]))
+    intersections = []
+    for index, left in enumerate(buckets):
+        for right in buckets[index + 1:]:
+            intersection = min(left["finish_ms"], right["finish_ms"]) - max(left["start_ms"], right["start_ms"])
+            if intersection > 0:
+                intersections.append({"left_comm_uid": left["comm_uid"], "right_comm_uid": right["comm_uid"],
+                    "start_ms": max(left["start_ms"], right["start_ms"]),
+                    "finish_ms": min(left["finish_ms"], right["finish_ms"]), "intersection_ms": intersection})
+    duration = sum(row["duration_ms"] for row in buckets)
+    hidden = sum(row["hidden_ms"] for row in buckets)
+    return {"bucket_count": len(buckets), "buckets": buckets,
+            "serialization_intersections": intersections, "serialized": not intersections,
+            "totals": {"duration_ms": duration, "hidden_ms": hidden,
+                       "exposed_ms": sum(row["exposed_ms"] for row in buckets),
+                       "hidden_share": hidden / duration if duration else None}}
+
+
+def compare_overlap(native_ranks, simulation, case="dense_overlap"):
+    """Compare each rank's buckets without thresholds or cross-rank averaging."""
+    case = get_case(case)
+    if not case.overlap_grad_reduce:
+        raise ValueError("Overlap structure requires a registered overlap case")
+    simulated_ranks = simulation["ranks"]
+    for ranks in (native_ranks, simulated_ranks):
+        if sorted(row["rank"] for row in ranks) != list(range(case.world)):
+            raise ValueError("Overlap comparison needs exactly every case rank")
+    result = []
+    for rank in range(case.world):
+        actual = _rank_overlap(next(row for row in native_ranks if row["rank"] == rank), native=True)
+        predicted = _rank_overlap(next(row for row in simulated_ranks if row["rank"] == rank), native=False)
+        by_identity = []
+        duplicate_uids = []
+        for source in (actual, predicted):
+            grouped = defaultdict(list)
+            uids = Counter(row["comm_uid"] for row in source["buckets"])
+            duplicate_uids.append(sorted(uid for uid, count in uids.items() if count != 1))
+            for row in source["buckets"]:
+                key = json.dumps(row["identity"], sort_keys=True)
+                grouped[key].append(row)
+            by_identity.append(grouped)
+        native_by_id, simulated_by_id = by_identity
+        missing = [json.loads(key) for key in sorted(native_by_id.keys() - simulated_by_id.keys())]
+        unexpected = [json.loads(key) for key in sorted(simulated_by_id.keys() - native_by_id.keys())]
+        duplicates = {label: [json.loads(key) for key, rows in grouped.items() if len(rows) != 1]
+                      for label, grouped in zip(("native", "simulated"), by_identity)}
+        matched = []
+        for key in sorted(native_by_id.keys() & simulated_by_id.keys()):
+            if len(native_by_id[key]) != 1 or len(simulated_by_id[key]) != 1:
+                continue
+            native_bucket, simulated_bucket = native_by_id[key][0], simulated_by_id[key][0]
+            metrics = ("launch_offset_ms", "duration_ms", "hidden_ms", "hidden_share", "exposed_ms")
+            matched.append({"identity": json.loads(key), "native": native_bucket, "simulated": simulated_bucket,
+                "delta": {metric: (simulated_bucket[metric] - native_bucket[metric]
+                                   if native_bucket[metric] is not None and simulated_bucket[metric] is not None else None)
+                          for metric in metrics}})
+        exact = bool(actual["bucket_count"]) and not (missing or unexpected or any(duplicates.values()) or any(duplicate_uids))
+        result.append({"rank": rank, "native": actual, "simulated": predicted,
+            "bucket_count_delta": predicted["bucket_count"] - actual["bucket_count"],
+            "exact_bucket_match": exact, "missing_buckets": missing, "unexpected_buckets": unexpected,
+            "duplicate_buckets": duplicates,
+            "duplicate_comm_uids": dict(zip(("native", "simulated"), duplicate_uids)), "matched_buckets": matched,
+            "totals_delta": {metric: (predicted["totals"][metric] - actual["totals"][metric]
+                                      if predicted["totals"][metric] is not None and actual["totals"][metric] is not None else None)
+                             for metric in actual["totals"]}})
+    return {"ranks": result, "exact_bucket_match": all(row["exact_bucket_match"] for row in result),
+            "simulated_serialized": all(row["simulated"]["serialized"] for row in result),
+            "thresholds": None,
+            "identity_fields": ["rank", "buffer_id", "bucket_id", "comm_func", "bucket_numel", "bucket_numel_unpadded", "grad_dtype", "group_ranks"],
+            "hidden_share_definition": "Intersection with same-rank compute interval union divided by bucket duration; totals sum bucket milliseconds within each rank. Zero-duration share is null.",
+            "simulated_compute_basis": "Compute timeline intervals (including compute sub-operations); DP wait envelopes excluded."}
+
+
 def render_markdown(report):
     def number(value):
         return "undefined" if value is None else f"{value:.6f}"
@@ -179,6 +312,17 @@ def render_markdown(report):
             identity = row.get("mode", f"rank{row.get('rank')} {row.get('phase')}")
             actual, predicted = row["actual"], row["predicted"]
             lines.append(f"| {identity} | {number(predicted['median_ms'])} | {number(predicted['min_ms'])}–{number(predicted['max_ms'])} | {number(actual['median_ms'])} | {number(actual['min_ms'])}–{number(actual['max_ms'])} | {row['three_repetitions']} |")
+    if "overlap_structure" in report:
+        structure = report["overlap_structure"]
+        lines.extend(["", "## Overlap Structure", "",
+            "Per-rank, per-step observations; deltas are simulated minus native. No structural error thresholds are assigned. Full per-bucket offsets, hidden shares, interval intersections and unmatched identities remain in JSON.",
+            "", structure["native_timing_basis"], "",
+            "| Rep | Sample | Rank | Native buckets | Simulated buckets | Exact identities | Native hidden/total ms | Simulated hidden/total ms | Hidden share delta | Simulated intersections |",
+            "| ---: | ---: | ---: | ---: | ---: | --- | --- | --- | ---: | ---: |"])
+        for sample in structure["samples"]:
+            for row in sample["ranks"]:
+                actual, predicted = row["native"], row["simulated"]
+                lines.append(f"| {sample['repetition']} | {sample['ordinal']} | {row['rank']} | {actual['bucket_count']} | {predicted['bucket_count']} | {row['exact_bucket_match']} | {number(actual['totals']['hidden_ms'])}/{number(actual['totals']['duration_ms'])} | {number(predicted['totals']['hidden_ms'])}/{number(predicted['totals']['duration_ms'])} | {number(row['totals_delta']['hidden_share'])} | {len(predicted['serialization_intersections'])} |")
     lines.extend(["", "## Qualification and Limitations", "", f"Q6 complete: {report.get('q6_complete', False)}; Q6 passed: {report.get('q6_passed', False)}."])
     lines.extend("- " + limitation for limitation in report.get("limitations", []))
     return "\n".join(lines) + "\n"

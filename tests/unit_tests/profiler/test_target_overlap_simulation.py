@@ -1,0 +1,414 @@
+"""CPU overlap admission and per-rank native/simulated structural comparisons."""
+
+from copy import deepcopy
+import importlib
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+INTEGRATION = ROOT / "tests/integration/megatron_fidelity"
+
+
+@pytest.fixture
+def modules(monkeypatch):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    monkeypatch.setenv("SIMULATOR_HARDWARE_TYPE", "H800_SXM")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
+    return (importlib.import_module("analyze_target_dense_q6"),
+            importlib.import_module("target_dense_q6"),
+            importlib.import_module("simulate_trace_step"))
+
+
+def trace_line(rank, name, **fields):
+    return f"rank:{rank}:{name}(" + ",".join(f"{key}={value}" for key, value in fields.items()) + ")"
+
+
+def synthetic_traces(overlap=True, ordinal=5):
+    """Real parser fields with 3/3/1/1 buckets; all four microbatches retained."""
+    result = {}
+    for rank in range(4):
+        lines = []
+        timestamp = 1000.0 + rank * 100
+        operations = (("get_batch", .1), ("forward_step", 2), ("send_forward", .1),
+                      ("recv_backward", .1), ("backward_step", 4)) if rank < 2 else (
+                      ("recv_forward", .1), ("get_batch", .1), ("forward_step", 2),
+                      ("backward_step", 4), ("send_backward", .1))
+        for batch in range(4):
+            for name, duration in operations:
+                timestamp += duration
+                extra = {"group_kind": "pp", "input__shape": [8, 1, 16], "input__dtype": "torch.float32"} if name.startswith(("send_", "recv_")) else {}
+                state = "cooldown" if name in ("backward_step", "recv_backward", "send_backward") else "warmup"
+                lines.append(trace_line(rank, name, stage_id=rank // 2, batch_id=4 * ordinal + batch,
+                    mg_state=state, duration=duration, timestamp=timestamp,
+                    cmd_uid=f"{name}-r{rank}-{batch}", sub_operations=[], **extra))
+                if name == "backward_step" and batch == 3 and overlap:
+                    for bucket in range(3 if rank < 2 else 1):
+                        launch = timestamp - duration + 1 + bucket * .01
+                        lines.append(trace_line(rank, "ddp_grad_comm", comm_uid=f"fake-r{rank}-b{bucket}",
+                            iter=ordinal, stage_id=rank // 2, mg_state="cooldown", group_kind="dp", comm_func="allreduce",
+                            buffer_id=0, bucket_id=bucket, bucket_offset=bucket * 10000000,
+                            bucket_numel=10000000, bucket_numel_unpadded=9999999, param_count=1,
+                            trigger_cmd_uid=f"backward_step-r{rank}-3", trigger_op="backward_step",
+                            trigger_batch_id=4 * ordinal + batch, trigger_timestamp_ms=launch,
+                            launch_timestamp_ms=launch, launch_return_timestamp_ms=launch + .01,
+                            completion_observed_timestamp_ms=launch + .02, timing_domain="metadata_only",
+                            metadata_only=True, status="completed", logical_stream_role="dp_comm",
+                            grad_dtype="torch.float32", group_ranks=[0, 1] if rank < 2 else [2, 3],
+                            data_parallel_world_size=2, wait_cmd_uid=f"wait-r{rank}",
+                            duration=.02, timestamp=launch + .02, sub_operations=[]))
+        timestamp += .2
+        wait = dict(op_semantics="metadata_placeholder", finalize_base_duration_ms=.2) if overlap else {}
+        lines.append(trace_line(rank, "dp_allreduce", stage_id=rank // 2, batch_id=ordinal,
+            mg_state="finalize", duration=.2, timestamp=timestamp, cmd_uid=f"wait-r{rank}",
+            group_kind="dp", input__shape=[10000000], input__dtype="torch.float32", sub_operations=[], **wait))
+        lines.append(trace_line(rank, "optimizer_step", stage_id=rank // 2, batch_id=ordinal,
+            mg_state="finalize", duration=.5, timestamp=timestamp + .5, cmd_uid=f"opt-r{rank}", sub_operations=[]))
+        result[rank] = lines
+    return result
+
+
+def run_synthetic(analysis, simulator, tmp_path, *, overlap, case):
+    traces, schedule = analysis.prepare_sample(synthetic_traces(overlap), tmp_path, "dense")
+    return simulator.simulate(traces, schedule, world_size=4, local_size=4,
+        pp_size=2, tp_size=1, exp_size=1, microbatches=4, case=case)
+
+
+def test_real_scheduler_admits_asymmetric_overlap_and_preserves_bucket_metadata(modules, tmp_path):
+    analysis, _, simulator = modules
+    result = run_synthetic(analysis, simulator, tmp_path, overlap=True, case="dense_overlap")
+    assert result["execution_completed"] and result["overlap_mode"] == "on"
+    assert result["slowdown_enabled"] is False
+    counts = []
+    for rank in result["ranks"]:
+        buckets = [op for op in rank["communication"] if "trace_metadata" in op]
+        counts.append(len(buckets))
+        assert all(op["trace_metadata"]["metadata_only"] is True for op in buckets)
+        assert all(left["finish_time"] <= right["join_time"] for left, right in zip(buckets, buckets[1:]))
+        assert len({op["trace_metadata"]["comm_uid"] for op in buckets}) == len(buckets)
+    assert counts == [3, 3, 1, 1]
+    assert any(op["join_time"] > 1 + next(comp["join_time"] for comp in result["ranks"][0]["compute"]
+                   if comp["cmd_uid"] == op["trace_metadata"]["trigger_cmd_uid"])
+               for op in result["ranks"][0]["communication"] if "trace_metadata" in op)
+
+
+@pytest.mark.parametrize("overlap,case,message", [
+    (False, "dense_overlap", "forced on"), (True, "dense", "force-disabled"),
+    (True, "expert_replicas", "force-disabled"), (True, "tensor_parallel", "force-disabled")])
+def test_real_scheduler_strict_case_assertions(modules, tmp_path, overlap, case, message):
+    analysis, _, simulator = modules
+    with pytest.raises(ValueError, match=message):
+        run_synthetic(analysis, simulator, tmp_path, overlap=overlap, case=case)
+
+
+@pytest.mark.parametrize("case", ["dense", "expert_replicas", "tensor_parallel"])
+def test_non_overlap_registry_cases_keep_identical_timeline(modules, tmp_path, case):
+    analysis, _, simulator = modules
+    expected = run_synthetic(analysis, simulator, tmp_path / "dense", overlap=False, case="dense")
+    observed = run_synthetic(analysis, simulator, tmp_path / "case", overlap=False, case=case)
+    assert observed["overlap_mode"] == "off" and observed["ranks"] == expected["ranks"]
+    assert observed["distributed_step_ms"] == expected["distributed_step_ms"]
+
+
+def comparison_fixture():
+    native, simulated = [], []
+    for rank in range(4):
+        communication = []
+        for bucket in range(3 if rank < 2 else 1):
+            start = 2 + bucket * 4
+            communication.append({"join_time": start, "finish_time": start + 4,
+                "trace_metadata": {"trace_event_type": "ddp_grad_comm", "comm_uid": f"native-r{rank}-b{bucket}",
+                    "trigger_cmd_uid": f"native-trigger-{rank}", "buffer_id": 0, "bucket_id": bucket,
+                    "comm_func": "allreduce", "bucket_numel": 10, "bucket_numel_unpadded": 9,
+                    "grad_dtype": "torch.float32", "group_ranks": [0, 1] if rank < 2 else [2, 3],
+                    "launch_timestamp_ms": start + 1000, "completion_observed_timestamp_ms": start + 1004,
+                    "timing_domain": "actual", "metadata_only": False}})
+        row = {"rank": rank, "compute": [{"name": "backward_step", "cmd_uid": f"native-trigger-{rank}",
+                "join_time": 0, "finish_time": 20}], "compute_intervals_ms": [[0, 3], [2, 4], [5, 7], [10, 12]],
+                "communication": communication}
+        native.append(row)
+        predicted = deepcopy(row)
+        predicted["compute"][0]["cmd_uid"] = f"fake-trigger-{rank}"
+        for op in predicted["communication"]:
+            op["trace_metadata"].update(comm_uid=op["trace_metadata"]["comm_uid"].replace("native", "fake"),
+                trigger_cmd_uid=f"fake-trigger-{rank}", timing_domain="metadata_only", metadata_only=True)
+        predicted["compute_intervals_ms"] = [[0, 4], [6, 8], [10, 12]]
+        simulated.append(predicted)
+    return native, {"ranks": simulated}
+
+
+def test_overlap_metrics_keep_rank_asymmetry_union_and_signed_differences(modules):
+    _, q6, _ = modules
+    native, simulation = comparison_fixture()
+    simulation["ranks"][0]["communication"][0]["join_time"] = 3
+    result = q6.compare_overlap(native, simulation)
+    assert result["exact_bucket_match"] and result["thresholds"] is None
+    assert [rank["native"]["bucket_count"] for rank in result["ranks"]] == [3, 3, 1, 1]
+    bucket = result["ranks"][0]["matched_buckets"][0]
+    assert bucket["native"]["launch_offset_ms"] == 2
+    assert bucket["simulated"]["launch_offset_ms"] == 3
+    assert bucket["delta"]["launch_offset_ms"] == 1
+    assert bucket["native"]["hidden_ms"] == 3  # [2,4] + [5,6], no double count
+    assert bucket["native"]["hidden_share"] == .75
+    assert bucket["simulated"]["hidden_ms"] == 1
+    assert bucket["delta"]["hidden_ms"] == -2
+    assert result["ranks"][0]["native"]["totals"]["hidden_ms"] == 6
+    assert result["ranks"][2]["native"]["totals"]["hidden_ms"] == 3
+
+
+@pytest.mark.parametrize("mutation", ["missing", "duplicate", "invented", "changed_payload", "duplicate_uid"])
+def test_bucket_identity_hard_check_reports_mismatch(modules, mutation):
+    _, q6, _ = modules
+    native, simulation = comparison_fixture()
+    buckets = simulation["ranks"][0]["communication"]
+    if mutation == "missing":
+        buckets.pop()
+    elif mutation == "duplicate":
+        buckets.append(deepcopy(buckets[0]))
+    elif mutation == "invented":
+        extra = deepcopy(buckets[0])
+        extra["trace_metadata"].update(bucket_id=123, comm_uid="invented")
+        buckets.append(extra)
+    elif mutation == "changed_payload":
+        buckets[0]["trace_metadata"]["bucket_numel"] += 1
+    else:
+        buckets[1]["trace_metadata"]["comm_uid"] = buckets[0]["trace_metadata"]["comm_uid"]
+    result = q6.compare_overlap(native, simulation)
+    assert not result["exact_bucket_match"]
+    assert all(row["exact_bucket_match"] for row in result["ranks"][1:])
+    rank = result["ranks"][0]
+    assert rank["missing_buckets"] or rank["unexpected_buckets"] or any(rank["duplicate_buckets"].values()) or any(rank["duplicate_comm_uids"].values())
+
+
+def test_serialization_intersections_are_data_and_zero_duration_share_is_null(modules):
+    _, q6, _ = modules
+    native, simulation = comparison_fixture()
+    simulation["ranks"][0]["communication"][0]["finish_time"] = 8
+    simulation["ranks"][1]["communication"][0]["finish_time"] = 2
+    result = q6.compare_overlap(native, simulation)
+    assert result["exact_bucket_match"] and not result["simulated_serialized"]
+    assert result["ranks"][0]["simulated"]["serialization_intersections"][0]["intersection_ms"] == 2
+    assert result["ranks"][1]["matched_buckets"][0]["simulated"]["hidden_share"] is None
+    json.dumps(result, allow_nan=False)
+
+
+def test_native_profile_alignment_uses_trigger_uid_and_gpu_compute_union(modules):
+    analysis, q6, _ = modules
+    with sqlite3.connect(":memory:") as connection:
+        connection.execute("CREATE TABLE NVTX_EVENTS(start INT,end INT,globalTid INT,text TEXT)")
+        connection.executemany("INSERT INTO NVTX_EVENTS VALUES(?,?,?,?)", [
+            (0, 20000000, 1, "cmd_trace|rank=0|op=backward_step|cmd_uid=native-trigger-0"),
+            (2000000, 2100000, 1, "ddp_grad_bucket|rank=0|buffer=0|bucket=0")])
+        ranges = analysis.overlap_profile_ranges(connection)
+    fields = comparison_fixture()[0][0]["communication"][0]["trace_metadata"]
+    fields.update(iter=5)
+    lines = [trace_line(0, "ddp_grad_comm", **fields)]
+    step = {"start_ns": 0, "end_ns": 20000000,
+            "activities": [{"start_ns": 3000000, "end_ns": 5000000, "kind": "compute"}]}
+    row = analysis.native_overlap_timeline(lines, step, ranges, 0, 5)
+    measured = q6._rank_overlap(row, native=True)
+    assert measured["buckets"][0]["launch_offset_ms"] == 2
+    assert measured["buckets"][0]["hidden_ms"] == 2
+    assert measured["buckets"][0]["profile_minus_capture_launch_ms"] == -1000
+    with pytest.raises(ValueError, match="one matching trigger"):
+        analysis.native_overlap_timeline(lines, step, ranges[:1], 0, 5)
+
+
+def test_capture_groups_overlay_by_iter_and_keeps_trigger_and_asymmetry(modules, monkeypatch, tmp_path):
+    analysis, _, _ = modules
+    lines = {rank: [line for ordinal in range(5, 15) for line in synthetic_traces(ordinal=ordinal)[rank]] for rank in range(4)}
+    class Inputs:
+        def json(self, unused):
+            return {"samples": [{"ordinal": ordinal, "commands": []} for ordinal in range(15)]}
+        def bind(self, filename):
+            return Path(filename)
+    monkeypatch.setattr(analysis.timing, "expected_counts", lambda *args: {})
+    monkeypatch.setattr(analysis.timing, "validate_capture", lambda *args: None)
+    grouped = {}
+    for rank in range(4):
+        path = tmp_path / f"rank{rank}.txt"
+        path.write_text("\n".join(lines[rank]))
+        _, grouped[rank] = analysis.capture_samples(Inputs(), "unused", path, rank, "on", "dense_overlap")
+        assert set(grouped[rank]) == set(range(5, 15))
+        assert all(sum(":ddp_grad_comm(" in line for line in sample) == (3 if rank < 2 else 1)
+                   for sample in grouped[rank].values())
+    traces, schedule = analysis.prepare_sample({rank: grouped[rank][7] for rank in range(4)}, tmp_path / "step", "dense_overlap")
+    assert "trigger_batch_id=31" in (traces / "rank0.txt").read_text()
+    assert "ddp_grad_comm" not in (schedule / "stage0_scheduling_plan.txt").read_text()
+
+
+@pytest.mark.parametrize("overlap,case,success,message", [
+    (True, "dense_overlap", True, None), (False, "dense", True, None),
+    (False, "dense_overlap", False, "forced on"), (True, "dense", False, "force-disabled")])
+def test_harness_cli_strict_modes(modules, tmp_path, overlap, case, success, message):
+    analysis, _, _ = modules
+    traces, schedule = analysis.prepare_sample(synthetic_traces(overlap), tmp_path / "inputs", "dense")
+    report = tmp_path / "simulation.json"
+    command = [sys.executable, "-B", str(INTEGRATION / "simulate_trace_step.py"), "--case", case,
+        "--trace-directory", str(traces), "--schedule-directory", str(schedule), "--report", str(report),
+        "--world-size", "4", "--local-size", "4", "--pp-size", "2", "--tp-size", "1", "--exp-size", "1", "--microbatches", "4"]
+    completed = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=ROOT)
+    (tmp_path / "harness.log").write_text(completed.stdout)
+    assert (completed.returncode == 0) is success, completed.stdout
+    if success:
+        result = json.loads(report.read_text())
+        assert result["execution_completed"] and result["overlap_mode"] == ("on" if overlap else "off")
+    else:
+        assert message in completed.stdout and not report.exists()
+
+
+def test_simulate_sample_uses_real_harness_and_checks_source_uids(modules, tmp_path):
+    analysis, _, _ = modules
+    result = analysis.simulate_sample("event_on", 0, 5, synthetic_traces(), 60, tmp_path,
+        python=sys.executable, case="dense_overlap")
+    assert result["command"][result["command"].index("--case") + 1] == "dense_overlap"
+    simulation = json.loads(Path(result["simulation"]).read_text())
+    assert simulation["case"] == "dense_overlap" and result["predicted_ms"] > 0
+    assert result["simulation_sha256"] == analysis.sha256(result["simulation"])
+
+
+def reference():
+    return {"repetitions": [{"repetition": repetition, "complete_steps": True, "orphan_correlation_count": 0,
+        "ranks": [{"rank": rank, "samples": [{"ordinal": ordinal, "qualified": True,
+            "compute": {"active_ms": 3}, "phases": {phase: {"active_ms": 1} for phase in ("forward", "backward", "optimizer")}}
+            for ordinal in range(5, 15)]} for rank in range(4)]} for repetition in range(3)]}
+
+
+@pytest.mark.parametrize("missing_bucket", [False, True])
+def test_formal_q6_wires_native_structure_for_each_rank_and_step(modules, monkeypatch, tmp_path, missing_bucket):
+    analysis, q6, _ = modules
+    native, simulation = comparison_fixture()
+    matrix = {"case": "dense_overlap", "commands": [{"repetition": repetition, "rank": rank, "mode": mode,
+        "rank_business": (repetition, rank, mode), "trace": "unused", "profile": (repetition, rank, mode)}
+        for repetition in range(3) for rank in range(4) for mode in ("on", "nvtx", "on_nvtx")]}
+    capture = reference()
+    capture["overlap_samples"] = [{"repetition": rep, "ordinal": ordinal, "ranks": native}
+        for rep in range(3) for ordinal in range(5, 15)]
+    actual = {(rep, ordinal): 40 for rep in range(3) for ordinal in range(5, 15)}
+    monkeypatch.setattr(analysis, "capture_samples", lambda *args, **kwargs:
+        ({"samples": [{"ordinal": ordinal} for ordinal in range(15)]},
+         {ordinal: ["trace"] for ordinal in range(5, 15)}))
+    monkeypatch.setattr(analysis, "observed_profile", lambda inputs, identity, *args, **kwargs:
+        {"steps": [{"label": f"dense_native_sample|rank={identity[1]}|sample={ordinal}"} for ordinal in range(15)]})
+    monkeypatch.setattr(analysis, "summarize_steps", lambda observed, *args, **kwargs:
+        {"ranks": [reference()["repetitions"][0]["ranks"][int(observed["steps"][0]["label"].split("rank=")[1].split("|")[0])]],
+         "orphan_correlation_count": 0})
+    monkeypatch.setattr(analysis, "event_totals", lambda *args, **kwargs: {phase: 3 if phase == "total" else 1 for phase in analysis.PHASES})
+    def no_projection(*args):
+        raise ValueError("DDP overlap offsets require separate active-time qualification")
+    monkeypatch.setattr(analysis, "convert_trace", no_projection)
+    def simulate(mode, rep, ordinal, ranks, value, output, **kwargs):
+        assert kwargs["case"] == "dense_overlap" and set(ranks) == set(range(4))
+        path = tmp_path / f"{mode}-{rep}-{ordinal}.json"
+        predicted = deepcopy(simulation)
+        if missing_bucket and (rep, ordinal) == (1, 8):
+            predicted["ranks"][0]["communication"].pop()
+        path.write_text(json.dumps(predicted))
+        return {"mode": mode, "repetition": rep, "ordinal": ordinal, "actual_ms": value,
+                "predicted_ms": value, "simulation": str(path)}
+    monkeypatch.setattr(analysis, "simulate_sample", simulate)
+    result = analysis.analyze_formal(None, matrix, capture, actual, tmp_path)
+    structure = result["overlap_structure"]
+    assert structure["complete"] and structure["exact_bucket_match"] is (not missing_bucket)
+    assert len(structure["samples"]) == 30
+    assert all(len(sample["ranks"]) == 4 for sample in structure["samples"])
+    assert len(result["simulation_samples"]) == 60  # both event modes, active conversion refused
+    assert result["compute"]["passed"] and result["steps"]["passed"]
+    markdown = q6.render_markdown({"case": "dense_overlap", "scope": "Synthetic", "overlap_structure": structure})
+    assert "Overlap Structure" in markdown and "Native buckets" in markdown
+    json.dumps(result, allow_nan=False)
+
+
+def test_dense_overlap_cpu_source_freeze_uses_own_native_timing_and_parser(modules, monkeypatch, tmp_path):
+    analysis, _, _ = modules
+    launcher = importlib.import_module("submit_target_dense_q6_analysis")
+    case = analysis.get_case("dense_overlap")
+    receipt = {"image": launcher.IMAGE, "terminal": {"phase": "Succeeded"}, "owner_exit_code": 0,
+               "freeze_released": True, "source_hashes_unchanged": True, "source_sha256": {}}
+    for suffix in ("submission", "plan", "business", "verified"):
+        (tmp_path / f"{case.prefix}_native_timing_{suffix}_{case.marker}.json").write_text(json.dumps(receipt))
+    for rank in range(4):
+        (tmp_path / f"{case.prefix}_timing_submission_matrix_rank{rank}.json").write_text(json.dumps(dict(receipt, rank=rank)))
+    matrix = tmp_path / "matrix.json"
+    matrix.write_text(json.dumps({"case": case.name, "marker": "matrix", "protocol": {"warmup_steps": 5,
+        "measured_steps": 10, "repetitions": 3, "compute_error_limit": .05,
+        "simulated_step_error_limit": .10, "trimming": False, "scaling": False}}))
+    files = launcher.source_files("formal", tmp_path, matrix, case=case)
+    assert INTEGRATION / "simulate_trace_step.py" in files
+    assert INTEGRATION / "target_dense_q6.py" in files
+    assert ROOT / "megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py" in files
+    assert tmp_path / f"{case.prefix}_native_timing_business_{case.marker}.json" in files
+    assert not any("20261119dw" in str(path) or "20261119dl" in str(path) for path in files)
+    verify_sources = launcher.verify_sources
+    def verify_fixture(hashes):
+        for filename, expected in hashes.items():
+            assert launcher.sha256(filename) == expected
+        # Private pytest scratch is not a worker mount; check traversal for repo sources.
+        verify_sources({filename: expected for filename, expected in hashes.items() if Path(filename).is_relative_to(ROOT)})
+    monkeypatch.setattr(launcher, "verify_sources", verify_fixture)
+    plan = launcher.prepare_plan("formal", "synthetic", matrix, tmp_path)
+    assert plan["case"] == case.name and plan["native_marker"] == case.marker
+    assert plan["gpu"] == 0 and len(plan["prerequisites"]) == 5
+    assert not Path(plan["plan_path"]).exists()
+
+
+def test_attribute_native_collects_all_overlap_ranks_samples_and_uses_strict_residuals(modules, monkeypatch, tmp_path):
+    analysis, _, _ = modules
+    commands = [{"tag": f"repetition{rep}_nvtx", "repetition": rep, "case": "dense_overlap",
+        "world_size": 4, "directory": str(tmp_path)} for rep in range(3)]
+    native, _ = comparison_fixture()
+    steps, ranges = [], []
+    for rank in range(4):
+        lines = []
+        for ordinal in range(15):
+            origin_ns = (rank * 10000 + ordinal * 100) * 1000000
+            steps.append({"label": f"dense_native_sample|rank={rank}|sample={ordinal}",
+                "start_ns": origin_ns, "end_ns": origin_ns + 50000000, "activities": []})
+            ranges.append({"start_ns": origin_ns, "end_ns": origin_ns + 20000000, "tid": rank,
+                "kind": "command", "fields": {"rank": str(rank), "cmd_uid": f"native-trigger-{rank}", "op": "backward_step"}})
+            for bucket, operation in enumerate(native[rank]["communication"]):
+                fields = dict(operation["trace_metadata"], iter=ordinal)
+                lines.append(trace_line(rank, "ddp_grad_comm", **fields))
+                ranges.append({"start_ns": origin_ns + (2 + bucket * 4) * 1000000,
+                    "end_ns": origin_ns + (2 + bucket * 4) * 1000000 + 100,
+                    "tid": rank, "kind": "bucket", "fields": {"rank": str(rank), "buffer": "0", "bucket": str(bucket)}})
+        (tmp_path / f"rank{rank}.txt").write_text("\n".join(lines))
+    class Inputs:
+        def json(self, filename):
+            return {"warmup_steps": 5, "measured_steps": 10, "commands": commands}
+        def bind(self, filename):
+            assert Path(filename).is_relative_to(tmp_path)
+            return Path(filename)
+    monkeypatch.setattr(analysis, "export_commands", lambda *args: commands)
+    def observed(*args, **kwargs):
+        assert kwargs["include_overlap"] is True
+        return {"steps": steps, "overlap_ranges": ranges}
+    def summarize(*args, **kwargs):
+        assert kwargs["case"] == "dense_overlap" and kwargs["residual_kind"] is None
+        return {"qualified_compute": False}
+    monkeypatch.setattr(analysis, "observed_profile", observed)
+    monkeypatch.setattr(analysis, "summarize_steps", summarize)
+    result = analysis.attribute_native(Inputs(), tmp_path, tmp_path / "out", "dense_overlap")
+    assert len(result["overlap_samples"]) == 30 and not result["qualified_compute"]
+    for sample in result["overlap_samples"]:
+        assert [len(rank["communication"]) for rank in sample["ranks"]] == [3, 3, 1, 1]
+
+
+def test_simulated_hidden_share_counts_compute_suboperations_and_excludes_wait(modules):
+    _, q6, _ = modules
+    native, simulation = comparison_fixture()
+    rank = simulation["ranks"][0]
+    rank.pop("compute_intervals_ms")
+    # The parent has a zero-duration command anchor; only its executed compute sub-op covers the bucket.
+    rank["compute"][0]["finish_time"] = 0
+    rank["compute"].extend([
+        {"name": "comp_subop", "join_time": 2, "finish_time": 4},
+        {"name": "dp_allreduce", "join_time": 4, "finish_time": 20}])
+    result = q6.compare_overlap(native, simulation)
+    assert result["ranks"][0]["matched_buckets"][0]["simulated"]["hidden_ms"] == 2
+    assert result["ranks"][0]["matched_buckets"][1]["simulated"]["hidden_ms"] == 0

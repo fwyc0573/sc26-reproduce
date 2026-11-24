@@ -1,10 +1,11 @@
 """Analyze target Dense native/formal captures, or a clearly labelled local preview."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 from statistics import median
@@ -16,7 +17,7 @@ from analyze_nsys_launches import analyze, step_ordinal
 from analyze_old_dense_native_controls import PHASE_OPERATIONS, export_commands, summarize_steps
 from build_active_compute_trace import convert_trace, trace_utils
 from prepare_old_dense_simulation import rebase_step_trace
-from target_dense_q6 import PHASES, compare_compute, compare_steps, error, render_markdown, spread
+from target_dense_q6 import PHASES, compare_compute, compare_steps, compare_overlap, error, render_markdown, spread
 import target_dense_timing_matrix as timing
 from target_timing_cases import CASES, get_case
 
@@ -86,7 +87,7 @@ def native_steps(inputs, business_path, verified_path, case="dense"):
     if not verified.get("passed"):
         raise ValueError("Native trace-off reference must be independently verified")
     business = inputs.json(business_path, verified["business_sha256"])
-    commands = business["commands"] if case.family == "dense" else [row for row in business["commands"] if row["mode"] == "off"]
+    commands = business["commands"] if case.name == "dense" else [row for row in business["commands"] if row["mode"] == "off"]
     if (not business.get("execution_completed")
             or (business["warmup_steps"], business["measured_steps"], business["repetitions"]) != (5, 10, 3)
             or sorted(row["repetition"] for row in commands) != [0, 1, 2]):
@@ -122,7 +123,7 @@ def native_steps(inputs, business_path, verified_path, case="dense"):
                      "repetition_medians_ms": medians, "descriptive": spread(medians)}
 
 
-def observed_profile(inputs, profile, database, destination, warmup_steps=5):
+def observed_profile(inputs, profile, database, destination, warmup_steps=5, include_overlap=False):
     destination.parent.mkdir(parents=True, exist_ok=True)
     scratch_sqlite = None
     try:
@@ -139,6 +140,8 @@ def observed_profile(inputs, profile, database, destination, warmup_steps=5):
                 subprocess.run(command, check=True, stdout=output, stderr=subprocess.STDOUT)
         with sqlite3.connect("file:" + str(Path(database).resolve()) + "?mode=ro", uri=True) as connection:
             result = analyze(connection, "dense_native_sample", warmup_steps=warmup_steps)
+            if include_overlap:
+                result["overlap_ranges"] = overlap_profile_ranges(connection)
     finally:
         if scratch_sqlite is not None:
             scratch_sqlite.unlink(missing_ok=True)
@@ -171,6 +174,76 @@ def observed_profile(inputs, profile, database, destination, warmup_steps=5):
     return result
 
 
+def overlap_profile_ranges(connection):
+    """Keep parent CMD ranges and bucket launch markers in Nsight's clock domain."""
+    columns = {row[1] for row in connection.execute("PRAGMA table_info(NVTX_EVENTS)")}
+    text = "COALESCE(n.text,s.value)" if "textId" in columns else "n.text"
+    join = " LEFT JOIN StringIds s ON n.textId=s.id" if "textId" in columns else ""
+    result = []
+    for start, end, tid, label in connection.execute(
+            "SELECT n.start,n.end,n.globalTid," + text + " FROM NVTX_EVENTS n" + join +
+            " WHERE n.end>n.start ORDER BY n.start"):
+        if not label or not label.startswith(("cmd_trace|", "ddp_grad_bucket|")):
+            continue
+        fields = dict(part.split("=", 1) for part in label.split("|")[1:] if "=" in part)
+        if label.startswith("cmd_trace|") and "phase" in fields:
+            continue
+        result.append({"start_ns": start, "end_ns": end, "tid": tid, "fields": fields,
+                       "kind": "bucket" if label.startswith("ddp_grad_bucket|") else "command"})
+    return result
+
+
+def native_overlap_timeline(lines, step, ranges, rank, ordinal):
+    """Align actual bucket observations to their own NVTX launch markers.
+
+    perf_counter and Nsight timestamps are not assumed to share an epoch. The
+    marker begins just after the recorded launch sample; use its start as the
+    profile-domain launch anchor and retain the observed completion duration.
+    """
+    events = [fields for observed_rank, name, fields in map(trace_utils.parse_trace_line, lines)
+              if name == "ddp_grad_comm" and observed_rank == rank and fields.get("iter") == ordinal]
+    if not events:
+        raise ValueError(f"Native overlap has no actual bucket events: rank {rank} sample {ordinal}")
+    selected = [row for row in ranges if step["start_ns"] <= row["start_ns"] < step["end_ns"]
+                and row["fields"].get("rank") == str(rank)]
+    commands = [row for row in selected if row["kind"] == "command"]
+    buckets = [row for row in selected if row["kind"] == "bucket"]
+    compute = [{"name": row["fields"]["op"], "cmd_uid": row["fields"].get("cmd_uid"),
+                "join_time": row["start_ns"] / 1e6, "finish_time": row["end_ns"] / 1e6}
+               for row in commands]
+    communication = []
+    used_markers = set()
+    for event in events:
+        if event.get("timing_domain") != "actual" or event.get("metadata_only") is not False:
+            raise ValueError("Native overlap requires actual, non-metadata-only bucket timing")
+        triggers = [row for row in commands if row["fields"].get("cmd_uid") == event["trigger_cmd_uid"]]
+        markers = [row for row in buckets if row["fields"].get("buffer") == str(event["buffer_id"])
+                   and row["fields"].get("bucket") == str(event["bucket_id"])]
+        if len(triggers) != 1 or len(markers) != 1:
+            raise ValueError("Native bucket needs one matching trigger CMD and NVTX launch marker")
+        marker = markers[0]
+        marker_identity = (marker["start_ns"], marker["tid"])
+        if marker_identity in used_markers:
+            raise ValueError("Native bucket launch marker was matched more than once")
+        used_markers.add(marker_identity)
+        launch = event["launch_timestamp_ms"]
+        completion = event["completion_observed_timestamp_ms"]
+        if not all(isinstance(value, (int, float)) and math.isfinite(value) for value in (launch, completion)) or completion < launch:
+            raise ValueError("Native bucket has invalid observed launch/completion timestamps")
+        start = marker["start_ns"] / 1e6
+        communication.append({"name": "dp_allreduce", "cmd_uid": event["comm_uid"],
+            "join_time": start, "finish_time": start + completion - launch,
+            "duration": completion - launch, "trace_metadata": {"trace_event_type": "ddp_grad_comm", **event},
+            "launch_marker_start_ns": marker["start_ns"],
+            "profile_minus_capture_launch_ms": start - launch})
+    if len(used_markers) != len(buckets):
+        raise ValueError("Native profile contains unmatched bucket launch markers")
+    return {"rank": rank, "compute": compute, "communication": communication,
+            "compute_intervals_ms": [[row["start_ns"] / 1e6, row["end_ns"] / 1e6]
+                                     for row in step["activities"] if row["kind"] == "compute"],
+            "timing_basis": "per-bucket NVTX launch anchor plus actual observed completion duration"}
+
+
 def attribute_native(inputs, directory, output, case="dense"):
     case = get_case(case)
     native = inputs.json(Path(directory) / "native_controls.json")
@@ -180,15 +253,36 @@ def attribute_native(inputs, directory, output, case="dense"):
     if any(row["world_size"] != case.world for row in commands) or len(commands) != 3:
         raise ValueError("Native compute reference must be three complete case repetitions")
     repetitions = []
+    overlap_samples = []
     for command in commands:
         tag = command["tag"]
         analysis = observed_profile(inputs, Path(directory) / (tag + ".nsys-rep"),
-                                    Path(directory) / (tag + ".sqlite"), output / (tag + ".sqlite"))
-        summary = summarize_steps(analysis, 5, 10, case.world, residual_kind="native", case=case.name)
+                                    Path(directory) / (tag + ".sqlite"), output / (tag + ".sqlite"),
+                                    **({"include_overlap": True} if case.overlap_grad_reduce else {}))
+        summary = summarize_steps(analysis, 5, 10, case.world,
+                                  residual_kind=None if case.overlap_grad_reduce else "native", case=case.name)
         summary.update(repetition=command["repetition"], tag=tag)
         repetitions.append(summary)
+        if case.overlap_grad_reduce:
+            source = next(row for row in native["commands"] if row["tag"] == tag)
+            if source.get("case") != case.name:
+                raise ValueError("Native overlap profile belongs to another case")
+            rank_lines = {rank: inputs.bind(Path(source["directory"]) / f"rank{rank}.txt").read_text().splitlines()
+                          for rank in range(case.world)}
+            for ordinal in range(5, 15):
+                ranks = []
+                for rank in range(case.world):
+                    steps = [step for step in analysis["steps"] if step_ordinal(step["label"]) == ordinal
+                             and f"|rank={rank}|" in step["label"]]
+                    if len(steps) != 1:
+                        raise ValueError("Native overlap needs one profile step per rank/sample")
+                    ranks.append(native_overlap_timeline(rank_lines[rank], steps[0], analysis["overlap_ranges"], rank, ordinal))
+                overlap_samples.append({"repetition": command["repetition"], "ordinal": ordinal, "ranks": ranks})
         print("TARGET_DENSE_NATIVE_ATTRIBUTED", tag, summary["qualified_compute"], flush=True)
-    return {"repetitions": repetitions, "qualified_compute": all(row["qualified_compute"] for row in repetitions)}
+    result = {"repetitions": repetitions, "qualified_compute": all(row["qualified_compute"] for row in repetitions)}
+    if case.overlap_grad_reduce:
+        result["overlap_samples"] = overlap_samples
+    return result
 
 
 def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense"):
@@ -202,10 +296,11 @@ def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense")
     if mode in ("on", "on_nvtx"):
         parsed = [(line, *trace_utils.parse_trace_line(line)[1:]) for line in lines]
         offsets = {name: min(fields["batch_id"] for _, operation, fields in parsed if operation == name)
-                   for _, name, _ in parsed}
+                   for _, name, _ in parsed if name != "ddp_grad_comm"}
         for line, name, fields in parsed:
             width = 1 if name in ("dp_allreduce", "optimizer_step") else case.microbatches
-            ordinal = 5 + (fields["batch_id"] - offsets[name]) // width
+            ordinal = (fields["iter"] if name == "ddp_grad_comm" else
+                       5 + (fields["batch_id"] - offsets[name]) // width)
             if ordinal not in range(5, 15):
                 raise ValueError("Trace command is outside the measured window")
             grouped[ordinal].append(line)
@@ -241,19 +336,27 @@ def prepare_sample(lines_by_rank, directory, case="dense"):
     schedule.mkdir()
     rebased = {}
     for rank in range(case.world):
-        rebased[rank], _ = rebase_step_trace(lines_by_rank[rank])
+        # Overlays are attached by trigger UID by the engine, never scheduled as coarse commands.
+        coarse = [line for line in lines_by_rank[rank] if trace_utils.parse_trace_line(line)[1] != "ddp_grad_comm"]
+        aligned, _ = rebase_step_trace(coarse)
+        coarse_lines = iter(aligned)
+        rebased[rank] = [line if trace_utils.parse_trace_line(line)[1] == "ddp_grad_comm" else next(coarse_lines)
+                         for line in lines_by_rank[rank]]
         with (traces / f"rank{rank}.txt").open("x") as output:
             output.write("\n".join(rebased[rank]) + "\n")
     for stage in range(case.pp):
         stage_ranks = list(case.stage_ranks(stage))
         signatures = [[(name, fields["batch_id"], fields["mg_state"])
-                       for _, name, fields in map(trace_utils.parse_trace_line, rebased[rank])]
+                       for _, name, fields in map(trace_utils.parse_trace_line, rebased[rank])
+                       if name != "ddp_grad_comm"]
                       for rank in stage_ranks]
         if any(signature != signatures[0] for signature in signatures[1:]):
             raise ValueError("Same-stage rank schedules differ")
         stage_lines = []
         for line in rebased[stage_ranks[0]]:
             _, name, fields = trace_utils.parse_trace_line(line)
+            if name == "ddp_grad_comm":
+                continue
             keys = ("batch_id", "mg_state", "description", "group_kind", "input__shape", "input__dtype")
             values = ",".join(f"{key}={fields.get(key)}" for key in keys)
             stage_lines.append(f"stage:{stage}:{name}({values},duration=None)")
@@ -269,7 +372,7 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
     destination = directory / "simulation.json"
     command = [python, "-B", str(Path(__file__).with_name("simulate_trace_step.py")),
                "--trace-directory", str(traces), "--schedule-directory", str(schedule), "--report", str(destination),
-               "--world-size", str(case.world), "--local-size", str(case.world), "--pp-size", str(case.pp),
+               "--case", case.name, "--world-size", str(case.world), "--local-size", str(case.world), "--pp-size", str(case.pp),
                "--tp-size", str(case.tp), "--exp-size", str(case.ep), "--microbatches", str(case.microbatches)]
     if case.family != "dense":
         command.append("--require-measured-collectives")
@@ -281,6 +384,14 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
     simulation = read_json(destination)
     if not simulation["execution_completed"] or simulation["backend"] != "analytical":
         raise ValueError("Simulator did not complete the unchanged analytical path")
+    if case.overlap_grad_reduce:
+        for rank in simulation["ranks"]:
+            expected = Counter(fields["comm_uid"] for _, name, fields in
+                map(trace_utils.parse_trace_line, lines_by_rank[rank["rank"]]) if name == "ddp_grad_comm")
+            observed = Counter(op["trace_metadata"]["comm_uid"] for op in rank["communication"]
+                if op.get("trace_metadata", {}).get("trace_event_type") == "ddp_grad_comm")
+            if expected != observed or any(count != 1 for count in observed.values()):
+                raise ValueError(f"Simulated bucket UIDs differ from source trace on rank {rank['rank']}")
     return {"mode": mode, "repetition": repetition, "ordinal": ordinal, "actual_ms": actual_ms,
             "predicted_ms": simulation["distributed_step_ms"], "command": command,
             "simulation": str(destination), "simulation_sha256": sha256(destination)}
@@ -288,7 +399,7 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
 
 def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2)):
     case = get_case(matrix.get("case", "dense"))
-    case_options = {} if case.family == "dense" else {"case": case.name}
+    case_options = {} if case.name == "dense" else {"case": case.name}
     by_mode = {mode: {"repetitions": []} for mode in ("nvtx", "on_nvtx")}
     traces, active_traces, events = {}, {}, {}
     limitations = []
@@ -368,17 +479,38 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
     complete_windows = {identity for identity in {(row["mode"], row["repetition"]) for row in simulations}
                         if sorted(row["ordinal"] for row in simulations if (row["mode"], row["repetition"]) == identity) == list(range(5, 15))}
     completed = [row for row in simulations if (row["mode"], row["repetition"]) in complete_windows]
-    native_label = "native_dw" if case.family == "dense" else "native_reference"
-    return {"attribution": {native_label: native, "fake_nvtx": by_mode["nvtx"], "fake_on_nvtx": by_mode["on_nvtx"]},
+    overlap = None
+    if case.overlap_grad_reduce:
+        observations = {(row["repetition"], row["ordinal"]): row["ranks"] for row in native["overlap_samples"]}
+        comparisons = []
+        for sample in simulations:
+            if sample["mode"] != "event_on":
+                continue
+            comparison = compare_overlap(observations[sample["repetition"], sample["ordinal"]],
+                                         read_json(sample["simulation"]), case)
+            comparisons.append({"mode": sample["mode"], "repetition": sample["repetition"],
+                                "ordinal": sample["ordinal"], **comparison})
+        complete = {(row["repetition"], row["ordinal"]) for row in comparisons} == {
+            (rep, ordinal) for rep in (0, 1, 2) for ordinal in range(5, 15)}
+        overlap = {"samples": comparisons, "complete": complete,
+                   "simulated_serialized": all(row["simulated_serialized"] for row in comparisons),
+                   "exact_bucket_match": complete and all(row["exact_bucket_match"] for row in comparisons),
+                   "thresholds": None,
+                   "native_timing_basis": "Native NVTX bucket launch marker, actual callback completion duration, and same-rank GPU compute activity union. Marker push follows the perf_counter launch sample; alignment is per bucket, not a calibrated shared clock."}
+    native_label = "native_dw" if case.name == "dense" else "native_reference"
+    result = {"attribution": {native_label: native, "fake_nvtx": by_mode["nvtx"], "fake_on_nvtx": by_mode["on_nvtx"]},
             "compute": compute, "explanatory_compute": explanatory,
             "steps": compare_steps(completed, repetitions, **case_options), "simulation_samples": simulations,
             "simulation_failures": failures, "limitations": limitations}
+    if overlap is not None:
+        result["overlap_structure"] = overlap
+    return result
 
 
 def analyze_admission(inputs, matrix, output):
     timing.validate_matrix(matrix)
     case = get_case(matrix.get("case", "dense"))
-    options = {} if case.family == "dense" else {"case": case.name}
+    options = {} if case.name == "dense" else {"case": case.name}
     selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
     if sorted(row["rank"] for row in selected) != list(range(case.world)):
         raise ValueError("Admission requires repetition-0 on from every case rank")
@@ -439,9 +571,9 @@ def main():
         raise ValueError("CPU analysis requires the exact source-bound job plan")
     plan = read_json(options.job_plan) if options.job_plan else None
     case = get_case(plan.get("case", "dense") if plan else options.case)
-    native_marker = plan.get("native_marker") if plan else options.native_marker
-    case_options = {} if case.family == "dense" else {"case": case.name}
-    prerequisite_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}
+    native_marker = (plan.get("native_marker") if plan else options.native_marker) or (case.marker if case.overlap_grad_reduce else None)
+    case_options = {} if case.name == "dense" else {"case": case.name}
+    prerequisite_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
     if plan:
         from submit_target_dense_q6_analysis import require_prerequisites, verify_sources
 
@@ -458,8 +590,8 @@ def main():
 
         matrix_path = options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
         require_prerequisites(options.kind, TASK, read_json(matrix_path)["marker"], **prerequisite_options)
-    if case.family != "dense" and options.kind == "preview":
-        raise ValueError("Dense diagnostic preview cannot be reused for Qwen")
+    if case.name != "dense" and options.kind == "preview":
+        raise ValueError("Legacy Dense diagnostic preview requires the dense case")
     output = options.output_directory.resolve()
     if plan:
         output.relative_to(CLOUD_BASE)
@@ -475,20 +607,23 @@ def main():
         if options.kind == "preview":
             report["scope"] = "DIAGNOSTIC ONLY: zzdj on_nvtx is Nsight-perturbed, not a formal event_on input. dl compute is not residual-qualified."
             report["manifest"] = inputs.verify_manifest()
+        if case.overlap_grad_reduce:
+            report["limitations"].append("Overlap structural timings are descriptive; native NVTX launch markers follow the capture launch timestamp and are used as per-bucket clock anchors. Native GPU compute intervals and simulated coarse compute spans have different granularity; no calibrated clock-alignment error or structural tolerance is inferred.")
+            report["limitations"].append("Legacy Dense native residual allowances are not reused for overlap; unexplained native work prevents compute qualification.")
         if options.kind not in ("native", "admission"):
             business_path = TASK / "target_dense_native_off_business_20261118ac.json"
             verified_path = TASK / "target_dense_native_off_verified_20261118af.json"
-            if case.family != "dense":
+            if case.name != "dense":
                 business_path = TASK / f"{case.prefix}_native_timing_business_{native_marker}.json"
                 verified_path = TASK / f"{case.prefix}_native_timing_verified_{native_marker}.json"
             actual, reference = native_steps(inputs, business_path, verified_path, **case_options)
             report["native_step_reference"] = reference
         if options.kind in ("native", "formal"):
             directory = CLOUD_BASE / "target_dense_native_nvtx_20261119dw"
-            if case.family != "dense":
+            if case.name != "dense":
                 directory = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}"
             native = attribute_native(inputs, directory, output / "native", **case_options)
-            report["attribution"] = {"native_dw" if case.family == "dense" else "native_reference": native}
+            report["attribution"] = {"native_dw" if case.name == "dense" else "native_reference": native}
             report["native_compute_qualified"] = native["qualified_compute"]
         if options.kind == "admission":
             matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
@@ -505,6 +640,10 @@ def main():
             report.update(analyze_formal(inputs, matrix, native, actual, output, policy))
             report["q6_complete"] = report["compute"]["complete"] and report["steps"]["complete"]
             report["q6_passed"] = report["compute"]["passed"] and report["steps"]["passed"]
+            if case.overlap_grad_reduce:
+                report["q6_complete"] &= report["overlap_structure"]["complete"]
+                report["q6_passed"] &= (report["overlap_structure"]["exact_bucket_match"]
+                                        and report["overlap_structure"]["simulated_serialized"])
             if policy is None:
                 report["limitations"].append("Fake residual allowances are not inherited from native; any fake out-of-CMD work stays unexplained until independently source-bound policy evidence is supplied.")
         if options.kind == "preview":
