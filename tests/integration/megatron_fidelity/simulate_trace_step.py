@@ -14,9 +14,11 @@ sys.path.insert(0, str(ROOT / "megatron-sim-engine"))
 
 from src.core.comm_sim import nccl_comm
 from src.core.simu_engine import MODE_SIMULATE, SimulatorEngine
-from src.core.simulator_config import OverlapConfig
+from src.core.simulator_config import OverlapConfig, SlowdownConfig
 from src.core.static_graphs.parallel_group_manager import ParallelGroupManager
 from src.core.static_graphs.rank_manager import RankManager
+
+from target_timing_cases import CASES, get_case
 
 
 def exact_measured_configuration(gpu_num, across_comm_type, comm_func):
@@ -53,12 +55,17 @@ def operation_record(operation):
             raise ValueError(f"Invalid simulated {field}: {record}")
     if record["finish_time"] < record["join_time"]:
         raise ValueError(f"Reversed simulated interval: {record}")
+    metadata = getattr(operation, "trace_metadata", {}) or {}
+    if metadata.get("trace_event_type") == "ddp_grad_comm":
+        record["trace_metadata"] = dict(metadata)
     return record
 
 
 def simulate(trace_directory, schedule_directory, *, world_size, local_size,
-             pp_size, tp_size, exp_size, microbatches):
-    """Execute every rank with the analytical backend and overlap disabled."""
+             pp_size, tp_size, exp_size, microbatches, case="dense"):
+    """Execute every rank with the registry's strict overlap assertion."""
+    case = get_case(case)
+    overlap_mode = "on" if case.overlap_grad_reduce else "off"
     nccl_comm.set_gpus_per_machine(local_size)
     groups = ParallelGroupManager(local_size=local_size, world_size=world_size,
                                   pp_size=pp_size, tp_size=tp_size, exp_size=exp_size)
@@ -72,7 +79,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         cc_backend_name="analytical",
     )
     engine.optimization_enabled = False
-    engine.simulator_config.overlap = OverlapConfig(mode="off")
+    engine.simulator_config.overlap = OverlapConfig(mode=overlap_mode)
+    engine.simulator_config.slowdown = SlowdownConfig(enabled=False)
     engine._set_mpu_info_and_init_key_relationship(mpu)
     engine._init_tmp_stages_dataset_and_timeline_manager(ranks, mpu)
     engine.validate_global_placement_requirements()
@@ -100,7 +108,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     start = min(rank["start_ms"] for rank in result)
     finish = max(rank["finish_ms"] for rank in result)
     return {
-        "scope": "All-rank overlap-off simulation; accuracy requires a separately matched native reference.",
+        "scope": f"All-rank overlap-{overlap_mode} simulation; accuracy requires a separately matched native reference.",
+        "case": case.name, "overlap_mode": overlap_mode, "slowdown_enabled": False,
         "python": sys.version, "backend": "analytical", "ranks": result,
         "trace_directory": str(trace_directory), "schedule_directory": str(schedule_directory),
         "topology": {"world_size": world_size, "local_size": local_size,
@@ -112,6 +121,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--trace-directory", type=Path, required=True)
     parser.add_argument("--schedule-directory", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
@@ -123,7 +133,7 @@ def main():
         result = simulate(options.trace_directory, options.schedule_directory,
             world_size=options.world_size, local_size=options.local_size,
             pp_size=options.pp_size, tp_size=options.tp_size, exp_size=options.exp_size,
-            microbatches=options.microbatches)
+            microbatches=options.microbatches, case=options.case)
     if options.require_measured_collectives:
         result["require_measured_collectives"] = True
     options.report.parent.mkdir(parents=True, exist_ok=True)

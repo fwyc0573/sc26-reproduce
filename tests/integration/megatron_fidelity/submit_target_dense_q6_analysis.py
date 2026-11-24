@@ -32,12 +32,13 @@ def verify_sources(hashes):
 
 def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="dense", native_marker=None):
     case = get_case(case)
+    native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
     if kind == "admission":
         return []
     filenames = [task / "target_dense_native_nvtx_submission_20261119dw.json"]
-    if case.family != "dense":
+    if case.name != "dense":
         if not native_marker:
-            raise ValueError("Qwen analysis needs the native timing marker")
+            raise ValueError("Case analysis needs the native timing marker")
         filenames = [task / f"{case.prefix}_native_timing_submission_{native_marker}.json"]
     if kind == "formal":
         filenames.extend(task / f"{case.prefix}_timing_submission_{matrix_marker}_rank{rank}.json" for rank in range(case.world))
@@ -61,6 +62,7 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     matrix = Path(matrix).resolve()
     fake_policy = Path(fake_policy).resolve() if fake_policy else None
     case = get_case(case)
+    native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
     scripts = ROOT / "tests/integration/megatron_fidelity"
     files = {scripts / name for name in (
         "analyze_target_dense_q6.py", "submit_target_dense_q6_analysis.py", "target_dense_q6.py",
@@ -73,13 +75,13 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):
         files.update(path for path in simulator.rglob(suffix) if not any(
             part in ("__pycache__", ".pytest_cache", ".git", "tests", "examples") for part in path.relative_to(simulator).parts))
-    case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}
+    case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
     files.update(require_prerequisites(kind, task, read_json(matrix)["marker"], **case_options))
     files.add(matrix)
     if kind == "admission":
         files.update(Path(filename) for filename in read_json(matrix)["source_sha256"])
         return sorted(files)
-    if case.family != "dense":
+    if case.name != "dense":
         for suffix in ("plan", "business", "verified"):
             files.add(task / f"{case.prefix}_native_timing_{suffix}_{native_marker}.json")
         native_receipt = read_json(task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
@@ -122,16 +124,17 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
     fake_policy = Path(fake_policy).resolve() if fake_policy else None
     matrix_data = read_json(matrix)
     case = get_case(matrix_data.get("case", "dense"))
-    case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": native_marker}
+    native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
+    case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
     protocol = matrix_data["protocol"]
     if ((protocol["warmup_steps"], protocol["measured_steps"], protocol["repetitions"]) != (5, 10, 3)
             or protocol["compute_error_limit"] != 0.05 or protocol["simulated_step_error_limit"] != 0.10
             or protocol["trimming"] is not False or protocol["scaling"] is not False):
         raise ValueError("Analysis cannot change the accepted Q6 protocol")
     prerequisites = require_prerequisites(kind, task, matrix_data["marker"], **case_options)
-    prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.family == "dense"
+    prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.name == "dense"
                   else task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
-    if kind == "admission" and case.family != "dense":
+    if kind == "admission" and case.name != "dense":
         prior_path = case.evidence(task)["native_submission"]
     prior = read_json(prior_path)
     if prior["image"] != IMAGE:
@@ -241,7 +244,7 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
         return result
     verify_sources(plan["source_sha256"])
     case = get_case(plan.get("case", "dense"))
-    case_options = {} if case.family == "dense" else {"case": case.name, "native_marker": plan["native_marker"]}
+    case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": plan["native_marker"]}
     require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], **case_options)
     write_json(plan["plan_path"], plan)
     receipt = {**plan, "plan_sha256": plan_hash, "command": command,
