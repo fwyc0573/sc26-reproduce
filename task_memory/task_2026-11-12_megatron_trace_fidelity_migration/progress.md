@@ -7345,3 +7345,62 @@ Full evidence: [test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attemp
   five are missing optional dependencies in this environment (`pandas`, `collective_sim_core`).
   Profiler: `23 failed, 773 passed, 1 error` — the same 23 known failures as the corrected baseline,
   with the three new tests added to the passing count.
+
+- completed 2026-11-24: overlap CPU readiness now executes the capture-seam and gradient-bucket
+  probes for both registered overlap families, and the released plan refuses without them.
+
+  Reason. `probe_target_capture.py` was already asserted to be inside the readiness source freeze,
+  but nothing executed it, so a changed capture probe invalidated the freeze without any check ever
+  running it; `probe_target_gradient_buckets.py` ran only for the Dense family. Both registered
+  overlap cases are pp=2 (`dense_overlap` world 4, `expert_replicas_overlap` world 8), so both
+  depend on the same two seams this milestone changed: the shared reduction command the capture
+  installs over the schedule's two gradient-sync call sites, and the bucket seam it patches. Both
+  probes read only the pinned target source and the case configuration, so neither is family
+  specific.
+
+  Change 1 — `tests/integration/megatron_fidelity/prepare_target_dense_overlap_timing_cpu.py`.
+  Expectation: both families execute three common probes instead of one, and the receipt carries a
+  `capture_fixture` and a `bucket_fixture` entry. Method: the common `commands`/`names` lists gained
+  `probe_target_capture.py` (`capture_seam_fixture`) and `probe_target_gradient_buckets.py`
+  (`gradient_bucket_fixture`); the former Dense-only bucket requires became common; the new capture
+  require asserts the fixture covers both reduction configurations, namely
+  `{record_overlap_events} == {False, True}`, `{timing_mode} == {off, on, nvtx, on_nvtx}` and
+  `{stage} == {0, 1}`; `probe_reports` starts with both common entries. `source_paths` also adds
+  `capture_target_native.py` explicitly, because the native preparation probe runs it as a
+  subprocess and import tracing cannot reach it — previously it entered the freeze only through the
+  Qwen probes' imports, so the Dense family's readiness receipt did not cover the script that
+  produced its own native evidence. Result: both probes PASS against the pinned target
+  (`TARGET_CAPTURE_CPU_PASS 16`, `TARGET_GRADIENT_BUCKETS_PASS 16`, 16 cases each), and both new
+  `timing.require` expressions evaluate True against those actual reports (modes
+  `nvtx/off/on/on_nvtx`, overlap `False/True`, stages `0/1`; replay fixture `passed`,
+  `production_replay_patch_installed`, `async_work_handle_preserved`,
+  `ddp_wait_completed_each_reduction` all true).
+
+  Change 2 — `tests/integration/megatron_fidelity/target_dense_timing_matrix.py`. Expectation: a
+  readiness receipt missing either fixture cannot be consumed by either family. Method:
+  `prerequisites(...)` now requires `readiness["capture_fixture"]["passed"] and
+  readiness["bucket_fixture"]["passed"]` for both families, with the Dense-only `replay` require
+  left under its family branch. Result: because the two keys exist only when the probes ran,
+  dropping either probe from the executed list now breaks the consumption-time gate. The matrix's
+  own overlap freeze already lists `probe_target_gradient_buckets.py` and `capture_target_native.py`
+  and pulls in the readiness receipt's paths, so `probe_target_capture.py` is now frozen on the
+  consumption side too, for both families. This edit is inside `prerequisites`, which the plan
+  byte-identity test stubs, so released plan bytes are unaffected.
+
+  Gates. `tests/unit_tests/profiler/test_target_dense_timing_matrix.py`: the
+  `qwen_overlap_prerequisites` fixture now builds both readiness keys, and
+  `test_qwen_overlap_prerequisites_refuse_incomplete_evidence` gained `capture_seam` and
+  `gradient_bucket` mutations that clear each `passed` flag and assert the refusal, taking that
+  parametrization from 23 to 25 cases. `test_overlap_readiness_freezes_executed_probes_and_transitive_imports`
+  is now parametrized over both families with the actual executed probe list per family; measured
+  while writing it that the Dense family's frozen set did not contain `capture_target_native.py`,
+  which is what Change 1's explicit add fixes.
+
+  Verification. `pytest tests/unit_tests/profiler -q -p no:randomly --continue-on-collection-errors`
+  gives `23 failed, 776 passed, 1 error` — the same 23 known failures as the corrected baseline (20
+  stale residual-policy, 2 gloo, 1 process-group shutdown) plus the one known collection error, with
+  the three new cases added to the passing count. The full readiness entry point itself cannot run
+  in the lead namespace: `prepare_target_overlap_cpu.py` fails in
+  `init_process_group("gloo", ...)` with `gloo/transport/tcp/device.cc:186 ... Operation not
+  permitted`, the same namespace limit that keeps the two gloo tests red, so the end-to-end
+  readiness run stays on the HOST executor.

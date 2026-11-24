@@ -699,6 +699,7 @@ def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
         "cpu_qualification": {"passed": True, "execution_completed": True, "case": case.name,
             "target_source": str(target), "arguments": arguments, "source_sha256": source_hashes["cpu"]},
         "readiness": {"passed": True, "execution_completed": True, "case": case.name,
+            "capture_fixture": {"passed": True}, "bucket_fixture": {"passed": True},
             "dense_replay": {"passed": True, "cases": [{"passed": True}]},
             "parallel_replay": {"passed": True, "timed_parallel_replay_boundaries_exact": 40,
                 "timed_parallel_metadata_records": 40}, "source_sha256": source_hashes["readiness"]},
@@ -739,6 +740,7 @@ def test_prepare_qwen_overlap_matrix_uses_shared_complete_prerequisites(modules,
     "cpu_file", "cpu_arguments", "cpu_hash", "native_target_hash", "training_arguments",
     "deterministic_backward", "empty_layout", "duplicate_layout", "missing_bucket", "duplicate_bucket",
     "readiness_hash", "qualification_hash", "unmeasured_replay", "native_not_released", "qualification_not_released",
+    "capture_seam", "gradient_bucket",
 ])
 def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypatch, tmp_path, failure):
     case, files, docs, save = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
@@ -774,6 +776,10 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
         docs["qualification"]["reductions"].append(copy.deepcopy(docs["qualification"]["reductions"][-1]))
     elif failure == "unmeasured_replay":
         docs["readiness"]["dense_replay"]["cases"] = []
+    elif failure == "capture_seam":
+        docs["readiness"]["capture_fixture"]["passed"] = False
+    elif failure == "gradient_bucket":
+        docs["readiness"]["bucket_fixture"]["passed"] = False
     elif failure.endswith("_not_released"):
         docs[failure.removesuffix("_not_released") + "_submission"]["freeze_released"] = False
     save()
@@ -838,14 +844,19 @@ def test_overlap_qualification_plan_selects_family_and_freezes_ring(modules, mon
     assert command[2] in plan["source_sha256"]
 
 
-def test_overlap_readiness_freezes_executed_probes_and_transitive_imports(modules):
+@pytest.mark.parametrize("case_name, family_probes", [
+    ("dense_overlap", ("probe_target_dense_replay.py",)),
+    ("expert_replicas_overlap", ("probe_target_qwen_parallel_replay.py", "probe_target_qwen_overlap_replay.py")),
+])
+def test_overlap_readiness_freezes_executed_probes_and_transitive_imports(modules, case_name, family_probes):
     readiness = importlib.import_module("prepare_target_dense_overlap_timing_cpu")
-    probes = [INTEGRATION / name for name in ("prepare_target_overlap_cpu.py",
-        "probe_target_qwen_parallel_replay.py", "probe_target_qwen_overlap_replay.py")]
-    paths = set(readiness.source_paths(modules.cases.get_case("expert_replicas_overlap"), Path("/absent"), probes))
+    # Both registered overlap families run two pipeline stages, so both execute the capture seam and
+    # gradient bucket probes and both freeze them next to their own family probes.
+    probes = [INTEGRATION / name for name in ("prepare_target_overlap_cpu.py", "probe_target_capture.py",
+        "probe_target_gradient_buckets.py", *family_probes)]
+    paths = set(readiness.source_paths(modules.cases.get_case(case_name), Path("/absent"), probes))
     assert set(probes) <= paths
-    assert {INTEGRATION / name for name in ("probe_target_capture.py", "target_dense_fake_work.py",
-        "target_moe_work_audit.py", "target_reduction_capture.py", "capture_target_native.py")} <= paths
+    assert {INTEGRATION / name for name in ("target_reduction_capture.py", "capture_target_native.py")} <= paths
 
 
 @pytest.mark.parametrize("case_name", ["dense", "dense_overlap"])

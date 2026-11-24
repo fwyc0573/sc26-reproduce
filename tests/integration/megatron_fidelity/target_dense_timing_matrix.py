@@ -273,8 +273,10 @@ def prerequisites(paths, case="dense", task=None):
                 and readiness["case"] == case.name
                 and all(readiness_target.values()),
                 "Overlap fake replay CPU readiness is incomplete or stale")
+        require(readiness["capture_fixture"]["passed"] and readiness["bucket_fixture"]["passed"],
+                "Overlap capture seam and bucket CPU readiness is incomplete")
         if case.family == "dense":
-            require(readiness["replay"]["passed"] and readiness["bucket_fixture"]["passed"],
+            require(readiness["replay"]["passed"],
                     "Dense overlap fake replay CPU readiness is incomplete")
         else:
             require(readiness["dense_replay"]["passed"] and readiness["dense_replay"]["cases"]
