@@ -121,7 +121,7 @@ _OVERLAP = Path(__file__).with_name("overlap_cases")
 CASES.update({
     "dense_overlap": TimingCase("dense_overlap", "dense", 4, 1, 2, 1, 4, 8,
         "target_dense_overlap_native_inputs", "20261121b3inputsb", "target_dense_overlap_operand", "20261121b3inputsb",
-        "20261121b3formal", DENSE_PHASES, {"native": None, "fake": None},
+        "20261121b3formal2", DENSE_PHASES, {"native": None, "fake": None},
         overlap_grad_reduce=True, bucket_size=10_000_000, configuration=_OVERLAP / "dense_overlap.json"),
     "expert_replicas_overlap": TimingCase("expert_replicas_overlap", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputsb",

@@ -12,8 +12,12 @@ from unittest.mock import patch
 from probe_target_capture import load
 
 
-def check_first_and_later_batches(torch, buffers, config_type, capture, cmd):
-    """Run pinned readiness/start/finish/reset methods across the first-batch seam."""
+def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, timing_mode="on"):
+    """Run pinned readiness/start/finish/reset methods across the first-batch seam.
+
+    ``timing_mode="off"`` is the native operand window: CMD keeps no global current command, so
+    the same records must come from the command the capture itself entered.
+    """
     group = object()
     calls, waits = [], []
     clock = {"seconds": 2000.0}
@@ -52,7 +56,8 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd):
         def __init__(self, **kwargs):
             super().__init__(use_cuda=False, **kwargs)
 
-    meter = capture.CoarseCapture(Command, 0, "on")
+    meter = capture.CoarseCapture(Command, 0, timing_mode)
+    meter.record_overlap_events = timing_mode == "off"
     meter.rank, meter.stage = 0, 0
     rows = []
     with ExitStack() as stack:
@@ -84,6 +89,7 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd):
             assert len(events) == 2
             for event in events:
                 assert event["status"] == "completed"
+                assert event["timing_domain"] == "actual" and event["metadata_only"] is False
                 assert event["completion_source"] == "work_future_callback"
                 assert event["launch_timestamp_ms"] <= event["completion_observed_timestamp_ms"] <= event["wait_end_timestamp_ms"]
                 if ordinal == 0:
@@ -92,7 +98,15 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd):
                 else:
                     assert event["launch_return_timestamp_ms"] <= event["wait_start_timestamp_ms"]
                     assert event["trigger_op"] == "backward_step"
-            rows.append({"first_batch": ordinal == 0, "events": events, "pending_after_finish": 0})
+            # The worker admits a window by these keys in collective order; see
+            # run_target_native_timing.py validate_native_overlap_rank.
+            keys = [[event["bucket_id"], event["bucket_offset"], event["bucket_numel"],
+                     event["bucket_numel_unpadded"], event["param_count"], event["grad_dtype"],
+                     event["group_ranks"]] for event in events]
+            assert keys == sorted(keys, key=lambda key: key[0])
+            assert len({json.dumps(key) for key in keys}) == len(keys)
+            rows.append({"first_batch": ordinal == 0, "events": events, "pending_after_finish": 0,
+                         "collective_keys": keys})
             bucket_group.reset()
     assert len(calls) == 4 and len(waits) == 2
     assert len([line for line in meter.traces[0] if ":ddp_grad_comm(" in line]) == 4
@@ -408,8 +422,15 @@ def main():
                         'trace': command['trace']})
     first_and_later = check_first_and_later_batches(
         torch, buffers, DistributedDataParallelConfig, capture, cmd)
+    # The native operand window runs --timing-mode off with --record-overlap-events, where CMD
+    # publishes no global current command. It must still observe the same buckets in the same order.
+    untimed = check_first_and_later_batches(
+        torch, buffers, DistributedDataParallelConfig, capture, cmd, timing_mode='off')
+    assert [row['collective_keys'] for row in untimed] == [row['collective_keys'] for row in first_and_later]
+    assert [row['events'][0]['trigger_op'] for row in untimed] == ['dp_allreduce', 'backward_step']
     replay_fixture = check_bucket_replay_handles(torch, buffers, DistributedDataParallelConfig)
-    result = {'first_and_later_batches': first_and_later, 'execution_completed': True, 'passed': True, 'python': sys.version,
+    result = {'first_and_later_batches': first_and_later, 'untimed_first_and_later_batches': untimed,
+        'execution_completed': True, 'passed': True, 'python': sys.version,
         'torch': torch.__version__, 'cases': cases, 'bucket_replay_fixture': replay_fixture,
         'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
     with options.output.open('x') as stream:

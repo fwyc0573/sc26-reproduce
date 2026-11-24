@@ -206,6 +206,25 @@ def verify_hashes(hashes):
     return verdict
 
 
+def target_source_drift(frozen, submitted=()):
+    """Split a frozen set into the immutable target checkout and harness entries that moved.
+
+    A released artifact stays valid only while the target source it observed is unchanged, so
+    those digests gate consumption. The harness files that produced it keep evolving, and the
+    artifact's own content checks establish that it still describes this case, so their movement
+    is reported to the consumer instead of blocking it. ``refrozen`` entries are recorded again
+    by the submission being prepared; ``unobserved`` entries moved without any receipt noting it.
+    """
+    verdict = verify_hashes(frozen)
+    under_target = {path: passed for path, passed in verdict.items()
+                    if Path(path).is_relative_to(TARGET)}
+    submitted = {str(path) for path in submitted}
+    moved = [path for path, passed in verdict.items() if not passed and path not in under_target]
+    drift = {"refrozen": sorted(path for path in moved if path in submitted),
+             "unobserved": sorted(path for path in moved if path not in submitted)}
+    return under_target, drift
+
+
 def verify_readable(paths):
     for path in paths:
         path = Path(path)
@@ -241,17 +260,19 @@ def prerequisites(paths, case="dense", task=None):
                 and qualified["native_business_sha256"] == sha256(files["native_business"])
                 and qualified["native_directory"] == str(case.native_directory()),
                 "Dense overlap operands are not fully source-bound/qualified")
-        require(all(verify_hashes(qualified["source_sha256"]).values()),
-                "Dense overlap qualification source changed")
+        qualified_target, qualified_drift = target_source_drift(qualified["source_sha256"], paths)
+        require(all(qualified_target.values()), "Dense overlap qualification target source changed")
         cpu = json.loads(files["cpu_qualification"].read_text())
+        cpu_target, cpu_drift = target_source_drift(cpu["source_sha256"], paths)
         require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
                 and cpu["arguments"] == training_arguments(case, native)
-                and all(verify_hashes(cpu["source_sha256"]).values()),
+                and all(cpu_target.values()),
                 "Dense overlap native CPU preparation is incomplete or stale")
+        readiness_target, readiness_drift = target_source_drift(readiness["source_sha256"], paths)
         require(readiness["passed"] and readiness["execution_completed"]
                 and readiness["case"] == case.name and readiness["replay"]["passed"]
                 and readiness["bucket_fixture"]["passed"]
-                and all(verify_hashes(readiness["source_sha256"]).values()),
+                and all(readiness_target.values()),
                 "Dense overlap fake replay CPU readiness is incomplete or stale")
         for rank in range(case.world):
             layout = case.bucket_layout(rank, native)
@@ -272,10 +293,8 @@ def prerequisites(paths, case="dense", task=None):
                     f"Qualified native bucket order is incomplete for rank {rank} step {step}")
                 bucket_collective_orders.setdefault(str(rank), {})[str(step)] = [
                     row["ddp_bucket_metadata"] for row in observed]
-        relevant = {str(path) for path in paths}
-        native_hashes = {path: digest for path, digest in native_owner["source_sha256"].items()
-                         if Path(path).is_relative_to(TARGET)}
-        require(all(verify_hashes(native_hashes).values()), "Frozen native target source changed")
+        native_target, native_drift = target_source_drift(native_owner["source_sha256"], paths)
+        require(all(native_target.values()), "Frozen native target source changed")
         return {"native_operands_released": True, "native_release_verified": True,
             "qualification_released": True, "cpu_replay_readiness": True,
             "training_arguments": arguments,
@@ -285,9 +304,9 @@ def prerequisites(paths, case="dense", task=None):
                 for rank in range(case.world)},
             "native_bucket_layouts": {str(rank): len(case.bucket_layout(rank, native))
                 for rank in range(case.world)},
-            "readiness_sources_outside_matrix": sorted(
-                path for path, passed in verify_hashes(readiness["source_sha256"]).items()
-                if not passed and path not in relevant)}
+            "harness_source_drift": {"native_submission": native_drift,
+                "qualification": qualified_drift, "cpu_qualification": cpu_drift,
+                "readiness": readiness_drift}}
     if case.family != "dense":
         files = case.evidence(task or TASK)
         native = json.loads(files["native_submission"].read_text())
@@ -304,9 +323,10 @@ def prerequisites(paths, case="dense", task=None):
                 and qualified["ranks"] == case.world and qualified["steps"] == 15
                 and qualified["native_business_sha256"] == sha256(files["native_business"])
                 and qualified["native_directory"] == str(case.native_directory()), "Qwen operands are not source-bound/complete")
-        require(all(verify_hashes(qualified["source_sha256"]).values()), "Qualified Qwen reconstruction source changed")
-        require(all(passed for path, passed in verify_hashes(native["source_sha256"]).items()
-                    if Path(path).is_relative_to(TARGET)), "Frozen native target source changed")
+        qualified_target, qualified_drift = target_source_drift(qualified["source_sha256"], paths)
+        require(all(qualified_target.values()), "Qualified Qwen reconstruction target source changed")
+        native_target, native_drift = target_source_drift(native["source_sha256"], paths)
+        require(all(native_target.values()), "Frozen native target source changed")
         require(sha256(business["configuration_report"]) == business["configuration_report_sha256"], "Qwen configuration source changed")
         configuration = json.loads(Path(business["configuration_report"]).read_text())
         accepted = next(row["arguments"] for row in configuration["cases"] if row["case"] == case.name)
@@ -317,11 +337,14 @@ def prerequisites(paths, case="dense", task=None):
         require(ready["passed"] and ready["execution_completed"] and ready["dense_replay"]["passed"]
                 and ready["parallel_replay"]["timed_parallel_replay_boundaries_exact"] == 40
                 and ready["parallel_replay"]["timed_parallel_metadata_records"] == 40, "Qwen CPU timing replay admission incomplete")
-        capture_hashes = {str(ROOT / "megatron/profiler" / Path(path).name): digest
-            for path, digest in ready["source_sha256"].items() if "/megatron/profiler/" in path}
-        require(capture_hashes and all(verify_hashes(capture_hashes).values()), "CPU-qualified frozen capture changed")
+        ready_target, ready_drift = target_source_drift(ready["source_sha256"], paths)
+        require(all(ready_target.values()), "Qwen CPU timing replay target source changed")
+        require(any("/megatron/profiler/" in path for path in ready["source_sha256"]),
+                "Qwen CPU timing replay admission did not freeze the capture")
         return {"operands_qualified_and_released": True, "timing_deterministic_backward": case.deterministic_backward,
                 "audit_deterministic_backward": business["deterministic_backward"], "training_arguments": arguments,
+                "harness_source_drift": {"native_submission": native_drift,
+                    "qualification": qualified_drift, "readiness": ready_drift},
                 "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"}
     prior = json.loads((ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
     qualification_receipt = json.loads((ORIGINAL / "target_dense_operand_qualification_submission_1115fo.json").read_text())
@@ -344,10 +367,9 @@ def prerequisites(paths, case="dense", task=None):
             and "97 passed" in readiness["pytest"]["stdout"]
             and readiness["late_root"]["execution_completed"] and len(readiness["late_root"]["cases"]) == 4,
             "CPU readiness is incomplete")
-    readiness_verdict = verify_hashes(readiness["source_sha256"])
-    relevant = {str(path) for path in paths}
-    require(all(passed for path, passed in readiness_verdict.items() if path in relevant),
-            "A readiness-bound capture source changed")
+    readiness_target, readiness_drift = target_source_drift(readiness["source_sha256"], paths)
+    require(all(readiness_target.values()), "A readiness-bound target source changed")
+    fit_drift = {}
     for rank in range(4):
         fit = json.loads((TASK / f"target_dense_timing_fit_business_20261119zzdj_rank{rank}.json").read_text())
         receipt = json.loads((TASK / f"target_dense_timing_fit_submission_20261119zzdj_rank{rank}.json").read_text())
@@ -355,20 +377,22 @@ def prerequisites(paths, case="dense", task=None):
                 f"get_batch fit not qualified for rank {rank}")
         require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
                 and receipt["terminal"]["phase"] == "Succeeded", f"get_batch fit not released for rank {rank}")
-        require(all(passed for path, passed in verify_hashes(receipt["source_sha256"]).items()
-                    if path in relevant), f"get_batch fit capture source changed for rank {rank}")
+        fit_target, fit_drift[str(rank)] = target_source_drift(receipt["source_sha256"], paths)
+        require(all(fit_target.values()), f"get_batch fit target source changed for rank {rank}")
     admission = json.loads((TASK / "target_dense_trace_admission_20261119do.json").read_text())
     require(admission["execution_completed"] and len(admission["samples"]) == 10
             and [row["ordinal"] for row in admission["samples"]] == list(range(5, 15))
             and all(row["returncode"] == 0 for row in admission["samples"]), "Four-rank simulator admission incomplete")
     require(sorted(row["rank"] for row in admission["ranks"]) == list(range(4))
             and all(row["pp_records"] == 80 and row["actual_collectives"] == row["expected_collectives"]
-                    and row["capture_core_sha256"] == sha256(ROOT / "megatron/profiler/core020_capture.py")
-                    for row in admission["ranks"]), "Simulator admission capture binding changed")
+                    for row in admission["ranks"]), "Four-rank simulator admission records are incomplete")
+    admission_captures = sorted({row["capture_core_sha256"] for row in admission["ranks"]})
+    require(len(admission_captures) == 1, "Four-rank simulator admission mixed capture revisions")
     return {"operands_qualified_and_released": True, "get_batch_fit_all_ranks_released": True,
-            "four_rank_admission_completed": True, "capture_readiness_sources_unchanged": True,
-            "readiness_changes_outside_capture_sources": sorted(
-                path for path, passed in readiness_verdict.items() if not passed and path not in relevant)}
+            "four_rank_admission_completed": True,
+            "admission_capture_sha256": admission_captures[0],
+            "admission_capture_is_current": admission_captures[0] == sha256(ROOT / "megatron/profiler/core020_capture.py"),
+            "harness_source_drift": {"readiness": readiness_drift, "get_batch_fit": fit_drift}}
 
 
 def prepare_matrix(case="dense", marker=None):

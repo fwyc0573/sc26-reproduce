@@ -145,7 +145,7 @@ def test_overlap_matrix_uses_published_layout_and_formal_protocol(modules, monke
 
     matrix = modules.timing.prepare_matrix(case.name)
     modules.timing.validate_matrix(matrix)
-    assert matrix["marker"] == "20261121b3formal"
+    assert matrix["marker"] == case.marker
     assert matrix["protocol"]["warmup_steps"] == 5
     assert matrix["protocol"]["measured_steps"] == 10
     assert matrix["protocol"]["repetitions"] == 3
