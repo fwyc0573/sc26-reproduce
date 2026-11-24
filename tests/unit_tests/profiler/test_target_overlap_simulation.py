@@ -29,8 +29,30 @@ def trace_line(rank, name, **fields):
     return f"rank:{rank}:{name}(" + ",".join(f"{key}={value}" for key, value in fields.items()) + ")"
 
 
-def synthetic_traces(overlap=True, ordinal=5):
-    """Real parser fields with 3/3/1/1 buckets; all four microbatches retained."""
+def bucket_line(rank, bucket, ordinal, launch, *, trigger, trigger_op, trigger_batch_id, native):
+    return trace_line(rank, "ddp_grad_comm", comm_uid=f"fake-r{rank}-b{bucket}",
+        iter=ordinal, stage_id=rank // 2, mg_state="cooldown", group_kind="dp", comm_func="allreduce",
+        buffer_id=0, bucket_id=bucket, bucket_offset=bucket * 10000000,
+        bucket_numel=10000000, bucket_numel_unpadded=9999999, param_count=1,
+        trigger_cmd_uid=trigger, trigger_op=trigger_op,
+        trigger_batch_id=trigger_batch_id, trigger_timestamp_ms=launch,
+        launch_timestamp_ms=launch, launch_return_timestamp_ms=launch + .01,
+        completion_observed_timestamp_ms=launch + .02,
+        timing_domain="actual" if native else "metadata_only",
+        metadata_only=not native, status="completed", logical_stream_role="dp_comm",
+        grad_dtype="torch.float32", group_ranks=[0, 1] if rank < 2 else [2, 3],
+        data_parallel_world_size=2, wait_cmd_uid=f"wait-r{rank}",
+        duration=.02, timestamp=launch + .02, sub_operations=[])
+
+
+def synthetic_traces(overlap=True, ordinal=5, bubble=False, native=False):
+    """Real parser fields with 3/3/1/1 buckets; all four microbatches retained.
+
+    ``bubble`` puts the stage-1 bucket records inside the reduction command, which is where the
+    schedule launches them on every pipeline stage after the first, and labels that command as the
+    wait it then performs. ``native`` gives the bucket records measured timing instead of the
+    metadata-only timing a scaling-mode capture produces.
+    """
     result = {}
     for rank in range(4):
         lines = []
@@ -47,23 +69,22 @@ def synthetic_traces(overlap=True, ordinal=5):
                 lines.append(trace_line(rank, name, stage_id=rank // 2, batch_id=4 * ordinal + batch,
                     mg_state=state, duration=duration, timestamp=timestamp,
                     cmd_uid=f"{name}-r{rank}-{batch}", sub_operations=[], **extra))
-                if name == "backward_step" and batch == 3 and overlap:
+                if name == "backward_step" and batch == 3 and overlap and not (bubble and rank >= 2):
                     for bucket in range(3 if rank < 2 else 1):
-                        launch = timestamp - duration + 1 + bucket * .01
-                        lines.append(trace_line(rank, "ddp_grad_comm", comm_uid=f"fake-r{rank}-b{bucket}",
-                            iter=ordinal, stage_id=rank // 2, mg_state="cooldown", group_kind="dp", comm_func="allreduce",
-                            buffer_id=0, bucket_id=bucket, bucket_offset=bucket * 10000000,
-                            bucket_numel=10000000, bucket_numel_unpadded=9999999, param_count=1,
-                            trigger_cmd_uid=f"backward_step-r{rank}-3", trigger_op="backward_step",
-                            trigger_batch_id=4 * ordinal + batch, trigger_timestamp_ms=launch,
-                            launch_timestamp_ms=launch, launch_return_timestamp_ms=launch + .01,
-                            completion_observed_timestamp_ms=launch + .02, timing_domain="metadata_only",
-                            metadata_only=True, status="completed", logical_stream_role="dp_comm",
-                            grad_dtype="torch.float32", group_ranks=[0, 1] if rank < 2 else [2, 3],
-                            data_parallel_world_size=2, wait_cmd_uid=f"wait-r{rank}",
-                            duration=.02, timestamp=launch + .02, sub_operations=[]))
+                        lines.append(bucket_line(rank, bucket, ordinal,
+                            timestamp - duration + 1 + bucket * .01,
+                            trigger=f"backward_step-r{rank}-3", trigger_op="backward_step",
+                            trigger_batch_id=4 * ordinal + batch, native=native))
+        if bubble and overlap and rank >= 2:
+            # The schedule launches the buckets inside the reduction command itself, which spans
+            # [timestamp, timestamp + .2] once the reduction line below closes it.
+            lines.append(bucket_line(rank, 0, ordinal, timestamp + .1, trigger=f"wait-r{rank}",
+                trigger_op="dp_allreduce", trigger_batch_id=ordinal, native=native))
         timestamp += .2
-        wait = dict(op_semantics="metadata_placeholder", finalize_base_duration_ms=.2) if overlap else {}
+        wait = {}
+        if overlap:
+            wait = (dict(op_semantics="wait_flush_only") if bubble
+                    else dict(op_semantics="metadata_placeholder", finalize_base_duration_ms=.2))
         lines.append(trace_line(rank, "dp_allreduce", stage_id=rank // 2, batch_id=ordinal,
             mg_state="finalize", duration=.2, timestamp=timestamp, cmd_uid=f"wait-r{rank}",
             group_kind="dp", input__shape=[10000000], input__dtype="torch.float32", sub_operations=[], **wait))
@@ -95,6 +116,41 @@ def test_real_scheduler_admits_asymmetric_overlap_and_preserves_bucket_metadata(
     assert any(op["join_time"] > 1 + next(comp["join_time"] for comp in result["ranks"][0]["compute"]
                    if comp["cmd_uid"] == op["trace_metadata"]["trigger_cmd_uid"])
                for op in result["ranks"][0]["communication"] if "trace_metadata" in op)
+
+
+@pytest.mark.parametrize("native", [False, True])
+def test_reduction_command_waits_for_the_buckets_it_launched_itself(modules, tmp_path, native):
+    """A stage after the first launches its buckets inside the reduction command and waits there."""
+    analysis, _, simulator = modules
+    traces, schedule = analysis.prepare_sample(synthetic_traces(bubble=True, native=native),
+                                               tmp_path, "dense_overlap")
+    result = simulator.simulate(traces, schedule, world_size=4, local_size=4, pp_size=2,
+        tp_size=1, exp_size=1, microbatches=4, case="dense_overlap")
+    assert result["execution_completed"] and result["overlap_mode"] == "on"
+    assert [len([op for op in rank["communication"] if "trace_metadata" in op])
+            for rank in result["ranks"]] == [3, 3, 1, 1]
+    for rank in result["ranks"][2:]:
+        reduction = next(op for op in rank["compute"] if op["name"] == "dp_allreduce")
+        bucket = next(op for op in rank["communication"] if "trace_metadata" in op)
+        # The bucket launches at its recorded offset into the command that launched it, and the
+        # command does not end until the bucket does: the reduction is the wait.
+        assert bucket["join_time"] == pytest.approx(reduction["join_time"] + .1, abs=.01)
+        assert bucket["finish_time"] > reduction["join_time"] + .2
+        assert reduction["finish_time"] == pytest.approx(bucket["finish_time"], abs=.01)
+        assert min(op["join_time"] for op in rank["compute"]
+                   if op["name"] == "optimizer_step") >= reduction["finish_time"]
+
+
+def test_unlabelled_reduction_leaves_its_own_bucket_records_unconsumed(modules, tmp_path):
+    """Without the wait label the command reads as a plain collective, so nothing replays its buckets."""
+    analysis, _, simulator = modules
+    lines = {rank: [line.replace(",op_semantics=wait_flush_only", "")
+                    for line in rank_lines]
+             for rank, rank_lines in synthetic_traces(bubble=True, native=True).items()}
+    traces, schedule = analysis.prepare_sample(lines, tmp_path, "dense_overlap")
+    with pytest.raises(ValueError, match="Unconsumed DDP overlap trace overlay remains for rank 2"):
+        simulator.simulate(traces, schedule, world_size=4, local_size=4, pp_size=2,
+            tp_size=1, exp_size=1, microbatches=4, case="dense_overlap")
 
 
 @pytest.mark.parametrize("overlap,case,message", [

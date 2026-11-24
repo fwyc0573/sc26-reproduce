@@ -146,6 +146,8 @@ class Operation:
         self.op_semantics = op_semantics
         self.trace_metadata = trace_metadata or {}
         self.name_with_id = name_with_id
+        # DDP gradient-bucket reductions this operation launched itself, replayed when it waits.
+        self.self_launched_ddp_overlay = []
     
     def __str__(self):
         return f"Operation(name={self.name}, duration={self.duration}, waiting_time={self.waiting_time}, waiting_acc={self.waiting_acc}, join_time={self.join_time}, finish_time={self.finish_time}, op_kind={self.op_kind}, pre_op={self.pre_op}, post_op={self.post_op}, batch_id={self.batch_id}, wrank_id={self.wrank_id}, mg_state={self.mg_state}, mg_is_last_iteration={self.mg_is_last_iteration}, ds_buffer_id={self.ds_buffer_id}, ds_step_id={self.ds_step_id})"
@@ -274,6 +276,19 @@ class SubOperation(Operation):
         }
 
 
+DDP_OVERLAP_WAIT_SEMANTICS = {'wait_flush_only', 'metadata_placeholder'}
+
+
+def is_ddp_overlap_wait_operation(operation) -> bool:
+    """Return whether this reduction waits for overlapped bucket collectives instead of running one.
+
+    With overlapped gradient reductions the finalize command launches the bucket collectives and
+    then waits for them, so it contributes local work and a wait rather than a collective of its
+    own. Both the stage builder and the replay have to agree on that, because the builder turns the
+    operation into a compute op and the replay pairs it with the bucket records.
+    """
+    return operation.name == 'dp_allreduce' and getattr(
+        operation, 'op_semantics', None) in DDP_OVERLAP_WAIT_SEMANTICS
 
 
 
@@ -773,7 +788,7 @@ class TimelinesManager:
                 trace_metadata = getattr(operation, 'trace_metadata', {}) or {}
                 if trace_metadata.get('trace_event_type', None) == 'ddp_grad_comm':
                     return True
-                if getattr(operation, 'op_semantics', None) in {'wait_flush_only', 'metadata_placeholder'}:
+                if getattr(operation, 'op_semantics', None) in DDP_OVERLAP_WAIT_SEMANTICS:
                     return True
         return False
 
@@ -796,8 +811,9 @@ class TimelinesManager:
         trace_metadata = getattr(operation, 'trace_metadata', {}) or {}
         if trace_metadata.get('trace_event_type') != 'ddp_grad_comm':
             return float(predicted_duration)
-        if not bool(trace_metadata.get('metadata_only', False)):
-            return float(predicted_duration)
+        # The calibration belongs to the prediction, not to the trace that carried the bucket: a
+        # native record reaching this point has had its measured duration replaced by the same
+        # prediction, so it needs the same calibration.
         if self.simulator_config is None or self.cc_backend is None:
             return float(predicted_duration)
 
@@ -1302,10 +1318,11 @@ class TimelinesManager:
             self.slowdown_runtime_comm_schedules_by_uid[scoped_comm_uid] = schedule
 
     def _add_trace_driven_async_ddp_overlap_comm(self, timeline: IndividualTimeline, operation: Operation) -> None:
+        # A native trace records what each bucket reduction actually took. This path never reads
+        # that: the duration below is predicted from the bucket's shape, and only the launch offset
+        # into the triggering command comes from the trace. Native and metadata-only records are
+        # therefore replayed identically here.
         trace_metadata = getattr(operation, 'trace_metadata', {}) or {}
-        if not bool(trace_metadata.get('metadata_only', False)):
-            raise ValueError('MODE_SIMULATE expects metadata-only ddp_grad_comm overlay records')
-
         comm_uid = getattr(operation, 'cmd_uid', None)
         if comm_uid is None:
             raise ValueError('ddp_grad_comm overlay record is missing comm_uid/cmd_uid')
@@ -1391,6 +1408,30 @@ class TimelinesManager:
             scoped_wait_uid = self._rank_scoped_uid(timeline.wrank_id, wait_cmd_uid)
             self.pending_ddp_wait_finish_times_by_uid.setdefault(scoped_wait_uid, []).append(operation.finish_time)
 
+    def _replay_self_launched_ddp_overlap_comm(
+        self,
+        timeline: IndividualTimeline,
+        operation: Operation,
+        join_time: float,
+    ) -> None:
+        """Replay the bucket reductions this command launched itself, before it waits for them.
+
+        A command that both launches and waits is its own trigger, so it has to be visible as a
+        completed command while its buckets are replayed: each bucket launches at an offset into
+        this command's range. The command's trace-recorded duration bounds those offsets and stays
+        in place here; the caller replaces it with the measured wait once the buckets have finish
+        times.
+        """
+        overlay_operations = operation.self_launched_ddp_overlay
+        if not overlay_operations:
+            return
+        operation.self_launched_ddp_overlay = []
+
+        operation.join_time = join_time
+        self._record_completed_cmd_operation(operation)
+        for overlay_operation in overlay_operations:
+            self._add_trace_driven_async_ddp_overlap_comm(timeline, overlay_operation)
+
     def _add_trace_driven_ddp_overlap_wait(
         self,
         timeline: IndividualTimeline,
@@ -1398,6 +1439,7 @@ class TimelinesManager:
         join_time: float,
         current_format_operantion_name: str,
     ) -> None:
+        self._replay_self_launched_ddp_overlap_comm(timeline, operation, join_time)
         paired_finish_times = self._consume_pending_ddp_overlap_finish_times(timeline, operation.cmd_uid)
         if not paired_finish_times:
             raise ValueError(
@@ -1511,7 +1553,7 @@ class TimelinesManager:
                         pending_wait_comm_finish_times.setdefault(wait_cmd_uid, []).append(operation.finish_time)
                     continue
 
-                if operation.op_kind == 'comp' and operation.name == 'dp_allreduce' and op_semantics in {'wait_flush_only', 'metadata_placeholder'}:
+                if operation.op_kind == 'comp' and is_ddp_overlap_wait_operation(operation):
                     if self.slowdown_enabled:
                         current_format_operantion_name = self._get_format_operation_name(
                             wrank_id=timeline.wrank_id,
@@ -1719,8 +1761,7 @@ class TimelinesManager:
         if (
             self.running_mode == MODE_SIMULATE
             and operation.op_kind == "comp"
-            and operation.name == "dp_allreduce"
-            and getattr(operation, 'op_semantics', None) in {'wait_flush_only', 'metadata_placeholder'}
+            and is_ddp_overlap_wait_operation(operation)
         ):
             self._add_trace_driven_ddp_overlap_wait(
                 timeline, operation, last_operation_time, current_format_operantion_name
@@ -4012,7 +4053,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
 
                         if cmd_name == 'ddp_grad_comm':
                             op_kind = 'comm'
-                        elif operation_name == 'dp_allreduce' and op_semantics in {'wait_flush_only', 'metadata_placeholder'}:
+                        elif operation_name == 'dp_allreduce' and op_semantics in DDP_OVERLAP_WAIT_SEMANTICS:
                             op_kind = 'comp'
                         else:
                             op_kind = "comp" if operation_name in MG_COMP_OPERATION else "comm"
@@ -5686,12 +5727,27 @@ class SimulatorEngine():
                         )
 
                 ddp_overlap_operations = []
-                if trace_overlay_state is not None and operation.name == 'backward_step':
-                    ddp_overlap_operations = self._collect_ddp_overlap_overlay_operations(
-                        trace_overlay_state,
-                        matched_trace_operation,
-                        operation,
-                    )
+                if trace_overlay_state is not None:
+                    if operation.name == 'backward_step':
+                        ddp_overlap_operations = self._collect_ddp_overlap_overlay_operations(
+                            trace_overlay_state,
+                            matched_trace_operation,
+                            operation,
+                        )
+                    elif is_ddp_overlap_wait_operation(operation):
+                        # On pipeline stages after the first, the backward never releases a
+                        # gradient sync, so the schedule launches every bucket inside the finalize
+                        # command itself: one command both launches the reductions and waits for
+                        # them. Those bucket records cannot be replayed as separate queue entries,
+                        # because each one needs the launching command's simulated join time, which
+                        # exists only once the wait operation is reached. The wait handler replays
+                        # them itself, which is why only an operation that reaches it collects
+                        # them: any other reduction leaves them unconsumed and the rank fails.
+                        operation.self_launched_ddp_overlay = self._collect_ddp_overlap_overlay_operations(
+                            trace_overlay_state,
+                            matched_trace_operation,
+                            operation,
+                        )
 
                 slowdown_config = getattr(self.simulator_config, 'slowdown', None)
                 is_trace_driven_slowdown_backward = (
@@ -6025,7 +6081,7 @@ class SimulatorEngine():
         if getattr(trace_operation, 'tensor_dtype', None) is not None:
             schedule_operation.tensor_dtype = trace_operation.tensor_dtype
 
-        if schedule_operation.name == 'dp_allreduce' and schedule_operation.op_semantics in {'wait_flush_only', 'metadata_placeholder'}:
+        if is_ddp_overlap_wait_operation(schedule_operation):
             schedule_operation.op_kind = 'comp'
             explicit_base_duration_ms = schedule_operation.trace_metadata.get('finalize_base_duration_ms', None)
             inferred_base_duration_ms = schedule_operation.trace_metadata.get('inferred_base_duration_ms', None)

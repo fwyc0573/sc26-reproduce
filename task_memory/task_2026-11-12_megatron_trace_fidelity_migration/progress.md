@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-24 | Extended the simulator to consume a reduction command that launched its own gradient buckets: ordered replay inside the wait, native overlay records accepted with the calibration moved onto the prediction, and two end-to-end gates plus a neutering control. |
 | 2026-11-24 | Diagnosed the pipeline-bubble reduction launch on stages after the first; rejected the first un-entered-CMD fix on self-review and replaced it with the shared `reduction_phase` command; labelled the overlapped reduction command `wait_flush_only` after measuring that the simulator otherwise drops both the asynchronous wait and the command's own work; measured the two remaining simulator-side blockers for Q6 on an overlap case. |
 | 2026-11-24 | Deleted the 485 GB of superseded attempt-1 operands with the release verified unchanged before and after; rejected the Qwen overlap routing slice on review (seven findings, two critical) and dispatched the corrections; accepted and committed milestone 2b overlap simulation as `0a1767f`; recorded the stale residual-policy source binding. |
 | 2026-11-21 | B.4 both full profiles PASS on real workers; Dense overlap native capture attempt 1 captured everything then died in NCCL teardown (root cause and fix recorded); merged milestone 2a as `4cebcb3` after review with four corrections; submitted attempt 2 `exp-1121-231253-873972` at marker `20261121b3inputsb`. |
@@ -7270,3 +7271,77 @@ Full evidence: [test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attemp
   under test; each passes when its own module is run alone (`test_target_timing_cases.py` alone:
   `191 passed`). Deferred, outside this slice: give that loader a real package stub with `__path__`, or
   scope the injection with `mock.patch.dict`.
+
+- **completed — the simulator now consumes a reduction command that launched its own buckets.** The
+  two blockers measured above are both in `megatron-sim-engine/src/core/simu_engine.py`, and both are
+  fixed there; the capture is unchanged by this step. Committed as part of the same B.3 milestone 2
+  slice.
+
+  Reason, expectation, method, result for each change:
+
+  1. *Ordering.* `_init_3d_parallel_all_ranks` collected DDP overlay operations only for
+     `backward_step` and appended them to the stage's operation list after their trigger. For a
+     command that launches and waits in one range the trigger is the wait, so appending them after it
+     is unusable: each bucket needs the launching command's simulated join time, which exists only
+     once the wait is reached. They are now attached to that operation
+     (`Operation.self_launched_ddp_overlay`) and replayed by `_replay_self_launched_ddp_overlap_comm`
+     from inside `_add_trace_driven_ddp_overlap_wait`, which registers the command as a completed
+     trigger, replays each bucket through the existing
+     `_add_trace_driven_async_ddp_overlap_comm`, and only then computes the wait. The existing
+     `backward_step` path is untouched, and neither `_validate_trace_overlay_state_consumed` nor the
+     launch-offset checks were weakened.
+
+     The collection is gated on the operation actually reaching the wait handler, through the new
+     module-level `is_ddp_overlap_wait_operation`, which also replaces the two existing copies of that
+     same label test (the schedule-operation `op_kind` flip and the replay dispatch). Without that
+     gate, collecting the overlays for an unlabelled reduction would satisfy
+     `_validate_trace_overlay_state_consumed` while nothing replayed them, turning the previous loud
+     failure into a silent drop; measured, that is exactly what happened before the gate was added.
+
+  2. *Native records.* `_add_trace_driven_async_ddp_overlap_comm` raised
+     `MODE_SIMULATE expects metadata-only ddp_grad_comm overlay records`, which rejected every native
+     capture (`timing_domain="actual"`, `metadata_only=False`). That branch never reads the recorded
+     duration: it overwrites it with `_predict_profile_overlap_comm_duration`, and only the launch
+     offset into the triggering command comes from the trace. The guard is removed. Its removal makes
+     the `metadata_only` test in `_apply_trace_driven_ddp_overlap_calibration` load-bearing for the
+     first time, and wrong: both of that function's call sites pass a prediction, so the configured
+     minimum-duration and scale calibration belongs to the prediction, not to whether the trace
+     carried measurements. A native record would otherwise have received an uncalibrated prediction
+     while a scaling-mode record received a calibrated one, biasing exactly the native-versus-simulated
+     comparison Q6 measures. That test is removed too; the `trace_event_type` check stays.
+
+  Evidence. The same round-trip probe, extended with the two shapes the fixed capture produces
+  (`/data/ycfeng/tmp/b3m2-span-1124/roundtrip/probe_roundtrip.py`, 8 shapes, `SIMULATOR_HARDWARE_TYPE=H800_SXM`):
+
+  | trace shape | before | after |
+  | --- | --- | --- |
+  | bubble-triggered, `wait_flush_only`, metadata records | FAILED unconsumed overlay | OK, step 50.14 ms |
+  | bubble-triggered, `wait_flush_only`, native records | FAILED unconsumed overlay | OK, step 50.14 ms |
+  | hook-triggered, `wait_flush_only`, native records | FAILED metadata-only required | OK, step 50.14 ms |
+  | bubble-triggered, `op_semantics=None` | FAILED unconsumed overlay | FAILED unconsumed overlay (unchanged on purpose) |
+  | the four hook-triggered metadata shapes | OK | OK, identical step times |
+
+  On the bubble shapes rank 2's bucket joins at 44.66 ms, which is the 0.05 ms recorded launch offset
+  into the reduction command that joins at 44.61 ms, and the reduction ends at
+  `max(44.61 + base, bucket finish)`. With a 0.05 ms base instead of 1.0 ms the wait binds and the
+  reduction stretches to 0.34 ms, ending at the bucket's 44.95 ms finish, with `optimizer_step`
+  starting there.
+
+  Persistent gates in `tests/unit_tests/profiler/test_target_overlap_simulation.py`
+  (`synthetic_traces` gained `bubble` and `native`, and the bucket line moved into a `bucket_line`
+  helper so both shapes share it; the default shape is unchanged):
+  - `test_reduction_command_waits_for_the_buckets_it_launched_itself[False|True]` asserts, for both
+    metadata and native records, the 3/3/1/1 bucket layout, the bucket launching at its recorded
+    offset inside the command, the command not ending before the bucket, and `optimizer_step`
+    starting no earlier than the reduction's finish. Control: with
+    `_replay_self_launched_ddp_overlap_comm` neutered to replay nothing, both parameterisations fail.
+  - `test_unlabelled_reduction_leaves_its_own_bucket_records_unconsumed` asserts the same trace
+    without the `wait_flush_only` label still raises
+    `Unconsumed DDP overlap trace overlay remains for rank 2`, so the silent-drop path stays closed.
+
+  Suites. `megatron-sim-engine`: `python -m pytest tests/unit -q -p no:randomly
+  --continue-on-collection-errors` gives `2 failed, 151 passed, 3 errors`, byte-identical to the same
+  command run against `git show HEAD:...simu_engine.py` swapped in, so the change moves nothing; all
+  five are missing optional dependencies in this environment (`pandas`, `collective_sim_core`).
+  Profiler: `23 failed, 773 passed, 1 error` — the same 23 known failures as the corrected baseline,
+  with the three new tests added to the passing count.
