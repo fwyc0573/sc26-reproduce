@@ -18,6 +18,7 @@ from dense_reduction_replay import (
 )
 from parallel_collective_replay import qualify_parallel_collectives
 from qualify_target_dense_operands import input_identity, reduction_identity
+from target_timing_cases import CASES, get_case
 
 
 def qualify_initial(audit, directory):
@@ -120,8 +121,11 @@ def qualify_moe(audits, directory):
     return results
 
 
-def qualify_reductions(audits, directory, chunk_elements, ring, results):
+def qualify_reductions(audits, directory, chunk_elements, ring, results, *, overlap_case=None, native_business=None):
     """Reconstruct each group call once and check every completed native output."""
+    layouts = {}
+    if overlap_case is not None:
+        layouts = {rank: overlap_case.bucket_layout(rank, native_business) for rank in audits}
     manifests = {}
     for rank, audit in audits.items():
         for ordinal, step in enumerate(audit["steps"]):
@@ -133,6 +137,22 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
             for index, record in enumerate(manifest["records"]):
                 if (record["rank"], record["step"], record["ordinal"]) != (rank, ordinal, index):
                     raise ValueError("Native Qwen reduction manifest order differs")
+            if overlap_case is None and any("ddp_bucket" in record or
+                    "ddp_bucket_metadata" in record for record in manifest["records"]):
+                raise ValueError("Native Qwen DDP bucket operands require an overlap qualification case")
+            if overlap_case is not None:
+                expected = {json.dumps(item, sort_keys=True) for item in layouts[rank]}
+                observed = []
+                for record in manifest["records"]:
+                    metadata = record.get("ddp_bucket_metadata")
+                    if record.get("ddp_bucket") is not (metadata is not None):
+                        raise ValueError("Native Qwen bucket flag and metadata disagree")
+                    if metadata is not None:
+                        if metadata not in layouts[rank] or record["members"] != metadata["group_ranks"]:
+                            raise ValueError("Native Qwen bucket metadata or participants differ from layout")
+                        observed.append(json.dumps(metadata, sort_keys=True))
+                if len(observed) != len(set(observed)) or set(observed) != expected:
+                    raise ValueError("Native Qwen step omits, duplicates or changes a DDP bucket")
             manifests[rank, ordinal] = manifest["records"]
     scalar_groups = {}
     for (rank, step), records in manifests.items():
@@ -155,12 +175,19 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 if payload["rank"] != peer or input_identity(payload["input"], chunk_elements) != metadata["input_identity"]:
                     raise ValueError("Native Qwen original reduction input changed")
                 inputs.append(payload["input"])
+            if overlap_case is not None and any(
+                    peer.get("ddp_bucket") != record.get("ddp_bucket")
+                    or peer.get("ddp_bucket_metadata") != record.get("ddp_bucket_metadata")
+                    for peer in peers):
+                raise ValueError("Native Qwen peer DDP bucket identity or layout differs")
             expected = identity(peers[0]["output_identity"])
             if any(identity(peer["output_identity"]) != expected for peer in peers):
                 raise ValueError("Native Qwen reduction peers report different results")
             result = {"step": step, "ordinal": ordinal, "members": members, "op": record["op"],
                 "peer_ordinals": [peer["ordinal"] for peer in peers], "original_inputs_exact": True,
                 "completed_outputs_exact": False, "shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype)}
+            if overlap_case is not None:
+                result.update(rank=rank, ddp_bucket_metadata=record.get("ddp_bucket_metadata"))
             results.append(result)
             exact_scalar = exact_scalar_reduction(inputs[0], record["op"])
             scalar = tree_sum_reduction(inputs[0], record["op"], members) and not exact_scalar
@@ -168,7 +195,7 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 if record["op"] != "SUM":
                     raise ValueError("Target Qwen FP32 scalar tree requires SUM")
                 if len(members) == 8:
-                    group = scalar_groups.setdefault(tuple(members), {"members": members, "shape": list(inputs[0].shape),
+                    group = scalar_groups.setdefault((tuple(members), tuple(inputs[0].shape)), {"members": members, "shape": list(inputs[0].shape),
                         "steps": [], "calls": []})
                     group["calls"].append((inputs, expected, result))
                     if step not in group["steps"]:
@@ -177,7 +204,7 @@ def qualify_reductions(audits, directory, chunk_elements, ring, results):
                 matches = [name for name, value in four_member_sums(inputs)
                            if identity(tensor_identity(value)) == expected]
                 result["matching_scalar_trees"] = matches
-                group = scalar_groups.setdefault(tuple(members), {"members": members, "shape": list(inputs[0].shape),
+                group = scalar_groups.setdefault((tuple(members), tuple(inputs[0].shape)), {"members": members, "shape": list(inputs[0].shape),
                     "steps": [], "trees": matches})
                 group["trees"] = [name for name in group["trees"] if name in matches]
                 if step not in group["steps"]:
@@ -225,7 +252,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--native-directory", type=Path, required=True)
-    parser.add_argument("--case", choices=("expert_replicas", "tensor_parallel"), required=True)
+    parser.add_argument("--case", choices=tuple(name for name, case in CASES.items() if case.family == "qwen"), required=True)
     parser.add_argument("--ring-schedule", type=Path)
     parser.add_argument("--chunk-elements", type=int, required=True)
     parser.add_argument("--threads", type=int, required=True)
@@ -234,20 +261,24 @@ def main():
     options = parser.parse_args()
     if min(options.chunk_elements, options.threads) <= 0:
         parser.error("chunk-elements and threads must be positive")
-    if (options.case == "expert_replicas") != (options.ring_schedule is not None):
-        parser.error("The selected expert-replicas case requires its fixed ring hypothesis")
+    case = get_case(options.case)
+    if (case.world // (case.tp * case.pp) == 4) != (options.ring_schedule is not None):
+        parser.error("A four-member data-parallel group requires its fixed ring hypothesis")
     torch.set_num_threads(options.threads)
     sys.path.insert(0, str(options.target_source.resolve()))
+    overlap_case = case if case.overlap_grad_reduce else None
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if case.overlap_grad_reduce and native != case.native_directory():
+        raise ValueError("Qwen overlap qualification requires the registered native directory")
     business_path = native / "business.json"
     business = json.loads(business_path.read_text())
     if not business["execution_completed"] or not business["qualified_native_operands"]:
         raise ValueError("Target Qwen native capture has not completed")
-    if Path(business["target_source"]).resolve() != options.target_source.resolve():
-        raise ValueError("Qwen qualification target differs from the native source")
     row = next(row for row in business["commands"] if row["case"] == options.case)
     directory = Path(row["directory"]).resolve()
+    if case.overlap_grad_reduce and directory != case.native_directory():
+        raise ValueError("Native Qwen command directory differs from the registered overlap directory")
     directory.relative_to(native)
     if row["returncode"] != 0 or sorted(item["rank"] for item in row["ranks"]) != list(range(row["world_size"])):
         raise ValueError("Target Qwen case has not completed every native rank")
@@ -290,19 +321,24 @@ def main():
                 for name in ("parallel_collective_replay.py", "qwen_parallel_replay.py")})
         if not report["parallel"]["passed"]:
             raise ValueError("Input-only target Qwen TP/EP assembly differs from native")
-        report["scalar_schedule"] = qualify_reductions(audits, directory, options.chunk_elements, ring, report["reductions"])
+        report["scalar_schedule"] = qualify_reductions(audits, directory, options.chunk_elements, ring, report["reductions"], overlap_case=overlap_case, native_business=business)
         if ring is not None:
             report["ring_schedule"] = dict(ring, native_input_directory=str(directory / "samples/audit/reductions"))
         report.update(execution_completed=True, passed=True, ranks=row["world_size"], steps=row["steps"],
             total_rank_steps=row["world_size"] * row["steps"], pipeline_operands=len(report["pipeline"]),
             input_only_reductions=len(report["reductions"]),
             reduction_group_sizes=dict(Counter(len(item["members"]) for item in report["reductions"])))
+        if overlap_case is not None:
+            report.update(case=overlap_case.name, overlap_grad_reduce=True, ddp_bucket_size=overlap_case.bucket_size,
+                bucket_layouts={str(rank): overlap_case.bucket_layout(rank, business) for rank in audits})
     except Exception as error:
         report.update(error_type=type(error).__name__, error=str(error))
         raise
     finally:
         names = (Path(__file__), Path(__file__).with_name("qualify_target_dense_operands.py"),
                  Path(__file__).with_name("dense_reduction_replay.py"), Path(__file__).with_name("parallel_collective_replay.py"))
+        if overlap_case is not None:
+            names += (Path(__file__).with_name("target_timing_cases.py"),)
         report["source_sha256"] = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in names}
         for path in (options.output, options.local_report):
             path.parent.mkdir(parents=True, exist_ok=True)

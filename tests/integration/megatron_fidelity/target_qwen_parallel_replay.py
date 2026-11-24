@@ -314,7 +314,8 @@ def replay_target_parallel_inputs(directory, readiness, deterministic, replay_ra
 class _TimedReductionReplay:
     """Pre-load reduction operands before a timed step and verify local inputs after it."""
 
-    def __init__(self, directory, rank, step, qualification=None):
+    def __init__(self, directory, rank, step, qualification=None, *,
+                 bucket_layout=None, bucket_by_tensor=None):
         import torch
         from dense_reduction_replay import (
             REDUCTIONS,
@@ -333,6 +334,15 @@ class _TimedReductionReplay:
         self.ordinal = 0
         self.pin_memory = torch.cuda.is_available()
         self.used_cuda = False
+        self.bucket_layout = bucket_layout
+        self.bucket_by_tensor = bucket_by_tensor or {}
+        self.seen_buckets = []
+        if self.bucket_layout is not None:
+            identities = [json.dumps(row, sort_keys=True) for row in self.bucket_layout]
+            if not identities or len(identities) != len(set(identities)):
+                raise ValueError("Native Qwen overlap bucket layout is empty or duplicated")
+            if any(rank not in row["group_ranks"] for row in self.bucket_layout):
+                raise ValueError("Native Qwen overlap bucket layout omits this logical rank")
         report = json.loads(self._report_path(rank).read_text())
         if not report.get("completed") or report["rank"] != rank or report["step"] != step:
             raise ValueError("Native collective operands are incomplete or from another step")
@@ -390,6 +400,10 @@ class _TimedReductionReplay:
                 for key in ("step", "op", "members"):
                     if local[key] != remote[key]:
                         raise ValueError("Remote collective identity differs from local")
+                if self.bucket_layout is not None and (
+                        local.get("ddp_bucket") != remote.get("ddp_bucket")
+                        or local.get("ddp_bucket_metadata") != remote.get("ddp_bucket_metadata")):
+                    raise ValueError("Remote Qwen DDP bucket identity differs from local")
                 if (
                     remote["rank"] != remote_rank
                     or remote["ordinal"] != remote_record["ordinal"]
@@ -435,6 +449,8 @@ class _TimedReductionReplay:
                 "expected_local": expected_local,
                 "captured_local": captured_local,
                 "expected_output": output_cpu,
+                "ddp_bucket": bool(record.get("ddp_bucket")),
+                "ddp_bucket_metadata": record.get("ddp_bucket_metadata"),
             })
         del payloads, remote_reports, peer_records
         gc.collect()
@@ -484,6 +500,18 @@ class _TimedReductionReplay:
         members = list(members)
         if plan["members"] != members or plan["op"] != op:
             raise ValueError("Fake collective group/order/op differs from native")
+        runtime_bucket = self.bucket_by_tensor.get(id(tensor))
+        if self.bucket_layout is not None:
+            if plan["ddp_bucket"] != (runtime_bucket is not None):
+                raise ValueError("Fake Qwen collective bucket identity differs from native")
+            if runtime_bucket is not None:
+                if runtime_bucket not in self.bucket_layout or runtime_bucket != plan["ddp_bucket_metadata"]:
+                    raise ValueError("Fake Qwen DDP bucket metadata/order differs from native")
+                if members != runtime_bucket["group_ranks"]:
+                    raise ValueError("Fake Qwen DDP bucket participants differ from native layout")
+                self.seen_buckets.append(runtime_bucket)
+        elif plan["ddp_bucket"]:
+            raise ValueError("Native Qwen DDP bucket operands require a published bucket layout")
         expected_local = plan["expected_local"]
         if tensor.shape != expected_local.shape or tensor.dtype != expected_local.dtype:
             raise ValueError("Fake local collective shape/dtype differs from native")
@@ -508,6 +536,10 @@ class _TimedReductionReplay:
             torch.cuda.synchronize()
         if self.ordinal != len(self.plans):
             raise ValueError("Fake did not consume every native collective")
+        if self.bucket_layout is not None:
+            if sorted(json.dumps(row, sort_keys=True) for row in self.seen_buckets) != sorted(
+                    json.dumps(row, sort_keys=True) for row in self.bucket_layout):
+                raise ValueError("Fake did not consume every native Qwen DDP bucket exactly once")
         results = []
         for plan in self.plans:
             if not torch.equal(plan["captured_local"], plan["expected_local"]):
@@ -518,16 +550,22 @@ class _TimedReductionReplay:
                 "members": plan["members"],
                 "local_input_exact": True,
                 "output_exact": True,
+                **({"ddp_bucket_metadata": plan["ddp_bucket_metadata"]}
+                   if plan["ddp_bucket_metadata"] is not None else {}),
             })
         return results
 
 
 @contextmanager
-def replay_qwen_timed_steps(native_directory, audit, replay_range, qualification=None):
+def replay_qwen_timed_steps(native_directory, audit, replay_range, qualification=None, *,
+                             case, native_business=None):
     """Pre-load native reductions before a timed step and verify local sends after it."""
     import torch
     import megatron.training.training as training
     from target_dense_replay import restore_initial_state, restore_rng_state
+    from target_timing_cases import get_case
+
+    case = get_case(case)
 
     original_step = training.train_step
     signature = inspect.signature(original_step)
@@ -566,11 +604,18 @@ def replay_qwen_timed_steps(native_directory, audit, replay_range, qualification
                 audit,
             )
             restore_rng_state(rng)
+        bucket_layout = bucket_by_tensor = None
+        if case.overlap_grad_reduce:
+            from target_work_audit import gradient_bucket_layout
+            bucket_layout = case.bucket_layout(audit["logical_rank"], native_business)
+            actual_layout, bucket_by_tensor = gradient_bucket_layout(bound.arguments["model"], torch.distributed)
+            if actual_layout != bucket_layout:
+                raise ValueError("Fake Qwen runtime DDP bucket layout differs from native published layout")
         active = _TimedReductionReplay(
             Path(native_directory) / "samples/audit/reductions",
             audit["logical_rank"],
             ordinal,
-            qualification,
+            qualification, bucket_layout=bucket_layout, bucket_by_tensor=bucket_by_tensor,
         )
         try:
             result = original_step(*args, **kwargs)

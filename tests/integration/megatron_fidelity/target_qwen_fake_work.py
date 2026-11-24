@@ -2,7 +2,7 @@
 
 import argparse
 from contextlib import ExitStack, contextmanager
-from functools import wraps
+from functools import partial, wraps
 import hashlib
 import json
 import os
@@ -14,45 +14,55 @@ from unittest.mock import patch
 from target_timing_cases import CASES, get_case
 
 
-def replay_audit(entry, directory, reference, native, qualification):
+class OperandReplay:
+    """Check the original local send before reconstructing its native reduction."""
+
+    def __init__(self, directory, rank, step, *, case, native, qualification, business):
+        from dense_reduction_replay import DenseReductionReplay
+        bucket_layout = case.bucket_layout(rank, business) if case.overlap_grad_reduce else None
+        self.replay = DenseReductionReplay(native / "samples/audit/reductions", rank, step,
+            ring_schedule=qualification.get("ring_schedule"), scalar_schedule=qualification["scalar_schedule"],
+            bucket_layout=bucket_layout)
+        self.records = []
+        self.ddp_bucket_by_tensor = None
+
+    def all_reduce(self, tensor, op, members, original):
+        import torch
+        from audit_old_dense_work import tensor_identity
+
+        if torch.distributed.get_backend() != "fake":
+            raise ValueError("Target Qwen strict fake requires the native fake transport backend")
+        bucket = (self.ddp_bucket_by_tensor or {}).get(id(tensor))
+        local = tensor.detach().clone()
+        ordinal = self.replay.ordinal
+        # Parallel replay also observes native TP reductions. Delegate with
+        # the original send intact before independently checking this record.
+        result = original()
+        self.replay.all_reduce(local, op, members, bucket_metadata=bucket)
+        with torch.no_grad():
+            tensor.copy_(local)
+        self.records.append(dict(self.replay.records[ordinal], output_identity=tensor_identity(tensor)))
+        return result
+
+    def finish(self):
+        self.replay.finish()
+        return self.replay._report_path(self.replay.rank)
+
+
+def replay_audit(entry, directory, reference, native, qualification, case, business):
     """Reuse target work hooks and compare actual MoE gradients without tensor dumps."""
     import torch
     import target_work_audit as audit_module
     from megatron.core.utils import unwrap_model
     from audit_old_dense_work import tensor_identity
     from compare_dense_work_audits import identity
-    from dense_reduction_replay import DenseReductionReplay
     from target_dense_replay import restore_initial_state, restore_rng_state
     from target_moe_work_audit import observe_target_moe_work
     from target_qwen_work_audit import NativeQwenWorkAudit
 
-    class OperandReplay:
-        def __init__(self, directory, rank, step):
-            self.replay = DenseReductionReplay(native / "samples/audit/reductions", rank, step,
-                ring_schedule=qualification.get("ring_schedule"), scalar_schedule=qualification["scalar_schedule"])
-            self.records = []
-
-        def all_reduce(self, tensor, op, members, original):
-            if torch.distributed.get_backend() != "fake":
-                raise ValueError("Target Qwen strict fake requires the native fake transport backend")
-            local = tensor.detach().clone()
-            ordinal = self.replay.ordinal
-            # Parallel replay also observes native TP reductions. Delegate with
-            # the original send intact before independently checking this record.
-            result = original()
-            self.replay.all_reduce(local, op, members)
-            with torch.no_grad():
-                tensor.copy_(local)
-            self.records.append(dict(self.replay.records[ordinal], output_identity=tensor_identity(tensor)))
-            return result
-
-        def finish(self):
-            self.replay.finish()
-            return self.replay._report_path(self.replay.rank)
-
     class WorkAudit(NativeQwenWorkAudit):
         def __init__(self, entry, directory):
-            super().__init__(entry, directory)
+            super().__init__(entry, directory, overlap_case=case if case.overlap_grad_reduce else None)
             self.moe_checks = []
 
         def initialize(self, optimizer, scheduler):
@@ -101,7 +111,8 @@ def replay_audit(entry, directory, reference, native, qualification):
 
         @contextmanager
         def installed(self):
-            with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed():
+            with patch.object(audit_module, "DenseReductionCapture", partial(OperandReplay,
+                    case=case, native=native, qualification=qualification, business=business)), super().installed():
                 yield self
 
     return WorkAudit(entry, directory)
@@ -209,10 +220,13 @@ def main():
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int, default=5)
     options = parser.parse_args()
-    if options.rank not in range(get_case(options.case).world):
+    case = get_case(options.case)
+    if options.rank not in range(case.world):
         parser.error("Rank outside registered Qwen case")
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    if case.overlap_grad_reduce and native != case.native_directory():
+        raise ValueError("Qwen overlap replay requires the registered native directory")
     output = options.output_directory.resolve()
     output.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     qualified = json.loads(options.qualification_report.read_text())
@@ -226,7 +240,9 @@ def main():
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
             raise ValueError("Qualified target Qwen reconstruction source changed: " + name)
     row = next(row for row in business["commands"] if row["case"] == options.case)
-    case_directory = Path(row["directory"])
+    case_directory = case.native_directory() if case.overlap_grad_reduce else Path(row["directory"])
+    if case.overlap_grad_reduce and Path(row["directory"]).resolve() != case_directory:
+        raise ValueError("Native Qwen command directory differs from the registered overlap directory")
     native_audit = next(row for row in row["ranks"] if row["rank"] == options.rank)
     audit_path = Path(native_audit["report"])
     if hashlib.sha256(audit_path.read_bytes()).hexdigest() != native_audit["report_sha256"]:
@@ -242,8 +258,8 @@ def main():
     configuration = json.loads(config_path.read_text())
     arguments = next(row["arguments"] for row in configuration["cases"] if row["case"] == options.case)
     target = options.target_source.resolve()
-    if target != Path(business["target_source"]).resolve():
-        raise ValueError("Fake Qwen target source differs from native")
+    if target != Path(row["command"][row["command"].index("--target-source") + 1]).resolve():
+        raise ValueError("Fake Qwen target source differs from the native capture source")
     sys.path.insert(0, str(target))
     import torch
     import pretrain_gpt as entry
@@ -282,7 +298,7 @@ def main():
     audit = None
     capture = None
     if options.timing_mode is None:
-        audit = replay_audit(entry, output / "audit", reference, case_directory, qualified)
+        audit = replay_audit(entry, output / "audit", reference, case_directory, qualified, case, business)
     else:
         from capture_target_native import load_module
         root = Path(__file__).resolve().parents[3]
@@ -308,7 +324,7 @@ def main():
                     entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             candidate_path = output / "audit" / f"rank{options.rank}.json"
             candidate = json.loads(candidate_path.read_text())
-            verdict = compare_work(reference, candidate)
+            verdict = compare_work(reference, candidate, case)
             moe = [identity(expected["moe"]) == identity(actual["moe"])
                    for expected, actual in zip(reference["steps"], candidate["steps"], strict=True)]
             report.update(comparison=verdict, moe_forward_fields_equal=moe, moe_operand_checks=audit.moe_checks,
@@ -325,7 +341,8 @@ def main():
                     replay_target_parallel_inputs(case_directory / "parallel", ready,
                         business["deterministic_backward"], replay_range) as parallel, \
                     capture_qwen_reduce_scatter(capture), \
-                    replay_qwen_timed_steps(case_directory, reference, replay_range, qualified) as reductions, \
+                    replay_qwen_timed_steps(case_directory, reference, replay_range, qualified,
+                        case=case, native_business=business) as reductions, \
                     replay_pipeline_inputs(case_directory / "samples/audit/pipeline", reference, replay_range) as pipeline:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                     entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)

@@ -874,7 +874,7 @@ def test_replay_qwen_timed_steps_preloads_uses_non_nested_ranges_and_refuses_mis
             range_events.append("exit")
             depth -= 1
 
-    with qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, replay_range, qualification) as reductions:
+    with qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, replay_range, qualification, case="expert_replicas") as reductions:
         vec_out, scalar_out = fake_training.train_step("m", "o", "s")
         assert torch.equal(vec_out, expected_vec)
         assert torch.equal(scalar_out, expected_scalar)
@@ -886,7 +886,7 @@ def test_replay_qwen_timed_steps_preloads_uses_non_nested_ranges_and_refuses_mis
 
     range_events.clear()
     with pytest.raises(ValueError, match="Fake local collective input differs from native"):
-        with qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, replay_range, qualification):
+        with qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, replay_range, qualification, case="expert_replicas"):
             fake_training.train_step("m", "o", "s", corrupt_first=True)
 
 
@@ -1045,7 +1045,7 @@ def test_qwen_fake_work_capture_outer_to_timed_replay_excludes_preload_and_verif
     audit = {"logical_rank": 0, "steps": [{"ordinal": 0}], "initial_state": {"path": str(tmp_path / "init.pt")}}
     with fake_capture_installed(), \
             qwen_replay_mod.replay_target_parallel_inputs(par_dir, readiness, False, lambda: nullcontext()) as par_res, \
-            qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, lambda: nullcontext(), None) as red_res:
+            qwen_replay_mod.replay_qwen_timed_steps(native_dir, audit, lambda: nullcontext(), None, case="expert_replicas") as red_res:
         t_red, out_ag = fake_training.train_step("m", "o", "s")
         assert torch.equal(t_red, torch.tensor([3.0, 5.0]))
         assert torch.equal(out_ag, torch.tensor([1.0, 2.0]))

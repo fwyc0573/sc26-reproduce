@@ -16,9 +16,15 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import IMAGE, get_case, training_arguments, worker_recipe
 
 
-def prepare_plan(case_name="dense_overlap", task=None):
+def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
     case = get_case(case_name)
     timing.require(case.overlap_grad_reduce, "Operand replay qualification requires a registered overlap case")
+    qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
+    if case.family == "qwen":
+        timing.require((case.world // (case.tp * case.pp) == 4) == (ring_schedule is not None),
+            "A four-member data-parallel group requires its fixed ring hypothesis")
+    else:
+        timing.require(ring_schedule is None, "Dense overlap qualification does not use a ring hypothesis")
     task = Path(task or timing.TASK).resolve()
     evidence = case.evidence(task)
     native_owner = json.loads(evidence["native_submission"].read_text())
@@ -47,17 +53,24 @@ def prepare_plan(case_name="dense_overlap", task=None):
     output = evidence["qualification"]
     receipt = evidence["qualification_submission"]
     plan_path = task / f"{case.operand_stem}_qualification_plan_{case.operand_marker}.json"
-    command = [timing.PYTHON, "-B", str(Path(__file__).with_name("qualify_target_dense_operands.py")),
+    command = [timing.PYTHON, "-B", str(qualification_program),
         "--target-source", str(timing.TARGET), "--native-directory", str(case.native_directory()),
         "--case", case.name, "--chunk-elements", "4194304", "--output", str(cloud / "qualification.json"),
         "--local-report", str(output)]
+    if case.family == "qwen":
+        command.extend(("--threads", "16"))
+    if ring_schedule is not None:
+        ring_schedule = Path(ring_schedule).resolve()
+        command.extend(("--ring-schedule", str(ring_schedule)))
     paths = timing.task_module_sources([
         Path(__file__), Path(__file__).with_name("run_target_dense_overlap_qualification.py"),
-        Path(__file__).with_name("qualify_target_dense_operands.py"),
+        qualification_program,
     ])
     paths.update(Path(__file__).with_name(name) for name in (
         "dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
         "audit_old_dense_work.py", "compare_dense_work_audits.py"))
+    if ring_schedule is not None:
+        paths.add(ring_schedule)
     paths.update(timing.TARGET.rglob("*.py"))
     paths.update((case.configuration.resolve(), *[Path(name) for name in native_owner["source_sha256"]],
                   *[Path(name) for name in cpu["source_sha256"]]))
@@ -172,11 +185,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", default="dense_overlap")
     parser.add_argument("--plan", type=Path)
+    parser.add_argument("--ring-schedule", type=Path)
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     if options.prepare:
-        plan = prepare_plan(options.case)
+        plan = prepare_plan(options.case, ring_schedule=options.ring_schedule)
         timing.write_json(Path(plan["plan_path"]), plan, exclusive=True)
         print(json.dumps({"plan": plan["plan_path"], "gpu": 0, "cpu": plan["cpu"],
                           "output": plan["qualification_report"]}, indent=2))

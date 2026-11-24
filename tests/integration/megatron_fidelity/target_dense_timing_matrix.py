@@ -82,19 +82,19 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
             tag = f"repetition{repetition}_rank{rank}_{mode}"
             directory = Path(cloud) / f"rank{rank}" / tag
             samples = directory / "samples"
-            native_directory = case.native_directory() if case.overlap_grad_reduce else NATIVE
-            qualification = (case.evidence(TASK)["qualification"] if case.overlap_grad_reduce else QUALIFICATION)
-            command = [PYTHON, "-u", str(Path(__file__).with_name("target_dense_fake_work.py")),
-                       "--target-source", str(TARGET), "--native-directory", str(native_directory),
-                       "--qualification-report", str(qualification),
-                       "--output-directory", str(samples), "--rank", str(rank),
-                       "--timing-mode", mode, "--warmup-steps", "5"]
-            if case.overlap_grad_reduce:
-                command.extend(("--case", case.name))
-            elif case.family != "dense":
+            if case.family == "dense":
+                command = [PYTHON, "-u", str(Path(__file__).with_name("target_dense_fake_work.py")),
+                           "--target-source", str(TARGET), "--native-directory", str(case.native_directory() if case.overlap_grad_reduce else NATIVE),
+                           "--qualification-report", str(case.evidence(TASK)["qualification"] if case.overlap_grad_reduce else QUALIFICATION),
+                           "--output-directory", str(samples), "--rank", str(rank),
+                           "--timing-mode", mode, "--warmup-steps", "5"]
+                if case.overlap_grad_reduce:
+                    command.extend(("--case", case.name))
+            else:
                 command = [PYTHON, "-u", str(Path(__file__).with_name("target_qwen_fake_work.py")),
                     "--target-source", str(TARGET), "--native-directory", str(case.native_directory()),
-                    "--qualification-report", str(case.qualification_directory() / "qualification.json"),
+                    "--qualification-report", str(case.evidence(TASK)["qualification"] if case.overlap_grad_reduce
+                        else case.qualification_directory() / "qualification.json"),
                     "--output-directory", str(samples), "--case", case.name, "--rank", str(rank),
                     "--timing-mode", mode, "--warmup-steps", "5"]
             expected = expected_counts(rank, mode, case, native_business)
@@ -147,13 +147,13 @@ def source_paths(case="dense", task=None):
     integration = Path(__file__).parent
     if case.overlap_grad_reduce:
         evidence = case.evidence(task or TASK)
-        paths = task_module_sources([integration / "target_dense_fake_work.py"])
+        paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"])
         paths.update(TARGET.rglob("*.py"))
         paths.update(integration / name for name in (
             "target_timing_cases.py", "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
             "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py",
             "target_dense_replay.py", "target_work_audit.py", "dense_reduction_replay.py",
-            "qualify_target_dense_operands.py", "submit_target_dense_overlap_qualification.py",
+            f"qualify_target_{case.family}_operands.py", "submit_target_dense_overlap_qualification.py",
             "run_target_dense_overlap_qualification.py", "prepare_target_dense_overlap_timing_cpu.py",
             "probe_target_gradient_buckets.py", "capture_target_native.py"))
         paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
@@ -249,10 +249,21 @@ def prerequisites(paths, case="dense", task=None):
                 and all(verify_hashes(cpu["source_sha256"]).values()),
                 "Dense overlap native CPU preparation is incomplete or stale")
         require(readiness["passed"] and readiness["execution_completed"]
-                and readiness["case"] == case.name and readiness["replay"]["passed"]
-                and readiness["bucket_fixture"]["passed"]
+                and readiness["case"] == case.name
                 and all(verify_hashes(readiness["source_sha256"]).values()),
-                "Dense overlap fake replay CPU readiness is incomplete or stale")
+                "Overlap fake replay CPU readiness is incomplete or stale")
+        if case.family == "dense":
+            require(readiness["replay"]["passed"] and readiness["bucket_fixture"]["passed"],
+                    "Dense overlap fake replay CPU readiness is incomplete")
+        else:
+            require(readiness["dense_replay"]["passed"] and readiness["dense_replay"]["cases"]
+                    and all(row["passed"] for row in readiness["dense_replay"]["cases"])
+                    and readiness["parallel_replay"]["passed"]
+                    and readiness["parallel_replay"]["timed_parallel_replay_boundaries_exact"] == 40
+                    and readiness["parallel_replay"]["timed_parallel_metadata_records"] == 40,
+                    "Qwen overlap CPU timing replay admission incomplete")
+        require(native["deterministic_backward"] is case.deterministic_backward,
+                "Native operand deterministic_backward differs from case registry")
         for rank in range(case.world):
             layout = case.bucket_layout(rank, native)
             require(layout and len({json.dumps(row, sort_keys=True) for row in layout}) == len(layout),

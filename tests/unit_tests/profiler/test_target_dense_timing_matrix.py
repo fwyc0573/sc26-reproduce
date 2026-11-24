@@ -98,6 +98,46 @@ def overlap_business(case):
         "qualified_native_operands": True, "ranks": ranks}
 
 
+def qwen_overlap_business(case):
+    ranks = []
+    for rank in range(case.world):
+        stage = rank // 4
+        dense = list(range(stage * 4, stage * 4 + 4))
+        layout = []
+        for kind, members, count in (("dense", dense, 2 if stage == 0 else 1),
+                                      ("expert", dense[rank % 2::2], 1)):
+            for bucket in range(count):
+                layout.append({"buffer_kind": kind, "buffer_index": 0, "chunk_index": 0,
+                    "param_dtype": "torch.bfloat16", "grad_dtype": "torch.float32",
+                    "bucket_id": bucket, "bucket_offset": bucket * 4, "bucket_numel": 4,
+                    "bucket_numel_unpadded": 4, "param_count": 1,
+                    "parameters": [f"stage{stage}.{kind}.weight{bucket}"], "group_ranks": members})
+        ranks.append({"rank": rank, "report": f"/native/rank{rank}.json",
+            "report_sha256": "a" * 64, "bucket_layout": layout})
+    return {"case": case.name, "execution_completed": True,
+        "qualified_native_operands": True, "ranks": ranks}
+
+
+def test_qwen_overlap_matrix_routes_all_rows_to_qwen_fake_worker_and_binds_layout(modules):
+    case = modules.cases.get_case("expert_replicas_overlap")
+    business = qwen_overlap_business(case)
+    rows = [row for rank in range(case.world)
+            for row in modules.timing.rank_commands("/qwen-matrix", rank, case, business)]
+
+    assert len(rows) == 8 * 3 * 4
+    assert {(row["rank"], row["repetition"], row["mode"]) for row in rows} == {
+        (rank, repetition, mode)
+        for rank in range(8) for repetition in range(3)
+        for mode in modules.timing.MODES}
+    for row in rows:
+        command = row["command"]
+        assert any(Path(argument).name == "target_qwen_fake_work.py" for argument in command)
+        assert command[command.index("--case") + 1] == case.name
+        assert row["expected"]["ddp_bucket_layout"] == business["ranks"][row["rank"]]["bucket_layout"]
+        assert row["expected"]["ddp_grad_comm_per_measured_step"] == (
+            len(business["ranks"][row["rank"]]["bucket_layout"]) if row["mode"] in ("on", "on_nvtx") else 0)
+
+
 def overlap_capture(modules, row):
     expected = row["expected"]
     layout = expected["ddp_bucket_layout"]
@@ -613,3 +653,218 @@ def test_template_exclusions_preserve_every_term_and_restore_original(modules):
     assert not modules.launcher.exclusions_serialized(affinity, excluded)
     terms[-1]["matchFields"][-2:] = [{"key": "metadata.name", "operator": "NotIn", "values": excluded}]
     assert not modules.launcher.exclusions_serialized(affinity, excluded)
+
+
+def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
+    timing = modules.timing
+    case = case or modules.cases.get_case("expert_replicas_overlap")
+    monkeypatch.setattr(timing, "TASK", task)
+    target = task / "target"
+    target.mkdir()
+    monkeypatch.setattr(timing, "TARGET", target)
+    source_hashes = {}
+    for name in ("native", "cpu", "qualification", "readiness"):
+        source = (target if name == "native" else task) / f"{name}.py"
+        source.write_text(f"# {name}\n")
+        source_hashes[name] = {str(source): timing.sha256(source)}
+    business = qwen_overlap_business(case)
+    arguments = modules.cases.training_arguments(case, None)
+    business.update(source_hashes_unchanged=True, total_rank_steps=case.world * 15,
+        deterministic_backward=case.deterministic_backward,
+        configuration_report=str(case.configuration),
+        commands=[{"case": case.name, "training_arguments": arguments}])
+    reductions = []
+    unique_buckets = {json.dumps(bucket, sort_keys=True): bucket
+        for rank in business["ranks"] for bucket in rank["bucket_layout"]}
+    for step in range(15):
+        for ordinal, bucket in enumerate(unique_buckets.values()):
+            reductions.append({"step": step, "ordinal": ordinal,
+                "members": bucket["group_ranks"], "ddp_bucket_metadata": bucket})
+    docs = {
+        "native_business": business,
+        "native_submission": {"freeze_released": True, "owner_exit_code": 0,
+            "terminal": {"phase": "Succeeded"}, "image": modules.cases.IMAGE,
+            "source_sha256": source_hashes["native"],
+            "command": ["/bin/bash", "-c", "exec native"]},
+        "qualification_submission": {"freeze_released": True, "owner_exit_code": 0,
+            "terminal": {"phase": "Succeeded"}, "image": modules.cases.IMAGE},
+        "qualification": {"passed": True, "execution_completed": True, "case": case.name,
+            "ranks": case.world, "steps": 15, "total_rank_steps": case.world * 15,
+            "native_directory": str(case.native_directory()),
+            "source_sha256": source_hashes["qualification"], "reductions": reductions},
+        "native_verified": {"passed": True},
+        "cpu_qualification": {"passed": True, "execution_completed": True, "case": case.name,
+            "target_source": str(target), "arguments": arguments, "source_sha256": source_hashes["cpu"]},
+        "readiness": {"passed": True, "execution_completed": True, "case": case.name,
+            "dense_replay": {"passed": True, "cases": [{"passed": True}]},
+            "parallel_replay": {"passed": True, "timed_parallel_replay_boundaries_exact": 40,
+                "timed_parallel_metadata_records": 40}, "source_sha256": source_hashes["readiness"]},
+    }
+    files = case.evidence(task)
+
+    def save():
+        files["native_business"].write_text(json.dumps(docs["native_business"]))
+        docs["qualification"]["native_business_sha256"] = timing.sha256(files["native_business"])
+        docs["native_verified"]["business_sha256"] = timing.sha256(files["native_business"])
+        for key, value in docs.items():
+            files[key].write_text(json.dumps(value))
+
+    save()
+    return case, files, docs, save
+
+
+def test_prepare_qwen_overlap_matrix_uses_shared_complete_prerequisites(modules, monkeypatch, tmp_path):
+    case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [files["native_business"]])
+    monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
+    matrix = modules.timing.prepare_matrix(case.name)
+    modules.timing.validate_matrix(matrix)
+    assert len(matrix["commands"]) == 96
+    assert matrix["verification"]["planned_strict_state_replays"] == 8
+    assert matrix["verification"]["planned_strict_state_rank_steps"] == 120
+    assert matrix["verification"]["planned_ddp_grad_comm_records"] == 1200
+    evidence = matrix["prerequisite_evidence"]
+    assert evidence["native_release_verified"]
+    assert evidence["native_bucket_layouts"] == {str(rank): 3 if rank < 4 else 2 for rank in range(8)}
+    assert all(len(evidence["bucket_collective_orders"][str(rank)]) == 15 for rank in range(8))
+    assert evidence["training_arguments"] == docs["cpu_qualification"]["arguments"]
+
+
+@pytest.mark.parametrize("failure", [
+    "parallel_boundaries", "parallel_metadata", "native_image", "qualification_image",
+    "native_source_unchanged", "rank_coverage", "native_verified_file", "native_verified_binding",
+    "cpu_file", "cpu_arguments", "cpu_hash", "native_target_hash", "training_arguments",
+    "deterministic_backward", "empty_layout", "duplicate_layout", "missing_bucket", "duplicate_bucket",
+    "readiness_hash", "qualification_hash", "unmeasured_replay", "native_not_released", "qualification_not_released",
+])
+def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypatch, tmp_path, failure):
+    case, files, docs, save = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    if failure == "parallel_boundaries":
+        docs["readiness"]["parallel_replay"]["timed_parallel_replay_boundaries_exact"] = 39
+    elif failure == "parallel_metadata":
+        docs["readiness"]["parallel_replay"]["timed_parallel_metadata_records"] = 39
+    elif failure.endswith("_image"):
+        docs[failure.removesuffix("_image") + "_submission"]["image"] = "different"
+    elif failure == "native_source_unchanged":
+        docs["native_business"]["source_hashes_unchanged"] = False
+    elif failure == "rank_coverage":
+        docs["native_business"]["ranks"].pop()
+    elif failure == "cpu_arguments":
+        docs["cpu_qualification"]["arguments"] = []
+    elif failure.endswith("_hash"):
+        key = {"native_target_hash": "native_submission", "cpu_hash": "cpu_qualification",
+               "readiness_hash": "readiness", "qualification_hash": "qualification"}[failure]
+        Path(next(iter(docs[key]["source_sha256"]))).write_text("# changed\n")
+    elif failure == "training_arguments":
+        docs["native_business"]["commands"][0]["training_arguments"] = []
+    elif failure == "deterministic_backward":
+        docs["native_business"]["deterministic_backward"] = False
+    elif failure == "empty_layout":
+        docs["native_business"]["ranks"][0]["bucket_layout"] = []
+    elif failure == "duplicate_layout":
+        layout = docs["native_business"]["ranks"][0]["bucket_layout"]
+        layout.append(copy.deepcopy(layout[0]))
+    elif failure == "missing_bucket":
+        docs["qualification"]["reductions"].pop()
+    elif failure == "duplicate_bucket":
+        docs["qualification"]["reductions"].append(copy.deepcopy(docs["qualification"]["reductions"][-1]))
+    elif failure == "unmeasured_replay":
+        docs["readiness"]["dense_replay"]["cases"] = []
+    elif failure.endswith("_not_released"):
+        docs[failure.removesuffix("_not_released") + "_submission"]["freeze_released"] = False
+    save()
+    if failure == "native_verified_file":
+        files["native_verified"].unlink()
+    elif failure == "native_verified_binding":
+        files["native_verified"].write_text(json.dumps({"passed": True, "business_sha256": "stale"}))
+    elif failure == "cpu_file":
+        files["cpu_qualification"].unlink()
+    with pytest.raises((ValueError, FileNotFoundError)):
+        modules.timing.prerequisites([], case)
+
+
+def test_overlap_matrix_sources_include_readiness_freeze(modules, monkeypatch, tmp_path):
+    case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    paths = modules.timing.source_paths(case)
+    assert set(map(Path, docs["readiness"]["source_sha256"])) <= set(paths)
+    assert files["native_verified"] in paths and files["cpu_qualification"] in paths
+    assert INTEGRATION / "submit_target_dense_overlap_qualification.py" in paths
+
+
+def test_overlap_qualification_plan_selects_family_and_freezes_ring(modules, monkeypatch, tmp_path):
+    from dataclasses import replace
+    launcher = importlib.import_module("submit_target_dense_overlap_qualification")
+    case = replace(modules.cases.get_case("expert_replicas_overlap"), name="next_qwen_overlap")
+    monkeypatch.setitem(modules.cases.CASES, case.name, case)
+    configuration = tmp_path / "next.json"
+    original = json.loads(case.configuration.read_text())
+    original["case"] = case.name
+    configuration.write_text(json.dumps(original))
+    case = replace(case, configuration=configuration)
+    monkeypatch.setitem(modules.cases.CASES, case.name, case)
+    case, files, _, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path, case)
+    # Preparation refuses previously published qualification outputs.
+    files["qualification"].unlink()
+    files["qualification_submission"].unlink()
+    ring = tmp_path / "ring.json"
+    ring.write_text(json.dumps({"groups": []}))
+    monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
+    with pytest.raises(ValueError, match="four-member data-parallel"):
+        launcher.prepare_plan(case.name)
+    plan = launcher.prepare_plan(case.name, ring_schedule=ring)
+    command = plan["command"]
+    assert Path(command[2]).name == "qualify_target_qwen_operands.py"
+    assert command[command.index("--case") + 1] == case.name
+    assert command[command.index("--native-directory") + 1] == str(case.native_directory())
+    assert command[command.index("--ring-schedule") + 1] == str(ring)
+    assert command[command.index("--threads") + 1] == "16"
+    assert str(ring) in plan["source_sha256"]
+    assert command[2] in plan["source_sha256"]
+
+
+def test_overlap_readiness_freezes_executed_probes_and_transitive_imports(modules):
+    readiness = importlib.import_module("prepare_target_dense_overlap_timing_cpu")
+    probes = [INTEGRATION / name for name in ("prepare_target_overlap_cpu.py",
+        "probe_target_qwen_parallel_replay.py", "probe_target_qwen_overlap_replay.py")]
+    paths = set(readiness.source_paths(modules.cases.get_case("expert_replicas_overlap"), Path("/absent"), probes))
+    assert set(probes) <= paths
+    assert {INTEGRATION / name for name in ("probe_target_capture.py", "target_dense_fake_work.py",
+        "target_moe_work_audit.py", "target_reduction_capture.py", "capture_target_native.py")} <= paths
+
+
+@pytest.mark.parametrize("case_name", ["dense", "dense_overlap"])
+def test_dense_plans_byte_identical_to_released_baseline_with_real_bucket_layouts(modules, monkeypatch, case_name):
+    import hashlib
+    import subprocess
+    from datetime import datetime, timezone
+
+    native_path = Path("/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/") / (
+        "task_2026-11-12_megatron_trace_fidelity_migration/"
+        "target_dense_overlap_native_inputs_business_20261121b3inputsb.json")
+    if not native_path.is_file():
+        pytest.skip("Released four-H800 native receipt is required for the byte-compatibility check")
+    business = json.loads(native_path.read_text())
+    assert {row["rank"]: len(row["bucket_layout"]) for row in business["ranks"]} == {0: 65, 1: 65, 2: 1, 3: 1}
+    baseline = ModuleType("timing_d7c1fba")
+    baseline.__file__ = str(INTEGRATION / "target_dense_timing_matrix.py")
+    source = subprocess.check_output(["git", "show", "d7c1fba:tests/integration/megatron_fidelity/target_dense_timing_matrix.py"], cwd=ROOT)
+    exec(compile(source, baseline.__file__, "exec"), baseline.__dict__)
+
+    class FixedDatetime:
+        @staticmethod
+        def now(tz):
+            return datetime(2026, 11, 24, tzinfo=timezone.utc)
+
+    read_text = Path.read_text
+    expected_path = modules.cases.get_case("dense_overlap").evidence(modules.timing.TASK)["native_business"]
+    monkeypatch.setattr(Path, "read_text", lambda path, *args, **kwargs:
+        json.dumps(business) if path == expected_path else read_text(path, *args, **kwargs))
+    plans = []
+    for module in (baseline, modules.timing):
+        monkeypatch.setattr(module, "datetime", FixedDatetime)
+        monkeypatch.setattr(module, "source_paths", lambda *args: [INTEGRATION / "target_timing_cases.py"])
+        monkeypatch.setattr(module, "prerequisites", lambda *args: {"stubbed": True})
+        monkeypatch.setattr(module, "verify_readable", lambda paths: None)
+        plans.append(json.dumps(module.prepare_matrix(case_name), indent=2).encode() + b"\n")
+    assert plans[0] == plans[1]
+    print("BASELINE_PLAN", case_name, "sha256", hashlib.sha256(plans[1]).hexdigest(), "bytes", len(plans[1]))
