@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "business_sha256": "cf049ea4af3c5afd72ae9a40e5799ea16f980d7d06aece66bb39986076a683ba",
+  "release_evidence": {
+    "name": "exp-1121-231253-873972",
+    "uid": "e7dc096c-9767-405b-befd-e8e4e5969949",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1796,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "bucket_layout_source": "native_grad_data_tensor_identity"
+}

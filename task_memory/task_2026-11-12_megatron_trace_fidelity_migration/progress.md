@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-24 | Deleted the 485 GB of superseded attempt-1 operands with the release verified unchanged before and after; rejected the Qwen overlap routing slice on review (seven findings, two critical) and dispatched the corrections; accepted and committed milestone 2b overlap simulation as `0a1767f`; recorded the stale residual-policy source binding. |
 | 2026-11-21 | B.4 both full profiles PASS on real workers; Dense overlap native capture attempt 1 captured everything then died in NCCL teardown (root cause and fix recorded); merged milestone 2a as `4cebcb3` after review with four corrections; submitted attempt 2 `exp-1121-231253-873972` at marker `20261121b3inputsb`. |
 | 2026-11-21 | HOST CPU checks passed (both overlap CPU qualifications, coalesced and work-audit probes); submitted Dense overlap native operand capture `exp-1121-185703-082865` (4 H800) through ds4-exec `b3m1-gpu-1121a`; started milestone 2a in worktree `trace-fidelity-overlap-timing` (Codex `ed3c6ab7`). |
 | 2026-11-21 | Accepted Codex `264078b7` (B.3 milestone 1 plus both B.4 fixes) after lead review and reruns (bucket probe incl. first/later batch PASS, 79 + 308 tests PASS); gloo-based CPU qualification cannot run in the lead namespace and moves to the HOST executor. |
@@ -6865,3 +6866,155 @@ Full evidence: [test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attemp
 - **New limit found — slowdown has no usable assets for this case.** `backward_kernel_blueprints.json` exists only under `SC26-AE/evidence/{gpt175b,qwen3_a30b}/task3_fresh/slowdown_assets`, keyed by those models' `cmd_uid`s, so `_initialize_slowdown_runtime` would raise for the four-rank `dense_overlap` case. First overlap acceptance therefore runs with slowdown disabled, which `plan.md` already permits; collecting assets for the measured case is separate work with its own resource decision.
 - **in-progress — worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-overlap-simulation`** (branch `trace-fidelity-overlap-simulation`, from `69168d7`) is created and idle, reserved for the 2b slice. Implementation is deliberately not started yet: the overlap mode selection and the structural comparison need the real fake-matrix and native timing traces to verify against, and the only CPU-side overlap trace available today is the 16-case bucket fixture, which has no complete step.
 - **pending — the next ds4-exec assignment is written** at `/data/ycfeng/tmp/ds4_runs/prompts/b3m2-qual-timing-1121c.md`: operand qualification (0 GPU), fake-replay CPU readiness (`target_dense_overlap_timing_cpu_20261121b3formal.json`), then native timing (4 H800, marker `20261121b3formal`). Both submitters take `timing.prerequisites`, so the qualification report and the readiness report are hard prerequisites of native timing and the order cannot be shortened. The fake matrix stays a separate turn to keep submissions inside the 8-H800 ceiling.
+
+### 2026-11-21 — the H800 queue is empty, so the Qwen overlap downstream slice starts in parallel
+
+- **blocker — `exp-1121-231253-873972` has never started.** Thirty-six independent phase observations from the ds4-exec event log, from 15:13:08 UTC onward, all read `Pending` with `Waiting in queue "codesign-default". Insufficient GPU quota. Request: task "default" 4 GPU/replica x 1 replicas = 4 GPU (H800). Queue remaining: H800=0.` and `startTime` null. The expected 1 h 50 min of container time has not begun. None of our own jobs hold GPUs — `gpu_admission.known_active_task_gpu` was 0 at submission and today's other jobs are terminal — so this is cluster-wide H800 exhaustion.
+  - Holding position per the platform rules: launcher alive, observe by name, no resubmission. Preemptible submission is rejected on two grounds: the submitters expose no `preemptible` input, so using it would mean editing sources that this queued job's 1,796 frozen hashes bind, and a roughly two-hour 485 GB capture that is preempted mid-run only produces another unusable partial directory. The preemptible rule in the global instructions covers the `step_main` H200 cluster above 32 GPUs, not this queue.
+  - A standalone observation turn is prepared at `/data/ycfeng/tmp/ds4_runs/prompts/b3m1b-watch-1121d.md` in case the current ds4-exec turn ends before the job reaches a terminal phase.
+- **completed — the Qwen overlap slice is sized against source** in [design.md](design.md). The native capture path is already ready for `expert_replicas_overlap`: `capture_target_native.py` forwards `overlap_case` into `NativeQwenWorkAudit`, which validates it against the case's `overlap_grad_reduce` and `ddp_bucket_size`; the HOST CPU qualification already passes at world 8; and `submit_target_overlap_operands.py` already sizes the case at 8 H800. Three downstream gaps remain, all caller-side branches keyed on `overlap_grad_reduce` when the real classification is family plus overlap: the matrix routes Qwen overlap to the Dense fake entry, the Qwen operand qualifier has a literal case list and no overlap reconstruction, and the CPU readiness entry asserts `dense_overlap`.
+- **in-progress — Codex `5623628a-e43d-4b78-8b33-ff39e742f008`** (`gpt-6.1-sol-working`, effort `xhigh`) in the new worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-overlap` (branch `trace-fidelity-qwen-overlap`, from `d7c1fba`). Brief: `codex_assignment_2026-11-21_qwen_overlap_downstream.md` in that worktree's task directory. Scope is CPU-only with no RJob and no cloud access; acceptance requires that `dense` and `dense_overlap` plans stay byte-identical to `d7c1fba`, so the queued Dense capture never has to be re-run.
+- **Reason for working this now:** the Qwen case is the next B.3 item, its remaining work needs no new measurement, and it is blocked by the same empty queue as Dense. Doing it in a separate worktree keeps this worktree's frozen sources untouched while the Dense job is queued.
+
+### 2026-11-24 — the Dense overlap native operands are released, and the next three stages are running
+
+- **completed — attempt 2 passed every pre-registered acceptance criterion.** `exp-1121-231253-873972`
+  left the empty `codesign-default` queue at 18:33:52Z on 2026-11-21, ran 1 h 33 min 43 s on
+  `gpu-h800-0415` with 4 H800, and completed at 20:07:35Z. Read on 2026-11-24:
+  `terminal.phase Succeeded`, `replica_exit_codes [0]`, `restart_counts [0]`, `owner_exit_code 0`,
+  `source_hashes_unchanged true`, `freeze_released true`, 1,796 frozen sources, `source_mount_verified`
+  and `image_verified` both true, `_verified.json passed true` with
+  `bucket_layout_source native_grad_data_tensor_identity`. Business: `execution_completed true`,
+  `qualified_native_operands true`, `total_rank_steps 60`, per-rank bucket rows **65/65/1/1**, and
+  `ddp_bucket_collectives` constant across all 15 steps (65 on ranks 0–1, 1 on ranks 2–3).
+  `replica.log` ends with `TARGET_OVERLAP_NATIVE_OPERANDS_PASS dense_overlap 60`, and all four ranks
+  printed `TARGET_NATIVE_CAPTURE`.
+  - **The teardown fix is confirmed.** None of `destroy_process_group() was not called before program
+    exit`, `Future for ProcessGroup abort timed out`, or a watchdog termination appears in any log of
+    this run. The single `watchdog` match is the argument echo
+    `inprocess_progress_watchdog_interval ... 1.0` at `native.log:382`.
+  - Full evidence table in
+    [test_report_2026-11-24_dense_overlap_native_operands_attempt2.md](test_report_2026-11-24_dense_overlap_native_operands_attempt2.md).
+  - The queue blocker recorded on 2026-11-21 therefore resolved on its own, with no resubmission. The
+    hold-position decision was correct: the job that was reported as never started had simply not been
+    scheduled yet.
+
+- **in-progress — the prepared next chain is dispatched** as ds4-exec label `b3m2-qual-timing-1124a`
+  (Pi session `c85c4665-40e0-4ea6-9a91-f81ca36bc085`, prompt
+  `/data/ycfeng/tmp/ds4_runs/prompts/b3m2-qual-timing-1124a.md`, logs `/data/ycfeng/tmp/b3m2-gpu-20261124/`).
+  It is the 2026-11-21 assignment `b3m2-qual-timing-1121c` with the native release facts filled in and
+  the log/scratch paths moved to today's label. Three stages in their forced dependency order:
+  operand qualification (0 GPU, 16 CPU, 64 GB, reads the 485 GB of operands), fake-replay CPU readiness
+  writing `target_dense_overlap_timing_cpu_20261121b3formal.json`, then native timing (4 H800) at marker
+  `20261121b3formal`. The fake matrix stays a separate turn to keep submissions inside the 8-H800 ceiling.
+
+- **pending — lead decision for the user, carried forward unchanged.** The 485 GB of unqualified
+  attempt-1 operands remain at `…/target_dense_overlap_native_inputs_20261121b3inputs`. Deleting them is
+  destructive and needs explicit approval.
+
+### 2026-11-24 — attempt-1 operands deleted, the Qwen overlap slice fails review, overlap simulation accepted
+
+- **completed — the 485 GB of superseded attempt-1 operands are deleted, with the release untouched.**
+  The user authorized the deletion ("允许,继续"). Executed through ds4-exec `cloud-attempt1-cleanup-1124b`
+  (exit 0) under the no-wildcard, literal-path rules in
+  `/data/ycfeng/tmp/ds4_runs/prompts/cloud-attempt1-cleanup-1124b.md`. Deleted
+  `…/target_dense_overlap_native_inputs_20261121b3inputs` (485 GB, 70 directories, 3,048 files,
+  520,497,423,198 apparent bytes; manifest written before the delete to
+  `/data/ycfeng/tmp/cloud-cleanup-20261124/attempt1_manifest_before_delete.txt`).
+  The preserve path `…_20261121b3inputsb` was read three times — before the delete, after the delete,
+  and after emptying the trash — and all three readings are identical: 485 GB, 3 top-level entries,
+  `samples` 4096 B at 04:07:25.961976022, `native.log` 124,840 B, `business.json` 256,980 B at
+  04:07:34.727565640, 3,048 files, 520,497,668,442 bytes, and `business.json` sha256
+  `cf049ea4af3c5afd72ae9a40e5799ea16f980d7d06aece66bb39986076a683ba`, byte-identical to the released
+  local receipt. `df` went from 147T used / 34T available to 146T / 35T after
+  `sudo rm -rf /mnt/ws-jfs/.trash/*` emptied the trash from 488 GB to 104 K.
+  Deviation: that command exited 1 because the 26 hourly trash bucket directories are now empty but
+  cannot be unlinked — `/mnt/ws-jfs/.trash/` is mode `dr-xr-xr-x`. The data space is fully reclaimed.
+  Lead decision: 104 K of empty JuiceFS-managed buckets is acceptable; no `chmod` or mount-side repair.
+  Run log: `/data/ycfeng/tmp/cloud-cleanup-20261124/run_log_attempt1_cleanup.md`.
+
+- **completed — the Qwen overlap routing slice is rejected on review, and the corrections are assigned.**
+  The independent AGY review (`gemini-4-carbon-high`, brief
+  `/data/ycfeng/tmp/agy_review_qwen_overlap_1124.md`, report
+  `/data/ycfeng/tmp/agy_review_qwen_overlap_1124.out`) returned seven findings. I verified each against
+  the cited source myself before acting:
+
+  - **Bucket identity is lost across the clone (critical).** `target_qwen_fake_work.py`
+    `OperandReplay.all_reduce` clones the gradient tensor and then calls
+    `self.replay.all_reduce(local, op, members)`. `DenseReductionReplay.all_reduce` resolves the bucket
+    as `bucket_metadata if bucket_metadata is not None else self.bucket_by_tensor.get(id(tensor))`, so
+    the clone's identity misses and a native `ddp_bucket` record raises
+    `ValueError("Fake collective bucket identity differs from native")`. Every
+    `expert_replicas_overlap` rank would abort inside `run_strict_state_replay` before its first timing
+    command. The existing `all_reduce_clone` helper (`dense_reduction_replay.py:361`) exists for this.
+  - **The overlap native business schema is not the one the consumers read (critical).** I read the
+    released `target_dense_overlap_native_inputs_business_20261121b3inputsb.json`: it has no top-level
+    `target_source`, and `commands[0]["directory"]` is already the native directory, not its parent. So
+    `business["target_source"]` at `target_qwen_fake_work.py:250`,
+    `qualify_target_qwen_operands.py:274` and `submit_target_qwen_operands.py:70` raises `KeyError`, and
+    `Path(...).parent` resolves to the shared cloud parent.
+  - **Editing the registry invalidates the released capture (high).** Measured post-merge: the working
+    tree's `target_timing_cases.py` is `ddf475ce7af6…` while `f74fa0fb792c…` is frozen in
+    `target_dense_overlap_operand_cpu_20261121b3inputsb.json`,
+    `target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputsb.json`,
+    `target_dense_overlap_native_inputs_submission_20261121b3inputsb.json`,
+    `target_dense_overlap_operand_qualification_plan_20261121b3inputsb.json` and
+    `target_dense_overlap_timing_cpu_20261121b3formal.json`. The first of those is bound into the
+    released 485 GB capture through `configuration_report_sha256`, and
+    `target_dense_timing_matrix.py:248-252` requires `all(verify_hashes(cpu["source_sha256"]).values())`,
+    so a changed registry would block `prepare_matrix("dense_overlap")` with no repair short of
+    re-capturing on four H800 GPUs. `target_dense_timing_matrix.py` (`2936456931d4…` frozen) and
+    `prepare_target_dense_overlap_timing_cpu.py` (`77684dbb7ecf…` frozen) also go stale post-merge, but
+    their artifacts are CPU-regenerable.
+  - **The readiness gate reports its own assumption (high).** Already recorded: the fabricated
+    `dense_replay={"passed": True, …}` plus the stripped-down `prerequisites()` copy. A real CPU probe
+    would have caught the clone defect above.
+  - **Scalar groups are keyed without shape (medium).** The Qwen qualifier keys by `tuple(members)`
+    while the replay matches on members *and* shape and the Dense qualifier keys by both, so with
+    `TREE_SUM_SHAPES = {(4, (1,)), (8, (1,)), (4, (2,))}` the second shape is dropped and replay raises.
+  - Incomplete registry-driven routing, and dead code including the `case or "expert_replicas"` default
+    that silently disables every overlap check when a caller omits the argument.
+
+  Lead decisions written into the correction assignment
+  `codex_assignment_2026-11-24_qwen_overlap_corrections.md` (Codex `f9ee9500-f4ab-43e0-b3a3-90cf84b48cf0`,
+  dispatched): keep `target_timing_cases.py` byte-identical to `d7c1fba` and delete `CASE_ROUTES` and
+  `TimingCase.route`; route Qwen overlap qualification through the already case-parameterized
+  `submit_target_dense_overlap_qualification.py` with one per-family selection of the qualification
+  program, and revert `submit_target_qwen_operands.py` to its released bytes; take the target source
+  from `--target-source` and the native directory from `case.native_directory()`; keep the generated
+  `dense` and `dense_overlap` plans byte-identical to `d7c1fba` as the regression guard; leave
+  `submit_target_qwen_fake_work.py` alone because the formal matrix invokes the fake worker directly.
+  `run_target_dense_overlap_qualification.py` needs no change — it is plan-driven.
+
+- **completed — milestone 2b, overlap simulation and structural comparison, accepted and committed as
+  `0a1767f` in `trace-fidelity-overlap-simulation`.** Codex `ccf7eeb6-7802-465f-bfeb-3839b1923cf1`,
+  report `codex-implement-ccf7eeb6-…/implementation.md`. The overlap mode now comes from the registry:
+  `"on"` for an overlap case, `"off"` otherwise, never `"auto"`, so a trace missing bucket metadata and
+  a non-overlap trace carrying it both fail instead of passing quietly. `SlowdownConfig(enabled=False)`
+  is stated explicitly and matches the dataclass default, so it changes nothing numerically. The formal
+  analysis publishes `overlap_structure` with per-rank, per-sample bucket membership, launch offset
+  against the triggering command, duration, hidden and exposed milliseconds from the same-rank compute
+  interval union, and every same-rank interval intersection; ranks are never averaged. Only
+  `exact_bucket_match` and `simulated_serialized` enter `q6_passed`, gated on `case.overlap_grad_reduce`,
+  and `thresholds` is `null` — no numerical structural tolerance is fixed before the first real report.
+  I reproduced the acceptance independently: `374 passed, 22 warnings in 36.06s` over the eight-file
+  selection, and `git diff --check 69168d7` clean.
+  Limit to carry: native launch offsets use the bucket's NVTX launch-marker start relative to its
+  triggering command range, an alignment approximation that is disclosed in `native_timing_basis` and
+  not calibrated.
+
+- **in-progress — the GPU chain `b3m2-qual-timing-1124a`.** Operand qualification
+  `exp-1124-163908-522931` is still reading the 485 GB of released operands in 4,194,304-element chunks.
+  CPU readiness already passed and I verified `target_dense_overlap_timing_cpu_20261121b3formal.json`
+  myself: `passed true`, `execution_completed true`, four ranks of native CPU preparation, 16 bucket
+  fixture cases, 2 replay cases, 1,669 frozen sources.
+
+- **pending — new issue, not on the critical path: the five residual policies are source-stale.**
+  `tests/unit_tests/profiler/test_target_dense_residuals.py` reports `20 failed, 21 passed` on this
+  branch. Cause: the 2026-11-20 policies freeze `megatron/profiler/core020_capture.py` at
+  `a50a7360b9c55a1f…`, while the committed file is now `9e8a6fc2882ebba6…` after the three 2026-11-21
+  overlap capture commits `bf31a90`, `7358300`, `4cebcb3`. The failures pre-date both of today's Codex
+  assignments and affect only the non-overlap residual evidence; the overlap path deliberately does not
+  inherit those allowances. Planned resolution: re-derive the five policies against the current capture
+  from the existing released evidence after the dense_overlap frontier closes. Do not refresh the
+  frozen hashes to silence the tests.

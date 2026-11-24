@@ -53,6 +53,9 @@ class CoarseCapture:
              "send_forward", "recv_forward", "send_backward", "recv_backward"), -1)
         self.current = None
         self.state = None
+        # CMD.set_current_cmd keeps no global CMD while timing is off, so the
+        # overlap bucket observation reads the entered CMD from here instead.
+        self.active_command = None
         self._overlap_bucket_buffer_ids = {}
         self._overlap_bucket_pending = {}
         self.record_overlap_events = False
@@ -78,12 +81,15 @@ class CoarseCapture:
             return
         cmd = self.command(name, state)
         previous = self.cmd_type.get_current_cmd()
+        previous_active = self.active_command
         self.cmd_type.set_current_cmd(cmd)
+        self.active_command = cmd
         try:
             with cmd, cmd.phase_range("compute"):
                 yield cmd
         finally:
             self.cmd_type.set_current_cmd(previous)
+            self.active_command = previous_active
         if cmd._is_timing_enabled():
             if cmd.duration is None or not math.isfinite(cmd.duration) or cmd.duration < 0:
                 raise ValueError(f"Missing or invalid native CMD duration for {name}")
@@ -192,7 +198,8 @@ class CoarseCapture:
             current = self.cmd_type.get_current_cmd()
             config = bucket_group.ddp_config
             if config.overlap_grad_reduce:
-                return self._overlap_gradient_buckets(bucket_group, function, args, kwargs, current)
+                return self._overlap_gradient_buckets(
+                    bucket_group, function, args, kwargs, current or self.active_command)
             if (current is None or current.name_cmd != "dp_allreduce"
                     or config.use_distributed_optimizer):
                 return function(bucket_group, *args, **kwargs)
@@ -321,7 +328,7 @@ class CoarseCapture:
         """Record completion and the host wait envelope for asynchronous DP buckets."""
         @wraps(function)
         def finish(bucket_group, *args, **kwargs):
-            current = self.cmd_type.get_current_cmd()
+            current = self.cmd_type.get_current_cmd() or self.active_command
             wait_start = round(time.perf_counter() * 1000, 2)
             failure = None
             try:

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-24 | Released the Dense overlap native operands (`20261121b3inputsb`, every pre-registered criterion met); dispatched the qualification/readiness/native-timing chain; opened the Qwen overlap and overlap-simulation slices in their own worktrees. |
 | 2026-11-20 | Refreshed B.3 CPU/runtime verification and made the local `amp_C` fallback explicitly CPU-only; continued independent B.4 entry qualification. |
 | 2026-11-20 | Completed B.3 CPU/runtime preflight for target `--overlap-grad-reduce`; retained GPU overlap and B.4 functional work as the frontier. |
 | 2026-11-20 | Completed & released `20261120qwenformal2` (`192/192 PASS`, `0` active GPUs), `20261120qwennativeq6_tp_det` (`4.7M` launches), `20261120qwenadmission_tp` (`exit=1`, `reducescatter` RCA), and `20261120qwenformalq6_expert_raw`; isolated 4 root causes for `20261120qwenformal3` fix plan. |
@@ -121,7 +122,45 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current Integration — 2026-11-20 B.3 verification refresh
+## Current Integration — 2026-11-24 B.3 overlap frontier
+
+- **The Dense overlap native operands are released.** `exp-1121-231253-873972` at marker
+  `20261121b3inputsb` met every acceptance criterion fixed before submission: `total_rank_steps 60`,
+  per-rank DDP bucket rows `65/65/1/1` constant across all 15 steps,
+  `TARGET_OVERLAP_NATIVE_OPERANDS_PASS dense_overlap 60`, `_verified.json passed true`,
+  `owner_exit_code 0`, 1,796 unchanged sources released, and none of the three NCCL teardown messages
+  that ended attempt 1. Evidence:
+  [test_report_2026-11-24_dense_overlap_native_operands_attempt2.md](test_report_2026-11-24_dense_overlap_native_operands_attempt2.md).
+  The 2026-11-21 H800 queue exhaustion resolved without any resubmission.
+- **The three downstream `dense_overlap` stages are in flight** in their forced dependency order:
+  operand qualification (0 GPU, reads the 485 GB of operands), fake-replay CPU readiness, then native
+  timing at 4 H800 under marker `20261121b3formal`. The fake matrix (4 x 1 H800) stays a separate turn
+  so submissions remain inside the eight-H800 Q5 ceiling.
+- **Overlap acceptance is integration and analysis, not a new simulator feature.** The capture and
+  `simu_engine.py` already agree field for field on the DDP overlap overlay; see
+  [design.md](design.md). Two real gaps are being closed in `trace-fidelity-overlap-simulation`: the
+  simulation harness hardcoded overlap off, so it could not simulate an overlap trace at all, and the
+  Q6 comparison did not compare overlap structure (per-rank bucket counts, launch offsets inside the
+  triggering backward, same-rank serialization, hidden share). The per-rank `65/65/1/1` asymmetry is
+  native behaviour and is preserved, never averaged.
+- **Slowdown is unsatisfiable for this case and stays disabled.** The only slowdown asset directories
+  are keyed by the GPT-175B and Qwen-full `cmd_uid`s, so the four-rank `dense_overlap` case has no
+  backward kernel blueprint. Collecting assets for the measured case is separate work with its own
+  resource decision; no asset is fabricated.
+- **The Qwen `expert_replicas_overlap` downstream path is implemented and under review** in
+  `trace-fidelity-qwen-overlap`. The native capture path needed no change; the three caller-side gaps
+  were matrix routing, the operand qualifier's literal case list, and the Dense-only CPU readiness
+  entry. Merging that branch must wait until the jobs bound to `target_dense_timing_matrix.py` and
+  `target_timing_cases.py` in `trace-fidelity-target-reductions` are terminal, because those files are
+  in their frozen source sets.
+- **B.4 full-model fake functional qualification remains open** and is unchanged by the above: the
+  existing 8-GPT/32-Qwen configuration admission does not satisfy the functional gate, which must
+  distinguish configuration admission from actual model construction, forward/backward, optimizer
+  state update, pipeline execution and communication behaviour.
+- **Resource state:** the Q5 ceiling of eight concurrent H800 GPUs is unchanged, and all GPU work
+  continues to require the StepMind Python `RJobBackend` runbook and the personal creator identity.
+
+## Previous Integration — 2026-11-20 B.3 verification refresh
 
 - **Stage B.2 Qwen formal Q6 is complete and source-released, with the strict result preserved as failed:** both `20261120qwenformal3` fake matrices finished all `192/192` rank commands (`96` per topology, `12/12 PASS` per rank), and the rerouted tensor-parallel rank 3 (`exp-1120-161657-199666`) replaced the stopped unschedulable attempt (`exp-1120-130053-475214`). All completed receipts report `Succeeded`, owner/container exit `0`, `1,682` unchanged sources and `freeze_released=True`; the stopped receipt is archived as `target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank3_stopped_exp1120130053.json`.
 - **Qwen CPU admission is complete:** `20261120qwenadmission_expert_v3` and `20261120qwenadmission_tp_v3` both `Succeeded`, passed `10/10` samples, reported `simulation_failures=[]`, preserved source identity, and released their source freezes.

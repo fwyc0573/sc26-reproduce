@@ -185,7 +185,7 @@ def test_overlap_matrix_uses_published_layout_and_formal_protocol(modules, monke
 
     matrix = modules.timing.prepare_matrix(case.name)
     modules.timing.validate_matrix(matrix)
-    assert matrix["marker"] == "20261121b3formal"
+    assert matrix["marker"] == case.marker
     assert matrix["protocol"]["warmup_steps"] == 5
     assert matrix["protocol"]["measured_steps"] == 10
     assert matrix["protocol"]["repetitions"] == 3
@@ -664,9 +664,12 @@ def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
     monkeypatch.setattr(timing, "TARGET", target)
     source_hashes = {}
     for name in ("native", "cpu", "qualification", "readiness"):
-        source = (target if name == "native" else task) / f"{name}.py"
-        source.write_text(f"# {name}\n")
-        source_hashes[name] = {str(source): timing.sha256(source)}
+        # Every real receipt freezes the immutable target checkout alongside the harness that
+        # produced it, and only the target half gates consumption.
+        sources = (target / f"{name}.py", task / f"{name}.py")
+        for source in sources:
+            source.write_text(f"# {name} {source.parent.name}\n")
+        source_hashes[name] = {str(source): timing.sha256(source) for source in sources}
     business = qwen_overlap_business(case)
     arguments = modules.cases.training_arguments(case, None)
     business.update(source_hashes_unchanged=True, total_rank_steps=case.world * 15,
@@ -754,7 +757,8 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
     elif failure.endswith("_hash"):
         key = {"native_target_hash": "native_submission", "cpu_hash": "cpu_qualification",
                "readiness_hash": "readiness", "qualification_hash": "qualification"}[failure]
-        Path(next(iter(docs[key]["source_sha256"]))).write_text("# changed\n")
+        Path(next(path for path in docs[key]["source_sha256"]
+                  if Path(path).is_relative_to(modules.timing.TARGET))).write_text("# changed\n")
     elif failure == "training_arguments":
         docs["native_business"]["commands"][0]["training_arguments"] = []
     elif failure == "deterministic_backward":
@@ -781,6 +785,18 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
         files["cpu_qualification"].unlink()
     with pytest.raises((ValueError, FileNotFoundError)):
         modules.timing.prerequisites([], case)
+
+
+def test_overlap_prerequisites_report_a_moved_harness_source_without_refusing_it(
+        modules, monkeypatch, tmp_path):
+    case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    moved = next(path for path in docs["readiness"]["source_sha256"]
+                 if not Path(path).is_relative_to(modules.timing.TARGET))
+    Path(moved).write_text("# moved\n")
+    drift = modules.timing.prerequisites([], case)["harness_source_drift"]["readiness"]
+    assert drift == {"refrozen": [], "unobserved": [moved]}
+    drift = modules.timing.prerequisites([Path(moved)], case)["harness_source_drift"]["readiness"]
+    assert drift == {"refrozen": [moved], "unobserved": []}
 
 
 def test_overlap_matrix_sources_include_readiness_freeze(modules, monkeypatch, tmp_path):
