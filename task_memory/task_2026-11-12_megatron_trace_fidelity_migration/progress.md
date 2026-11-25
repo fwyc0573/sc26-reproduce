@@ -8182,3 +8182,33 @@ Assigned as `3134c606` in a new checkout `.worktrees/trace-fidelity-timing-units
 executor releases it only if the job is `Succeeded`. Implementer queue at 22:50Z: another
 project's request is running; ours follow in identifier order `00f29975` (late-peer diagnostic),
 `3134c606` (timing units), `80144513` (observer), `f07f30a6` (peer-dependency edges).
+
+### 2026-11-26 07:20 HKT: native timing reference of `dense_te_cp2` captured (values unread)
+
+Job `exp-1126-070655-887443` (4 H800 on `gpu-h800-0099`, creator `i-fengyicheng`, container
+23:07:25Z to 23:13:53Z, `Succeeded`, exit 0, no restart, no cleanup or preemption event), marker
+`20261125cp2formal`, launcher `submit_target_native_timing.py --case dense_te_cp2`. No other GPU
+job of this task was live, so the node was not shared with a task job.
+
+| Check | Expected | Actual | Verdict |
+| --- | --- | --- | --- |
+| Commands | 3 uninstrumented + 3 NVTX, return code 0 | six, all 0 | PASS |
+| Samples | 4 ranks × 15 steps per command (5 warm-up + 10 measured) | 360 rank-steps, 240 measured | PASS |
+| Sources | 1,713 unchanged, freeze released | unchanged, released | PASS |
+| Business report digest | equals the verified receipt | `856e0a9d…` both | PASS |
+
+The lead checked the receipts structurally (fields above) and did not read any step or phase time;
+the executor was told the same. The values stay unread until the attention prices are frozen, so
+that the native acceptance cells cannot inform them. Receipts
+`target_dense_te_cp2_native_timing_{plan,submission,business,verified}_20261125cp2formal.json`;
+executor summary `target_dense_te_cp2_native_timing_20261125cp2formal_executor_summary.md`;
+logs `/data/ycfeng/tmp/cp2-native-timing-20261126/`; cloud
+`/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_timing_20261125cp2formal`.
+
+Planning note for the `dense_te_cp2` replay matrix: a strict replay step takes about 200 s and a
+timed step about 100 s, almost all of it reading the qualified blocks one after another
+(`context_operand_runtime.py` `begin`: 192 received blocks, about 15 GB, per rank-step; strict mode
+also reads the rank's own 192 sent blocks). A timed command is therefore about 27 minutes and a
+four-mode repetition about 110 minutes, above the 105-minute unit limit. Reading the blocks of a
+step concurrently (outside every timed interval, values and checks unchanged) is the candidate
+remedy; it is to be measured before the CP2 matrix is planned.
