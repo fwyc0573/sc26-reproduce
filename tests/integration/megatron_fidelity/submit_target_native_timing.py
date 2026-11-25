@@ -51,7 +51,7 @@ def prepare_plan(case, marker, task=None):
                    "Only registered Qwen and overlap cases have native timing plans")
     timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid native marker")
     if case.configuration is not None:
-        timing.require(marker == case.marker, "Dense overlap uses its registry native timing marker")
+        timing.require(marker == case.native_timing_marker, "Native timing requires its registry marker")
     paths = timing.source_paths(case, task)
     evidence = timing.prerequisites(paths, case, task)
     business = json.loads(case.evidence(task)["native_business"].read_text())

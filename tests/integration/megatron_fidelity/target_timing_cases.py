@@ -41,6 +41,13 @@ class TimingCase:
     # inherit published evidence. Existing positional calls keep these last.
     timing_stem: str | None = None
 
+    # A replay retry can keep the released native timing and its recording-time readiness.
+    released_timing_marker: str | None = None
+
+    @property
+    def native_timing_marker(self):
+        return self.released_timing_marker or self.marker
+
     def bucket_layout(self, rank, native_business=None):
         """Read only hash-bound native reports; capture itself never calls this."""
         import json
@@ -86,7 +93,7 @@ class TimingCase:
                 "cpu_qualification": Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json",
                 "qualification_submission": Path(task) / f"{self.operand_stem}_qualification_submission_{self.operand_marker}.json",
                 "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
-                "readiness": Path(task) / f"{self.prefix}_timing_cpu_{self.marker}.json",
+                "readiness": Path(task) / f"{self.prefix}_timing_cpu_{self.native_timing_marker}.json",
                 "configuration": self.configuration,
             }
         return {
@@ -140,9 +147,9 @@ CASES.update({
 CASES["dense_te_cp1"] = TimingCase(
     "dense_te_cp1", "dense", 2, 1, 2, 1, 4, 4,
     "target_dense_te_cp1_native_inputs", "20261125cp1inputs", "target_dense_te_cp1_operand",
-    "20261125cp1operands", "20261125cp1formal", DENSE_PHASES, {"native": None, "fake": None},
+    "20261125cp1operands", "20261126cp1formal2", DENSE_PHASES, {"native": None, "fake": None},
     configuration=Path(__file__).with_name("frozen_cases") / "dense_te_cp1.json",
-    cp=1, timing_stem="target_dense_te_cp1")
+    cp=1, timing_stem="target_dense_te_cp1", released_timing_marker="20261125cp1formal")
 
 
 def get_case(name="dense"):

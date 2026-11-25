@@ -416,6 +416,39 @@ def prerequisites(paths, case="dense", task=None):
             "harness_source_drift": {"readiness": readiness_drift, "get_batch_fit": fit_drift}}
 
 
+def replay_retry_prerequisites(case, paths):
+    """Keep the recording's original readiness and also qualify the current replay sources."""
+    from submit_target_overlap_operands import validate_control_readiness
+
+    ready_path = TASK / f"{case.prefix}_timing_cpu_{case.marker}.json"
+    ready = json.loads(ready_path.read_text())
+    cpu_path = TASK / f"{case.operand_stem}_cpu_{case.marker}.json"
+    validate_control_readiness(case, ready, cpu_path)
+    paths = set(paths) | {ready_path, cpu_path, *map(Path, ready["source_sha256"])}
+
+    native = {key: TASK / f"{case.prefix}_native_timing_{key}_{case.native_timing_marker}.json"
+              for key in ("plan", "submission", "business", "verified")}
+    owner = json.loads(native["submission"].read_text())
+    verified = json.loads(native["verified"].read_text())
+    require(owner["case"] == case.name and owner["marker"] == case.native_timing_marker
+            and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
+            and owner["freeze_released"] and owner["source_hashes_unchanged"] and owner["image"] == IMAGE
+            and owner["matrix_sha256"] == sha256(native["plan"]) and verified["passed"]
+            and verified["release_evidence"] == owner["source_release_evidence"]
+            and verified["business_sha256"] == sha256(native["business"]),
+            "Replay retry requires the released native timing reference")
+    paths.update(native.values())
+    target, drift = target_source_drift(owner["source_sha256"], paths)
+    require(target and all(target.values()), "Native timing reference target source changed")
+    paths = sorted(paths)
+    evidence = prerequisites(paths, case)
+    evidence["harness_source_drift"]["native_timing_submission"] = drift
+    evidence["replay_readiness"] = str(ready_path)
+    evidence["native_timing_reference"] = {"marker": case.native_timing_marker,
+                                           **{key: str(path) for key, path in native.items()}}
+    return paths, evidence
+
+
 def prepare_matrix(case="dense", marker=None):
     case = get_case(case)
     if case.configuration is not None:
@@ -423,7 +456,10 @@ def prepare_matrix(case="dense", marker=None):
         require(marker == case.marker, "Dense overlap uses its registry formal marker")
         cloud = CLOUD / f"{case.prefix}_timing_{marker}"
         paths = source_paths(case)
-        evidence = prerequisites(paths, case)
+        if case.released_timing_marker:
+            paths, evidence = replay_retry_prerequisites(case, paths)
+        else:
+            evidence = prerequisites(paths, case)
         business = json.loads(case.evidence(TASK)["native_business"].read_text())
         verify_readable(paths)
         commands = [row for rank in range(case.world)
