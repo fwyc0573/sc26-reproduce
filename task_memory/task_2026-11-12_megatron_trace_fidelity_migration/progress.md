@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Ticket 03: tensor hashing made 2.4 to 2.8 times cheaper with identical values (`0434e9d`, merged `701b0ee`), confirmed exact on H800; first real diagnostic profile shows the case is bound by the host, not the GPU (forward parent 3.7 ms GPU-active against 51 to 57 ms native), so the pricing basis of the attention budget is under review; readiness refreshed (`606cfcd`) and the fifteen-step recording submitted. |
 | 2026-11-25 | Ticket 03, first half accepted on CPU (`28140d1`): the native run records every value exchanged between context-parallel ranks, CPU qualification checks sender against receiver, replay copies the recorded value into the library's buffer and orders each consuming stream after it. Three lead-review corrections landed first (admission gates on target and library sources only; no extra allocator call; timed replay reads only what it consumes). Cloud volume has 24.72 TiB free. GPU sequence next. |
 | 2026-11-25 | Ticket 02 closed: the correction after review `4c3ac0ba` (`3091de4`) was accepted by the lead with the reviewer's own probes; every input the review got accepted is now refused, valid results unchanged. Ticket 03's operand-qualification design reviewed (`465b591b`, sound with changes) and adopted into the ticket and the design document. |
 | 2026-11-25 | Second review `4c3ac0ba` of the ticket 02 simulator half: `changes_required` (2 P1, 5 P2, 1 P3). The valid native replay is confirmed; inputs with false group membership or contradictory participants are still certified. Criteria 3 and 4 ticked, 5 to 7 held; correction assigned (`codex/assignment_cp2_simulator_fix2_1125.md`). |
@@ -7821,3 +7822,57 @@ bound.
 qualification and strict replay of one even and one odd rank; fifteen-step recording (after ticket
 01's measurement is published); four strict replays starting with rank 3; diagnostic replay and
 budget freeze; formal comparison.
+
+## 2026-11-26 01:50 HKT: hashing fix confirmed on H800; first real diagnostic profile; fifteen-step recording submitted
+
+Status: ticket 03 in-progress. This entry continues the entry "2026-11-26 00:05 HKT" kept in branch
+`trace-fidelity-context-parallel` (`975a85a`), which records the idle-policy root cause, the pilot
+recording and its qualification. Evidence for everything below:
+`test_report_2026-11-25_dense_te_cp2_pilot_h800.md`.
+
+**User decisions (2026-11-25).** The lead's review of tickets and documents was confirmed
+("确认，继续，并行推动任务"): GPU submissions of the ticket 03 sequence are approved within the
+8-H800 ceiling; the idle-policy exemption flag stays unused unless the user asks for it.
+
+**Idle-GPU policy: fixed at the cause instead of exempted.** Change: `0434e9d` (implementer
+`f45730b8`) hashes tensor state without copies and on the CPUs granted to the process. Reason: the
+strict state replay held an H800 idle for more than two hours. Expectation: identical identity
+values, several times less time. Method: value-equality control against the entry implementation,
+then the pilot strict replay on one H800 compared with the audits recorded by the old code.
+Result: exact on ranks 0 and 3; steps 212 to 289 s instead of 550 to 730 s. Merged into this
+branch as `701b0ee`; cherry-picked into `trace-fidelity-context-parallel` as `5940778`.
+
+**Sibling jobs.** The three `dense_overlap` rank jobs (ranks 1 to 3, old code) were still running
+without a preemption mark at 17:45 UTC; their outcome is recorded when they end.
+
+**Pilot diagnostic (job `exp-1126-005937-947964`, ranks 0 and 3).**
+
+1. The two forward attention lanes never overlap on the device (64 of 64 invocations on both
+   ranks; lane 1 is issued only after lane 0 has finished).
+2. The case is bound by the host. One forward attention invocation is about 0.03 ms of GPU work
+   and 1.8 ms of host time; a forward parent has 3.7 ms of GPU activity while the native timed
+   command lasts 51 to 57 ms. The attention budget prices graph nodes with GPU-active time, so it
+   cannot reproduce native durations here. Decision routed to independent review
+   (`codex/review_request_cp2_budget_basis_1125.md`, request `0cc4bf8d`): pricing basis, serial
+   lane composition, and the two launch-ownership rules that refuse the real profiles.
+3. The committed analysis refuses both real profiles (two rules from review finding F002 that had
+   only seen synthetic fixtures). Cause identified; correction waits for the review.
+
+**Readiness refresh (`606cfcd`, implementer `d6f58a2a`).** The recording submitter refused the
+fifteen-step plan because the readiness evidence bound source digests from before the merge. All
+twelve recorded checks were rerun; lead rerun: the formal `--plan-only` command exits 0 and binds
+the refreshed evidence (`readiness_sha256 f75f9fd1…`). The H800 half of `probe_context_copy.py`
+now states what a single-connection device can show; its GPU rerun is part of the next job batch.
+
+**Submitted (Pi `cp2-order-pilot-1125` turn 7).** Fifteen-step native recording (4 H800, about
+1 TB, marker `20261125cp2inputs`), the one-H800 copy-order rerun, then the CPU qualification.
+The recording plan binds 1,833 source files; analysis files (`analyze_nsys_launches.py`,
+`context_budget.py`, `context_budget_analysis.py`, `context_budget_diagnostic.py`, the budget
+probes) are not among them and stay editable while the job runs.
+
+**Ticket 01.** Implementer `ffc1d250` prepares, on CPU, a fresh `dense_te_cp1` timing plan under a
+new marker on the faster hashing code; both rank jobs are submitted when H800 are free.
+
+**Pending, in order.** Review result and the budget correction; qualification of the recording;
+four full strict replays (about 65 minutes each); per-rank diagnostics; budget freeze; formal
+comparison.
