@@ -504,3 +504,49 @@ def test_peer_release_composes_the_same_join_in_graph_and_projection(monkeypatch
             if release == 12.:
                 assert roles['correction.0']['ready_ms'] == (15. if policy.endswith('queue-held') else 6.)
         assert all(graph.nodes[e.identity]['ready_ms'] == 2. for e in edges)
+
+
+@pytest.mark.parametrize('policy,delayed_join', [('serial-in-issue-order/queue-held', 18.),
+                                                 ('serial-in-issue-order/ready-stream', 16.)])
+def test_numerical_entry_applies_and_reports_the_bound_lanes(tmp_path, monkeypatch, policy, delayed_join):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    import context_budget
+    from analyze_target_dense_q6 import bind_context_sample, prepare_sample
+    from simulate_trace_step import simulate
+    from src.core.cc_backend.analytical_backend import AnalyticalCCBackend
+
+    case = context_budget.get_case('dense_te_cp2')
+    ranks, reports = native_sample(tmp_path / 'native')
+    traces, schedule = prepare_sample(ranks, tmp_path / 'run', case)
+    ref = dict(path='fixture', sha256='1'*64, qualification_sha256='2'*64)
+    sample = tmp_path / 'context.json'
+    sample.write_text(json.dumps(bind_context_sample(case, ranks, reports, traces, 0, 14, None, ref)))
+
+    # Use known prices and two link latencies so the join times distinguish all three policies.
+    prices = {'setup': 2., 'partial.0': 4., 'partial.1': 3., 'correction.0': 2., 'correction.1': 1.}
+    strategy = context_budget.STRATEGIES[case.context_operands].graph
+    cells = {context_budget.cell_key(*divmod(rank, case.cp), phase, role): prices.get(role, 0.)
+             for rank in range(case.world) for phase in ('forward', 'backward')
+             for role in strategy.roles(phase, case.cp)}
+    regime = dict(policy=policy, identity={'case': case.name, 'device': 'test fixture'},
+                  verdict='serial-in-issue-order', invocations=2560)
+    bound = context_budget.BoundBudget(cells, {}, regime)
+    monkeypatch.setattr(context_budget, 'bound_budget', lambda *args, **kwargs: bound)
+    predict = AnalyticalCCBackend.predict
+
+    def peer_delay(self, request):
+        if transfer := request.metadata.get('transfer_id'):
+            return 10. if '/inv1/' in transfer else 1.
+        return predict(self, request)
+
+    monkeypatch.setattr(AnalyticalCCBackend, 'predict', peer_delay)
+    result = simulate(traces, schedule, world_size=4, local_size=4, pp_size=2, tp_size=1, exp_size=1,
+                      microbatches=4, case=case, context_sample=sample)
+    attention = result['attention']
+    assert attention['lane_regime'] == regime and attention['budget_ref'] == ref
+    nodes = {node['id']: node for node in attention['nodes']}
+    for rank in (0, 1):
+        for inv, expected in [(0, 12.), (1, delayed_join)]:
+            prefix = f'rep0/sample14/forward/mb0/cp0,1/r{rank}/inv{inv}'
+            start = nodes[prefix+'/attention_setup']['ready_ms']
+            assert nodes[prefix+'/join']['finish_ms'] - start == pytest.approx(expected)

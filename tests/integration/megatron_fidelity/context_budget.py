@@ -546,13 +546,6 @@ class BoundBudget(NamedTuple):
         for graph in graphs:
             graph.forward_lanes = policy
 
-    @property
-    def prices(self):
-        # The existing numerical entry point consumes only prices and constructs independent streams.
-        require(self.lane_regime['policy'] == ForwardLanes.INDEPENDENT,
-                'serial numerical replay requires passing the bound lane regime to AttentionGraph')
-        return self.cells
-
 
 def bound_budget(case, path, expected, *, forbidden=(), qualification=None, formal=False, submitted=()):
     require(path and expected, 'a separately frozen budget file and SHA-256 are required for a numerical comparison')

@@ -153,6 +153,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     engine.simulator_config.slowdown = SlowdownConfig(enabled=False)
     engine._set_mpu_info_and_init_key_relationship(mpu)
     replay = None
+    bound = None
     if case.cp > 1:
         if (world_size, tp_size, pp_size, exp_size, microbatches) != (case.world, case.tp, case.pp, case.ep, case.microbatches) or context_sample is None:
             raise ValueError("Structural context replay needs its registered topology and bound sample")
@@ -166,7 +167,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
             if 'compute_costs' in spec:
                 raise ValueError('Cannot mix placeholder costs and bound budgets')
             ref = spec['budget_ref']
-            spec['budget_cells'] = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256']).prices
+            bound = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'])
+            spec['budget_cells'] = bound.cells
         traces = {}
         for row in spec['ranks']:
             rank = row['rank']
@@ -179,6 +181,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     if replay is not None:
         engine.timeline_manager.attention = replay.bind(op for tl in engine.timeline_manager.stages_timeline_process_dict.values()
                                                       for op in tl.waiting_queue if hasattr(op, 'attention_phase'))
+        if bound is not None:
+            bound.bind_forward_lanes(replay.graphs)
     engine.validate_global_placement_requirements()
     engine.start_running()
     timelines = engine.timeline_manager.stages_timeline_process_dict
@@ -206,6 +210,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     extra = {}
     if case.cp > 1:
         extra['attention'] = attention_report(engine.timeline_manager)
+        if bound is not None:
+            extra['attention']['lane_regime'] = bound.lane_regime
         extra['parallel_groups'] = {name: groups.get_all_groups()[name]
                                     for name in ('cp_groups', 'dp_groups', 'dp_cp_groups', 'pp_groups')}
     return {**extra,

@@ -227,7 +227,7 @@ def placement():
     return result
 
 
-def simulated_window(case, directory, structural, binding, prices):
+def simulated_window(case, directory, structural, binding, bound):
     """Make a marked fixture of the 15-step low-intrusion capture shape. Use no native durations as prices."""
     from analyze_target_dense_q6 import capture_samples, Inputs, simulate_sample
     from target_dense_timing_matrix import expected_counts
@@ -260,7 +260,9 @@ def simulated_window(case, directory, structural, binding, prices):
     run = simulate_sample('event_on', 0, window[-1], ranks, None, directory/'simulation', python=sys.executable,
                           case=case, context_reports=reports, attention_budget=binding)
     attn = json.loads(Path(run['simulation']).read_bytes())['attention']
+    prices = bound.cells
     assert attn['budget_ref'] == binding and attn['budget_cells'] == prices and attn['no_pending_work']
+    assert attn['lane_regime'] == bound.lane_regime
     checked = Counter()
     for node in attn['nodes']:
         if role := node.get('budget_role'):
@@ -286,7 +288,7 @@ def drift_controls(case, directory, load, prices):
                 rejected[key] = refused(load, key)
             else:
                 bound = load()
-                assert prices == bound.prices and bound.source_drift['freeze_to_current'] == dict(refrozen=[], unobserved=[key])
+                assert prices == bound.cells and bound.source_drift['freeze_to_current'] == dict(refrozen=[], unobserved=[key])
                 changed[key] = bound.source_drift['freeze_to_current']
     return dict(reported=changed, gated=rejected, **load().source_drift)
 
@@ -394,7 +396,7 @@ def gate(directory, structural):
     hashes[sim] = digest(previous); profiles[1][0].write_text(json.dumps(earlier))
     qualified = [(*pair, pair[0].with_suffix('.strict.json')) for pair in profiles]
     b = freeze(case, qualified, path); checksum = digest(path)
-    bound = bound_budget(case, path, checksum); prices = bound.prices
+    bound = bound_budget(case, path, checksum); prices = bound.cells
     assert bound.source_drift['diagnostic_to_freeze']['1'] == dict(refrozen=[sim], unobserved=[])
     assert bound.source_drift['between_ranks'] == {sim: {str(x['rank']): x['sources'][sim] for x in b['inputs']}}
     training, held = budget_windows(case)
@@ -487,7 +489,7 @@ def gate(directory, structural):
         assert len(formal['limitations']) == 2 and {m.split()[0] for m in formal['limitations']} == {'event_on_nvtx','active_on_nvtx'}
     from probe_context_budget_controls import (formal_controls, freeze_controls, inventory_controls,
                                                 landmark_controls, lane_controls, launch_controls, training_launch_controls)
-    simulation = simulated_window(case, directory, structural, binding, prices)
+    simulation = simulated_window(case, directory, structural, binding, bound)
     controls = dict(launch=launch_controls(case, profiles[0], refused),
                     training_launch={r: training_launch_controls(case, directory, r, refused) for r in (0, 3)},
                     inventory=inventory_controls(case, directory, b, refused), landmarks=landmark_controls(case),

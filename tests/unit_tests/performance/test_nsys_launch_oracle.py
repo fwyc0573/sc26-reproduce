@@ -611,7 +611,7 @@ def test_cp2_training_launch_witnesses(monkeypatch, tmp_path, rank):
 
 def test_forward_lane_binding_requires_the_full_regime_and_a_decisive_release(monkeypatch):
     monkeypatch.syspath_prepend(str(root / 'tests/integration/megatron_fidelity'))
-    from context_budget import BoundBudget, ForwardLanes, get_case, lane_regime, measured_window, overlap_summary, protocol
+    from context_budget import ForwardLanes, get_case, lane_regime, measured_window, overlap_summary, protocol
     from context_budget_analysis import forward_overlap
 
     case = get_case('dense_te_cp2')
@@ -635,8 +635,6 @@ def test_forward_lane_binding_requires_the_full_regime_and_a_decisive_release(mo
                          trials=[dict(early=early, delayed=late)]) for r in range(case.world)]
         bound = lane_regime(case, window, controls)
         assert bound['policy'] == policy and bound['invocations'] == 2560
-        with pytest.raises(ValueError, match='passing the bound lane regime'):
-            _ = BoundBudget({}, {}, bound).prices
     ambiguous = dict(late, correction0=[103, 104, 105])
     controls[0] = dict(controls[0], trials=[dict(early=early, delayed=ambiguous)])
     with pytest.raises(ValueError, match='does not distinguish'):
