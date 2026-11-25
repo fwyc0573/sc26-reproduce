@@ -8086,3 +8086,24 @@ report them as drift (pinned target and library sources unchanged).
   control, output `…/target_dense_te_cp2_pilot2_elapsed_20261126`, about 30 minutes;
 - CP1 control (`cp1-formal2-1126` turn 2): rank 0 at 8 of 12 timed commands, rank 1 at 6 of 12,
   no failure, both strict replays exact.
+
+### 2026-11-26 05:55 HKT: elapsed-time pilot ran; its timing is refused because the markers cost 22% to 60%
+
+Job `exp-1126-051630-512691` (one H800, 15 minutes, Succeeded). Ranks 3 and 0, marked replay and
+marker-free control. Time accounting closes exactly (8 of 8 parents per rank, remainder 0.0 ms),
+but a marked parent is 11 to 31 ms slower than the control (forward +22% to +60%, backward +39% to
++54%). Lead's reading of the sidecars: 626 to 1,042 marks per parent, about 20 µs each, most of
+them replay bookkeeping rather than role boundaries. The marker-free control (forward about 50 ms,
+backward 41 to 42 ms) is close to the native command times. Report:
+`test_report_2026-11-26_dense_te_cp2_elapsed_landmark_pilot.md`.
+
+Decision routed to review `fc0d9140` (`codex/review_request_cp2_elapsed_marker_cost_1126.md`):
+lighter instrument with a predeclared gate (lead's proposal) against proportional distribution or
+subtraction of a calibrated marker cost (both rejected by the lead as derived correction factors).
+The full-window price acquisition waits for this decision. The sidecar already keeps host time,
+thread, stream and device offset per boundary, which is the raw material review `bf6c98bb` item 3
+asks for; the review is asked to name anything missing.
+
+State at 21:45Z: four full-window strict replays running (iteration 5 of 15 at 21:40Z); CP1 control
+at 8 of 12 timed commands on both ranks; assignments `00f29975` and `f07f30a6` still queued behind
+another project's request.
