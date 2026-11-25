@@ -110,7 +110,7 @@ Boundaries:
 ## Scope and context
 
 - Working root: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator`, branch
-  `trace-fidelity-cp2-simulator`, HEAD `1232777` plus this brief's commit. The tree is clean.
+  `trace-fidelity-cp2-simulator`, HEAD is this brief's commit on top of `1232777`. The tree is clean.
 - Writable: `megatron/profiler/`, `tests/`, and **one new** evidence file
   `T/cp2_operand_path_cpu_gates_20261125.json`. Leave every other task record, Git state and commits
   to the lead.
