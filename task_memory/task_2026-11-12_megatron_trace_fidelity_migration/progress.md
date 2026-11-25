@@ -8107,3 +8107,36 @@ asks for; the review is asked to name anything missing.
 State at 21:45Z: four full-window strict replays running (iteration 5 of 15 at 21:40Z); CP1 control
 at 8 of 12 timed commands on both ranks; assignments `00f29975` and `f07f30a6` still queued behind
 another project's request.
+
+### 2026-11-26 06:15 HKT: price method decided (review `fc0d9140`); the CP1 control lost rank 0 to the idle-GPU limit again
+
+**Review `fc0d9140` (`changes_required`: 2 P1, 2 P2), adopted by the lead.** A lighter observer is
+the admissible method; distributing a marker-free total by marked shares and subtracting a cost
+per mark are both rejected because neither recovers where the added time was placed. Before a
+full-window acquisition the observer must also (F002) distinguish the device start of a role from
+the submission of its marker (in the pilot `partial.start` of block 0 lies before the post), and
+(F003) keep replay-only handle work out of role prices (the replay returns two handles per
+exchange where the native run has one Work; a 0.250 ms delay inserted there moved `partial.1` by
+exactly 0.250 ms with zero reported wait). Gate to predeclare (F001, F004): per rank and phase the
+median absolute paired difference at most 2% and every pair at most 5%, run order counterbalanced
+within a rank, control against control repeats, verdict `inconclusive` when the controls do not
+clear the noise budget; native command times never enter the gate. The v1 pilot remains inventory
+and conservation evidence only.
+
+Assigned as `80144513` in a new checkout `.worktrees/trace-fidelity-cp2-observer` (branch
+`trace-fidelity-cp2-observer` from `9c3eab7`; assignment
+`codex/assignment_cp2_gated_elapsed_observer_1126.md` there, `ec2a854`). A separate checkout
+because the implementer service picks queued requests by identifier, not by submission time, so
+the order relative to `00f29975` (budgets checkout) and `f07f30a6` (this checkout) is not
+controllable, and the strict replays bind this checkout's replay files until they end.
+
+**CP1 control, marker `20261126cp1formal2`.** Rank 0 (`exp-1126-020727-516044`) was stopped at
+21:30:27Z by the platform's `cleanpolicy` service account, 3 h 22 min after container start, with
+8 of 12 timed commands passed (handbook rule: below 13% GPU utilization for 3 hours closes the
+job). Evidence `/data/ycfeng/tmp/cp1-gpu-20261126/rank0_terminal_evidence_20261126cp1formal2.json`.
+Rank 1 was still running at 22:06Z with 9 of 12. This is the third rank lost to the idle-GPU rule
+(after `20261125cp1formal` rank 0 and `dense_overlap` `20261121b3formal6` rank 0): a rank needs
+about 4.5 hours in one job that cannot resume. Nothing was resubmitted. How to execute and release
+the matrix (jobs per repetition with a rerun rule, against the exemption flag that only the user
+can request) is routed to review `a52ba106`
+(`codex/review_request_timing_matrix_idle_limit_1126.md` in the context-parallel checkout).
