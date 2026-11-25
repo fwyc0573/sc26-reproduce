@@ -46,7 +46,7 @@ four-H800 capture of this case, which belongs to this ticket.
 **Blocked by:** 01's registration and CPU qualification only. 01's native measurement does not gate
 this ticket.
 
-**Status:** in-progress (capture criteria met by the native four-H800 capture `exp-1125-180940-019259` on 2026-11-25; simulator half in review)
+**Status:** in-progress (capture criteria met by the native four-H800 capture `exp-1125-180940-019259` on 2026-11-25; simulator criteria 3 and 4 confirmed by review `4c3ac0ba`; criteria 5 to 7 held until the review's eight findings are corrected, brief `codex/assignment_cp2_simulator_fix2_1125.md`)
 
 - [x] Both the batched and the direct form of the ring helper are observed, verified by exercising
       each form rather than by reading the code. Forward and backward exchange counts, bytes, and
@@ -55,10 +55,10 @@ this ticket.
 - [x] Every exchange recorded on one rank has an identified matched remote counterpart; a missing
       final gradient exchange, a wrong peer or a swapped round fails loudly and names the rank, the
       round and the unmatched endpoint.
-- [ ] A non-empty context-parallel child record is visible to the simulator at one tensor-parallel and
+- [x] A non-empty context-parallel child record is visible to the simulator at one tensor-parallel and
       one expert-parallel rank, in both forward and backward. The per-command dimension table carries
       context parallelism as a table entry rather than as new conditionals at the call sites.
-- [ ] A non-zero context-parallel transfer is exported and predicted through the **formal** entry
+- [x] A non-zero context-parallel transfer is exported and predicted through the **formal** entry
       point, not through an isolated resolver or backend test. Delaying one synthetic ring edge moves
       the first dependent consumer and leaves independent work where it was.
 - [ ] The dense gradient reduction is recorded with its real two-rank membership and predicted as a

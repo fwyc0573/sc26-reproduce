@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Second review `4c3ac0ba` of the ticket 02 simulator half: `changes_required` (2 P1, 5 P2, 1 P3). The valid native replay is confirmed; inputs with false group membership or contradictory participants are still certified. Criteria 3 and 4 ticked, 5 to 7 held; correction assigned (`codex/assignment_cp2_simulator_fix2_1125.md`). |
 | 2026-11-25 | Simulator half of ticket 02 corrected after review `d5510b05` and accepted by the lead (`10f1431`): the completed schedule is reconciled against the source trace; the native `dense_te_cp2` sample replays with 1,620 of 1,620 source children accounted for and 768 transfers priced once. Second review `4c3ac0ba` in progress. |
 | 2026-11-25 | Native four-H800 capture of `dense_te_cp2` succeeded on the first attempt (`exp-1125-180940-019259`): 768 matched context-parallel transfers, 1,610,612,736 bytes, as predicted; ticket 02's two capture criteria are met. |
 | 2026-11-25 | Accepted the ticket 02 capture half (context-parallel launch records, `dense_te_cp2` registration, raw-trace check) after one review and one correction round; GPU capture and simulator half pending. |
@@ -7688,3 +7689,43 @@ compute-budget decisions) into this branch, which is now the working branch for 
 
 Next: (1) act on review `4c3ac0ba`; (2) tick ticket 02's simulator criteria and set its status;
 (3) ticket 03 starts with operand qualification of the context-parallel exchanges.
+
+### 2026-11-25 19:40 HKT — Second review of the ticket 02 simulator half: valid replay confirmed, eight findings to correct
+
+Review `codex-review` `4c3ac0ba` (report
+`codex-review-4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/review.md`) read in full.
+
+What it confirmed, independently of the lead: the unmodified native sample replays with 768
+once-only transfers, 1,610,612,736 bytes and 1,620 of 1,620 source children (399, 399, 411, 411 per
+rank); the three single-member tensor-group reductions per last-stage microbatch are real; six
+synthetic cases, ten real dense samples and 40 further workload files behave identically before
+and after; both suites keep their recorded failure identifiers. Earlier findings F004, F005 and
+F007 are closed. Ticket 02 criteria 3 and 4 are done.
+
+What it found (criteria 5 to 7 held): the formal entry point still certifies inputs it should
+refuse. The strongest case needs no change to the scheduler: declaring each embedding group as a
+single rank removes every embedding prediction, the native step falls from 411.97 to 398.93 ms,
+and the report still says 1,620/1,620. In short: group membership is trusted from the row instead
+of the resolved topology (F008, P1); participants of one reduction or one pipeline transfer may
+disagree and are priced with one side's bytes (F009, P1); a one-element data-parallel reduction
+escapes bucket identity (F003); three reconciliation comparisons compare a value with itself or
+with a carried label (F001, F010, F011); the first pipeline send after an attention parent can
+start 0.004 ms before that parent finishes (F006); one diagnostic lacks the rank (F012). None
+needs a recapture.
+
+Decisions. (1) All eight are corrected in one round, in the review's order, because they share one
+cause: the reconciliation promised by the previous correction is partly not independent of what it
+checks. (2) The correction is limited to the demonstrated counterexamples; no further input
+defenses and no second strategy. (3) The model-placeholder mode, which completes the native input
+with zero context-parallel views, is rejected for a context-parallel group larger than one, like
+the profile mode. (4) Closure is checked by the lead by rerunning the reviewer's own probes
+(`/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/`); no third open-ended
+review of ticket 02. The same files are reviewed again with ticket 03's budget changes.
+
+For ticket 03 the review names the three smallest simulator changes: bind a frozen measured budget
+per matched sample in the formal analysis; resolve costs by rank/stage, pass and block role in the
+attention binding; place non-attention work before the first post, between invocations and after
+the final join.
+
+Next: (1) correction through `codex-implement`; (2) lead closure check and criteria 5 to 7;
+(3) ticket 03 design of operand qualification, consulted with `codex-review` in parallel.
