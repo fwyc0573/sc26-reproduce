@@ -8140,3 +8140,14 @@ about 4.5 hours in one job that cannot resume. Nothing was resubmitted. How to e
 the matrix (jobs per repetition with a rerun rule, against the exemption flag that only the user
 can request) is routed to review `a52ba106`
 (`codex/review_request_timing_matrix_idle_limit_1126.md` in the context-parallel checkout).
+
+### 2026-11-26 06:35 HKT: four full-window strict replays exact; ticket 03 criteria 1 and 3 ticked
+
+Jobs `exp-1126-051830-684627`, `exp-1126-051934-395025`, `exp-1126-052049-121563`,
+`exp-1126-052159-800069` (one H800 each, 52 to 53 minutes, Succeeded, no platform event): every
+rank `passed true`, 15 of 15 steps exact over 18 compared fields, qualification `64c0fda7…`,
+manifest `4637b62c…`. The lead read the four business receipts (copied into the task directory).
+Report `test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`. Criterion 2 stays open
+(refusal cases shown by CPU fault injection only, not against the formal manifest).
+Executor's open question (keep the 10 MB per-rank audit files only on the cloud volume): yes,
+referenced by path; no local copy.

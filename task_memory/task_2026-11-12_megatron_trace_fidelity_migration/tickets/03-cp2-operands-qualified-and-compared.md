@@ -82,15 +82,15 @@ Decisions after the first real diagnostic profile (`codex-review` `0cc4bf8d`, ve
 
 **Blocked by:** 02, and 01's published measurement.
 
-**Status:** in-progress — recording, qualification and replay accepted on CPU (`28140d1`, `test_report_2026-11-25_dense_te_cp2_operand_path_cpu.md`); two-step pilot recorded, qualified and replayed exactly on H800 (`test_report_2026-11-25_dense_te_cp2_pilot_h800.md`); fifteen-step recording running (`exp-1126-014929-746135`); price measurement being redesigned after review `0cc4bf8d`. No criterion is ticked until its formal GPU evidence exists.
+**Status:** in-progress — criteria 1 and 3 have formal H800 evidence: fifteen-step recording, CPU qualification and four full-window strict replays exact for 15 of 15 steps on every rank (`test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`). Open: refusal cases against the formal manifest (criterion 2); the elapsed-time price measurement, whose first instrument was refused for its own cost (`test_report_2026-11-26_dense_te_cp2_elapsed_landmark_pilot.md`, reviews `0cc4bf8d`, `fc0d9140`); the native late-peer diagnostic (review `bf6c98bb`); the matched numerical comparison.
 
-- [ ] Native operands for every context-parallel exchange are qualified and bound to this case, and
+- [x] Native operands for every context-parallel exchange are qualified and bound to this case, and
       replay consumes them in order. Replay copies the qualified payload into the original
       destination tensor or view, preserving its storage, offset, shape, dtype and aliases, and
       orders the copy before the first consuming stream reads it.
 - [ ] A wrong peer, a swapped round, a missing final gradient exchange or an unconsumed operand fails
       before any timing is admitted, naming the rank and the exchange.
-- [ ] Loss, gradients and optimizer state after replay match the native run for this case, so the
+- [x] Loss, gradients and optimizer state after replay match the native run for this case, so the
       compute being timed is the compute the native run did. The loss returned by each last-stage
       step is compared directly, and every defined byte of every locally computed send is compared
       at the exchange where it is sent.
