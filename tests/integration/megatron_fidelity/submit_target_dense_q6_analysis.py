@@ -70,6 +70,12 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
         "build_active_compute_trace.py", "prepare_old_dense_simulation.py", "compare_old_dense_simulation.py",
         "analyze_old_dense_controls.py", "run_old_dense_native_controls.py", "simulate_trace_step.py",
         "target_dense_timing_matrix.py", "submit_qwen_parallel_capture.py", "target_timing_cases.py")}
+    # capture_samples uses the timing protocol even for the non-CP matrices.
+    files.update((scripts / 'context_budget_protocol.py', timing.DEFAULT_MATRIX))
+    if case.context_operands:
+        files.update(scripts / name for name in ('context_budget.py', 'context_budget_analysis.py',
+            'context_budget_diagnostic.py', 'context_operands.py', 'context_exchanges.py',
+            'probe_target_model_constructors.py', 'target_dense_fake_work.py'))
     files.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
     simulator = ROOT / "megatron-sim-engine"
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):

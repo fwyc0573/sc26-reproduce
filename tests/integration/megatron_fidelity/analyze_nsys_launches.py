@@ -234,8 +234,23 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
     if len(ids) != len(set(ids)):
         raise ValueError("Ambiguous CUDA launch correlation within a process")
     orphans = [row[6] for row in rows if row[7] is None]
+    before_window = []
     if budget is not None and orphans:
-        raise ValueError(f'GPU activity without launch provenance: correlations {orphans}')
+        # CoarseCapture synchronizes before opening each step. Never clip correlated executions.
+        first = {}
+        for step in steps:
+            pid = breakdown.derive_global_pid(step['tid'])
+            if step_ordinal(step['text']) >= warmup_steps:
+                first.setdefault(pid, step['start'])
+        unresolved = []
+        for activity, _, start, end, _, pid, corr, launch, _ in rows:
+            if launch is None:
+                if pid in first and end <= first[pid]:
+                    before_window.append(dict(activity=activity, correlation=corr, pid=pid, start_ns=start, end_ns=end))
+                else:
+                    unresolved.append(corr)
+        if unresolved:
+            raise ValueError(f'GPU activity without launch provenance: correlations {unresolved}')
     rows_by_pid = defaultdict(list)
     for order, item in enumerate(rows):
         if item[7] is not None:
@@ -292,6 +307,13 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
             if activity == "kernel":
                 record["kernel_id"] = activity_id
             if budget is not None:
+                # Even an IO exclusion can enclose a conflicting command phase.
+                command_phases = [r for r in phases if r['fields'].get('op')]
+                active = min(command_phases, key=lambda r: r['end'] - r['start'])['fields'] if command_phases else {}
+                if not is_warmup and parent and active and any(
+                        active.get(k) is not None and active[k] != parent['fields'].get(k) for k in ('op', 'cmd_uid')):
+                    raise ValueError(f'Conflicting launch owners for correlation {correlation} tid {tid}: '
+                                     f'phase {active}, parent {parent["fields"]}')
                 record['launch_parent'] = parent['fields'].get('cmd_uid') if parent else None
                 record['launch_op'] = parent['fields'].get('op') if parent else None
                 record['in_replay_io'] = any(r['fields'].get('phase') == 'replay_io' for r in enclosing)
@@ -325,14 +347,14 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
             "kernels": [row for row in activities if row["activity"] == "kernel"],
             "unknown_activities": unknown,
             "unknown_kernels": [row for row in unknown if row["activity"] == "kernel"],
-            "qualified": bool(activities) and not unknown and not orphans,
+            "qualified": bool(activities) and not unknown and (budget is not None or not orphans),
         })
         if budget is not None and not is_warmup:
             selected = [r for r in landmarks if breakdown.derive_global_pid(r['tid']) == step_pid
                         and step['start'] <= r['start'] and r['end'] <= step['end']]
             results[-1]['budget'] = attribute_step(results[-1], selected, budget, summarize)
     return {"steps": results, "activity_tables": activity_tables,
-            "orphan_correlations": orphans, "qualified": all(row["qualified"] for row in results)}
+            "orphan_correlations": orphans, "orphans_before_window": before_window, "qualified": all(row["qualified"] for row in results)}
 
 
 def main():

@@ -291,13 +291,13 @@ def attribute_native(inputs, directory, output, case="dense"):
     return result
 
 
-def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense"):
+def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense", *, allow_fixture=False):
     case = get_case(case)
     business = inputs.json(business_path)
     trace = inputs.bind(trace_path)
     lines = trace.read_text().splitlines()
     row = {"rank": rank, "mode": mode, "expected": timing.expected_counts(rank, mode, case), "case": case.name}
-    timing.validate_capture(business, row, lines)
+    timing.validate_capture(business, row, lines, allow_fixture)
     grouped = defaultdict(list)
     if mode in ("on", "on_nvtx"):
         from context_budget_protocol import measured_window
@@ -373,7 +373,7 @@ def prepare_sample(lines_by_rank, directory, case="dense"):
     return traces, schedule
 
 
-def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordinal, costs, budget=None):
+def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordinal, costs, budget=None, *, allow_fixture=False):
     """Bind the structural sample's resolved settings to the original and rebased rank files."""
     from context_exchanges import context_spec, parse_megatron_cmd, rank_commands
     from probe_target_model_constructors import expected_control
@@ -398,7 +398,7 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
                     f'Rank {rank}: recorded_steps/warmup_steps differ from the {case.name} protocol')
             full_trace = path.with_name(f'rank{rank}.txt')
             require(report['trace_sha256'] == sha256(full_trace), f'Rank {rank}: replay trace changed')
-            _, grouped = capture_samples(Inputs(path.parent), path.name, full_trace.name, rank, 'on', case.name)
+            _, grouped = capture_samples(Inputs(path.parent), path.name, full_trace.name, rank, 'on', case.name, allow_fixture=allow_fixture)
             require(grouped.get(ordinal) == lines_by_rank[rank], f'Rank {rank}: selected replay step changed')
             require(report['qualification_sha256'] == budget['qualification_sha256'], 'Budget and replay operands differ')
         if (report["rank"] != rank or report["case"] != case.name or not report["execution_completed"]
@@ -469,7 +469,7 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
         if attention_budget and attention_costs is not None:
             raise ValueError('Cannot mix structural placeholders and measured budgets')
         write_json(binding, bind_context_sample(case, lines_by_rank, context_reports, traces,
-                                                repetition, ordinal, attention_costs, attention_budget))
+                                                repetition, ordinal, attention_costs, attention_budget, allow_fixture=actual_ms is None))
         command.extend(["--context-sample", str(binding)])
     if case.family != "dense":
         command.append("--require-measured-collectives")
@@ -628,9 +628,17 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
     return result
 
 
+def require_admission_mode(case):
+    if case.cp > 1:
+        raise ValueError(f'{case.name}: generic admission does not bind CP sidecars or prices; '
+                         'use simulate_sample with context_reports and explicit structural costs, '
+                         'or --kind formal with a frozen attention budget')
+
+
 def analyze_admission(inputs, matrix, output):
-    timing.validate_matrix(matrix)
     case = get_case(matrix.get("case", "dense"))
+    require_admission_mode(case)
+    timing.validate_matrix(matrix)
     options = {} if case.name == "dense" else {"case": case.name}
     selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
     if sorted(row["rank"] for row in selected) != list(range(case.world)):
@@ -694,6 +702,8 @@ def main():
         raise ValueError("CPU analysis requires the exact source-bound job plan")
     plan = read_json(options.job_plan) if options.job_plan else None
     case = get_case(plan.get("case", "dense") if plan else options.case)
+    if (plan['kind'] if plan else options.kind) == 'admission':
+        require_admission_mode(case)
     native_marker = (plan.get("native_marker") if plan else options.native_marker) or (case.marker if case.overlap_grad_reduce else None)
     case_options = {} if case.name == "dense" else {"case": case.name}
     prerequisite_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}

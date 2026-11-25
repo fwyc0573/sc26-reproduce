@@ -109,7 +109,12 @@ def budget_source_paths(case, target, packages):
         h / 'simulate_trace_step.py', h / 'analyze_target_dense_q6.py', h / 'context_exchanges.py',
         *(h.parents[2] / 'megatron-sim-engine/src/core' / name for name in
           ('context_attention.py', 'context_trace.py', 'simu_engine.py'))}
-    return dict.fromkeys(reported, 'reported') | source_paths(case, target, packages)
+    # These place the invocation, command/step and IO ranges, or issue/complete
+    # the ordered operand copy. Rank captures must use the same instrument.
+    instrument = {Path(__file__), h / 'context_operand_runtime.py', h / 'target_dense_fake_work.py',
+                  h / 'target_dense_replay.py', h.parents[2] / 'megatron/profiler/cmd.py',
+                  h.parents[2] / 'megatron/profiler/core020_capture.py'}
+    return dict.fromkeys(reported, 'reported') | source_paths(case, target, packages) | dict.fromkeys(instrument, 'instrument')
 
 
 def source_hashes(case, target, packages):

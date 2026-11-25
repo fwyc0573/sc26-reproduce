@@ -1,55 +1,56 @@
 {
-  "schema": 2,
+  "schema": 3,
   "date": "2026-11-25",
-  "outcome": "Corrections A\u2013E passed CPU checks. The fixture is synthetic; no H800 prices or native numerical verdict.",
-  "head": "86033461baaedc5edd2c71e200ce866e9e2a264b",
+  "outcome": "Ticket 03 second review corrections: all assigned CPU gates passed; historical suites retained their exact failure/error identifiers. No measured H800 price, scheduling policy or native numerical verdict.",
+  "head": "68c68648ef05233003c8a404253a77e35e1a5d38",
   "worktree": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets",
   "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
   "executable": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
   "env": [
-    "export W=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets",
-    "export S=/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f",
-    "export P=/data/ycfeng/envs/megatron-core020-cu130/bin/python",
-    "export H=$W/tests/integration/megatron_fidelity T=$W/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
-    "export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 MASTER_ADDR=127.0.0.1 SIMULATOR_HARDWARE_TYPE=H800_SXM TMPDIR=$S/tmp PYTHONPATH=$W/megatron-sim-engine:$W XDG_CACHE_HOME=$S/tmp/cache MPLCONFIGDIR=$S/tmp/mpl TORCH_HOME=$S/tmp/torch TRITON_CACHE_DIR=$S/tmp/triton OMP_NUM_THREADS=1",
-    "export I=/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96 I0=/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4 L=/data/ycfeng/tmp/cp2-sim-accept-1125 N=/data/ycfeng/tmp/cp2-gpu-20261125/samples R=$S",
-    "export M=/data/ycfeng/tmp/megatron-target-685fb8b"
+    "source /data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/env",
+    "export OLD=$S S=/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b",
+    "export R=$S TMPDIR=$S/tmp XDG_CACHE_HOME=$S/tmp/cache MPLCONFIGDIR=$S/tmp/mpl TORCH_HOME=$S/tmp/torch TRITON_CACHE_DIR=$S/tmp/triton PYTHONPATH=$H:$PYTHONPATH"
   ],
   "commands": {
-    "profile_attribution_freeze_placement_simulator": "cd \"$TMPDIR\"; \"$P\" -B \"$H/probe_context_budget.py\" --directory \"$S/verified\" --structural-directory \"$N\"",
-    "freeze_cli": "cd \"$TMPDIR\"; D=$S/verified; \"$P\" -B \"$H/context_budget.py\" --case dense_te_cp2 --profile \"$D/rank0.json\" \"$D/rank0.sqlite\" --profile \"$D/rank1.json\" \"$D/rank1.sqlite\" --profile \"$D/rank2.json\" \"$D/rank2.sqlite\" --profile \"$D/rank3.json\" \"$D/rank3.sqlite\" --output \"$D/cli.json\"",
+    "profile_attribution_freeze_placement_simulator": "cd \"$TMPDIR\"; \"$P\" -B -u \"$H/probe_context_budget.py\" --directory \"$S/accept\" --structural-directory \"$N\" > \"$S/accept.log\" 2>&1",
+    "freeze_cli": "cd \"$TMPDIR\"; D=$S/accept; \"$P\" -B \"$H/context_budget.py\" --case dense_te_cp2 --profile \"$D/rank0.json\" \"$D/rank0.sqlite\" \"$D/rank0.strict.json\" --profile \"$D/rank1.json\" \"$D/rank1.sqlite\" \"$D/rank1.strict.json\" --profile \"$D/rank2.json\" \"$D/rank2.sqlite\" \"$D/rank2.strict.json\" --profile \"$D/rank3.json\" \"$D/rank3.sqlite\" \"$D/rank3.strict.json\" --output \"$D/cli.json\"",
     "native": "cd \"$TMPDIR\"; REQUEST_LOG=\"$S/native.calls\" PYTHONPATH=\"$I/charge-observer:$PYTHONPATH\" \"$P\" -B \"$L/native_replay.py\" \"$W\" \"$N\" \"$S/native-anchor\"",
     "synthetic_regressions": "cd \"$W\"; PYTHONPATH=\"$I0/observer:$PYTHONPATH\" \"$P\" -B \"$I0/six_cases.py\" six",
-    "real_regressions": "cd \"$W\"; REQUESTS=\"$S/real-verified.requests\" PYTHONPATH=\"$I0/observer:$PYTHONPATH\" \"$P\" -B \"$I0/regression.py\" real-verified",
-    "compare_regressions": "\"$P\" -B \"$S/compare_current.py\" > \"$S/regressions-final.json\"",
-    "profiler_suite": "cd \"$TMPDIR\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/prof-verified\"",
+    "real_regressions": "cd \"$W\"; REQUESTS=\"$S/real-accept.requests\" PYTHONPATH=\"$I0/observer:$PYTHONPATH\" \"$P\" -B \"$I0/regression.py\" real-accept",
+    "compare_regressions": "cd \"$TMPDIR\"; \"$P\" -B \"$S/compare_current.py\" > \"$S/regressions-accept.json\"",
+    "profiler_suite": "cd \"$TMPDIR\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/prof-accept\"",
     "engine_suite": "cd \"$TMPDIR\"; \"$P\" -B -m pytest \"$W/megatron-sim-engine/tests\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/engine-current\"",
-    "focused": "cd \"$TMPDIR\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/performance/test_nsys_launch_oracle.py\" \"$W/tests/unit_tests/profiler/test_context_attention_simulation.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/final-focus\"",
+    "focused": "cd \"$TMPDIR\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/performance/test_nsys_launch_oracle.py\" \"$W/tests/unit_tests/profiler/test_context_attention_simulation.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/accept-focus\"",
     "formal_refusal": "cd \"$TMPDIR\"; \"$P\" -B \"$H/analyze_target_dense_q6.py\" --kind formal --case dense_te_cp2 --output-directory \"$S/no-verdict\"",
     "mode_refusals": "cd \"$TMPDIR\"; for mode in off on; do \"$P\" -B \"$H/target_dense_fake_work.py\" --rank 0 --case dense_te_cp2 --target-source \"$M\" --native-directory \"$N\" --qualification-report \"$S/not-used\" --output-directory \"$S/not-written\" --timing-mode \"$mode\" --attention-budget-diagnostic; done",
     "gpu_recipe_syntax": "bash -n \"$S/pilot-prepared.sh\" && bash -n \"$S/gpu-prepared.sh\" && bash -n \"$S/build-prepared.sh\"",
     "source_diff": "cd \"$W\"; git diff --check",
-    "report_only_fixture": "cd \"$TMPDIR\"; D=$S/verified/pilot; \"$P\" -B \"$H/context_budget.py\" --case dense_te_cp2 --report-only --profile \"$D/rank0.json\" \"$D/rank0.sqlite\" --output \"$S/pilot-report.json\"",
-    "preflight_and_operand_diff": "cd \"$TMPDIR\"; \"$P\" -B \"$S/admission_checks.py\"",
-    "generate_final_receipt": "cd \"$TMPDIR\"; \"$P\" -B \"$S/write_evidence.py\""
+    "report_only_fixture": "cd \"$TMPDIR\"; D=$S/accept/pilot; \"$P\" -B \"$H/context_budget.py\" --case dense_te_cp2 --report-only --profile \"$D/rank0.json\" \"$D/rank0.sqlite\" --output \"$S/accept-pilot-report.json\"",
+    "preflight_and_operand_diff": "cd \"$TMPDIR\"; \"$P\" -B \"$OLD/admission_checks.py\"",
+    "generate_final_receipt": "cd \"$TMPDIR\"; \"$P\" -B \"$S/write_evidence.py\"",
+    "baseline_at_entry": "cd \"$TMPDIR\"; \"$P\" -B -u \"$S/baseline.py\" > \"$S/baseline.log\" 2>&1",
+    "pilot_recipe_identity": "cmp \"$OLD/pilot-prepared.sh\" \"$S/pilot-prepared.sh\"",
+    "admission_refusal": "cd \"$TMPDIR\"; \"$P\" -B \"$H/analyze_target_dense_q6.py\" --kind admission --case dense_te_cp2 --output-directory \"$S/admission\""
   },
   "rerun": "Source the env or set the listed variables. Exclusive outputs need fresh scratch paths on repeat.",
   "code_sha256": {
     "megatron-sim-engine/src/core/context_attention.py": "ca1114d9cfde2af2f1242081e5962ea2364dc03bcd95e031adc171a34d80eba8",
     "megatron-sim-engine/src/core/context_trace.py": "2c378e70b65cbe6ddaa177e604e4b8e23126cfef7a3cb915a54543bd9eff2453",
     "megatron-sim-engine/src/core/simu_engine.py": "7ab4600884ab6602edb434259c331d703e209e0cebf7d903c9264308af1e7b8a",
-    "tests/integration/megatron_fidelity/analyze_nsys_launches.py": "720aab0b7b0e203cf23ffe2398f385a2c50fef6c816e9a566280792cb4578b30",
-    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "c4be114b1bdd2fe8325f766cc84f228594d74962f557ff88d516a2281227a2ea",
-    "tests/integration/megatron_fidelity/context_budget.py": "9b70ea247e44095ffa53b7af7cf855a3197cc1bc5b7be8bc9223a92a719feab5",
-    "tests/integration/megatron_fidelity/context_budget_analysis.py": "1b0c6e119b78c62c194503b6c6617a01f99668af9d676acf920a4cd308e31915",
-    "tests/integration/megatron_fidelity/context_budget_diagnostic.py": "80107d681420716f83689f76c527f81428bf483e3c71992d7e12524d719951e7",
+    "tests/integration/megatron_fidelity/analyze_nsys_launches.py": "09587e3f1820dc2a6f4d5104519fd794242c0abf94508fd98860071d821bda85",
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "f1a8e54055b726dc196a1253fba93565aee6c74bcf256b62b2c50ee99cefaf7f",
+    "tests/integration/megatron_fidelity/context_budget.py": "3e29eaad4be581f5add0013eba59b3971ec86671f57717c3c1c5e98ab8c19d8b",
+    "tests/integration/megatron_fidelity/context_budget_analysis.py": "508a629a0468dbc0278e946a9ac65cafec294834e59d3ff4a996f0caf0a85a71",
+    "tests/integration/megatron_fidelity/context_budget_diagnostic.py": "917817bdbb1fedf0e6d48338b02f7cc6fade5a32838098bcd58fbb4790ccd149",
     "tests/integration/megatron_fidelity/context_budget_protocol.py": "705acf46756c1c8661ae68dba7de11b8615be1e1fa4640be88768350913e4703",
     "tests/integration/megatron_fidelity/context_exchanges.py": "6c31c0ae69460a77952e92fb58319137445da52343e4fce1daacc2fbfee42d56",
     "tests/integration/megatron_fidelity/context_operand_runtime.py": "4eb48efac919df4046b8a0cc3ef1c6c31aa2cc53a9a8c99b65c5b975ad32a189",
-    "tests/integration/megatron_fidelity/probe_context_budget.py": "92ecd27862fa876124f2a79111c56d11d021dd5e5babb8014e126adeffd43b73",
+    "tests/integration/megatron_fidelity/probe_context_budget.py": "99d8fc153c951d37509826278b65c80bac8b0c324e99eb9beb03c853c3d5f72d",
+    "tests/integration/megatron_fidelity/probe_context_budget_controls.py": "da9e3e9444d1692377cabebc998ffcce5bab4256e180f8d9bb49d1f4cb9ac508",
     "tests/integration/megatron_fidelity/simulate_trace_step.py": "6d8aedc74024a6f88ed504b49a3a0a8e7e4c0cf731153d686d477ddd5efcd443",
-    "tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py": "b2d95eefa39c19628d3648c541f3e540abb64ad7c8908569d281dada32cebc97",
-    "tests/integration/megatron_fidelity/target_dense_fake_work.py": "a457e24b7c3186ed40dc8bde3335fde0e472b480de75deb1df1a664536176d72"
+    "tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py": "c7be93e7cef8b77441199a36936532c779c4cb27384890ae86492f9c357558b1",
+    "tests/integration/megatron_fidelity/target_dense_fake_work.py": "5c9c1283287f85aa457bcae9320736069ea7d4f3f496c74f3d57ec8361e23736",
+    "tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "a8e64842a26e1d3cc86e57b1e961485c9fd46a392184c2ad7edc19ee20beb19f"
   },
   "diagnostic_sources": {
     "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803",
@@ -62,14 +63,14 @@
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/context_trace.py": "2c378e70b65cbe6ddaa177e604e4b8e23126cfef7a3cb915a54543bd9eff2453",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/simu_engine.py": "7ab4600884ab6602edb434259c331d703e209e0cebf7d903c9264308af1e7b8a",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_plan_20261119formal2.json": "efe0bfbd52340cf607f854a36f99b9860789c9e8d079459aed807f0e594cd905",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "720aab0b7b0e203cf23ffe2398f385a2c50fef6c816e9a566280792cb4578b30",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "c4be114b1bdd2fe8325f766cc84f228594d74962f557ff88d516a2281227a2ea",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "09587e3f1820dc2a6f4d5104519fd794242c0abf94508fd98860071d821bda85",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "f1a8e54055b726dc196a1253fba93565aee6c74bcf256b62b2c50ee99cefaf7f",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/capture_target_native.py": "ca8ff92c8d2533c296c7d943e80c6e226b534a833b659b19b4df41ca2e4e05aa",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget.py": "9b70ea247e44095ffa53b7af7cf855a3197cc1bc5b7be8bc9223a92a719feab5",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_analysis.py": "1b0c6e119b78c62c194503b6c6617a01f99668af9d676acf920a4cd308e31915",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py": "80107d681420716f83689f76c527f81428bf483e3c71992d7e12524d719951e7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget.py": "3e29eaad4be581f5add0013eba59b3971ec86671f57717c3c1c5e98ab8c19d8b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_analysis.py": "508a629a0468dbc0278e946a9ac65cafec294834e59d3ff4a996f0caf0a85a71",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py": "917817bdbb1fedf0e6d48338b02f7cc6fade5a32838098bcd58fbb4790ccd149",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_protocol.py": "705acf46756c1c8661ae68dba7de11b8615be1e1fa4640be88768350913e4703",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_exchanges.py": "6c31c0ae69460a77952e92fb58319137445da52343e4fce1daacc2fbfee42d56",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_operand_runtime.py": "4eb48efac919df4046b8a0cc3ef1c6c31aa2cc53a9a8c99b65c5b975ad32a189",
@@ -79,9 +80,9 @@
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "d19ade37d6833b5f093c31c2b9ec976ff97753f470704491222081b0f80d36dd",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "3d6d25527e63699eab4274fa3163d0c313d64745ea0515837a16b2bd963dc8a6",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/simulate_trace_step.py": "6d8aedc74024a6f88ed504b49a3a0a8e7e4c0cf731153d686d477ddd5efcd443",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_fake_work.py": "a457e24b7c3186ed40dc8bde3335fde0e472b480de75deb1df1a664536176d72",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_fake_work.py": "5c9c1283287f85aa457bcae9320736069ea7d4f3f496c74f3d57ec8361e23736",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_replay.py": "efc55781ee6410c2f49589a93f84478387fea846936a3f5ff480cde9bb2f8828",
-    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "aa634a6846760521d710e81b009ad59345b917f583be80134f5fc18dbcb3340b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "a8e64842a26e1d3cc86e57b1e961485c9fd46a392184c2ad7edc19ee20beb19f",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_timing_cases.py": "fa9e2206089254a8cc58713e25c4b0bc48a88f8cdc793634501389accd3de139",
     "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_work_audit.py": "629103c826add1b6caa977368e23ce0cbabde0300432ea598184d09ed76d8200",
@@ -97,7 +98,7 @@
     "version": "2.20.2"
   },
   "role_contract": {
-    "thread_and_clock": "Identify a role from launch-thread CMD, diagnostic invocation/landmarks, and correlated execution stream. Measure full device intervals. Unowned activity fails by correlation; a top-level step interval owns boilerplate on its own thread only outside the attention CMDs.",
+    "thread_and_clock": "Use the issuing TID, command identity and diagnostic invocation/landmarks for ownership. Reconcile the active phase and enclosing parent. Unowned or conflicting measured launches are refused by correlation and TID; other commands and replay I/O are evidenced exclusions. Count full correlated device intervals, even when they finish outside the host range. Report provenance-free activity ending before the synchronized first measured step.",
     "before/between/after": "Launch inside the parent CMD, outside TE invocation wrappers, before first entry, in gap leading to next entry, or after final return. Use interval union at the corresponding graph edge.",
     "setup": "Invocation entry to first post, including packing. Both passes; TE:1587\u20131934 / 2430\u20132729. Serialize per invocation, before both lanes.",
     "partial.0/partial.1 forward": "TE:1925\u20132140. Initial stream first block; CP stream second block. In the mixed sweep the activity stream separates the remote partial from correction.0.",
@@ -109,12 +110,419 @@
     "all_compute_roles": "The node serializes elapsed active work, so use the per-occurrence interval union for all prices. Preserve activity sum and interval union per occurrence, parent, step/role and step. Do not sum simultaneous streams as elapsed time."
   },
   "gates": {
+    "review_controls": {
+      "launch": {
+        "short_prefix": "CP budget: missing launch provenance for correlation 1 tid 1",
+        "short_tail": "CP budget: missing launch provenance for correlation 146 tid 1",
+        "conflict": "Conflicting launch owners for correlation 1 tid 1: phase {'rank': '0', 'op': 'optimizer_step', 'state': 'steady', 'stage': '0', 'batch': '0', 'iter': '5', 'cmd_uid': 'optimizer-uid', 'phase': 'compute'}, parent {'rank': '0', 'op': 'forward_step', 'state': 'steady', 'stage': '0', 'batch': '0', 'iter': '5', 'cmd_uid': 'r0-5-forward-0', 'autograd_node': 'test'}",
+        "nested_optimizer": {
+          "role": "outside_parent",
+          "rank": 0,
+          "step": 5,
+          "op": "optimizer_step",
+          "cmd_uid": "optimizer-uid",
+          "provenance": "optimizer_step"
+        },
+        "between_commands": {
+          "role": "outside_parent",
+          "rank": 0,
+          "step": 5,
+          "op": "optimizer_step",
+          "cmd_uid": "optimizer-uid",
+          "provenance": "optimizer_step"
+        },
+        "worker": {
+          "launch_tid": 2,
+          "correlation_id": 589,
+          "budget_owner": {
+            "rank": 0,
+            "step": 5,
+            "phase": "backward",
+            "mb": 0,
+            "cmd_uid": "r0-5-backward-0",
+            "invocation": 0,
+            "block": 0,
+            "role": "partial.0"
+          }
+        },
+        "orphan_before": {
+          "activity": "kernel",
+          "correlation": 999999,
+          "pid": 0,
+          "start_ns": 4,
+          "end_ns": 5
+        },
+        "orphan_straddling": "GPU activity without launch provenance: correlations [999999]",
+        "orphan_inside": "GPU activity without launch provenance: correlations [999999]"
+      },
+      "inventory": {
+        "one_parent": "CP budget: rank 0 step 10 parent inventory: missing [('backward', 3)], unexpected [], duplicates 0",
+        "all_held": "CP budget: rank 0 step 10 parent inventory: missing [('backward', 0), ('backward', 1), ('backward', 2), ('backward', 3), ('forward', 0), ('forward', 1), ('forward', 2), ('forward', 3)], unexpected [], duplicates 0",
+        "landmark": "CP budget: rank 0 step 10 forward mb 0 inv0 exchange 0 positions: missing ['join'], unexpected [], duplicates 0",
+        "exchange": "CP budget: rank 0 step 10 forward mb 0 exchange inventory: missing [(15, 0)], unexpected [], duplicates 0",
+        "invocation": "CP budget: rank 0 step 10 forward mb 0 role inventory: missing [(1, 'between'), (1, 'correction.0'), (1, 'correction.1'), (1, 'finish'), (1, 'partial.0'), (1, 'partial.1'), (1, 'setup')], unexpected [], duplicates 0",
+        "first_prefix": "CP budget: rank 0 step 10 forward mb 0 role inventory: missing [(0, 'before')], unexpected [], duplicates 0",
+        "last_tail": "CP budget: rank 0 step 10 forward mb 0 role inventory: missing [(15, 'after')], unexpected [], duplicates 0"
+      },
+      "landmarks": {
+        "backward_shift_+5": {
+          "accepted": false,
+          "limit_ms": 0.86,
+          "compute_error_ms": 0.0,
+          "post": {
+            "observed_ms": 1.0,
+            "pooled_replay_ms": 6.0,
+            "occurrence_graph_ms": 1.0,
+            "pooled_graph_ms": 6.0,
+            "observed_error_ms": 5.0,
+            "occurrence_graph_error_ms": 5.0
+          }
+        },
+        "backward_shift_-5": {
+          "accepted": false,
+          "limit_ms": 0.86,
+          "compute_error_ms": 0.0,
+          "post": {
+            "observed_ms": 6.0,
+            "pooled_replay_ms": 1.0,
+            "occurrence_graph_ms": 6.0,
+            "pooled_graph_ms": 1.0,
+            "observed_error_ms": -5.0,
+            "occurrence_graph_error_ms": -5.0
+          }
+        },
+        "forward_hidden": {
+          "accepted": false,
+          "exposed_ms": 0.0,
+          "landmarks": {
+            "post": {
+              "observed_ms": 2.0,
+              "pooled_replay_ms": 2.0,
+              "occurrence_graph_ms": 2.0,
+              "pooled_graph_ms": 2.0,
+              "observed_error_ms": 0.0,
+              "occurrence_graph_error_ms": 0.0
+            },
+            "local_ready": {
+              "observed_ms": 2.0,
+              "pooled_replay_ms": 2.0,
+              "occurrence_graph_ms": 2.0,
+              "pooled_graph_ms": 2.0,
+              "observed_error_ms": 0.0,
+              "occurrence_graph_error_ms": 0.0
+            },
+            "join": {
+              "observed_ms": 8.0,
+              "pooled_replay_ms": 9.0,
+              "occurrence_graph_ms": 8.0,
+              "pooled_graph_ms": 9.0,
+              "observed_error_ms": 1.0,
+              "occurrence_graph_error_ms": 1.0
+            }
+          }
+        },
+        "non_gating_bias": {
+          "accepted": true,
+          "flags": [
+            {
+              "cell": "stage=0/position=0/pass=forward/role=completion",
+              "invocation": 0,
+              "basis": "observed"
+            },
+            {
+              "cell": "stage=0/position=0/pass=forward/role=completion",
+              "invocation": 0,
+              "basis": "occurrence_graph"
+            },
+            {
+              "cell": "stage=0/position=0/pass=forward/role=join.0",
+              "invocation": 0,
+              "basis": "observed"
+            },
+            {
+              "cell": "stage=0/position=0/pass=forward/role=join.0",
+              "invocation": 0,
+              "basis": "occurrence_graph"
+            }
+          ],
+          "join_segment": [
+            {
+              "invocation": 0,
+              "count": 1,
+              "observed": {
+                "median_segment_ms": 6.0,
+                "signed_median_error_ms": 0.40000000000000036,
+                "absolute_median_error_ms": 0.40000000000000036,
+                "relative_error": 0.06666666666666672,
+                "exceeds_limit": true
+              },
+              "occurrence_graph": {
+                "median_segment_ms": 6.0,
+                "signed_median_error_ms": 0.40000000000000036,
+                "absolute_median_error_ms": 0.40000000000000036,
+                "relative_error": 0.06666666666666672,
+                "exceeds_limit": true
+              }
+            }
+          ]
+        },
+        "forward_exposed": {
+          "accepted": false,
+          "exposed_ms": 3.0,
+          "landmarks": {
+            "post": {
+              "observed_ms": 2.0,
+              "pooled_replay_ms": 2.0,
+              "occurrence_graph_ms": 2.0,
+              "pooled_graph_ms": 2.0,
+              "observed_error_ms": 0.0,
+              "occurrence_graph_error_ms": 0.0
+            },
+            "local_ready": {
+              "observed_ms": 2.0,
+              "pooled_replay_ms": 2.0,
+              "occurrence_graph_ms": 2.0,
+              "pooled_graph_ms": 2.0,
+              "observed_error_ms": 0.0,
+              "occurrence_graph_error_ms": 0.0
+            },
+            "join": {
+              "observed_ms": 11.0,
+              "pooled_replay_ms": 12.0,
+              "occurrence_graph_ms": 8.0,
+              "pooled_graph_ms": 9.0,
+              "observed_error_ms": 1.0,
+              "occurrence_graph_error_ms": 1.0
+            }
+          }
+        }
+      },
+      "freeze": {
+        "missing_strict": "CP budget: rank 0: need one strict business report",
+        "absent_strict_file": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/absent.strict: missing strict business report",
+        "failed": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/failed.strict.json: failed or not a strict replay",
+        "pilot": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/pilot.strict.json: pilot report",
+        "rank": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank.strict.json: wrong case or rank",
+        "case": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/case.strict.json: wrong case or rank",
+        "window": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/window.strict.json: incomplete strict replay window",
+        "manifest": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/manifest.strict.json: wrong manifest",
+        "qualification": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/qualification.strict.json: wrong qualification",
+        "missing_state_field": "CP budget: rank 0 strict replay /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/partial-state.strict.json: step 14: missing or non-exact optimizer_state",
+        "changed_strict_bytes": "CP budget: changed strict replay input: /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/redigested.strict.json",
+        "mixed_instrument": "CP budget: missing or mixed measuring instrument /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py: ranks {'0': '0000000000000000000000000000000000000000000000000000000000000000', '1': '917817bdbb1fedf0e6d48338b02f7cc6fade5a32838098bcd58fbb4790ccd149', '2': '917817bdbb1fedf0e6d48338b02f7cc6fade5a32838098bcd58fbb4790ccd149', '3': '917817bdbb1fedf0e6d48338b02f7cc6fade5a32838098bcd58fbb4790ccd149'}",
+        "cpu_reader_modules": [
+          "context_budget.py",
+          "context_budget_analysis.py",
+          "context_budget_diagnostic.py",
+          "context_budget_protocol.py",
+          "context_exchanges.py",
+          "context_operands.py",
+          "probe_target_model_constructors.py",
+          "target_dense_fake_work.py"
+        ],
+        "source_classes": {
+          "gating": [
+            "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py",
+            "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py",
+            "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py",
+            "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2.json",
+            "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py",
+            "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+            "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+            "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py"
+          ],
+          "instrument": [
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron/profiler/cmd.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron/profiler/core020_capture.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_operand_runtime.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_replay.py"
+          ],
+          "reported": [
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/context_attention.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/context_trace.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/simu_engine.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_plan_20261119formal2.json",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/capture_target_native.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_analysis.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_protocol.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_exchanges.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_operands.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/run_target_overlap_operands.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/simulate_trace_step.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_reduction_capture.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_timing_cases.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_work_audit.py",
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/performance/analyze_nsys_cmd_kernel_breakdown.py"
+          ]
+        }
+      },
+      "lanes": {
+        "empty": {
+          "row": {
+            "invocation": 0,
+            "missing": [
+              "partial.1"
+            ],
+            "lane0_active_ms": 0.49,
+            "lane1_active_ms": 0.0,
+            "overlap_ms": null,
+            "fraction_of_shorter": null,
+            "kernels": {
+              "lane0_active_ms": 0.49,
+              "lane1_active_ms": 0.0,
+              "overlap_ms": null,
+              "fraction_of_shorter": null
+            },
+            "memory": {
+              "lane0_active_ms": 0.0,
+              "lane1_active_ms": 0.0,
+              "overlap_ms": null,
+              "fraction_of_shorter": null
+            },
+            "lane1_first_launch_ns": null,
+            "earlier_lane0_last_end_ns": null,
+            "lane1_issued_with_lane0_outstanding": null,
+            "launch_order": [
+              "before",
+              "before",
+              "setup",
+              "partial.0",
+              "correction.0",
+              "correction.0",
+              "correction.1",
+              "finish"
+            ]
+          },
+          "freeze": "CP budget: r0-5-forward-0/inv0: missing GPU activity for partial.1"
+        },
+        "missing_scope": {
+          "row": {
+            "invocation": 0,
+            "missing": [
+              "partial.0",
+              "correction.0",
+              "partial.1",
+              "correction.1",
+              "lane scopes",
+              "unresolved stream"
+            ],
+            "lane0_active_ms": 0.0,
+            "lane1_active_ms": 0.0,
+            "overlap_ms": null,
+            "fraction_of_shorter": null,
+            "kernels": {
+              "lane0_active_ms": 0.0,
+              "lane1_active_ms": 0.0,
+              "overlap_ms": null,
+              "fraction_of_shorter": null
+            },
+            "memory": {
+              "lane0_active_ms": 0.0,
+              "lane1_active_ms": 0.0,
+              "overlap_ms": null,
+              "fraction_of_shorter": null
+            },
+            "lane1_first_launch_ns": null,
+            "earlier_lane0_last_end_ns": null,
+            "lane1_issued_with_lane0_outstanding": null,
+            "launch_order": [
+              "before",
+              "before",
+              "setup",
+              "unresolved_lane",
+              "unresolved_lane",
+              "unresolved_lane",
+              "unresolved_lane",
+              "unresolved_lane",
+              "unresolved_lane"
+            ]
+          },
+          "freeze": "CP budget: r0-5-forward-0/inv0: unexpected forward stream scopes"
+        },
+        "partial": {
+          "invocation": 0,
+          "missing": [],
+          "lane0_active_ms": 1.1e-05,
+          "lane1_active_ms": 9e-06,
+          "overlap_ms": 6e-06,
+          "fraction_of_shorter": 0.6666666666666666,
+          "kernels": {
+            "lane0_active_ms": 6e-06,
+            "lane1_active_ms": 6e-06,
+            "overlap_ms": 3e-06,
+            "fraction_of_shorter": 0.5
+          },
+          "memory": {
+            "lane0_active_ms": 5e-06,
+            "lane1_active_ms": 3e-06,
+            "overlap_ms": 3e-06,
+            "fraction_of_shorter": 1.0
+          },
+          "lane1_first_launch_ns": 11,
+          "earlier_lane0_last_end_ns": 16,
+          "lane1_issued_with_lane0_outstanding": true,
+          "launch_order": [
+            "partial.0",
+            "partial.1",
+            "correction.0",
+            "partial.1"
+          ]
+        },
+        "no_opportunity": {
+          "invocation": 0,
+          "missing": [],
+          "lane0_active_ms": 1.1e-05,
+          "lane1_active_ms": 9e-06,
+          "overlap_ms": 3e-06,
+          "fraction_of_shorter": 0.3333333333333333,
+          "kernels": {
+            "lane0_active_ms": 6e-06,
+            "lane1_active_ms": 6e-06,
+            "overlap_ms": 0.0,
+            "fraction_of_shorter": 0.0
+          },
+          "memory": {
+            "lane0_active_ms": 5e-06,
+            "lane1_active_ms": 3e-06,
+            "overlap_ms": 3e-06,
+            "fraction_of_shorter": 1.0
+          },
+          "lane1_first_launch_ns": 21,
+          "earlier_lane0_last_end_ns": 16,
+          "lane1_issued_with_lane0_outstanding": false,
+          "launch_order": [
+            "partial.0",
+            "partial.1",
+            "correction.0",
+            "partial.1"
+          ]
+        }
+      },
+      "formal": {
+        "full_diagnostic_as_nvtx": "rank 0 nvtx capture: budget diagnostic is not ordinary timing evidence",
+        "stripped_pilot_as_full": "rank 0 nvtx capture: incomplete full sample coverage (pilot or truncated window)",
+        "pilot_as_full": "rank 0 nvtx capture: pilot is not full timing evidence",
+        "generic_admission": "dense_te_cp2: generic admission does not bind CP sidecars or prices; use simulate_sample with context_reports and explicit structural costs, or --kind formal with a frozen attention budget",
+        "synthetic_on_sidecars": "rank 0 on capture: synthetic fixture is not formal evidence"
+      }
+    },
     "heldout_misplacement": {
       "below": {
         "accepted": true,
         "parent_active_ms": 28.855575,
         "tolerance_ms": 1.4427787500000002,
-        "compute_error_ms": -2.842170943040401e-14,
+        "compute_error_ms": -2.4868995751603507e-14,
         "signed_ready_error_ms": -1.154223,
         "signed_graph_error_ms": -1.154223,
         "error_fraction": 0.04000000000000001
@@ -123,7 +531,7 @@
         "accepted": false,
         "parent_active_ms": 28.855575,
         "tolerance_ms": 1.4427787500000002,
-        "compute_error_ms": -2.842170943040401e-14,
+        "compute_error_ms": -2.1316282072803006e-14,
         "signed_ready_error_ms": -1.7313345,
         "signed_graph_error_ms": -1.7313345,
         "error_fraction": 0.060000000000000005
@@ -147,6 +555,12 @@
           "refrozen": [],
           "unobserved": [
             "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_analysis.py"
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py": {
+          "refrozen": [],
+          "unobserved": [
+            "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py"
           ]
         }
       },
@@ -203,29 +617,99 @@
         "dense_te_cp2",
         "--report-only",
         "--profile",
-        "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/pilot/rank0.json",
-        "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/pilot/rank0.sqlite"
+        "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/pilot/rank0.json",
+        "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/pilot/rank0.sqlite"
       ],
       "pooled": {
         "count": 64,
+        "zero": 32,
         "min": 0.0,
         "median": 0.5,
-        "max": 1.0
+        "max": 1.0,
+        "missing": 0,
+        "opportunity": 64,
+        "kernels": {
+          "count": 64,
+          "zero": 32,
+          "min": 0.0,
+          "median": 0.5,
+          "max": 1.0
+        },
+        "memory": {
+          "count": 0,
+          "zero": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
       },
       "examples": [
         {
           "invocation": 0,
+          "missing": [],
           "lane0_active_ms": 0.5,
           "lane1_active_ms": 0.6,
           "overlap_ms": 0.5,
-          "fraction_of_shorter": 1.0
+          "fraction_of_shorter": 1.0,
+          "kernels": {
+            "lane0_active_ms": 0.5,
+            "lane1_active_ms": 0.6,
+            "overlap_ms": 0.5,
+            "fraction_of_shorter": 1.0
+          },
+          "memory": {
+            "lane0_active_ms": 0.0,
+            "lane1_active_ms": 0.0,
+            "overlap_ms": null,
+            "fraction_of_shorter": null
+          },
+          "lane1_first_launch_ns": 23,
+          "earlier_lane0_last_end_ns": 10000900000,
+          "lane1_issued_with_lane0_outstanding": true,
+          "launch_order": [
+            "before",
+            "before",
+            "setup",
+            "partial.0",
+            "partial.1",
+            "correction.0",
+            "correction.0",
+            "correction.1",
+            "finish"
+          ]
         },
         {
           "invocation": 1,
+          "missing": [],
           "lane0_active_ms": 0.5,
           "lane1_active_ms": 0.6,
           "overlap_ms": 0.0,
-          "fraction_of_shorter": 0.0
+          "fraction_of_shorter": 0.0,
+          "kernels": {
+            "lane0_active_ms": 0.5,
+            "lane1_active_ms": 0.6,
+            "overlap_ms": 0.0,
+            "fraction_of_shorter": 0.0
+          },
+          "memory": {
+            "lane0_active_ms": 0.0,
+            "lane1_active_ms": 0.0,
+            "overlap_ms": null,
+            "fraction_of_shorter": null
+          },
+          "lane1_first_launch_ns": 48,
+          "earlier_lane0_last_end_ns": 10002300000,
+          "lane1_issued_with_lane0_outstanding": true,
+          "launch_order": [
+            "between",
+            "setup",
+            "partial.0",
+            "partial.1",
+            "correction.0",
+            "correction.0",
+            "correction.1",
+            "finish"
+          ]
         }
       ],
       "refusals": {
@@ -280,9 +764,9 @@
       "keys": 68,
       "transfers": 768,
       "fixture_only_step_ms": 648.49,
-      "simulation": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/simulation/event_on/repetition0_sample14/simulation.json"
+      "simulation": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/simulation/event_on/repetition0_sample14/simulation.json"
     },
-    "checksum": "bfb5e8b2606da366ef119ef88837fd3b161f4e3877ae0a72fcb6f319b6c637b1",
+    "checksum": "c7e135523e688af9b633ad3912de21e24758b977fb7da1687956421e71b93701",
     "roles": 68,
     "assigned": 49280,
     "inventory": {
@@ -304,17 +788,17 @@
     "max_compute_error_ms": 0.04900000000002791,
     "errors": {
       "case": "CP budget: wrong case or placeholder compute costs",
-      "digest": "CP budget: frozen budget changed: /data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/budget.json",
-      "native_overlap": "CP budget: native acceptance sample among budget inputs: /data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank0.sqlite",
+      "digest": "CP budget: frozen budget changed: /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/budget.json",
+      "native_overlap": "CP budget: native acceptance sample among budget inputs: /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank0.sqlite",
       "no_budget": "Formal CP analysis requires a separately frozen diagnostic budget and digest; placeholders refused",
       "placeholder": "Numerical CP comparison requires a bound diagnostic budget; placeholder costs refused",
-      "native_in_formal": "CP budget: native acceptance sample among budget inputs: /data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank0.sqlite",
+      "native_in_formal": "CP budget: native acceptance sample among budget inputs: /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank0.sqlite",
       "synthetic_formal": "CP budget: synthetic fixture cannot price a native acceptance comparison",
       "qualification": "CP budget: budget operand qualification mismatch",
       "missing_key": "CP budget: missing or invalid stage=1/position=0/pass=backward/role=partial.1",
       "substituted_price": "CP budget: prices or held-out comparison do not reproduce from frozen samples",
       "changed_wire_receipt": "CP budget: changed operand qualification or manifest",
-      "input_byte": "CP budget: changed diagnostic input: /data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank0.json",
+      "input_byte": "CP budget: changed diagnostic input: /data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank0.json",
       "native_business": "CP budget: input is not a completed qualified diagnostic replay (native acceptance samples forbidden)",
       "orphan": "GPU activity without launch provenance: correlations [7]",
       "no_launch_role": "CP budget: missing launch provenance for correlation 7 tid 3",
@@ -323,13 +807,15 @@
     }
   },
   "fixture_budget": {
-    "file": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/budget.json",
+    "file": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/budget.json",
+    "sha256": "c7e135523e688af9b633ad3912de21e24758b977fb7da1687956421e71b93701",
     "published_or_usable_for_formal": false,
     "cli": {
-      "path": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/cli.json",
-      "sha256": "b7ca4f17f64d0b4dc9c24ca08ad92442bf2f9740decaf90a9f28ba353e33cfd2",
+      "path": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/cli.json",
+      "sha256": "326311fc6dc16d09f85b81add7428bdaf563338b21167d6c97e597e43e5de813",
       "transferable": true
     },
+    "independent_freeze": "Identical budget content except for the four output ledger pathnames; both sets of ledger bytes match their digests.",
     "training_steps": [
       5,
       6,
@@ -349,53 +835,73 @@
         "kind": "cp-launch-budget-v1",
         "rank": 0,
         "run": "00000000000000000000000000000001",
-        "business": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank0.json",
-        "business_sha256": "12308ef6b6fc89082831dedd3da018e408d89901d3bccca47913b5662bda786a",
-        "sqlite": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank0.sqlite",
-        "sqlite_sha256": "6fe916d106f1bb0a8dacfdfe6eb7103f07ce5246bf45573df492c95d0459e705",
-        "ledger": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/budget.json.rank0.launches.jsonl",
-        "ledger_sha256": "033566c779db2f759835408f00fd344c42d3d3bedd8f6d0351b0d21f8781ef15",
+        "business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank0.json",
+        "business_sha256": "03e70c4f821f55a511296c4581e215aef7b75d609a210f35d998d5a0c9b82d07",
+        "sqlite": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank0.sqlite",
         "CUDA_DEVICE_MAX_CONNECTIONS": "1",
-        "samples_sha256": "1973ee42de96c5fe115086fd1619c4255370aa085c3420af5b0b6d1f3b6f0ac2"
+        "strict_business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank0.strict.json",
+        "strict_business_sha256": "d543b9a1e6b5a119d4bba60b28b9a1d4a37df36b060637e55493da89a267991b",
+        "sqlite_sha256": "5a0a02aba22a1939e2b55f43ed8fcd04b0b8b6a5eba35c5333f6ce0519657652",
+        "orphans_before_window": [
+          {
+            "activity": "kernel",
+            "correlation": 900000,
+            "pid": 0,
+            "start_ns": 4,
+            "end_ns": 5
+          }
+        ],
+        "ledger": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/budget.json.rank0.launches.jsonl",
+        "ledger_sha256": "033566c779db2f759835408f00fd344c42d3d3bedd8f6d0351b0d21f8781ef15",
+        "samples_sha256": "3dc9ac1c7ca7e60e4845d1672897c8b7dd115ac11c265da50953c3c83e2258d0"
       },
       {
         "kind": "cp-launch-budget-v1",
         "rank": 1,
         "run": "00000000000000000000000000000002",
-        "business": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank1.json",
-        "business_sha256": "40d8cd0f8641b5c610101df6dc7544271363ec343ff7a5171b330ade1c315739",
-        "sqlite": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank1.sqlite",
-        "sqlite_sha256": "46cfc94e8534d4d1b68610c795c7ff7c40b81e060b2141f06431d25ed51fc61a",
-        "ledger": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/budget.json.rank1.launches.jsonl",
-        "ledger_sha256": "ae97ef63797437e550771f8cc59a8cb9a7914965382d4261eabb10b068a4049e",
+        "business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank1.json",
+        "business_sha256": "41ad2ff97cc5aabe43e4325e8cbe5ae00695f753335b196433ac0b7e0e06f08e",
+        "sqlite": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank1.sqlite",
         "CUDA_DEVICE_MAX_CONNECTIONS": "1",
-        "samples_sha256": "3be91ef78462ca9fb58a356edf46c9b518940773452e0d6ee602797c258cb7e6"
+        "strict_business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank1.strict.json",
+        "strict_business_sha256": "21983454b0ee36bb456d7f2d143953ff13743742d33ab9ae0d33597805dbd7ae",
+        "sqlite_sha256": "46cfc94e8534d4d1b68610c795c7ff7c40b81e060b2141f06431d25ed51fc61a",
+        "orphans_before_window": [],
+        "ledger": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/budget.json.rank1.launches.jsonl",
+        "ledger_sha256": "ae97ef63797437e550771f8cc59a8cb9a7914965382d4261eabb10b068a4049e",
+        "samples_sha256": "3dff5fe0a7378dbedcf3a0f1e732d2fc546c692f4118654b2f7eda0b6bff9ec1"
       },
       {
         "kind": "cp-launch-budget-v1",
         "rank": 2,
         "run": "00000000000000000000000000000003",
-        "business": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank2.json",
-        "business_sha256": "e4f642932cb33427071aea7df75ee37cf9b4a109a4453cf2f73b2a91b69fb289",
-        "sqlite": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank2.sqlite",
-        "sqlite_sha256": "0cea952625c41024c2224f6da02fb4984bf39748917abc3b7db413ee6745382b",
-        "ledger": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/budget.json.rank2.launches.jsonl",
-        "ledger_sha256": "1ec42c9d2c5b0cc34b7cd7be9eda3b74d352d0db254a087f27bea926a309439b",
+        "business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank2.json",
+        "business_sha256": "510a24799efe57e6eae7af7fae4610e21c82f0e95069deb81003f382824f9c5d",
+        "sqlite": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank2.sqlite",
         "CUDA_DEVICE_MAX_CONNECTIONS": "1",
-        "samples_sha256": "f93830c914800966d0c33a1ce2b743b0f4c209a6adcc9f0c86341ffb1e5c82ca"
+        "strict_business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank2.strict.json",
+        "strict_business_sha256": "866e589ea56fa3226ae48e11377f944fc7c207b82e5151999e27609a29b5a3c1",
+        "sqlite_sha256": "0cea952625c41024c2224f6da02fb4984bf39748917abc3b7db413ee6745382b",
+        "orphans_before_window": [],
+        "ledger": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/budget.json.rank2.launches.jsonl",
+        "ledger_sha256": "1ec42c9d2c5b0cc34b7cd7be9eda3b74d352d0db254a087f27bea926a309439b",
+        "samples_sha256": "feccbb0c766fec63690609d7c91f8c20135e91af9b7e5299fc6dbd378685c4b6"
       },
       {
         "kind": "cp-launch-budget-v1",
         "rank": 3,
         "run": "00000000000000000000000000000004",
-        "business": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank3.json",
-        "business_sha256": "32d223bdbf0c3702397b43d89fbbee74b8a563de8aa599a8061a1038b33b5ac0",
-        "sqlite": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/rank3.sqlite",
-        "sqlite_sha256": "4a11796699f3594c2b7a4d4d064c54e1b307b1ed63392287625ddbbf8c568373",
-        "ledger": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/verified/budget.json.rank3.launches.jsonl",
-        "ledger_sha256": "9d8c109d5289bb3f1cd47d26a36cb3cec1af3d981f804e090a655846c5b2de21",
+        "business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank3.json",
+        "business_sha256": "5f22f0568265a6e58b89f859b9a34b500926ad0846108aad5543b1409071fb8e",
+        "sqlite": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank3.sqlite",
         "CUDA_DEVICE_MAX_CONNECTIONS": "1",
-        "samples_sha256": "d5cc9425855a6404a251afe6d12da7fc163d71374d3e06058782c73c2066ef9b"
+        "strict_business": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/rank3.strict.json",
+        "strict_business_sha256": "a3cda35d487754ae047c6d1cc2560d96aa9f8361d274255560aa858bf1e00228",
+        "sqlite_sha256": "4a11796699f3594c2b7a4d4d064c54e1b307b1ed63392287625ddbbf8c568373",
+        "orphans_before_window": [],
+        "ledger": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept/budget.json.rank3.launches.jsonl",
+        "ledger_sha256": "9d8c109d5289bb3f1cd47d26a36cb3cec1af3d981f804e090a655846c5b2de21",
+        "samples_sha256": "c6434bae74b4d745e6a4a45b0f6242dc20eff558c4528a37b9902c7a10267d6c"
       }
     ],
     "rank0_step5_first_before": {
@@ -414,39 +920,151 @@
       "gpu_activity_ms": 206.192,
       "active_ms": 173.264
     },
-    "format": "qualified-cp-role-medians-v2",
-    "gate": "Held steps: observed replay releases on a GPU-active clock. Check compute envelopes and signed local readiness (pooled minus observed, pooled minus occurrence graph) at each exchange. Readiness tolerance is protocol.compute_error_limit times measured parent activity. No native acceptance or modeled link cost.",
+    "format": "qualified-cp-role-medians-v3",
+    "gate": "Held steps: observed replay releases on a GPU-active clock. Check compute envelopes and uncensored post, local first-use and forward lane-join positions (pooled minus observed, pooled minus occurrence graph). Adjacent compute segment bias is descriptive only. Placement tolerance is protocol.compute_error_limit times measured parent activity. No native acceptance or modeled link cost.",
+    "compute_error_limit": 0.05,
+    "held_parents": 160,
+    "held_exchanges": 3840,
+    "held_landmarks": 8960,
     "forward_overlap": {
       "stage=0/position=0": {
         "count": 640,
+        "zero": 0,
         "min": 1.0,
         "median": 1.0,
-        "max": 1.0
+        "max": 1.0,
+        "missing": 0,
+        "opportunity": 640,
+        "kernels": {
+          "count": 640,
+          "zero": 0,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "memory": {
+          "count": 0,
+          "zero": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
       },
       "stage=0/position=1": {
         "count": 640,
+        "zero": 0,
         "min": 1.0,
         "median": 1.0,
-        "max": 1.0
+        "max": 1.0,
+        "missing": 0,
+        "opportunity": 640,
+        "kernels": {
+          "count": 640,
+          "zero": 0,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "memory": {
+          "count": 0,
+          "zero": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
       },
       "stage=1/position=0": {
         "count": 640,
+        "zero": 0,
         "min": 1.0,
         "median": 1.0,
-        "max": 1.0
+        "max": 1.0,
+        "missing": 0,
+        "opportunity": 640,
+        "kernels": {
+          "count": 640,
+          "zero": 0,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "memory": {
+          "count": 0,
+          "zero": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
       },
       "stage=1/position=1": {
         "count": 640,
+        "zero": 0,
         "min": 1.0,
         "median": 1.0,
-        "max": 1.0
+        "max": 1.0,
+        "missing": 0,
+        "opportunity": 640,
+        "kernels": {
+          "count": 640,
+          "zero": 0,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "memory": {
+          "count": 0,
+          "zero": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
       }
     },
-    "readiness_cells": 12,
-    "readiness_percentile": "empirical nearest rank; absolute error divided by the observed active time of that same parent; signed medians retain invocation and exchange index",
+    "readiness_cells": 28,
+    "readiness_percentile": "Empirical nearest rank for absolute error relative to that parent active time, by basis. Signed medians per invocation, exchange and landmark.",
     "max_abs_readiness_as_parent_fraction": {
       "observed": 0.00012207155427632245,
       "occurrence_graph": 0.00018813136477035448
+    },
+    "segment_bias": {
+      "cells": 36,
+      "cell_invocations": 456,
+      "flagged": [],
+      "summary": "Signed median per adjacent compute segment, absolute ms and signed fraction of median segment compute. Flags are descriptive only."
+    },
+    "example_overlap": {
+      "invocation": 0,
+      "missing": [],
+      "lane0_active_ms": 0.49,
+      "lane1_active_ms": 0.588,
+      "overlap_ms": 0.49,
+      "fraction_of_shorter": 1.0,
+      "kernels": {
+        "lane0_active_ms": 0.49,
+        "lane1_active_ms": 0.588,
+        "overlap_ms": 0.49,
+        "fraction_of_shorter": 1.0
+      },
+      "memory": {
+        "lane0_active_ms": 0.0,
+        "lane1_active_ms": 0.0,
+        "overlap_ms": null,
+        "fraction_of_shorter": null
+      },
+      "lane1_first_launch_ns": 31,
+      "earlier_lane0_last_end_ns": 10000882000,
+      "lane1_issued_with_lane0_outstanding": true,
+      "launch_order": [
+        "before",
+        "before",
+        "setup",
+        "partial.0",
+        "partial.1",
+        "correction.0",
+        "correction.0",
+        "correction.1",
+        "finish"
+      ]
     }
   },
   "regressions": {
@@ -460,7 +1078,7 @@
         "tensor_parallel/event_on/repetition0_sample0/simulation.json": 74.23
       },
       "before": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before",
-      "after": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/six",
+      "after": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/six",
       "identical_requests": 508
     },
     "real": {
@@ -477,11 +1095,11 @@
         "event_on_nvtx/repetition0_sample9/simulation.json": 589.3
       },
       "before": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before",
-      "after": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/real-verified",
+      "after": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/real-accept",
       "identical_requests": 180
     },
     "prof": {
-      "raw": "21 failed, 855 passed, 3 warnings, 1 error in 91.21s (0:01:31)",
+      "raw": "21 failed, 855 passed, 3 warnings, 1 error in 93.76s (0:01:33)",
       "unchanged_ids": [
         "ERROR tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
         "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[0]",
@@ -506,11 +1124,11 @@
         "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-tensor_parallel]",
         "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups"
       ],
-      "log": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/prof-current.log",
-      "sha256": "43f6c2b69189dd5f8e3391d3029e2287f2d8be8d3718e720c0c97d909406a3fb"
+      "log": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/prof-accept.log",
+      "sha256": "151732b5c5db4b8065a9cb0671514b5a3aba0a7e4cc7d182156d1670503abaa7"
     },
     "engine": {
-      "raw": "9 failed, 187 passed, 9 warnings, 3 errors in 10.57s",
+      "raw": "9 failed, 187 passed, 9 warnings, 3 errors in 11.26s",
       "unchanged_ids": [
         "ERROR megatron-sim-engine/tests/unit/test_build_ddp_slowdown_assets.py",
         "ERROR megatron-sim-engine/tests/unit/test_collective_sim_profiles.py",
@@ -525,8 +1143,8 @@
         "FAILED megatron-sim-engine/tests/unit/test_cc_backend_collective_sim.py::test_collective_sim_backend_fail_fast_on_nonzero_zero_duration",
         "FAILED megatron-sim-engine/tests/unit/test_cc_backend_registry.py::test_default_config_uses_collective_sim_backend"
       ],
-      "log": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/engine-current.log",
-      "sha256": "cf26b934c6006c97f391422da4b91a629d9a6726a633635920991ef45444c4f2"
+      "log": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/engine-current.log",
+      "sha256": "6f945e4d81d2923cb96c8b806b0a21d6164b430ea0c70988ae3f880390056b18"
     },
     "native": {
       "step_ms": 411.97,
@@ -594,42 +1212,67 @@
     }
   },
   "suite_baseline": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/cp2_simulator_review2_closure_20261125.json",
-  "focus_result": "40 passed, 1 warning in 23.28s",
+  "focus_result": "40 passed, 1 warning in 22.24s",
   "cli_refusals": {
-    "formal": "ValueError: Formal CP analysis requires a separately frozen diagnostic budget and digest; placeholders refused",
-    "formal_exit": 1,
-    "no_report": true,
-    "off/on": "target_dense_fake_work.py: error: Budget diagnostic requires the separate qualified CP nvtx replay",
-    "off/on_exit": 2
+    "formal_without_budget": {
+      "exit": 1,
+      "message": "ValueError: Formal CP analysis requires a separately frozen diagnostic budget and digest; placeholders refused"
+    },
+    "admission": {
+      "exit": 1,
+      "message": "ValueError: dense_te_cp2: generic admission does not bind CP sidecars or prices; use simulate_sample with context_reports and explicit structural costs, or --kind formal with a frozen attention budget"
+    },
+    "off_diagnostic": {
+      "exit": 2,
+      "message": "target_dense_fake_work.py: error: Budget diagnostic requires the separate qualified CP nvtx replay"
+    },
+    "on_diagnostic": {
+      "exit": 2,
+      "message": "target_dense_fake_work.py: error: Budget diagnostic requires the separate qualified CP nvtx replay"
+    }
   },
   "scratch_verifier": {
-    "path": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/compare_current.py",
-    "sha256": "df0258a4f5a28ff6f6e84c029db9399a5f41567cd1f35cc2dbe1f860361e94ea",
-    "admission_path": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/admission_checks.py",
-    "admission_sha256": "98e234a7090da72cd80424ce6899fb35751c423044fd6bd9714d3d2cf758d965"
+    "regression_comparison": {
+      "path": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/compare_current.py",
+      "sha256": "fc9f873ad2e116af3f09e7f9e8cb1a166de837b74d1fa6575abc076770ad594f"
+    },
+    "admission": {
+      "path": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/admission_checks.py",
+      "sha256": "98e234a7090da72cd80424ce6899fb35751c423044fd6bd9714d3d2cf758d965"
+    },
+    "before": {
+      "path": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/baseline.py",
+      "sha256": "7199f99d91adc4575681c687f8ec5cbab7eed1da6e6f8cb5e0c36710fae1e9f9"
+    },
+    "receipt": {
+      "path": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/write_evidence.py",
+      "sha256": "23d7f4eb00774e8df5866d654cdc573827537052dc65a5334af2fc20f57a0995"
+    }
   },
   "prepared_not_executed": {
-    "rank_replay_and_export": "# Prepared only. In the pinned one-H800 worker image, give D a fresh shared directory.\nset -euo pipefail\nW=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets\nH=$W/tests/integration/megatron_fidelity\nT=$W/task_memory/task_2026-11-12_megatron_trace_fidelity_migration\nM=/data/ycfeng/tmp/megatron-target-685fb8b\nP=/data/ycfeng/envs/megatron-core020-cu130/bin/python\nC=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112\nD=${D:?set D to a fresh shared artifact directory under $C}\nr=${LOGICAL_RANK:?use 0, 1, 2 or 3 on a single visible H800}\nexport PYTHONPATH=\"$M:$W/megatron-sim-engine:$W\" PYTHONDONTWRITEBYTECODE=1 CUDA_DEVICE_MAX_CONNECTIONS=1 MASTER_ADDR=127.0.0.1 MASTER_PORT=29501\nlib=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia\nexport LD_LIBRARY_PATH=\"/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:$lib/cusparselt/lib:$lib/cu13/lib:$lib/nvshmem/lib:$lib/nccl/lib:$lib/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nmkdir -p \"$D/rank$r\"\ncd \"$M\"\nnsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --output=\"$D/rank$r/diagnostic\" \"$P\" -B \"$H/target_dense_fake_work.py\" --case dense_te_cp2 --rank \"$r\" --target-source \"$M\" --native-directory \"$C/target_dense_te_cp2_native_inputs_20261125cp2inputs\" --qualification-report \"$T/target_dense_te_cp2_operands_20261125cp2operands.json\" --timing-mode nvtx --warmup-steps 5 --attention-budget-diagnostic --output-directory \"$D/rank$r/samples\"\nnsys export --type=sqlite --output=\"$D/rank$r/diagnostic.sqlite\" \"$D/rank$r/diagnostic.nsys-rep\"\n",
-    "freeze": "# After four separate single-GPU rank profiles. CPU only; retain the SHA before any native comparison.\nset -euo pipefail\nW=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets\nP=/data/ycfeng/envs/megatron-core020-cu130/bin/python\nD=${D:?set D to the shared directory containing the four finished profiles}\nexport CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\"$W/megatron-sim-engine:$W\" SIMULATOR_HARDWARE_TYPE=H800_SXM\nprofiles=()\nfor r in 0 1 2 3; do profiles+=(--profile \"$D/rank$r/samples/business.json\" \"$D/rank$r/diagnostic.sqlite\"); done\n\"$P\" -B \"$W/tests/integration/megatron_fidelity/context_budget.py\" --case dense_te_cp2 \"${profiles[@]}\" --output \"$D/budget.json\"\n",
-    "outputs": "Each rank: samples/business.json and rankN.txt (NVTX-only mode), diagnostic.nsys-rep and diagnostic.sqlite. Builder: one JSONL launch ledger per rank plus budget.json, reports SHA-256/transferable on stdout. Use fresh paths; preserve all inputs and SHA. Only a passing real budget is admitted.",
+    "rank_replay_and_export": "# Prepared only. In the pinned one-H800 worker image, give D a fresh shared directory.\nset -euo pipefail\nW=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets\nH=$W/tests/integration/megatron_fidelity\nT=$W/task_memory/task_2026-11-12_megatron_trace_fidelity_migration\nM=/data/ycfeng/tmp/megatron-target-685fb8b\nP=/data/ycfeng/envs/megatron-core020-cu130/bin/python\nC=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112\nD=${D:?set D to a fresh shared artifact directory under $C}\nr=${LOGICAL_RANK:?use 0, 1, 2 or 3 on a single visible H800}\nexport PYTHONPATH=\"$M:$W/megatron-sim-engine:$W\" PYTHONDONTWRITEBYTECODE=1 CUDA_DEVICE_MAX_CONNECTIONS=1 MASTER_ADDR=127.0.0.1 MASTER_PORT=29501\nlib=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia\nexport LD_LIBRARY_PATH=\"/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:$lib/cusparselt/lib:$lib/cu13/lib:$lib/nvshmem/lib:$lib/nccl/lib:$lib/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nmkdir -p \"$D/rank$r\"\ncd \"$M\"\n\"$P\" -B \"$H/target_dense_fake_work.py\" --case dense_te_cp2 --rank \"$r\" --target-source \"$M\" --native-directory \"$C/target_dense_te_cp2_native_inputs_20261125cp2inputs\" --qualification-report \"$T/target_dense_te_cp2_operands_20261125cp2operands.json\" --output-directory \"$D/rank$r/strict\"\nnsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --output=\"$D/rank$r/diagnostic\" \"$P\" -B \"$H/target_dense_fake_work.py\" --case dense_te_cp2 --rank \"$r\" --target-source \"$M\" --native-directory \"$C/target_dense_te_cp2_native_inputs_20261125cp2inputs\" --qualification-report \"$T/target_dense_te_cp2_operands_20261125cp2operands.json\" --timing-mode nvtx --warmup-steps 5 --attention-budget-diagnostic --output-directory \"$D/rank$r/samples\"\nnsys export --type=sqlite --output=\"$D/rank$r/diagnostic.sqlite\" \"$D/rank$r/diagnostic.nsys-rep\"\n",
+    "freeze": "# After four separate single-GPU rank profiles. CPU only; retain the SHA before any native comparison.\nset -euo pipefail\nW=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets\nP=/data/ycfeng/envs/megatron-core020-cu130/bin/python\nD=${D:?set D to the shared directory containing the four finished profiles}\nexport CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\"$W/megatron-sim-engine:$W\" SIMULATOR_HARDWARE_TYPE=H800_SXM\nprofiles=()\nfor r in 0 1 2 3; do profiles+=(--profile \"$D/rank$r/samples/business.json\" \"$D/rank$r/diagnostic.sqlite\" \"$D/rank$r/strict/business.json\"); done\n\"$P\" -B \"$W/tests/integration/megatron_fidelity/context_budget.py\" --case dense_te_cp2 \"${profiles[@]}\" --output \"$D/budget.json\"\n",
+    "outputs": "Per full-window rank: strict/business.json (exact comparison), samples/business.json and rankN.txt, diagnostic.nsys-rep, diagnostic.sqlite. Freeze retains a JSONL launch ledger per rank and the budget digest. Only a separately frozen, passing real budget may be used in a numerical comparison.",
     "one_pilot_rank_replay_export_report": "# Prepared only. In the pinned one-H800 worker image, give D a fresh shared directory.\nset -euo pipefail\nW=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets\nH=$W/tests/integration/megatron_fidelity\nT=$W/task_memory/task_2026-11-12_megatron_trace_fidelity_migration\nM=/data/ycfeng/tmp/megatron-target-685fb8b\nP=/data/ycfeng/envs/megatron-core020-cu130/bin/python\nC=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112\nD=${D:?set D to a fresh shared artifact directory under $C}\nr=0  # one logical rank on one allocated H800\nexport PYTHONPATH=\"$M:$W/megatron-sim-engine:$W\" PYTHONDONTWRITEBYTECODE=1 MASTER_ADDR=127.0.0.1 MASTER_PORT=29501\nlib=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia\nexport LD_LIBRARY_PATH=\"/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:$lib/cusparselt/lib:$lib/cu13/lib:$lib/nvshmem/lib:$lib/nccl/lib:$lib/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\n# Inherit CUDA_DEVICE_MAX_CONNECTIONS from the training launch environment; the report records its actual value.\nmkdir -p \"$D/rank$r\"\ncd \"$M\"\nnsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --output=\"$D/rank$r/diagnostic\" \"$P\" -B \"$H/target_dense_fake_work.py\" --case dense_te_cp2 --rank \"$r\" --target-source \"$M\" --native-directory \"$C/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2\" --qualification-report \"$T/target_dense_te_cp2_operands_20261125cp2operands_pilot2.json\" --timing-mode nvtx --pilot-steps 2 --warmup-steps 1 --attention-budget-diagnostic --output-directory \"$D/rank$r/samples\"\nnsys export --type=sqlite --output=\"$D/rank$r/diagnostic.sqlite\" \"$D/rank$r/diagnostic.nsys-rep\"\ncd \"$W\"\nCUDA_VISIBLE_DEVICES= \"$P\" -B \"$H/context_budget.py\" --case dense_te_cp2 --report-only --profile \"$D/rank$r/samples/business.json\" \"$D/rank$r/diagnostic.sqlite\" --output \"$D/rank$r/overlap-summary.json\"\n",
     "pilot_outputs": "rank0/samples/business.json (pilot_steps=2, observed CUDA_DEVICE_MAX_CONNECTIONS), rank0/samples/rank0.txt, rank0/diagnostic.nsys-rep, rank0/diagnostic.sqlite, rank0/overlap-summary.json. No prices or launch ledger. Requires the released pilot qualification report and its successful owner receipt at the registered paths in this worktree."
   },
   "limits": [
-    "Pilot admission is report-only. Actual GPU profiling, H800 overlap, and a native numerical verdict have not been run. The real pilot and full profiles require their respective released operand qualification and registered files.",
-    "Synthetic launch and clock controls validate ownership, interval arithmetic and readiness checks, not the actual fused kernels or GPU stream concurrency. The forward graph is unchanged.",
-    "Raw historical suites fail; the regression check compares every failure and error identifier against the recorded closure."
+    "CPU fixture evidence only. The formal-sidecar substitution exercises the production budget reader against a temporary test qualification; it is not measured H800 evidence.",
+    "No H800 pilot, full strict replay, profiling, actual overlap, independently released numerical budget or native 5% / 10% comparison was executed. The forward scheduling policy is unchanged.",
+    "The two historical suites fail as before. Acceptance here is exact equality of failure and error identifiers.",
+    "Re-freezing at another absolute checkout path is outside this assignment."
   ],
   "changed_source_paths": [
+    "tests/integration/megatron_fidelity/analyze_nsys_launches.py",
     "tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
     "tests/integration/megatron_fidelity/context_budget.py",
     "tests/integration/megatron_fidelity/context_budget_analysis.py",
     "tests/integration/megatron_fidelity/context_budget_diagnostic.py",
-    "tests/integration/megatron_fidelity/context_budget_protocol.py",
-    "tests/integration/megatron_fidelity/context_operand_runtime.py",
     "tests/integration/megatron_fidelity/probe_context_budget.py",
-    "tests/integration/megatron_fidelity/simulate_trace_step.py",
-    "tests/integration/megatron_fidelity/target_dense_fake_work.py"
+    "tests/integration/megatron_fidelity/probe_context_budget_controls.py",
+    "tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+    "tests/integration/megatron_fidelity/target_dense_fake_work.py",
+    "tests/integration/megatron_fidelity/target_dense_timing_matrix.py"
   ],
   "budget_source_policy": {
     "gating": [
@@ -643,12 +1286,18 @@
       "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
       "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py"
     ],
+    "instrument": [
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron/profiler/cmd.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron/profiler/core020_capture.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_operand_runtime.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_replay.py"
+    ],
     "reported": [
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/context_attention.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/context_trace.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/simu_engine.py",
-      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron/profiler/cmd.py",
-      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron/profiler/core020_capture.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_plan_20261119formal2.json",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
@@ -657,17 +1306,13 @@
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_analysis.py",
-      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_diagnostic.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_budget_protocol.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_exchanges.py",
-      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_operand_runtime.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/context_operands.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/dense_reduction_replay.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/run_target_overlap_operands.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/simulate_trace_step.py",
-      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_fake_work.py",
-      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_replay.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_reduction_capture.py",
       "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/tests/integration/megatron_fidelity/target_timing_cases.py",
@@ -678,11 +1323,11 @@
       "manifest",
       "qualification_sha256"
     ],
-    "artifacts": "Each rank business, SQLite and JSONL launch ledger must still match its digest. Per-rank diagnostic hashes, freeze hashes and the full held-out comparisons are retained in the budget."
+    "rules": "Gating files are immutable. Instrument files must agree across the four diagnostic captures; their later drift is reported. Other harness and simulator movement is reported. The four strict replay reports must match their respective diagnostic case, rank, manifest, qualification and complete window; binding rechecks the reports. Input bytes for every business, SQLite and launch ledger are bound by digest."
   },
   "pilot_summary_fixture": {
-    "file": "/data/ycfeng/tmp/codex-implement/9abf3080-c74e-41cc-bfc7-457813ba984f/pilot-report.json",
-    "sha256": "7991a296e518c7da94e9712dde7df9e51b4f86c970f2561bf6bf4e5993b61162",
+    "file": "/data/ycfeng/tmp/codex-implement/c26c02b5-07c2-4288-968b-e3d28bbdd36b/accept-pilot-report.json",
+    "sha256": "d82dc0866f3bcc6ee6d0191cb027a0a10938469cc66b8cac2375f8164db33c34",
     "step": 1,
     "exclusions": {
       "replay_io": {
@@ -703,11 +1348,29 @@
     "forward_overlap": {
       "stage=0/position=0": {
         "count": 64,
+        "zero": 32,
         "min": 0.0,
         "median": 0.5,
-        "max": 1.0
+        "max": 1.0,
+        "missing": 0,
+        "opportunity": 64,
+        "kernels": {
+          "count": 64,
+          "zero": 32,
+          "min": 0.0,
+          "median": 0.5,
+          "max": 1.0
+        },
+        "memory": {
+          "count": 0,
+          "zero": 0,
+          "min": null,
+          "median": null,
+          "max": null
+        }
       }
-    }
+    },
+    "orphans_before_window": []
   },
   "ordinary_mode_isolation": {
     "ordinary_modes": [
@@ -719,5 +1382,29 @@
     "only_changed_operand_runtime_symbol": [
       "ContextOperands:replay"
     ]
+  },
+  "before_fix": {
+    "revision": "19a3f8f (68c6864 adds the review and assignment; no source changes)",
+    "observations": [
+      "masked False 0.0 [0.0, 0.0] [0.0, 0.0] parent 17.2",
+      "held before 160",
+      "held after 0 bound cells 68",
+      "attribution 1 admitted None None {'role': 'outside_parent', 'rank': 0, 'step': 5, 'op': None, 'cmd_uid': None, 'provenance': 'launch-thread step'}",
+      "attribution 146 admitted None None {'role': 'outside_parent', 'rank': 0, 'step': 5, 'op': None, 'cmd_uid': None, 'provenance': 'launch-thread step'}",
+      "attribution 1 admitted optimizer_step compute {'rank': 0, 'step': 5, 'phase': 'forward', 'mb': 0, 'cmd_uid': 'r0-5-forward-0', 'invocation': 0, 'block': None, 'role': 'before'}",
+      "attribution 999999 refused GPU activity without launch provenance: correlations [999999]",
+      "attribution 999998 refused CP budget: missing compute provenance for correlation 999998",
+      "formal validator: diagnostic-flagged nvtx admitted",
+      "landmarks {'invocation': 0, 'block': 0, 'copy_ready_ms': 0.588, 'local_ready_ms': 0.392, 'exposed_ms': 0.19599999999999995, 'copy_active_ms': 0.196} overlap {'invocation': 0, 'lane0_active_ms': 0.49, 'lane1_active_ms': 0.588, 'overlap_ms': 0.49, 'fraction_of_shorter': 1.0}",
+      "strict evidence provided? False",
+      "different instrument + no strict reports: True {'0': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', '1': '80107d681420716f83689f76c527f81428bf483e3c71992d7e12524d719951e7', '2': '80107d681420716f83689f76c527f81428bf483e3c71992d7e12524d719951e7', '3': '80107d681420716f83689f76c527f81428bf483e3c71992d7e12524d719951e7'}",
+      "admission CP replay requires every rank sidecar and explicit attention compute costs",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-budgets/megatron-sim-engine/src/core/static_graphs/sim_parallel_state.py:29: SyntaxWarning: invalid escape sequence '\\i'",
+      "  tp_rank \\in [0, tp_size)",
+      "numerical sidecar after formal budget gate 648.49",
+      "attribution 6 refused CP budget: r0-5-forward-0/inv0: missing GPU activity for partial.1"
+    ],
+    "stripped_pilot_coverage": "Incomplete fake samples",
+    "notes": "The original +5 ms mutation and header-padded pilot already failed. New measurements add the missing landmark and rejection evidence; no extra per-segment acceptance limit was introduced."
   }
 }

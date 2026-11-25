@@ -159,6 +159,13 @@ def fixture(directory, rank, case):
     business.write_text(json.dumps(dict(case=case.name, rank=rank, timing_mode='nvtx', recorded_steps=case.steps, warmup_steps=window.start, pilot_steps=case.pilot_steps,
         execution_completed=True, passed=True, synthetic_fixture=True, budget_diagnostic=dict(protocol=PROTOCOL, run=run,
         manifest='1'*64, qualification_sha256='2'*64, CUDA_DEVICE_MAX_CONNECTIONS='1', sources=source_snapshot(case)[1]))))
+    if case.pilot_steps is None:
+        from target_dense_fake_work import comparison_fields
+        initial, per_step = comparison_fields(case)
+        business.with_suffix('.strict.json').write_text(json.dumps(dict(case=case.name, rank=rank, recorded_state_steps=case.steps,
+            qualification_sha256='2'*64, context_manifest_sha256='1'*64, passed=True, execution_completed=True,
+            synthetic_fixture=True, comparison=dict(exact=True, initial_fields_equal=dict.fromkeys(initial, True),
+                steps=[dict(ordinal=i, exact=True, fields_equal=dict.fromkeys(per_step, True)) for i in range(case.steps)]))))
     return (business, db), p.expected
 
 
@@ -240,7 +247,7 @@ def simulated_window(case, directory, structural, binding, prices):
             qualification_sha256=binding['qualification_sha256'], pipeline_receives=expected_counts(rank, 'on', case)['pipeline_receives'],
             reductions=[dict(ordinal=i, collectives=[dict(local_input_exact=True, output_exact=True)]) for i in range(case.steps)])
         reports[rank] = sub/'business.json'; reports[rank].write_text(json.dumps(report))
-        _, grouped = capture_samples(Inputs(sub), 'business.json', txt.name, rank, 'on', case)
+        _, grouped = capture_samples(Inputs(sub), 'business.json', txt.name, rank, 'on', case, allow_fixture=True)
         ranks[rank] = grouped[window[-1]]
     run = simulate_sample('event_on', 0, window[-1], ranks, None, directory/'simulation', python=sys.executable,
                           case=case, context_reports=reports, attention_budget=binding)
@@ -259,8 +266,8 @@ def simulated_window(case, directory, structural, binding, prices):
 
 def drift_controls(case, directory, load, prices):
     gated, hashes = source_snapshot(case)
-    reported = {k for k in hashes if Path(k).name in {'simu_engine.py', 'context_budget_analysis.py', 'analyze_target_dense_q6.py'}}
-    assert len(reported) == 3
+    reported = {k for k in hashes if Path(k).name in {'simu_engine.py', 'context_budget_analysis.py', 'analyze_target_dense_q6.py', 'context_budget_diagnostic.py'}}
+    assert len(reported) == 4
     changed, rejected = {}, {}
     for i, key in enumerate(sorted(gated | reported)):
         copy = directory/f'source-{i}-{Path(key).name}'
@@ -283,6 +290,8 @@ def misplacement_controls(parent):
     next(r for r in p['roles'] if r['role'] == 'before')['active_ms'] += prefix
     for w in p['waits']:
         w['copy_ready_ms'] += prefix; w['local_ready_ms'] += prefix
+        for key in ('positions', 'compute_positions'):
+            w[key] = {name: v+prefix for name, v in w[key].items()}
     original = {r['role']: r['active_ms'] for r in p['roles']}
     base = compare_held(p, original); assert base['passed']
     controls = {}
@@ -353,6 +362,8 @@ def pilot_controls(case, directory, budget, profiles):
     failures['bound'] = refused(lambda: bound_budget(case, path, digest(path)), 'pilot diagnostics are report-only')
     from context_budget import report_profile
     full = report_profile(case, *profiles[0])
+    assert full['orphans_before_window'] == budget['inputs'][0]['orphans_before_window'] == [dict(
+        activity='kernel', correlation=900000, pid=0, start_ns=4, end_ns=5)]
     assert full['samples'] == [s for s in budget['samples'] if s['rank'] == 0]
     assert all(
         budget['forward_overlap'][k] == v for k, v in full['forward_overlap'].items())
@@ -365,12 +376,15 @@ def gate(directory, structural):
     case = get_case('dense_te_cp2'); directory.mkdir()
     fixtures = [fixture(directory, rank, case) for rank in range(case.world)]
     profiles = [row[0] for row in fixtures]; path = directory/'budget.json'
+    with sqlite3.connect(profiles[0][1]) as conn:
+        conn.execute('INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES(4,5,17,0,900000)')
     # Rank 1 ran before a reported simulator edit. Its immutable inputs still match rank 0's.
     earlier = json.loads(profiles[1][0].read_bytes()); hashes = earlier['budget_diagnostic']['sources']
     sim = next(key for key in hashes if key.endswith('/simu_engine.py'))
     previous = directory/'earlier-simu_engine.py'; previous.write_bytes(Path(sim).read_bytes() + b' ')
     hashes[sim] = digest(previous); profiles[1][0].write_text(json.dumps(earlier))
-    b = freeze(case, profiles, path); checksum = digest(path)
+    qualified = [(*pair, pair[0].with_suffix('.strict.json')) for pair in profiles]
+    b = freeze(case, qualified, path); checksum = digest(path)
     bound = bound_budget(case, path, checksum); prices = bound.prices
     assert bound.source_drift['diagnostic_to_freeze']['1'] == dict(refrozen=[sim], unobserved=[])
     assert bound.source_drift['between_ranks'] == {sim: {str(x['rank']): x['sources'][sim] for x in b['inputs']}}
@@ -397,7 +411,7 @@ def gate(directory, structural):
             assert abs(before['active_ms']-3*value)<1e-12 and abs(before['gpu_activity_ms']-5*value)<1e-12
             assert before['occurrences'] == len(training)*case.microbatches
     assert all(c['passed'] for c in b['comparisons'])
-    assert len(b['readiness']) == case.world * 3  # one forward and two backward exchanges
+    assert len(b['readiness']) == case.world * 7  # post/local for every exchange and one forward join
     for cell in b['readiness'].values():
         for stats in cell.values():
             assert 0 <= stats['p95_abs_fraction'] <= stats['max_abs_fraction']
@@ -462,7 +476,15 @@ def gate(directory, structural):
         formal = analyze_formal(Inputs(directory), stub, {}, {}, directory, repetitions=(), attention_budget=binding)
         assert formal['harness_source_drift'] == {'context_native': {}, 'attention_budget': bound.source_drift}
         assert len(formal['limitations']) == 2 and {m.split()[0] for m in formal['limitations']} == {'event_on_nvtx','active_on_nvtx'}
-    return dict(heldout_misplacement=misplacements, drift=drift, pilot=pilot, limitations=formal['limitations'], placement=placement(), simulation=simulated_window(case, directory, structural, binding, prices),
+    from probe_context_budget_controls import (formal_controls, freeze_controls, inventory_controls,
+                                                landmark_controls, lane_controls, launch_controls)
+    simulation = simulated_window(case, directory, structural, binding, prices)
+    controls = dict(launch=launch_controls(case, profiles[0], refused),
+                    inventory=inventory_controls(case, directory, b, refused), landmarks=landmark_controls(case),
+                    freeze=freeze_controls(case, directory, qualified, b, refused),
+                    lanes=lane_controls(case, directory, profiles[0], refused),
+                    formal=formal_controls(case, directory, b, refused))
+    return dict(review_controls=controls, heldout_misplacement=misplacements, drift=drift, pilot=pilot, limitations=formal['limitations'], placement=placement(), simulation=simulation,
                 checksum=checksum, roles=len(prices), assigned=sum(counts.values()), inventory=counts,
                 heldout_parents=len(b['comparisons']), heldout_waits=sum(len(c['waits']) for c in b['comparisons']),
                 max_graph_wait_error_ms=max(abs(w['graph_pooling_error_ms']) for c in b['comparisons'] for w in c['waits']),

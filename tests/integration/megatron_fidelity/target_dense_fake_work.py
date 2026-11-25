@@ -10,10 +10,8 @@ import sys
 from unittest.mock import patch
 
 
-def compare_work(reference, candidate, case="dense"):
-    """Compare all recorded arithmetic and state boundaries without copying results."""
-    from compare_dense_work_audits import identity
-
+def comparison_fields(case):
+    """Arithmetic and state comparisons required for this case in an exact replay receipt."""
     initial_fields = ("parameter_shapes", "optimizer_initial_state", "scheduler_initial_state",
                       "gradient_scaling_factors", "shared_weights", "initial_rng_state")
     step_fields = ("iteration", "forward_count", "backward_count", "finalization_count",
@@ -21,12 +19,19 @@ def compare_work(reference, candidate, case="dense"):
                    "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
                    "model_weights_after_optimizer", "scheduler_before_step", "collective_count",
                    "rng_after_step")
-    from target_timing_cases import get_case
-    case = get_case(case)
     if case.context_operands:
         step_fields += ("returned_loss",)
     if not case.overlap_grad_reduce:
         step_fields = step_fields[:8] + ("pre_dp_grads",) + step_fields[8:]
+    return initial_fields, step_fields
+
+
+def compare_work(reference, candidate, case="dense"):
+    """Compare all recorded arithmetic and state boundaries without copying results."""
+    from compare_dense_work_audits import identity
+    from target_timing_cases import get_case
+    case = get_case(case)
+    initial_fields, step_fields = comparison_fields(case)
     initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
     steps = []
     for ordinal, (expected, actual) in enumerate(zip(reference["steps"], candidate["steps"], strict=True)):
@@ -283,6 +288,9 @@ def main():
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
             candidate = json.loads(candidate_path.read_text())
             verdict = compare_work(reference, candidate, case)
+            if case.context_operands:
+                from context_operands import seal
+                report['context_manifest_sha256'] = seal(cp.manifest)
             report.update(comparison=verdict, pipeline_receives=len(received),
                           recorded_state_steps=len(audit.report["steps"]))
             if not verdict["exact"]:
