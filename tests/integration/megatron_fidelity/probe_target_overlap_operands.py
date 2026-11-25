@@ -50,8 +50,8 @@ def main():
         raise AssertionError("Accepted wrong native bucket participants")
 
     case = get_case("expert_replicas_overlap")
-    instance = NativeQwenWorkAudit(None, options.output_directory, overlap_case=case)
-    assert instance.overlap_case is case and instance.allow_overlap
+    instance = NativeQwenWorkAudit(None, options.output_directory, case=case)
+    assert instance.case is case and instance.allow_overlap
     resolved = SimpleNamespace(num_experts=32, moe_router_topk=4, bf16=True,
         world_size=8, tensor_model_parallel_size=1, pipeline_model_parallel_size=2,
         expert_model_parallel_size=2, context_parallel_size=1, global_batch_size=32,

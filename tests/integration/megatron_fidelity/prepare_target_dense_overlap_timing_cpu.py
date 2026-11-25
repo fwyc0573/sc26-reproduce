@@ -85,7 +85,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
         commands.append([timing.PYTHON, "-B", str(integration / "probe_target_gradient_buckets.py"),
             "--target-source", str(target), "--output", str(bucket_report)])
         names.append("gradient_bucket_fixture")
-    else:
+    if case.dense_te:
         commands.append([timing.PYTHON, "-B", str(integration / "probe_target_model_constructors.py"),
             "--target-source", str(target), "--ready-report", str(cpu_report), "--world-size", str(case.world),
             "--temporary-directory", str(short_tmp), "--output", str(constructor_report)])
@@ -128,7 +128,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
         probe_reports["bucket_fixture"] = {"passed": True, "report": str(bucket_report),
             "report_sha256": timing.sha256(bucket_report), "cases": len(bucket["cases"]),
             "replay": bucket["bucket_replay_fixture"]}
-    else:
+    if case.dense_te:
         constructors = json.loads(constructor_report.read_text())
         timing.require(constructors["passed"] and constructors["execution_completed"]
                        and constructors["case"] == case.name and constructors["arguments"] == native_cpu["arguments"]

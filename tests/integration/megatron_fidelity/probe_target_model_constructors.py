@@ -30,22 +30,34 @@ def resolved_control(args, config):
 
 
 def expected_control(case):
+    from target_timing_cases import training_arguments
+    argv = training_arguments(case, None)
+
+    def number(option):
+        return int(argv[argv.index(option) + 1])
+
     return {"world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
-            "cp": case.cp, "dp": 1, "transformer_impl": "transformer_engine", "sequence_parallel": False,
-            "bf16": True, "fp16": False, "params_dtype": "torch.bfloat16", "num_experts": None,
-            "use_distributed_optimizer": False, "overlap_grad_reduce": False, "ddp_bucket_size": None,
-            "seq_length": 256, "micro_batch_size": 1, "global_batch_size": case.global_batch, "train_iters": 15}
+            "cp": case.cp, "dp": case.world // (case.tp * case.pp * case.cp),
+            "transformer_impl": case.transformer_impl, "sequence_parallel": "--sequence-parallel" in argv,
+            "bf16": "--bf16" in argv, "fp16": "--fp16" in argv,
+            "params_dtype": ("torch.bfloat16" if "--bf16" in argv else "torch.float16" if "--fp16" in argv else "torch.float32"),
+            "num_experts": number("--num-experts") if "--num-experts" in argv else None,
+            "use_distributed_optimizer": "--use-distributed-optimizer" in argv,
+            "overlap_grad_reduce": case.overlap_grad_reduce, "ddp_bucket_size": case.bucket_size,
+            "seq_length": number("--seq-length"), "micro_batch_size": number("--micro-batch-size"),
+            "global_batch_size": case.global_batch, "train_iters": number("--train-iters")}
 
 
 def te_stage_matches(stage, case, rank, arguments):
     layers = int(arguments[arguments.index("--num-layers") + 1])
-    return (stage.get("pp_rank") == rank and stage.get("layers") == layers // case.pp
-            and stage.get("pre_process") is (rank == 0) and stage.get("post_process") is (rank == case.pp - 1)
+    pp_rank = rank // (case.world // case.pp)
+    return (stage.get("pp_rank") == pp_rank and stage.get("layers") == layers // case.pp
+            and stage.get("pre_process") is (pp_rank == 0) and stage.get("post_process") is (pp_rank == case.pp - 1)
             and stage.get("mask") == "causal" and stage.get("core_attention") ==
             "megatron.core.extensions.transformer_engine.TEDotProductAttention")
 
 
-def inspect_te_stage(model, pp_rank, config):
+def inspect_te_stage(model, pp_rank, config, case):
     from megatron.core.extensions.transformer_engine import TEDotProductAttention
     from transformer_engine.pytorch import DotProductAttention
 
@@ -53,7 +65,7 @@ def inspect_te_stage(model, pp_rank, config):
     if not (len(attention) == config.num_layers // config.pipeline_model_parallel_size
             and all(isinstance(core, TEDotProductAttention) and isinstance(core, DotProductAttention)
                     and core.attn_mask_type == "causal" and not core.config.sequence_parallel
-                    and core.config.context_parallel_size == 1 for core in attention)
+                    and core.config.context_parallel_size == case.cp for core in attention)
             and model.pre_process == (pp_rank == 0)
             and model.post_process == (pp_rank == config.pipeline_model_parallel_size - 1)):
         raise ValueError("Constructed GPT stage differs from the registered dense causal TE control")
@@ -109,12 +121,12 @@ def probe_te_control(options, ready, case):
             try:
                 for rank in range(case.world):
                     with adapter.logical_model_parallel(rank, case.world, case.tp, case.pp, case.ep,
-                            get_embedding_ranks=entry.get_embedding_ranks) as groups:
+                            get_embedding_ranks=entry.get_embedding_ranks, context_parallel_size=case.cp) as groups:
                         # TE's base constructor checks availability even for CPU/meta parameters.
                         # No TE class, module constructor, allocation kernel or attention op is replaced.
                         with FakeTensorMode(), torch.device("meta"), patch.object(torch.cuda, "is_available", return_value=True):
                             model = GPTModelBuilder(model_cfg).build_model(groups)
-                            stage = inspect_te_stage(model, groups.pp.rank(), config)
+                            stage = inspect_te_stage(model, groups.pp.rank(), config, case)
                             if any(p.untyped_storage().device.type != "meta" for p in model.parameters()):
                                 raise ValueError("The CPU constructor probe allocated parameter storage")
                             stages.append(dict(stage, rank=rank, parameters=sum(p.numel() for p in model.parameters())))
@@ -144,8 +156,8 @@ def main():
     invocation = list(sys.argv)
     target = options.target_source.resolve()
     ready = json.loads(options.ready_report.read_text())
-    if ready.get("case") == "dense_te_cp1":
-        from target_timing_cases import get_case
+    from target_timing_cases import get_case
+    if ready.get("case") and get_case(ready["case"]).dense_te:
         return probe_te_control(options, ready, get_case(ready["case"]))
     resource.setrlimit(resource.RLIMIT_AS, (30 * 1024**3, 30 * 1024**3))
     sys.path.insert(0, str(target))

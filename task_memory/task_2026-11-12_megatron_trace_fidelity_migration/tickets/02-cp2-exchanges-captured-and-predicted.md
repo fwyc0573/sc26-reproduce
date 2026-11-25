@@ -46,7 +46,7 @@ four-H800 capture of this case, which belongs to this ticket.
 **Blocked by:** 01's registration and CPU qualification only. 01's native measurement does not gate
 this ticket.
 
-**Status:** ready-for-agent
+**Status:** in-progress (capture half accepted on CPU evidence 2026-11-25; native four-H800 capture and simulator half pending)
 
 - [ ] Both the batched and the direct form of the ring helper are observed, verified by exercising
       each form rather than by reading the code. Forward and backward exchange counts, bytes, and

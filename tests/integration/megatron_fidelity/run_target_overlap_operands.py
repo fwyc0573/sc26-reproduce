@@ -13,7 +13,7 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import get_case, training_arguments
 
 
-def capture_command(case, target, directory):
+def capture_command(case, target, directory, *, exchanges=False):
     """Reuse Dense's torchrun/native audit and Qwen's existing parallel wrapper."""
     case = get_case(case)
     entry = Path(__file__).with_name("capture_target_native.py")
@@ -23,11 +23,14 @@ def capture_command(case, target, directory):
         extra = ["--parallel-input-directory", str(Path(directory) / "parallel")]
         if case.deterministic_backward:
             extra.append("--deterministic-backward")
+    argv = training_arguments(case, None)
+    steps = int(argv[argv.index("--train-iters") + 1])
+    observation = (["--warmup-steps", str(steps - 1), "--timing-mode", "on"] if exchanges else
+                   ["--warmup-steps", "5", "--timing-mode", "off", "--audit-work"])
     return [timing.PYTHON, "-B", "-m", "torch.distributed.run", "--standalone",
         "--nproc-per-node", str(case.world), str(entry), *extra,
         "--target-source", str(target), "--output-directory", str(Path(directory) / "samples"),
-        "--warmup-steps", "5", "--timing-mode", "off", "--audit-work", "--case", case.name,
-        *training_arguments(case, None)]
+        *observation, "--case", case.name, *argv]
 
 
 def inspect_rank(case, directory, rank):
@@ -46,7 +49,7 @@ def inspect_rank(case, directory, rank):
         timing.require(audit["bucket_layout_source"] == "native_grad_data_tensor_identity" and layout
                        and all(rank in row["group_ranks"] for row in layout),
                        "Native bucket layout is empty or has incorrect participants")
-    else:
+    if case.dense_te:
         from probe_target_model_constructors import expected_control, te_stage_matches
         timing.require(not layout and audit["resolved_configuration"] == expected_control(case)
             and te_stage_matches(audit["model_stage"], case, rank, training_arguments(case, None)),
@@ -68,7 +71,7 @@ def inspect_rank(case, directory, rank):
             timing.require(step["optimizer"]["unscale_calls_total"] == ordinal + 1
                 and step["optimizer"]["scaler_updates"] == [False] * (ordinal + 1),
                 "Native Dense loss scaling differs from the original operand capture")
-        elif case.family == "dense":
+        elif case.dense_te:
             timing.require(step["optimizer"]["unscale_calls_total"] == 0 and step["optimizer"]["scaler_updates"] == []
                            and step["optimizer"]["loss_scale"] == 1.0, "BF16 control unexpectedly used loss scaling")
         for field in ("pre_dp_grads", "post_dp_grads", "grads_before_optimizer", "optimizer_state",
@@ -121,7 +124,8 @@ def main():
     node = os.environ.get("KUBEBRAIN_NODE_NAME")
     timing.require(node and node not in receipt["excluded_nodes"], "Native worker node missing/excluded")
     cloud.mkdir(parents=True, exist_ok=False)
-    command = capture_command(case, plan["target_source"], cloud)
+    exchanges = plan.get("capture_exchanges", False)
+    command = capture_command(case, plan["target_source"], cloud, exchanges=exchanges)
     timing.require(command == plan["commands"][0]["command"], "Native operand command changed")
     report = {"case": case.name, "execution_completed": False, "qualified_native_operands": False,
         "configuration_report": plan["cpu_qualification"], "configuration_report_sha256": plan["qualification_sha256"],
@@ -140,13 +144,17 @@ def main():
             result = subprocess.run(command, cwd=plan["target_source"], stdout=log, stderr=subprocess.STDOUT)
         report["commands"][0]["returncode"] = result.returncode
         timing.require(result.returncode == 0, "Native operand capture failed; inspect native.log")
-        ranks = [inspect_rank(case, cloud, rank) for rank in range(case.world)]
+        if exchanges:
+            from context_exchanges import inspect_capture
+            ranks, report["exchanges"] = inspect_capture(case, cloud)
+        else:
+            ranks = [inspect_rank(case, cloud, rank) for rank in range(case.world)]
         if case.family == "qwen":
             # Existing Qwen checks also qualify MoE snapshots, TP/EP operands and determinism.
             inspect_qwen_case(plan["commands"][0], case.deterministic_backward)
         report["commands"][0]["ranks"] = ranks
-        report.update(ranks=ranks, execution_completed=True, qualified_native_operands=True,
-                      total_rank_steps=case.world * 15)
+        report.update(ranks=ranks, execution_completed=True, qualified_native_operands=not exchanges,
+                      total_rank_steps=case.world * plan["commands"][0]["steps"])
     except Exception as error:
         report.update(error_type=type(error).__name__, error=str(error))
         raise
@@ -156,7 +164,7 @@ def main():
             report.update(execution_completed=False, qualified_native_operands=False)
         save()
     timing.require(report["execution_completed"], "Native operand sources changed")
-    print("TARGET_OVERLAP_NATIVE_OPERANDS_PASS", case.name, report["total_rank_steps"], flush=True)
+    print("TARGET_CP_EXCHANGES_PASS" if exchanges else "TARGET_OVERLAP_NATIVE_OPERANDS_PASS", case.name, report["total_rank_steps"], flush=True)
     return 0
 
 

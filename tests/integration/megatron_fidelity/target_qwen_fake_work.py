@@ -62,7 +62,7 @@ def replay_audit(entry, directory, reference, native, qualification, case, busin
 
     class WorkAudit(NativeQwenWorkAudit):
         def __init__(self, entry, directory):
-            super().__init__(entry, directory, overlap_case=case if case.overlap_grad_reduce else None)
+            super().__init__(entry, directory, case=case if case.overlap_grad_reduce else None)
             self.moe_checks = []
 
         def initialize(self, optimizer, scheduler):

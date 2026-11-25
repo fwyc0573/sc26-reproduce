@@ -85,7 +85,7 @@ class NativeWorkAudit:
     must run separately from the coarse timing controls.
     """
 
-    def __init__(self, entry, directory, overlap_case=None):
+    def __init__(self, entry, directory, case=None):
         self.entry = entry
         self.directory = Path(directory)
         self.report = {"scope": "Native Dense work/state and original operands; not timing acceptance.",
@@ -94,8 +94,8 @@ class NativeWorkAudit:
         self.reductions = None
         self.unscale_calls = 0
         self.scaler_updates = []
-        self.overlap_case = overlap_case
-        self.allow_overlap = bool(overlap_case and overlap_case.overlap_grad_reduce)
+        self.case = case
+        self.allow_overlap = bool(case and case.overlap_grad_reduce)
 
     def parameters(self):
         return [(f"{index}.{name}", param) for index, chunk in enumerate(unwrap_model(self.model))
@@ -154,8 +154,8 @@ class NativeWorkAudit:
             raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 and no distributed optimizer")
         if resolved.overlap_grad_reduce and (resolved.ddp_bucket_size is None or resolved.ddp_bucket_size <= 0):
             raise ValueError("Overlap operand capture requires an explicit positive DDP bucket size")
-        if self.overlap_case is not None:
-            case = self.overlap_case
+        if self.case is not None:
+            case = self.case
             actual = (resolved.world_size, resolved.tensor_model_parallel_size,
                 resolved.pipeline_model_parallel_size, resolved.expert_model_parallel_size,
                 resolved.context_parallel_size, resolved.global_batch_size,
@@ -243,14 +243,14 @@ class NativeWorkAudit:
             scheduler = bound.arguments["opt_param_scheduler"]
             config = bound.arguments["config"]
             if not self.report["steps"]:
-                if self.overlap_case is not None and not self.allow_overlap:
+                if self.case is not None and self.case.dense_te:
                     from probe_target_model_constructors import expected_control, inspect_te_stage, resolved_control
                     chunk, = unwrap_model(self.model)
                     observed = resolved_control(resolved, chunk.config)
-                    if observed != expected_control(self.overlap_case):
+                    if observed != expected_control(self.case):
                         raise ValueError(f"Native Dense TE configuration differs from the control: {observed}")
                     self.report.update(resolved_configuration=observed,
-                        model_stage=inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config))
+                        model_stage=inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config, self.case))
                 self.initialize(optimizer, scheduler)
             self.ordinal = len(self.report["steps"])
             self.current = {"iteration": bound.arguments["iteration"], "forward_count": 0,

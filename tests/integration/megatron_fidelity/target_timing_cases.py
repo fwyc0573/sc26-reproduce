@@ -41,6 +41,12 @@ class TimingCase:
     # inherit published evidence. Existing positional calls keep these last.
     timing_stem: str | None = None
 
+    transformer_impl: str = "local"
+
+    @property
+    def dense_te(self):
+        return self.family == "dense" and self.transformer_impl == "transformer_engine"
+
     def bucket_layout(self, rank, native_business=None):
         """Read only hash-bound native reports; capture itself never calls this."""
         import json
@@ -115,11 +121,11 @@ CASES = {
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261118d",
         "20261120qwenformal3", DENSE_PHASES,
-        {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True),
+        {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine"),
     "tensor_parallel": TimingCase("tensor_parallel", "qwen", 8, 2, 2, 2, 8, 16,
         "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261118v",
         "20261120qwenformal3", DENSE_PHASES,
-        {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True),
+        {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine"),
 }
 
 # Each overlap case owns fresh initialization, reductions, TP/EP and PP operands.
@@ -133,16 +139,21 @@ CASES.update({
         "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputsb",
         "target_qwen_expert_replicas_overlap_operand", "20261121b3inputsb", "20261121b3formal",
         DENSE_PHASES, {"native": None, "fake": None}, True, True, 40_000_000,
-        _OVERLAP / "expert_replicas_overlap.json"),
+        _OVERLAP / "expert_replicas_overlap.json", transformer_impl="transformer_engine"),
 })
 
-# Matched CP1 control for the later dense context-parallel cases. No calibrated residual policy.
-CASES["dense_te_cp1"] = TimingCase(
-    "dense_te_cp1", "dense", 2, 1, 2, 1, 4, 4,
-    "target_dense_te_cp1_native_inputs", "20261125cp1inputs", "target_dense_te_cp1_operand",
-    "20261125cp1operands", "20261125cp1formal", DENSE_PHASES, {"native": None, "fake": None},
-    configuration=Path(__file__).with_name("frozen_cases") / "dense_te_cp1.json",
-    cp=1, timing_stem="target_dense_te_cp1")
+def dense_te_case(name, world, cp, marker):
+    stem = f"target_{name}"
+    return TimingCase(name, "dense", world, 1, 2, 1, 4, 4,
+        f"{stem}_native_inputs", marker + "inputs", f"{stem}_operand", marker + "operands",
+        marker + "formal", DENSE_PHASES, {"native": None, "fake": None},
+        configuration=Path(__file__).with_name("frozen_cases") / f"{name}.json",
+        cp=cp, timing_stem=stem, transformer_impl="transformer_engine")
+
+
+for case in (dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
+             dense_te_case("dense_te_cp2", 4, 2, "20261125cp2")):
+    CASES[case.name] = case
 
 
 def get_case(name="dense"):
@@ -169,6 +180,8 @@ def training_arguments(case, business):
                 or configuration["world_size"] != case.world):
             raise ValueError("Frozen configuration differs from registry")
         arguments = configuration["arguments"]
+        if arguments[arguments.index("--transformer-impl") + 1] != case.transformer_impl:
+            raise ValueError("Frozen transformer implementation differs from registry")
         if case.overlap_grad_reduce and (arguments.count("--overlap-grad-reduce") != 1
                 or arguments[arguments.index("--ddp-bucket-size") + 1] != str(case.bucket_size)):
             raise ValueError("Frozen overlap arguments omit overlap or explicit bucket size")

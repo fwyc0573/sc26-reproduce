@@ -27,7 +27,8 @@ class LogicalProcessGroup(distributed.ProcessGroup):
 @contextmanager
 def logical_model_parallel(rank, world_size, tensor_model_parallel_size,
                            pipeline_model_parallel_size, expert_model_parallel_size,
-                           get_embedding_ranks=None, get_position_embedding_ranks=None):
+                           get_embedding_ranks=None, get_position_embedding_ranks=None, *,
+                           context_parallel_size=1):
     """Expose native logical groups over one initialized physical process.
 
     Native bootstrap owns membership, aliases, and embedding-stage selection.
@@ -101,7 +102,7 @@ def logical_model_parallel(rank, world_size, tensor_model_parallel_size,
                     pipeline_model_parallel_size=pipeline_model_parallel_size,
                     expert_model_parallel_size=expert_model_parallel_size,
                     expert_tensor_parallel_size=tensor_model_parallel_size,
-                    context_parallel_size=1,
+                    context_parallel_size=context_parallel_size,
                     create_gloo_process_groups=False,
                     get_embedding_ranks=get_embedding_ranks,
                     get_position_embedding_ranks=get_position_embedding_ranks,

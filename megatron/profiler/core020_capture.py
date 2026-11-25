@@ -1,6 +1,7 @@
 """Attach existing coarse CMD operations to the pinned native training seams."""
 
 from contextlib import ExitStack, contextmanager, nullcontext
+from contextvars import ContextVar
 from functools import wraps
 from importlib import import_module
 import inspect
@@ -10,6 +11,7 @@ import time
 from types import SimpleNamespace
 from unittest.mock import patch
 import uuid
+from weakref import WeakKeyDictionary
 
 import torch
 from megatron.core import parallel_state
@@ -32,6 +34,43 @@ PARALLEL_COLLECTIVES = {
     "reduce_scatter_tensor": ("reducescatter", "input"),
     "all_to_all_single": ("all_to_all", "input"),
 }
+
+
+# Resolve lazily: groups belong to the current model-parallel initialization.
+PARALLEL_GROUPS = (
+    ("tp", lambda: parallel_state.get_tensor_model_parallel_group()),
+    ("exp", lambda: parallel_state.get_expert_model_parallel_group()),
+    ("tp", lambda: parallel_state.get_expert_tensor_parallel_group()),
+    ("exp", lambda: parallel_state.get_expert_tensor_and_model_parallel_group()),
+    ("cp", lambda: parallel_state.get_context_parallel_group(check_initialized=False)),
+)
+
+
+def exchange_parent(command):
+    """Identify the executing autograd invocation, independent of the attention backend.
+
+    The same Function context encloses all rounds, including calls made through a
+    utility function. A count-derived chunk would shift the next layer into a
+    truncated invocation. Do not retain Python frames or activation tensors.
+    """
+    phase = {"forward_step": "forward", "backward_step": "backward"}[command.name_cmd]
+    frame = sys._getframe(1)
+    while frame is not None:
+        if frame.f_code.co_name == phase:
+            ctx = frame.f_locals.get("ctx")
+            if isinstance(ctx, torch.autograd.function.FunctionCtx):
+                if not hasattr(command, "_cp_invocations"):
+                    command._cp_invocations = WeakKeyDictionary()
+                    command._cp_next = 0
+                entry = command._cp_invocations.get(ctx)
+                if entry is None:
+                    entry = command._cp_invocations[ctx] = (command._cp_next, {"isend": 0, "irecv": 0})
+                    command._cp_next += 1
+                index, rounds = entry
+                return phase, index, rounds
+        frame = frame.f_back
+    raise ValueError(f"Cannot identify CP {phase} invocation on rank {command.rank_id}")
+
 
 class CoarseCapture:
     """Record native model, loss, backward, finalization and root optimizer work.
@@ -57,6 +96,7 @@ class CoarseCapture:
         # CMD.set_current_cmd keeps no global CMD while timing is off, so the
         # overlap bucket observation reads the entered CMD from here instead.
         self.active_command = None
+        self.parent_timing_basis = None
         self._overlap_bucket_buffer_ids = {}
         self._overlap_bucket_pending = {}
         self.record_overlap_events = False
@@ -81,6 +121,8 @@ class CoarseCapture:
             yield
             return
         cmd = self.command(name, state, **metadata)
+        if self.parent_timing_basis and name in ("forward_step", "backward_step"):
+            cmd.timing_basis = self.parent_timing_basis
         previous = self.cmd_type.get_current_cmd()
         previous_active = self.active_command
         self.cmd_type.set_current_cmd(cmd)
@@ -91,11 +133,14 @@ class CoarseCapture:
         finally:
             self.cmd_type.set_current_cmd(previous)
             self.active_command = previous_active
+            if getattr(cmd, "launch_error", None) is not None:
+                self.current["capture_error"] = f"Rank {self.rank} {name}: {cmd.launch_error}"
         if cmd._is_timing_enabled():
             if cmd.duration is None or not math.isfinite(cmd.duration) or cmd.duration < 0:
                 raise ValueError(f"Missing or invalid native CMD duration for {name}")
             self.current["commands"].append({
                 "name": name, "duration_ms": cmd.duration,
+                **({"timing_basis": cmd.timing_basis} if getattr(cmd, "timing_basis", None) else {}),
                 "sub_operations": list(cmd.sub_operations), "trace": str(cmd)})
 
     def timed(self, function, name, state=None):
@@ -510,11 +555,8 @@ class CoarseCapture:
             bound = signature.bind(*args, **kwargs)
             bound.apply_defaults()
             group = bound.arguments["group"]
-            groups = ((parallel_state.get_tensor_model_parallel_group(), "tp"),
-                      (parallel_state.get_expert_model_parallel_group(), "exp"),
-                      (parallel_state.get_expert_tensor_parallel_group(), "tp"),
-                      (parallel_state.get_expert_tensor_and_model_parallel_group(), "exp"))
-            group_kind = next((kind for native, kind in groups if group is native), None)
+            group_kind = next((kind for kind, resolve in PARALLEL_GROUPS
+                               if group is not None and group is resolve()), None)
             if group_kind is None:
                 return function(*args, **kwargs)
             return recorded(bound.arguments[input_name], group_kind,
@@ -524,11 +566,108 @@ class CoarseCapture:
         return communicate
 
     @contextmanager
-    def parallel_collectives(self):
+    def cp_primitives(self, group):
+        dist = torch.distributed
+        members = dist.get_process_group_ranks(group)
+        rank = dist.get_rank()
+        if rank not in members or len(members) != group.size():
+            raise ValueError(f"Cannot determine CP group membership for rank {rank}: {members}")
+
+        def records(command, execute, endpoints, primitive):
+            phase, invocation, rounds = exchange_parent(command)
+            rows = []
+            turns = rounds.copy()
+            for direction, tensor, peer in endpoints:
+                if direction not in rounds:
+                    raise ValueError(f"CP rank {rank} {phase} invocation {invocation}: unknown endpoint {direction}")
+                if type(peer) is not int or peer not in members or peer == rank:
+                    raise ValueError(f"CP rank {rank} {phase} invocation {invocation} round {turns[direction]}: unknown {direction} peer {peer}")
+                src, dst = (rank, peer) if direction == "isend" else (peer, rank)
+                rows.append((direction, {"group": "cp", "comm_func": direction, "primitive": primitive,
+                    "pass": phase, "invocation": invocation, "round": turns[direction],
+                    "group_ranks": members, "source_rank": src, "destination_rank": dst,
+                    "input__shape": list(tensor.shape), "input__dtype": str(tensor.dtype),
+                    "payload_bytes": tensor.numel() * tensor.element_size()}))
+                turns[direction] += 1
+            rounds.update(turns)
+            return rows
+
+        @self.cmd_type.get_trace_decorator(comm_func="p2p", launch_records=records)
+        def launch(execute, endpoints, primitive):
+            return execute()
+
+        def active(candidate):
+            if (dist.group.WORLD if candidate is None else candidate) is not group:
+                return False
+            cmd = self.cmd_type.get_current_cmd()
+            if cmd is None:
+                return False
+            if cmd.name_cmd not in ("forward_step", "backward_step"):
+                if cmd._is_timing_enabled():
+                    raise ValueError(f"CP rank {rank}: unsupported parent {cmd.name_cmd}")
+                return False
+            return True
+
+        def direct(function, bind_peer):
+            @wraps(function)
+            def communicate(*args, **kwargs):
+                # The batch primitive dispatches its own component operations. Its
+                # outer call owns their interval, including the native coalescing exit.
+                if in_batch.get() or not active(kwargs.get("group", args[2] if len(args) > 2 else None)):
+                    return function(*args, **kwargs)
+                tensor, peer, group_peer = bind_peer(*args, **kwargs)
+                if group_peer is not None:
+                    if peer is not None or type(group_peer) is not int or group_peer not in range(len(members)):
+                        raise ValueError(f"CP rank {rank} {function.__name__}: invalid peers {peer=}, {group_peer=}")
+                    peer = members[group_peer]
+                return launch(lambda: function(*args, **kwargs),
+                              [(function.__name__, tensor, peer)], function.__name__)
+            return communicate
+
+        batch = dist.batch_isend_irecv
+        in_batch = ContextVar("cp_batch", default=False)
+
+        @wraps(batch)
+        def batched(p2p_op_list):
+            if not p2p_op_list or not active(p2p_op_list[0].group):
+                return batch(p2p_op_list)
+            endpoints = []
+            for op in p2p_op_list:
+                if op.group is not group:
+                    raise ValueError(f"CP rank {rank} batch has conflicting groups for {op.op.__name__} peer {op.peer}")
+                endpoints.append((op.op.__name__, op.tensor, op.peer))
+            token = in_batch.set(True)
+            try:
+                return launch(lambda: batch(p2p_op_list), endpoints, batch.__name__)
+            finally:
+                in_batch.reset(token)
+
+        def send_peer(tensor, dst=None, group=None, tag=0, group_dst=None):
+            return tensor, dst, group_dst
+
+        def recv_peer(tensor, src=None, group=None, tag=0, group_src=None):
+            return tensor, src, group_src
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(self, "parent_timing_basis", "inclusive_of_exchanges_and_waits"))
+            for name, wrapper in (("isend", direct(dist.isend, send_peer)),
+                                  ("irecv", direct(dist.irecv, recv_peer)), ("batch_isend_irecv", batched)):
+                # P2POp validates function identity against the c10d aliases.
+                for module in (dist, dist.distributed_c10d):
+                    stack.enter_context(patch.object(module, name, wrapper))
+            yield
+
+    @contextmanager
+    def parallel_collectives(self, cp_size=None):
         """Install the actual Torch boundaries and the pinned mappings aliases."""
         from torch.distributed import distributed_c10d
 
         with ExitStack() as stack:
+            cp = parallel_state.get_context_parallel_group(check_initialized=False)
+            if cp_size is not None and cp_size > 1 and (cp is None or cp.size() != cp_size):
+                raise ValueError(f"Cannot identify the configured {cp_size}-rank context-parallel group")
+            if cp is not None and cp.size() > 1:
+                stack.enter_context(self.cp_primitives(cp))
             for name, (comm_func, input_name) in PARALLEL_COLLECTIVES.items():
                 function = self.parallel_collective(getattr(torch.distributed, name), comm_func, input_name)
                 stack.enter_context(patch.object(torch.distributed, name, function))
@@ -620,7 +759,7 @@ class CoarseCapture:
                             stack.enter_context(patch.object(torch.distributed, name,
                                 self.observed(getattr(torch.distributed, name), name, "comm")))
                     if self.cmd_args.do_trace or self.cmd_args.trace_kernel_ground_truth_phase:
-                        stack.enter_context(self.parallel_collectives())
+                        stack.enter_context(self.parallel_collectives(getattr(resolved, "context_parallel_size", None)))
                         stack.enter_context(patch.object(torch.distributed, "all_reduce",
                             self.optimizer_collective(torch.distributed.all_reduce)))
                         stack.enter_context(patch.object(P2PCommunicator, "_communicate",

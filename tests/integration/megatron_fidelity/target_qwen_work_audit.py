@@ -21,8 +21,8 @@ QWEN_AUDIT_CONFIGS = {
 class NativeQwenWorkAudit(NativeWorkAudit):
     """Audit the two selected BF16 Qwen topologies without widening Dense admission."""
 
-    def __init__(self, entry, directory, overlap_case=None):
-        super().__init__(entry, directory, overlap_case=overlap_case)
+    def __init__(self, entry, directory, case=None):
+        super().__init__(entry, directory, case=case)
         self.report["scope"] = "Native target Qwen work/state and original MoE operands; not timing acceptance."
 
     def validate_configuration(self, resolved):
@@ -34,8 +34,8 @@ class NativeQwenWorkAudit(NativeWorkAudit):
                 or (resolved.overlap_grad_reduce and (resolved.ddp_bucket_size is None
                     or resolved.ddp_bucket_size <= 0))):
             raise ValueError("Native Qwen operand audit configuration differs from its qualified cases")
-        if self.overlap_case is not None:
-            case = self.overlap_case
+        if self.case is not None:
+            case = self.case
             expected = (case.world, case.tp, case.pp, case.ep, case.global_batch,
                 case.overlap_grad_reduce, case.bucket_size)
             actual = (resolved.world_size, resolved.tensor_model_parallel_size,
@@ -44,7 +44,7 @@ class NativeQwenWorkAudit(NativeWorkAudit):
             if actual != expected:
                 raise ValueError("Native Qwen audit arguments differ from the registered case")
         if self.allow_overlap:
-            self.report.update(case=self.overlap_case.name, overlap_grad_reduce=True,
+            self.report.update(case=self.case.name, overlap_grad_reduce=True,
                 ddp_bucket_size=resolved.ddp_bucket_size)
 
     @contextmanager

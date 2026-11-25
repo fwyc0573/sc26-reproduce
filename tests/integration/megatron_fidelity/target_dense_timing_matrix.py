@@ -304,7 +304,7 @@ def prerequisites(paths, case="dense", task=None):
             "native_business_sha256": sha256(files["native_business"]),
             "harness_source_drift": {"native_submission": native_drift,
                 "qualification": qualified_drift, "cpu_qualification": cpu_drift, "readiness": readiness_drift}}
-        if not case.overlap_grad_reduce:
+        if case.dense_te:
             require(native_owner["source_sha256"].get(str(files["readiness"])) == sha256(files["readiness"]),
                     "Native TE submission did not bind this readiness receipt")
             return evidence

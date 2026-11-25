@@ -104,7 +104,7 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed():
                 yield self
 
-    return WorkAudit(entry, directory, overlap_case=case if case.configuration is not None else None)
+    return WorkAudit(entry, directory, case=case if case.configuration is not None else None)
 
 
 def main():

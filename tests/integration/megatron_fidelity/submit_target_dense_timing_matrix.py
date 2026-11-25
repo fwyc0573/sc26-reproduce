@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shlex
 import socket
+import subprocess
 
 import target_dense_timing_matrix as timing
 from target_timing_cases import CASES, IMAGE, get_case, socket_path, worker_recipe
@@ -27,9 +28,23 @@ def inspect_job(client, name, replicas=False):
     return job, rows
 
 
+def worktree_roots():
+    listing = subprocess.check_output(['git', '-C', str(timing.ROOT), 'worktree', 'list', '--porcelain'])
+    return [Path(os.fsdecode(field.removeprefix(b'worktree '))) for field in listing.splitlines()
+            if field.startswith(b'worktree ')]
+
+
+def receipt_roots(task):
+    task = Path(task).resolve()
+    if not task.is_relative_to(timing.ROOT):  # Standalone receipt directory (e.g. an offline audit).
+        return [task]
+    relative = task.relative_to(timing.ROOT)
+    return [root / relative for root in worktree_roots() if (root / relative).is_dir()]
+
+
 def account_gpus(client, task, requested=1, reader=inspect_job):
     jobs, blockers, ignored = {}, [], []
-    for path in sorted(Path(task).glob("*.json")):
+    for path in sorted(path for root in receipt_roots(task) for path in root.glob("*.json")):
         text = path.read_text()
         try:
             receipt = json.loads(text)
@@ -246,7 +261,7 @@ def main():
               "node_exclusion_check": exclusion_check,
               "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
               "source_sha256": matrix["source_sha256"], "freeze_released": False}
-    if case.family != "dense" or (case.configuration is not None and not case.overlap_grad_reduce):
+    if case.family != "dense" or case.dense_te:
         report["case"] = case.name
     timing.write_json(receipt_path, report, exclusive=True)
     previous_wait = RJobWorkers.wait

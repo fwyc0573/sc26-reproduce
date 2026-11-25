@@ -33,14 +33,22 @@ def qualification(modules, case, tmp_path):
     config = {"world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
         "global_batch_size": case.global_batch, "overlap_grad_reduce": True, "ddp_bucket_size": case.bucket_size}
     arguments = modules.cases.training_arguments(case, None)
+    # An isolated current qualification, with the same inventories as the two CPU writers.
+    pinned = json.loads(modules.submit.RECIPE_RECEIPT.read_text())['source_sha256']
+    target = {k: v for k, v in pinned.items() if Path(k).is_relative_to(modules.timing.TARGET)}
+    sources = {str(path): modules.timing.sha256(path)
+               for path in modules.submit.rank_sources(ROOT, modules.timing.TARGET, case)}
+    sources.update({k: v for k, v in target.items() if k.endswith('.so')})
+    aggregate = {**target, **sources, **{str(p): modules.timing.sha256(p) for p in
+                 (case.configuration, INTEGRATION / 'prepare_target_overlap_cpu.py', INTEGRATION / 'target_timing_cases.py')}}
     path = tmp_path / "cpu.json"
     path.write_text(json.dumps({"passed": True, "execution_completed": True, "case": case.name,
         "world_size": case.world, "target_commit": modules.submit.TARGET_COMMIT,
         "target_source": str(modules.timing.TARGET), "bucket_size": case.bucket_size,
         "native_deterministic_backward": case.deterministic_backward, "arguments": arguments,
         "prepared_ranks": [{"rank": rank, "execution_completed": True, "arguments": arguments,
-            "microbatches": case.microbatches, "overlap_configuration": config} for rank in range(case.world)],
-        "source_sha256": {str(case.configuration.resolve()): modules.timing.sha256(case.configuration)}}))
+            "microbatches": case.microbatches, "overlap_configuration": config, "source_sha256": sources}
+            for rank in range(case.world)], "source_sha256": aggregate}))
     return path
 
 
@@ -129,6 +137,43 @@ def test_plan_refuses_incomplete_or_changed_admission(modules, tmp_path, change)
     path.write_text(json.dumps(value))
     with pytest.raises(ValueError, match="CPU"):
         modules.submit.prepare_plan("dense_overlap", path, tmp_path)
+
+
+@pytest.mark.parametrize('change', ['empty', 'target file', 'preparation', 'rank empty', 'rank file', 'digest'])
+def test_cp_plan_refuses_incomplete_cpu_manifests(modules, tmp_path, change):
+    case = modules.cases.get_case('dense_te_cp2')
+    path = modules.timing.TASK / f'{case.prefix}_exchange_cpu_{case.native_marker}.json'
+    receipt = json.loads(path.read_text())
+    aggregate = receipt['source_sha256']
+    rank = receipt['prepared_ranks'][2]['source_sha256']
+    if change == 'empty':
+        aggregate.clear()
+        for row in receipt['prepared_ranks']:
+            row.pop('source_sha256')
+    elif change == 'target file':
+        del aggregate[str(modules.timing.TARGET / 'megatron/core/extensions/transformer_engine.py')]
+    elif change == 'preparation':
+        del aggregate[next(k for k in aggregate if k.endswith('/prepare_target_overlap_cpu.py'))]
+    elif change == 'rank empty':
+        rank.clear()
+    elif change == 'rank file':
+        del rank[str(modules.timing.TARGET / 'pretrain_gpt.py')]
+    else:
+        rank[str(modules.timing.TARGET / 'pretrain_gpt.py')] = '0' * 64
+    copy = tmp_path / 'qualification.json'
+    copy.write_text(json.dumps(receipt))
+    diagnostic = 'CPU rank 2' if change in ('rank empty', 'rank file', 'digest') else 'CPU aggregate'
+    with pytest.raises(ValueError, match=diagnostic + ' source manifest'):
+        modules.submit.prepare_plan(case, copy, tmp_path, exchanges=True)
+
+
+@pytest.mark.parametrize('name', ['dense_overlap', 'expert_replicas_overlap', 'dense_te_cp1', 'dense_te_cp2'])
+def test_published_cpu_source_inventories(modules, name):
+    case = modules.cases.get_case(name)
+    path = (case.evidence()['cpu_qualification'] if case.cp == 1 else
+            modules.timing.TASK / f'{case.prefix}_exchange_cpu_{case.native_marker}.json')
+    modules.submit.validate_cpu_manifest(case, json.loads(path.read_text()),
+        json.loads(modules.submit.RECIPE_RECEIPT.read_text())['source_sha256'])
 
 
 def test_overlap_off_registry_and_commands_are_byte_identical_to_head(modules):

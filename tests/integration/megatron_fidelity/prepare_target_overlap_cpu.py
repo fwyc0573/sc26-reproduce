@@ -19,6 +19,8 @@ def prepared_rank_matches(case, rank, row, arguments):
             "world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
             "global_batch_size": case.global_batch, "overlap_grad_reduce": True,
             "ddp_bucket_size": case.bucket_size}
+    if not case.dense_te:
+        raise ValueError(f"No CPU configuration check for {case.name}")
     from probe_target_model_constructors import expected_control
     return row.get("case") == case.name and row.get("resolved_configuration") == expected_control(case)
 
@@ -41,8 +43,8 @@ def main():
         command = [timing.PYTHON, "-B", str(Path(__file__).with_name("capture_target_native.py")),
             "--target-source", str(options.target_source), "--output-directory", str(prepared_dir),
             "--warmup-steps", "5", "--timing-mode", "off", "--prepare-only",
-            "--device-capability", "9", "0", *([] if case.overlap_grad_reduce else ["--case", case.name,
-                "--prepare-cache-directory", str(options.temporary_directory.resolve() / "cache")]), *arguments]
+            "--device-capability", "9", "0", *(["--case", case.name,
+                "--prepare-cache-directory", str(options.temporary_directory.resolve() / "cache")] if case.dense_te else []), *arguments]
         environment = dict(os.environ, RANK=str(rank), WORLD_SIZE=str(case.world), LOCAL_RANK="0")
         completed = subprocess.run(command, cwd=timing.ROOT, env=environment,
                                    text=True, capture_output=True)

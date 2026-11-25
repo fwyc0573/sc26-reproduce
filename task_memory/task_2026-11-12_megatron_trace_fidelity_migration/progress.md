@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Accepted the ticket 02 capture half (context-parallel launch records, `dense_te_cp2` registration, raw-trace check) after one review and one correction round; GPU capture and simulator half pending. |
 | 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
 | 2026-11-24 | Extended the simulator to consume a reduction command that launched its own gradient buckets: ordered replay inside the wait, native overlay records accepted with the calibration moved onto the prediction, and two end-to-end gates plus a neutering control. |
 | 2026-11-24 | Diagnosed the pipeline-bubble reduction launch on stages after the first; rejected the first un-entered-CMD fix on self-review and replaced it with the shared `reduction_phase` command; labelled the overlapped reduction command `wait_flush_only` after measuring that the simulator otherwise drops both the asynchronous wait and the command's own work; measured the two remaining simulator-side blockers for Q6 on an overlap case. |
@@ -7523,3 +7524,49 @@ criterion.
 
 Next: (1) submit the two-H800 native operand capture for `dense_te_cp1`; (2) develop ticket 02 in a
 separate worktree so this worktree's sources stay frozen while that job reads them.
+
+## 2026-11-25: ticket 02 capture half accepted after one correction round (completed); GPU capture and simulator half pending
+
+Status: ticket 02 in-progress. Worktree `trace-fidelity-cp2-exchanges`, based on `eac8af8`.
+
+What exists now. The capture records every context-parallel point-to-point launch as a child of the
+native `forward_step` / `backward_step` command, for both the direct and the batched form of the
+ring exchange, with both endpoints, pass, invocation, round, ordered group, payload and the host
+launch interval. `dense_te_cp2` (world four, TP1/PP2/EP1/CP2/DP1, `p2p`, BF16) is registered with
+frozen arguments and CPU-qualified. A worker-side check (`context_exchanges.py`) certifies one
+captured step from the raw per-rank trace files. The record contract is in
+`design_context_parallel.md`, section "Capture: what is recorded".
+
+History. First implementation `codex-implement` `a940600c`; independent review `codex-review`
+`e0cb61d3` returned `changes_required` with six findings (the check trusted the sidecar copy
+instead of the raw trace; GPU accounting saw one worktree only; malformed records were filtered out
+before validation; invocation labels were compared as a set; a recording error after a native launch
+lost the work handles; an empty source manifest passed GPU admission). Correction `codex-implement`
+`1f400e55` (brief `codex/assignment_cp2_capture_fix_1125.md`) fixed all six and bound each sidecar
+to its raw trace by SHA-256. The review confirmed as sound: invocation identity from the executing
+autograd frame, no double counting, the predicted ring (CP2 step: 256 forward + 512 backward sends
+of 2 MiB, 768 directed transfers, 1,610,612,736 bytes).
+
+Lead acceptance, independent of the reports:
+
+| Check | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| Read of the correction hunks in `cmd.py`, `core020_capture.py`, `context_exchanges.py`, both submitters, `capture_target_native.py`, `run_target_overlap_operands.py` | peers and invocation resolved before the native call; work handles returned unchanged; raw trace is the authority; order compared per directed channel | as expected, no defect found | PASS |
+| `submit_target_overlap_operands.py --case dense_te_cp2 --capture-exchanges --plan-only`, `cmp` with the stored preview | byte-identical; 4 H800, 1,807 source hashes | identical; 4 H800, 32 CPU, 256 GB, 1,807 hashes; preview SHA-256 `e4e00989…368c`, CPU receipt `6d33800d…dbbc0` | PASS |
+| `pytest test_target_dense_timing_matrix.py test_target_overlap_operands.py test_target_timing_cases.py` (lead namespace, plugins off) | all pass | `316 passed` | PASS |
+| `pytest test_context_exchanges.py` on the host (Pi `cp2-accept-tests-1125`, read-only) | `15 passed` | `15 passed in 25.50s` | PASS |
+| `pytest tests/unit_tests/profiler` on the host (same run) | `21 failed, 814 passed, 1 error`, the known set | `21 failed, 814 passed, 3 warnings, 1 error`; 20 residual-policy failures, the shutdown test, one collection error | PASS (no new failure) |
+
+Verification limits. Transformer Engine does not construct without CUDA, so everything above is on
+CPU with a scaled gloo fixture. Which branch the real ring takes on H800 (batched at CP2 by
+default), the native payload sizes and the 768-transfer count are predictions until the four-H800
+capture runs. No timing or operand claim is made by this ticket.
+
+Deferred, recorded by the executor: the two older overlap CPU receipts in their producing worktree
+have source byte drift, so they cannot authorize a new run through the unchanged-source gate; they
+were not rewritten.
+
+Next: (1) submit the four-H800 structural capture once the task-wide H800 total allows it (ceiling
+8; `dense_te_cp1` holds 2 and `dense_overlap` timing holds 4); keep this worktree's bound sources
+unchanged while that job is pending or running; (2) simulator half in worktree
+`trace-fidelity-cp2-simulator` following Part B of the review.

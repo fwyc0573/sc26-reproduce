@@ -323,6 +323,36 @@ def test_receipt_accounting_skips_terminal_and_deduplicates(modules, tmp_path):
     assert audit["absent_jobs"] == []
 
 
+def test_worktree_gpu_inventory_counts_and_excludes_sibling(modules, monkeypatch, tmp_path):
+    roots = [tmp_path / 'current', tmp_path / 'sibling checkout']
+    relative = Path('task_memory/task')
+    current, sibling = [root / relative for root in roots]
+    current.mkdir(parents=True)
+    sibling.mkdir(parents=True)
+    monkeypatch.setattr(modules.timing, 'ROOT', roots[0])
+
+    def listing(command):
+        assert command == ['git', '-C', str(roots[0]), 'worktree', 'list', '--porcelain']
+        return ''.join(f'worktree {root}\nHEAD abc\n\n' for root in roots).encode()
+
+    monkeypatch.setattr(modules.launcher.subprocess, 'check_output', listing)
+    receipt(sibling, 'cp1.json', 'cp1', 2)
+    read, calls = platform({'cp1': 'Running', 'unbound': 'Pending'}, {'cp1': ['cp1-node'], 'unbound': []})
+    audit = modules.launcher.account_gpus(None, current, requested=4, reader=read)
+    assert audit['known_active_task_gpu'] == 2 and audit['aggregate_task_gpu'] == 6
+    assert audit['excluded_nodes'] == ['cp1-node'] and not audit['blockers']
+
+    receipt(current, 'copy.json', 'cp1', 2)
+    receipt(sibling, 'unbound.json', 'unbound', 3)
+    calls.clear()
+    audit = modules.launcher.account_gpus(None, current, requested=4, reader=read)
+    assert audit['aggregate_task_gpu'] == 9 and audit['excluded_nodes'] == ['cp1-node']
+    assert calls.count(('cp1', False)) == calls.count(('cp1', True)) == 1
+    assert len(audit['resource_jobs']['cp1']['receipts']) == 2
+    with pytest.raises(ValueError, match=r'unbound.*Eight-GPU task ceiling exceeded: 5 active \+ 4 requested'):
+        modules.launcher.require_admission(audit)
+
+
 def test_nine_gpus_refused(modules, tmp_path):
     receipt(tmp_path, "job.json", "busy", 8)
     read, unused = platform({"busy": "Running"}, {"busy": ["node-a", "node-b"]})

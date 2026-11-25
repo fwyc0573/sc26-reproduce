@@ -5,10 +5,11 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
+from capture_target_native import rank_sources
 from prepare_target_overlap_cpu import prepared_rank_matches
 from release_target_dense_timing_matrix import verify_release
 from run_target_overlap_operands import capture_command
-from submit_target_dense_timing_matrix import inspect_job
+from submit_target_dense_timing_matrix import inspect_job, worktree_roots
 from submit_target_native_timing import MOUNTS, execute
 import target_dense_timing_matrix as timing
 from target_timing_cases import CASES, IMAGE, get_case, training_arguments, worker_recipe
@@ -42,9 +43,43 @@ def validate_control_readiness(case, readiness, qualification_path):
                    "CPU readiness sources missing or changed")
 
 
-def prepare_plan(case, qualification_path, task=None):
+def validate_cpu_manifest(case, qualified, pinned):
+    """Require the inventories the CPU writers emit, at their original checkout paths."""
+    aggregate = qualified.get('source_sha256')
+    timing.require(isinstance(aggregate, dict) and aggregate, 'CPU aggregate source manifest missing or empty')
+    relative = Path('tests/integration/megatron_fidelity')
+    producers = [root for root in worktree_roots() if str(root / relative / 'capture_target_native.py') in aggregate]
+    timing.require(len(producers) == 1, 'CPU aggregate source manifest lacks a unique capture checkout')
+    root, = producers
+    integration = root / relative
+    frozen = integration / case.configuration.parent.name / case.configuration.name
+    target = {path: digest for path, digest in pinned.items() if Path(path).is_relative_to(timing.TARGET)}
+    extensions = [path for path in target if Path(path).parent == timing.TARGET / 'megatron/core/datasets'
+                  and Path(path).match('helpers_cpp.*.so')]
+    timing.require(len(extensions) == 1, 'CPU pinned dataset extension inventory missing or ambiguous')
+    expected_rank = {str(path) for path in rank_sources(root, timing.TARGET, case)} | set(extensions)
+    expected = expected_rank | set(target) | {str(frozen), str(integration / 'prepare_target_overlap_cpu.py'),
+                                              str(integration / 'target_timing_cases.py')}
+    timing.require(set(aggregate) == expected, f'CPU aggregate source manifest differs: {sorted(expected ^ set(aggregate))}')
+    timing.require(aggregate[str(frozen)] == timing.sha256(case.configuration)
+                   and all(aggregate[path] == digest for path, digest in target.items()),
+                   'CPU aggregate source manifest differs from frozen arguments or pinned target')
+    for rank, row in enumerate(qualified['prepared_ranks']):
+        manifest = row.get('source_sha256')
+        timing.require(isinstance(manifest, dict), f'CPU rank {rank} source manifest missing')
+        timing.require(set(manifest) == expected_rank,
+                       f'CPU rank {rank} source manifest differs: {sorted(expected_rank ^ set(manifest))}')
+        timing.require(all(aggregate[path] == digest for path, digest in manifest.items()),
+                       f'CPU rank {rank} source manifest disagrees with aggregate')
+
+
+def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
     case = get_case(case)
     timing.require(case.configuration is not None, "Native operands require a frozen configuration")
+    if exchanges:
+        timing.require(case.dense_te and case.cp > 1 and case.world == case.cp * case.pp
+            and case.tp == case.ep == 1 and not case.overlap_grad_reduce,
+            "Structural CP capture requires dense TE, TP1/DP1/EP1 without gradient overlap")
     task = Path(task or timing.TASK).resolve()
     qualification_path = Path(qualification_path).resolve()
     qualified = json.loads(qualification_path.read_text())
@@ -59,8 +94,9 @@ def prepare_plan(case, qualification_path, task=None):
     ranks = qualified["prepared_ranks"]
     timing.require(len(ranks) == case.world and all(prepared_rank_matches(case, rank, row, arguments)
         for rank, row in enumerate(ranks)), "CPU qualification omits or changes a case rank")
-    timing.require(all(timing.verify_hashes(qualified["source_sha256"]).values()), "CPU qualified source changed")
     prior = json.loads(RECIPE_RECEIPT.read_text())
+    validate_cpu_manifest(case, qualified, prior["source_sha256"])
+    timing.require(all(timing.verify_hashes(qualified["source_sha256"]).values()), "CPU qualified source changed")
     timing.require(prior["freeze_released"] and prior["owner_exit_code"] == 0
         and prior["terminal"]["phase"] == "Succeeded" and prior["image"] == IMAGE
         and prior["target_commit"] == TARGET_COMMIT, "Original Dense native recipe is not released/qualified")
@@ -75,15 +111,34 @@ def prepare_plan(case, qualification_path, task=None):
     paths.update((case.configuration.resolve(), qualification_path, RECIPE_RECEIPT))
     paths.update(Path(name) for name in qualified["source_sha256"])
     paths.update(Path(name) for name in runtime)
-    if not case.overlap_grad_reduce:
+    if exchanges:
+        from context_exchanges import TRACE_FORMAT
+        from probe_target_model_constructors import expected_control
+        paths.add(TRACE_FORMAT)
+        expected = expected_control(case)
+        timing.require(expected["bf16"] and not (expected["fp16"] or expected["sequence_parallel"]
+            or expected["use_distributed_optimizer"]) and expected["seq_length"] % (2 * case.cp) == 0
+            and all(row["context_attention"]["cp_comm_type"] == "p2p" for row in ranks),
+            "Structural CP capture requires BF16 p2p and a sequence divisible by twice CP")
+        # The installed TE and Torch primitives are actual sources of this measurement.
+        packages = Path(timing.PYTHON).parents[1] / "lib/python3.12/site-packages"
+        paths.update(packages / name for name in (
+            "transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py",
+            "torch/distributed/distributed_c10d.py"))
+        paths.add(Path(__file__).with_name("capture_target_native.py"))
+    elif case.dense_te:
         readiness_path = case.evidence(task)["readiness"]
         readiness = json.loads(readiness_path.read_text())
         validate_control_readiness(case, readiness, qualification_path)
         paths.update([readiness_path, *(Path(name) for name in readiness["source_sha256"])])
     timing.verify_readable(paths)
-    cloud = case.native_directory()
-    stem = f"{case.native_stem}_{case.native_marker}"
+    native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem
+    stem = f"{native_stem}_{case.native_marker}"
+    cloud = timing.CLOUD / stem
     recipe = worker_recipe(prior, f"/tmp/b3-{case.world}", cloud, 8)
+    if exchanges:
+        timing.require("export CUDA_DEVICE_MAX_CONNECTIONS=1" in recipe.splitlines(),
+                       "Native H800 CP recipe requires CUDA_DEVICE_MAX_CONNECTIONS=1")
     if case.deterministic_backward:
         # Preserve the established Qwen deterministic train_step runtime.
         recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\n"
@@ -92,17 +147,20 @@ def prepare_plan(case, qualification_path, task=None):
         "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
         "cpu_qualification": str(qualification_path), "qualification_sha256": timing.sha256(qualification_path),
         "configuration_sha256": timing.sha256(case.configuration),
-        "commands": [{"case": case.name, "world_size": case.world, "steps": 15,
+        "commands": [{"case": case.name, "world_size": case.world, "steps": int(arguments[arguments.index("--train-iters") + 1]),
             "microbatches": case.microbatches, "directory": str(cloud),
-            "training_arguments": arguments, "command": capture_command(case, timing.TARGET, cloud)}],
+            "training_arguments": arguments, "command": capture_command(case, timing.TARGET, cloud, exchanges=exchanges)}],
         "source_sha256": {str(path): timing.sha256(path) for path in sorted(paths)},
         "plan_path": str(task / f"{stem}_plan.json"),
-        "receipt_path": str(task / f"{case.native_stem}_submission_{case.native_marker}.json"),
-        "local_report": str(task / f"{case.native_stem}_business_{case.native_marker}.json"),
+        "receipt_path": str(task / f"{native_stem}_submission_{case.native_marker}.json"),
+        "local_report": str(task / f"{native_stem}_business_{case.native_marker}.json"),
         "verified_path": str(task / f"{stem}_verified.json"),
         "recipe": recipe,
         "scope": "Native initialization, RNG, PP/reduction and applicable TP/EP/MoE operands; native DDP layout authority. Diagnostic copies/waits; no timing or replay qualification."}
-    if not case.overlap_grad_reduce:
+    if exchanges:
+        plan.update(capture_exchanges=True, scope="One native training run, final step traced. "
+                    "CP launch endpoints and dense bucket membership; no operand qualification or timing claim.")
+    elif case.dense_te:
         plan.update(readiness=str(readiness_path), readiness_sha256=timing.sha256(readiness_path),
                     scope="Diagnostic native Dense TE initialization, work/state, PP and reduction operands; no timing.")
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
@@ -122,9 +180,14 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
     if owner_exit_code == 0:
         business = json.loads(Path(receipt["local_report"]).read_text())
         case = get_case(receipt["case"])
-        timing.require(business["execution_completed"] and business["qualified_native_operands"]
+        if receipt.get("capture_exchanges"):
+            timing.require(not business["qualified_native_operands"] and business["exchanges"]["matched_transfers"] > 0,
+                           "Native CP trace lacks matched transfers")
+        else:
+            timing.require(business["qualified_native_operands"], "Native operands not qualified")
+        timing.require(business["execution_completed"]
             and business["source_hashes_unchanged"] and business["case"] == case.name
-            and business["total_rank_steps"] == case.world * 15
+            and business["total_rank_steps"] == case.world * receipt["commands"][0]["steps"]
             and [row["rank"] for row in business["ranks"]] == list(range(case.world)),
             "Native operand release requires all case rank-steps")
         for rank in range(case.world):
@@ -147,9 +210,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=[name for name, case in CASES.items() if case.configuration is not None], required=True)
     parser.add_argument("--cpu-qualification", type=Path, required=True)
+    parser.add_argument("--capture-exchanges", action="store_true")
+    parser.add_argument("--plan-only", action="store_true", help="Build the source-bound plan without a platform client")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--release-owner-exit-code", type=int)
     options = parser.parse_args()
+    if options.plan_only:
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges)
+        print(json.dumps(plan, indent=2))
+        return 0
     from brainpp.rjob.struct import Task
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
@@ -157,12 +226,13 @@ def main():
 
     if options.release_owner_exit_code is not None:
         case = get_case(options.case)
-        path = case.evidence()["native_submission"]
+        path = (timing.TASK / f"{case.prefix}_exchanges_submission_{case.native_marker}.json"
+                if options.capture_exchanges else case.evidence()["native_submission"])
         receipt = json.loads(path.read_text())
         result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
         timing.write_json(path, receipt)
     else:
-        plan = prepare_plan(options.case, options.cpu_qualification)
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges)
         result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks,
             get_rjob_client(), worker_entry="run_target_overlap_operands.py", release=release_operands)
     print(json.dumps(result, indent=2))

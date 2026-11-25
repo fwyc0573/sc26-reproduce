@@ -21,6 +21,18 @@ def load_module(name, path):
     return module
 
 
+def rank_sources(root, target, case):
+    integration = root / 'tests/integration/megatron_fidelity'
+    paths = [integration / 'capture_target_native.py', root / 'megatron/profiler/cmd.py',
+             root / 'megatron/profiler/core020_capture.py', root / 'megatron/profiler/core020_process_groups.py',
+             target / 'pretrain_gpt.py', target / 'megatron/training/training.py',
+             target / 'megatron/core/pipeline_parallel/schedules.py']
+    if case is not None and case.dense_te and case.cp > 1:
+        paths.extend((integration / case.configuration.parent.name / case.configuration.name,
+                      integration / 'target_timing_cases.py', integration / 'probe_target_model_constructors.py'))
+    return paths
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
@@ -37,8 +49,8 @@ def main():
     if options.record_overlap_events and not any(
             argument == "--overlap-grad-reduce" for argument in training_args):
         parser.error("Overlap event observation requires --overlap-grad-reduce")
-    if options.case and not (options.prepare_only or options.audit_work):
-        parser.error("A timing case is only valid for CPU preparation or native operand audit")
+    if options.case and not (options.prepare_only or options.audit_work or options.timing_mode == "on"):
+        parser.error("A timing case is only valid for CPU preparation, operand audit or a structural trace")
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
         parser.error("Work audit requires timing-mode off and actual native execution")
     if options.prepare_cache_directory and not options.prepare_only:
@@ -52,6 +64,8 @@ def main():
     if options.case:
         from target_timing_cases import get_case, training_arguments
         case = get_case(options.case)
+        if not (options.prepare_only or options.audit_work or case.dense_te and case.cp > 1):
+            parser.error("A named structural trace requires a dense context-parallel TE case")
         if case.configuration is None or training_args != training_arguments(case, None):
             parser.error("Native operand training arguments differ from the registered case")
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
@@ -87,13 +101,15 @@ def main():
         "python": sys.version, "torch": torch.__version__, "target_source": str(target),
         "arguments": training_args, "rank": args.rank, "timing_mode": options.timing_mode,
         "warmup_steps": options.warmup_steps, "execution_completed": False}
-    identity_paths = [Path(__file__), root / "megatron/profiler/cmd.py", root / "megatron/profiler/core020_capture.py",
-        root / "megatron/profiler/core020_process_groups.py", target / "pretrain_gpt.py",
-        target / "megatron/training/training.py", target / "megatron/core/pipeline_parallel/schedules.py"]
-    if case is not None and not case.overlap_grad_reduce:
+    identity_paths = rank_sources(root, target, case)
+    if case is not None and case.dense_te:
         from probe_target_model_constructors import resolved_control
         report["case"] = case.name
         report["resolved_configuration"] = resolved_control(args, model_cfg.transformer)
+        if case.cp > 1:
+            config = model_cfg.transformer
+            report["context_attention"] = {"cp_comm_type": config.cp_comm_type,
+                "num_query_groups": config.num_query_groups, "kv_channels": config.kv_channels}
     if options.prepare_only:
         import numpy as np
         from megatron.core.datasets import helpers_cpp
@@ -108,7 +124,7 @@ def main():
             actual = getattr(helpers_cpp, "build_sample_idx_" + suffix)(sizes, docs, 4, 1, 20, True, 1)
             assert np.array_equal(actual, expected), actual
         report["helper_calls_exact"] = 2
-        if case is None or case.overlap_grad_reduce:
+        if case is None or not case.dense_te:
             report["layer_norm"] = LocalSpecProvider().layer_norm().__name__
         report["microbatches"] = get_num_microbatches()
         if args.overlap_grad_reduce:
@@ -123,7 +139,7 @@ def main():
             try:
                 with groups.logical_model_parallel(args.rank, args.world_size, args.tensor_model_parallel_size,
                         args.pipeline_model_parallel_size, args.expert_model_parallel_size,
-                        get_embedding_ranks=entry.get_embedding_ranks), redirect_stdout(io.StringIO()), ExitStack() as dataset:
+                        get_embedding_ranks=entry.get_embedding_ranks, context_parallel_size=args.context_parallel_size), redirect_stdout(io.StringIO()), ExitStack() as dataset:
                     if options.prepare_cache_directory:
                         # The worker cache remains frozen in argv; CPU admission writes only scratch.
                         dataset.enter_context(patch.object(args, "data_cache_path", str(options.prepare_cache_directory)))
@@ -158,7 +174,7 @@ def main():
         from target_qwen_work_audit import NATIVE_WORK_AUDITS
         if args.num_experts not in NATIVE_WORK_AUDITS:
             raise ValueError("Native work audit has no qualified model configuration for this expert count")
-        audit_options = {"overlap_case": case} if case is not None else {}
+        audit_options = {"case": case} if case is not None else {}
         capture = NATIVE_WORK_AUDITS[args.num_experts](entry, options.output_directory / "audit", **audit_options)
         report["scope"] = "Native work/state and operand audit; not timing acceptance."
         identity_paths.extend(root / "tests/integration/megatron_fidelity" / name for name in
@@ -182,11 +198,14 @@ def main():
         else:
             report["samples"] = capture.samples
         report["source_sha256"] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in identity_paths}
+        if not options.audit_work:
+            raw = ("\n".join(capture.traces.get(args.rank, [])) + "\n").encode()
+            with (options.output_directory / f"rank{args.rank}.txt").open("xb") as stream:
+                stream.write(raw)
+            if case is not None and case.cp > 1:
+                report["trace_sha256"] = hashlib.sha256(raw).hexdigest()
         with (options.output_directory / f"rank{args.rank}.json").open("x") as stream:
             json.dump(report, stream, indent=2)
-        if not options.audit_work:
-            with (options.output_directory / f"rank{args.rank}.txt").open("x") as stream:
-                stream.write("\n".join(capture.traces.get(args.rank, [])) + "\n")
         print("TARGET_NATIVE_CAPTURE", options.output_directory, args.rank, flush=True)
         shut_down_distributed()
     return 0

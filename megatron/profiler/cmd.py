@@ -109,6 +109,8 @@ class CMD:
         self.micro_batch_ids_dict = micro_batch_ids_dict
         self.args = args
         self.sub_operations = []
+        self.launch_error = None
+        self.timing_basis = None
         self._nvtx_range_pushed = False
         self._nvtx_label = None
         self._phase_nvtx_stack = []
@@ -468,9 +470,8 @@ class CMD:
                 _, separator, attributes = suffix.partition(",")
                 self.sub_operations[index] = prefix + f",timestamp={timestamp}" + separator + attributes
 
-            if self.rank_id not in self.stage_operations_trace_dict:
-                self.stage_operations_trace_dict[self.rank_id] = []
-            self.stage_operations_trace_dict[self.rank_id].append(str(self))
+            if self.launch_error is None:
+                self.stage_operations_trace_dict.setdefault(self.rank_id, []).append(str(self))
             
         except Exception as e:
             print(f"Warning: Failed to stop timing for {self.name_cmd}: {e}")
@@ -481,6 +482,8 @@ class CMD:
             # Ensure cleanup always happens
             if self._is_current_cmd:
                 self.reset_current_cmd()
+        if self.launch_error is not None:
+            raise ValueError(f"Rank {self.rank_id} {self.name_cmd}: invalid launch capture: {self.launch_error}") from self.launch_error
 
     def _compute_elapsed_to(self, stop_event, replay_count):
         """Measure a CMD prefix on its CUDA clock, excluding explicit replay intervals."""
@@ -526,12 +529,13 @@ class CMD:
                 "input__shape": self.input__shape,
                 "input__dtype": self.input__dtype,
                 "timestamp": self.time_stamp,
+                **({"timing_basis": self.timing_basis} if self.timing_basis else {}),
             },
             sub_operations=self.sub_operations,
         )
 
-    def add_sub_operation(self, operation_name, duration, attr_info, timestamp_ms=None):
-        """Add a sub-operation to this CMD"""
+    @staticmethod
+    def _format_sub_operation(operation_name, duration, attr_info, timestamp_ms=None):
         timestamp = (
             round(time.perf_counter() * 1000, 2)
             if timestamp_ms is None
@@ -540,7 +544,10 @@ class CMD:
         sub_operation = f"trace_src_func={operation_name},duration={duration},timestamp={timestamp}"
         if attr_info:
             sub_operation += "," + ",".join(f"{key}={value}" for key, value in attr_info.items())
-        self.sub_operations.append(sub_operation)
+        return sub_operation
+
+    def add_sub_operation(self, operation_name, duration, attr_info, timestamp_ms=None):
+        self.sub_operations.append(self._format_sub_operation(operation_name, duration, attr_info, timestamp_ms))
 
     @staticmethod
     def set_current_cmd(cmd):
@@ -648,6 +655,7 @@ class CMD:
         comm_func: Optional[str] = None,
         overlap_op: Optional[str] = None,
         dynamic_attrs: Optional[Dict[str, str]] = None,
+        launch_records=None,
     ):
         """Get a decorator for tracing function calls"""
 
@@ -668,6 +676,32 @@ class CMD:
                 if current_cmd is not None and not current_cmd._is_timing_enabled():
                     with current_cmd.phase_range("comm") if comm_func is not None else nullcontext():
                         return func(*args, **kwargs)
+                if current_cmd is not None and launch_records is not None:
+                    # One async primitive may launch several endpoints. Time only the native
+                    # host call. Never synchronize, wait, or retry it on a recording error.
+                    rows = tuple(launch_records(current_cmd, *args, **kwargs))
+                    phase = (current_cmd.phase_range("comm") if current_cmd._is_kernel_ground_truth_phase_enabled()
+                             else nullcontext())
+                    issued = False
+                    try:
+                        with phase:
+                            start = time.perf_counter() * 1000
+                            result = func(*args, **kwargs)
+                            issued = True
+                            returned = time.perf_counter() * 1000
+                        encoded = []
+                        for endpoint, fields in rows:
+                            fields.update(op_semantics="async_launch", launch_start_ms=start,
+                                          launch_return_ms=returned)
+                            encoded.append(current_cmd._format_sub_operation(endpoint, 0.0, fields, start))
+                        current_cmd.sub_operations.extend(encoded)
+                    except Exception as error:
+                        if not issued:
+                            raise
+                        # The caller owns live Work. Report the first error when it leaves the CMD.
+                        if current_cmd.launch_error is None:
+                            current_cmd.launch_error = error
+                    return result
                 if current_cmd is not None:
                     try:
                         def _run_func():
