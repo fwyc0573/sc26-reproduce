@@ -7920,3 +7920,38 @@ only sees receipts of its own checkout).
 
 **Known limitation, recorded in `future.md`.** Evidence binds absolute source paths of the
 checkout that produced it.
+
+### 2026-11-26 02:45 HKT: ownership rules accepted on real data; recording waited 48 minutes for quota; two more assignments queued
+
+**Ownership correction accepted (`0c5fbf8`, implementer `58b6ee2d`).** Lead reruns from this
+checkout: report-only analysis of both real pilot profiles exits 0 without a wrapper (rank 0:
+810 activities outside attention parents, 16 bookkeeping activities 0.026560 ms, 243 replay I/O;
+rank 3: 864 / 19 activities 0.034401 ms / 284); every other sample equals the earlier survey;
+adversarial probe exit 0; structural anchor 411.97 ms; focused tests 42 passed. Limits: the
+bookkeeping pattern is registered for ranks 0 and 3 only (ranks 1 and 2 are refused until their
+profiles exist) and it contains the microbatch count of this case as written positions; both are to
+be generalized by pipeline stage once the four-rank diagnostics exist.
+
+**Recording `exp-1126-014929-746135` did not start until about 18:37Z.** It was created at
+17:49:29Z and stayed `Pending` ("Insufficient GPU quota … Queue remaining: H800=1"): the
+`codesign` H800 quota is shared and another user was starting many one-GPU jobs; our own
+one-GPU jobs (copy-order test 17:5xZ, `dense_te_cp1` rank 0 at 18:07Z) were admitted past the
+waiting four-GPU job. Found by a read-only reading at 18:24Z (Pi `cp2-recording-eta-1126`); the
+lead's earlier accounting had assumed the recording was running. It reached `Starting` on node
+`gpu-h800-0260` at about 18:37Z after two legacy rank jobs finished (18:27Z and before 18:35Z).
+Lesson: check the phase of a multi-GPU job before submitting further one-GPU jobs of the same
+task; a waiting multi-GPU job can be passed by smaller ones.
+
+**Ticket 01 jobs.** `dense_te_cp1` rank 0 `exp-1126-020727-516044` (running since 18:08Z, node
+`gpu-h800-0157`), rank 1 `exp-1126-023815-170597` (created 18:38Z after the recording was bound;
+admission counted the recording through a sibling receipt placed in the CP worktree's task
+directory, nodes `0157` and `0260` excluded).
+
+**Legacy `dense_overlap` (marker `20261121b3formal6`).** `exp-1125-211214-774277` and
+`exp-1125-211505-755540` Succeeded (the latter at 18:27:16Z); `exp-1125-211010-915924` still
+running.
+
+**Implementer queue (one request at a time on the host service).** `05521516` elapsed-time
+landmarks in an unprofiled replay (budgets worktree, running); `c783f587` forward lane order bound
+to the measured regime (`codex/assignment_cp2_forward_lane_order_1126.md`, this checkout, files
+not bound by the recording, queued).
