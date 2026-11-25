@@ -30,7 +30,13 @@ def modules(monkeypatch):
     return result
 
 
-def native_fixture(modules, case, task):
+def native_fixture(modules, case, task, monkeypatch):
+    # Bind a source from this fixture's checkout without requiring the external target tree.
+    target = task / "pinned-target"
+    target.mkdir()
+    target_entry = target / "pretrain_gpt.py"
+    target_entry.write_text("# synthetic pinned entry\n")
+    monkeypatch.setattr(modules.timing, "TARGET", target)
     task.chmod(0o755)
     task.parent.chmod(0o755)
     specification = modules.cases.get_case(case)
@@ -58,7 +64,8 @@ def native_fixture(modules, case, task):
     core = modules.timing.ROOT / "megatron/profiler/core020_capture.py"
     evidence["readiness"].write_text(json.dumps({"passed": True, "execution_completed": True,
         "dense_replay": {"passed": True}, "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40,
-            "timed_parallel_metadata_records": 40}, "source_sha256": {str(core): modules.timing.sha256(core)}}))
+            "timed_parallel_metadata_records": 40}, "source_sha256": {str(path): modules.timing.sha256(path)
+                for path in (core, target_entry)}}))
     for path in task.glob("*.json"):
         path.chmod(0o644)
     return business
@@ -68,7 +75,7 @@ def native_fixture(modules, case, task):
 @pytest.mark.parametrize("rank", range(8))
 def test_all_rank_commands_counts_order_and_short_socket(modules, monkeypatch, tmp_path, case, rank):
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    native_fixture(modules, case, tmp_path)
+    native_fixture(modules, case, tmp_path, monkeypatch)
     specification = modules.cases.get_case(case)
     rows = modules.timing.rank_commands(modules.timing.CLOUD / "new", rank, case)
     assert len(rows) == 12 and (rows[0]["repetition"], rows[0]["mode"]) == (0, "on")
@@ -103,7 +110,7 @@ def test_dense_registry_preserves_default_protocol_and_command_order(modules):
 @pytest.mark.parametrize("case", QWEN)
 def test_registry_matrix_preparation_with_qualified_fixtures(modules, monkeypatch, tmp_path, case):
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    native_fixture(modules, case, tmp_path)
+    native_fixture(modules, case, tmp_path, monkeypatch)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
     plan = modules.timing.prepare_matrix(case)
     modules.timing.validate_matrix(plan)
@@ -153,7 +160,7 @@ def platform_reader(client, name, replicas=False):
 @pytest.mark.parametrize("committed", [0, 1, 8])
 def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monkeypatch, tmp_path, case, committed):
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    business = native_fixture(modules, case, tmp_path)
+    business = native_fixture(modules, case, tmp_path, monkeypatch)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
     plan = modules.native.prepare_plan(case, "fresh", tmp_path)
     (tmp_path / "live.json").write_text(json.dumps({"name": "active", "gpu": committed}))
@@ -187,7 +194,7 @@ def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monk
 @pytest.mark.parametrize("case", QWEN)
 def test_native_changed_source_is_rejected_before_platform(modules, monkeypatch, tmp_path, case):
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    native_fixture(modules, case, tmp_path)
+    native_fixture(modules, case, tmp_path, monkeypatch)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
     plan = modules.native.prepare_plan(case, "hash", tmp_path)
     (tmp_path / "configuration.json").write_text("changed")
@@ -305,7 +312,7 @@ def test_qwen_native_steps_are_rank_maxima_and_not_cross_repetition(modules, tmp
 @pytest.mark.parametrize("case", QWEN)
 def test_native_release_verifies_bound_plan_terminal_resources_and_business(modules, monkeypatch, tmp_path, case):
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    native_fixture(modules, case, tmp_path)
+    native_fixture(modules, case, tmp_path, monkeypatch)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [])
     plan = modules.native.prepare_plan(case, "release", tmp_path)
     Path(plan["plan_path"]).write_text(json.dumps(plan))
@@ -331,7 +338,7 @@ def test_native_release_verifies_bound_plan_terminal_resources_and_business(modu
 @pytest.mark.parametrize("kind", ["native", "formal", "admission"])
 def test_qwen_cpu_launcher_prepares_case_bound_zero_gpu_dry_run(modules, monkeypatch, tmp_path, case, kind):
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    native_fixture(modules, case, tmp_path)
+    native_fixture(modules, case, tmp_path, monkeypatch)
     specification = modules.cases.get_case(case)
     native_receipt = {"image": modules.cases.IMAGE, "terminal": {"phase": "Succeeded"},
         "freeze_released": True, "owner_exit_code": 0, "source_hashes_unchanged": True, "case": case}
@@ -452,7 +459,7 @@ def test_qwen_capture_validation_requires_every_step_and_exact_route_replay(modu
 def test_native_worker_runs_six_fresh_processes_and_preserves_rank_maxima(modules, monkeypatch, tmp_path, case):
     cloud = tmp_path / "cloud"
     cloud.mkdir()
-    business = native_fixture(modules, case, tmp_path)
+    business = native_fixture(modules, case, tmp_path, monkeypatch)
     commands = modules.native.native_commands(case, business, cloud)
     arguments = modules.cases.training_arguments(case, business)
     plan = {"case": case, "commands": commands, "cloud_directory": str(cloud),
@@ -673,7 +680,7 @@ def test_further_qwen_case_needs_one_registry_entry_not_caller_changes(modules, 
     specification = replace(modules.cases.get_case("expert_replicas"), name="additional_qwen",
         native_stem="additional_native", operand_stem="additional_operand", residual_policies={"native": None, "fake": None})
     monkeypatch.setitem(modules.cases.CASES, specification.name, specification)
-    business = native_fixture(modules, specification.name, tmp_path)
+    business = native_fixture(modules, specification.name, tmp_path, monkeypatch)
     rows = modules.timing.rank_commands(modules.timing.CLOUD / "additional", 7, specification.name)
     assert len(rows) == 12 and rows[0]["mode"] == "on" and rows[0]["case"] == specification.name
     assert len(modules.native.native_commands(specification.name, business, modules.timing.CLOUD / "additional")) == 6

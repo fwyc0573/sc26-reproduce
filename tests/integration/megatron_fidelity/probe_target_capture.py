@@ -18,6 +18,56 @@ def load(name, path):
     return module
 
 
+def check_reduction_callers(capture, cmd, torch):
+    class Command(cmd.CMD):
+        def __init__(self, **kwargs):
+            super().__init__(use_cuda=False, **kwargs)
+
+    meter = capture.CoarseCapture(Command, 0, "on")
+    meter.rank, meter.stage = 2, 1
+    meter.current = {"ordinal": 0, "commands": [], "gradient_bucket_events": []}
+    model = SimpleNamespace(ddp_config=SimpleNamespace(overlap_grad_reduce=True))
+    calls = []
+
+    def observe(fail=False):
+        calls.append(meter.active_command)
+        if fail:
+            raise LookupError("failed reduction")
+
+    config = SimpleNamespace(grad_sync_func=[observe, observe], finalize_model_grads_func=observe)
+    try:
+        with meter.reduction_phase(config, [model, model]):
+            raise AssertionError("Virtual pipeline capture must refuse before the schedule runs")
+    except ValueError as error:
+        assert "virtual pipeline" in str(error) and "2 model chunks" in str(error)
+    assert config.grad_sync_func == [observe, observe] and not calls
+
+    config.grad_sync_func = observe
+    with patch.object(torch.cuda, "synchronize", lambda: None), meter.reduction_phase(config, [model]):
+        for failed_call in ("launch", "finalize"):
+            try:
+                config.grad_sync_func(fail=failed_call == "launch")
+                config.finalize_model_grads_func(fail=True)
+            except LookupError as error:
+                assert str(error) == "failed reduction"
+            else:
+                raise AssertionError("Lost reduction failure")
+            assert not meter.current["commands"] and not meter.traces.get(2)
+            assert meter.active_command is None and Command.get_current_cmd() is None
+        calls.clear()
+        for _ in range(2):
+            config.grad_sync_func()
+            config.finalize_model_grads_func()
+        first, first_wait, second, second_wait = calls
+        assert first is first_wait and second is second_wait and first.cmd_uid != second.cmd_uid
+        assert [row["trace"] for row in meter.current["commands"]] == [str(first), str(second)]
+        assert meter.traces[2] == [str(first), str(second)]
+    assert config.grad_sync_func is observe and config.finalize_model_grads_func is observe
+    config.finalize_model_grads_func = None
+    with meter.reduction_phase(config, [model]):
+        assert config.finalize_model_grads_func is None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
@@ -33,6 +83,8 @@ def main():
     root = Path(__file__).resolve().parents[3]
     capture = load("target_capture_probe", root / "megatron/profiler/core020_capture.py")
     cmd = load("target_capture_cmd_probe", root / "megatron/profiler/cmd.py")
+
+    check_reduction_callers(capture, cmd, torch)
 
     def require_phase(operation, phase):
         if mode in ("nvtx", "on_nvtx"):

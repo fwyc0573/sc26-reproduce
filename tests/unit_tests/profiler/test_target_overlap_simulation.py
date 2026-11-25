@@ -262,11 +262,13 @@ def test_native_profile_alignment_uses_trigger_uid_and_gpu_compute_union(modules
             (2000000, 2100000, 1, "ddp_grad_bucket|rank=0|buffer=0|bucket=0")])
         ranges = analysis.overlap_profile_ranges(connection)
     fields = comparison_fixture()[0][0]["communication"][0]["trace_metadata"]
-    fields.update(iter=5)
+    fields.update(iter=5, completion_source="finish_grad_sync_return")
     lines = [trace_line(0, "ddp_grad_comm", **fields)]
     step = {"start_ns": 0, "end_ns": 20000000,
             "activities": [{"start_ns": 3000000, "end_ns": 5000000, "kind": "compute"}]}
     row = analysis.native_overlap_timeline(lines, step, ranges, 0, 5)
+    assert "return from finish_grad_sync" in row["timing_basis"]
+    assert row["communication"][0]["trace_metadata"]["completion_source"] == "finish_grad_sync_return"
     measured = q6._rank_overlap(row, native=True)
     assert measured["buckets"][0]["launch_offset_ms"] == 2
     assert measured["buckets"][0]["hidden_ms"] == 2

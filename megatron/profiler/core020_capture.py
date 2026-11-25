@@ -5,6 +5,7 @@ from functools import wraps
 from importlib import import_module
 import inspect
 import math
+import sys
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -223,9 +224,15 @@ class CoarseCapture:
                 return function(bucket_group, *args, **kwargs)
         return synchronize
 
+    @staticmethod
+    def overlaps_grad_reduce(model_chunk):
+        """Plain schedule callers have no DDP buckets to overlap."""
+        ddp_config = getattr(model_chunk, "ddp_config", None)
+        return ddp_config is not None and ddp_config.overlap_grad_reduce
+
     @contextmanager
     def reduction_phase(self, config, model):
-        """Hold the step's one data-parallel reduction command across both of its call sites.
+        """Share one data-parallel reduction command between launch and finalize on each attempt.
 
         On pipeline stages after the first the schedule withholds ``enable_grad_sync()`` through the
         whole backward (schedules.py:2473-2474 and 2503-2504 guard it with ``grad_sync_first_stage``),
@@ -242,33 +249,64 @@ class CoarseCapture:
         simulator needs it to pair the command with the bucket records; without it the command reads
         as a shape-less synchronous reduction, which drops both the wait and the command's own work.
         """
+        if len(model) > 1:
+            raise ValueError("Reduction capture does not support virtual pipeline parallelism "
+                             f"({len(model)} model chunks)")
         launch_grads, finalize_grads = config.grad_sync_func, config.finalize_model_grads_func
-        overlapped = model[0].ddp_config.overlap_grad_reduce
+        semantics = "wait_flush_only" if self.overlaps_grad_reduce(model[0]) else None
+        active = False
         span = ExitStack()
-        entered = []
+
+        @contextmanager
+        def attempt():
+            nonlocal active
+            # A finish can emit buckets before a later finish or the finalizer raises.
+            # CMD also writes its raw line on exceptional exit. Discard both representations.
+            trace_start = len(self.traces.get(self.rank, ()))
+            command_start = len(self.current["commands"])
+            event_start = len(self.current["gradient_bucket_events"])
+            active = True
+            try:
+                with self.operation("dp_allreduce", "finalize", op_semantics=semantics):
+                    yield
+            except BaseException:
+                if self.rank in self.traces:
+                    del self.traces[self.rank][trace_start:]
+                del self.current["commands"][command_start:]
+                del self.current["gradient_bucket_events"][event_start:]
+                self._overlap_bucket_pending.clear()
+                raise
+            finally:
+                active = False
 
         def enter():
-            if not entered:
-                entered.append(span.enter_context(self.operation("dp_allreduce", "finalize",
-                    op_semantics="wait_flush_only" if overlapped else None)))
+            if not active:
+                span.enter_context(attempt())
 
         @wraps(finalize_grads)
         def finalize(*args, **kwargs):
             enter()
-            try:
+            with span:
                 return finalize_grads(*args, **kwargs)
-            finally:
-                span.close()
 
         @wraps(launch_grads)
         def launch(*args, **kwargs):
             enter()
-            return launch_grads(*args, **kwargs)
+            try:
+                return launch_grads(*args, **kwargs)
+            except BaseException:
+                # The caller can catch this and retry without leaving the step.
+                span.__exit__(*sys.exc_info())
+                raise
 
-        with span, ExitStack() as patches:
-            patches.enter_context(patch.object(config, "finalize_model_grads_func", finalize))
-            if launch_grads is not None:
-                patches.enter_context(patch.object(config, "grad_sync_func", launch))
+        with ExitStack() as patches, span:
+            # A backward hook can leave a pending bucket even before the schedule calls launch.
+            patches.callback(self._overlap_bucket_pending.clear)
+            # One command spans launch and finalize, so a caller without a finalizer gets neither.
+            if finalize_grads is not None:
+                patches.enter_context(patch.object(config, "finalize_model_grads_func", finalize))
+                if launch_grads is not None:
+                    patches.enter_context(patch.object(config, "grad_sync_func", launch))
             yield
 
     def _overlap_gradient_buckets(self, bucket_group, function, args, kwargs, current):
@@ -373,7 +411,7 @@ class CoarseCapture:
         return result
 
     def finish_gradient_buckets(self, function):
-        """Record completion and the host wait envelope for asynchronous DP buckets."""
+        """Record the host observation and wait envelope for asynchronous DP buckets."""
         @wraps(function)
         def finish(bucket_group, *args, **kwargs):
             current = self.cmd_type.get_current_cmd() or self.active_command
@@ -407,12 +445,14 @@ class CoarseCapture:
             record["wait_start_timestamp_ms"] = wait_start
             record["wait_end_timestamp_ms"] = wait_end
             if record["completion_observed_timestamp_ms"] is None:
+                # Coalesced collectives have no per-bucket future. This is the host
+                # return from finish_grad_sync, not a device completion timestamp.
                 record["completion_observed_timestamp_ms"] = wait_end
                 record["completion_source"] = "finish_grad_sync_return"
             record["status"] = "failed" if failure else "completed"
-            completion = record["completion_observed_timestamp_ms"]
-            record["duration"] = round(max(0.0, completion - record["launch_timestamp_ms"]), 2)
-            record["timestamp"] = completion
+            observed_end = record["completion_observed_timestamp_ms"]
+            record["duration"] = round(max(0.0, observed_end - record["launch_timestamp_ms"]), 2)
+            record["timestamp"] = observed_end
             fields = {key: value for key, value in record.items() if not key.startswith("_")}
             self.cmd_type.emit_trace_event(
                 rank_id=record["_rank_id"],

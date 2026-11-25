@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
 | 2026-11-24 | Extended the simulator to consume a reduction command that launched its own gradient buckets: ordered replay inside the wait, native overlay records accepted with the calibration moved onto the prediction, and two end-to-end gates plus a neutering control. |
 | 2026-11-24 | Diagnosed the pipeline-bubble reduction launch on stages after the first; rejected the first un-entered-CMD fix on self-review and replaced it with the shared `reduction_phase` command; labelled the overlapped reduction command `wait_flush_only` after measuring that the simulator otherwise drops both the asynchronous wait and the command's own work; measured the two remaining simulator-side blockers for Q6 on an overlap case. |
 | 2026-11-24 | Deleted the 485 GB of superseded attempt-1 operands with the release verified unchanged before and after; rejected the Qwen overlap routing slice on review (seven findings, two critical) and dispatched the corrections; accepted and committed milestone 2b overlap simulation as `0a1767f`; recorded the stale residual-policy source binding. |
@@ -7404,3 +7405,90 @@ Full evidence: [test_report_2026-11-21_b4_reruns_and_dense_overlap_native_attemp
   `init_process_group("gloo", ...)` with `gloo/transport/tcp/device.cc:186 ... Operation not
   permitted`, the same namespace limit that keeps the two gloo tests red, so the end-to-end
   readiness run stays on the HOST executor.
+
+### 2026-11-25 — Caller-contract and evidence-gate slice landed and reviewed (completed)
+
+Scope: the seven caller/evidence items of the `codex-review-55449a92` report (F009, F010, F011,
+F012, F014, section 5 item 5, and F001 wording). Delegated to `codex-implement` under
+`codex/assignment_caller_contracts_1124.md`; returned as
+`codex-implement-110360ac-7ddc-410d-92f4-cb412f01e506/implementation.md`, nine Python files,
++235/-55, with `megatron-sim-engine/src/core/simu_engine.py` and every receipt JSON untouched. The
+eight replay-fidelity findings (F002-F008, F013) stay deliberately out of this slice.
+
+What the slice changed, by item:
+
+- F009. `CoarseCapture.overlaps_grad_reduce` now owns the model-level overlap decision and returns
+  False when a chunk carries no `ddp_config`, so `probe_target_pipeline_schedule.py`'s plain
+  `torch.nn.Module` no longer raises `AttributeError` before the first forward.
+- F010. `reduction_phase` refuses more than one model chunk before touching either callback, with a
+  message naming virtual pipeline parallelism and the chunk count, instead of the former
+  `TypeError: 'list' object is not callable`. No multi-chunk attribution machinery was added.
+- F011. The span's lifetime is now one reduction attempt: `finalize` closes it, a later launch opens
+  a new one, and an attempt that raised truncates its own commands, bucket events and raw trace
+  suffix and clears pending bucket state, so a failed reduction contributes no accepted record.
+- F012. `probe_target_gradient_buckets.py` records the repository-root modules it actually loaded,
+  and `prepare_target_dense_overlap_timing_cpu.py` adds the simulator entry explicitly and merges
+  each child probe's own digest map through a new `source_manifest` that rejects conflicting
+  observations.
+- F014. The capture-fixture gate compares `Counter` of full `(record_overlap_events, timing_mode,
+  stage)` triples against the required 16-cell product, so neither a missing cell nor a duplicate
+  pad passes.
+- Section 5 item 5. New `readiness_source_drift` in `target_dense_timing_matrix.py`, shared by all
+  three readiness consumers, requires a non-empty matching digest set under the resolved pinned
+  checkout and rejects a receipt declaring a different `target_source`. The twelve synthetic Qwen
+  fixtures now create a real file under their own temporary target rather than being exempted.
+- F001. `analyze_target_dense_q6.py` shares one `NATIVE_BUCKET_TIMING_BASIS` string between the
+  per-rank timeline and the formal report, stating that the interval runs from the NVTX launch
+  marker to a host observation — a future callback where one exists, otherwise the return from
+  `finish_grad_sync` — and that neither measures per-bucket GPU completion. Published record keys
+  and every computed number are unchanged; `completion` was renamed to `observed_end` locally only.
+
+My own review of the diff found three branches guarding states no caller can reach, and I removed
+them rather than commit them:
+
+1. `reduction_phase` gated its patch installation on `self.current is not None`. The only install
+   site is the `step()` wrapper, which sets `self.current` before entering the phase and clears it
+   in its `finally`, and all three probe callers set it too, so the conjunct was never False.
+   Removed, leaving the reachable `finalize_grads is not None` test with a comment stating why a
+   caller without a finalizer gets neither patch: one command spans both call sites.
+2. The attempt-rollback read `self.current.get("gradient_bucket_events", ())` and guarded its
+   deletion with `"gradient_bucket_events" in self.current`. `train_step` seeds that list, as the
+   bubble-launch probe's own comment records; only the new capture-probe fixture omitted it. Seeded
+   the key in the fixture and made the truncation unconditional.
+3. `readiness_source_drift` required `passed and Path(path).resolve().is_relative_to(TARGET)` over
+   entries that `target_source_drift` had already filtered by exactly that predicate. Reduced to
+   `target and all(target.values())`.
+
+Verification, lead namespace, `/data/ycfeng/envs/megatron-core020-cu130/bin/python -B` with
+`CUDA_VISIBLE_DEVICES=`, `PYTHONDONTWRITEBYTECODE=1`, `MASTER_ADDR=127.0.0.1`,
+`TMPDIR=/data/ycfeng/tmp/review-110360ac-1125`, `SIMULATOR_HARDWARE_TYPE=H800_SXM`:
+
+- `probe_target_capture.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b` prints
+  `TARGET_CAPTURE_CPU_PASS 16`, before and after my three edits.
+- `probe_target_gradient_buckets.py` prints `TARGET_GRADIENT_BUCKETS_PASS 16`, and its emitted
+  `source_sha256` holds 27 repository-root entries, all absolute, including
+  `megatron-sim-engine/src/core/simu_engine.py` and the simulator's whole import closure. That is
+  F012 measured rather than asserted.
+- `pytest tests/unit_tests/profiler -q -p no:randomly --continue-on-collection-errors` gives
+  `23 failed, 781 passed, 1 error`. The 23 failing nodes are exactly the known-red set (20 stale
+  residual-policy cases, 2 gloo, 1 order-sensitive process-group shutdown) and the error is the
+  known `test_scaling_replay_cache_paths.py` collection failure; the baseline was `23 failed, 776
+  passed, 1 error`, so the five new cases all pass and nothing regressed.
+- The three focused suites together (`test_target_dense_timing_matrix.py`,
+  `test_target_timing_cases.py`, `test_target_overlap_simulation.py`) give `319 passed` after my
+  edits, which includes the persistent `missing_readiness_target` and `other_readiness_target`
+  refusal controls that cover the function I simplified.
+
+Newly established fact worth carrying forward: the `codex-implement` executor's namespace does
+permit gloo's TCP device, so it ran the full readiness producer
+`prepare_target_dense_overlap_timing_cpu.py` end to end for both overlap families, reporting 1,689
+Dense and 1,700 Qwen frozen sources (1,653 pinned-target paths and 18 simulator sources each). The
+lead namespace still cannot, so an end-to-end readiness run has two viable executors now, not only
+the HOST route through Pi. Those runs wrote to scratch, not to the task directory, so the committed
+receipts are unaffected and the releasable readiness still has to be produced under a fresh marker.
+
+Not done in this slice, by design: the eight replay-fidelity findings in `simu_engine.py`; the
+pre-existing path where a caller registers a finalizer, launches, and returns without ever calling
+finalize, which still leaves the range open over trailing work (the pinned registered schedule
+always calls its finalizer); and the physical mapping from coalesced CUDA activity to member
+buckets, which stays deferred to the analysis stage.

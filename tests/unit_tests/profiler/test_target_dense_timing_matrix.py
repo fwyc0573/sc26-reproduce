@@ -3,6 +3,7 @@
 from collections import Counter
 import copy
 import importlib
+from itertools import product
 import json
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
@@ -740,7 +741,7 @@ def test_prepare_qwen_overlap_matrix_uses_shared_complete_prerequisites(modules,
     "cpu_file", "cpu_arguments", "cpu_hash", "native_target_hash", "training_arguments",
     "deterministic_backward", "empty_layout", "duplicate_layout", "missing_bucket", "duplicate_bucket",
     "readiness_hash", "qualification_hash", "unmeasured_replay", "native_not_released", "qualification_not_released",
-    "capture_seam", "gradient_bucket",
+    "capture_seam", "gradient_bucket", "missing_readiness_target", "other_readiness_target",
 ])
 def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypatch, tmp_path, failure):
     case, files, docs, save = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
@@ -776,6 +777,12 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
         docs["qualification"]["reductions"].append(copy.deepcopy(docs["qualification"]["reductions"][-1]))
     elif failure == "unmeasured_replay":
         docs["readiness"]["dense_replay"]["cases"] = []
+    elif failure == "missing_readiness_target":
+        sources = docs["readiness"]["source_sha256"]
+        docs["readiness"]["source_sha256"] = {path: digest for path, digest in sources.items()
+            if not Path(path).is_relative_to(modules.timing.TARGET)}
+    elif failure == "other_readiness_target":
+        docs["readiness"]["target_source"] = str(tmp_path / "other-checkout")
     elif failure == "capture_seam":
         docs["readiness"]["capture_fixture"]["passed"] = False
     elif failure == "gradient_bucket":
@@ -857,6 +864,35 @@ def test_overlap_readiness_freezes_executed_probes_and_transitive_imports(module
     paths = set(readiness.source_paths(modules.cases.get_case(case_name), Path("/absent"), probes))
     assert set(probes) <= paths
     assert {INTEGRATION / name for name in ("target_reduction_capture.py", "capture_target_native.py")} <= paths
+    assert ROOT / "megatron-sim-engine/src/core/simu_engine.py" in paths
+
+
+@pytest.mark.parametrize("pad", [False, True])
+def test_overlap_readiness_refuses_missing_capture_cell_even_if_padded(modules, pad):
+    readiness = importlib.import_module("prepare_target_dense_overlap_timing_cpu")
+    rows = [dict(record_overlap_events=flag, timing_mode=mode, stage=stage)
+            for flag, mode, stage in product((False, True), modules.timing.MODES, (0, 1))]
+    report = dict(passed=True, execution_completed=True, cases=rows)
+    readiness.capture_fixture_ready(report)
+    rows.remove(dict(record_overlap_events=True, timing_mode="off", stage=1))
+    if pad:
+        rows.append(rows[0])
+    with pytest.raises(ValueError, match=r"missing .*True, 'off', 1"):
+        readiness.capture_fixture_ready(report)
+
+
+def test_readiness_preserves_child_digests_and_rejects_drift(modules, monkeypatch, tmp_path):
+    readiness = importlib.import_module("prepare_target_dense_overlap_timing_cpu")
+    monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
+    helper = tmp_path / "helpers_cpp.so"
+    helper.write_bytes(b"observed by child")
+    child = {"source_sha256": {str(helper): modules.timing.sha256(helper)}}
+    assert readiness.source_manifest([], [child]) == child["source_sha256"]
+    helper.write_bytes(b"changed after child ran")
+    with pytest.raises(ValueError, match="changed during preparation"):
+        readiness.source_manifest([], [child])
+    with pytest.raises(ValueError, match="different digests"):
+        readiness.source_manifest([helper], [child])
 
 
 @pytest.mark.parametrize("case_name", ["dense", "dense_overlap"])

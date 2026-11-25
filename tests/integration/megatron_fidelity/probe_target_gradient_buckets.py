@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack, contextmanager
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -234,7 +235,6 @@ def check_pipeline_bubble_launch(torch, buffers, config_type, capture, cmd, timi
 
 def check_bucket_replay_handles(torch, buffers, config_type):
     """Run production overlap replay through the target's real DDP wait path."""
-    import hashlib
     import importlib
     from contextlib import nullcontext
     from dense_reduction_replay import DenseReductionCapture
@@ -560,6 +560,13 @@ def main():
         'execution_completed': True, 'passed': True, 'python': sys.version,
         'torch': torch.__version__, 'cases': cases, 'bucket_replay_fixture': replay_fixture,
         'scope': 'Pinned native CPU gradient bucket methods with transport, coalescing and CUDA-stream fixtures. Synchronous bucket metadata reaches parser and participant matching with padded bytes. Overlap bucket launch, completion-bound, wait-envelope and bucket-layout records are emitted while native transport is preserved, both when the backward hooks dispatch on the first pipeline stage and when the schedule launches from the pipeline bubble on later stages. This fixture does not qualify physical GPU completion timing, NCCL overlap or simulator accuracy.'}
+    # The parser and its local imports live outside the integration scripts' import scan.
+    # Include dynamic replay imports too; the native preparation reports the target separately.
+    imported = {Path(filename).resolve() for module in tuple(sys.modules.values())
+                if module is not None and isinstance(filename := vars(module).get('__file__'), str)
+                and Path(filename).is_relative_to(root)}
+    result['source_sha256'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                               for path in sorted(imported)}
     with options.output.open('x') as stream:
         json.dump(result, stream, indent=2)
     print('TARGET_GRADIENT_BUCKETS_PASS', len(cases), flush=True)

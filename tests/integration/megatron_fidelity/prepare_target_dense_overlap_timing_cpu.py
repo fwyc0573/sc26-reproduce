@@ -1,6 +1,8 @@
 """Prepare CPU readiness for registered overlap timing cases."""
 
 import argparse
+from collections import Counter
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -26,10 +28,32 @@ def source_paths(case, target, probe_scripts):
     # The native preparation probe runs the all-rank capture as a subprocess, so import tracing
     # cannot reach it even though the readiness evidence comes out of it.
     paths.add(Path(__file__).resolve().parent / "capture_target_native.py")
+    paths.add(timing.ROOT / "megatron-sim-engine/src/core/simu_engine.py")
     paths.update(target.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
     paths.add(case.configuration.resolve())
     return sorted(path.resolve() for path in paths)
+
+
+def capture_fixture_ready(capture):
+    cells = Counter((row["record_overlap_events"], row["timing_mode"], row["stage"])
+                    for row in capture["cases"])
+    expected = Counter(product((False, True), timing.MODES, (0, 1)))
+    timing.require(capture["passed"] and capture["execution_completed"] and cells == expected,
+                   f"Incomplete capture seam fixture: missing {list((expected - cells).elements())}, "
+                   f"extra {list((cells - expected).elements())}")
+
+
+def source_manifest(paths, children):
+    hashes = {str(path): timing.sha256(path) for path in paths}
+    for child in children:
+        for path, observed in child["source_sha256"].items():
+            timing.require(hashes.setdefault(path, observed) == observed,
+                           f"CPU readiness probes observed different digests for {path}")
+    timing.verify_readable(hashes)
+    timing.require(all(timing.verify_hashes(hashes).values()),
+                   "CPU readiness source freeze changed during preparation")
+    return hashes
 
 
 def prepare(case_name, target_source, temporary_directory, native_cpu_output, output):
@@ -83,11 +107,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
                    "All-rank native CPU preparation is incomplete")
     capture = json.loads(capture_report.read_text())
     bucket = json.loads(bucket_report.read_text())
-    timing.require(capture["passed"] and capture["execution_completed"]
-                   and {row["record_overlap_events"] for row in capture["cases"]} == {False, True}
-                   and {row["timing_mode"] for row in capture["cases"]} == {"off", "on", "nvtx", "on_nvtx"}
-                   and {row["stage"] for row in capture["cases"]} == {0, 1},
-                   "Pinned target capture seam fixture does not cover both reduction configurations")
+    capture_fixture_ready(capture)
     timing.require(bucket["passed"] and bucket["execution_completed"]
                    and bucket["bucket_replay_fixture"]["passed"]
                    and bucket["bucket_replay_fixture"]["production_replay_patch_installed"]
@@ -99,10 +119,12 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
         "bucket_fixture": {"passed": True, "report": str(bucket_report),
             "report_sha256": timing.sha256(bucket_report), "cases": len(bucket["cases"]),
             "replay": bucket["bucket_replay_fixture"]}}
+    children = [native_cpu, bucket]
     if case.family == "dense":
         replay = json.loads(replay_report.read_text())
         timing.require(replay["passed"] and replay["execution_completed"],
                        "Pinned target Dense state/pipeline replay fixture is incomplete")
+        children.append(replay)
         probe_reports.update(
             replay={"passed": True, "report": str(replay_report),
                 "report_sha256": timing.sha256(replay_report), "cases": len(replay["cases"])})
@@ -117,6 +139,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
                        and dense["cases"] and all(row["passed"] for row in dense["cases"])
                        and {row["mode"] for row in dense["cases"]} == {"operand", "timed"},
                        "Pinned target Qwen overlap reduction replay fixture is incomplete")
+        children.append(parallel)
         probe_reports.update(parallel_replay={"passed": True, "report": str(replay_report),
             "report_sha256": timing.sha256(replay_report),
             "timed_parallel_replay_boundaries_exact": parallel["timed_parallel_replay_boundaries_exact"],
@@ -124,18 +147,15 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
             dense_replay={**dense, "report": str(dense_report),
                 "report_sha256": timing.sha256(dense_report)})
     paths = source_paths(case, target, [Path(command[2]) for command in commands])
-    timing.verify_readable(paths)
     report = {"case": case.name, "target_source": str(target),
         "target_commit": json.loads(case.configuration.read_text())["target_commit"],
         "execution_completed": True, "passed": True, "native_cpu_preparation": {
             "passed": True, "report": str(cpu_report), "report_sha256": timing.sha256(cpu_report), "ranks": case.world},
         "probes": probes, "python": sys.version, **probe_reports,
-        "source_sha256": {str(path): timing.sha256(path) for path in paths}}
+        "source_sha256": source_manifest(paths, children)}
     output_path = Path(output).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     timing.write_json(output_path, report, exclusive=True)
-    timing.require(all(timing.verify_hashes(report["source_sha256"]).values()),
-                   "CPU readiness source freeze changed during preparation")
     print("TARGET_OVERLAP_TIMING_CPU_READY", case.name, output_path, flush=True)
     return report
 

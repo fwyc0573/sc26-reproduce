@@ -27,6 +27,12 @@ TASK = ROOT / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
 CLOUD_BASE = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112")
 PYTHON = "/data/ycfeng/envs/megatron-core020-cu130/bin/python"
 
+NATIVE_BUCKET_TIMING_BASIS = (
+    "Each interval starts at the bucket's NVTX launch marker and uses the elapsed host time from "
+    "launch to observation. With a per-bucket future the observation is its callback; for pinned "
+    "coalesced reductions it is the return from finish_grad_sync. Neither measures per-bucket GPU completion."
+)
+
 
 def read_json(path):
     return json.loads(Path(path).read_text())
@@ -198,7 +204,7 @@ def native_overlap_timeline(lines, step, ranges, rank, ordinal):
 
     perf_counter and Nsight timestamps are not assumed to share an epoch. The
     marker begins just after the recorded launch sample; use its start as the
-    profile-domain launch anchor and retain the observed completion duration.
+    profile-domain launch anchor and retain the launch-to-host-observation interval.
     """
     events = [fields for observed_rank, name, fields in map(trace_utils.parse_trace_line, lines)
               if name == "ddp_grad_comm" and observed_rank == rank and fields.get("iter") == ordinal]
@@ -227,13 +233,13 @@ def native_overlap_timeline(lines, step, ranges, rank, ordinal):
             raise ValueError("Native bucket launch marker was matched more than once")
         used_markers.add(marker_identity)
         launch = event["launch_timestamp_ms"]
-        completion = event["completion_observed_timestamp_ms"]
-        if not all(isinstance(value, (int, float)) and math.isfinite(value) for value in (launch, completion)) or completion < launch:
-            raise ValueError("Native bucket has invalid observed launch/completion timestamps")
+        observed_end = event["completion_observed_timestamp_ms"]
+        if not all(isinstance(value, (int, float)) and math.isfinite(value) for value in (launch, observed_end)) or observed_end < launch:
+            raise ValueError("Native bucket has invalid launch or host observation timestamps")
         start = marker["start_ns"] / 1e6
         communication.append({"name": "dp_allreduce", "cmd_uid": event["comm_uid"],
-            "join_time": start, "finish_time": start + completion - launch,
-            "duration": completion - launch, "trace_metadata": {"trace_event_type": "ddp_grad_comm", **event},
+            "join_time": start, "finish_time": start + observed_end - launch,
+            "duration": observed_end - launch, "trace_metadata": {"trace_event_type": "ddp_grad_comm", **event},
             "launch_marker_start_ns": marker["start_ns"],
             "profile_minus_capture_launch_ms": start - launch})
     if len(used_markers) != len(buckets):
@@ -241,7 +247,7 @@ def native_overlap_timeline(lines, step, ranges, rank, ordinal):
     return {"rank": rank, "compute": compute, "communication": communication,
             "compute_intervals_ms": [[row["start_ns"] / 1e6, row["end_ns"] / 1e6]
                                      for row in step["activities"] if row["kind"] == "compute"],
-            "timing_basis": "per-bucket NVTX launch anchor plus actual observed completion duration"}
+            "timing_basis": NATIVE_BUCKET_TIMING_BASIS}
 
 
 def attribute_native(inputs, directory, output, case="dense"):
@@ -496,7 +502,9 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
                    "simulated_serialized": all(row["simulated_serialized"] for row in comparisons),
                    "exact_bucket_match": complete and all(row["exact_bucket_match"] for row in comparisons),
                    "thresholds": None,
-                   "native_timing_basis": "Native NVTX bucket launch marker, actual callback completion duration, and same-rank GPU compute activity union. Marker push follows the perf_counter launch sample; alignment is per bucket, not a calibrated shared clock."}
+                   "native_timing_basis": (NATIVE_BUCKET_TIMING_BASIS + " Hidden time is the intersection of this "
+                       "interval with same-rank GPU compute activity. The marker follows the host launch "
+                       "sample; there is no calibrated shared clock.")}
     native_label = "native_dw" if case.name == "dense" else "native_reference"
     result = {"attribution": {native_label: native, "fake_nvtx": by_mode["nvtx"], "fake_on_nvtx": by_mode["on_nvtx"]},
             "compute": compute, "explanatory_compute": explanatory,

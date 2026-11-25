@@ -225,6 +225,16 @@ def target_source_drift(frozen, submitted=()):
     return under_target, drift
 
 
+def readiness_source_drift(receipt, submitted):
+    if "target_source" in receipt:
+        require(Path(receipt["target_source"]).resolve() == TARGET,
+                "CPU readiness observed a different target checkout")
+    target, drift = target_source_drift(receipt["source_sha256"], submitted)
+    require(target and all(target.values()),
+            "CPU readiness has missing or changed pinned target sources")
+    return drift
+
+
 def verify_readable(paths):
     for path in paths:
         path = Path(path)
@@ -268,10 +278,9 @@ def prerequisites(paths, case="dense", task=None):
                 and cpu["arguments"] == training_arguments(case, native)
                 and all(cpu_target.values()),
                 "Dense overlap native CPU preparation is incomplete or stale")
-        readiness_target, readiness_drift = target_source_drift(readiness["source_sha256"], paths)
+        readiness_drift = readiness_source_drift(readiness, paths)
         require(readiness["passed"] and readiness["execution_completed"]
-                and readiness["case"] == case.name
-                and all(readiness_target.values()),
+                and readiness["case"] == case.name,
                 "Overlap fake replay CPU readiness is incomplete or stale")
         require(readiness["capture_fixture"]["passed"] and readiness["bucket_fixture"]["passed"],
                 "Overlap capture seam and bucket CPU readiness is incomplete")
@@ -350,8 +359,7 @@ def prerequisites(paths, case="dense", task=None):
         require(ready["passed"] and ready["execution_completed"] and ready["dense_replay"]["passed"]
                 and ready["parallel_replay"]["timed_parallel_replay_boundaries_exact"] == 40
                 and ready["parallel_replay"]["timed_parallel_metadata_records"] == 40, "Qwen CPU timing replay admission incomplete")
-        ready_target, ready_drift = target_source_drift(ready["source_sha256"], paths)
-        require(all(ready_target.values()), "Qwen CPU timing replay target source changed")
+        ready_drift = readiness_source_drift(ready, paths)
         require(any("/megatron/profiler/" in path for path in ready["source_sha256"]),
                 "Qwen CPU timing replay admission did not freeze the capture")
         return {"operands_qualified_and_released": True, "timing_deterministic_backward": case.deterministic_backward,
@@ -380,8 +388,7 @@ def prerequisites(paths, case="dense", task=None):
             and "97 passed" in readiness["pytest"]["stdout"]
             and readiness["late_root"]["execution_completed"] and len(readiness["late_root"]["cases"]) == 4,
             "CPU readiness is incomplete")
-    readiness_target, readiness_drift = target_source_drift(readiness["source_sha256"], paths)
-    require(all(readiness_target.values()), "A readiness-bound target source changed")
+    readiness_drift = readiness_source_drift(readiness, paths)
     fit_drift = {}
     for rank in range(4):
         fit = json.loads((TASK / f"target_dense_timing_fit_business_20261119zzdj_rank{rank}.json").read_text())
