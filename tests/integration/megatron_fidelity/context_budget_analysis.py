@@ -1,15 +1,85 @@
 """Resolve qualified replay launches to occurrences of the roles serialized by the ring graph."""
 from bisect import bisect_right
 from collections import defaultdict
+import re
 
-from analyze_nsys_launches import breakdown
+from analyze_nsys_launches import breakdown, cmd_identity, innermost, launch_phase
 from context_budget_diagnostic import PROTOCOL
 from src.core.context_attention import block_role
+from target_dense_residuals import diagnostic_bookkeeping
 
 
 def require(ok, detail):
     if not ok:
         raise ValueError('CP budget: ' + detail)
+
+
+def launch_ownership(enclosing, explicit_commands, uid_uses, prefix, diagnostic, step, ordinal, pid, tid, correlation):
+    """Validate every owning phase before selecting a classification at the innermost entered CMD."""
+    def contains(outer, inner):
+        return outer['start'] <= inner['start'] and inner['end'] <= outer['end']
+
+    def conflict(detail):
+        raise ValueError(f'Conflicting launch owners for correlation {correlation} tid {tid}: {detail}')
+
+    coordinate = str(diagnostic['rank']), str(diagnostic['rank'] // diagnostic['degree']), str(ordinal)
+    explicit = [r for r in enclosing if r['text'].startswith(prefix + '|')]
+    parents = [r for r in enclosing if 'phase' not in r['fields']]
+    entered = [r for r in parents if r in explicit and 'autograd_node' not in r['fields']]
+    nodes = [r for r in parents if 'autograd_node' in r['fields']]
+    levels = sorted(entered or nodes, key=lambda r: r['end'] - r['start'])
+    for p in levels:
+        f = p['fields']
+        if not f.get('cmd_uid') or (f['rank'], f['stage'], f['iter']) != coordinate:
+            conflict(f'command outside diagnostic coordinate: {f}')
+    for inner, outer in zip(levels, levels[1:]):
+        if not contains(outer, inner) or (contains(inner, outer) and cmd_identity(inner) != cmd_identity(outer)):
+            conflict('ambiguous entered commands')
+    for r in nodes:
+        owner = innermost(p for p in entered if contains(p, r))
+        if (pid, cmd_identity(r)) not in explicit_commands or (entered and (not owner or cmd_identity(owner) != cmd_identity(r))):
+            conflict('autograd provenance does not identify an entered command')
+
+    parent = levels[0] if levels else innermost(parents)
+    io = innermost(r for r in enclosing if r['fields'].get('phase') == 'replay_io')
+    child = None
+    applicable = [r for r in enclosing if r not in explicit and (not parent or contains(parent, r))]
+    for r in explicit:
+        f = r['fields']
+        if 'phase' not in f:
+            continue
+        owner = next((p for p in levels if contains(p, r)), None)
+        if levels and (not owner or (owner is not parent and not contains(r, parent))):
+            conflict(f'phase crosses an entered command: {f}')
+        if f['phase'] not in ('comm', 'compute'):
+            conflict(f'unknown CMD phase: {f}')
+        if owner and cmd_identity(r) == cmd_identity(owner):
+            if cmd_identity(owner) == cmd_identity(parent):
+                applicable.append(r)
+            continue
+        # observed() constructs a fresh command for each call and emits only its phase.
+        observed = (diagnostic.get('observed_phases') and uid_uses[pid, f.get('cmd_uid')] == 1
+                    and f.keys() == {'rank', 'stage', 'iter', 'op', 'cmd_uid', 'phase', 'state', 'batch'}
+                    and re.fullmatch('cmd-[0-9a-f]{12}', f.get('cmd_uid', '')) and f['batch'] == 'None'
+                    and f['state'] in ('None', 'warmup', 'steady', 'cooldown')
+                    and (f['rank'], f['stage'], f['iter']) == coordinate
+                    and step['start'] <= r['start'] and r['end'] <= step['end'])
+        if observed and f['phase'] == 'comm' and f['op'] in ('all_reduce', 'broadcast'):
+            if not owner and not (not parent and tid == step['tid'] and io and contains(r, io)):
+                conflict(f'collective lacks an entered issuer or standalone replay I/O: {f}')
+            if owner is parent:
+                if child:
+                    conflict('multiple phase-only collective identities')
+                child = r
+        elif (observed and not parent and tid == step['tid'] and f['op'] == 'optimizer_step'
+              and f['phase'] == 'compute' and f['state'] == 'None'):
+            applicable.append(r)  # The capture labels zero_grad without entering a command.
+        else:
+            conflict(f'phase {f}, parent {owner and owner["fields"]}')
+    if io and (io['text'] != f'scaling_replay_io|rank={diagnostic["rank"]}' or (not parent and tid != step['tid'])):
+        conflict('replay I/O without rank and launch-thread provenance')
+    operation = {k: child['fields'][k] for k in ('op', 'cmd_uid')} if child else None
+    return parent, io or child or launch_phase(applicable), operation
 
 
 def role_at(role, i, count):
@@ -122,7 +192,7 @@ def active_clock(rows):
     return clock
 
 
-def attribute_step(step, marks, diagnostic, summarize):
+def attribute_step(step, marks, diagnostic, summarize, commands):
     """One pass over joined activities; device times are only used to measure the selected work."""
     ordinal = int(step['label'].split('sample=')[-1]); rank = diagnostic['rank']
     require(f'|rank={rank}|' in step['label'], 'profile rank differs from diagnostic replay')
@@ -180,8 +250,15 @@ def attribute_step(step, marks, diagnostic, summarize):
         phase, mb, _ = owners[uid]
         row['budget_owner'] = dict(rank=rank, step=ordinal, phase=phase, mb=mb, cmd_uid=uid, invocation=index,
                                    block=int(role.split('.')[1]) if '.' in role else None, role=role)
+    residuals = [r for r in step['activities'] if not (r['in_replay_io'] or r['launch_parent'] or r['op'])]
+    bookkeeping = diagnostic_bookkeeping(step, commands, residuals, diagnostic)
+    collectives = []
     for row in step['activities']:
         uid, t = row['launch_parent'], row['launch_ns']
+        if 'bookkeeping' in row:
+            row['budget_owner'] = dict(role='step_bookkeeping', rank=rank, step=ordinal, **row['bookkeeping'])
+            excluded['step_bookkeeping'].append(row)
+            continue
         if row['in_replay_io'] or row['kind'] == 'comm' or uid not in parents:
             op = row['launch_op'] or row['op']
             other_op = op and op not in ('forward_step', 'backward_step')
@@ -190,6 +267,11 @@ def attribute_step(step, marks, diagnostic, summarize):
             reason = 'replay_io' if row['in_replay_io'] else 'communication' if row['kind'] == 'comm' else 'outside_parent'
             row['budget_owner'] = dict(role=reason, rank=rank, step=ordinal, op=op, cmd_uid=uid or row['cmd_uid'],
                                        provenance='replay_io' if row['in_replay_io'] else op)
+            if 'collective' in row:
+                issuer = dict(op=op, cmd_uid=uid) if uid else None
+                row['budget_owner'].update(issuer=issuer, collective=row['collective'])
+                collectives.append(dict(role=reason, issuer=issuer, collective=row['collective'], **{key: row[key]
+                    for key in ('activity', 'activity_id', 'correlation_id', 'launch_tid', 'launch_ns', 'start_ns', 'end_ns')}))
             if reason == 'replay_io' and uid in parents:
                 index = bisect_right(owners[uid][2], t) - 1
                 if index >= 0:
@@ -279,4 +361,5 @@ def attribute_step(step, marks, diagnostic, summarize):
                 compute=dict(count=len(compute), **summarize(compute)),
                 roles={phase: {role: dict(count=len(rows), **summarize(rows)) for role, rows in by_role.items()}
                        for phase, by_role in step_roles.items()},
+                step_bookkeeping=bookkeeping, collectives=collectives,
                 exclusions={key: dict(count=len(rows), **summarize(rows)) for key, rows in excluded.items()})

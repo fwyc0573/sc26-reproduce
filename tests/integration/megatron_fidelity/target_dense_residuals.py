@@ -1,5 +1,6 @@
 """Fail-closed, launch-provenance residual accounting for target Dense captures."""
 
+from bisect import bisect_right
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -22,14 +23,14 @@ NATIVE_SOURCES = {
 NATIVE_EVIDENCE = "test_report_2026-11-19_target_native_attribution.md#Residual activity explanation"
 
 
-def provenance_names(activity, step):
+def provenance_stack(activity, step):
     names = []
     for scope in activity.get("enclosing_nvtx", []):
         if not isinstance(scope, dict):
-            return set()
+            return []
         if (scope.get("tid") != activity.get("launch_tid")
                 or not scope["start"] <= activity["launch_ns"] < scope["end"]):
-            return set()
+            return []
         names.append(re.split(r",\s*(?:seq|op_id)\s*=", scope["text"], maxsplit=1)[0])
     if (activity.get("op") is not None or activity.get("cmd_uid") is not None
             or activity.get("kind") is not None
@@ -37,8 +38,116 @@ def provenance_names(activity, step):
             or not step.get("start_ns", 0) <= activity["launch_ns"] < step.get("end_ns", 0)
             or step["label"] not in names
             or any(name.startswith(("cmd_trace|", "scaling_replay_io|", "autograd::")) for name in names)):
-        return set()
-    return set(names)
+        return []
+    return names
+
+
+def provenance_names(activity, step):
+    return set(provenance_stack(activity, step))
+
+
+# The keys are adjacent outermost CMD ranges on the training thread. Entered commands
+# carry their microbatch; a phase-only call is numbered within its operation and phase.
+def cp2_bookkeeping_positions(rank):
+    zeros = ('token_initialization', 'kernel', ('aten::zeros', 'aten::zero_', 'aten::fill_'))
+    add = ('token_accumulation', 'kernel', ('aten::add_',))
+
+    def scalar(group, op):
+        stack = ('aten::item', 'aten::_local_scalar_dense') if op == 'read' else ('aten::to', 'aten::_to_copy', 'aten::copy_')
+        return group, 'memcpy', stack
+
+    reductions = [f'all_reduce.comm#{i}' for i in range(4)]
+    pipeline = [f'_communicate.comm#{i}' for i in range(4)]
+    broadcast = 'broadcast.comm#0'
+    positions = {
+        ('optimizer_step.compute#1', 'get_batch[0]' if rank == 0 else pipeline[0]): [zeros],
+        ('dp_allreduce[0]', reductions[0]): [scalar('rerun_decision', 'construct')],
+        (reductions[0], broadcast): [scalar('rerun_decision', 'read'), scalar('samples_seen', 'construct')],
+        (broadcast, 'optimizer_step[0]'): [scalar('samples_seen', 'read')],
+        ('optimizer_step[0]', reductions[1]): [scalar('observer_norm', 'read'), scalar('update_success', 'construct')],
+        (reductions[1], reductions[2]): [scalar('update_success', 'read'), scalar('norm_statistic', 'read'),
+                                 scalar('norm_statistic', 'construct')],
+        (reductions[2], 'step_end' if rank == 0 else reductions[3]): [scalar('norm_statistic', 'read')] * 2,
+    }
+    if rank == 0:
+        positions[pipeline[0], 'get_batch[1]'] = [add]
+        for mb in (1, 2, 3):
+            positions[f'forward_step[{mb}]', pipeline[mb]] = [add]
+    elif rank == 3:
+        for mb in range(4):
+            positions[f'loss_func[{mb}]', f'backward_step[{mb}]'] = [add]
+        positions[reductions[2], reductions[3]] += [('loss_reporting', 'kernel', ('aten::vstack', 'aten::cat')),
+                                             ('loss_reporting', 'kernel', ('aten::sum',))]
+        positions[reductions[3], 'step_end'] = [('loss_reporting', 'kernel', ('aten::div',))]
+    else:
+        raise ValueError(f'Unregistered CP2 bookkeeping rank {rank}')
+    return positions
+
+
+def diagnostic_bookkeeping(step, commands, residuals, diagnostic):
+    """Witness the exact sequence in each registered CP2 schedule gap before excluding any row."""
+    def missing(row):
+        raise ValueError(f'CP budget: missing launch provenance for correlation {row["correlation_id"]} '
+                         f'tid {row["launch_tid"]} (no unique step bookkeeping witness)')
+
+    rank = diagnostic['rank']
+    if not diagnostic.get('training_schedule') or rank not in (0, 3):
+        if residuals:
+            missing(residuals[0])
+        return []
+    if not diagnostic.get('observed_phases'):
+        raise ValueError('CP budget: unregistered training schedule capture')
+    expected = cp2_bookkeeping_positions(rank)
+    edges = [(step['start_ns'], step['start_ns'], 'step_start')]
+    occurrences = Counter()
+    coordinate = str(rank), str(rank // diagnostic['degree']), step['label'].rsplit('sample=', 1)[1]
+    for r in sorted(commands, key=lambda r: (r['start'], -r['end'])):
+        if r['start'] < edges[-1][1]:
+            if r['end'] > edges[-1][1]:
+                raise ValueError('CP budget: crossing training schedule ranges')
+            continue
+        f = r['fields']
+        if (f['rank'], f['stage'], f['iter']) != coordinate or not f.get('cmd_uid'):
+            raise ValueError(f'CP budget: unbound training schedule boundary {f}')
+        if 'phase' in f:
+            key = f"{f['op']}.{f['phase']}"
+            name = f'{key}#{occurrences[key]}'
+            occurrences[key] += 1
+        else:
+            name = f"{f['op']}[{f['batch']}]"
+        edges.append((r['start'], r['end'], name))
+    edges.append((step['end_ns'], step['end_ns'], 'step_end'))
+    starts = [a for a, _, _ in edges]
+    gaps = Counter((a[2], b[2]) for a, b in zip(edges, edges[1:]))
+    placed = defaultdict(list)
+    for row in sorted(residuals, key=lambda r: r['launch_ns']):
+        i = bisect_right(starts, row['launch_ns']) - 1
+        position = edges[i][2], edges[i+1][2]
+        scopes = row.get('enclosing_nvtx', [])
+        stack = provenance_stack(row, step)
+        if (not stack or stack[-1] != step['label'] or position not in expected
+                or any(not edges[i][1] <= s['start'] < s['end'] <= edges[i+1][0] for s in scopes[:-1])
+                or any(not b['start'] <= a['start'] < a['end'] <= b['end'] for a, b in zip(scopes, scopes[1:]))):
+            missing(row)
+        placed[position].append((row, tuple(reversed(stack[:-1]))))
+
+    grouped = defaultdict(list)
+    for position, specs in expected.items():
+        rows = placed[position]
+        if gaps[position] != 1 or len(rows) != len(specs):
+            raise ValueError(f'CP budget: rank {rank} bookkeeping {position}: expected one gap with {len(specs)} '
+                             f'activities, found {gaps[position]} gaps and {len(rows)} activities')
+        previous = None
+        for index, ((row, stack), (group, activity, ancestry)) in enumerate(zip(rows, specs)):
+            if row['launch_ns'] == previous or row['activity'] != activity or stack != ancestry:
+                missing(row)
+            previous = row['launch_ns']
+            row['bookkeeping'] = dict(group=group, ancestry=stack, position=dict(after=position[0], before=position[1], ordinal=index))
+            grouped[group].append(row)
+    return [dict(group=group, source=NATIVE_SOURCES[group], count=len(rows), **summarize(rows),
+                 activities=[dict(position=r['bookkeeping']['position'], ancestry=r['bookkeeping']['ancestry'], **{key: r[key] for key in
+                             ('activity', 'activity_id', 'correlation_id', 'launch_tid', 'launch_ns', 'start_ns', 'end_ns')})
+                             for r in rows]) for group, rows in grouped.items()]
 
 
 def phase_boundaries(step):

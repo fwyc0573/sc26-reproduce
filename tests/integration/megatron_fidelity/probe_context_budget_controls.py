@@ -14,11 +14,13 @@ from context_operands import protocol, seal
 
 def launch_controls(case, pair, refused):
     from analyze_nsys_launches import analyze
+    from context_budget import observed_phase_producer
     business, db = pair
     window = measured_window(case); uid = f'r0-{window.start}-forward-0'
+    diagnostic = json.loads(business.read_bytes())['budget_diagnostic']
     opt = dict(strategy=STRATEGIES[case.context_operands], rank=0, degree=case.cp,
                invocations=protocol(case).invocations, microbatches=case.microbatches,
-               run=json.loads(business.read_bytes())['budget_diagnostic']['run'])
+               run=diagnostic['run'], observed_phases=observed_phase_producer(diagnostic['sources']))
     result = {}
     with sqlite3.connect(':memory:') as conn, sqlite3.connect(db.as_uri()+'?mode=ro', uri=True) as source:
         source.backup(conn)
@@ -31,6 +33,11 @@ def launch_controls(case, pair, refused):
             conn.execute(f'UPDATE NVTX_EVENTS SET {col}=? WHERE text LIKE ? AND text LIKE ?',
                          (pos, 'cmd_trace|%', '%cmd_uid='+uid+'%'))
             result[key] = refused(run, f'correlation {corr} tid 1'); conn.rollback()
+        for key, label in [('foreign_compute_under_comm', parent.replace('forward_step', 'all_reduce')
+                            .replace(uid, 'cmd-abcdef987654').replace('batch=0', 'batch=None')+'|phase=comm'),
+                           ('foreign_compute_under_io', 'scaling_replay_io|rank=0')]:
+            add_cmd(15,17,opt_cmd+'|phase=compute'); add_cmd(16,17,label)
+            result[key] = refused(run, 'Conflicting launch owners for correlation 1 tid 1'); conn.rollback()
         add_cmd(16,17,opt_cmd+'|phase=compute')
         result['conflict'] = refused(run, 'Conflicting launch owners for correlation 1 tid 1')
         add_cmd(16,17,opt_cmd)  # matching nested parent + phase: a legitimate exclusion
@@ -54,6 +61,153 @@ def launch_controls(case, pair, refused):
             else: result['orphan_'+key] = refused(run,'correlations [999999]')
             conn.rollback()
     return result
+
+
+def training_launch_controls(case, directory, rank, refused):
+    """Replay the training call order with one TE invocation per parent and late device completions."""
+    from contextlib import ExitStack
+    from types import SimpleNamespace
+    from analyze_nsys_launches import analyze
+    from context_budget import observed_phase_producer, source_snapshot
+    from probe_context_budget import Profile, attention_parent, causal_pair, CopyCompletion, fake_pair
+
+    p = Profile(rank)
+    p.unit = 1000
+    p.step, p.phase, p.mb, p.inv = 1, None, None, None
+    cp = SimpleNamespace(active=True, rank=rank, ordinal=p.step, parent=SimpleNamespace())
+    cap = SimpleNamespace(warmup_steps=1, active_command=SimpleNamespace())
+    te = fake_pair(p, cp)
+    run_id = f'{rank+1:032x}'
+    def command(op, mb=None, phase=None, state='steady'):
+        uid = f'cmd-{p.host:012x}'
+        tag = f'cmd_trace|rank={rank}|op={op}|state={state}|stage={rank//2}|batch={mb}|iter=1|cmd_uid={uid}'
+        return tag if phase is None else tag+'|phase='+phase
+
+    def boundary(op, mb=None, phase=None):
+        with p.range(command(op, mb, phase)):
+            pass
+
+    def aten(kind, *stack):
+        with ExitStack() as scopes:
+            for op in stack:
+                scopes.enter_context(p.range('aten::'+op+', op_id = 1'))
+            p.launch('step_bookkeeping', activity=kind)
+
+    def construct(): aten('MEMCPY', 'to', '_to_copy', 'copy_')
+    def read(): aten('MEMCPY', 'item', '_local_scalar_dense')
+    def reduction(): boundary('all_reduce', phase='comm')
+    def pipeline(): boundary('_communicate', phase='comm')
+    def forward(mb):
+        boundary('get_batch', mb)
+        attention_parent(p, cp, cap, te, 'forward', mb, 1, False)
+    def backward(mb): attention_parent(p, cp, cap, te, 'backward', mb, 1, False)
+
+    captures = []
+    corr = {0: 483089, 3: 355480}[rank]
+    with causal_pair(te, cp, cap, p, CopyCompletion, run_id), p.range(f'dense_native_sample|rank={rank}|sample=1'):
+        boundary('optimizer_step', phase='compute')
+        wrong_gap = p.host + 5
+        p.host += 10
+        boundary('optimizer_step', phase='compute')
+        aten('KERNEL', 'zeros', 'zero_', 'fill_')
+        zeros = p.launches[-1]
+        if rank == 3: pipeline()
+        for mb in range(4):
+            forward(mb)
+            if rank == 3: boundary('loss_func', mb)
+            elif mb == 0: pipeline()
+            aten('KERNEL', 'add_')
+            if rank == 3:
+                backward(mb); pipeline()
+            elif mb:
+                pipeline(); backward(mb-1)
+        if rank == 0:
+            pipeline(); backward(3)
+        dp = command('dp_allreduce', 0, state='finalize')
+        with p.range(dp), p.range(dp+'|phase=compute'), p.range(dp+'|phase=comm'):
+            for op in ('all_reduce', 'broadcast'):
+                tag = command(op, phase='comm', state='cooldown' if rank == 0 else 'steady')
+                with p.range(tag):
+                    if op == 'all_reduce':
+                        with p.range(f'scaling_replay_io|rank={rank}'):
+                            aten('KERNEL', 'add_')
+                    else:
+                        p.launch('communication')
+                    captures.append((tag, p.launches[-1][-1]))
+        construct(); reduction(); read(); construct(); boundary('broadcast', phase='comm'); read()
+        boundary('optimizer_step', 0); read(); construct(); reduction(); read(); read(); construct(); reduction(); read(); read()
+        if rank == 3:
+            aten('KERNEL', 'vstack', 'cat'); aten('KERNEL', 'sum'); reduction(); aten('KERNEL', 'div')
+    path = directory/f'training-rank{rank}.sqlite'
+    p.db(path)
+    opt = dict(strategy=STRATEGIES[case.context_operands], rank=rank, degree=case.cp, invocations=1,
+               microbatches=4, run=run_id, training_schedule=True, observed_phases=observed_phase_producer(source_snapshot(case)[1]))
+    with sqlite3.connect(path) as db:
+        collective, original = captures[0]
+        for table in ('RUNTIME', 'KERNEL'):
+            db.execute(f'UPDATE CUPTI_ACTIVITY_KIND_{table} SET correlationId=? WHERE correlationId=?', (corr, original))
+        db.commit()
+        def run(**changes): return analyze(db, 'dense_native_sample', warmup_steps=1, budget=opt | changes)['steps'][0]
+        step = run(); report = step['budget']; excluded = report['exclusions']['step_bookkeeping']
+        assert step['qualified'] and not step['unknown_activities']
+        assert excluded['count'] == (16 if rank == 0 else 19)
+        assert sum(g['count'] for g in report['step_bookkeeping']) == excluded['count']
+        assert len(report['collectives']) == 2
+        for r, (tag, _), role in zip(report['collectives'], captures, ('replay_io', 'communication'), strict=True):
+            assert r['issuer'] == dict(op='dp_allreduce', cmd_uid=dp.split('cmd_uid=')[1])
+            assert r['collective'] == dict(op=tag.split('|op=')[1].split('|')[0], cmd_uid=tag.split('cmd_uid=')[1].split('|')[0])
+            assert r['role'] == role
+        assert report['collectives'][0]['correlation_id'] == corr
+        result = dict(witnessed_gap=excluded, nested_collectives=report['collectives'])
+        # An entered optimizer between the DP command and the collective starts a new ownership level.
+        left, right = db.execute('SELECT start,end FROM NVTX_EVENTS WHERE text=?', (collective,)).fetchone()
+        nested = command('optimizer_step', 0, state='finalize')
+        for label in (nested, nested+'|phase=compute', nested+'|phase=comm'):
+            db.execute('INSERT INTO NVTX_EVENTS VALUES(?,?,1,?)', (left, right, label))
+        owner = run()['budget']['collectives'][0]
+        assert owner['issuer'] == dict(op='optimizer_step', cmd_uid=nested.split('cmd_uid=')[1])
+        assert owner['role'] == 'replay_io' and owner['collective'] == report['collectives'][0]['collective']
+        result['entered_collective_issuer'] = owner; db.rollback()
+        for key, tag in [('invented_comm', collective.replace('all_reduce', 'invented')),
+                         ('wrong_child_stage', collective.replace(f'stage={rank//2}', 'stage=9')),
+                         ('wrong_child_rank', collective.replace(f'rank={rank}', 'rank=9')),
+                         ('wrong_child_iteration', collective.replace('iter=1', 'iter=2'))]:
+            db.execute('UPDATE NVTX_EVENTS SET text=? WHERE text=?', (tag, collective))
+            result[key] = refused(run, f'Conflicting launch owners for correlation {corr}'); db.rollback()
+        result['unregistered_producer'] = refused(lambda: run(observed_phases=False), f'Conflicting launch owners for correlation {corr}')
+        db.execute('UPDATE CUPTI_ACTIVITY_KIND_RUNTIME SET globalTid=3 WHERE correlationId=?', (corr,))
+        db.execute('UPDATE NVTX_EVENTS SET globalTid=3 WHERE text=?', (collective,))
+        result['collective_wrong_thread'] = refused(run, f'Conflicting launch owners for correlation {corr} tid 3'); db.rollback()
+        # Move the complete zeros stack and its API together, retaining the recognizable ancestry.
+        delta = wrong_gap - zeros[0]
+        db.execute('UPDATE NVTX_EVENTS SET start=start+?,end=end+? WHERE start<=? AND end>? AND text LIKE ?',
+                   (delta, delta, zeros[0], zeros[0], 'aten::%'))
+        db.execute('UPDATE CUPTI_ACTIVITY_KIND_RUNTIME SET start=start+? WHERE correlationId=?', (delta, zeros[2]))
+        result['wrong_position'] = refused(run, f'correlation {zeros[2]} tid 1'); db.rollback()
+        db.execute('DELETE FROM CUPTI_ACTIVITY_KIND_KERNEL WHERE correlationId=?', (zeros[2],))
+        result['missing_count'] = refused(run, 'expected one gap with 1 activities'); db.rollback()
+        for table in ('KERNEL', 'RUNTIME'):
+            cols = 'start,end,streamId,globalPid' if table == 'KERNEL' else 'start,globalTid'
+            db.execute(f'INSERT INTO CUPTI_ACTIVITY_KIND_{table} SELECT {cols},999999 FROM CUPTI_ACTIVITY_KIND_{table} WHERE correlationId=?', (zeros[2],))
+        result['extra_count'] = refused(run, 'expected one gap with 1 activities');
+        db.execute('UPDATE CUPTI_ACTIVITY_KIND_RUNTIME SET globalTid=3 WHERE correlationId=999999')
+        db.execute('INSERT INTO NVTX_EVENTS SELECT start,end,3,text FROM NVTX_EVENTS WHERE start<=? AND end>? AND text LIKE ?',
+                   (zeros[0], zeros[0], 'aten::%'))
+        result['same_time_wrong_thread'] = refused(run, 'correlation 999999 tid 3'); db.rollback()
+        db.execute('INSERT INTO NVTX_EVENTS SELECT start,end,globalTid,text FROM NVTX_EVENTS WHERE text LIKE ?', ('aten::zeros,%',))
+        result['ambiguous_stack'] = refused(run, f'correlation {zeros[2]} tid 1'); db.rollback()
+        db.execute("UPDATE NVTX_EVENTS SET start=? WHERE text LIKE 'aten::zeros,%'", (step['start_ns']+1,))
+        result['stack_crosses_command'] = refused(run, f'correlation {zeros[2]} tid 1'); db.rollback()
+        if rank == 3:
+            start = step['start_ns'] - 5
+            for i, op in enumerate(('loss_func', 'backward_step')):
+                tag = command(op, 0)
+                db.execute('INSERT INTO NVTX_EVENTS VALUES(?,?,1,?)', (start+2*i, start+2*i+1, tag))
+            db.execute('UPDATE NVTX_EVENTS SET start=? WHERE text=?', (start-1, step['label']))
+            result['ambiguous_gap'] = refused(run, 'found 2 gaps'); db.rollback()
+        db.execute("UPDATE NVTX_EVENTS SET text=replace(text,'|cmd_uid=', '|cmd_uid=foreign-') WHERE globalTid=2 AND text LIKE '%autograd_node=%'")
+        result['invented_worker_cmd'] = refused(run, 'autograd provenance does not identify an entered command'); db.rollback()
+        return result
 
 
 def inventory_controls(case, directory, budget, refused):

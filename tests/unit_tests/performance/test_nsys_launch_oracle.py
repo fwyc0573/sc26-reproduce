@@ -598,3 +598,12 @@ def test_c10d_reduce_scatter_launch_scopes_separate_comm_in_forward_and_autograd
     assert converted["compute_active_ms"] == pytest.approx(3.0)
     assert [row["sub_operation_count"] for row in converted["commands"]] == [0, 1]
     assert len(corrected) == 2
+
+
+@pytest.mark.parametrize('rank', (0, 3))
+def test_cp2_training_launch_witnesses(monkeypatch, tmp_path, rank):
+    monkeypatch.syspath_prepend(str(root / 'tests/integration/megatron_fidelity'))
+    from probe_context_budget import get_case, refused
+    from probe_context_budget_controls import training_launch_controls
+
+    training_launch_controls(get_case('dense_te_cp2'), tmp_path, rank, refused)

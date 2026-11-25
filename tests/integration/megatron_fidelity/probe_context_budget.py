@@ -117,6 +117,26 @@ def fake_pair(p, cp):
     return te
 
 
+def attention_parent(p, cp, cap, te, phase, mb, invocations, alternate_serial):
+    p.phase = cp.parent.phase = phase; p.mb = cp.microbatch = mb
+    uid = f'r{p.rank}-{p.step}-{phase}-{mb}'
+    cap.active_command.name_cmd = phase + '_step'; cap.active_command.cmd_uid = uid
+    cmd = f'cmd_trace|rank={p.rank}|op={phase}_step|state=steady|stage={p.rank//2}|batch={mb}|iter={p.step}|cmd_uid={uid}'
+    with p.range(cmd), p.range(cmd+'|phase=compute'):
+        # In backward only the existing autograd launch-thread CMD identifies the parent.
+        if phase == 'backward': p.tid = 2
+        with p.range(cmd+'|autograd_node=test'), p.range(cmd+'|phase=compute|autograd_node=test'):
+            p.inv = 0; p.clocks[23] = p.clocks[17]; p.launch('before', 3)
+            with p.stream(23): p.launch('before', 2)
+            for inv in range(invocations):
+                p.inv = cp.parent.next_index = inv
+                p.serial = alternate_serial and inv % 2 == 1
+                if inv: p.launch('between', 2)
+                getattr(te.AttnFuncWithCPAndKVP2P, phase)()
+            p.launch('after', 4)
+        p.tid = 1
+
+
 def fixture(directory, rank, case):
     p = Profile(rank); cp = SimpleNamespace(rank=rank, active=True, parent=SimpleNamespace())
     window = measured_window(case)
@@ -134,23 +154,7 @@ def fixture(directory, rank, case):
                     continue
                 for phase in ('forward', 'backward'):
                     for mb in range(4):
-                        p.phase = cp.parent.phase = phase; p.mb = cp.microbatch = mb
-                        uid = f'r{rank}-{step}-{phase}-{mb}'
-                        cap.active_command.name_cmd = phase + '_step'; cap.active_command.cmd_uid = uid
-                        cmd = f'cmd_trace|rank={rank}|op={phase}_step|state=steady|stage={rank//2}|batch={mb}|iter={step}|cmd_uid={uid}'
-                        with p.range(cmd), p.range(cmd+'|phase=compute'):
-                            # In backward only the existing autograd launch-thread CMD identifies the parent.
-                            if phase == 'backward': p.tid = 2
-                            with p.range(cmd+'|autograd_node=test'), p.range(cmd+'|phase=compute|autograd_node=test'):
-                                p.inv = 0; p.clocks[23] = p.clocks[17]; p.launch('before', 3)
-                                with p.stream(23): p.launch('before', 2)
-                                for inv in range(16):
-                                    p.inv = cp.parent.next_index = inv
-                                    p.serial = case.pilot_steps is not None and inv % 2 == 1
-                                    if inv: p.launch('between', 2)
-                                    getattr(te.AttnFuncWithCPAndKVP2P, phase)()
-                                p.launch('after', 4)
-                            p.tid = 1
+                        attention_parent(p, cp, cap, te, phase, mb, 16, case.pilot_steps is not None)
         # The same TE function can run after the last training parent during evaluation.
         cp.active = False; cap.active_command = None; size = len(p.ranges)
         assert te.AttnFuncWithCPAndKVP2P.forward() == 'evaluation' and len(p.ranges) == size
@@ -477,9 +481,10 @@ def gate(directory, structural):
         assert formal['harness_source_drift'] == {'context_native': {}, 'attention_budget': bound.source_drift}
         assert len(formal['limitations']) == 2 and {m.split()[0] for m in formal['limitations']} == {'event_on_nvtx','active_on_nvtx'}
     from probe_context_budget_controls import (formal_controls, freeze_controls, inventory_controls,
-                                                landmark_controls, lane_controls, launch_controls)
+                                                landmark_controls, lane_controls, launch_controls, training_launch_controls)
     simulation = simulated_window(case, directory, structural, binding, prices)
     controls = dict(launch=launch_controls(case, profiles[0], refused),
+                    training_launch={r: training_launch_controls(case, directory, r, refused) for r in (0, 3)},
                     inventory=inventory_controls(case, directory, b, refused), landmarks=landmark_controls(case),
                     freeze=freeze_controls(case, directory, qualified, b, refused),
                     lanes=lane_controls(case, directory, profiles[0], refused),

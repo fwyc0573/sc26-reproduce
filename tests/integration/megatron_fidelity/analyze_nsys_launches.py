@@ -2,7 +2,7 @@
 
 import argparse
 from bisect import bisect_left, bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 import importlib.util
 import json
 import re
@@ -44,9 +44,25 @@ def step_ordinal(label):
     return None
 
 
+def innermost(ranges):
+    return min(ranges, key=lambda r: r['end'] - r['start'], default=None)
+
+
+def launch_phase(enclosing):
+    phases = [r for r in enclosing if r['fields'].get('phase') in ('compute', 'comm', 'replay_io')]
+    return innermost([r for r in phases if 'native_call' not in r['fields']] or phases)
+
+
+def cmd_identity(command):
+    return tuple(command['fields'].get(k) for k in ('rank', 'stage', 'iter', 'op', 'cmd_uid'))
+
+
 def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget=None):
     if budget is not None:
-        from context_budget_analysis import PROTOCOL, attribute_step
+        from context_budget_analysis import PROTOCOL, attribute_step, launch_ownership
+        commands_by_thread = defaultdict(list)
+        uid_uses = Counter()
+        explicit_commands = set()
     landmarks = []
     ranges = []
     engine_ranges = []
@@ -92,7 +108,14 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
             ranges.append(dict(row, fields={"phase": "replay_io"}))
         fields = breakdown.parse_cmd_nvtx_label(text, cmd_prefix)
         if fields is not None:
-            ranges.append(dict(row, fields=fields))
+            command = dict(row, fields=fields)
+            ranges.append(command)
+            if budget is not None:
+                commands_by_thread[tid].append(command)
+                pid = breakdown.derive_global_pid(tid)
+                uid_uses[pid, fields.get('cmd_uid')] += 1
+                if 'phase' not in fields and 'autograd_node' not in fields:
+                    explicit_commands.add((pid, cmd_identity(command)))
     for call in native_calls:
         ranges.append(call)
         ranges.append(dict(call, fields=dict(call["fields"], phase="compute")))
@@ -285,14 +308,16 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
         )
         for _, _, (activity, activity_id, start, end, stream, pid, correlation, launch, tid) in matched_rows:
             enclosing = enclosing_ranges(tid, launch)
-            parents = [r for r in enclosing if "phase" not in r["fields"]]
-            parent = min(parents, key=lambda r: r["end"] - r["start"]) if parents else None
-            phases = [r for r in enclosing if r["fields"].get("phase") in ("compute", "comm", "replay_io")]
-            explicit_phases = [r for r in phases if "native_call" not in r["fields"]]
-            phases = explicit_phases or phases
-            phase = min(phases, key=lambda r: r["end"] - r["start"]) if phases else None
-            kind = phase["fields"]["phase"] if phase else None
-            identity = phase if phase is not None and kind != "replay_io" else parent
+            child = None
+            if budget is not None and not is_warmup:
+                parent, phase, child = launch_ownership(
+                    enclosing, explicit_commands, uid_uses, cmd_prefix, budget, step, ordinal, pid, tid, correlation)
+                identity = parent or (phase if phase and phase['fields']['phase'] != 'replay_io' else None)
+            else:
+                parent = innermost(r for r in enclosing if 'phase' not in r['fields'])
+                phase = launch_phase(enclosing)
+                identity = phase if phase and phase['fields']['phase'] != 'replay_io' else parent
+            kind = phase['fields']['phase'] if phase else None
             op = identity["fields"]["op"] if identity else None
             record = {
                 "activity": activity, "activity_id": activity_id,
@@ -307,16 +332,12 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
             if activity == "kernel":
                 record["kernel_id"] = activity_id
             if budget is not None:
-                # Even an IO exclusion can enclose a conflicting command phase.
-                command_phases = [r for r in phases if r['fields'].get('op')]
-                active = min(command_phases, key=lambda r: r['end'] - r['start'])['fields'] if command_phases else {}
-                if not is_warmup and parent and active and any(
-                        active.get(k) is not None and active[k] != parent['fields'].get(k) for k in ('op', 'cmd_uid')):
-                    raise ValueError(f'Conflicting launch owners for correlation {correlation} tid {tid}: '
-                                     f'phase {active}, parent {parent["fields"]}')
+                if child:
+                    record['collective'] = child
                 record['launch_parent'] = parent['fields'].get('cmd_uid') if parent else None
                 record['launch_op'] = parent['fields'].get('op') if parent else None
-                record['in_replay_io'] = any(r['fields'].get('phase') == 'replay_io' for r in enclosing)
+                record['in_replay_io'] = (any(r['fields'].get('phase') == 'replay_io' for r in enclosing)
+                                          if is_warmup else kind == 'replay_io')
             activities.append(record)
             if kind == "compute" and op is not None:
                 compute.append(record)
@@ -352,7 +373,12 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
         if budget is not None and not is_warmup:
             selected = [r for r in landmarks if breakdown.derive_global_pid(r['tid']) == step_pid
                         and step['start'] <= r['start'] and r['end'] <= step['end']]
-            results[-1]['budget'] = attribute_step(results[-1], selected, budget, summarize)
+            commands = [r for r in commands_by_thread[step['tid']] if step['start'] <= r['start'] and r['end'] <= step['end']]
+            sample = results[-1]
+            sample['budget'] = attribute_step(sample, selected, budget, summarize, commands)
+            unknown[:] = [r for r in unknown if r['budget_owner']['role'] != 'step_bookkeeping']
+            sample['unknown_kernels'] = [r for r in unknown if r['activity'] == 'kernel']
+            sample['qualified'] = bool(activities) and not unknown
     return {"steps": results, "activity_tables": activity_tables,
             "orphan_correlations": orphans, "orphans_before_window": before_window, "qualified": all(row["qualified"] for row in results)}
 

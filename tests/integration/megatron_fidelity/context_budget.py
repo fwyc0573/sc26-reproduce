@@ -37,7 +37,8 @@ def sha256_stream(f):
 
 
 def source_classes(case):
-    return budget_source_paths(case, TARGET, Path(PYTHON).parents[1] / 'lib/python3.12/site-packages')
+    return budget_source_paths(case, TARGET, Path(PYTHON).parents[1] / 'lib/python3.12/site-packages') | {
+        Path(__file__).with_name('target_dense_residuals.py'): 'reported'}
 
 
 def source_snapshot(case):
@@ -310,18 +311,33 @@ def diagnostic_input(case, business, db, gated, current, *, report_only=False):
     require(type(rank) is int and rank in range(case.world), 'invalid diagnostic rank')
     receipt = dict(kind=PROTOCOL, rank=rank, run=d['run'], business=str(business.resolve()),
                    business_sha256=sha256(raw).hexdigest(), sqlite=str(db.resolve()), sources=d['sources'],
-                   CUDA_DEVICE_MAX_CONNECTIONS=d['CUDA_DEVICE_MAX_CONNECTIONS'])
+                   CUDA_DEVICE_MAX_CONNECTIONS=d['CUDA_DEVICE_MAX_CONNECTIONS'], synthetic_fixture=report.get('synthetic_fixture', False))
     drift = source_drift(d['sources'], current, gated, submitted=current)
     return case, report, receipt, drift
+
+
+def observed_phase_producer(sources):
+    profiler = ROOT / 'megatron/profiler'
+    return (sources.get(str(profiler / 'core020_capture.py')) == 'aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931'
+            and sources.get(str(profiler / 'cmd.py')) == '9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb')
 
 
 def read_profile(case, receipt, *, report_only=False):
     """Attribute the same launches for report-only and budget construction; never write inputs."""
     db = Path(receipt['sqlite']); sqlite_sha = digest(db); window = measured_window(case)
+    training_schedule = case.name == 'dense_te_cp2' and not receipt['synthetic_fixture']
+    if training_schedule and receipt['rank'] in (0, 3):
+        for path, checksum in (
+            ('megatron/core/pipeline_parallel/schedules.py', '4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171'),
+            ('megatron/training/training.py', '8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9'),
+        ):
+            require(receipt['sources'].get(str(TARGET / path)) == checksum, 'unregistered bookkeeping source: ' + path)
     with closing(sqlite3.connect(db.resolve().as_uri()+'?mode=ro&immutable=1', uri=True)) as conn:
         result = analyze(conn, 'dense_native_sample', warmup_steps=window.start, budget=dict(rank=receipt['rank'], run=receipt['run'],
             strategy=STRATEGIES[case.context_operands], degree=case.cp, microbatches=case.microbatches,
-            invocations=protocol(case).invocations, report_only=report_only))
+            invocations=protocol(case).invocations, report_only=report_only,
+            observed_phases=observed_phase_producer(receipt['sources']),
+            training_schedule=training_schedule))
     steps = result['steps']
     require([step_ordinal(s['label']) for s in steps] == list(range(case.steps)), f'{case.name}: incomplete diagnostic step window')
     require(all(a['end_ns'] <= b['start_ns'] for a, b in zip(steps, steps[1:])),
