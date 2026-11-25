@@ -36,6 +36,10 @@ class TimingCase:
     overlap_grad_reduce: bool = False
     bucket_size: int | None = None
     configuration: Path | None = None
+    cp: int = 1
+    # Older cases share a stem per family; a new case names its own so it cannot
+    # inherit published evidence. Existing positional calls keep these last.
+    timing_stem: str | None = None
 
     def bucket_layout(self, rank, native_business=None):
         """Read only hash-bound native reports; capture itself never calls this."""
@@ -67,6 +71,8 @@ class TimingCase:
 
     @property
     def prefix(self):
+        if self.timing_stem is not None:
+            return self.timing_stem
         if self.family == "dense":
             return "target_dense_overlap" if self.overlap_grad_reduce else "target_dense"
         return "target_qwen_" + self.name
@@ -148,15 +154,21 @@ def sha256_file(path):
 
 def training_arguments(case, business):
     case = get_case(case)
-    if case.overlap_grad_reduce:
+    # A new case freezes its own arguments; older cases recover them from accepted native work.
+    if case.configuration is not None:
         import json
         configuration = json.loads(case.configuration.read_text())
         if configuration["case"] != case.name or configuration["bucket_size"] != case.bucket_size:
-            raise ValueError("Frozen overlap configuration differs from registry")
+            raise ValueError("Frozen configuration differs from registry")
         arguments = configuration["arguments"]
-        if (arguments.count("--overlap-grad-reduce") != 1
+        if case.overlap_grad_reduce and (arguments.count("--overlap-grad-reduce") != 1
                 or arguments[arguments.index("--ddp-bucket-size") + 1] != str(case.bucket_size)):
             raise ValueError("Frozen overlap arguments omit overlap or explicit bucket size")
+        # An absent flag means the target's own default of one; anything above one must be explicit.
+        frozen_cp = (arguments[arguments.index("--context-parallel-size") + 1]
+                     if "--context-parallel-size" in arguments else "1")
+        if frozen_cp != str(case.cp):
+            raise ValueError("Frozen arguments disagree with the registry context-parallel size")
         if business is not None:
             row = next(row for row in business["commands"] if row.get("case") == case.name)
             command = row["training_arguments"]
