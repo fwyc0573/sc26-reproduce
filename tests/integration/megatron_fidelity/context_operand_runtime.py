@@ -1,8 +1,10 @@
 """Untimed CP recording and qualified replay at the installed attention library's P2P boundary."""
 
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager, nullcontext
 from functools import wraps
 from hashlib import sha256
+import os
 from pathlib import Path
 import resource
 import time
@@ -95,6 +97,14 @@ class ContextOperands:
         return self.active and self.case == case and self.rank == rank and self.mode == mode and (
             mode == 'native' or self.manifest is not None)
 
+    def load(self, row):
+        """A received block's wire bytes, or the digest of the defined bytes of a block this rank sent."""
+        ep = row['endpoint']
+        wire = read_block(self.directory, row, self.rank)
+        if ep['comm_func'] == 'irecv':
+            return wire
+        return defined_digest(self.spec, torch.frombuffer(wire, dtype=self.dtype), ep, row['layout'])
+
     def begin(self, group):
         dist = torch.distributed
         self.rank, self.group = dist.get_rank(), group
@@ -112,17 +122,19 @@ class ContextOperands:
             digest = check_step(self.spec, self.rank, self.ordinal, rows)
             need(digest == self.manifest['ranks'][self.rank]['steps'][self.ordinal], self.rank,
                  f'step {self.ordinal} binding', 'rank inventory changed')
+            wanted = []
             for row in rows:
                 ep = row['endpoint']
-                key = block_name(ep), ep['comm_func']
-                self.native[key] = row
-                if self.mode == 'timed' and ep['comm_func'] == 'isend':
-                    continue
-                data = read_block(self.directory, row, self.rank)
-                if ep['comm_func'] == 'irecv':
-                    self.blocks[key] = torch.frombuffer(data, dtype=self.dtype).to(self.device)
-                elif self.mode == 'strict':
-                    self.blocks[key] = defined_digest(self.spec, torch.frombuffer(data, dtype=self.dtype), ep, row['layout'])
+                self.native[block_name(ep), ep['comm_func']] = row
+                if ep['comm_func'] == 'irecv' or self.mode == 'strict':
+                    wanted.append(row)
+            # Storage reads dominate a replay step; they finish here, before any timed interval starts.
+            with ThreadPoolExecutor(len(os.sched_getaffinity(0))) as readers:
+                for row, loaded in zip(wanted, readers.map(self.load, wanted)):
+                    ep = row['endpoint']
+                    received = ep['comm_func'] == 'irecv'
+                    self.blocks[block_name(ep), ep['comm_func']] = (
+                        torch.frombuffer(loaded, dtype=self.dtype).to(self.device) if received else loaded)
             if self.device.type == 'cuda':
                 self.preloaded = torch.cuda.current_stream(self.device).record_event()
         self.active = True
