@@ -1,0 +1,7 @@
+{
+  "name": "exp-1125-185114-665106",
+  "gpu": 1,
+  "purpose": "Ledger entry for a GPU job of this task submitted from another worktree, so that this worktree's admission accounting counts it and excludes its node.",
+  "origin_receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_overlap_timing_submission_20261121b3formal6_rank0.json",
+  "case": "dense_overlap"
+}

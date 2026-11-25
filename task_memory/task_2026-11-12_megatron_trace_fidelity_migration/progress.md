@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Replay matrices of `dense_te_cp1` and `dense_overlap` interrupted by the platform's idle-GPU policy (root cause: two-hour strict state replay with an idle GPU; exemption decision pending with the user). `dense_te_cp2` two-step pilot recorded and qualified. Attention-budget path corrected twice after independent review (`19a3f8f`, `c912037` on `trace-fidelity-cp2-budgets`). |
 | 2026-11-25 | `dense_te_cp1` operands qualified (30 rank-steps) and native timing measured (uninstrumented step about 355 ms); receipts in `6a209ba`. Replay matrix rank 0 trial submitted. |
 | 2026-11-25 | `dense_te_cp1` native operand capture succeeded (`exp-1125-163445-719031`, 2 H800, 30 rank-steps); Transformer Engine attention, sequence parallelism off and one context-parallel rank read back from the run. Qualification, native timing and fake matrix delegated. |
 | 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
@@ -7589,3 +7590,86 @@ is exact and its first timed command passes.
 
 Next: (1) verify the rank trials and commit the timing plan, the per-rank receipts and the ledger
 file; (2) formal simulation and the per-rank report.
+
+## 2026-11-26 00:05 HKT: replay matrices interrupted by the platform's idle-GPU policy; `dense_te_cp2` pilot recorded and qualified; attention-budget path corrected twice
+
+Status: ticket 01 in-progress (replay matrix interrupted), ticket 03 in-progress.
+
+### Replay matrices: two rank jobs lost, root cause established
+
+Observed (platform historical events of `exp-1125-201359-442542`, kept in
+`/data/ycfeng/tmp/cp1-gpu-20261125b/rca-rank0-stop/rjob-historical-events.json`):
+
+| Time (UTC) | Event |
+| --- | --- |
+| 12:18:09 | container running |
+| 14:13:32 | `CleanPolicyTriggered`, policy "GPU浪费1小时提醒", metric GPU utilization, action notify user |
+| 14:32:51 | `CleanPolicyTriggered`, policy "GPU浪费2小时可抢占", action marked as preemptible |
+| 14:34:24 | first timed command starts (strict state replay had taken 2 h 16 min, exact for 15 steps) |
+| 14:57:59 | `repetition0_rank0_off` PASS (23 min 35 s) |
+| 15:04:30 | `Preempted by a pod on node gpu-h800-0428` |
+
+The sibling `dense_overlap` matrix (marker `20261121b3formal6`, worktree
+`trace-fidelity-target-reductions`) lost rank 0 (`exp-1125-185114-665106`) the same way after two
+passed commands; its ranks 1 to 3 were still running at 16:00 UTC with 3, 4 and 4 commands done.
+
+Cause. A rank job starts with the untimed strict state replay. It takes 1 h 42 min to 2 h 16 min
+and leaves the GPU idle: per step it reads about 14.6 GB of recorded reductions from the cloud
+volume and hashes the full model, gradient and optimizer state on one CPU thread (525 to 560 s per
+step in `strict.log`, against 0.36 s of GPU work). The policy marks a non-preemptible job
+preemptible after about two hours below 13% GPU utilization; the job is then removed as soon as
+another pod wants the node. The matrix runner cannot resume: it creates the rank directory
+exclusively (`run_target_dense_timing_matrix.py:132`), so a lost job costs the whole rank.
+
+Not the cause: the timed commands alone. The released `dense` matrix of 2026-11-19 (`formal2`, no
+strict state replay at job start) ran twelve such commands for 3 h 25 min to 3 h 30 min per rank and
+succeeded. Whether timed commands keep a job above the threshold or only delay the mark is being
+read from the events of the three running sibling jobs.
+
+Sizes read from the cloud volume (Pi `replay-io-facts-1125`): one recorded rank-step is 14.61 GB
+for `dense_te_cp1` and 15.01 GB for `dense_te_cp2` (14.6 GB reductions, 0.4 GB context operands).
+The fifteen-step `dense_te_cp1` recording ran 2 h 03 min at 474 to 597 s per step without any
+policy event; the `dense_te_cp2` pilot took 793 s and 595 s for its two steps.
+
+Decision pending with the user: the handbook's exemption
+(`ResourceConfig.i_know_i_am_wasting_resource=True`, limit 8 GPUs per person, 0 in use now) needs
+the user's explicit request. Nothing was resubmitted. Rank 1 of `dense_te_cp1` was never submitted.
+
+### `dense_te_cp2` two-step pilot (ticket 03)
+
+- Recording `exp-1125-223003-764624` (4 H800): Succeeded, 8 rank-steps, 1,536 context operand files
+  of 2,097,152 bytes, 202.39 GB in total. Receipts committed in `trace-fidelity-cp2-simulator`
+  (`8c77a9e`).
+- CPU qualification `exp-1125-233025-663298`: Succeeded, `passed true`, freeze released,
+  qualification SHA-256 `f62bcb48…`, 85.7 GB read in 1,009 s.
+- One-H800 job `exp-1125-235613-933044` submitted 15:56 UTC: the revised two-stream probe
+  (`/data/ycfeng/tmp/cp2-pilot-20261125/stream_overlap_probe.py`) under both connection settings,
+  then the strict replay of ranks 3 and 0 with GPU utilization sampling. Result pending.
+
+### Attention budgets (ticket 03, second half), branch `trace-fidelity-cp2-budgets`
+
+- `19a3f8f`: first correction round (source-drift admission limited to nine immutable files, step
+  windows from the timing protocol, report-only pilot diagnostic, readiness limit scaled to the
+  parent's active time).
+- Independent review `41d461b8` of the earlier snapshot: `changes_required`, eleven findings. Lead
+  decisions are in `codex/assignment_cp2_budgets_fix2_1125.md` (`68c6864`). One point was not
+  adopted as a gate: the per-segment signed-median criterion is reported only, because the
+  acceptance limits are 5% of a rank's compute and 10% of the step.
+- `c912037`: second correction round (implementer `c26c02b5`), accepted after lead review of every
+  hunk. Lead reruns: `probe_context_budget.py` exit 0 with the 44 named controls (log
+  `/data/ycfeng/tmp/cp2-budgets-accept-1125/run1600-probe.log`), structural anchor 411.97 ms,
+  40 focused tests passed, `git diff --check` clean. The two full suites were compared by
+  identifier by the implementer only (855/21/1 and 187/9/3, identical to the recorded baseline).
+  Budget format is now `qualified-cp-role-medians-v3`; a freeze needs each rank's full-window
+  strict replay report.
+- Open by design until measured on H800: whether the two forward attention lanes overlap on the
+  device. The graph keeps its present lane composition until the pilot diagnostic reports it.
+
+Disclosure: during an earlier lead rerun, the reviewer's scratch file
+`/data/ycfeng/tmp/codex-review/4c3ac0ba-…/tmp/native.log` was overwritten by a traceback of the
+lead's command. No other reviewer file changed.
+
+Next: (1) read the pilot replay job's result and the sibling jobs' events; (2) user decision on the
+idle-policy exemption; (3) merge `trace-fidelity-cp2-budgets` into `trace-fidelity-cp2-simulator`
+when no job binds its sources, regenerate the readiness evidence, then the one-rank pilot
+diagnostic; (4) only after the lane-overlap result: the fifteen-step recording.
