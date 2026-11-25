@@ -7570,3 +7570,50 @@ Next: (1) submit the four-H800 structural capture once the task-wide H800 total 
 8; `dense_te_cp1` holds 2 and `dense_overlap` timing holds 4); keep this worktree's bound sources
 unchanged while that job is pending or running; (2) simulator half in worktree
 `trace-fidelity-cp2-simulator` following Part B of the review.
+
+## 2026-11-25: replay-consumption slice accepted and committed (`2cdc361`)
+
+Status: completed. Branch `trace-fidelity-replay-fidelity`.
+
+What happened. The first delegation (`codex-implement` `ad11387a`) ended `failed` on provider rate
+limits after writing its edits but before reporting. A narrow recovery assignment (`d03c750f`)
+supplied the missing evidence without reimplementing. Report:
+`codex-implement-d03c750f-06ab-4ba4-991c-72e7a2fb2e7d/implementation.md`.
+
+What changed in the simulator. Four behaviours: a replayed gradient bucket stays bound to its rank
+and its own wait until that wait consumes it; a bucket record whose timing domain, metadata flag
+and outcome disagree is refused at ingestion from one table; a no-pipelining replay refuses
+self-launched overlay records; an expanded finalize wait keeps the captured extent separate from
+the local prefix, so the embedding reduction is ordered after the interior bucket launch.
+
+Lead review, independent of the executor's report:
+
+- Scope: four modified files, none under `megatron/`, no modified `*.json`. PASS.
+- Sensitivity: eight of the ten new validation symbols do not exist at `ff15c82`, so the cases that
+  assert their messages cannot have passed before. Consistent with the executor's `19 failed,
+  4 passed` before and `23 passed` after.
+- Named suites: `110 passed` across the overlap simulation, DDP slowdown unit and integration,
+  gradient-finalize compute, communication-semantics and trace-shaped schedule files.
+- Whole profiler suite: `23 failed, 804 passed, 1 error` against the baseline `23 failed, 781
+  passed, 1 error`. Same failures, same collection error, 23 added passes. PASS.
+- Unchanged timelines (executor evidence, not rerun by the lead): byte-identical before and after
+  for a hook-triggered metadata trace (49.34 ms), a clean non-overlap trace (49.83 ms) and a PP1
+  hook trace.
+
+Two lead edits on top of the executor's work:
+
+- The bucket-to-wait key was built by hand on the writing side and through the existing
+  rank-scoping function on the reading side. Both now go through the same function.
+- I tried to drop the admission of a record with no timing domain and no outcome, believing no
+  producer emits it. Ten existing simulator integration tests failed: their scaling traces carry
+  only `metadata_only=True`. The admission is reachable, so it stays; the comment now says where
+  that shape comes from.
+
+Behaviour change to remember: a bucket record with outcome `failed` is now refused. The capture
+writes `failed` when the native wait raised, so a failed native run can no longer be replayed as
+timing evidence.
+
+Limits. These are CPU replay controls on synthetic and prepared inputs. They do not establish the
+5% compute or 10% whole-step thresholds. Still open from the same review: capture-clock alignment
+(F002), collective peer ordering (F004), the independent wait floor (F006) and pipeline-send
+ordering (F007).
