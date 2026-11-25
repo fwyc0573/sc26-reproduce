@@ -368,3 +368,20 @@ Explicit decisions:
 
 Standing instruction carried forward: delegate detailed implementation work to `codex-implement` and
 route key decisions and junctures to `codex-review`.
+
+### 2026-11-25: ticket and document review, user-approved revisions
+
+[Original Request] "[并行]review again for current tickets and docs，如果有明确必要的修改计划，与我讨论，并给出你的依据"
+
+[Original Request] "确认，继续，并行推动任务"
+
+Explicit decisions, all approved by the user:
+
+- Rewrite `design_context_parallel.md`: it still stated three premises that had been disproved.
+- Ticket 02 depends only on ticket 01's registration and CPU qualification; ticket 03 depends on
+  ticket 02 and on ticket 01's published measurement. Ticket 01's native run and ticket 02's
+  development proceed in parallel.
+- Ticket 01 claims only the Transformer Engine baseline; the same-stage waiting risk is first
+  measured in ticket 03, which must report the per-rank overlap quantity.
+- Ticket 02 gains a criterion for the two-rank dense gradient reduction at one data-parallel rank.
+- Ticket 01's two-H800 native run may be submitted inside the aggregate eight-H800 ceiling.

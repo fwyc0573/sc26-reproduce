@@ -23,8 +23,8 @@ membership, so the work is to keep the real ordered ranks and reduction operatio
 three meanings being conflated. A rename from one label to another is not this work.
 
 Worth knowing: in the planned CP2 case, data parallelism is singleton yet a normal gradient bucket
-must still span two ranks. That alone is a useful check and belongs in ticket 03's evidence rather
-than waiting for this extension.
+must still span two ranks. That check is a criterion of ticket 02 and does not wait for this
+extension.
 
 **Sequence parallelism with tensor parallelism at CP2 (world 8).** The sequence extent divides by the
 context-parallel degree and then again by the tensor-parallel degree when sequence parallelism is

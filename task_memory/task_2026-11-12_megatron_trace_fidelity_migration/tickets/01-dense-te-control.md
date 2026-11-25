@@ -11,18 +11,23 @@ rank, one data-parallel rank, no sequence parallelism, no distributed optimizer 
 overlap. The case registry gains a context-parallel dimension, set to one here, with existing cases
 keeping their current behaviour and their current evidence paths untouched.
 
-This ticket also answers a question that decides whether later tickets can pass at all. The two
+This ticket measures the Transformer Engine baseline on its own, and no more than that. The two
 registered Transformer Engine cases today report raw numerical failures concentrated on the first
-pipeline stage, diagnosed as multi-rank peer-wait overlap compressing native active time against an
-uncoupled single-GPU replay. Whether a dense Transformer Engine case at one tensor-parallel rank
-reproduces that failure mode is unknown and is worth knowing before spending a context-parallel
-implementation on it.
+pipeline stage, diagnosed as several ranks of one stage waiting on each other, which compresses native
+active time against an uncoupled single-GPU replay. This case has world two, so one rank per pipeline
+stage, and cannot exhibit same-stage waiting by construction. It therefore does not settle whether the
+context-parallel tickets can pass: two context-parallel ranks are the first shape here in which two
+ranks of one stage wait on each other inside attention, and that risk is first measured in ticket 03.
+
+The ticket has two parts with different dependants. Registration and CPU qualification unblock
+ticket 02. The measured report is what ticket 03 needs for attribution.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** in-progress — registration and CPU qualification done 2026-11-25; native measurement
+pending a two-H800 window.
 
-- [ ] The case is registered with its own name, its own evidence paths and a context-parallel
+- [x] The case is registered with its own name, its own evidence paths and a context-parallel
       dimension of one; no existing case's configuration, evidence identity, coarse operation counts
       or published results change.
 - [ ] Native capture runs on its own fresh evidence and the resolved configuration is read back from
@@ -33,7 +38,8 @@ implementation on it.
       the simulator.
 - [ ] The matched per-rank numerical report is published for every rank and repetition under the
       established protocol, with absolute and relative errors and untrimmed samples. A failure is an
-      acceptable outcome; an undiagnosed failure is not. If the first-stage peer-wait failure mode
-      appears here too, the report states that and says what it implies for the later tickets.
+      acceptable outcome; an undiagnosed failure is not. The report includes, per rank, the native and
+      replay difference between GPU activity and the union of active intervals, so ticket 03 has a
+      one-rank-per-stage reference for that quantity.
 - [ ] The report states plainly whether this case is a passing control or a measured-and-diagnosed
       one, so later tickets cite it correctly.

@@ -7492,3 +7492,34 @@ pre-existing path where a caller registers a finalizer, launches, and returns wi
 finalize, which still leaves the range open over trailing work (the pinned registered schedule
 always calls its finalizer); and the physical mapping from coalesced CUDA activity to member
 buckets, which stays deferred to the analysis stage.
+
+## 2026-11-25: context-parallel plan revised; ticket 01 registered and CPU-qualified
+
+Status: ticket 01 in-progress (native measurement pending); tickets 02 to 04 pending.
+
+Ticket 01, CPU part (`codex-implement` `2442873f`, report
+`codex-implement-2442873f-42af-46db-80f0-0ecf5e29984c/implementation.md`). `dense_te_cp1` is
+registered with frozen arguments `tests/integration/megatron_fidelity/frozen_cases/dense_te_cp1.json`.
+Executor evidence: pinned parser readback shows Transformer Engine, BF16, sequence parallelism off,
+CP1, DP1, four microbatches; both pipeline stages build 16 causal `TEDotProductAttention` modules on
+meta storage; readiness and operand CPU receipts pass; the native plan matches 1,812 source hashes
+and requests two H800s.
+
+Lead checks, independent of the report: the five registry-dependent suites give `360 passed`
+(355 before); all five older cases keep their stems and `cp=1`; no change under
+`megatron-sim-engine/`, `megatron/` or any existing `*.json`. I read the registry, constructor-probe,
+capture-entry and work-audit hunks in full and the rest by behaviour only.
+
+Known limits carried into ticket 02 as its first step, not fixed here because the CPU receipts are
+bound to these source bytes: the constructor probe selects this control by its literal name, checks
+a context-parallel size of exactly one, and compares against a sequence length, microbatch size and
+step count written as constants rather than read from the frozen arguments. The work audit also
+holds this non-overlap case in an attribute named for overlap cases.
+
+Plan revision, approved by the user (see `requirements.md`): `design_context_parallel.md` rewritten;
+ticket 02 now depends only on ticket 01's registration; ticket 03 depends on ticket 02 and ticket
+01's measurement and must report per-rank overlap; ticket 02 gains the two-rank gradient-reduction
+criterion.
+
+Next: (1) submit the two-H800 native operand capture for `dense_te_cp1`; (2) develop ticket 02 in a
+separate worktree so this worktree's sources stay frozen while that job reads them.

@@ -34,7 +34,17 @@ The parent keeps its own measured interval; children must not have the parent's 
 them, and already-measured compute must not gain hidden communication. Adding a second communication
 type later should cost one strategy registration, not new branches in the pipeline scheduler.
 
-**Blocked by:** 01.
+With two context-parallel ranks and one data-parallel rank, a dense gradient bucket spans two ranks
+although data parallelism is singleton. The simulator's single-GPU communication filter uses the
+membership recorded in the trace and otherwise falls back to the data-parallel degree, which is one
+here, so a real two-rank reduction would be dropped without an error and the step time would be wrong.
+
+Transformer Engine refuses to construct without CUDA, so the CPU can establish structure only, on
+records shaped like the capture's. The observed half of each criterion below needs one native
+four-H800 capture of this case, which belongs to this ticket.
+
+**Blocked by:** 01's registration and CPU qualification only. 01's native measurement does not gate
+this ticket.
 
 **Status:** ready-for-agent
 
@@ -51,6 +61,9 @@ type later should cost one strategy registration, not new branches in the pipeli
 - [ ] A non-zero context-parallel transfer is exported and predicted through the **formal** entry
       point, not through an isolated resolver or backend test. Delaying one synthetic ring edge moves
       the first dependent consumer and leaves independent work where it was.
+- [ ] The dense gradient reduction is recorded with its real two-rank membership and predicted as a
+      two-rank reduction on every rank. A record whose membership is missing fails loudly instead of
+      being filtered as single-GPU communication.
 - [ ] Captured pipeline payload shapes are consumed as observed, never re-divided by the
       context-parallel or sequence-parallel degree; only a synthetic schedule derives a shape. A
       captured extent stays identical through the first replay.

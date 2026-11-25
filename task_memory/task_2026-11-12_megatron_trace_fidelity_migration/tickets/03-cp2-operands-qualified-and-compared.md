@@ -18,7 +18,13 @@ The work audit currently rejects two context-parallel ranks outright, so it need
 on the basis of real qualified operands rather than by relaxing the check. Operand recording and
 replay input/output must stay outside the timed compute interval.
 
-**Blocked by:** 02.
+This is also the first shape in the plan where two ranks of one pipeline stage wait on each other
+inside attention. The registered Transformer Engine cases fail on exactly that: native compute streams
+overlap while same-stage ranks wait, and a one-GPU replay shows none of it (up to 7.931 ms against
+0.000 ms). Ticket 01 has one rank per stage and cannot show it, so this ticket is where the risk is
+first measured. Expecting it here is an inference from that diagnosis, not a measurement.
+
+**Blocked by:** 02, and 01's published measurement.
 
 **Status:** ready-for-agent
 
@@ -34,5 +40,8 @@ replay input/output must stay outside the timed compute interval.
 - [ ] The matched per-rank numerical report is published under the established protocol for every
       rank and repetition, with absolute and relative errors, untrimmed samples, and no averaging
       across cells. A failed cell is reported as failed.
+- [ ] The report gives, per rank and repetition, the native and replay difference between GPU activity
+      and the union of active intervals, set beside ticket 01's values and the registered Transformer
+      Engine cases' values, and states whether same-stage waiting is present.
 - [ ] Any failure is attributed, using ticket 01's control, to either the Transformer Engine baseline
       or the context-parallel addition. An unattributed failure does not close this ticket.

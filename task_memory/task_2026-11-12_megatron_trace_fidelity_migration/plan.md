@@ -498,7 +498,11 @@ initial design assumptions; three P1 and two P2 findings).
 Tickets own the behaviour, acceptance criteria and status. This section keeps only scope, the
 dependency graph and the verification strategy.
 
-Dependency graph: `01 -> 02 -> 03 -> 04`. Strictly linear; no parallel ticket work.
+Dependency graph, revised 2026-11-25 with the user's agreement:
+`01 registration -> 02`, `{01 measurement, 02} -> 03 -> 04`. Ticket 01's native measurement and
+ticket 02's development run in parallel. The first graph was strictly linear, which made all CP
+development wait on a two-H800 window while H800 quota was zero and a four-H800 job had been queued
+for over an hour; ticket 02 needs the registered case and its harness, not the measured numbers.
 
 - `tickets/01-dense-te-control.md` — dense Transformer Engine case at CP1.
 - `tickets/02-cp2-exchanges-captured-and-predicted.md` — CP2 structural path.
