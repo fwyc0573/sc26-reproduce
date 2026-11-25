@@ -65,9 +65,24 @@ verdict sound with changes; adopted 2026-11-25; details in `design_context_paral
   run. The full run stores about 0.98 TB; the pilot measures writer capacity first and is never
   promoted to a formal receipt.
 
+Decisions after the first real diagnostic profile (`codex-review` `0cc4bf8d`, verdict
+`changes_required`; adopted by the lead 2026-11-26, recorded in `requirements.md`):
+
+- The case is bound by the host: the GPU is busy for about 7% of a native forward command. A node
+  priced with the union of GPU-active intervals loses the host time between launches. The price a
+  node contributes to the schedule is therefore the elapsed time between observed boundaries on the
+  path the work takes, measured in a dedicated operand-qualified replay without the profiler. The
+  profiled diagnostic replay still supplies the role of every launch, the issue order, the streams
+  and the overlap evidence; GPU-active unions remain a separate reported observable.
+- One rank's forward attention work is composed serially in issue order when the run's bound
+  evidence shows no overlap between the two lanes (0 of 128 invocations overlapped in the pilot).
+  The rule belongs to the measured regime, and a late peer release must be tested before it is
+  relied on.
+- No budget is frozen from GPU-active unions. No factor is fitted to native durations.
+
 **Blocked by:** 02, and 01's published measurement.
 
-**Status:** in-progress — recording, qualification and replay accepted on CPU (`28140d1`, `test_report_2026-11-25_dense_te_cp2_operand_path_cpu.md`); no criterion is ticked until its GPU evidence exists.
+**Status:** in-progress — recording, qualification and replay accepted on CPU (`28140d1`, `test_report_2026-11-25_dense_te_cp2_operand_path_cpu.md`); two-step pilot recorded, qualified and replayed exactly on H800 (`test_report_2026-11-25_dense_te_cp2_pilot_h800.md`); fifteen-step recording running (`exp-1126-014929-746135`); price measurement being redesigned after review `0cc4bf8d`. No criterion is ticked until its formal GPU evidence exists.
 
 - [ ] Native operands for every context-parallel exchange are qualified and bound to this case, and
       replay consumes them in order. Replay copies the qualified payload into the original

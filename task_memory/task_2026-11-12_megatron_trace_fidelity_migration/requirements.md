@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Recorded the revised price source of the context-parallel attention budget (elapsed landmarks in an unprofiled replay) adopted on review `0cc4bf8d`, pending the user's confirmation at the next report. |
 | 2026-11-21 | Recorded that platform operations stay on ds4-exec; the user will restore its model access after the HTTP 403. |
 | 2026-11-21 | Recorded the resume request and the B.4 GPT-175B decision: add full uniform activation recompute (one layer per checkpoint) to the GPT-175B profile only. |
 | 2026-11-21 | Preserved the original worktree decision and recorded the active continuation checkout, branch, and HEAD after resumption. |
@@ -385,3 +386,29 @@ Explicit decisions, all approved by the user:
   measured in ticket 03, which must report the per-rank overlap quantity.
 - Ticket 02 gains a criterion for the two-rank dense gradient reduction at one data-parallel rank.
 - Ticket 01's two-H800 native run may be submitted inside the aggregate eight-H800 ceiling.
+
+### 2026-11-26: price source of the attention budget revised after the first real diagnostic profile
+
+Not a user decision. Taken by the lead under the standing instruction that key decisions go to
+`codex-review` (request `0cc4bf8d`, verdict `changes_required`), and reported to the user for
+confirmation. Evidence: `test_report_2026-11-25_dense_te_cp2_pilot_h800.md`.
+
+- Observed: in `dense_te_cp2` the GPU is busy for about 7% of a native forward command (3.7 ms of
+  51 to 57 ms); one attention invocation is about 0.03 ms of GPU work and 1.8 ms of host time.
+- Consequence: a graph node priced with the union of GPU-active intervals loses the host time
+  between launches, so the simulated step would be too short. The 5% per-rank compute comparison
+  is unaffected (it compares GPU-active unions on both sides); the 10% step comparison is affected.
+- Adopted: the scheduling price of a node is the elapsed time between observed boundaries on the
+  path the work really takes, measured in a dedicated operand-qualified replay without the
+  profiler. The profiled diagnostic replay keeps its present purpose: which launch belongs to
+  which role, in which order, on which stream, and whether lanes overlap. GPU-active unions stay
+  in the report as a separate observable.
+- Adopted: one rank's forward attention work is composed serially in the order it is issued when
+  the bound evidence of the run shows no overlap; the rule belongs to the measured regime (device,
+  software, connection setting, case), not to the attention strategy in general.
+- Unchanged: budgets are frozen independently of the native acceptance cells; no factor is fitted
+  to native durations; the native parent interval is never reduced by modelled communication;
+  roles are attributed by GPU launch; the 5% / 10% protocol.
+- Rejected: adding host intervals to GPU-active time (double counts when the device is busy while
+  the host issues); dividing a timed parent by GPU-active shares (assigns host time in proportion
+  to kernel time and can match the parent by construction).
