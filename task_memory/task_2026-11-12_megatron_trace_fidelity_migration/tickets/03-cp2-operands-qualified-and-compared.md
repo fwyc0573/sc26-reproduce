@@ -24,6 +24,24 @@ overlap while same-stage ranks wait, and a one-GPU replay shows none of it (up t
 0.000 ms). Ticket 01 has one rank per stage and cannot show it, so this ticket is where the risk is
 first measured. Expecting it here is an inference from that diagnosis, not a measurement.
 
+The simulator schedules each attention invocation from explicit local compute budgets, which ticket
+02 leaves as placeholders. This ticket has to supply them. Decisions carried over from the ticket 02
+simulator review (`codex-review` `d5510b05`, Part B; adopted 2026-11-25):
+
+- Budgets are measured on the operand-qualified two-rank replay of this case, one logical rank on one
+  H800. Ticket 01's one-rank-per-stage control qualifies the Transformer Engine baseline and the
+  measurement overhead only; its durations are not block prices, are not scaled by two, and the
+  native parent interval is never reduced by modelled communication to obtain them.
+- GPU activity is attributed to rank, pass, invocation and block role in a diagnostic replay kept
+  separate from the low-intrusion timing window. Backward local work is split where Transformer
+  Engine splits it: the partial through the local query-gradient update comes before the wait on the
+  current exchange, the key/value-gradient correction after it.
+- Start with pooled medians per rank/stage, pass and block role, and place non-attention work where
+  it occurs: before the first post, between invocations, after the final join. Placing the whole
+  remainder at parent entry is not accepted for a numerical claim unless a held-out comparison shows
+  the exposed waits unchanged. Split further only when held-out evidence requires it.
+- Budgets are frozen independently of the native cells used for acceptance.
+
 **Blocked by:** 02, and 01's published measurement.
 
 **Status:** ready-for-agent
@@ -37,6 +55,10 @@ first measured. Expecting it here is an inference from that diagnosis, not a mea
       compute being timed is the compute the native run did.
 - [ ] Operand recording and replay input/output are demonstrably outside the timed interval, with the
       evidence shown rather than asserted.
+- [ ] The attention strategy's local compute budgets are measured on the operand-qualified replay,
+      attributed by pass and block role, placed at their real boundaries, and frozen before the
+      acceptance comparison; the report states their source and that no native parent interval or
+      modelled communication entered them.
 - [ ] The matched per-rank numerical report is published under the established protocol for every
       rank and repetition, with absolute and relative errors, untrimmed samples, and no averaging
       across cells. A failed cell is reported as failed.
