@@ -8212,3 +8212,21 @@ also reads the rank's own 192 sent blocks). A timed command is therefore about 2
 four-mode repetition about 110 minutes, above the 105-minute unit limit. Reading the blocks of a
 step concurrently (outside every timed interval, values and checks unchanged) is the candidate
 remedy; it is to be measured before the CP2 matrix is planned.
+
+### 2026-11-26 07:30 HKT: replay reads the blocks of a step concurrently (`b66f22a`); H800 measurement launched
+
+- Change: `tests/integration/megatron_fidelity/context_operand_runtime.py` `begin` reads the wanted
+  blocks of a step with one thread per granted CPU (`os.sched_getaffinity`); the per-block checks
+  (`read_block`: extent and SHA-256; sent blocks: digest of the defined bytes) are unchanged and all
+  reads still finish before any timed interval starts. Reason: the planning note above.
+- CPU verification: lead, focused tests 63 passed; executor label `cp2-reads-probe-1126` on the
+  host (the multi-process probes cannot run in the lead's namespace): `probe_context_operands.py`
+  exit 0 (60 rank-steps per mode, 11,520 blocks, 40 of 40 refusals,
+  `timed_block_reads={irecv: 11520}`), `tests/unit_tests/profiler/test_context_exchanges.py`
+  15 passed. Logs `/data/ycfeng/tmp/ds4_runs/cp2-reads-probe-1126/scratch`.
+- Pending: wall time per step on an H800. Executor label `cp2-reads-gpu-1126` repeats the two-step
+  marker-free replay of ranks 3 and 0 on the released pilot operands (one H800, worker
+  `/data/ycfeng/tmp/cp2-reads-20261126/worker.sh`). Earlier values from job
+  `exp-1126-051630-512691`: rank 3 100.4 s and 73.9 s, rank 0 137.8 s and 95.3 s per step.
+  The result decides whether a four-mode repetition of `dense_te_cp2` fits the 105-minute unit
+  limit.
