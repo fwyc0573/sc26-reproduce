@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "megatron-sim-engine"))
 
 from src.core.comm_sim import nccl_comm
-from src.core.context_attention import AttentionReplay, CP_PASSES
+from src.core.context_trace import AttentionReplay
 from src.core.simu_engine import MODE_SIMULATE, SimulatorEngine
 from src.core.simulator_config import OverlapConfig, SlowdownConfig
 from src.core.static_graphs.parallel_group_manager import ParallelGroupManager
@@ -62,6 +62,16 @@ def operation_record(operation, *, attention=False):
     if metadata.get("trace_event_type") == "ddp_grad_comm":
         record["trace_metadata"] = dict(metadata)
     if attention:
+        if hasattr(operation, 'local_calls'):
+            record['local_calls'] = [dict(parent=c.parent, parent_uid=c.parent_uid, ordinal=c.ordinal,
+                                          group=c.fields['group'], comm_func=c.fields['comm_func'])
+                                     for c in operation.local_calls]
+        if hasattr(operation, 'parent_uid'):
+            record.update(parent_name=operation.parent_name, parent_uid=operation.parent_uid)
+            if hasattr(operation, 'attention_phase'):
+                record['phase'] = operation.attention_phase
+            if hasattr(operation, 'child_ordinal'):
+                record['child_ordinal'] = operation.child_ordinal
         if hasattr(operation, "prediction_bytes"):
             record.update(prediction_bytes=operation.prediction_bytes, prediction_group=operation.prediction_group)
         if "bucket_id" in metadata:
@@ -71,56 +81,6 @@ def operation_record(operation, *, attention=False):
         if hasattr(operation, "attention_node_id"):
             record["attention_node_id"] = operation.attention_node_id
     return record
-
-
-def context_parents(timelines, case, spec):
-    from context_exchanges import PARENT_BASIS, is_exchange, paired_exchanges, trace_fields
-
-    replay = AttentionReplay(spec)
-    grid = {}
-    buckets = {}
-    for rank, timeline in timelines.stages_timeline_process_dict.items():
-        inventory = []
-        parents = {}
-        for op in timeline.waiting_queue:
-            if 'bucket_id' in op.trace_metadata:
-                inventory.append((op.trace_metadata['bucket_id'], op.trace_metadata['bucket_offset'],
-                                  op.trace_metadata['bucket_numel_unpadded'], op.tensor_shape, op.tensor_dtype,
-                                  op.trace_metadata['reduce_op']))
-            if op.name in CP_PASSES:
-                key = (CP_PASSES[op.name], op.batch_id)
-                if key in parents or op.trace_metadata.get('timing_basis') != PARENT_BASIS:
-                    raise ValueError(f'CP rank {rank} parent {key}: duplicate or missing inclusive timing basis')
-                parents[key] = op
-        if not inventory:
-            raise ValueError(f'CP rank {rank} dp_allreduce: no dense bucket in trace')
-        buckets[rank] = inventory
-        grid[rank] = parents
-    for members in timelines.mpu_info.cp_groups:
-        for rank in members:
-            if buckets[rank] != buckets[members[0]]:
-                raise ValueError(f'CP rank {rank} dense bucket inventory {buckets[rank]} differs from rank {members[0]}: {buckets[members[0]]}')
-        for phase in CP_PASSES.values():
-            for batch in range(case.microbatches):
-                parents, rows = {}, {}
-                for rank in members:
-                    if (phase, batch) not in grid[rank]:
-                        raise ValueError(f'CP rank {rank} missing {phase} parent for microbatch {batch}')
-                    parent = parents[rank] = grid[rank].pop((phase, batch))
-                    rows[rank] = []
-                    for child in parent.trace_metadata['sub_operations']:
-                        row = trace_fields(child)
-                        if is_exchange(row):
-                            rows[rank].append(row)
-                        elif not (row.get('group') in ('tp', 'exp') and row.get('group_ranks') == [rank]):
-                            raise ValueError(f'CP rank {rank} {phase} microbatch {batch}: unsupported child {row}')
-                        # A singleton TP/EP call (e.g. vocabulary cross entropy) has no remote edge.
-                pairs = paired_exchanges(rows, members, phase, spec['context_attention']['cp_comm_type'],
-                                         spec['invocations'], spec['kv_bytes'], spec['dtype'])
-                replay.bind(members, phase, batch, parents, pairs)
-    if any(grid.values()):
-        raise ValueError(f'Unexpected CP parents: {grid}')
-    return replay
 
 
 def attention_report(timelines):
@@ -161,7 +121,8 @@ def attention_report(timelines):
     if views:
         raise ValueError(f'Unmatched CP timeline endpoints: {views}')
     return dict(strategy=replay.spec['context_attention']['cp_comm_type'],
-                dependency_provenance=replay.provenance,
+                dependency_provenance=replay.strategy.description,
+                reconciliation=replay.reconcile(timelines.stages_timeline_process_dict),
                 compute_provenance="explicit structural assumptions, milliseconds per parent remainder, block partial and correction",
                 compute_costs=replay.spec['compute_costs'], rank_bindings=replay.spec['ranks'],
                 nodes=nodes, parents=parents, transfers=transfers, completed_ranks=sorted(completed),
@@ -200,7 +161,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
             rank = row['rank']
             if sha256((Path(trace_directory) / f'rank{rank}.txt').read_bytes()).hexdigest() != row['prepared_sha256']:
                 raise ValueError(f'CP rank {rank}: prepared trace differs from bound structural sample')
-        engine.timeline_manager.attention = context_parents(engine.timeline_manager, case, spec)
+        engine.timeline_manager.attention = AttentionReplay.from_timelines(engine.timeline_manager, case.microbatches, spec)
     engine.validate_global_placement_requirements()
     engine.start_running()
     timelines = engine.timeline_manager.stages_timeline_process_dict

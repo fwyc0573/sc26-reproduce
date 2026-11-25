@@ -1,0 +1,342 @@
+"""Intake for a captured context-parallel step. No scheduler or device dependencies."""
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+import math
+
+from .context_attention import ATTENTION_STRATEGIES, CP_DIRECTIONS, CP_PASSES, AttentionGraph, Endpoint, Transfer
+from .megatron_trace import split_fields, trace_value
+
+DIRECTIONS = tuple(CP_DIRECTIONS)
+PARENT_BASIS = 'inclusive_of_exchanges_and_waits'
+
+
+def typed_fields(raw):
+    return {k: v if k in ('duration', 'timestamp') else trace_value(v) for k, v in raw.items()}
+
+
+def child_fields(text):
+    raw = {}
+    for key, value in split_fields(text):
+        if key in raw:
+            raise ValueError(f'duplicate child field {key}')
+        raw[key] = value
+    return raw
+
+
+def trace_fields(text):
+    return typed_fields(child_fields(text))
+
+
+def is_exchange(row):
+    return (row.get('group') == 'cp' or row.get('comm_func') in DIRECTIONS or row.get('trace_src_func') in DIRECTIONS
+            or row.get('primitive') in (*DIRECTIONS, 'batch_isend_irecv')
+            or any(k in row for k in ('destination_rank', 'invocation', 'round')))
+
+
+def paired_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
+    """Check observed order, ring geometry, byte counts and a bijection of remote endpoints.
+
+    children is indexed by the *report's* global rank; never infer the reporting rank
+    from the endpoint under test. The caller selects one step, microbatch and CP group.
+    """
+    degree = len(members)
+    if degree < 2 or len(set(members)) != degree or set(children) != set(members):
+        raise ValueError(f"Cannot determine CP group: expected {members}, reports {list(children)}")
+    if dtype != "torch.bfloat16":
+        raise ValueError(f"Unsupported CP ring payload dtype: {dtype}")
+    if cp_comm_type not in ATTENTION_STRATEGIES or invocations < 1 or kv_bytes <= 0:
+        raise ValueError(f"Cannot determine CP count for {cp_comm_type}, {invocations=}, {kv_bytes=}")
+    stride, rounds = ATTENTION_STRATEGIES[cp_comm_type].rounds(degree, phase)
+    channels = defaultdict(lambda: {op: [] for op in DIRECTIONS})
+    for pos, rank in enumerate(members):
+        counts = Counter()
+        for position, row in enumerate(children[rank]):
+            op, turn, index = (row.get(k) for k in ('comm_func', 'round', 'invocation'))
+            src, dst = row.get('source_rank'), row.get('destination_rank')
+            endpoint = f"CP rank {rank} {phase} invocation {index} round {turn} {op} {src}->{dst}"
+            if (op not in DIRECTIONS or row.get('trace_src_func') != op
+                    or row.get('primitive') not in (op, 'batch_isend_irecv')
+                    or row.get('op_semantics') != 'async_launch'):
+                raise ValueError(endpoint + ": invalid direction, primitive or op_semantics")
+            if (type(index) is not int or index not in range(invocations)
+                    or type(turn) is not int or turn not in range(len(rounds))):
+                raise ValueError(endpoint + ": unexpected endpoint")
+            if counts[index, op] != turn:
+                raise ValueError(endpoint + f": unmatched endpoint; next round was {counts[index, op]}")
+            counts[index, op] += 1
+            peer = members[(pos + (stride if op == 'isend' else -stride)) % degree]
+            if (type(src) is not int or type(dst) is not int
+                    or (src, dst) != ((rank, peer) if op == 'isend' else (peer, rank))
+                    or row.get('group') != 'cp' or row.get('group_ranks') != list(members)
+                    or any(type(r) is not int for r in row['group_ranks']) or row.get('pass') != phase):
+                raise ValueError(endpoint + f": unmatched endpoint; expected peer {peer} in {members}")
+            shape, size = row.get('input__shape'), row.get('payload_bytes')
+            if not (row.get('input__dtype') == dtype and type(size) is int and size == rounds[turn] * kv_bytes
+                    and isinstance(shape, list) and shape and all(type(n) is int and n > 0 for n in shape)
+                    and size == math.prod(shape) * 2):  # The admitted ring is BF16.
+                raise ValueError(endpoint + f": unexpected payload {shape}, {row.get('input__dtype')}, {size} bytes")
+            start, end = row.get('launch_start_ms'), row.get('launch_return_ms')
+            stamp = trace_value(str(row.get('timestamp')))
+            if not (row.get('duration') == '0.0' and all(type(t) in (int, float) and math.isfinite(t)
+                    for t in (start, end, stamp)) and 0 <= start <= end and stamp == round(start, 2)):
+                raise ValueError(endpoint + ": invalid host launch interval")
+            channels[src, dst][op].append(position)
+        for index in range(invocations):
+            for op in DIRECTIONS:
+                turn = counts[index, op]
+                if turn < len(rounds):
+                    peer = members[(pos + (stride if op == 'isend' else -stride)) % degree]
+                    src, dst = (rank, peer) if op == 'isend' else (peer, rank)
+                    raise ValueError(f"CP rank {rank} {phase} invocation {index} round {turn}: missing {op} {src}->{dst}")
+    for (src, dst), posts in channels.items():
+        for ordinal, (i, j) in enumerate(zip(posts['isend'], posts['irecv'], strict=True)):
+            send, recv = children[src][i], children[dst][j]
+            index, turn = divmod(ordinal, len(rounds))
+            if (any(send[k] != recv[k] for k in ('invocation', 'round', 'input__shape', 'payload_bytes'))
+                    or (send['invocation'], send['round']) != (index, turn)):
+                raise ValueError(f"CP rank {dst} {phase} invocation {index} round {turn}: unmatched irecv {src}->{dst}; "
+                                 f"channel post {ordinal}: rank {src} sent {send}, rank {dst} received {recv}")
+            yield src, i, dst, j
+
+
+def match_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
+    transfers = sent = 0
+    for src, i, _, _ in paired_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
+        transfers += 1
+        sent += children[src][i]['payload_bytes']
+    return {"matched_transfers": transfers, "sent_bytes": sent}
+
+
+def bucket_members(row, members, where):
+    identity = row.get('bucket_id')
+    shape = row.get('input__shape')
+    if not (members and len(members) > 1 and row.get('group') == 'dp' and row.get('group_ranks') == members
+            and all(type(r) is int for r in row['group_ranks']) and row.get('comm_func') == 'allreduce'
+            and row.get('trace_src_func') == 'all_reduce' and row.get('async_op') is False
+            and type(identity) is int and identity >= 0 and type(row.get('bucket_offset')) is int
+            and row['bucket_offset'] >= 0 and type(row.get('bucket_numel_unpadded')) is int
+            and isinstance(shape, list) and len(shape) == 1 and type(shape[0]) is int
+            and 0 < row['bucket_numel_unpadded'] <= shape[0] and row.get('input__dtype') in
+            ('torch.float32', 'torch.bfloat16') and row.get('reduce_op') in ('RedOpType.SUM', 'RedOpType.AVG')):
+        raise ValueError(f'{where} bucket {identity}: invalid dense reduction; expected group=dp, members {members}: {row}')
+    return row['group_ranks']
+
+
+@dataclass(frozen=True)
+class TraceChild:
+    rank: int
+    parent: str
+    batch: int
+    parent_uid: str
+    ordinal: int
+    kind: str
+    fields: dict
+    shape_text: str | None
+
+    @property
+    def key(self):
+        return self.rank, self.parent, self.batch, self.parent_uid, self.ordinal
+
+    @property
+    def location(self):
+        return f'rank {self.rank} parent {self.parent} batch {self.batch} child {self.ordinal}'
+
+
+def read_children(rank, parent, fields, cp_members, bucket_group):
+    """Classify every row, including rows of commands the dimension gate would skip."""
+    children = []
+    batch, uid = fields.get('batch_id'), fields.get('cmd_uid')
+    for ordinal, text in enumerate(fields.get('sub_operations') or ()):
+        where = f'CP rank {rank} parent {parent} batch {batch} child {ordinal}'
+        try:
+            raw = child_fields(text)
+            row = typed_fields(raw)
+        except (ValueError, TypeError) as error:
+            raise ValueError(f'{where}: {error}: {text}') from error
+        group, members = row.get('group'), row.get('group_ranks')
+        if is_exchange(row):
+            if len(cp_members) <= 1 or parent not in CP_PASSES:
+                raise ValueError(f'{where}: unexpected CP endpoint for group {cp_members}: {row}')
+            kind = 'endpoint'
+        elif len(cp_members) <= 1:
+            kind = 'legacy'
+            row = raw  # Keep legacy profile fields (including their literal spelling) unchanged.
+        elif (any(k.startswith('bucket_') for k in row) or
+              (parent == 'dp_allreduce' and group == 'dp' and row.get('input__shape') != [1])):
+            if parent != 'dp_allreduce':
+                raise ValueError(f'{where}: unexpected dense bucket {row}')
+            bucket_members(row, bucket_group, where)
+            kind = 'dense_bucket'
+        elif group in ('tp', 'exp') and members == [rank] and type(members[0]) is int and row.get('comm_func'):
+            kind = 'singleton'
+        elif (parent not in CP_PASSES and parent in ('dp_allreduce', 'optimizer_step') and
+              row.get('comm_func') == 'allreduce' and row.get('trace_src_func') == 'all_reduce' and
+              group in ('ep', 'mp', 'dp') and isinstance(members, list) and rank in members and
+              all(type(r) is int and r >= 0 for r in members) and len(set(members)) == len(members)):
+            kind = 'singleton' if len(members) == 1 else 'collective'
+        else:
+            raise ValueError(f'{where}: unsupported {group} child: {row}')
+        children.append(TraceChild(rank, parent, batch, uid, ordinal, kind, row, raw.get('input__shape')))
+    return children
+
+
+def bucket_inventory(children):
+    keys = ('bucket_id', 'bucket_offset', 'bucket_numel_unpadded', 'input__shape', 'input__dtype', 'reduce_op')
+    return [tuple(child.fields[k] for k in keys) for child in children]
+
+
+class AttentionReplay:
+    """Validate the source first; bind only scheduled parents, never caller-supplied pairs."""
+
+    def __init__(self, commands, groups, microbatches, spec):
+        self.spec = spec
+        self.children = {}
+        self._pairs = {}
+        self.buckets = defaultdict(list)
+        self.parents = {}
+        self.graphs = []
+        self.pending = set()
+        self._uids = {}
+        ranks = [r for group in groups for r in group]
+        if not ranks or len(set(ranks)) != len(ranks) or microbatches < 1:
+            raise ValueError(f'Invalid context attention groups {groups} or microbatches {microbatches}')
+        endpoints = defaultdict(list)
+        strategy = spec['context_attention']['cp_comm_type']
+        if strategy not in ATTENTION_STRATEGIES:
+            raise ValueError(f'Unsupported context attention strategy: {strategy}')
+        self.strategy = ATTENTION_STRATEGIES[strategy]
+        for rank, name, fields, children in commands:
+            batch = fields.get('batch_id')
+            if rank not in ranks or len(children) != len(fields['sub_operations']):
+                raise ValueError(f'CP rank {rank} parent {name} batch {batch}: unclassified source children or wrong group')
+            if name in CP_PASSES:
+                key = rank, CP_PASSES[name], batch
+                if (type(batch) is not int or batch not in range(microbatches) or key in self._uids
+                        or fields.get('timing_basis') != PARENT_BASIS or not fields.get('cmd_uid')):
+                    raise ValueError(f'CP rank {rank} parent {name} batch {batch}: duplicate or invalid parent')
+                self._uids[key] = fields['cmd_uid']
+            for child in children:
+                if child.key in self.children:
+                    raise ValueError(f'{child.location}: duplicate source child {child.fields}')
+                self.children[child.key] = child
+                if child.kind == 'endpoint':
+                    endpoints[key].append(child)
+                elif child.kind == 'dense_bucket':
+                    self.buckets[rank].append(child)
+        for members in groups:
+            for rank in members:
+                buckets = self.buckets[rank]
+                if not buckets:
+                    raise ValueError(f'CP rank {rank} parent dp_allreduce: missing dense bucket membership {members}')
+                if bucket_inventory(buckets) != bucket_inventory(self.buckets[members[0]]):
+                    raise ValueError(f'CP rank {rank} parent dp_allreduce: dense buckets {bucket_inventory(buckets)} '
+                                     f'differ from rank {members[0]}: {bucket_inventory(self.buckets[members[0]])}')
+            for phase in CP_PASSES.values():
+                for batch in range(microbatches):
+                    reports = {}
+                    for rank in members:
+                        key = rank, phase, batch
+                        if key not in self._uids:
+                            raise ValueError(f'CP rank {rank} missing {phase} parent for microbatch {batch}')
+                        reports[rank] = endpoints[key]
+                    try:
+                        rows = {r: [c.fields for c in cs] for r, cs in reports.items()}
+                        pairs = paired_exchanges(rows, members, phase, strategy, spec['invocations'],
+                                                 spec['kv_bytes'], spec['dtype'])
+                        self._pairs[tuple(members), phase, batch] = tuple((reports[s][i], reports[d][j])
+                                                                         for s, i, d, j in pairs)
+                    except ValueError as error:
+                        raise ValueError(f'parent {phase}_step batch {batch}: {error}') from error
+
+    def exchange_counts(self):
+        return dict(matched_transfers=sum(len(pairs) for pairs in self._pairs.values()),
+                    sent_bytes=sum(s.fields['payload_bytes'] for pairs in self._pairs.values() for s, _ in pairs))
+
+    @classmethod
+    def from_timelines(cls, timelines, microbatches, spec):
+        # These are the raw trace parents, not the profile expansion or filtered schedule.
+        commands = ((rank, op.name, op.trace_metadata, op.source_children)
+                    for rank, stage in timelines.trace_stages_dict.items() for op in stage.operations_list
+                    if 'trace_event_type' in op.trace_metadata)
+        replay = cls(commands, timelines.mpu_info.cp_groups, microbatches, spec)
+        return replay.bind(op for tl in timelines.stages_timeline_process_dict.values() for op in tl.waiting_queue
+                           if hasattr(op, 'attention_phase'))
+
+    def bind(self, operations):
+        parents = {}
+        for op in operations:
+            key = op.wrank_id, op.attention_phase, op.batch_id
+            if key in parents or key not in self._uids or self._uids[key] != op.cmd_uid:
+                raise ValueError(f'CP rank {op.wrank_id} parent {op.name} batch {op.batch_id}: unexpected {op.cmd_uid}')
+            parents[key] = op
+        if missing := self._uids.keys() - parents.keys():
+            raise ValueError(f'Missing scheduled CP parents (rank, phase, batch): {sorted(missing)}')
+        if self.graphs:
+            raise ValueError('Context attention parents are already bound')
+        for (members, phase, batch), pairs in self._pairs.items():
+            prefix = f"rep{self.spec['repetition']}/sample{self.spec['ordinal']}/{phase}/mb{batch}/cp" + ','.join(map(str, members))
+            costs = self.spec['compute_costs'][phase]
+            for key in ('remainder_ms', 'partial_ms', 'correction_ms'):
+                if type(costs[key]) not in (float, int) or not math.isfinite(costs[key]) or costs[key] < 0:
+                    raise ValueError(f'{prefix}: invalid structural compute assumption {key}={costs[key]}')
+            graph = AttentionGraph(prefix, {r: parents[r, phase, batch] for r in members}, costs)
+            invocations = defaultdict(lambda: defaultdict(list))
+            for send, recv in pairs:
+                index, turn = send.fields['invocation'], send.fields['round']
+                identity = f'{prefix}/inv{index}/round{turn}/{send.rank}->{recv.rank}'
+                edge = Transfer(identity, Endpoint.from_launch(graph.parents[send.rank], send),
+                                Endpoint.from_launch(graph.parents[recv.rank], recv))
+                invocations[index][turn].append(edge)
+            self.strategy.build(graph, phase, invocations)
+            for rank in members:
+                self.parents[rank, phase, batch] = graph
+            self.graphs.append(graph)
+            self.pending.add(graph.identity)
+        return self
+
+    def arrive(self, operation, start, predict, mpu):
+        graph = self.parents[operation.wrank_id, operation.attention_phase, operation.batch_id]
+        graph.arrivals[operation.wrank_id] = start
+        if graph.arrivals.keys() != graph.parents.keys():
+            return None
+        graph.schedule(predict, mpu)
+        self.pending.remove(graph.identity)
+        return graph
+
+    def reconcile(self, timelines):
+        """Compare the unfiltered source to completed endpoint/collective views and local calls."""
+        observed = Counter()
+        for rank, timeline in timelines.items():
+            for op in timeline.final_merge_timeline:
+                for local in getattr(op, 'local_calls', ()):
+                    if local.rank != rank or self.children.get(local.key) != local or local.kind != 'singleton':
+                        raise ValueError(f'{local.location}: unexpected singleton on rank {rank}: {local.fields}')
+                    observed[local.key] += 1
+            for op in timeline.comm_timeline:
+                if op.group_kind == 'pp':  # Top-level pipeline commands have no source child.
+                    continue
+                if not hasattr(op, 'child_ordinal'):
+                    raise ValueError(f'CP rank {rank}: {op.name} has no source parent or child ordinal: {op.trace_metadata}')
+                key = rank, op.parent_name, op.batch_id, op.parent_uid, op.child_ordinal
+                child = self.children.get(key)
+                if child is None:
+                    raise ValueError(f'Unexpected scheduled child {key}: {op.name}')
+                row = child.fields
+                if child.kind == 'endpoint':
+                    matches = (op.name == CP_DIRECTIONS[row['comm_func']][0] and op.trace_metadata == row)
+                else:
+                    matches = (op.name == f"{row['group']}_{row['comm_func']}" and
+                               list(op.prediction_group) == row['group_ranks'] and op.tensor_shape == child.shape_text and
+                               op.tensor_dtype == row['input__dtype'] and all(op.trace_metadata.get(k) == row[k]
+                               for k in ('bucket_id', 'bucket_offset', 'bucket_numel_unpadded', 'reduce_op') if k in row))
+                if not matches:
+                    raise ValueError(f'{child.location}: scheduled {op.name} differs from {row}')
+                observed[key] += 1
+        counts = Counter()
+        for key, child in self.children.items():
+            if observed[key] != 1:
+                raise ValueError(f'{child.location}: expected one {child.kind}, scheduled {observed[key]}: {child.fields}')
+            counts[child.kind] += 1
+        return dict(source_children=len(self.children), accounted_children=sum(observed.values()),
+                    scheduled_endpoints=counts['endpoint'], scheduled_dense_buckets=counts['dense_bucket'],
+                    scheduled_other_collectives=counts['collective'], local_singletons=counts['singleton'])

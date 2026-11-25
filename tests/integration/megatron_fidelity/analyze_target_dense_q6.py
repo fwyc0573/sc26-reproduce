@@ -398,7 +398,12 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
         sample = samples[-1]
         if not sample["measured"] or sample["ordinal"] != ordinal or "capture_error" in sample:
             raise ValueError(f"Rank {rank}: invalid structural sample {ordinal}")
-        for name, fields in rank_commands(case, rank, raw, sample["commands"]):
+        prepared = (traces / f'rank{rank}.txt').read_text().splitlines()
+        for (name, fields), line in zip(rank_commands(case, rank, raw, sample["commands"]), prepared, strict=True):
+            owner, command, row = trace_utils.parse_trace_line(line)
+            if ((owner, command, row.get('cmd_uid'), row['sub_operations']) !=
+                    (rank, name, fields.get('cmd_uid'), fields['sub_operations'])):
+                raise ValueError(f'Rank {rank} parent {name}: prepared trace changed source ownership or children')
             if name in ("forward_step", "backward_step") and not (
                     type(fields["batch_id"]) is int and fields["batch_id"] in range(case.microbatches) and fields.get("cmd_uid")):
                 raise ValueError(f"Rank {rank}: invalid structural parent {name} batch {fields['batch_id']}")

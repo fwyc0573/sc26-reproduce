@@ -1,9 +1,8 @@
 """Schedule matched context attention exchanges on the participating ranks' clocks."""
 from collections import defaultdict
 from dataclasses import dataclass
+from collections.abc import Callable
 import math
-
-from src.core.cc_backend import CommunicationPredictionRequest
 
 
 CP_PASSES = {'forward_step': 'forward', 'backward_step': 'backward'}
@@ -24,12 +23,14 @@ class Endpoint:
     parent_uid: str
     reference_ms: tuple
     launch: dict
+    child_ordinal: int
 
     @classmethod
-    def from_launch(cls, rank, parent, launch):
+    def from_launch(cls, parent, child):
+        rank, launch = child.rank, child.fields
         end = parent.end_timestamp
         start = end - parent.trace_metadata['duration']
-        return cls(rank, CP_DIRECTIONS[launch['comm_func']][0], parent.cmd_uid, (start, end), launch)
+        return cls(rank, CP_DIRECTIONS[launch['comm_func']][0], parent.cmd_uid, (start, end), launch, child.ordinal)
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,8 @@ class Transfer:
     recv: Endpoint
 
     def request(self, mpu):
+        from src.core.cc_backend import CommunicationPredictionRequest
+
         row = self.send.launch
         return CommunicationPredictionRequest.from_raw(
             comm_group=[self.send.rank, self.recv.rank], op_name=self.send.name,
@@ -66,6 +69,9 @@ class AttentionGraph:
             raise ValueError(f'Duplicate attention node {key}')
         self.nodes[key] = dict(id=key, kind=kind, rank=rank,
                                predecessors=list(dict.fromkeys(predecessors)), duration_ms=cost)
+        if rank is not None:
+            parent = self.parents[rank]
+            self.nodes[key].update(parent_uid=parent.cmd_uid, phase=parent.attention_phase)
         return key
 
     def schedule(self, predict, mpu):
@@ -76,7 +82,7 @@ class AttentionGraph:
                     raise ValueError(f'Invalid predicted transfer duration for {key}: {node["duration_ms"]}')
             starts = [self.nodes[p]['finish_ms'] for p in node['predecessors']]
             ready = max(starts) if starts else self.arrivals[node['rank']]
-            node.update(ready_ms=ready, finish_ms=round(ready + node['duration_ms'], 2))
+            node.update(ready_ms=ready, finish_ms=ready + node['duration_ms'])
 
 
 def p2p_attention(graph, phase, invocations):
@@ -117,44 +123,21 @@ def p2p_attention(graph, phase, invocations):
     graph.joins = previous
 
 
-ATTENTION_STRATEGIES = {
-    'p2p': (p2p_attention, 'Transformer Engine 2.20.2 causal BF16 p2p; waits and first use are modeled'),
-}
+@dataclass(frozen=True)
+class AttentionStrategy:
+    rounds: Callable
+    build: Callable
+    description: str
 
 
-class AttentionReplay:
-    def __init__(self, spec):
-        self.spec = spec
-        self.strategy, self.provenance = ATTENTION_STRATEGIES[spec['context_attention']['cp_comm_type']]
-        self.parents = {}
-        self.graphs = []
-        self.pending = set()
+def ring_rounds(degree, phase):
+    """Neighbor stride and number of KV-sized blocks in each exchange."""
+    return {'forward': (1, (1,) * (degree - 1)),
+            'backward': (-1, (1,) + (2,) * (degree - 2) + (1,))}[phase]
 
-    def bind(self, members, phase, batch, parents, pairs):
-        prefix = f"rep{self.spec['repetition']}/sample{self.spec['ordinal']}/{phase}/mb{batch}/cp" + ','.join(map(str, members))
-        costs = self.spec['compute_costs'][phase]
-        for key in ('remainder_ms', 'partial_ms', 'correction_ms'):
-            if type(costs[key]) not in (float, int) or not math.isfinite(costs[key]) or costs[key] < 0:
-                raise ValueError(f'{prefix}: invalid structural compute assumption {key}={costs[key]}')
-        graph = AttentionGraph(prefix, parents, costs)
-        invocations = defaultdict(lambda: defaultdict(list))
-        for send, recv in pairs:
-            src, dst = send['source_rank'], send['destination_rank']
-            index, turn = send['invocation'], send['round']
-            identity = f'{prefix}/inv{index}/round{turn}/{src}->{dst}'
-            edge = Transfer(identity, Endpoint.from_launch(src, parents[src], send), Endpoint.from_launch(dst, parents[dst], recv))
-            invocations[index][turn].append(edge)
-        self.strategy(graph, phase, invocations)
-        for rank in members:
-            self.parents[rank, phase, batch] = graph
-        self.graphs.append(graph)
-        self.pending.add(graph.identity)
 
-    def arrive(self, operation, start, predict, mpu):
-        graph = self.parents[operation.wrank_id, operation.attention_phase, operation.batch_id]
-        graph.arrivals[operation.wrank_id] = start
-        if graph.arrivals.keys() != graph.parents.keys():
-            return None
-        graph.schedule(predict, mpu)
-        self.pending.remove(graph.identity)
-        return graph
+ATTENTION_STRATEGIES = {'p2p': AttentionStrategy(ring_rounds, p2p_attention,
+    "Transformer Engine 2.20.2 causal BF16 p2p readiness graph; waits and first use are modeled. "
+    "Backward partial_ms includes the local query-gradient update before the current exchange wait; "
+    "correction_ms covers only the key/value-gradient correction after that wait. "
+    "Posts do not model host issue order or charge launch intervals.")}

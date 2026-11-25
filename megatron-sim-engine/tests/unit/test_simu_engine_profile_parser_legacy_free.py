@@ -23,7 +23,7 @@ def _write_profile_file(tmp_path: pathlib.Path, filename: str, lines: list[str])
 
 
 def _minimal_mpu():
-    return SimpleNamespace(tp_size=1, dp_size=2, exp_size=1)
+    return SimpleNamespace(tp_size=1, dp_size=2, exp_size=1, cp_size=1, mp_size=1)
 
 
 def test_process_mg_profile_files_does_not_call_legacy_allreduce_estimator(

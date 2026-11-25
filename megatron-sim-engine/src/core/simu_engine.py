@@ -17,6 +17,8 @@ logger = logging.getLogger(__name__)
 from src.core.static_graphs.rank_manager import RankZoo
 from src.core.static_graphs.parallel_group_manager import MPUInfo
 from src.core.context_attention import CP_OPERATIONS, CP_PASSES, reject_unpaired_endpoint
+from src.core.context_trace import read_children
+from src.core.megatron_trace import parse_megatron_cmd
 from src.core.comm_sim.nccl_comm import get_comm_op_exc_time
 from src.core.cc_backend import CommunicationPredictionRequest, create_cc_backend
 from src.core.simulator_config import load_config_from_env
@@ -187,6 +189,10 @@ class Operation:
     
     def __str__(self):
         return f"Operation(name={self.name}, duration={self.duration}, waiting_time={self.waiting_time}, waiting_acc={self.waiting_acc}, join_time={self.join_time}, finish_time={self.finish_time}, op_kind={self.op_kind}, pre_op={self.pre_op}, post_op={self.post_op}, batch_id={self.batch_id}, wrank_id={self.wrank_id}, mg_state={self.mg_state}, mg_is_last_iteration={self.mg_is_last_iteration}, ds_buffer_id={self.ds_buffer_id}, ds_step_id={self.ds_step_id})"
+
+    def set_attention_interval(self, start, finish):
+        self.join_time, self.finish_time = start, finish
+        self.waiting_time = self.waiting_acc = 0
 
     def comp_set_join_finish_waiting_acc_time(self, join_time, waiting_acc):
         self.join_time = join_time
@@ -2053,7 +2059,9 @@ class TimelinesManager:
                                      trace_metadata=launch)
                     view.transfer_id = transfer.identity
                     view.trace_src_func = view.comm_func = launch['comm_func']
-                    view.comp_set_join_finish_waiting_acc_time(node['ready_ms'], 0)
+                    view.parent_name, view.parent_uid, view.child_ordinal = parent.name, parent.cmd_uid, endpoint.child_ordinal
+                    view.attention_phase = parent.attention_phase
+                    view.set_attention_interval(node['ready_ms'], node['finish_ms'])
                     self.stages_timeline_process_dict[endpoint.rank]._add_comm_op_to_timeline([view])
             elif node['kind'] in ('non_attention', 'partial_attention', 'correction'):
                 rank = node['rank']
@@ -2062,7 +2070,8 @@ class TimelinesManager:
                                   batch_id=parent.batch_id, stage_id=parent.stage_id, mg_state=parent.mg_state,
                                   cmd_uid=parent.cmd_uid)
                 child.attention_node_id = node['id']
-                child.comp_set_join_finish_waiting_acc_time(node['ready_ms'], 0)
+                child.parent_name, child.parent_uid, child.attention_phase = parent.name, parent.cmd_uid, parent.attention_phase
+                child.set_attention_interval(node['ready_ms'], node['finish_ms'])
                 target = self.stages_timeline_process_dict[rank]
                 target.comp_timeline.append(child)
                 target.final_merge_timeline.append(child)
@@ -2071,7 +2080,8 @@ class TimelinesManager:
             # Keep one coarse completion marker for PP dependencies and command counts. All
             # compute is already in the children; the inclusive native envelope is only a reference.
             parent.duration = 0.
-            parent.comp_set_join_finish_waiting_acc_time(graph.nodes[graph.joins[rank]]['finish_ms'], 0)
+            finish = graph.nodes[graph.joins[rank]]['finish_ms']
+            parent.set_attention_interval(finish, finish)
             target.comp_timeline.append(parent)
             target.final_merge_timeline.append(parent)
             key = self._get_format_operation_name(rank, parent, parent.batch_id, parent.description)
@@ -3571,6 +3581,8 @@ class TimelinesManager:
                             reasons: profiler中time不完整,因为不存在waiting time, SIM后会重新通过join_time和finish_time计算waiting time, and
                                     
         """
+        if self.attention is not None:
+            raise ValueError('Operation comparison does not support expanded context attention parents')
         # 从每个trace的Stage开始遍历, 依次找到该Stage下每个operation在timeline(after sim)中对应op, 计算时间差 
         global_operation_error_stastics= {}
 
@@ -3790,11 +3802,16 @@ def process_ds_profile_files(directory):
 
     return torch_graph_op_excution_record_dict
 
+def _command_children(rank, name, fields, placement):
+    return read_children(rank, name, fields, getattr(placement, 'cp_groups', None) or (),
+                         getattr(placement, 'dp_cp_groups', None))
+
+
 def _cmd_has_parallel_suboperations(cmd_name, mpu, sub_operations=None):
     """Whether the command records communication for the configured topology."""
     if cmd_name == "dp_allreduce":
         return bool(sub_operations)
-    return any(getattr(mpu, group + "_size", 1) > 1 for group in CMD_SUBOP_PARALLELISM[cmd_name])
+    return any(getattr(mpu, group + "_size") > 1 for group in CMD_SUBOP_PARALLELISM[cmd_name])
 
 
 def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
@@ -3827,13 +3844,14 @@ def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
 
                     stage_rank_signal, stage_or_wrank_id, cmd = line.split(':', 2)
                     wrank_id = int(stage_or_wrank_id)
-                    cmd_name, kwargs = parse_megatron_cmd(cmd)
+                    cmd_name, kwargs = parse_megatron_cmd(cmd, wrank_id)
                     duration = kwargs.get('duration', None)
                     timestamp = float(kwargs.get('timestamp', 0))
                     start_time = timestamp - float(duration)
                     batch_id = kwargs.get('batch_id', kwargs.get('trigger_batch_id', None))
                     batch_id = int(batch_id) if batch_id is not None else None
                     sub_ops_list = None
+                    children = _command_children(wrank_id, cmd_name, kwargs, rank_instances_dict[wrank_id])
 
                     if cmd_name in GLOBAL_CMD_NEED_BREAK_LIST:
                         if _cmd_has_parallel_suboperations(cmd_name, mpu, kwargs.get('sub_operations')):
@@ -3846,7 +3864,7 @@ def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
                                 wrank_id=wrank_id,
                                 is_muti_gpus_trace=False,
                                 rank_instance=rank_instances_dict[wrank_id],
-                                parent_name=cmd_name,
+                                parent_name=cmd_name, children=children,
                                 timed_at_launch=(cmd_name == 'dp_allreduce' and
                                                  kwargs.get('op_semantics') in DDP_OVERLAP_WAIT_SEMANTICS),
                             )
@@ -4150,7 +4168,8 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                 framework="megatron-lm"
                             )
 
-                        cmd_name, kwargs = parse_megatron_cmd(cmd)
+                        cmd_name, kwargs = parse_megatron_cmd(cmd, wrank_id)
+                        children = _command_children(wrank_id, cmd_name, kwargs, rank) if is_trace else []
                         op_semantics = kwargs.get('op_semantics', None)
                         cmd_uid = kwargs.get('cmd_uid', kwargs.get('comm_uid', None))
                         operation_name = cmd_name
@@ -4195,7 +4214,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                     sub_operations_str = kwargs.get('sub_operations', '[]')
                                     sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
                                                                         pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,
-                                                                        rank_instance=rank, parent_name=cmd_name)
+                                                                        rank_instance=rank, parent_name=cmd_name, children=children)
                             # if mpu.tp_size > 1:
                             #     # 只有TP情况下muti-gpus trace文件中包含sub_operations记录,否则读取的是scheduling plan
                             #     start_time = timestamp - float(duration)
@@ -4218,7 +4237,7 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                         # print(f"sub_operations_str:{sub_operations_str}")
                                         sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
                                                                             pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,
-                                                                            rank_instance=rank, parent_name=cmd_name)
+                                                                            rank_instance=rank, parent_name=cmd_name, children=children)
 
                                 # if mpu.tp_size > 1:
                                 #     start_time = timestamp - float(duration)
@@ -4443,6 +4462,8 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                         #         sub_operation_list = add_sub_op_prop(operation, sub_ops_list)
 
 
+                        if is_trace:
+                            operation.source_children = children
                         stages_dict[stage_or_wrank_id].add_operations_to_list(operation)
                         stages_dict[stage_or_wrank_id].add_op_list_to_list(sub_operation_list) if sub_operation_list else 0
 
@@ -4777,168 +4798,6 @@ def process_ds_files(my_filepath, rank_instances_dict, running_mode, torch_graph
 
     return stages_dict
 
-# def parse_megatron_cmd(cmd):
-#     # Parse the command part of the line
-#     cmd_name, params = cmd.split('(', 1)
-#     params = params.rstrip(')')
-#     kwargs = {}
-
-#     # Handle sub_operations separately
-#     param_list = params.split(',')
-#     param_count = len(param_list)
-#     index = 0
-
-#     while index < param_count:
-#         param = param_list[index]
-#         if 'sub_operations' in param:
-#             # Join the rest of the list as the value for sub_operations
-#             sub_operations_value = ','.join(param_list[index:])
-#             key, value = sub_operations_value.split('=', 1)
-#             kwargs[key.strip()] = eval(value.strip())  # Convert the string representation of the list to a Python list
-#             break
-#         else:
-#             if '=' in param:
-#                 key, value = param.split('=', 1)
-#                 kwargs[key.strip()] = value.strip()
-#             index += 1
-                
-#     return cmd_name.strip(), kwargs
-
-
-def _is_top_level_trace_field_boundary(params: str, comma_index: int) -> bool:
-    cursor = comma_index + 1
-    while cursor < len(params) and params[cursor].isspace():
-        cursor += 1
-    if cursor >= len(params):
-        return False
-    if not (params[cursor].isalpha() or params[cursor] == "_"):
-        return False
-
-    cursor += 1
-    while cursor < len(params) and (params[cursor].isalnum() or params[cursor] == "_"):
-        cursor += 1
-    while cursor < len(params) and params[cursor].isspace():
-        cursor += 1
-    return cursor < len(params) and params[cursor] == "="
-
-
-def _split_top_level_trace_fields(params: str):
-    fields = []
-    index = 0
-    length = len(params)
-
-    while index < length:
-        while index < length and params[index] in {",", " ", "\t", "\n"}:
-            index += 1
-        if index >= length:
-            break
-
-        key_start = index
-        while index < length and params[index] != "=":
-            index += 1
-        if index >= length:
-            raise ValueError(f"Malformed Megatron trace field: {params[key_start:]}")
-
-        key = params[key_start:index].strip()
-        if not key:
-            raise ValueError(f"Empty Megatron trace field key in: {params}")
-
-        index += 1
-        value_start = index
-        bracket_depth = 0
-        brace_depth = 0
-        paren_depth = 0
-        quote_char = None
-
-        while index < length:
-            char = params[index]
-            if quote_char is not None:
-                if char == "\\":
-                    index += 2
-                    continue
-                if char == quote_char:
-                    quote_char = None
-                index += 1
-                continue
-
-            if char in {"'", '"'}:
-                quote_char = char
-                index += 1
-                continue
-
-            if char == "[":
-                bracket_depth += 1
-            elif char == "]":
-                bracket_depth -= 1
-            elif char == "{":
-                brace_depth += 1
-            elif char == "}":
-                brace_depth -= 1
-            elif char == "(":
-                paren_depth += 1
-            elif char == ")":
-                paren_depth -= 1
-            elif (
-                char == ","
-                and bracket_depth == 0
-                and brace_depth == 0
-                and paren_depth == 0
-                and _is_top_level_trace_field_boundary(params, index)
-            ):
-                break
-
-            index += 1
-
-        value = params[value_start:index].strip()
-        fields.append((key, value))
-
-        if index < length and params[index] == ",":
-            index += 1
-
-    return fields
-
-
-def _parse_megatron_trace_value(raw_value: str):
-    value = raw_value.strip()
-    if value == "None":
-        return None
-    if value == "True":
-        return True
-    if value == "False":
-        return False
-
-    if re.fullmatch(r"-?\d+", value):
-        return int(value)
-    if re.fullmatch(r"-?(?:\d+\.\d*|\d*\.\d+)(?:[eE][+-]?\d+)?", value):
-        return float(value)
-
-    if (
-        (value.startswith("[") and value.endswith("]"))
-        or (value.startswith("{") and value.endswith("}"))
-        or (value.startswith("(") and value.endswith(")"))
-        or (value.startswith("\"") and value.endswith("\""))
-        or (value.startswith("'") and value.endswith("'"))
-    ):
-        try:
-            return ast.literal_eval(value)
-        except (SyntaxError, ValueError):
-            return value
-
-    return value
-
-
-def parse_megatron_cmd(cmd):
-    cmd_name, params = cmd.split("(", 1)
-    params = params.rstrip(")")
-    kwargs = {}
-
-    for key, value in _split_top_level_trace_fields(params):
-        kwargs[key] = _parse_megatron_trace_value(value)
-
-    return cmd_name.strip(), kwargs
-
-
-
 def process_trace_or_scheduling_files(my_filepath: str, mpu, rank_instances_dict: dict, running_mode, torch_graph_stage_op_dict, is_trace: bool, framework:str):
 
     assert my_filepath and mpu and rank_instances_dict, "Error: 初始化错误,请重新检查关键变量..."
@@ -5104,53 +4963,6 @@ def get_op_excution_time_from_trace(trace_stages_dict, operation):
 
     return operation_duration
 
-def analysis_sub_ops_list_str(sub_operations_str):
-    sub_comm_list = []
-    for sub_op_str in sub_operations_str:
-        # Initialize a dictionary to store key-value pairs for each sub-operation
-        sub_op_dict = {}
-
-        # Manually parse the sub-operation string to handle nested structures
-        i = 0
-        while i < len(sub_op_str):
-            # Find the key
-            key_start = i
-            while i < len(sub_op_str) and sub_op_str[i] != '=':
-                i += 1
-            key = sub_op_str[key_start:i].strip()
-            i += 1  # Skip the '='
-
-            # Find the value
-            if sub_op_str[i] == '[':
-                # Value is a list, find the closing ']'
-                value_start = i
-                bracket_count = 1
-                i += 1
-                while i < len(sub_op_str) and bracket_count > 0:
-                    if sub_op_str[i] == '[':
-                        bracket_count += 1
-                    elif sub_op_str[i] == ']':
-                        bracket_count -= 1
-                    i += 1
-                value = sub_op_str[value_start:i].strip()
-            else:
-                # Value is a regular string, find the next comma or end of string
-                value_start = i
-                while i < len(sub_op_str) and sub_op_str[i] != ',':
-                    i += 1
-                value = sub_op_str[value_start:i].strip()
-
-            # Store the key-value pair in the dictionary
-            sub_op_dict[key] = value
-
-            # Skip the comma and any whitespace
-            while i < len(sub_op_str) and (sub_op_str[i] == ',' or sub_op_str[i].isspace()):
-                i += 1
-
-        sub_comm_list.append(sub_op_dict)
-
-    return sub_comm_list
-
 def _comm_group_from_trace(metadata, rank):
     """Read actual collective participants when a trace records its native group."""
     if 'group_ranks' not in metadata:
@@ -5166,7 +4978,7 @@ def _comm_group_from_trace(metadata, rank):
 
 
 def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, pt_duration, wrank_id, \
-                           is_muti_gpus_trace, rank_instance:RankZoo=None, *, timed_at_launch=False, parent_name=None)->list:
+                           is_muti_gpus_trace, rank_instance:RankZoo=None, *, timed_at_launch=False, parent_name=None, children=None)->list:
     '''
         非traces情况下,pt_duration记录的只是comp部分时间,sub_comm_op记录的是start的时间戳,由于来实例化不同的sub_comp_op
         在这种情况下,对comm_sub_op的duration额外进行, 不要修改current_XXX部分的迭代计算过程中的sub_op_duration
@@ -5178,37 +4990,24 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
     # print(f"pt_duration: {pt_duration}")
     # print(f"wrank_id: {wrank_id}")
 
-    # Initialize the list to store sub-operation dictionaries
-    # Async attention launches belong to their exact trace parent. Neither reader may
-    # turn their host timestamps into compute segments or price a single endpoint.
-    if parent_name in CP_PASSES and len(getattr(rank_instance, 'cp_groups', None) or []) > 1:
+    if children is None:
+        children = _command_children(wrank_id, parent_name, {'sub_operations': sub_operations_str_list}, rank_instance)
+    sub_comm_list = [child for child in children if child.kind in ('legacy', 'dense_bucket', 'collective')]
+    if not sub_comm_list:
         return None
-    if not sub_operations_str_list:
-        return None
-    sub_comm_list = analysis_sub_ops_list_str(sub_operations_str_list)
-    # print(f"sub_comm_list:{sub_comm_list}")
-    # print(f"type sub_operations_str_list:{type(sub_operations_str_list)}")
 
     all_sub_ops = []
     current_start_time = pt_start_time
     comp_index = 0
-    for index, each_comm_subop in enumerate(sub_comm_list):
+    for child in sub_comm_list:
+        index, each_comm_subop = child.ordinal, child.fields
         # print(f"each_comm_subop: {each_comm_subop}")
         sub_op_trace_src_func = each_comm_subop.get('trace_src_func', None)
         sub_op_func_name = each_comm_subop.get('func_name', None)
         sub_op_comm_func = each_comm_subop.get('comm_func', None)
         sub_op_group = each_comm_subop.get('group', None)
-        sub_op_input_shape = each_comm_subop.get('input__shape', None)
+        sub_op_input_shape = child.shape_text
         sub_op_dtype = each_comm_subop.get('input__dtype', None)
-        bucket = (parent_name == 'dp_allreduce' and len(getattr(rank_instance, 'cp_groups', None) or []) > 1
-                  and any(k.startswith('bucket_') for k in each_comm_subop))
-        if bucket:
-            identity = each_comm_subop.get('bucket_id')
-            expected = rank_instance.dp_cp_groups
-            members = _parse_megatron_trace_value(each_comm_subop.get('group_ranks', 'None'))
-            if (identity is None or sub_op_group != 'dp' or sub_op_comm_func != 'allreduce'
-                    or members != expected or not members or any(type(r) is not int for r in members)):
-                raise ValueError(f'CP rank {wrank_id} dense bucket {identity}: expected dp members {expected}, got {members}')
         recorded_group = _comm_group_from_trace(each_comm_subop, wrank_id)
         # print(f"sub_op_dtype:{sub_op_dtype}")
         comm_duration_for_instance = 0
@@ -5289,7 +5088,10 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         )
         if recorded_group is not None:
             comm_op.trace_metadata['group_ranks'] = recorded_group
-        if bucket:
+        if child.kind != 'legacy':
+            comm_op.parent_name, comm_op.parent_uid, comm_op.child_ordinal = child.parent, child.parent_uid, child.ordinal
+        if child.kind == 'dense_bucket':
+            identity = each_comm_subop['bucket_id']
             for key in ('bucket_id', 'bucket_offset', 'bucket_numel_unpadded'):
                 comm_op.trace_metadata[key] = int(each_comm_subop[key])
             comm_op.name_with_id = f'{comm_name}_bucket{identity}_offset{each_comm_subop["bucket_offset"]}'
@@ -5988,6 +5790,11 @@ class SimulatorEngine():
                         part_override_operations_list.insert(0, local_compute)
                         operation.duration = None
 
+                # A singleton call has no remote edge. Keep its ordinal on the scheduled owner
+                # (the first segment when the command expands) so completion can reconcile it.
+                local_calls = [c for c in getattr(matched_trace_operation, 'source_children', ()) if c.kind == 'singleton']
+                if local_calls:
+                    part_override_operations_list[0].local_calls = local_calls
                 override_operations_list.extend(part_override_operations_list)
                 not_simulating_cmd_dict.update(part_not_simulating_cmd_dict)
                 override_operations_list.extend(copy.deepcopy(ddp_overlap_operations))
@@ -6685,6 +6492,11 @@ class SimulatorEngine():
         if running_mode == MODE_PROFILE:
             stages_dict = process_trace_or_scheduling_files(my_filepath=trace_filepath, mpu=mpu, rank_instances_dict=rank_instances_dict, running_mode=running_mode, 
                                                                  torch_graph_stage_op_dict=torch_graph_stage_op_dict, is_trace=True, framework=framework)
+            if framework == 'megatron-lm' and mpu.cp_size > 1:
+                child = next((c for stage in stages_dict.values() for op in stage.operations_list
+                              for c in getattr(op, 'source_children', ()) if c.kind == 'endpoint'), None)
+                detail = f'{child.location}: {child.fields}' if child else f'ranks {sorted(stages_dict)}'
+                raise ValueError(f'Profile mode does not support CP{mpu.cp_size} attention: {detail}')
             trace_stages_dict = stages_dict
         elif running_mode == MODE_MODEL:
             if trace_filepath is not None:

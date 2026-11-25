@@ -1,0 +1,752 @@
+{
+  "date": "2026-11-25",
+  "scope": "Ticket 02, structural CPU replay of the frozen dense_te_cp2 sample. The attention budgets are placeholders, not measurements. No numerical comparison or accuracy conclusion.",
+  "worktree": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+  "head_before_edits": "4a2426bfee28b63092dbfb8acb1afc44a15dcebd",
+  "comparison_commit": "3714c11",
+  "interpreter": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "executable": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "source_sha256": {
+    "megatron-sim-engine/src/core/megatron_trace.py": "4ac75c439d36ca944921fb3d0191db206737d47aa4a1c3388173cc2ccc80f48b",
+    "megatron-sim-engine/src/core/context_trace.py": "c4fb5167250f13e98e76d76ebcb834edb06b435504cf90506459e1ddc99c8b48",
+    "megatron-sim-engine/src/core/context_attention.py": "257e00b0ff3a495533a22514ccb42003e2629f315e88fd1512116b95fe678787",
+    "megatron-sim-engine/src/core/simu_engine.py": "876fef5cb7ed428d3a61cbf7df1d19a3be8be810db57a471491ec853eb05ce8a",
+    "megatron-sim-engine/simu_main.py": "f45ac44baa62d40d2f55f95ba7bf2708949ec111b546f6bcc38fb8ff241c58a0",
+    "megatron-sim-engine/tests/unit/test_simu_engine_profile_parser_legacy_free.py": "04b23374036f9be9352d47a0658f919ae25a235741ba286bb823f092d06a8a0a",
+    "tests/integration/megatron_fidelity/context_exchanges.py": "517afb46567fd425106e59a96a7aff63c48951742e1218779a885f006556c3c8",
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "e8ebd9219d176c6c47c1dc8ee38c9d45dcf6e9e6819b36436ecbbdfeb2637de1",
+    "tests/integration/megatron_fidelity/simulate_trace_step.py": "6e766c34b33c2f960ffa79358c9e644cf19709e8a76766fa429d549e96794de0",
+    "tests/integration/megatron_fidelity/submit_target_overlap_operands.py": "7e1a454c7fd66c1fc2e7793fa9eb2cbddc0479cf7f2ca7e92912201a99b3c2d4",
+    "tests/unit_tests/profiler/test_context_attention_simulation.py": "2937f44aa7b2983ef48f1a3f5d58aec1ab0a8546d0161719b88bf826c90ee097"
+  },
+  "native": {
+    "directory": "/data/ycfeng/tmp/cp2-gpu-20261125/samples",
+    "simulation": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/native-verified/event_on/repetition0_sample14/simulation.json",
+    "simulation_sha256": "9bcc1ded56705b8b94704eb5f192f002fd04db80e84706581837fd210d7b5a78",
+    "observer_log": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/native-verified.calls",
+    "observer_log_sha256": "d39843d74d5f716a1003fa0712873295ce9d42d15b8a21c181de2a020ee93d47",
+    "rank_bindings": [
+      {
+        "rank": 0,
+        "context_attention": {
+          "cp_comm_type": "p2p",
+          "num_query_groups": 32,
+          "kv_channels": 128
+        },
+        "sidecar_sha256": "7e5bccc742c3357aca8d1733ae630388a61322aa2c6fc5e4a73278215a2be950",
+        "trace_sha256": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "prepared_sha256": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b"
+      },
+      {
+        "rank": 1,
+        "context_attention": {
+          "cp_comm_type": "p2p",
+          "num_query_groups": 32,
+          "kv_channels": 128
+        },
+        "sidecar_sha256": "0be44e223626b9157d158cb77b90f3afeb59688a0302b27f476fd73b24938510",
+        "trace_sha256": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "prepared_sha256": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18"
+      },
+      {
+        "rank": 2,
+        "context_attention": {
+          "cp_comm_type": "p2p",
+          "num_query_groups": 32,
+          "kv_channels": 128
+        },
+        "sidecar_sha256": "f79b2c8669ea24c64485842111d1c18986002018270f1658e0a975143a72232d",
+        "trace_sha256": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "prepared_sha256": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c"
+      },
+      {
+        "rank": 3,
+        "context_attention": {
+          "cp_comm_type": "p2p",
+          "num_query_groups": 32,
+          "kv_channels": 128
+        },
+        "sidecar_sha256": "89b7d72a39bcbb87c72bd3c086aca381eecbe648cbc79daa16c407714935153a",
+        "trace_sha256": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60",
+        "prepared_sha256": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      }
+    ],
+    "topology": {
+      "world_size": 4,
+      "local_size": 4,
+      "pp_size": 2,
+      "tp_size": 1,
+      "exp_size": 1,
+      "cp_size": 2,
+      "dp_size": 1
+    },
+    "parallel_groups": {
+      "cp_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "dp_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "dp_cp_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "pp_groups": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    "strategy": "p2p",
+    "dependency_provenance": "Transformer Engine 2.20.2 causal BF16 p2p readiness graph; waits and first use are modeled. Backward partial_ms includes the local query-gradient update before the current exchange wait; correction_ms covers only the key/value-gradient correction after that wait. Posts do not model host issue order or charge launch intervals.",
+    "compute_placeholders_ms": {
+      "forward": {
+        "remainder_ms": 0.13,
+        "partial_ms": 0.1,
+        "correction_ms": 0.02
+      },
+      "backward": {
+        "remainder_ms": 0.13,
+        "partial_ms": 0.1,
+        "correction_ms": 0.02
+      }
+    },
+    "completed_ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "step_ms": 411.97,
+    "joins": 32,
+    "pending_joins": [],
+    "unmatched_transfers": 0,
+    "no_pending_work": true,
+    "transfers": 768,
+    "physical_backend_charges": 768,
+    "transfers_by_pass": {
+      "forward": 256,
+      "backward": 512
+    },
+    "endpoint_views": 1536,
+    "sent_bytes": 1610612736,
+    "reconciliation": {
+      "source_children": 1620,
+      "accounted_children": 1620,
+      "scheduled_endpoints": 1536,
+      "scheduled_dense_buckets": 4,
+      "scheduled_other_collectives": 8,
+      "local_singletons": 72
+    },
+    "independent_raw_to_export_comparison": "PASS: exact (parent_uid,ordinal) multiset on each rank from raw text to exported communication views and local_calls",
+    "local_calls_by_parent": {
+      "get_batch": 48,
+      "forward_step": 24
+    },
+    "non_cp_collective_views": [
+      {
+        "rank": 0,
+        "name": "dp_allreduce",
+        "members": [
+          0,
+          1
+        ],
+        "bytes": 13760724992,
+        "prediction_ms": 121.33
+      },
+      {
+        "rank": 0,
+        "name": "ep_allreduce",
+        "members": [
+          0,
+          2
+        ],
+        "bytes": 838860800,
+        "prediction_ms": 5.94
+      },
+      {
+        "rank": 0,
+        "name": "mp_allreduce",
+        "members": [
+          0,
+          2
+        ],
+        "bytes": 4,
+        "prediction_ms": 0.0
+      },
+      {
+        "rank": 1,
+        "name": "dp_allreduce",
+        "members": [
+          0,
+          1
+        ],
+        "bytes": 13760724992,
+        "prediction_ms": 121.33
+      },
+      {
+        "rank": 1,
+        "name": "ep_allreduce",
+        "members": [
+          1,
+          3
+        ],
+        "bytes": 838860800,
+        "prediction_ms": 5.94
+      },
+      {
+        "rank": 1,
+        "name": "mp_allreduce",
+        "members": [
+          1,
+          3
+        ],
+        "bytes": 4,
+        "prediction_ms": 0.0
+      },
+      {
+        "rank": 2,
+        "name": "dp_allreduce",
+        "members": [
+          2,
+          3
+        ],
+        "bytes": 13727203328,
+        "prediction_ms": 120.94
+      },
+      {
+        "rank": 2,
+        "name": "ep_allreduce",
+        "members": [
+          0,
+          2
+        ],
+        "bytes": 838860800,
+        "prediction_ms": 5.94
+      },
+      {
+        "rank": 2,
+        "name": "mp_allreduce",
+        "members": [
+          0,
+          2
+        ],
+        "bytes": 4,
+        "prediction_ms": 0.0
+      },
+      {
+        "rank": 3,
+        "name": "dp_allreduce",
+        "members": [
+          2,
+          3
+        ],
+        "bytes": 13727203328,
+        "prediction_ms": 120.94
+      },
+      {
+        "rank": 3,
+        "name": "ep_allreduce",
+        "members": [
+          1,
+          3
+        ],
+        "bytes": 838860800,
+        "prediction_ms": 5.94
+      },
+      {
+        "rank": 3,
+        "name": "mp_allreduce",
+        "members": [
+          1,
+          3
+        ],
+        "bytes": 4,
+        "prediction_ms": 0.0
+      }
+    ],
+    "pipeline_views_by_bytes": {
+      "1048576": 32
+    },
+    "all_backend_requests": 784,
+    "note": "The captured last-stage forward microbatches each contain three single-member tensor-group reductions (MAX, SUM, SUM) and every get_batch contains three single-member broadcasts. The fixture was aligned to three reductions during lead acceptance."
+  },
+  "fixture": {
+    "extended_reconciliation": {
+      "source_children": 1620,
+      "accounted_children": 1620,
+      "scheduled_endpoints": 1536,
+      "scheduled_dense_buckets": 4,
+      "scheduled_other_collectives": 8,
+      "local_singletons": 72
+    },
+    "same_input": {
+      "original": {
+        "before": "/data/ycfeng/tmp/codex-review/d5510b05-5ca3-4ca4-84de-f2c602c18039/tmp/prof/test_one_edge_moves_only_depen0/base/event_on/repetition0_sample14/simulation.json",
+        "after": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/old-verified/event_on/repetition0_sample14/simulation.json",
+        "before_ms": 91.03,
+        "after_ms": 91.03,
+        "max_absolute_attention_timestamp_change_ms": 1.6342482922482304e-13,
+        "identical_graph_node_durations": 5920,
+        "prepared_rank_sha256": {
+          "rank0.txt": "df9c02165513e2fbfdbcfb0d1c59aed464c20e1e11f5fd813d3232cf6b91a6a6",
+          "rank1.txt": "504cf4914b3af07ab3f7377253cf6165155621b7782f350cc1791c1e18a9b798",
+          "rank2.txt": "af8650cc760cc3886903e83e3eb4f3cf9ad6e9ba492d026d674a9672aa887433",
+          "rank3.txt": "ec6aeed0036f599923471a0b8e19d76ca97c40a536612250b3f516e9c7607b12"
+        }
+      },
+      "original_delayed": {
+        "before": "/data/ycfeng/tmp/codex-review/d5510b05-5ca3-4ca4-84de-f2c602c18039/tmp/prof/test_one_edge_moves_only_depen0/delay/event_on/repetition0_sample14/simulation.json",
+        "after": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/old-delay-verified/event_on/repetition0_sample14/simulation.json",
+        "before_ms": 92.03,
+        "after_ms": 92.03,
+        "max_absolute_attention_timestamp_change_ms": 1.6342482922482304e-13,
+        "identical_graph_node_durations": 5920,
+        "prepared_rank_sha256": {
+          "rank0.txt": "df9c02165513e2fbfdbcfb0d1c59aed464c20e1e11f5fd813d3232cf6b91a6a6",
+          "rank1.txt": "504cf4914b3af07ab3f7377253cf6165155621b7782f350cc1791c1e18a9b798",
+          "rank2.txt": "af8650cc760cc3886903e83e3eb4f3cf9ad6e9ba492d026d674a9672aa887433",
+          "rank3.txt": "ec6aeed0036f599923471a0b8e19d76ca97c40a536612250b3f516e9c7607b12"
+        }
+      },
+      "extended": {
+        "before": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/extended-base/event_on/repetition0_sample14/simulation.json",
+        "after": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/prof-final/test_one_edge_moves_only_depen0/base/event_on/repetition0_sample14/simulation.json",
+        "before_ms": 96.97,
+        "after_ms": 96.97,
+        "max_absolute_attention_timestamp_change_ms": 1.6342482922482304e-13,
+        "identical_graph_node_durations": 5920,
+        "prepared_rank_sha256": {
+          "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+          "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+          "rank2.txt": "2d6bfeb1a34bf1784604e09c7f5aa48704b2c10a9a14387bbd41c0eba6c81cdd",
+          "rank3.txt": "50e3699a43c6ebc5e4c489a9dcd1b91ea669ffb6c9ec4cbe408298ab574af755"
+        }
+      },
+      "native": {
+        "before": "/data/ycfeng/tmp/cp2-real-replay/out_102234/event_on/repetition0_sample14/simulation.json",
+        "after": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/native-verified/event_on/repetition0_sample14/simulation.json",
+        "before_ms": 411.97,
+        "after_ms": 411.97,
+        "max_absolute_attention_timestamp_change_ms": 1.5631940186722204e-13,
+        "identical_graph_node_durations": 5920,
+        "prepared_rank_sha256": {
+          "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+          "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+          "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+          "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+        }
+      }
+    },
+    "perturbations": {
+      "delay": {
+        "transfer_id": "rep0/sample14/forward/mb0/cp0,1/inv0/round0/0->1",
+        "old_prediction_ms": 0.17,
+        "new_prediction_ms": 1.17,
+        "modified_backend_requests": 1,
+        "baseline_step_ms": 96.97,
+        "delayed_step_ms": 97.97,
+        "rank1_intervals": {
+          "first_dependent": {
+            "base_ms": [
+              0.4,
+              0.5
+            ],
+            "perturbed_ms": [
+              1.4,
+              1.5
+            ]
+          },
+          "independent": {
+            "base_ms": [
+              0.23,
+              0.33
+            ],
+            "perturbed_ms": [
+              0.23,
+              0.33
+            ]
+          }
+        }
+      },
+      "backward": {
+        "transfer_id": "rep0/sample14/backward/mb0/cp0,1/inv0/round1/0->1",
+        "old_prediction_ms": 0.17,
+        "new_prediction_ms": 1.17,
+        "modified_backend_requests": 1,
+        "baseline_step_ms": 96.97,
+        "delayed_step_ms": 97.97,
+        "rank1_intervals": {
+          "pre_drain_dQ": {
+            "base_ms": [
+              16.62,
+              16.720000000000002
+            ],
+            "perturbed_ms": [
+              16.62,
+              16.720000000000002
+            ]
+          },
+          "post_drain_dKV": {
+            "base_ms": [
+              16.790000000000003,
+              16.810000000000002
+            ],
+            "perturbed_ms": [
+              17.79,
+              17.81
+            ]
+          }
+        }
+      }
+    },
+    "timing_note": "On identical input, neither step duration nor any graph node duration changed. Floating-point readiness/finish differences are recorded above. The 5.94 ms step difference between original and extended fixture is the added shared-embedding allreduce; both simulator versions give 96.97 ms for the extended input. The modeled 4-byte MP reduction returns 0.0 ms from the existing analytical backend; two physical requests and four rank views are present."
+  },
+  "substep": {
+    "report": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/prof-final/test_substep_work_reaches_the_0/substep/event_on/repetition0_sample14/simulation.json",
+    "rank0_corrections": 256,
+    "rank0_duration_sum_ms": 1.024,
+    "rank0_interval_sum_ms": 1.0240000000001355,
+    "both_phases_correction_ms": 0.004,
+    "checked_parent_joins": 32,
+    "maximum_parent_work_vs_interval_sum_difference_ms": 8.704148513061227e-14
+  },
+  "invalid_inputs": {
+    "misplaced": {
+      "formal": "ValueError: CP rank 0 parent get_batch batch 0 child 0: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "worker": "CP rank 0 parent get_batch batch 0 child 0: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}"
+    },
+    "unlabelled": {
+      "formal": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 1 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "worker": "CP rank 0 parent dp_allreduce batch 0 child 1 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}"
+    },
+    "bad_extent": {
+      "formal": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 99999999}",
+      "worker": "CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 99999999}"
+    },
+    "duplicate": {
+      "formal": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0: duplicate child field group_ranks: trace_src_func=all_reduce,duration=0.0,timestamp=1025.3000000000004,group=dp,comm_func=allreduce,group_ranks=[0, 2],group_ranks=[0, 1],input__shape=[10000000],input__dtype=torch.float32,reduce_op=RedOpType.SUM,async_op=False,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=9999999",
+      "worker": "CP rank 0 parent dp_allreduce batch 0 child 0: duplicate child field group_ranks: trace_src_func=all_reduce,duration=0.0,timestamp=1025.3000000000004,group=dp,comm_func=allreduce,group_ranks=[0, 2],group_ranks=[0, 1],input__shape=[10000000],input__dtype=torch.float32,reduce_op=RedOpType.SUM,async_op=False,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=9999999"
+    },
+    "wrong-case": {
+      "formal": "ValueError: CP rank 0 parent forward_step batch 0 child 0: unexpected CP endpoint for group [0]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}"
+    }
+  },
+  "additional_checks": {
+    "expanded phase reader": "Rank-0 phase report does not support expanded context attention parents; use the attention report for arrival-to-join elapsed and compute children",
+    "expanded operation comparison": "Operation comparison does not support expanded context attention parents",
+    "removed endpoint": "rank 0 parent forward_step batch 0 child 0: expected one endpoint, scheduled 0: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+    "removed bucket": "rank 0 parent dp_allreduce batch 0 child 0: expected one dense_bucket, scheduled 0: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+    "duplicated bucket": "rank 0 parent dp_allreduce batch 0 child 0: expected one dense_bucket, scheduled 2: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+    "removed local singleton": "rank 0 parent get_batch batch 0 child 2: expected one singleton, scheduled 0: {'trace_src_func': 'broadcast', 'duration': '0.0', 'timestamp': '1000.1', 'input__shape': [1, 1, 256, 256], 'input__dtype': 'torch.bool', 'group': 'tp', 'group_ranks': [0], 'source_rank': 0, 'async_op': False, 'reduce_op': None, 'comm_func': 'broadcast'}",
+    "dense_te_cp1-reader": {
+      "schema_version": "sc26-ae-rank0-report-v1",
+      "model": "gpt175b",
+      "artifact_source": "prebaked",
+      "rank_id": 0,
+      "rank0_step_time_ms": 34.98,
+      "rank0_forward_step_duration_sum_ms": 8.0,
+      "rank0_backward_step_duration_sum_ms": 8.0,
+      "rank0_optimizer_step_duration_sum_ms": 0.5,
+      "rank0_comp_plus_comm_diagnostic_ms": 34.98,
+      "simulator_load_time_s": 1.0,
+      "simulator_execution_time_s": 1.0,
+      "simulator_wall_clock_s": 2.0
+    },
+    "profile CP2": "Profile mode does not support CP2 attention: rank 0 parent forward_step batch 0 child 0: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+    "CP2xTP2 simulate": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child: {'trace_src_func': 'all_reduce', 'duration': '0.2', 'timestamp': '3.0', 'group': 'tp', 'group_ranks': [0, 1], 'comm_func': 'allreduce', 'input__shape': [128], 'input__dtype': 'torch.bfloat16'}",
+    "CP2xTP2 profile": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child: {'trace_src_func': 'all_reduce', 'duration': '0.2', 'timestamp': '3.0', 'group': 'tp', 'group_ranks': [0, 1], 'comm_func': 'allreduce', 'input__shape': [128], 'input__dtype': 'torch.bfloat16'}",
+    "missing TP size": "'types.SimpleNamespace' object has no attribute 'tp_size'"
+  },
+  "original_eight_negatives": {
+    "test_invalid_sample_has_no_exp0": "ValueError: parent forward_step batch 0: CP rank 0 forward invocation 0 round 0 isend 0->2: unmatched endpoint; expected peer 1 in [0, 1]",
+    "test_invalid_sample_has_no_exp1": "ValueError: parent forward_step batch 0: CP rank 1 forward invocation 0 round 0: unmatched irecv 0->1; channel post 0: rank 0 sent {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}, rank 1 received {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '1100.12', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 1, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1100.12, 'launch_return_ms': 1100.1209999999999}",
+    "test_invalid_sample_has_no_exp2": "ValueError: parent backward_step batch 0: CP rank 1 backward invocation 0 round 1 irecv 0->1: unmatched endpoint; next round was 0",
+    "test_invalid_sample_has_no_exp3": "ValueError: parent backward_step batch 0: CP rank 0 backward invocation 0 round 1: missing isend 0->1",
+    "test_invalid_sample_has_no_exp4": "ValueError: parent forward_step batch 0: CP rank 1 forward invocation 0 round 0: unmatched irecv 0->1; channel post 0: rank 0 sent {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}, rank 1 received {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '1100.11', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1024, 1024], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1100.11, 'launch_return_ms': 1100.1109999999999}",
+    "test_invalid_sample_has_no_exp5": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+    "test_invalid_sample_has_no_exp6": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+    "test_invalid_sample_has_no_exp7": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 2], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}"
+  },
+  "unchanged": {
+    "six_synthetic": {
+      "result": "PASS",
+      "sample_count": 6,
+      "total_identical_requests": 508,
+      "runs": {
+        "dense/event_on/repetition0_sample0/simulation.json": {
+          "step_ms": 35.27,
+          "rank_output_sha256": "bf21ec0ba88eebbbf9597476d0be502a0eec7151c13e8722b6f402c0f7542b9b"
+        },
+        "dense_overlap/event_on/repetition0_sample0/simulation.json": {
+          "step_ms": 34.87,
+          "rank_output_sha256": "7d3987cfd917c61c2f6f0ef84a308f30890e29c6aab1e731955eab7f35c8170c"
+        },
+        "dense_te_cp1/event_on/repetition0_sample0/simulation.json": {
+          "step_ms": 34.98,
+          "rank_output_sha256": "14cdf04a586c5ca589f4b33326ba758bc6902183425e230af14dd56122290f63"
+        },
+        "expert_replicas/event_on/repetition0_sample0/simulation.json": {
+          "step_ms": 72.06,
+          "rank_output_sha256": "3355ea37366b53594c6addeaf1d0d39c43d80d0908a8b72f3c086da670d2c17f"
+        },
+        "expert_replicas_overlap/event_on/repetition0_sample0/simulation.json": {
+          "step_ms": 36.86,
+          "rank_output_sha256": "4bcf868e305f246e169b166e85b071b0a11d947acb5202754fd22f3487d27020"
+        },
+        "tensor_parallel/event_on/repetition0_sample0/simulation.json": {
+          "step_ms": 74.23,
+          "rank_output_sha256": "d1c723e49c28314e5c5263346eaab44bd32221d8a11348dd779c4c5ff2b1a6e6"
+        }
+      },
+      "predictor_logs": {
+        "dense.requests": {
+          "count": 18,
+          "sha256": "da2c665235a5d5dd8211019a579a3dca942beee59687f13f6531393a9502e3f5"
+        },
+        "dense_overlap.requests": {
+          "count": 20,
+          "sha256": "bef10714c25e65a9e0c9b62464ed88a4b0154705a499eb5e4e597a0d3909addf"
+        },
+        "dense_te_cp1.requests": {
+          "count": 8,
+          "sha256": "4bf47f9c7e408616489d022ea6b791ff8bbff785a95c4adb6172336e3e3f9a1b"
+        },
+        "expert_replicas.requests": {
+          "count": 130,
+          "sha256": "514e07bbf85d761a20cbb77787db270d326fe5ef77ff100dd0dd0defd8259d84"
+        },
+        "expert_replicas_overlap.requests": {
+          "count": 136,
+          "sha256": "f89cce125defcb8c9b0d7d9cd1b2d43a0bdc2f5a9767851004013aeb413fd4e1"
+        },
+        "tensor_parallel.requests": {
+          "count": 196,
+          "sha256": "1bced1c61245bd28eed7c111ae863491de79cd5ebd9e00bf8dbe3877ce38b028"
+        }
+      },
+      "before": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before",
+      "after": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-verified"
+    },
+    "ten_real_dense": {
+      "result": "PASS",
+      "sample_count": 10,
+      "total_identical_requests": 180,
+      "runs": {
+        "event_on_nvtx/repetition0_sample10/simulation.json": {
+          "step_ms": 588.0,
+          "rank_output_sha256": "43317becc9cce7f818bc51fc2f7b2eec040e4b1dc3ba776cb77a842d12f1fbd8"
+        },
+        "event_on_nvtx/repetition0_sample11/simulation.json": {
+          "step_ms": 1213.95,
+          "rank_output_sha256": "a91e66219396c7091f1f4fcd687a6a3ed77d743e32b40379ba0280a28c16c07c"
+        },
+        "event_on_nvtx/repetition0_sample12/simulation.json": {
+          "step_ms": 569.91,
+          "rank_output_sha256": "bebe5761595f6cfc725c3e63d38e1c7953cc78519658c559e1d57952f8fed2b8"
+        },
+        "event_on_nvtx/repetition0_sample13/simulation.json": {
+          "step_ms": 594.38,
+          "rank_output_sha256": "e8119c68d005b357aab891705bcd70df84f4941dd94696091d927246f6f04a92"
+        },
+        "event_on_nvtx/repetition0_sample14/simulation.json": {
+          "step_ms": 582.78,
+          "rank_output_sha256": "b50dcb3db18c733159c37556100d7cccf89bc229c394ee49394bd324802d0e2f"
+        },
+        "event_on_nvtx/repetition0_sample5/simulation.json": {
+          "step_ms": 581.52,
+          "rank_output_sha256": "e9e228381eb1fe7f402f732781345d2087e46c81889756be92903bfc0083a6fc"
+        },
+        "event_on_nvtx/repetition0_sample6/simulation.json": {
+          "step_ms": 581.63,
+          "rank_output_sha256": "4b3ed3faf67dd9691be9d75f59feed224d1b89c670952c08ef84e0104c725e76"
+        },
+        "event_on_nvtx/repetition0_sample7/simulation.json": {
+          "step_ms": 655.5,
+          "rank_output_sha256": "8af1fb5b8152c1ed4963328f1a7029e7d28727a7290d096ee7b041a9ca12242c"
+        },
+        "event_on_nvtx/repetition0_sample8/simulation.json": {
+          "step_ms": 586.08,
+          "rank_output_sha256": "788959fead3f0cb7d0b770177644f8e48ba5e2f47d2262ce82608fdef9bfd761"
+        },
+        "event_on_nvtx/repetition0_sample9/simulation.json": {
+          "step_ms": 589.3,
+          "rank_output_sha256": "62dcacd5928660d2025f007bc924445ebefafdabd47cdfb3e24c2c15e61fc225"
+        }
+      },
+      "predictor_logs": {
+        "before.requests": {
+          "count": 180,
+          "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+        }
+      },
+      "before": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before",
+      "after": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/verified"
+    }
+  },
+  "suites": {
+    "prof": {
+      "comparison": "PASS: same failure and collection-error IDs",
+      "raw_result": "FAIL",
+      "prior_result": "21 failed, 848 passed, 3 warnings, 1 error in 96.09s (0:01:36)",
+      "result": "21 failed, 850 passed, 3 warnings, 1 error in 105.70s (0:01:45)",
+      "unchanged_failures": [
+        "ERROR tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[0]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[1]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[2]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[3]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups"
+      ],
+      "log": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/prof-final.log"
+    },
+    "engine": {
+      "comparison": "PASS: same failure and collection-error IDs",
+      "raw_result": "FAIL",
+      "prior_result": "9 failed, 187 passed, 9 warnings, 3 errors in 11.13s",
+      "result": "9 failed, 187 passed, 9 warnings, 3 errors in 12.32s",
+      "unchanged_failures": [
+        "ERROR megatron-sim-engine/tests/unit/test_build_ddp_slowdown_assets.py",
+        "ERROR megatron-sim-engine/tests/unit/test_collective_sim_profiles.py",
+        "ERROR megatron-sim-engine/tests/unit/test_prepare_case_kernel_metrics.py",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_reducescatter_flow",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_uses_global_placement_from_mpu",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_dense_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_moe_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_file_as_report_output_directory",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_missing_optimizer_in_generated_schedule",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_generated_pp2_schedule_produces_rank0_json_and_markdown",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_collective_sim.py::test_collective_sim_backend_fail_fast_on_nonzero_zero_duration",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_registry.py::test_default_config_uses_collective_sim_backend"
+      ],
+      "log": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/engine-checked.log"
+    }
+  },
+  "capture_tests": {
+    "result": "15 passed in 22.86s",
+    "gloo_worlds": [
+      2,
+      4
+    ],
+    "both_primitives_and_phases": true,
+    "tworank_ddp_cp_bucket": true,
+    "raw_capture_negative_controls": 12
+  },
+  "scratch": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96",
+  "verification": {
+    "result": "PASS on all seven assigned structural acceptance items; the two full suites are not green. Compare their failure identities in suites.",
+    "environment_file": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/env",
+    "environment": {
+      "S": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96",
+      "W": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+      "R": "/data/ycfeng/tmp/codex-review/d5510b05-5ca3-4ca4-84de-f2c602c18039/tmp",
+      "I0": "/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4",
+      "P": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "MASTER_ADDR": "127.0.0.1",
+      "SIMULATOR_HARDWARE_TYPE": "H800_SXM",
+      "TMPDIR": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/tmp",
+      "PYTHONPATH": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron-sim-engine:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator"
+    },
+    "commands": {
+      "focused_final": "(cd \"$S/tmp\" && \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler/test_context_attention_simulation.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/attention-checked\")",
+      "capture": "(cd \"$S/tmp\" && \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler/test_context_exchanges.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/capture-tests\")",
+      "reviewer_inputs": "\"$P\" -B \"$S/reviewer_cases.py\"",
+      "readers_and_reconciliation": "(cd \"$S/tmp\" && \"$P\" -B \"$S/readers.py\")",
+      "native": "REQUEST_LOG=\"$S/native-verified.calls\" PYTHONPATH=\"$S/charge-observer:$PYTHONPATH\" \"$P\" -B \"$S/native_replay.py\" \"$W\" /data/ycfeng/tmp/cp2-gpu-20261125/samples \"$S/native-verified\"",
+      "baseline_source": "git archive 3714c11 -- megatron-sim-engine tests/integration/megatron_fidelity tests/performance tests/unit_tests/profiler/test_target_overlap_simulation.py | tar -xf - -C \"$S/base\"",
+      "six_before": "(cd \"$S/base\" && PYTHONPATH=\"$I0/observer:$PWD/megatron-sim-engine:$PWD\" \"$P\" -B \"$I0/six_cases.py\" six-before)",
+      "six_after": "(cd \"$W\" && PYTHONPATH=\"$I0/observer:$W/megatron-sim-engine:$W\" \"$P\" -B \"$I0/six_cases.py\" six-verified)",
+      "dense_before": "(cd \"$S/base\" && REQUESTS=\"$S/before.requests\" PYTHONPATH=\"$I0/observer:$PWD/megatron-sim-engine:$PWD\" \"$P\" -B \"$I0/regression.py\" before)",
+      "dense_after": "(cd \"$W\" && REQUESTS=\"$S/verified.requests\" PYTHONPATH=\"$I0/observer:$W/megatron-sim-engine:$W\" \"$P\" -B \"$I0/regression.py\" verified)",
+      "extended_before": "(cd \"$S/base\" && PYTHONPATH=\"$I0/observer:$PWD/megatron-sim-engine:$PWD\" REQUESTS=\"$S/base-fixture.requests\" \"$P\" -B \"$S/native_replay.py\" \"$PWD\" \"$S/attention/test_one_edge_moves_only_depen0/native\" \"$S/extended-base\")",
+      "original_after": "REQUEST_LOG=\"$S/old-verified.calls\" PYTHONPATH=\"$S/charge-observer:$PYTHONPATH\" \"$P\" -B \"$S/native_replay.py\" \"$W\" \"$R/prof/test_one_edge_moves_only_depen0/native\" \"$S/old-verified\"",
+      "original_delayed_after": "REQUEST_LOG=\"$S/old-delay-verified.calls\" DELAY_EDGE='rep0/sample14/forward/mb0/cp0,1/inv0/round0/0->1' PYTHONPATH=\"$S/charge-observer:$PYTHONPATH\" \"$P\" -B \"$S/native_replay.py\" \"$W\" \"$R/prof/test_one_edge_moves_only_depen0/native\" \"$S/old-delay-verified\"",
+      "engine_suite": "(cd \"$S/tmp\" && \"$P\" -B -m pytest \"$W/megatron-sim-engine/tests\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/engine-checked\")",
+      "profiler_suite": "(cd \"$S/tmp\" && \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/prof-final\")",
+      "compare_actual_exports": "\"$P\" -B \"$S/verify_exports.py\"",
+      "worker_without_torch_or_scheduler": "PYTHONPATH=\"$W/tests/integration/megatron_fidelity\" \"$P\" -B -S - <<'PY'\nfrom pathlib import Path\nimport sys, context_exchanges\nassert 'torch' not in sys.modules and 'src.core.simu_engine' not in sys.modules\nfrom target_timing_cases import get_case\nranks, totals = context_exchanges.inspect_capture(get_case('dense_te_cp2'), Path('/data/ycfeng/tmp/cp2-gpu-20261125'))\nassert len(ranks)==4 and totals=={'matched_transfers':768,'sent_bytes':1610612736}\nPY"
+    },
+    "focused_final_result": "13 passed in 16.73s",
+    "notes": [
+      "The scratch replay driver is the supplied /data/ycfeng/tmp/cp2-real-replay/replay.py with the two display accesses corrected to id and prediction_bytes. Its simulate_sample call and placeholder budgets are unchanged. Use fresh output directories/logs to repeat formal runs: parent traces use exclusive creation and the observer appends.",
+      "The raw source vs emitted ordinal comparison, before/after program runs and normalized pytest ID comparison are independently asserted in verify_exports.py. Inputs to these comparisons are named in this file.",
+      "All networked gloo tests in the requested capture suite ran with CPU tensors; no GPU, cluster or cloud-volume operation was used."
+    ]
+  },
+  "lead_acceptance": {
+    "date": "2026-11-25",
+    "scratch": "/data/ycfeng/tmp/cp2-sim-accept-1125",
+    "fixture_alignment": "The implementer delivered the fixture with two last-stage reductions per forward microbatch (1,612 source children, 64 local calls) as the correction brief said. The raw rank files show three, so the fixture now emits three (1,620 and 72). Fixture step times are unchanged: 96.97 ms, 97.97 ms with either delayed edge.",
+    "focused_tests": "13 passed (test_context_attention_simulation.py, lead namespace)",
+    "capture_tests": "15 passed, none skipped (test_context_exchanges.py, host executor, gloo)",
+    "engine_suite": "9 failed, 187 passed, 3 errors; failure and error IDs identical to the recorded 12",
+    "profiler_suite": "21 failed, 850 passed, 1 error; failure and error IDs identical to the recorded 22",
+    "native_replay": {
+      "step_ms": 411.97,
+      "transfers": 768,
+      "forward": 256,
+      "backward": 512,
+      "sent_bytes": 1610612736,
+      "reconciliation": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      },
+      "independent_raw_count": "1,620 child records counted in the four raw rank files without the engine intake (399, 399, 411, 411)"
+    },
+    "reviewer_counterexamples": "misplaced, unlabelled, bad_extent, duplicate and wrong-case all rejected without an export; both timeline readers reject expanded attention; removed endpoint, bucket and local call and a duplicated bucket fail reconciliation",
+    "unchanged_cases": "six synthetic cases at 3714c11 and at the corrected tree give identical step times and byte-identical predictor request logs (508 requests)",
+    "duplicate_field_scan": "90 real trace files (the 2026-11-19 dense comparison inputs, the native CP2 sample, the SC26-AE gpt175b and qwen3_a30b workload traces): 2,372 command lines and 6,447 child records, no duplicate field",
+    "logs": "/data/ycfeng/tmp/cp2-sim-accept-1125/pi/{capture,engine,prof}.log"
+  }
+}

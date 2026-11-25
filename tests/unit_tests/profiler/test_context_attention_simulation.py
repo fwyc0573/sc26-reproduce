@@ -15,12 +15,11 @@ EDGE = 'rep0/sample14/forward/mb0/cp0,1/inv0/round0/0->1'
 
 
 def launches(rank, members, phase, layers, kv_bytes, start):
-    from context_exchanges import EXCHANGE_ROUNDS
-    stride = 1 if phase == 'forward' else -1
+    from src.core.context_attention import ATTENTION_STRATEGIES
+    stride, rounds = ATTENTION_STRATEGIES['p2p'].rounds(len(members), phase)
     idx = members.index(rank)
     directions = [('isend', rank, members[(idx + stride) % len(members)]),
                   ('irecv', members[(idx - stride) % len(members)], rank)]
-    rounds = EXCHANGE_ROUNDS['p2p'](len(members))[phase]
     for inv in range(layers):
         for turn, blocks in enumerate(rounds):
             t = round(start + (inv * len(rounds) + turn + 1) * .01, 2)
@@ -70,10 +69,10 @@ def native_sample(directory, mutation=None):
                 if batch == 0 and phase == 'forward' and rank == 1 and mutation == 'shape':
                     children[0] = children[0].replace('[1048576]', '[1024, 1024]')
                 if rank >= 2 and phase == 'forward':
-                    # Last-stage cross entropy records a TP singleton even when TP=1.
-                    children.append(f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]},'
-                        f'input__shape=[128, 1],input__dtype=torch.float32,group=tp,group_ranks=[{rank}],'
-                        'async_op=False,reduce_op=RedOpType.SUM,source_rank=None,comm_func=allreduce')
+                    for reduction in ('MAX', 'SUM', 'SUM'):
+                        children.append(f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]},'
+                            f'input__shape=[128, 1],input__dtype=torch.float32,group=tp,group_ranks=[{rank}],'
+                            f'async_op=False,reduce_op=RedOpType.{reduction},source_rank=None,comm_func=allreduce')
                 fields.update(sub_operations=children, timing_basis=PARENT_BASIS)
             if name == 'dp_allreduce':
                 group = f',group_ranks={members}'
@@ -82,6 +81,19 @@ def native_sample(directory, mutation=None):
                 fields['sub_operations'] = [f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]-.1},'
                     f'group=dp,comm_func=allreduce{group},input__shape=[10000000],input__dtype=torch.float32,'
                     'reduce_op=RedOpType.SUM,async_op=False,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=9999999']
+                fields['sub_operations'].append(f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]},'
+                    f'input__shape=[51200, 4096],input__dtype=torch.float32,group=ep,group_ranks={[rank % 2, rank % 2 + 2]},'
+                    'reduce_op=RedOpType.SUM,comm_func=allreduce')
+            if name == 'optimizer_step':
+                fields['sub_operations'] = [f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]},'
+                    f'input__shape=[1],input__dtype=torch.float32,group=mp,group_ranks={[rank % 2, rank % 2 + 2]},'
+                    'reduce_op=RedOpType.SUM,comm_func=allreduce']
+            if name == 'get_batch':
+                fields['sub_operations'] = [f'trace_src_func=broadcast,duration=0.0,timestamp={fields["timestamp"]},'
+                    f'input__shape={shape},input__dtype={dtype},group=tp,group_ranks=[{rank}],source_rank={rank},'
+                    'async_op=False,reduce_op=None,comm_func=broadcast' for shape, dtype in
+                    [([1, 256], 'torch.int64'), ([1, 256], 'torch.float32' if rank >= 2 else 'torch.int64'),
+                     ([1, 1, 256, 256], 'torch.bool')]]
             if name == 'backward_step' and rank >= 2:
                 append('loss_func', dict(stage_id=1, batch_id=batch, mg_state='warmup', duration=.03,
                        timestamp=fields['timestamp']-fields['duration'], cmd_uid=f'loss-r{rank}-{batch}', sub_operations=[]))
@@ -101,10 +113,10 @@ def native_sample(directory, mutation=None):
     return ranks, sidecars
 
 
-def formal(arm, ranks, reports):
+def formal(arm, ranks, reports, costs=COSTS):
     from analyze_target_dense_q6 import simulate_sample
     report = simulate_sample('event_on', 0, 14, ranks, None, arm, python=sys.executable, case='dense_te_cp2',
-                             context_reports=reports, attention_costs=COSTS)
+                             context_reports=reports, attention_costs=costs)
     return json.loads(Path(report['simulation']).read_text())
 
 
@@ -131,16 +143,21 @@ AnalyticalCCBackend.predict = observed
     monkeypatch.setenv('PYTHONPATH', os.pathsep.join([str(shim), str(ROOT / 'megatron-sim-engine'), os.environ.get('PYTHONPATH','')]))
     requests = []
     arms = []
-    for arm, delay in [('base', ''), ('delay', EDGE)]:
+    terminal = EDGE.replace('forward', 'backward').replace('round0', 'round1')
+    for arm, delay in [('base', ''), ('delay', EDGE), ('backward', terminal)]:
         log = tmp_path / f'{arm}.requests'
         monkeypatch.setenv('REQUEST_LOG', str(log))
         monkeypatch.setenv('DELAY_EDGE', delay)
         arms.append(formal(tmp_path / arm, ranks, reports))
         requests.append([json.loads(line) for line in log.read_text().splitlines()])
-    base, delayed = arms
-    changes = [(a[0], b[-1] - a[-1]) for a,b in zip(*requests, strict=True) if a != b]
+    base, delayed, backward = arms
+    changes = [(a[0], b[-1] - a[-1]) for a,b in zip(requests[0], requests[1], strict=True) if a != b]
     assert changes == [(EDGE, pytest.approx(1.))]
+    assert [(b[0], b[-1] - a[-1]) for a, b in zip(requests[0], requests[2], strict=True) if a != b] == [
+        (terminal, pytest.approx(1.))]
     report = base['attention']
+    assert report['reconciliation'] == dict(source_children=1620, accounted_children=1620, scheduled_endpoints=1536,
+        scheduled_dense_buckets=4, scheduled_other_collectives=8, local_singletons=72)
     assert base['execution_completed'] and report['no_pending_work'] and report['pending_joins'] == []
     assert report['unmatched_transfers'] == 0 and base['topology']['cp_size'] == 2 and base['topology']['dp_size'] == 1
     assert base['parallel_groups'] == dict(cp_groups=[[0,1],[2,3]], dp_groups=[[0],[1],[2],[3]],
@@ -171,12 +188,17 @@ AnalyticalCCBackend.predict = observed
     assert report['completed_ranks'] == [0, 1, 2, 3]
     for r in base['ranks']:
         rank = r['rank']
+        local = [c for op in r['compute'] for c in op.get('local_calls', [])]
+        assert Counter(c['parent'] for c in local) == Counter(get_batch=12, forward_step=12 if rank >= 2 else 0)
         assert r['counts']['forward_step'] == r['counts']['backward_step'] == 4
         views.update(op['transfer_id'] for op in r['communication'] if op['group_kind'] == 'cp')
         bucket, = [op for op in r['communication'] if op['name'] == 'dp_allreduce']
         assert bucket['trace_metadata']['group_ranks'] == bucket['prediction_group'] == base['parallel_groups']['dp_cp_groups'][rank // 2]
         assert bucket['prediction_bytes'] == 40000000 and bucket['trace_metadata']['bucket_numel_unpadded'] == 9999999
         assert bucket['trace_metadata']['reduce_op'] == 'RedOpType.SUM' and bucket['duration'] > 0
+        embedding, scalar = [op for op in r['communication'] if op['group_kind'] in ('ep', 'mp')]
+        assert embedding['prediction_bytes'] == 838860800 and scalar['prediction_bytes'] == 4
+        assert embedding['prediction_group'] == scalar['prediction_group'] == [rank % 2, rank % 2 + 2]
         pp = [op for op in r['communication'] if op['group_kind'] == 'pp']
         prepared = (Path(base['trace_directory']) / f'rank{rank}.txt').read_text().splitlines()
         for lines in (ranks[rank], prepared):
@@ -197,6 +219,13 @@ AnalyticalCCBackend.predict = observed
         assert nodes[1][first]['ready_ms'] - nodes[0][first]['ready_ms'] == pytest.approx(1.,abs=.005)
     independent = prefix+'block0/partial_attention'
     assert nodes[0][independent] == nodes[1][independent]
+    prefix = terminal.split('/inv')[0] + '/r1/inv0/block1/'
+    assert nodes[0][prefix+'partial_attention'] == nodes[2][prefix+'partial_attention']
+    for i in (0, 2):
+        edge = next(e for e in arms[i]['attention']['transfers'] if e['id'] == terminal)
+        correction = nodes[i][prefix+'correction']
+        assert terminal in correction['predecessors'] and correction['ready_ms'] == edge['finish_ms']
+    assert nodes[2][prefix+'correction']['ready_ms'] - nodes[0][prefix+'correction']['ready_ms'] == pytest.approx(1.)
 
 
 @pytest.mark.parametrize('mutation, message', [
@@ -205,7 +234,7 @@ AnalyticalCCBackend.predict = observed
     ('round', 'rank 1 backward invocation 0 round 1 irecv 0->1'),
     ('terminal', 'rank 0 backward invocation 0 round 1: missing isend 0->1'),
     ('shape', 'rank 1 forward invocation 0 round 0: unmatched irecv 0->1'),
-    ('missing', 'rank 0 dense bucket 0'), ('singleton', 'rank 0 dense bucket 0'), ('stage', 'rank 0 dense bucket 0'),
+    ('missing', 'rank 0 parent dp_allreduce batch 0 child 0 bucket 0'), ('singleton', 'rank 0 parent dp_allreduce batch 0 child 0 bucket 0'), ('stage', 'rank 0 parent dp_allreduce batch 0 child 0 bucket 0'),
 ])
 def test_invalid_sample_has_no_export(tmp_path, monkeypatch, mutation, message):
     monkeypatch.syspath_prepend(str(INTEGRATION))
@@ -221,24 +250,42 @@ def test_invalid_sample_has_no_export(tmp_path, monkeypatch, mutation, message):
 def test_four_rank_ring_uses_the_recorded_pair(monkeypatch, phase, remote):
     monkeypatch.syspath_prepend(str(INTEGRATION))
     monkeypatch.syspath_prepend(str(ROOT / 'megatron-sim-engine'))
-    from context_exchanges import paired_exchanges, trace_fields
+    from src.core.context_trace import AttentionReplay, PARENT_BASIS, paired_exchanges, read_children
     from src.core.cc_backend.analytical_backend import AnalyticalCCBackend
-    from src.core.context_attention import AttentionReplay
     from src.core.simu_engine import (CMD_SUBOP_PARALLELISM, Operation, TimelinesManager,
                                       _cmd_has_parallel_suboperations)
     from types import SimpleNamespace
 
     members = list(range(4))
     topology = SimpleNamespace(tp_size=1, exp_size=1, cp_size=4)
-    name = phase + '_step'
-    rows = {r: [trace_fields(s) for s in launches(r, members, phase, 1, 2097152, 1.)] for r in members}
-    assert 'cp' in CMD_SUBOP_PARALLELISM[name] and _cmd_has_parallel_suboperations(name, topology, rows[2])
-    parents = {r: Operation(name, wrank_id=r, batch_id=0, cmd_uid=f'r{r}', end_timestamp=4.,
-                            trace_metadata={'duration': 3.}) for r in members}
-    for op in parents.values():
-        op.attention_phase = phase
-    replay = AttentionReplay(dict(repetition=0, ordinal=0, compute_costs=COSTS, context_attention={'cp_comm_type': 'p2p'}))
-    replay.bind(members, phase, 0, parents, paired_exchanges(rows, members, phase, 'p2p', 1, 2097152, 'torch.bfloat16'))
+    parents, commands, rows = {}, [], {}
+    for r in members:
+        for p in ('forward', 'backward', 'bucket'):
+            name = p+'_step' if p != 'bucket' else 'dp_allreduce'
+            texts = list(launches(r, members, p, 1, 2097152, 1.)) if p != 'bucket' else [
+                f'trace_src_func=all_reduce,group=dp,group_ranks={members},comm_func=allreduce,async_op=False,'
+                'bucket_id=0,bucket_offset=0,bucket_numel_unpadded=2,input__shape=[2],input__dtype=torch.float32,'
+                'reduce_op=RedOpType.SUM']
+            fields = dict(duration=3., cmd_uid=f'{name}-{r}', batch_id=0, timing_basis=PARENT_BASIS, sub_operations=texts)
+            children = read_children(r, name, fields, members, members)
+            commands.append((r, name, fields, children))
+            if p != 'bucket':
+                op = Operation(name, wrank_id=r, batch_id=0, cmd_uid=fields['cmd_uid'], end_timestamp=4., trace_metadata=fields)
+                op.attention_phase = p
+                parents[r, p] = op
+                if p == phase:
+                    rows[r] = [c.fields for c in children]
+    assert 'cp' in CMD_SUBOP_PARALLELISM[phase+'_step'] and _cmd_has_parallel_suboperations(phase+'_step', topology, rows[2])
+    spec = dict(repetition=0, ordinal=0, compute_costs=COSTS, context_attention={'cp_comm_type': 'p2p'},
+                invocations=1, kv_bytes=2097152, dtype='torch.bfloat16')
+    replay = AttentionReplay(commands, [members], 1, spec)
+    with pytest.raises(ValueError, match='Missing scheduled CP parents'):
+        replay.bind([])
+    without_transfers = [(r, n, dict(f, sub_operations=[]), []) if n == phase+'_step' else (r, n, f, cs)
+                         for r, n, f, cs in commands]
+    with pytest.raises(ValueError, match=f'rank 0 {phase} invocation 0 round 0: missing isend'):
+        AttentionReplay(without_transfers, [members], 1, spec)
+    replay.bind(parents.values())
     backend = AnalyticalCCBackend(None)
     requests = {}
 
@@ -246,8 +293,11 @@ def test_four_rank_ring_uses_the_recorded_pair(monkeypatch, phase, remote):
         requests[request.metadata['transfer_id']] = request
         return backend.predict(request)
 
-    for r in members:
-        graph = replay.arrive(parents[r], .1 * r, predict, topology)
+    for p in ('forward', 'backward'):
+        for r in members:
+            completed = replay.arrive(parents[r, p], .1 * r, predict, topology)
+        if p == phase:
+            graph = completed
     assert not replay.pending
     first = f'{graph.identity}/inv0/round0/2->{remote}'
     assert requests[first].comm_group == (2, remote) and requests[first].metadata['group_ranks'] == members
@@ -268,3 +318,57 @@ def test_four_rank_ring_uses_the_recorded_pair(monkeypatch, phase, remote):
     for kind, dimension in [('p2p', 'pp'), ('allreduce', 'cp')]:
         with pytest.raises(ValueError, match='Rank 2 send_cp'):
             runtime._get_comm_matching_operation_name_and_wrank_id(endpoint, kind, dimension, None)
+
+
+def test_substep_work_reaches_the_parent_join(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    ranks, reports = native_sample(tmp_path / 'native')
+    costs = {p: dict(budget, correction_ms=.004) for p, budget in COSTS.items()}
+    result = formal(tmp_path / 'substep', ranks, reports, costs)
+    attention = result['attention']
+    nodes = {n['id']: n for n in attention['nodes'] + attention['transfers']}
+    for parent in attention['parents']:
+        rank = result['ranks'][parent['rank']]
+        children = [op for op in rank['compute'] if op.get('parent_uid') == parent['cmd_uid']]
+        assert all(op['phase'] == parent['phase'] for op in children)
+        assert sum(op['duration'] for op in children) == pytest.approx(.13 + 32 * (.1 + .004))
+        assert sum(op['finish_time'] - op['join_time'] for op in children) == pytest.approx(sum(op['duration'] for op in children))
+        for op in children:
+            node = nodes[op['attention_node_id']]
+            assert (op['join_time'], op['finish_time']) == (node['ready_ms'], node['finish_ms'])
+        marker, = [op for op in rank['compute'] if op['cmd_uid'] == parent['cmd_uid'] and op['name'] == parent['phase']+'_step']
+        assert nodes[parent['join_id']]['finish_ms'] == marker['join_time'] == marker['finish_time']
+    for node in nodes.values():
+        assert node['finish_ms'] - node['ready_ms'] == pytest.approx(node['duration_ms'])
+        if node['predecessors']:
+            assert node['ready_ms'] == max(nodes[p]['finish_ms'] for p in node['predecessors'])
+
+
+def test_child_intake_precedes_topology_and_command_filters(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / 'megatron-sim-engine'))
+    from src.core.context_trace import read_children
+    from src.core.simu_engine import _cmd_has_parallel_suboperations
+    from types import SimpleNamespace
+
+    def read(parent, text, cp=(0, 1)):
+        return read_children(0, parent, dict(batch_id=0, cmd_uid='cmd-0', sub_operations=[text]), cp, [0, 1])
+
+    send = next(launches(0, [0, 1], 'forward', 1, 32, 1.))
+    for parent, cp in [('get_batch', (0, 1)), ('forward_step', (0,))]:
+        with pytest.raises(ValueError, match=f'rank 0 parent {parent}.*unexpected CP endpoint.*isend'):
+            read(parent, send, cp)
+    reduction = ('trace_src_func=all_reduce,duration=0.0,timestamp=1.0,input__shape=[20],input__dtype=torch.float32,'
+                 'reduce_op=RedOpType.SUM,async_op=False,comm_func=allreduce')
+    bucket = reduction + ',group=dp,group_ranks=[0, 1],bucket_id=0,bucket_offset=0,bucket_numel_unpadded=21'
+    for text, error in [(reduction+',group=dp', 'invalid dense reduction'), (bucket, 'invalid dense reduction'),
+                        (bucket+',group_ranks=[0, 2]', 'duplicate child field group_ranks')]:
+        with pytest.raises(ValueError, match='rank 0 parent dp_allreduce batch 0 child 0.*'+error):
+            read('dp_allreduce', text)
+    for group in ('tp', 'exp'):
+        with pytest.raises(ValueError, match=f'rank 0 parent forward_step.*unsupported {group} child.*all_reduce'):
+            read('forward_step', reduction+f',group={group},group_ranks=[0, 2]')
+    scalar, = read('optimizer_step', reduction.replace('[20]', '[1]')+',group=mp,group_ranks=[0, 2]')
+    assert scalar.kind == 'collective'
+    with pytest.raises(AttributeError, match='tp_size'):
+        _cmd_has_parallel_suboperations('forward_step', SimpleNamespace(exp_size=1, cp_size=1), [reduction])
+    assert not _cmd_has_parallel_suboperations('forward_step', SimpleNamespace(tp_size=1, exp_size=1, cp_size=1), [reduction])

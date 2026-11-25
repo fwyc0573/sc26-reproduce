@@ -449,6 +449,9 @@ def build_rank0_report(
     if not isinstance(timelines, dict) or 0 not in timelines:
         raise ValueError("Simulator timeline manager does not contain rank0")
 
+    if getattr(timeline_manager, 'attention', None) is not None:
+        raise ValueError('Rank-0 phase report does not support expanded context attention parents; '
+                         'use the attention report for arrival-to-join elapsed and compute children')
     rank0 = timelines[0]
     final_timeline = list(getattr(rank0, "final_merge_timeline", []) or [])
     comp_timeline = list(getattr(rank0, "comp_timeline", []) or [])

@@ -112,9 +112,9 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
     paths.update(Path(name) for name in qualified["source_sha256"])
     paths.update(Path(name) for name in runtime)
     if exchanges:
-        from context_exchanges import TRACE_FORMAT
         from probe_target_model_constructors import expected_control
-        paths.add(TRACE_FORMAT)
+        paths.update(timing.ROOT / 'megatron-sim-engine/src/core' / name for name in
+                     ('context_trace.py', 'context_attention.py', 'megatron_trace.py'))
         expected = expected_control(case)
         timing.require(expected["bf16"] and not (expected["fp16"] or expected["sequence_parallel"]
             or expected["use_distributed_optimizer"]) and expected["seq_length"] % (2 * case.cp) == 0
