@@ -7876,3 +7876,47 @@ new marker on the faster hashing code; both rank jobs are submitted when H800 ar
 **Pending, in order.** Review result and the budget correction; qualification of the recording;
 four full strict replays (about 65 minutes each); per-rank diagnostics; budget freeze; formal
 comparison.
+
+### 2026-11-26 02:10 HKT: review `0cc4bf8d` adopted; copy order confirmed on H800; ticket 01 re-planned and submitted
+
+**Review of the pricing basis (`codex-review-0cc4bf8d-…/review.md`, verdict `changes_required`).**
+Adopted by the lead and recorded in `requirements.md` (section of 2026-11-26, marked as awaiting
+the user's confirmation) and in ticket 03 (`f1c0bb5`):
+
+- The price of an attention graph node becomes the elapsed time between observed boundaries on the
+  path the work takes, measured in a dedicated replay without the profiler; GPU-active time stays a
+  separate observable. The 5% per-rank comparison (GPU-active against GPU-active) is not affected;
+  the 10% step comparison is the one that depended on the price basis.
+- Forward lanes of one attention invocation are composed serially on a rank when the measured
+  regime shows no overlap (64 of 64 invocations on both pilot ranks).
+- Two analysis rules are corrected on real data: a collective's phase-only marker is a child
+  operation of the genuinely entered command, and step bookkeeping outside every command is
+  admitted only with a positive witness.
+- No value is fitted to the native result.
+
+**Copy order on H800 (job of Pi turn 7, log `/data/ycfeng/tmp/cp2-pilot-20261125/order3_worker.log`).**
+`CP_COPY_MISSING_DEPENDENCY untimed CUDA_DEVICE_MAX_CONNECTIONS=1 consumers=['copied', 'copied']`,
+`H800_CP_ORDER_PASS untimed`, the same two lines for `timed`, `exit=0`. Observation: with the
+required single connection both readers see the copied bytes even without the explicit dependency,
+which is what the revised probe (`606cfcd`) states it can show; the explicit ordering is still
+what the replay relies on.
+
+**Delegations.**
+
+| Request | Scope | State |
+| --- | --- | --- |
+| `58b6ee2d` (`codex/assignment_cp2_launch_ownership_1125.md`) | the two ownership rules, simulator worktree, analysis files only | running |
+| `ffc1d250` (`codex/assignment_cp1_timing_replan_1125.md`, CP worktree) | ticket 01 timing plan under `20261126cp1formal2` | accepted, commit `92d80f6` in `trace-fidelity-context-parallel` |
+| draft `codex/assignment_cp2_elapsed_landmarks_1125.md` (`e3bf845`) | elapsed boundaries in an unprofiled replay, report-only pilot | to be submitted in the budgets worktree after `58b6ee2d` is merged |
+
+**Ticket 01 re-plan, lead checks (CP worktree, `92d80f6`).** `check-plan.py` of the implementer:
+`PLAN_PASS 1702 sources … 24 unchanged command definitions with fresh output roots`, four expected
+refusals; `test_target_timing_cases.py` and `test_target_dense_timing_matrix.py`: 294 passed; plan
+SHA-256 `3f5ad305…`. The registry gained one optional field that separates the released native
+timing marker (kept) from the replay marker. Forecast per rank: 52 to 60 minutes of exact-state
+replay, then twelve timed commands, 5.5 to 6 hours in total. Submission of both rank jobs
+delegated to Pi `cp1-formal2-1126` (one H800 each, ceiling counted by hand because the submitter
+only sees receipts of its own checkout).
+
+**Known limitation, recorded in `future.md`.** Evidence binds absolute source paths of the
+checkout that produced it.

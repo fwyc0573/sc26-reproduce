@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Added: released evidence is bound to the absolute path of the checkout that produced it. |
 | 2026-11-25 | First record: context-parallel extensions deliberately left out of the planned `p2p` spine. |
 
 ## Context-parallel extensions beyond the `p2p` spine
@@ -69,3 +70,14 @@ context-parallel rank on that stage and must not be divided again.
 **Legacy name with no producer.** The simulator registers a context-parallel reduce-scatter operation
 name that nothing in the capture or tests produces; it dates from the 0.7-era port. Remove it when CP
 operations are added, rather than leaving two ways to name context-parallel traffic.
+
+## Evidence is bound to the checkout path that produced it
+
+Recording, qualification and budget evidence key their gating sources by absolute path
+(`context_operands.py:22-35`, `context_budget.py:51-57`). Observed on 2026-11-26: the real pilot
+profiles recorded from the `trace-fidelity-cp2-simulator` checkout can only be analysed from that
+checkout; the same files at the same commit under another worktree path are refused. Consequence
+for the final merge: after the trace-fidelity branches are consolidated, released evidence would be
+refused from the merged checkout although no byte changed. Likely remedy, not started: the readers
+compare sources relative to the repository root recorded in the evidence, so that no re-recording
+is needed; the change touches files that running jobs bind, so it waits until no job binds them.
