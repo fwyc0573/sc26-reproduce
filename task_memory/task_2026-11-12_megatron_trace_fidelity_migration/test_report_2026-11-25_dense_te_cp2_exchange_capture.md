@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-25 | First version: acceptance of `exp-1125-180940-019259` against the criteria fixed before submission. |
+| 2026-11-25 | Corrected the count of single-member tensor-group reductions per last-stage forward microbatch from two to three, after counting them in the raw rank files. |
 
 ## What was being decided
 
@@ -81,8 +82,8 @@ Receipts in this task directory: `target_dense_te_cp2_exchanges_20261125cp2input
 - **Two more reductions appear that the CPU fixture did not contain:** the shared-embedding reduction
   between the stages (`group=ep`, members `[0, 2]` and `[1, 3]`, `[51200, 4096]` float32) inside
   `dp_allreduce`, and a one-element reduction on the model-parallel group (`group=mp`, same members)
-  inside `optimizer_step`. Last-stage forward also records two single-member tensor-group reductions
-  per microbatch. The simulator fixture should be extended to this shape.
+  inside `optimizer_step`. Last-stage forward also records three single-member tensor-group reductions
+  per microbatch (one MAX, two SUM). The simulator fixture should be extended to this shape.
 - **Host cost of a launch call** (`launch_return_ms − launch_start_ms`): median 0.15 ms, maximum
   0.44 ms. One batched call posts one send and one receive, so a rank makes 192 calls per step:
   28.2 ms of host time on rank 0, inside the parent intervals of the traced step.

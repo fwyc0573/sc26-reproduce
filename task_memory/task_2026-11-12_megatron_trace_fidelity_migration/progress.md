@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Simulator half of ticket 02 corrected after review `d5510b05` and accepted by the lead (`10f1431`): the completed schedule is reconciled against the source trace; the native `dense_te_cp2` sample replays with 1,620 of 1,620 source children accounted for and 768 transfers priced once. Second review `4c3ac0ba` in progress. |
 | 2026-11-25 | Native four-H800 capture of `dense_te_cp2` succeeded on the first attempt (`exp-1125-180940-019259`): 768 matched context-parallel transfers, 1,610,612,736 bytes, as predicted; ticket 02's two capture criteria are met. |
 | 2026-11-25 | Accepted the ticket 02 capture half (context-parallel launch records, `dense_te_cp2` registration, raw-trace check) after one review and one correction round; GPU capture and simulator half pending. |
 | 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
@@ -7655,3 +7656,35 @@ Receipts added: `target_dense_te_cp2_exchanges_20261125cp2inputs_plan.json`,
 
 Next: (1) replay this native sample through the simulator half and record the result with that
 change; (2) ticket 03 needs qualified compute budgets and a matched native timing window.
+
+## 2026-11-25: simulator half of ticket 02 corrected and accepted by the lead (`10f1431`); second review in progress
+
+Status: ticket 02 in-progress (simulator criteria 3 to 7 met on the lead's checks; ticked after the
+second review's verdict).
+
+What changed. Review `d5510b05` showed that the first implementation (`3714c11`) could export a
+completed step after silently dropping an extra context-parallel send, an unlabelled gradient
+reduction or a real tensor-parallel child. The correction (`codex-implement` `fe4a9e45`, brief
+`codex/assignment_cp2_simulator_fix_1125.md`) classifies every child record in the engine before any
+filtering and reconciles the completed schedule against the source by rank, parent and child
+ordinal. The harness's second matcher and the old parsers are gone; the `p2p` strategy is one
+registration; attention timestamps keep full precision; timeline readers that cannot represent
+expanded attention reject it.
+
+Result on the real sample (lead rerun, placeholder attention costs, structural only): step
+411.97 ms, 768 transfers (256 forward, 512 backward), 1,610,612,736 bytes, 1,620 of 1,620 source
+children accounted for. The reviewer's five counterexamples are rejected before any export. Six
+cases without context parallelism give identical step times and predictor requests before and
+after. Suites show no new failures (engine 9 failed / 187 passed / 3 errors; profiler 21 failed /
+850 passed / 1 error, same IDs). Full table and commands:
+`test_report_2026-11-25_dense_te_cp2_simulator_structure.md`.
+
+Correction made during acceptance: the native last stage records three single-member tensor-group
+reductions per forward microbatch, not two. The fixture and the capture report now say three.
+
+Decisions. Committed before the second review so that the review reads a fixed commit; any finding
+becomes a follow-up commit. Merged `trace-fidelity-cp2-exchanges` (`a066334`, ticket 03's
+compute-budget decisions) into this branch, which is now the working branch for tickets 02 and 03.
+
+Next: (1) act on review `4c3ac0ba`; (2) tick ticket 02's simulator criteria and set its status;
+(3) ticket 03 starts with operand qualification of the context-parallel exchanges.
