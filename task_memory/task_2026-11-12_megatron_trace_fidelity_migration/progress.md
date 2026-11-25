@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | `dense_te_cp1` native operand capture succeeded (`exp-1125-163445-719031`, 2 H800, 30 rank-steps); Transformer Engine attention, sequence parallelism off and one context-parallel rank read back from the run. Qualification, native timing and fake matrix delegated. |
 | 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
 | 2026-11-24 | Extended the simulator to consume a reduction command that launched its own gradient buckets: ordered replay inside the wait, native overlay records accepted with the calibration moved onto the prediction, and two end-to-end gates plus a neutering control. |
 | 2026-11-24 | Diagnosed the pipeline-bubble reduction launch on stages after the first; rejected the first un-entered-CMD fix on self-review and replaced it with the shared `reduction_phase` command; labelled the overlapped reduction command `wait_flush_only` after measuring that the simulator otherwise drops both the asynchronous wait and the command's own work; measured the two remaining simulator-side blockers for Q6 on an overlap case. |
@@ -7523,3 +7524,38 @@ criterion.
 
 Next: (1) submit the two-H800 native operand capture for `dense_te_cp1`; (2) develop ticket 02 in a
 separate worktree so this worktree's sources stay frozen while that job reads them.
+
+## 2026-11-25: `dense_te_cp1` native operand capture succeeded (completed); the rest of ticket 01's chain is running
+
+Status: ticket 01 in-progress.
+
+Result. Job `exp-1125-163445-719031` (2 H800 on `gpu-h800-0510`, creator `i-fengyicheng`, submitted
+by Pi `cp1-native-operands-1125` from commit `eac8af8`) waited 30 minutes for quota, ran 09:04:44 to
+11:07:58 UTC and ended `Succeeded`: `owner_exit_code 0`, `freeze_released true`,
+`total_rank_steps 30` (15 steps on each of ranks 0 and 1), verified `passed true`, business SHA-256
+`b410d945af4aa82f65fbc881e385ec2dddfcf6cf92c077a019064c9122519c1b`. Receipts committed in `d0d9b75`.
+
+Configuration read back from the run (lead check on both rank audits copied to
+`/data/ycfeng/tmp/cp1-gpu-20261125/`): `transformer_impl transformer_engine`,
+`sequence_parallel False`, `cp 1`, `world_size 2`, `tp 1`, `pp 2`; attention class
+`megatron.core.extensions.transformer_engine.TEDotProductAttention`, causal mask. Ticket 01's second
+criterion is met.
+
+Observations.
+
+- The run wrote 447 GB to
+  `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs`
+  (408 GB of it gradient reduction operands) and took 474 to 484 s per step. That is operand
+  recording; it is not a timing and says nothing about the case's step time.
+- The launcher logged one HTTP 500 and one HTTP 403 from the platform's status list call and
+  recovered both times.
+
+Running now (Pi `cp1-native-operands-1125` turn 2, prompt
+`/data/ycfeng/tmp/ds4_runs/prompts/cp1-native-operands-1125-turn2.md`, logs
+`/data/ycfeng/tmp/cp1-gpu-20261125b/`): operand qualification as a CPU job, then native timing at
+marker `20261125cp1formal` on 2 H800 and the fake timing matrix on 2 × 1 H800, rank 0 first as a
+trial. GPU jobs of the two active worktrees are made visible to each other through
+`sibling_gpu_job_<name>.json` ledger files; the total stays within 8 H800.
+
+Next: (1) verify and commit the qualification, native timing and matrix receipts; (2) formal
+simulation and the per-rank report, including GPU activity minus the union of active intervals.

@@ -24,13 +24,14 @@ ticket 02. The measured report is what ticket 03 needs for attribution.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** in-progress — registration and CPU qualification done 2026-11-25; native measurement
-pending a two-H800 window.
+**Status:** in-progress — registration and CPU qualification done 2026-11-25; native operand capture
+`exp-1125-163445-719031` succeeded on 2 H800 the same day; operand qualification, native timing and the
+fake timing matrix are running.
 
 - [x] The case is registered with its own name, its own evidence paths and a context-parallel
       dimension of one; no existing case's configuration, evidence identity, coarse operation counts
       or published results change.
-- [ ] Native capture runs on its own fresh evidence and the resolved configuration is read back from
+- [x] Native capture runs on its own fresh evidence and the resolved configuration is read back from
       the run rather than assumed: Transformer Engine attention actually selected, sequence
       parallelism actually off, one context-parallel rank.
 - [ ] The trace replays through the formal simulator entry point and the step simulates to
