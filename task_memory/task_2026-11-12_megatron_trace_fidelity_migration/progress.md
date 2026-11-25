@@ -8151,3 +8151,34 @@ Report `test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`. Criteri
 (refusal cases shown by CPU fault injection only, not against the formal manifest).
 Executor's open question (keep the 10 MB per-rank audit files only on the cloud volume): yes,
 referenced by path; no local copy.
+
+### 2026-11-26 07:00 HKT: review `a52ba106` adopted, replay timing matrix moves to one job per unit
+
+Review `a52ba106` (`codex-review-a52ba106-d44f-4d95-b6df-f9dd24347b9b/review.md`, copied here from
+the context-parallel checkout; `changes_required`, 3 P1, 1 P2). The lead adopts it:
+
+- A rank is run as one strict state replay job and three repetition jobs (each `off`, `on`,
+  `nvtx`, `on_nvtx` on one H800). A unit is admitted only below a registered duration limit
+  (105 minutes, 15 minutes under the platform's two-hour threshold). This replaces the one job per
+  rank that the lead's assignment of 2026-11-19 required; it is a new placement rule and needs a
+  new freeze. The comparison arithmetic is unchanged: it never joins repetitions by device.
+- Nothing from a stopped job is adopted. `dense_te_cp1` is run anew for both ranks under a new
+  marker, also rank 1 if it is released under `20261126cp1formal2` (its release stays recorded
+  under that marker and is not spliced into the new one). `dense_overlap` likewise needs all four
+  ranks under a new marker for a formal result; its released ranks 1 to 3 stay as they are.
+- Two defects the review found beside the question: (F002) the GPU and node admission reads only
+  one checkout's receipts, so CP1 rank 0 shared node `gpu-h800-0157` for 23 min 20 s with
+  `dense_overlap` rank 2 while that rank was measuring its last two commands (shared node
+  confirmed; shared GPU, exceeding eight GPUs and any numerical effect not established);
+  (F003) the comparison launcher builds receipt names from the marker and never compares their
+  matrix digest, so a receipt of another matrix under the right name is accepted.
+- The exemption flag stays out of the plan; it remains the user's alternative.
+
+Assigned as `3134c606` in a new checkout `.worktrees/trace-fidelity-timing-units` (branch
+`trace-fidelity-timing-units` from the context-parallel head `92d80f6`; assignment
+`codex/assignment_timing_matrix_units_1126.md` there, `1a43d04`).
+
+`dense_te_cp1` rank 1 (`exp-1126-023815-170597`) finished 12 of 12 commands at about 22:47Z; the
+executor releases it only if the job is `Succeeded`. Implementer queue at 22:50Z: another
+project's request is running; ours follow in identifier order `00f29975` (late-peer diagnostic),
+`3134c606` (timing units), `80144513` (observer), `f07f30a6` (peer-dependency edges).
