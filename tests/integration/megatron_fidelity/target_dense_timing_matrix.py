@@ -573,6 +573,7 @@ def validate_matrix(matrix):
 def validate_capture(verdict, row, trace_lines, allow_fixture=False):
     where = f"rank {verdict.get('rank')} {verdict.get('timing_mode')} capture"
     require('budget_diagnostic' not in verdict, where+': budget diagnostic is not ordinary timing evidence')
+    require('attention_replay' not in verdict, where+': report-only attention replay is not ordinary timing evidence')
     require(verdict.get('pilot_steps') is None, where+': pilot is not full timing evidence')
     require(allow_fixture or not verdict.get('synthetic_fixture'), where+': synthetic fixture is not formal evidence')
     case = get_case(row.get("case", "dense"))

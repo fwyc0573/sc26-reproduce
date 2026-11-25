@@ -128,13 +128,16 @@ def main():
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--pilot-steps", type=int)
-    parser.add_argument("--attention-budget-diagnostic", action="store_true")
+    purpose = parser.add_mutually_exclusive_group()
+    purpose.add_argument("--attention-budget-diagnostic", action="store_true")
+    purpose.add_argument("--attention-replay", choices=("landmarks", "marker-free"),
+                         help="Unprofiled elapsed landmarks, or their ordinary two-step on control")
     options = parser.parse_args()
     case = get_case(options.case).operand_window(options.pilot_steps)
-    if options.attention_budget_diagnostic or case.pilot_steps is not None:
+    if options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
         from context_budget_protocol import validate_replay_mode
         try:
-            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic)
+            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic, options.attention_replay)
         except ValueError as error:
             parser.error(str(error))
     if options.rank not in range(case.world):
@@ -247,6 +250,7 @@ def main():
             replay_range = lambda: cmd.replay_io_range(None)
         cp = ContextOperands.replay(case, native / "samples/audit/context", business, qualified,
             business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
+            attention_capture=capture if options.attention_replay else None, attention=options.attention_replay,
             io_range=replay_range, submitted=[Path(__file__).resolve()])
         observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
@@ -265,6 +269,15 @@ def main():
                 qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest())
             report["pilot_steps"] = case.pilot_steps
             report["harness_source_drift"] = cp.harness_source_drift
+    if options.attention_replay:
+        from context_attention_landmarks import replay_identity, AttentionLandmarks
+        report['attention_replay'] = replay_identity(case, options.rank, options.attention_replay,
+            cp.manifest, report['qualification_sha256'], target, torch)
+        if options.attention_replay == 'landmarks':
+            landmarks = AttentionLandmarks(cp, capture, torch.cuda, report['attention_replay'])
+            replay_range = landmarks.replay_io(replay_range)
+            cp.io_range = replay_range
+            observation = landmarks.installed(observation)
     if options.attention_budget_diagnostic:
         from uuid import uuid4
         from context_budget_diagnostic import installed, source_hashes, PROTOCOL
@@ -310,6 +323,8 @@ def main():
                     raise ValueError("Fake timing work counts or iteration differ from the native audit")
             report.update(pipeline_receives=len(received), reductions=reductions,
                           recorded_steps=len(capture.samples))
+        if options.attention_replay == 'landmarks':
+            report['landmarks_sha256'] = landmarks.write(options.output_directory / 'attention-landmarks.json')
         report.update(execution_completed=True, passed=True)
     except Exception as error:
         report.update(passed=False, error_type=type(error).__name__, error=str(error))
