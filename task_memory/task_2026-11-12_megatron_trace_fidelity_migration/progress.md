@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Native four-H800 capture of `dense_te_cp2` succeeded on the first attempt (`exp-1125-180940-019259`): 768 matched context-parallel transfers, 1,610,612,736 bytes, as predicted; ticket 02's two capture criteria are met. |
 | 2026-11-25 | Accepted the ticket 02 capture half (context-parallel launch records, `dense_te_cp2` registration, raw-trace check) after one review and one correction round; GPU capture and simulator half pending. |
 | 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
 | 2026-11-24 | Extended the simulator to consume a reduction command that launched its own gradient buckets: ordered replay inside the wait, native overlay records accepted with the calibration moved onto the prediction, and two end-to-end gates plus a neutering control. |
@@ -7570,3 +7571,39 @@ Next: (1) submit the four-H800 structural capture once the task-wide H800 total 
 8; `dense_te_cp1` holds 2 and `dense_overlap` timing holds 4); keep this worktree's bound sources
 unchanged while that job is pending or running; (2) simulator half in worktree
 `trace-fidelity-cp2-simulator` following Part B of the review.
+
+## 2026-11-25: native capture of `dense_te_cp2` exchanges succeeded (completed); ticket 02 capture criteria met
+
+Status: ticket 02 in-progress (capture criteria met; simulator half in review in worktree
+`trace-fidelity-cp2-simulator`).
+
+Result. Job `exp-1125-180940-019259` (4 H800 on `gpu-h800-0080`, creator `i-fengyicheng`, submitted
+by Pi `cp2-exchange-capture-1125` from commit `192bf0c`) ran 10:14:13 to 10:15:25 UTC and ended
+`Succeeded` with `owner_exit_code 0`, `freeze_released true`, `total_rank_steps 60`,
+`exchanges.matched_transfers 768`, `exchanges.sent_bytes 1610612736`, verified `passed true`. The
+frozen ring prediction (256 forward plus 512 backward sends of 2 MiB) is now an observation. Full
+table and commands: `test_report_2026-11-25_dense_te_cp2_exchange_capture.md`.
+
+Lead verification, independent of the worker: `context_exchanges.inspect_capture` on the eight rank
+files copied to `/data/ycfeng/tmp/cp2-gpu-20261125/samples/` returned the same 768 transfers and
+byte total, with digests equal to the business report.
+
+Observations that matter for the next steps:
+
+- The real ring uses the batched form only (`primitive=batch_isend_irecv`); the direct form is
+  covered by the CPU fixture alone.
+- The native step records two reductions the simulator fixture lacks: the shared-embedding reduction
+  between stages (`group=ep`, `[0, 2]` and `[1, 3]`) and a one-element reduction on the
+  model-parallel group (`group=mp`). The simulator half must be checked on this real sample, not only
+  on the fixture.
+- Admission accounting did not see the `dense_overlap` timing job `exp-1125-172619-975101` because
+  its receipt was written under a marker the scan does not read by job name; the job was already
+  terminal, so the ceiling of 8 H800 was respected (2 + 4). Recorded as a follow-up on the scan.
+
+Receipts added: `target_dense_te_cp2_exchanges_20261125cp2inputs_plan.json`,
+`…_submission_20261125cp2inputs.json`, `…_business_20261125cp2inputs.json`,
+`…_20261125cp2inputs_verified.json`. Cloud directory:
+`/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_exchanges_20261125cp2inputs`.
+
+Next: (1) replay this native sample through the simulator half and record the result with that
+change; (2) ticket 03 needs qualified compute budgets and a matched native timing window.
