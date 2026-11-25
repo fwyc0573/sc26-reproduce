@@ -36,7 +36,6 @@ COMM_WEIGHT_BY_OP = {
     "tp_reducescatter": 1.5,
     "dp_reducescatter": 1.5,
     "exp_reducescatter": 1.5,
-    "cp_reducescatter": 1.5,
     "exp_all_to_all": 1.8,
     "exp_allgather": 1.8,
 }

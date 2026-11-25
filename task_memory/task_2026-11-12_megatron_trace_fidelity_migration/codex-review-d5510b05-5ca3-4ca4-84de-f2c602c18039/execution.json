@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "request_id": "d5510b05-5ca3-4ca4-84de-f2c602c18039",
+  "model": "gpt-6.2-astra-azure-sys-bg",
+  "effort": "xhigh",
+  "stepcode_version": "1.3.3",
+  "codex_version": "0.169.0",
+  "cwd": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+  "write_paths": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator"
+  ],
+  "lark_write_paths": [
+    "/data/ycfeng/stepcode-codex-home/.stepcode/codex/lark-cli",
+    "/home/brainpp/.local/share/lark-cli"
+  ],
+  "started_at": 1795601380.837795,
+  "host_network_namespace": "net:[4026531992]",
+  "caller_network_namespace": "net:[4026532340]",
+  "stdout_path": "/data/ycfeng/tmp/codex-review/d5510b05-5ca3-4ca4-84de-f2c602c18039/stdout.jsonl",
+  "stderr_path": "/data/ycfeng/tmp/codex-review/d5510b05-5ca3-4ca4-84de-f2c602c18039/stderr.log",
+  "result_path": "/home/brainpp/.local/state/codex-review/requests/d5510b05-5ca3-4ca4-84de-f2c602c18039/result.json",
+  "verdict": "changes_required",
+  "summary": "changes_required — 0 P0, 3 P1, 3 P2, 1 P3. The formal route can export success after dropping a CP endpoint or a real dense reduction; profile mode can also discard valid TP work.\nThe valid fixture did price 768 transfers once each, and the delayed edge moved only its dependent work as expected. Both full suites reproduced the recorded failure IDs exactly.\nFor ticket 03, measure local work on operand-qualified CP2 replay and place non-attention compute between invocations where it occurs.\nValidation was CPU-only: no native CP2 timing was available, and five of six legacy cases had only synthetic before/after comparisons.",
+  "report_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex-review-d5510b05-5ca3-4ca4-84de-f2c602c18039/review.md",
+  "finished_at": 1795602208.966787
+}

@@ -34,7 +34,7 @@ def test_global_placement_fail_fast_reports_missing_fields() -> None:
     )
 
     cp_op = Operation(
-        name="cp_reducescatter",
+        name="send_cp",
         op_kind="comm",
         group_kind="cp",
         wrank_id=0,
@@ -43,7 +43,7 @@ def test_global_placement_fail_fast_reports_missing_fields() -> None:
 
     engine.timeline_manager = SimpleNamespace(
         stages_timeline_process_dict={0: SimpleNamespace(waiting_queue=[cp_op])},
-        _get_comm_operation_kind_and_parallel_dimension=lambda _op: ("reducescatter", "cp"),
+        _get_comm_operation_kind_and_parallel_dimension=lambda _op: ("p2p", "cp"),
         _get_comm_group_for_operation=lambda _op: None,
     )
 

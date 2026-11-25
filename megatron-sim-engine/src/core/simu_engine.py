@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 # from deepspeed.utils import logger
 from src.core.static_graphs.rank_manager import RankZoo
 from src.core.static_graphs.parallel_group_manager import MPUInfo
+from src.core.context_attention import CP_OPERATIONS, CP_PASSES, reject_unpaired_endpoint
 from src.core.comm_sim.nccl_comm import get_comm_op_exc_time
 from src.core.cc_backend import CommunicationPredictionRequest, create_cc_backend
 from src.core.simulator_config import load_config_from_env
@@ -32,7 +33,7 @@ DS_FINAL_OPERATION = ['ReduceGrads', 'ReduceTiedGrads', 'OptimizerStep']
 
 # MG_COMP_OPERATION = ['forward_step', 'backward_step', 'load_batch']
 MG_COMP_OPERATION = ['forward_step', 'backward_step','optimizer_step', 'get_batch', 'loss_func']
-MG_COMM_OPERATION = ['recv_forward', 'send_forward', 'recv_backward', 'send_backward', 'tp_allreduce', 'tp_load_batch_broadcast', 'tp_broadcast', 'tp_all_to_all', 'tp_allgather', 'tp_reduce_scatter', 'dp_allreduce', 'ep_allreduce', 'exp_dp_allreduce', 'ep_dp_allreduce', 'exp_all_to_all', 'exp_allgather', 'tp_reducescatter', 'dp_reducescatter', 'exp_reducescatter', 'cp_reducescatter']
+MG_COMM_OPERATION = ['recv_forward', 'send_forward', 'recv_backward', 'send_backward', 'tp_allreduce', 'tp_load_batch_broadcast', 'tp_broadcast', 'tp_all_to_all', 'tp_allgather', 'tp_reduce_scatter', 'dp_allreduce', 'ep_allreduce', 'exp_dp_allreduce', 'ep_dp_allreduce', 'exp_all_to_all', 'exp_allgather', 'tp_reducescatter', 'dp_reducescatter', 'exp_reducescatter', *CP_OPERATIONS]
 
 
 P2P_COMM_COLLECTIVE = ['recv_forward', 'send_forward', 'recv_backward', 'send_backward',
@@ -48,7 +49,7 @@ GLOBAL_DS_NOT_SUPPORTED_LIST = ['LoadMicroBatch','ReduceGrads', 'ReduceTiedGrads
 
 # 被支持的OP可以从SINGLE_GPU_PROFILE data中获取duration等信息；该部分只适用于TP=1时，通过profile的算子是否可以直接用来模拟真实场景的算子(像'loss_func'就不应该支持,因为涉及了通信操作)
 # TODO: tp_load_batch_broadcast还要吗;
-GLOBAL_NETWORK_ESTIMATOR_GET_LIST = ['dp_allreduce', 'ep_allreduce', 'exp_dp_allreduce', 'ep_dp_allreduce', 'tp_allreduce', 'tp_reducescatter', 'tp_reduce_scatter', 'dp_reducescatter', 'exp_reducescatter', 'cp_reducescatter', 'send_backward', 'recv_backward', 'send_forward', 'recv_forward', 'exp_all_to_all', 'exp_allgather', 'tp_all_to_all', 'tp_allgather']
+GLOBAL_NETWORK_ESTIMATOR_GET_LIST = ['dp_allreduce', 'ep_allreduce', 'exp_dp_allreduce', 'ep_dp_allreduce', 'tp_allreduce', 'tp_reducescatter', 'tp_reduce_scatter', 'dp_reducescatter', 'exp_reducescatter', *CP_OPERATIONS, 'send_backward', 'recv_backward', 'send_forward', 'recv_forward', 'exp_all_to_all', 'exp_allgather', 'tp_all_to_all', 'tp_allgather']
 # GLOBAL_MG_DIRECT_MAPPING_LIST = ['forward_step', 'backward_step', 'optimizer_step', *GLOBAL_NETWORK_ESTIMATOR_GET_LIST]
 GLOBAL_MG_DIRECT_MAPPING_LIST = ['forward_step', 'backward_step', 'optimizer_step', *GLOBAL_NETWORK_ESTIMATOR_GET_LIST]
 GLOBAL_MG_NOT_SUPPORTED_LIST = ['get_batch', 'tp_allreduce', 'tp_load_batch_broadcast', 'loss_func']
@@ -58,8 +59,8 @@ GLOBAL_MG_NOT_SUPPORTED_LIST = ['get_batch', 'tp_allreduce', 'tp_load_batch_broa
 GLOBAL_CMD_HAVE_SUBOP_LIST = ['get_batch', 'forward_step', 'backward_step', 'loss_func']
 CMD_SUBOP_PARALLELISM = {
     "get_batch": ("tp",),
-    "forward_step": ("tp", "exp"),
-    "backward_step": ("tp", "exp"),
+    "forward_step": ("tp", "exp", "cp"),
+    "backward_step": ("tp", "exp", "cp"),
     "optimizer_step": ("mp",),
     "loss_func": ("dp",),
     "tp_allreduce": ("tp",),
@@ -390,6 +391,7 @@ class IndividualTimeline:
         self.can_overlap = can_overlap
         self.is_comm_blocked = False # 等价于 是否有通信操作已经挂起等待；已注册但未完成的comm. ops会被阻塞,等待对方解除阻塞。对于comp. ops,不会出现这种情况
 
+        self.attention_pending = False
         self.comp_timeline = []
         self.comm_timeline = []
         self.final_merge_timeline = []
@@ -479,6 +481,7 @@ class TimelinesManager:
         self.cc_estimator = cc_estimator
         self.simulator_config = simulator_config
         self.cc_backend = cc_backend
+        self.attention = None
         self.completed_cmd_operations_by_uid = {}
         self.pending_ddp_buckets_by_wait = {}
         self.async_ddp_comm_available_by_rank = {}
@@ -1750,6 +1753,7 @@ class TimelinesManager:
         #     return
 
         if operation.op_kind == "comm":
+            reject_unpaired_endpoint(operation)
             # 查看当前comm的所属类别和并行维度
             # is_p2p_fused_comm_operation: bool = self._is_p2p_fused_comm_operation(operation)
             comm_kind, parallel_kind = self._get_comm_operation_kind_and_parallel_dimension(operation)
@@ -1817,6 +1821,10 @@ class TimelinesManager:
 
         # 当前op的格式化name
         current_format_operantion_name: str = self._get_format_operation_name(wrank_id=timeline.wrank_id, operation=operation, batch_id=operation.batch_id, description=operation.description)
+
+        if getattr(operation, 'attention_phase', None):
+            self._schedule_context_parent(timeline, operation, last_operation_time)
+            return
 
         if self.running_mode == MODE_SIMULATE and self._is_trace_driven_ddp_overlap_comm(operation):
             self._add_trace_driven_async_ddp_overlap_comm(timeline, operation)
@@ -2025,6 +2033,52 @@ class TimelinesManager:
             raise ValueError(f"Invalid operation kind: {operation.op_kind}")
 
 
+    def _schedule_context_parent(self, timeline, operation, start):
+        if self.attention is None:
+            raise ValueError(f'Rank {operation.wrank_id} {operation.name}: missing resolved context attention sample')
+        timeline.attention_pending = True
+        graph = self.attention.arrive(operation, start, self._predict_comm_duration_ms, self.mpu_info)
+        if graph is None:
+            return
+        for node in graph.nodes.values():
+            if node['kind'] == 'transfer':
+                transfer = graph.transfers[node['id']]
+                for endpoint in (transfer.send, transfer.recv):
+                    parent = graph.parents[endpoint.rank]
+                    launch = endpoint.launch
+                    view = Operation(endpoint.name, node['duration_ms'], wrank_id=endpoint.rank,
+                                     batch_id=parent.batch_id, stage_id=parent.stage_id, mg_state=parent.mg_state,
+                                     op_kind='comm', group_kind='cp', cmd_uid=parent.cmd_uid,
+                                     tensor_shape=launch['input__shape'], tensor_dtype=launch['input__dtype'],
+                                     trace_metadata=launch)
+                    view.transfer_id = transfer.identity
+                    view.trace_src_func = view.comm_func = launch['comm_func']
+                    view.comp_set_join_finish_waiting_acc_time(node['ready_ms'], 0)
+                    self.stages_timeline_process_dict[endpoint.rank]._add_comm_op_to_timeline([view])
+            elif node['kind'] in ('non_attention', 'partial_attention', 'correction'):
+                rank = node['rank']
+                parent = graph.parents[rank]
+                child = Operation(node['kind'], node['duration_ms'], op_kind='comp', wrank_id=rank,
+                                  batch_id=parent.batch_id, stage_id=parent.stage_id, mg_state=parent.mg_state,
+                                  cmd_uid=parent.cmd_uid)
+                child.attention_node_id = node['id']
+                child.comp_set_join_finish_waiting_acc_time(node['ready_ms'], 0)
+                target = self.stages_timeline_process_dict[rank]
+                target.comp_timeline.append(child)
+                target.final_merge_timeline.append(child)
+        for rank, parent in graph.parents.items():
+            target = self.stages_timeline_process_dict[rank]
+            # Keep one coarse completion marker for PP dependencies and command counts. All
+            # compute is already in the children; the inclusive native envelope is only a reference.
+            parent.duration = 0.
+            parent.comp_set_join_finish_waiting_acc_time(graph.nodes[graph.joins[rank]]['finish_ms'], 0)
+            target.comp_timeline.append(parent)
+            target.final_merge_timeline.append(parent)
+            key = self._get_format_operation_name(rank, parent, parent.batch_id, parent.description)
+            self.global_finished_operations[key] = parent
+            self._record_completed_cmd_operation(parent)
+            target.attention_pending = False
+
     def _get_last_operation_and_finshed_time(self, timeline_last_operation, dependency_operation):
         # Determine the operation with the latest finish time, accounting for possible None values
         if timeline_last_operation and dependency_operation:
@@ -2057,7 +2111,6 @@ class TimelinesManager:
             'dp_reducescatter',
             'tp_reducescatter',
             'exp_reducescatter',
-            'cp_reducescatter',
         ]
         if operation.name not in filter_ops:
             return False
@@ -2080,6 +2133,7 @@ class TimelinesManager:
         recorded_group = _comm_group_from_trace(operation.trace_metadata, operation.wrank_id)
         if recorded_group is not None:
             return recorded_group
+        reject_unpaired_endpoint(operation)
         try:
             # 获取操作的通信类型和并行维度
             comm_kind, parallel_kind = self._get_comm_operation_kind_and_parallel_dimension(operation)
@@ -2133,8 +2187,6 @@ class TimelinesManager:
                 return _resolve_rank_group(getattr(timeline.stage_rank, "tp_groups", None))
             elif parallel_kind == "pp":
                 return _resolve_rank_group(getattr(timeline.stage_rank, "pp_groups", None))
-            elif parallel_kind == "cp":
-                return _resolve_rank_group(getattr(timeline.stage_rank, "cp_groups", None))
             elif parallel_kind == "ep":
                 return _resolve_rank_group(getattr(timeline.stage_rank, "ep_groups", None))
             elif parallel_kind == "exp":
@@ -2366,6 +2418,8 @@ class TimelinesManager:
         comm_group: list,
         comm_kind: str,
     ) -> dict:
+        for operation in comm_op_list:
+            reject_unpaired_endpoint(operation)
         metadata = {"mg_state": getattr(first_operation, "mg_state", None)}
         if comm_kind == "broadcast":
             metadata["source_rank"] = first_operation.trace_metadata["source_rank"]
@@ -2464,13 +2518,6 @@ class TimelinesManager:
             domain_dims = ("DP",)
         elif parallel_kind in ("ep", "exp"):
             domain_dims = ("EP",)
-        elif parallel_kind == "cp":
-            domain_dims = ("CP",)
-
-        data_size = 0
-        for operation in comm_op_list:
-            operation_data_size = self._get_comm_data_size(operation, len(comm_group))
-            data_size = max(data_size, operation_data_size)
 
         metadata = self._build_comm_request_metadata(
             first_operation=first_operation,
@@ -2478,6 +2525,11 @@ class TimelinesManager:
             comm_group=comm_group,
             comm_kind=comm_kind,
         )
+
+        data_size = 0
+        for operation in comm_op_list:
+            operation_data_size = self._get_comm_data_size(operation, len(comm_group))
+            data_size = max(data_size, operation_data_size)
 
         request = CommunicationPredictionRequest.from_raw(
             comm_group=comm_group,
@@ -2495,12 +2547,15 @@ class TimelinesManager:
 
         for operation in comm_op_list:
             operation.duration = duration_ms
+            operation.prediction_bytes = request.data_size_bytes
+            operation.prediction_group = request.comm_group
 
 
     def _get_comm_matching_operation_name_and_wrank_id(self, operation: Operation, comm_kind: str, parallel_kind: str, timeline: IndividualTimeline):
         """
             返回matching的op_name, wrank_id or wrank_id list
         """
+        reject_unpaired_endpoint(operation)
         matching_operation_name = self.comm_matching_relationship.get(operation.name, [operation.name])[0]
         if (comm_kind in COLLECTIVE_COMM_KINDS
                 and _comm_group_from_trace(operation.trace_metadata, operation.wrank_id) is not None):
@@ -2549,12 +2604,6 @@ class TimelinesManager:
                 if self.optimization_enabled and not self.is_moe_model:
                     dp_group_ranks = []
                 return matching_operation_name, dp_group_ranks, None
-        elif parallel_kind == "cp":
-            if comm_kind in {"allreduce", "allgather", "all_to_all", "reducescatter"}:
-                cp_group_ranks = [rank_id for rank_id in timeline.stage_rank.cp_groups if rank_id != timeline.wrank_id]
-                if self.optimization_enabled:
-                    cp_group_ranks = [rank_id for rank_id in cp_group_ranks if rank_id in self.selected_ranks]
-                return matching_operation_name, cp_group_ranks, None
         elif parallel_kind == "ep":
             if comm_kind in {"allreduce", "allgather", "all_to_all", "reducescatter"}:
                 # 获取 ep group wrank_id list
@@ -2651,7 +2700,7 @@ class TimelinesManager:
             "exp_allgather": ("allgather", "exp"),
             "exp_reducescatter": ("reducescatter", "exp"),
             # CP
-            "cp_reducescatter": ("reducescatter", "cp"),
+            **{name: ("p2p", "cp") for name in CP_OPERATIONS},
             # DeepSpeed DP allreduce
             "reducegrads": ("allreduce", "dp"),
             "reducetiedgrads": ("allreduce", "dp"),
@@ -2671,7 +2720,7 @@ class TimelinesManager:
                 f"but got `{operation.group_kind}`."
             )
 
-        if comm_kind == "p2p":
+        if comm_kind == "p2p" and normalized_group_kind == "pp":
             if operation.mg_state == "steady":
                 return "p2p_fused", normalized_group_kind
             return "p2p", normalized_group_kind
@@ -2682,7 +2731,7 @@ class TimelinesManager:
         """ 根据overlap情况来判定当前timeline是否被阻塞
             返回True表示阻塞,返回False表示不阻塞
         """
-        if operation.pre_op is not None and operation.pre_op.finish_time is None:
+        if timeline.attention_pending or (operation.pre_op is not None and operation.pre_op.finish_time is None):
             return True
         if self._is_trace_driven_ddp_overlap_comm(operation):
             return False
@@ -3745,7 +3794,7 @@ def _cmd_has_parallel_suboperations(cmd_name, mpu, sub_operations=None):
     """Whether the command records communication for the configured topology."""
     if cmd_name == "dp_allreduce":
         return bool(sub_operations)
-    return any(getattr(mpu, group + "_size") > 1 for group in CMD_SUBOP_PARALLELISM[cmd_name])
+    return any(getattr(mpu, group + "_size", 1) > 1 for group in CMD_SUBOP_PARALLELISM[cmd_name])
 
 
 def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
@@ -3797,6 +3846,7 @@ def process_mg_profile_files(my_filepath, mpu, rank_instances_dict):
                                 wrank_id=wrank_id,
                                 is_muti_gpus_trace=False,
                                 rank_instance=rank_instances_dict[wrank_id],
+                                parent_name=cmd_name,
                                 timed_at_launch=(cmd_name == 'dp_allreduce' and
                                                  kwargs.get('op_semantics') in DDP_OVERLAP_WAIT_SEMANTICS),
                             )
@@ -4144,8 +4194,8 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                     start_time = timestamp - float(duration)
                                     sub_operations_str = kwargs.get('sub_operations', '[]')
                                     sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
-                                                                        pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,\
-                                                                        )
+                                                                        pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,
+                                                                        rank_instance=rank, parent_name=cmd_name)
                             # if mpu.tp_size > 1:
                             #     # 只有TP情况下muti-gpus trace文件中包含sub_operations记录,否则读取的是scheduling plan
                             #     start_time = timestamp - float(duration)
@@ -4167,8 +4217,8 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                         sub_operations_str = kwargs.get('sub_operations', '[]')
                                         # print(f"sub_operations_str:{sub_operations_str}")
                                         sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
-                                                                            pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,\
-                                                                            )
+                                                                            pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,
+                                                                            rank_instance=rank, parent_name=cmd_name)
 
                                 # if mpu.tp_size > 1:
                                 #     start_time = timestamp - float(duration)
@@ -5116,7 +5166,7 @@ def _comm_group_from_trace(metadata, rank):
 
 
 def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, pt_duration, wrank_id, \
-                           is_muti_gpus_trace, rank_instance:RankZoo=None, *, timed_at_launch=False)->list:
+                           is_muti_gpus_trace, rank_instance:RankZoo=None, *, timed_at_launch=False, parent_name=None)->list:
     '''
         非traces情况下,pt_duration记录的只是comp部分时间,sub_comm_op记录的是start的时间戳,由于来实例化不同的sub_comp_op
         在这种情况下,对comm_sub_op的duration额外进行, 不要修改current_XXX部分的迭代计算过程中的sub_op_duration
@@ -5129,6 +5179,10 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
     # print(f"wrank_id: {wrank_id}")
 
     # Initialize the list to store sub-operation dictionaries
+    # Async attention launches belong to their exact trace parent. Neither reader may
+    # turn their host timestamps into compute segments or price a single endpoint.
+    if parent_name in CP_PASSES and len(getattr(rank_instance, 'cp_groups', None) or []) > 1:
+        return None
     if not sub_operations_str_list:
         return None
     sub_comm_list = analysis_sub_ops_list_str(sub_operations_str_list)
@@ -5146,6 +5200,15 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         sub_op_group = each_comm_subop.get('group', None)
         sub_op_input_shape = each_comm_subop.get('input__shape', None)
         sub_op_dtype = each_comm_subop.get('input__dtype', None)
+        bucket = (parent_name == 'dp_allreduce' and len(getattr(rank_instance, 'cp_groups', None) or []) > 1
+                  and any(k.startswith('bucket_') for k in each_comm_subop))
+        if bucket:
+            identity = each_comm_subop.get('bucket_id')
+            expected = rank_instance.dp_cp_groups
+            members = _parse_megatron_trace_value(each_comm_subop.get('group_ranks', 'None'))
+            if (identity is None or sub_op_group != 'dp' or sub_op_comm_func != 'allreduce'
+                    or members != expected or not members or any(type(r) is not int for r in members)):
+                raise ValueError(f'CP rank {wrank_id} dense bucket {identity}: expected dp members {expected}, got {members}')
         recorded_group = _comm_group_from_trace(each_comm_subop, wrank_id)
         # print(f"sub_op_dtype:{sub_op_dtype}")
         comm_duration_for_instance = 0
@@ -5226,6 +5289,10 @@ def extract_sub_operations(sub_operations_str_list, pt_start_time, pt_end_time, 
         )
         if recorded_group is not None:
             comm_op.trace_metadata['group_ranks'] = recorded_group
+        if bucket:
+            for key in ('bucket_id', 'bucket_offset', 'bucket_numel_unpadded'):
+                comm_op.trace_metadata[key] = int(each_comm_subop[key])
+            comm_op.name_with_id = f'{comm_name}_bucket{identity}_offset{each_comm_subop["bucket_offset"]}'
         if 'reduce_op' in each_comm_subop:
             comm_op.trace_metadata['reduce_op'] = each_comm_subop['reduce_op']
         if sub_op_comm_func == 'broadcast':
@@ -5841,7 +5908,13 @@ class SimulatorEngine():
                     and bool(ddp_overlap_operations)
                 )
 
-                if is_trace_driven_slowdown_backward:
+                if getattr(self.mpu, "cp_size", 1) > 1 and operation.name in CP_PASSES and self.running_mode == MODE_SIMULATE:
+                    if (matched_trace_operation is None or matched_trace_operation.batch_id != operation.batch_id
+                            or matched_trace_operation.wrank_id != rank_id):
+                        raise ValueError(f'Rank {rank_id} {operation.name} batch {operation.batch_id}: missing exact CP parent')
+                    operation.attention_phase = CP_PASSES[operation.name]
+                    part_override_operations_list, part_not_simulating_cmd_dict = [operation], {}
+                elif is_trace_driven_slowdown_backward:
                     trace_duration = getattr(matched_trace_operation, 'duration', None)
                     if trace_duration is None:
                         raise ValueError(
@@ -6495,7 +6568,7 @@ class SimulatorEngine():
 
             if getattr(self.mpu, "cp_size", 1) > 1:
                 return_dict = {**return_dict, **{
-                    'cp_reducescatter': ['cp_reducescatter', 'cp_group'],
+                    name: [opposite, "recorded"] for name, opposite in CP_OPERATIONS.items()
                 }}
 
             if self.mpu.pep_size > 1:

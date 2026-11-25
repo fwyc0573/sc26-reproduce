@@ -28,7 +28,13 @@ def trace_fields(child):
     return fields
 
 
-def match_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
+def is_exchange(row):
+    return (row.get('group') == 'cp' or row.get('comm_func') in DIRECTIONS or row.get('trace_src_func') in DIRECTIONS
+            or row.get('primitive') in (*DIRECTIONS, 'batch_isend_irecv')
+            or any(k in row for k in ('destination_rank', 'invocation', 'round')))
+
+
+def paired_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
     """Check observed order, ring geometry, byte counts and a bijection of remote endpoints.
 
     children is indexed by the *report's* global rank; never infer the reporting rank
@@ -76,7 +82,7 @@ def match_exchanges(children, members, phase, cp_comm_type, invocations, kv_byte
             if not (row.get('duration') == '0.0' and all(type(t) in (int, float) and math.isfinite(t)
                     for t in (start, end, stamp)) and 0 <= start <= end and stamp == round(start, 2)):
                 raise ValueError(endpoint + ": invalid host launch interval")
-            channels[src, dst][op].append((index, turn, shape, size))
+            channels[src, dst][op].append(row)
         for index in range(invocations):
             for op in DIRECTIONS:
                 turn = counts[index, op]
@@ -84,15 +90,21 @@ def match_exchanges(children, members, phase, cp_comm_type, invocations, kv_byte
                     peer = members[(pos + (stride if op == 'isend' else -stride)) % degree]
                     src, dst = (rank, peer) if op == 'isend' else (peer, rank)
                     raise ValueError(f"CP rank {rank} {phase} invocation {index} round {turn}: missing {op} {src}->{dst}")
-    transfers = sent = 0
     for (src, dst), posts in channels.items():
         for ordinal, (send, recv) in enumerate(zip(posts['isend'], posts['irecv'], strict=True)):
             index, turn = divmod(ordinal, len(rounds))
-            if send != recv or send[:2] != (index, turn):
+            if (any(send[k] != recv[k] for k in ('invocation', 'round', 'input__shape', 'payload_bytes'))
+                    or (send['invocation'], send['round']) != (index, turn)):
                 raise ValueError(f"CP rank {dst} {phase} invocation {index} round {turn}: unmatched irecv {src}->{dst}; "
                                  f"channel post {ordinal}: rank {src} sent {send}, rank {dst} received {recv}")
-            transfers += 1
-            sent += send[-1]
+            yield send, recv
+
+
+def match_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
+    transfers = sent = 0
+    for send, _ in paired_exchanges(children, members, phase, cp_comm_type, invocations, kv_bytes, dtype):
+        transfers += 1
+        sent += send['payload_bytes']
     return {"matched_transfers": transfers, "sent_bytes": sent}
 
 
@@ -190,9 +202,7 @@ def inspect_capture(case, cloud):
                     row = trace_fields(text)
                 except (ValueError, TypeError) as error:
                     raise ValueError(f'{where} child {ordinal}: {text}: {error}') from error
-                if (row.get('group') == 'cp' or row.get('comm_func') in DIRECTIONS or row.get('trace_src_func') in DIRECTIONS
-                        or row.get('primitive') in (*DIRECTIONS, 'batch_isend_irecv')
-                        or any(k in row for k in ('destination_rank', 'invocation', 'round'))):
+                if is_exchange(row):
                     if phase not in parsed:
                         raise ValueError(f'{where}: unexpected CP endpoint {row}')
                     parsed[phase][batch].append(row)

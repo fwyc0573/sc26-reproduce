@@ -371,7 +371,53 @@ def prepare_sample(lines_by_rank, directory, case="dense"):
     return traces, schedule
 
 
-def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense"):
+def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordinal, costs):
+    """Bind the structural sample's resolved settings to the original and rebased rank files."""
+    from context_exchanges import rank_commands
+    from probe_target_model_constructors import expected_control
+    from target_timing_cases import training_arguments
+
+    if reports is None or set(reports) != set(range(case.world)) or costs is None:
+        raise ValueError("CP replay requires every rank sidecar and explicit attention compute costs")
+    expected = expected_control(case)
+    arguments = training_arguments(case, None)
+    ranks = []
+    for rank, path in sorted(reports.items()):
+        sidecar = path.read_bytes()
+        report = json.loads(sidecar)
+        raw = "\n".join(lines_by_rank[rank]) + "\n"
+        digest = hashlib.sha256(raw.encode()).hexdigest()
+        if (report["rank"] != rank or report["case"] != case.name or not report["execution_completed"]
+                or report["arguments"] != arguments or report["resolved_configuration"] != expected
+                or report["timing_mode"] != "on" or report["trace_sha256"] != digest):
+            raise ValueError(f"Rank {rank}: structural sidecar differs from the selected trace or topology")
+        samples = report["samples"]
+        if (len(samples) != expected["train_iters"] or ordinal != len(samples) - 1
+                or [s["ordinal"] for s in samples if s["measured"]] != [ordinal]):
+            raise ValueError(f"Rank {rank}: expected one measured final structural sample, got ordinal {ordinal}")
+        sample = samples[-1]
+        if not sample["measured"] or sample["ordinal"] != ordinal or "capture_error" in sample:
+            raise ValueError(f"Rank {rank}: invalid structural sample {ordinal}")
+        for name, fields in rank_commands(case, rank, raw, sample["commands"]):
+            if name in ("forward_step", "backward_step") and not (
+                    type(fields["batch_id"]) is int and fields["batch_id"] in range(case.microbatches) and fields.get("cmd_uid")):
+                raise ValueError(f"Rank {rank}: invalid structural parent {name} batch {fields['batch_id']}")
+        ranks.append({"rank": rank, "context_attention": report["context_attention"],
+                      "sidecar_sha256": hashlib.sha256(sidecar).hexdigest(), "trace_sha256": digest,
+                      "prepared_sha256": sha256(traces / f"rank{rank}.txt")})
+    spec = ranks[0]["context_attention"]
+    if any(row["context_attention"] != spec for row in ranks):
+        raise ValueError("Ranks disagree about the resolved context attention configuration")
+    return {"case": case.name, "repetition": repetition, "ordinal": ordinal, "ranks": ranks,
+            "context_attention": spec, "compute_costs": costs,
+            "invocations": int(arguments[arguments.index("--num-layers") + 1]) // case.pp,
+            "kv_bytes": 2 * expected["micro_batch_size"] * (expected["seq_length"] // case.cp)
+                        * spec["num_query_groups"] * spec["kv_channels"] * 2,
+            "dtype": expected["params_dtype"]}
+
+
+def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense",
+                    *, context_reports=None, attention_costs=None):
     case = get_case(case)
     directory = output / mode / f"repetition{repetition}_sample{ordinal}"
     traces, schedule = prepare_sample(lines_by_rank, directory, case)
@@ -380,6 +426,11 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
                "--trace-directory", str(traces), "--schedule-directory", str(schedule), "--report", str(destination),
                "--case", case.name, "--world-size", str(case.world), "--local-size", str(case.world), "--pp-size", str(case.pp),
                "--tp-size", str(case.tp), "--exp-size", str(case.ep), "--microbatches", str(case.microbatches)]
+    if case.cp > 1:
+        binding = directory / "context_attention.json"
+        write_json(binding, bind_context_sample(case, lines_by_rank, context_reports, traces,
+                                                repetition, ordinal, attention_costs))
+        command.extend(["--context-sample", str(binding)])
     if case.family != "dense":
         command.append("--require-measured-collectives")
     env = dict(os.environ, SIMULATOR_HARDWARE_TYPE="H800_SXM", CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1")

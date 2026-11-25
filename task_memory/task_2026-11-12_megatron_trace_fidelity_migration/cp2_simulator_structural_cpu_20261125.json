@@ -1,0 +1,579 @@
+{
+  "case": "dense_te_cp2",
+  "claim": "CPU structural replay only; synthetic compute and exchange fixtures. No native CP timing, full formal window or accuracy verdict.",
+  "head": "a0969888a00af45268cbf63c7ef09c2c01a4854f",
+  "environment": {
+    "python": "3.12.13",
+    "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "torch": "2.11.0+cu130",
+    "transformer_engine": "2.20.2",
+    "hardware": "H800_SXM",
+    "visible_cuda_devices": ""
+  },
+  "source_sha256": {
+    "megatron-sim-engine/src/core/context_attention.py": "8d0893d8e0e89b78e6c8dd79005a035d6b667ebb2a7df61e445aac084faa2a9b",
+    "megatron-sim-engine/src/core/simu_engine.py": "60925f126c79b246a2ac534d5b05096edc97f41277694c1d20242aaa0c17b615",
+    "megatron-sim-engine/tests/performance/compare_cc_backends.py": "72074576260e29a5ee4214f38595841a736257f57e0010de54ea893307b1ef07",
+    "megatron-sim-engine/tests/unit/test_global_placement_fail_fast.py": "d3b3746924e4e83a8baf9b601592521f65958bd724f33256e2828d35ce73d9bf",
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "b56878d1905b36c373d7062cace86d67894ac3777b4006c3f5f7efc2e021c259",
+    "tests/integration/megatron_fidelity/context_exchanges.py": "293a910b0d31282c1b30f622bc63623128935186f9a96a4e5c54bdedbc87f333",
+    "tests/integration/megatron_fidelity/simulate_trace_step.py": "9ade79365b4ff579ade9986f190021e9d0b947f17747a55d29173ed679e06e69",
+    "tests/performance/reconstruct_ws256_groundtruth_profile.py": "d204f14d7bddbb02d2920ab1d42b18af080ce02174a756e8d386953790883fe7",
+    "tests/unit_tests/profiler/test_context_attention_simulation.py": "077bbd0c57f0a8fc5e4e20fcf290e4ab1298231a8351dc191226b278b87fa68f"
+  },
+  "baseline_pair": {
+    "with_cp": {
+      "source_endpoints": 1536,
+      "exported_cp": 0,
+      "predicted_ms": 51.07,
+      "execution_completed": true
+    },
+    "without_cp": {
+      "source_endpoints": 0,
+      "exported_cp": 0,
+      "predicted_ms": 51.07,
+      "execution_completed": true
+    }
+  },
+  "transfer_id": "rep0/sample14/forward/mb0/cp0,1/inv0/round0/0->1",
+  "paired_runs": [
+    {
+      "arm": "base",
+      "distributed_step_ms": 91.03,
+      "report": "/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4/prof-after/test_one_edge_moves_only_depen0/base/event_on/repetition0_sample14/simulation.json",
+      "report_sha256": "0b8ccb0775951b019c8d1930a30375b084341d7cd8ee2e6d3a19fea187d6d9fa",
+      "target_ms": 0.17,
+      "target_ready_finish_ms": [
+        0.23,
+        0.4
+      ],
+      "first_remote_use_ms": [
+        0.4,
+        0.4
+      ],
+      "first_remote_partial_ms": [
+        0.4,
+        0.5
+      ],
+      "independent_local_partial_ms": [
+        0.23,
+        0.33
+      ],
+      "parent_count": 32,
+      "unique_charges": 768,
+      "endpoint_views": 1536,
+      "sent_bytes": 1610612736,
+      "charges_per_phase": {
+        "forward": 256,
+        "backward": 512
+      },
+      "compute_costs": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        }
+      },
+      "bucket_predictions": [
+        {
+          "rank": 0,
+          "group": [
+            0,
+            1
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        },
+        {
+          "rank": 1,
+          "group": [
+            0,
+            1
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        },
+        {
+          "rank": 2,
+          "group": [
+            2,
+            3
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        },
+        {
+          "rank": 3,
+          "group": [
+            2,
+            3
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        }
+      ],
+      "pp_bytes": [
+        1048576
+      ],
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pending_joins": [],
+      "unmatched": 0,
+      "no_pending_work": true
+    },
+    {
+      "arm": "delay",
+      "distributed_step_ms": 92.03,
+      "report": "/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4/prof-after/test_one_edge_moves_only_depen0/delay/event_on/repetition0_sample14/simulation.json",
+      "report_sha256": "c25cc88fc280e0f16657998ae53ade181a41e86efa4eb04b0f74d7ef743d9d83",
+      "target_ms": 1.17,
+      "target_ready_finish_ms": [
+        0.23,
+        1.4
+      ],
+      "first_remote_use_ms": [
+        1.4,
+        1.4
+      ],
+      "first_remote_partial_ms": [
+        1.4,
+        1.5
+      ],
+      "independent_local_partial_ms": [
+        0.23,
+        0.33
+      ],
+      "parent_count": 32,
+      "unique_charges": 768,
+      "endpoint_views": 1536,
+      "sent_bytes": 1610612736,
+      "charges_per_phase": {
+        "forward": 256,
+        "backward": 512
+      },
+      "compute_costs": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        }
+      },
+      "bucket_predictions": [
+        {
+          "rank": 0,
+          "group": [
+            0,
+            1
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        },
+        {
+          "rank": 1,
+          "group": [
+            0,
+            1
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        },
+        {
+          "rank": 2,
+          "group": [
+            2,
+            3
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        },
+        {
+          "rank": 3,
+          "group": [
+            2,
+            3
+          ],
+          "padded_bytes": 40000000,
+          "duration_ms": 0.29
+        }
+      ],
+      "pp_bytes": [
+        1048576
+      ],
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pending_joins": [],
+      "unmatched": 0,
+      "no_pending_work": true
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "wrong peer",
+      "error": "ValueError: CP rank 0 forward invocation 0 round 0 isend 0->2: unmatched endpoint",
+      "report_exported": false
+    },
+    {
+      "case": "crossed invocation",
+      "error": "ValueError: CP rank 1 forward invocation 0 round 0: unmatched irecv 0->1",
+      "report_exported": false
+    },
+    {
+      "case": "crossed round",
+      "error": "ValueError: CP rank 1 backward invocation 0 round 1 irecv 0->1: unmatched endpoint",
+      "report_exported": false
+    },
+    {
+      "case": "missing terminal pair",
+      "error": "ValueError: CP rank 0 backward invocation 0 round 1: missing isend 0->1",
+      "report_exported": false
+    },
+    {
+      "case": "different endpoint shape",
+      "error": "ValueError: CP rank 1 forward invocation 0 round 0: unmatched irecv 0->1",
+      "report_exported": false
+    },
+    {
+      "case": "missing bucket group",
+      "error": "ValueError: CP rank 0 dense bucket 0: expected dp members [0, 1], got None",
+      "report_exported": false
+    },
+    {
+      "case": "singleton bucket group",
+      "error": "ValueError: CP rank 0 dense bucket 0: expected dp members [0, 1], got [0]",
+      "report_exported": false
+    },
+    {
+      "case": "wrong stage bucket group",
+      "error": "ValueError: CP rank 0 dense bucket 0: expected dp members [0, 1], got [0, 2]",
+      "report_exported": false
+    }
+  ],
+  "cp4": "Forward rank 2 -> 3; backward rank 2 -> 1. The real analytical backend received those pairs. Both phases rejected guessed peer 0.",
+  "legacy_real": {
+    "source": "/data/ycfeng/tmp/sc26-dense-compare-inputs-20261119/target_dense_timing_fit_20261119zzdj_rank{r}/rank{r}/{business.json,rank{r}.txt}",
+    "note": "Manifest-verified dense diagnostic event_on_nvtx repetition 0 via simulate_sample. No complete timed all-rank local inputs identified for expert_replicas, tensor_parallel, dense_overlap, expert_replicas_overlap, dense_te_cp1. No formal Q6 regeneration.",
+    "samples": {
+      "event_on_nvtx/repetition0_sample10/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 588.0,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "4d79d8ce6b25082721ba2254650ef026c3ba546e61d572771277bddf3b27d4d3",
+        "prepared_rank_sha256": [
+          "8276db8da65bbbc172012517dbd68482ecc0a17ab40f87baed9c5794235e38ed",
+          "ac696343801befeaa39d3464bba822bbaa58c5fadbdeaa530761d71c919c65bc",
+          "5462b34b07243c457de71891ed5ec0289d2956b28639090f86d195d9d2e978f2",
+          "57ef8f855b1c455369d4ecd9ed39948b30b491957d8573c1d819d6c38342889d"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample11/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 1213.95,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "d71f88da1d110f82eafd68b847c064235e919456007364e26cd5c8dec1240d4a",
+        "prepared_rank_sha256": [
+          "e6c8f51430cf7470cae5bef3cdc2fd91df24dbd7b864802895d10757e08adab9",
+          "b620de7bc15db78b1b9aabed560ada79d5b2b17a63f35227defc8d86e5db4261",
+          "23573e6edb23237882f4fb70785cf5b473553e8ba98a775c2da4bf4c88dc7ef8",
+          "e454d0ba583c678f4354b8cb884e0e8f3148ac2ed7f62eec89cffd0c091b74e5"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample12/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 569.91,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "cca77c838a5b78ed121c2d80c2255021d9521736e26efe43ff50e7c975cff849",
+        "prepared_rank_sha256": [
+          "cca575d4afb7a4409b806e4c2697505192b1923692d7602fa04cc24ac8878922",
+          "6f5768a4b5a43e3e4cd2494bd6f3e1fdc6ad15f26a94ccd33a0462f8b045d846",
+          "2ca56e2a4fb82e4ac26798a27bd2aad2a747b36e667b70f9ea2a6c986142e0ce",
+          "f8cd59d2feba02dcc2647820b3f45e9f8ef0aad3108d8727ccd8eeb3946f21e3"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample13/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 594.38,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "47ae58a595446cdff932fe3376a8bdf79138d13323a1bc958fbfa8b8806ef625",
+        "prepared_rank_sha256": [
+          "46be8c9afcbc88a943d2e09b91796def14b9b4e4f7d40720f1d4a42da6242496",
+          "a5f6fdef8084e6d3097702f3879573327816dea704b86de634329cd4bb977b66",
+          "8ad3f5dc325afbbbe9c32df5c71fe0d1b1072ddef28e72da90036ee1696da1b6",
+          "b04189f6d947a8fcaa228782452df48ed7c61203941a0641437473b95254cc85"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample14/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 582.78,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "b115c0d13b869ee6e7833b07f89dd9f500c99a29faa07ebc5abe03339319ce63",
+        "prepared_rank_sha256": [
+          "7484fed8edcfcf2c09d571c44a09fd9eae82f4cfbcf9ad74cc0f3d5cff08f7b5",
+          "d45b60856e42403088acb0686dbe4a181c96cc4d6c3859a9670f130abc81d3ce",
+          "383baa639f7fd6af8085175e40f50fe8947326c1d767eab0f7e099ce06964f5f",
+          "a5829f2383d4154a6bc1969910a111520791360cb803d88e9372de3450d96589"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample5/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 581.52,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "d1d636c9c2a50a97b79a8762d321f6eeffb2b1c983d9fe31ee65ee40288ea438",
+        "prepared_rank_sha256": [
+          "66f16ece3461ce0add2a10ff1cdce5540a111f5cbcd551c7c2a64d0fabdb07af",
+          "6584cfd206756b0491a478594b6bd996d800ecfa65afdefe67c0e13b79cf5a03",
+          "05ad60524f785a3cf327f55ed28b0eb8d2e2f680ed1ee0db3e78b82085b6ef3e",
+          "0b72575634aeee64487a0d52fbc6ce52bcdba9b2e231fa9c2d653ea2343ccbe6"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample6/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 581.63,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "af1075910185bc08eb386d4b93e2dc17c10a3c8dc09c103facbbc5b1bfe789bd",
+        "prepared_rank_sha256": [
+          "a79e8e1fe7533a42f9b2adb472b78dac6af8d672446a043e27bd2d141a9978e6",
+          "0a4afb76447b3c53d75d6e338cc63b8a055add8cfa2ca02143cacd5fbbfb75ec",
+          "c4220d9cee9a3584af0e985cab01031c31e2faa6d454437b40f253946ff877ab",
+          "f0bfd1907f8c0df8bd7455762c81aafcb0b40212c615cbf33aebde347f38c7c5"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample7/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 655.5,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "9b874d8d475388105223e91736a01dcb3cbd8c4739756263b35559d201a9e327",
+        "prepared_rank_sha256": [
+          "c92f21d772b200153c9a3afdac2654c1a16ac6e1de0b7263012f62694cc8923c",
+          "7be8f8f848bd2df2e2cedf4db29f9222be69431cecaaaff4992ed2ea6e870434",
+          "d68bf8a7aee336583ea2799644ecb68940b31f573c8ca62081221d875c4c585a",
+          "b723eb415e00792ea8b68b34abb8ac557058cc57f81bdd9fd00311daef651db1"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample8/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 586.08,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "42beab6baa5cdfefa4676c599320c715aaf59b33cfbbdf70420d44f7c03e210a",
+        "prepared_rank_sha256": [
+          "e85c9ac73682f69cfa0b6b4fced8f9c76615ce67f0e9ce8435f4b76ec58cf04a",
+          "be1a5a81a167a1a0ba2ab920fdbda7fe9dd02e769bdd1e8e9b98c1e58ab616f9",
+          "d038521bf6aabe2a882276a75e614e691d91b5fff1657539e8e65d20dc46a8fa",
+          "e9f58510ebcae87a08f38fe1bd6b8e4d42f9caccab428265696234fd7aad1eb9"
+        ]
+      },
+      "event_on_nvtx/repetition0_sample9/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 589.3,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "532f2d4a786a4db1e9c08c28adf48e6c00f4fbb54a0be669b7a7b17b6cca708a",
+        "prepared_rank_sha256": [
+          "a08ac5e5249da2e66e3e827fc782703d4d8616294a87be9cf0ac7b118c9a33a7",
+          "1d47bff5319d5c65079f407ea3514b73075b20e6b994523a13e7d2db1f1de1dd",
+          "1f689b41ec0394a5ebf285333d6177ce7ac86ffc2158b5f55d65d1b506c4de83",
+          "98d1b39a9728fd9cc47de8efab891bd81d20e7b25bbe505627048980dcef1cda"
+        ]
+      }
+    },
+    "predictor_calls": {
+      "count": 180,
+      "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+    }
+  },
+  "legacy_synthetic": {
+    "note": "Separate topology-specific fixtures from six_cases.py; synthetic TP/EP, PP, DP and overlap records. Compared independent HEAD archive vs working source on the same rows. Not a substitute for captured input.",
+    "cases": {
+      "dense/event_on/repetition0_sample0/simulation.json": {
+        "case": "dense",
+        "predicted_ms": 35.27,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "f3a6d96470fd5c5d20c78f196a4cb6898e96ca4cc11f8b3c13b2ac9af65d3505",
+        "prepared_rank_sha256": [
+          "b3bfbf2f7168212abdf34a39268a47a3042bdbd074f2a35610e86d58cb0dc664",
+          "e5f03f89757b098556b24046e5ed4e745b59acabaf0601ac98be47b2b40f1a74",
+          "00a30438fe5da7474e343e76439c3c6a06ff2974e361a9641f3de9c577e318a0",
+          "b5174e8bb618dab2e4877ee069bb540d9639eb7cb50174428fc9c553c7cff289"
+        ],
+        "predictor_calls": {
+          "count": 18,
+          "sha256": "da2c665235a5d5dd8211019a579a3dca942beee59687f13f6531393a9502e3f5"
+        }
+      },
+      "dense_overlap/event_on/repetition0_sample0/simulation.json": {
+        "case": "dense_overlap",
+        "predicted_ms": 34.87,
+        "complete_ranks": 4,
+        "rank_timelines_sha256": "2ab16d61a5b5e20ce492e8f274d4e73c28e30b12c1c6c60f13d3e5b85826cb50",
+        "prepared_rank_sha256": [
+          "8d47d8a8b4920cbbf878df8eee923c5c54259ca3a0b5408edca6b221b55dec94",
+          "77c7a2737f61a27208adc97d691808ceeb547d83e604884c7c3d2c53deb6c4a3",
+          "d010c511345406aa3958df8718adf0e00560d838a49d8c94e985dbc52246a0e9",
+          "863908d1cd72d4d02f7b5f77d8047baadd22b94072cd767f8e56e22a599ba112"
+        ],
+        "predictor_calls": {
+          "count": 20,
+          "sha256": "bef10714c25e65a9e0c9b62464ed88a4b0154705a499eb5e4e597a0d3909addf"
+        }
+      },
+      "dense_te_cp1/event_on/repetition0_sample0/simulation.json": {
+        "case": "dense_te_cp1",
+        "predicted_ms": 34.98,
+        "complete_ranks": 2,
+        "rank_timelines_sha256": "750b1d37b9762c2cfb02457233576c968cc9198bbce2eddfaf623fec9ac287ba",
+        "prepared_rank_sha256": [
+          "b3bfbf2f7168212abdf34a39268a47a3042bdbd074f2a35610e86d58cb0dc664",
+          "a5163c1ea57f1a53ecb6f2b9381d2d82e047c0115f79d4c706290eaac4f5f95b"
+        ],
+        "predictor_calls": {
+          "count": 8,
+          "sha256": "4bf47f9c7e408616489d022ea6b791ff8bbff785a95c4adb6172336e3e3f9a1b"
+        }
+      },
+      "expert_replicas/event_on/repetition0_sample0/simulation.json": {
+        "case": "expert_replicas",
+        "predicted_ms": 72.06,
+        "complete_ranks": 8,
+        "rank_timelines_sha256": "9ba3dca8f07ed959564718cfd1b091a8a9a75ec19f42f41f2d4e9e3b5e969889",
+        "prepared_rank_sha256": [
+          "5649c5d9e2a11c114f5c165998920cf57214671446168d7d026195896762451d",
+          "2cca818b776e2bd8c680e8efd6e6013947791e941bfaa49370ee8293cd4af60a",
+          "c935d5199358fbc6749ec84f7553b056bfa7e8c9e9dff17296950f8edb985b9c",
+          "36ccf013d7dfc204857a468b76699ad0459b428e679c81ddb700ff2aba335019",
+          "89ab867fecb7157802368a7cdaf4f2d42d836cb37b18c7adf079bc0ffa28369a",
+          "c380868a593aafb7178c4572b54b621f572e91525c6c482d37d861b2471484de",
+          "c5ef76490132bbf729e607d4cadf0f09ff5191b9bf9d929a6287e795d236cb75",
+          "379e3e73d40abd72d8a476538a7eda23931451133344690f86096b869a137889"
+        ],
+        "predictor_calls": {
+          "count": 130,
+          "sha256": "514e07bbf85d761a20cbb77787db270d326fe5ef77ff100dd0dd0defd8259d84"
+        }
+      },
+      "expert_replicas_overlap/event_on/repetition0_sample0/simulation.json": {
+        "case": "expert_replicas_overlap",
+        "predicted_ms": 36.86,
+        "complete_ranks": 8,
+        "rank_timelines_sha256": "2d738923c0b2ac68af365ae35ff6971cd92fd79cd890f0c9d07041c2a059cef3",
+        "prepared_rank_sha256": [
+          "85fccf09f27791a51ba5fd507228eddb1e677777d206aed192885490bc354abc",
+          "08874bedfd3a603256bc18b1419fa6f86f56425aa04d970b7a6b9609b7c27ef3",
+          "e6090c5bc2214a3783eeb5f98eaeb61ff677cc1b2e9539124218127435cf5454",
+          "85575a2505fc0f632ebe2c8eaee4aa8c6fc20f66456ef007488aae3e66d7cf58",
+          "ed7ca8fc0e9300e6f31f277fbe02dc41937462d73a9bcbb5c7c4b98b921fd778",
+          "e0370f3918291148d350e320a871ce6084fe0cd744141c98fef355c9ada71274",
+          "b6f8b0e8741873e054d57e24be8fa6f1605288c5b6bb4617d28a225fb27f0ce7",
+          "da2689a32e99228341d88e3ffc1461efa8b9ce453db39a1eec5a637d0d092341"
+        ],
+        "predictor_calls": {
+          "count": 136,
+          "sha256": "f89cce125defcb8c9b0d7d9cd1b2d43a0bdc2f5a9767851004013aeb413fd4e1"
+        }
+      },
+      "tensor_parallel/event_on/repetition0_sample0/simulation.json": {
+        "case": "tensor_parallel",
+        "predicted_ms": 74.23,
+        "complete_ranks": 8,
+        "rank_timelines_sha256": "d453744c913b9b4fd79aa6000674ee54cd2961b177a66dd69315b8ed9d36adc2",
+        "prepared_rank_sha256": [
+          "1dc0b861431c25a4e27d9122c3438d7db292e94145b1a64e67f9ba1d6ed6b70e",
+          "8eed5c4a21ea4017c20dd9d73ce8fa041b974ec683278c5851405e4a8b4ff8b2",
+          "69584777d21227b201fd7e485898ea74f71377291037d05ef11c9eb9f897d22d",
+          "25b0e9a3eef99a3b2ecccd7a80ae8b7b3bcc55365e76df6af040ea5ad3b3062f",
+          "fa09d875711318c5eb013bb0de58bb3f2dca597d3d52e7ee2fdc1f242df34c0b",
+          "b3fe5707e09615ad4472ca59ed378ccb76f6a84ee3a699b50a511abc20c32c1f",
+          "3e01a6c8f055b4e89c5519335bf1737dd714933382d6d85a0f611c0f9e2452b1",
+          "5f1924e7710a8dc4cb197a90504d5524fba54b23522da01726f0c5772af51e71"
+        ],
+        "predictor_calls": {
+          "count": 196,
+          "sha256": "1bced1c61245bd28eed7c111ae863491de79cd5ebd9e00bf8dbe3877ce38b028"
+        }
+      }
+    }
+  },
+  "pipeline_order_probe": {
+    "source": "case-shaped synthetic trace ordered by target_dense_trace_admission_20261119do/sample14/traces/rank{r}.txt, including steady-state fused PP",
+    "completed_ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "downstream_sends_checked": 16,
+    "distributed_step_ms": 57.31
+  },
+  "suites": {
+    "engine": {
+      "before": "9 failed, 187 passed, 9 warnings, 3 errors in 12.27s",
+      "after": "9 failed, 187 passed, 9 warnings, 3 errors in 13.97s",
+      "unchanged_failures": [
+        "ERROR megatron-sim-engine/tests/unit/test_build_ddp_slowdown_assets.py",
+        "ERROR megatron-sim-engine/tests/unit/test_collective_sim_profiles.py",
+        "ERROR megatron-sim-engine/tests/unit/test_prepare_case_kernel_metrics.py",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_reducescatter_flow",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_uses_global_placement_from_mpu",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_dense_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_moe_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_file_as_report_output_directory",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_missing_optimizer_in_generated_schedule",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_generated_pp2_schedule_produces_rank0_json_and_markdown",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_collective_sim.py::test_collective_sim_backend_fail_fast_on_nonzero_zero_duration",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_registry.py::test_default_config_uses_collective_sim_backend"
+      ]
+    },
+    "prof": {
+      "before": "21 failed, 837 passed, 3 warnings, 1 error in 98.05s (0:01:38)",
+      "after": "21 failed, 848 passed, 3 warnings, 1 error in 101.18s (0:01:41)",
+      "unchanged_failures": [
+        "ERROR tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[0]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[1]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[2]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[3]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups"
+      ]
+    }
+  },
+  "focused": "75 passed, 1 warning in 16.32s",
+  "scratch": "/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4",
+  "supplementary_script_sha256": {
+    "regression.py": "62aa3635ab54df7cf801fe10a949583a55798501ff8b60040c088f97b7fdc997",
+    "observer/sitecustomize.py": "251ea53f8b026450007df5e9074bbd6d26f7dd95befdb1eccd63fc214f8865a8",
+    "six_cases.py": "d8a0b727d50f9c6078a9c909657d3b2c33fbb239b05e060213f138c5702060dc",
+    "pipeline_order.py": "a20552eeabc09682234cf61775b65213f9c9b142c570e9d51d31a86e4b02242a",
+    "verify_cp2.py": "9cd33644897ff9731ab8f1ce354c0b7c90deaf600543798bc61dffb8fe1ded97"
+  }
+}

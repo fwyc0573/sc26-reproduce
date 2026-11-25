@@ -36,7 +36,6 @@ COMM_OPS = {
     "tp_allgather",
     "tp_reducescatter",
     "cp_allgather",
-    "cp_reducescatter",
 }
 
 TOP_LEVEL_PATTERN = re.compile(r"^rank:(?P<rank>\d+):(?P<op>[a-zA-Z0-9_]+)\((?P<body>.*)\)$")
