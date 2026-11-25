@@ -7990,3 +7990,53 @@ unchanged (9 of 9 gating digests equal).
 **Implementer queue is shared.** The host service serves other projects too; `c783f587` (forward
 lane order) was still queued at 18:46Z behind requests of two other projects. Fifteen-step
 recording is running on `gpu-h800-0260` (in-progress business receipt written 18:41Z).
+
+### 2026-11-26 03:35 HKT: forward lane order accepted on CPU (`7352cd5`); late-peer policy sent to review; legacy case status
+
+**Forward lane order (review `0cc4bf8d` F004), completed on CPU.** Implementer `c783f587`
+(report `codex-implement-c783f587-d316-47c8-9f64-b877f404ec39/implementation.md`). The attention
+graph emits the library's forward sweeps in issue order; the schedule applies one rank-local
+resource order when the bound evidence shows that the two lanes never overlap. Three named
+policies: independent streams (structural default), serial with the device queue holding issue
+order, serial with a ready stream allowed to run. The held-out projection runs the same registered
+graph. Budget artifact format 4 binds device, driver, library source, connection setting, per-rank
+window evidence and the release policy.
+
+Lead reruns in this checkout (logs `/data/ycfeng/tmp/cp2-budgets-accept-1125/f4a1925-*`):
+
+| Check | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| `probe_context_budget.py` (fresh directory) | exit 0 | exit 0 | PASS |
+| Structural anchor via `native_replay.py` | 411.97 ms | 411.97 ms | PASS |
+| Focused tests (two files) | all pass | 46 passed | PASS |
+| Report-only on the real pilot profiles, ranks 0 and 3 | exit 0, 64 of 64 forward invocations serial in issue order | exit 0, 64 of 64 on both | PASS |
+| `git diff --check`, changed files inside the allowed seven | clean | clean | PASS |
+
+Not measured: which serial policy holds when the peer's tensor arrives late. In the one-GPU replay
+the recorded tensor is always copied 330 to 778 µs before it is needed, so the replay cannot show
+it. Model fixture: the two policies differ by 2 ms at the join (18 against 16 ms) for a release at
+12 ms.
+
+**Decision routed to review `bf6c98bb`** (`codex/review_request_cp2_late_peer_policy_1126.md`):
+whether the implementer's one-GPU gated control answers the native question. Lead's concern: the
+control gates a CUDA event, while natively the dependency is an NCCL receive whose kernel is
+launched when the exchange is posted; with one device connection it may hold later local work from
+the post, a behaviour neither serial policy describes. Alternative: a short native four-rank
+profile read for structure only, not one of the acceptance cells. In-progress.
+
+**Assigned `fa360652`** (`codex/assignment_cp2_lane_binding_entry_1126.md`): the numerical entry
+point keeps the binding and applies the policy to the replay's graphs
+(`simulate_trace_step.py`, not bound by the recording). In-progress.
+
+**Legacy `dense_overlap` case** (worktree `trace-fidelity-target-reductions`). Ranks 1 to 3 of
+marker `20261121b3formal6`: 12 of 12 commands PASS, released (`0d43e45`). Rank 0 was preempted
+after 2 of 12 commands; its release is refused because the platform keeps a stale `running`
+container state; the receipt stays unreleased and is not evidence. Implementer `5bd9fe83` ported
+the faster hashing (`18eb1c5`, 15 identity tests pass on the lead's rerun) and found that rank 0
+cannot be rerun alone: the formal comparison builds every fake-rank receipt name from one replay
+marker. Options, a user decision: a fresh four-rank matrix (about 22 H800-hours), a changed
+provenance rule that lets one comparison combine two markers, or defer. Pending the user.
+
+**Fifteen-step recording** `exp-1126-014929-746135`: iteration 13 of 15 at 19:19:38Z, about
+170 s per iteration, 856 GB written; terminal receipts and CPU qualification pending (executor
+`cp2-order-pilot-1125` turn 7). CP1 control: rank 0 strict replay exact, both rank jobs running.
