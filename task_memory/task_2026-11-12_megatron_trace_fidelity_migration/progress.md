@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | `dense_te_cp1` operands qualified (30 rank-steps) and native timing measured (uninstrumented step about 355 ms); receipts in `6a209ba`. Replay matrix rank 0 trial submitted. |
 | 2026-11-25 | `dense_te_cp1` native operand capture succeeded (`exp-1125-163445-719031`, 2 H800, 30 rank-steps); Transformer Engine attention, sequence parallelism off and one context-parallel rank read back from the run. Qualification, native timing and fake matrix delegated. |
 | 2026-11-25 | Landed the review's seven caller-contract and evidence-gate items (plain-model overlap decision, explicit virtual-pipeline refusal, per-attempt span lifetime with rollback, executed-source manifest, 16-cell capture gate, non-empty pinned-target coverage, host-observation wording); removed three unreachable guards found in my own review of the diff; suite at `23 failed, 781 passed, 1 error` against the `776 passed` baseline. |
 | 2026-11-24 | Extended the simulator to consume a reduction command that launched its own gradient buckets: ordered replay inside the wait, native overlay records accepted with the calibration moved onto the prediction, and two end-to-end gates plus a neutering control. |
@@ -7559,3 +7560,32 @@ trial. GPU jobs of the two active worktrees are made visible to each other throu
 
 Next: (1) verify and commit the qualification, native timing and matrix receipts; (2) formal
 simulation and the per-rank report, including GPU activity minus the union of active intervals.
+
+## 2026-11-25 20:20 HKT: `dense_te_cp1` operands qualified and native timing measured (completed); replay matrix rank 0 trial running
+
+Status: ticket 01 in-progress.
+
+Result. Both receipts were checked by the lead and committed in `6a209ba`.
+
+- Operand qualification (CPU job `exp-1125-191724-266827`): passed for 2 ranks and 15 steps, that
+  is 30 rank-steps, 120 pipeline operands and 301 reductions that have a single participant.
+- Native timing (job `exp-1125-200409-105833`, 2 H800 on `gpu-h800-0510`, marker
+  `20261125cp1formal`): `Succeeded`, six commands (three uninstrumented, three with NVTX), each with
+  5 warmup and 10 measured steps, all returned 0; bound source hashes unchanged; the business file's
+  SHA-256 `6b400e6e…` equals the verified receipt.
+
+Observed native step time, median over the measured steps of each repetition:
+
+| Mode | Repetition 1 | Repetition 2 | Repetition 3 |
+| --- | --- | --- | --- |
+| Uninstrumented | 355.40 ms | 354.66 ms | 374.74 ms |
+| NVTX | 532.98 ms | 493.63 ms | 535.30 ms |
+
+One NVTX sample was 1149.36 ms; samples are kept untrimmed.
+
+Running now (Pi `cp1-native-operands-1125` turn 2): the one-GPU replay matrix. Rank 0 was submitted
+first as a trial (`exp-1125-201359-442542`); rank 1 follows only after rank 0's strict state replay
+is exact and its first timed command passes.
+
+Next: (1) verify the rank trials and commit the timing plan, the per-rank receipts and the ledger
+file; (2) formal simulation and the per-rank report.
