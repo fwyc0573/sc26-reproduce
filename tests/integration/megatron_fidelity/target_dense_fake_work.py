@@ -121,18 +121,22 @@ def main():
     parser.add_argument("--rank", type=int, required=True)
     parser.add_argument("--case", choices=[c.name for c in CASES.values() if c.family == "dense"], default="dense")
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
-    parser.add_argument("--warmup-steps", type=int, default=5)
+    parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--attention-budget-diagnostic", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case).operand_window(options.pilot_steps)
-    if options.attention_budget_diagnostic and (not case.context_operands or options.timing_mode != "nvtx"
-                                                or options.warmup_steps != 5):
-        parser.error("Budget diagnostic requires the separate qualified CP nvtx replay with five warmups")
-    if options.pilot_steps is not None and options.timing_mode is not None:
-        parser.error("A pilot is eligible only for strict replay")
+    if options.attention_budget_diagnostic or case.pilot_steps is not None:
+        from context_budget_protocol import validate_replay_mode
+        try:
+            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic)
+        except ValueError as error:
+            parser.error(str(error))
     if options.rank not in range(case.world):
         parser.error("Rank outside the registered case")
+    if options.timing_mode and options.warmup_steps is None:
+        from target_dense_timing_matrix import expected_counts
+        options.warmup_steps = expected_counts(0, 'off')['warmup_steps']
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -237,7 +241,8 @@ def main():
             cmd = load_module("cp_untimed_cmd", Path(__file__).resolve().parents[3] / "megatron/profiler/cmd.py").CMD
             replay_range = lambda: cmd.replay_io_range(None)
         cp = ContextOperands.replay(case, native / "samples/audit/context", business, qualified,
-            business_sha, options.rank, reference, timed=capture is not None, io_range=replay_range, submitted=[Path(__file__).resolve()])
+            business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
+            io_range=replay_range, submitted=[Path(__file__).resolve()])
         observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
@@ -262,6 +267,7 @@ def main():
         run = uuid4().hex
         report['budget_diagnostic'] = dict(protocol=PROTOCOL, run=run, manifest=seal(cp.manifest),
             qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest(),
+            CUDA_DEVICE_MAX_CONNECTIONS=os.environ.get('CUDA_DEVICE_MAX_CONNECTIONS'),
             sources=source_hashes(case, target, Path(torch.__file__).resolve().parents[1]))
 
         @contextmanager

@@ -8,11 +8,15 @@ import re
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 from types import SimpleNamespace
+from unittest.mock import patch
+from statistics import median
 
 from context_budget import (PROTOCOL, bound_budget, cell_key, compare_held, digest, freeze, get_case,
-                            sources, TRAIN)
+                            source_snapshot)
+from context_budget_protocol import budget_windows, measured_window
 from context_budget_diagnostic import causal_pair
 from context_operand_runtime import CopyCompletion, OrderedWork
 
@@ -88,8 +92,10 @@ def fake_pair(p, cp):
                             works = te.flash_attn_p2p_communicate(i); copied = p.clocks[17]
                         else:
                             wait(works); p.clocks[23] = max(copied, p.clocks[23])
+                            if p.serial: p.clocks[23] = max(p.clocks.values())
                         p.launch(f'partial.{i}', 3 if i == 0 else 6, block=i)
                         if i == 1:
+                            if p.serial: p.clocks[17] = p.clocks[23]
                             # Same host range, other device stream: role follows stream, not slot label.
                             with Profile.stream(p, 17): p.launch('correction.0', 1, block=0)
                 if i:
@@ -113,14 +119,18 @@ def fake_pair(p, cp):
 
 def fixture(directory, rank, case):
     p = Profile(rank); cp = SimpleNamespace(rank=rank, active=True, parent=SimpleNamespace())
-    cap = SimpleNamespace(warmup_steps=5, active_command=SimpleNamespace())
+    window = measured_window(case)
+    training, held = budget_windows(case) if case.pilot_steps is None else ([], [])
+    cap = SimpleNamespace(warmup_steps=window.start, active_command=SimpleNamespace())
     te = fake_pair(p, cp); run = f'{rank+1:032x}'
     with causal_pair(te, cp, cap, p, CopyCompletion, run):
-        for step in range(15):
+        for step in range(case.steps):
             p.step = cp.ordinal = step
-            p.unit = (100 + rank*10 + (step-7 if step in TRAIN else 0))*1000 + (step-12)*100*(step >= 10)
+            p.unit = (100 + rank*10)*1000
+            if step in training: p.unit += int((step-median(training))*1000)
+            if step in held: p.unit += int((step-median(held))*100)
             with p.range(f'dense_native_sample|rank={rank}|sample={step}'):
-                if step < 5:
+                if step not in window:
                     continue
                 for phase in ('forward', 'backward'):
                     for mb in range(4):
@@ -136,6 +146,7 @@ def fixture(directory, rank, case):
                                 with p.stream(23): p.launch('before', 2)
                                 for inv in range(16):
                                     p.inv = cp.parent.next_index = inv
+                                    p.serial = case.pilot_steps is not None and inv % 2 == 1
                                     if inv: p.launch('between', 2)
                                     getattr(te.AttnFuncWithCPAndKVP2P, phase)()
                                 p.launch('after', 4)
@@ -145,9 +156,9 @@ def fixture(directory, rank, case):
         assert te.AttnFuncWithCPAndKVP2P.forward() == 'evaluation' and len(p.ranges) == size
     db = directory / f'rank{rank}.sqlite'; p.db(db)
     business = directory / f'rank{rank}.json'
-    business.write_text(json.dumps(dict(case=case.name, rank=rank, timing_mode='nvtx', recorded_steps=15, warmup_steps=5,
+    business.write_text(json.dumps(dict(case=case.name, rank=rank, timing_mode='nvtx', recorded_steps=case.steps, warmup_steps=window.start, pilot_steps=case.pilot_steps,
         execution_completed=True, passed=True, synthetic_fixture=True, budget_diagnostic=dict(protocol=PROTOCOL, run=run,
-        manifest='1'*64, qualification_sha256='2'*64, sources=sources(case)))))
+        manifest='1'*64, qualification_sha256='2'*64, CUDA_DEVICE_MAX_CONNECTIONS='1', sources=source_snapshot(case)[1]))))
     return (business, db), p.expected
 
 
@@ -207,30 +218,31 @@ def simulated_window(case, directory, structural, binding, prices):
     from target_dense_timing_matrix import expected_counts
     from src.core.megatron_trace import parse_megatron_cmd
     ranks, reports = {}, {}
+    window = measured_window(case)
     for rank in range(case.world):
         report = json.loads((structural / f'rank{rank}.json').read_bytes())
         lines = (structural / f'rank{rank}.txt').read_text().splitlines()
         step = report['samples'][-1]; rows = []
-        for i in range(5, 15):
+        for i in window:
             sample = deepcopy(step); sample.update(ordinal=i, measured=True)
             mapping = {}
             for line in lines:
                 name, fields = parse_megatron_cmd(line.split(':', 2)[2], rank)
                 width = 1 if name in ('optimizer_step', 'dp_allreduce') else case.microbatches
-                new = re.sub(r'\bbatch_id=(\d+)', lambda m: f'batch_id={int(m[1])+(i-5)*width}', line, count=1)
+                new = re.sub(r'\bbatch_id=(\d+)', lambda m: f'batch_id={int(m[1])+(i-window.start)*width}', line, count=1)
                 new = new.replace('cmd_uid=', f'cmd_uid=s{i}_', 1)
                 mapping[line] = new; rows.append(new)
             for command in sample['commands']: command['trace'] = mapping[command['trace']]
             report['samples'][i] = sample
         sub = directory/f'window-rank{rank}'; sub.mkdir(); txt = sub/f'rank{rank}.txt'
         txt.write_text('\n'.join(rows)+'\n')
-        report.update(synthetic_fixture=True, passed=True, trace_sha256=digest(txt), recorded_steps=15, warmup_steps=5,
+        report.update(synthetic_fixture=True, passed=True, trace_sha256=digest(txt), recorded_steps=case.steps, warmup_steps=window.start,
             qualification_sha256=binding['qualification_sha256'], pipeline_receives=expected_counts(rank, 'on', case)['pipeline_receives'],
-            reductions=[dict(ordinal=i, collectives=[dict(local_input_exact=True, output_exact=True)]) for i in range(15)])
+            reductions=[dict(ordinal=i, collectives=[dict(local_input_exact=True, output_exact=True)]) for i in range(case.steps)])
         reports[rank] = sub/'business.json'; reports[rank].write_text(json.dumps(report))
         _, grouped = capture_samples(Inputs(sub), 'business.json', txt.name, rank, 'on', case)
-        ranks[rank] = grouped[14]
-    run = simulate_sample('event_on', 0, 14, ranks, None, directory/'simulation', python=sys.executable,
+        ranks[rank] = grouped[window[-1]]
+    run = simulate_sample('event_on', 0, window[-1], ranks, None, directory/'simulation', python=sys.executable,
                           case=case, context_reports=reports, attention_budget=binding)
     attn = json.loads(Path(run['simulation']).read_bytes())['attention']
     assert attn['budget_ref'] == binding and attn['budget_cells'] == prices and attn['no_pending_work']
@@ -245,15 +257,125 @@ def simulated_window(case, directory, structural, binding, prices):
                 fixture_only_step_ms=run['predicted_ms'], simulation=run['simulation'])
 
 
+def drift_controls(case, directory, load, prices):
+    gated, hashes = source_snapshot(case)
+    reported = {k for k in hashes if Path(k).name in {'simu_engine.py', 'context_budget_analysis.py', 'analyze_target_dense_q6.py'}}
+    assert len(reported) == 3
+    changed, rejected = {}, {}
+    for i, key in enumerate(sorted(gated | reported)):
+        copy = directory/f'source-{i}-{Path(key).name}'
+        copy.write_bytes(Path(key).read_bytes() + b' ')
+        # Overlay just this source read with its scratch copy; preserve all recorded identities and input checks.
+        with patch('context_budget.digest', lambda path: digest(copy if str(path) == key else path)):
+            if key in gated:
+                rejected[key] = refused(load, key)
+            else:
+                bound = load()
+                assert prices == bound.prices and bound.source_drift['freeze_to_current'] == dict(refrozen=[], unobserved=[key])
+                changed[key] = bound.source_drift['freeze_to_current']
+    return dict(reported=changed, gated=rejected, **load().source_drift)
+
+
+def misplacement_controls(parent):
+    # Give the observed parent enough prefix to move either side of the limit while keeping total work fixed.
+    p = deepcopy(parent); prefix = p['active_ms']/8
+    p['active_ms'] += prefix
+    next(r for r in p['roles'] if r['role'] == 'before')['active_ms'] += prefix
+    for w in p['waits']:
+        w['copy_ready_ms'] += prefix; w['local_ready_ms'] += prefix
+    original = {r['role']: r['active_ms'] for r in p['roles']}
+    base = compare_held(p, original); assert base['passed']
+    controls = {}
+    for label, multiplier in [('below', .8), ('above', 1.2)]:
+        delta = multiplier * base['tolerance_ms']; misplaced = original.copy()
+        misplaced['before'] -= delta; misplaced['after'] += delta
+        check = compare_held(p, misplaced); first = check['waits'][0]
+        assert check['passed'] == (label == 'below') and abs(check['compute_error_ms']) < 1e-9
+        for field in ('readiness_error_ms', 'graph_readiness_error_ms'):
+            assert math.isclose(first[field], -delta, abs_tol=1e-12)
+        controls[label] = dict(accepted=check['passed'], parent_active_ms=p['active_ms'], tolerance_ms=check['tolerance_ms'],
+            compute_error_ms=check['compute_error_ms'], signed_ready_error_ms=first['readiness_error_ms'],
+            signed_graph_error_ms=first['graph_readiness_error_ms'], error_fraction=delta/p['active_ms'])
+    return controls
+
+
+def pilot_controls(case, directory, budget, profiles):
+    from context_budget_protocol import validate_replay_mode
+    pilot = case.operand_window(2); wd = directory/'pilot'; wd.mkdir()
+    window = measured_window(pilot); validate_replay_mode(pilot, 'nvtx', window.start, True)
+    failures = {}
+    for mode in (None, 'off', 'on', 'on_nvtx'):
+        failures[str(mode)] = refused(lambda: validate_replay_mode(pilot, mode, window.start, True), 'nvtx replay')
+    for mode in ('off', 'on', 'nvtx', 'on_nvtx'):
+        failures['unflagged_'+mode] = refused(lambda: validate_replay_mode(pilot, mode, window.start, False), 'strict replay only')
+    # Exercise the operand constructor as well as the CLI policy. No CUDA or wire payload is needed to open a manifest.
+    from context_operand_runtime import ContextOperands
+    from context_operands import binding, protocol, seal
+    recorded = dict(case=pilot.name, pilot_steps=pilot.steps, total_rank_steps=pilot.steps*pilot.world,
+        execution_completed=True, source_hashes_unchanged=True, qualified_native_operands=True,
+        context_registration=protocol(pilot).registration, context_source_sha256=source_snapshot(pilot)[1],
+        ranks=[dict(rank=r, report_sha256='a'*64, steps=[dict(ordinal=i, context_sha256='b'*64)
+              for i in range(pilot.steps)]) for r in range(pilot.world)])
+    manifest, _ = binding(pilot, recorded, seal(recorded), 0)
+    qualified = dict(case=pilot.name, pilot_steps=pilot.steps, execution_completed=True, passed=True,
+                     native_business_sha256=seal(recorded), context_manifest=manifest)
+    args = (pilot, wd, recorded, qualified, seal(recorded), 0, dict(case=pilot.name, logical_rank=0, steps=[{}, {}]))
+    capture = SimpleNamespace(timing_mode='nvtx', warmup_steps=window.start)
+    from target_dense_timing_matrix import TARGET
+    with patch.object(sys, 'path', [str(TARGET), *sys.path]):
+        cp = ContextOperands.replay(*args, timed=True, diagnostic_capture=capture, device='cpu')
+    assert cp.mode == 'timed' and cp.manifest == manifest
+    failures['runtime_unflagged'] = refused(lambda: ContextOperands.replay(*args, timed=True), 'strict replay only')
+    for mode in ('off', 'on', 'on_nvtx'):
+        capture.timing_mode = mode
+        failures['runtime_'+mode] = refused(lambda: ContextOperands.replay(*args, timed=True, diagnostic_capture=capture), 'nvtx replay')
+    pair, _ = fixture(wd, 0, pilot)
+    command = [sys.executable, '-B', str(Path(__file__).with_name('context_budget.py')), '--case', case.name,
+               '--report-only', '--profile', *map(str, pair)]
+    summary = json.loads(subprocess.check_output(command, text=True))
+    assert set(wd.iterdir()) == set(pair) and summary['pilot_steps'] == pilot.steps and summary['CUDA_DEVICE_MAX_CONNECTIONS'] == '1'
+    sample, = summary['samples']; assert sample['step'] == window.start and sample['exclusions']['replay_io']['count'] > 0
+    for p in sample['parents']:
+        assert p['count'] == sum(r['count'] for r in p['roles']) and p['gpu_activity_ms'] >= p['active_ms']
+        assert p['count'] == sum(r['count'] for r in p['role_totals'].values())
+        assert math.isclose(p['gpu_activity_ms'], sum(r['gpu_activity_ms'] for r in p['role_totals'].values()))
+        if p['phase'] == 'forward':
+            for r in p['forward_overlap']:
+                expected_fraction = float(r['invocation'] % 2 == 0)
+                assert r['fraction_of_shorter'] == expected_fraction
+                assert r['overlap_ms'] == expected_fraction * min(r['lane0_active_ms'], r['lane1_active_ms'])
+    dist, = summary['forward_overlap'].values(); assert (dist['min'], dist['median'], dist['max']) == (0., .5, 1.)
+    failures['freeze'] = refused(lambda: freeze(case, [pair], wd/'invalid-budget.json'), 'pilot diagnostics are report-only')
+    # Rebind the first input's paths AND digests, so rejection is from its pilot identity.
+    altered = deepcopy(budget); x = altered['inputs'][0]
+    x.update(business=str(pair[0]), business_sha256=digest(pair[0]), sqlite=str(pair[1]), sqlite_sha256=digest(pair[1]))
+    path = wd/'forged-full.json'; path.write_text(json.dumps(altered))
+    failures['bound'] = refused(lambda: bound_budget(case, path, digest(path)), 'pilot diagnostics are report-only')
+    from context_budget import report_profile
+    full = report_profile(case, *profiles[0])
+    assert full['samples'] == [s for s in budget['samples'] if s['rank'] == 0]
+    assert all(
+        budget['forward_overlap'][k] == v for k, v in full['forward_overlap'].items())
+    return dict(report_only_command=command, pooled=dist, examples=sample['parents'][0]['forward_overlap'][:2], refusals=failures)
+
+
 def gate(directory, structural):
     from analyze_target_dense_q6 import analyze_formal, Inputs, simulate_sample
     from analyze_nsys_launches import analyze
     case = get_case('dense_te_cp2'); directory.mkdir()
     fixtures = [fixture(directory, rank, case) for rank in range(case.world)]
     profiles = [row[0] for row in fixtures]; path = directory/'budget.json'
+    # Rank 1 ran before a reported simulator edit. Its immutable inputs still match rank 0's.
+    earlier = json.loads(profiles[1][0].read_bytes()); hashes = earlier['budget_diagnostic']['sources']
+    sim = next(key for key in hashes if key.endswith('/simu_engine.py'))
+    previous = directory/'earlier-simu_engine.py'; previous.write_bytes(Path(sim).read_bytes() + b' ')
+    hashes[sim] = digest(previous); profiles[1][0].write_text(json.dumps(earlier))
     b = freeze(case, profiles, path); checksum = digest(path)
-    prices = bound_budget(case, path, checksum)
-    assert b['transferable'] and len(b['comparisons']) == 4*5*8 and len(prices) == 68
+    bound = bound_budget(case, path, checksum); prices = bound.prices
+    assert bound.source_drift['diagnostic_to_freeze']['1'] == dict(refrozen=[sim], unobserved=[])
+    assert bound.source_drift['between_ranks'] == {sim: {str(x['rank']): x['sources'][sim] for x in b['inputs']}}
+    training, held = budget_windows(case)
+    assert b['transferable'] and len(b['comparisons']) == case.world*len(held)*case.microbatches*2 and len(prices) == 68
     counts = Counter()
     for x, (_, expected) in zip(b['inputs'], fixtures, strict=True):
         for line in Path(x['ledger']).read_text().splitlines():
@@ -273,18 +395,19 @@ def gate(directory, structural):
         for phase in ('forward', 'backward'):
             before = b['cells'][cell_key(*divmod(rank, 2), phase, 'before')]
             assert abs(before['active_ms']-3*value)<1e-12 and abs(before['gpu_activity_ms']-5*value)<1e-12
-            assert before['occurrences'] == len(TRAIN)*4
+            assert before['occurrences'] == len(training)*case.microbatches
     assert all(c['passed'] for c in b['comparisons'])
+    assert len(b['readiness']) == case.world * 3  # one forward and two backward exchanges
+    for cell in b['readiness'].values():
+        for stats in cell.values():
+            assert 0 <= stats['p95_abs_fraction'] <= stats['max_abs_fraction']
+            assert [x['invocation'] for x in stats['signed_by_invocation']] == list(range(16))
     assert max(abs(c['compute_error_ms']) for c in b['comparisons']) > 1e-4
     assert max(abs(w['graph_pooling_error_ms']) for c in b['comparisons'] for w in c['waits']) > 1e-4
     p = b['samples'][-1]['parents'][0]
     corrupted = {r['role']: r['active_ms'] for r in p['roles']}; corrupted['before'] += p['active_ms']
     assert not compare_held(p, corrupted)['passed']
-    misplaced = {r['role']: r['active_ms'] for r in p['roles']}
-    misplaced['after'] += misplaced['before']; misplaced['before'] = 0.
-    check = compare_held(p, misplaced)
-    assert not check['passed'] and abs(check['compute_error_ms']) < 1e-9
-    assert any(abs(w['error_ms']) > w['replay_tolerance_ms'] for w in check['waits'])
+    misplacements = misplacement_controls(p)
     errors = {}; load = lambda: bound_budget(case, path, checksum)
     errors['case'] = refused(lambda: bound_budget(get_case('dense_te_cp1'), path, checksum), 'wrong case')
     errors['digest'] = refused(lambda: bound_budget(case, path, '0'*64), 'frozen budget changed')
@@ -310,7 +433,7 @@ def gate(directory, structural):
     manifest = {'fixture': True}; cert.write_text(json.dumps(dict(case=case.name, passed=True, execution_completed=True, context_manifest=manifest)))
     release.write_text(json.dumps(dict(case=case.name, freeze_released=True, owner_exit_code=0,
                                        terminal={'phase': 'Succeeded'}, qualification_sha256=digest(cert))))
-    mock_case = SimpleNamespace(name=case.name, pilot_steps=None, evidence=lambda: dict(qualification=cert, qualification_submission=release))
+    mock_case = SimpleNamespace(name=case.name, steps=case.steps, pilot_steps=None, evidence=lambda: dict(qualification=cert, qualification_submission=release))
     replay = json.loads(original); del replay['synthetic_fixture']
     replay['budget_diagnostic'].update(manifest=seal(manifest), qualification_sha256=digest(cert))
     assert replay_identity(replay, mock_case) == replay['budget_diagnostic']
@@ -328,8 +451,18 @@ def gate(directory, structural):
                  microbatches=4, run=b['inputs'][0]['run'])
         errors['no_launch_role'] = refused(lambda: analyze(conn, 'dense_native_sample', warmup_steps=5, budget=d),
                                            'missing launch provenance for correlation 7 tid 3')
-    return dict(heldout_misplacement=dict(accepted=check['passed'], compute_error_ms=check['compute_error_ms'],
-                maximum_wait_error_ms=max(abs(w['error_ms']) for w in check['waits'])), placement=placement(), simulation=simulated_window(case, directory, structural, binding, prices),
+    drift = drift_controls(case, directory, load, prices)
+    pilot = pilot_controls(case, directory, b, profiles)
+    errors['different_window'] = refused(lambda: measured_window(SimpleNamespace(name='short_formal',
+        pilot_steps=None, steps=case.steps-1)), 'short_formal: case.steps=')
+    errors['missing_steps'] = refused(lambda: measured_window(SimpleNamespace(name='unset')), 'case.steps')
+    with patch('analyze_target_dense_q6.check_formal_budget', return_value=bound):
+        # Exercise report assembly alone, without purporting to qualify a synthetic price for formal use.
+        stub = {'case': case.name, 'prerequisite_evidence': {'harness_source_drift': {'context_native': {}}}}
+        formal = analyze_formal(Inputs(directory), stub, {}, {}, directory, repetitions=(), attention_budget=binding)
+        assert formal['harness_source_drift'] == {'context_native': {}, 'attention_budget': bound.source_drift}
+        assert len(formal['limitations']) == 2 and {m.split()[0] for m in formal['limitations']} == {'event_on_nvtx','active_on_nvtx'}
+    return dict(heldout_misplacement=misplacements, drift=drift, pilot=pilot, limitations=formal['limitations'], placement=placement(), simulation=simulated_window(case, directory, structural, binding, prices),
                 checksum=checksum, roles=len(prices), assigned=sum(counts.values()), inventory=counts,
                 heldout_parents=len(b['comparisons']), heldout_waits=sum(len(c['waits']) for c in b['comparisons']),
                 max_graph_wait_error_ms=max(abs(w['graph_pooling_error_ms']) for c in b['comparisons'] for w in c['waits']),

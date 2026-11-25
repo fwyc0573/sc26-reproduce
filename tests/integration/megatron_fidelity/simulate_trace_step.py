@@ -166,7 +166,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
             if 'compute_costs' in spec:
                 raise ValueError('Cannot mix placeholder costs and bound budgets')
             ref = spec['budget_ref']
-            spec['budget_cells'] = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'])
+            spec['budget_cells'] = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256']).prices
         traces = {}
         for row in spec['ranks']:
             rank = row['rank']

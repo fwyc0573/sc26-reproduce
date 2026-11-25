@@ -100,12 +100,18 @@ def installed(case, cp, capture, run):
     return STRATEGIES[case.context_operands].capture(te, cp, capture, torch.cuda, CopyCompletion, run)
 
 
-def source_hashes(case, target, packages):
+def budget_source_paths(case, target, packages):
     from context_operands import source_paths
+    from target_dense_timing_matrix import DEFAULT_MATRIX
     h = Path(__file__).resolve().parent
-    paths = set(source_paths(case, target, packages)) | {Path(__file__), h / 'context_budget_analysis.py',
+    reported = {Path(__file__), DEFAULT_MATRIX, h / 'context_budget_protocol.py', h / 'target_dense_timing_matrix.py', h / 'context_budget_analysis.py',
         h / 'analyze_nsys_launches.py', h / 'context_budget.py', h.parents[1] / 'performance/analyze_nsys_cmd_kernel_breakdown.py',
         h / 'simulate_trace_step.py', h / 'analyze_target_dense_q6.py', h / 'context_exchanges.py',
         *(h.parents[2] / 'megatron-sim-engine/src/core' / name for name in
           ('context_attention.py', 'context_trace.py', 'simu_engine.py'))}
-    return {str(p.resolve()): sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+    return dict.fromkeys(reported, 'reported') | source_paths(case, target, packages)
+
+
+def source_hashes(case, target, packages):
+    paths = budget_source_paths(case, target, packages)
+    return {str(p): sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}

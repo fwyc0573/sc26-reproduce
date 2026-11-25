@@ -2,6 +2,7 @@
 from bisect import bisect_right
 from collections import defaultdict
 
+from analyze_nsys_launches import breakdown
 from context_budget_diagnostic import PROTOCOL
 from src.core.context_attention import block_role
 
@@ -67,6 +68,18 @@ class CausalPairInvocation:
         slots = self.streams[row['stream']]
         require(slots == {slot}, f'{self.where}: ambiguous stream {row["stream"]}, correlation {row["correlation_id"]}')
         return block_role('partial', sweep) if sweep < 2 and slots == {sweep % 2} else block_role('correction', sweep - 1)
+
+
+def forward_overlap(groups, uid, i):
+    def intervals(role):
+        return [(r['start_ns'], r['end_ns']) for r in groups[uid, i, role]]
+    local = intervals('partial.0') + intervals('correction.0')
+    remote = intervals('partial.1')
+    a, b = map(breakdown.merged_length_ns, (local, remote))
+    require(min(a, b) > 0, f'{uid}/inv{i}: no positive forward lane activity')
+    intersection = a + b - breakdown.merged_length_ns(local + remote)
+    return dict(invocation=i, lane0_active_ms=a/1e6, lane1_active_ms=b/1e6,
+                overlap_ms=intersection/1e6, fraction_of_shorter=intersection/min(a, b))
 
 
 def attribute_step(step, marks, diagnostic, summarize):
@@ -165,6 +178,7 @@ def attribute_step(step, marks, diagnostic, summarize):
     for uid, invs in parents.items():
         phase, mb, _ = owners[uid]
         occurrence = []
+        parent_roles = defaultdict(list)
         parent_work = []
         for i, inv in enumerate(invs):
             strategy = inv['strategy']
@@ -178,6 +192,7 @@ def attribute_step(step, marks, diagnostic, summarize):
                     require(rows, f'{uid}/inv{i}: missing GPU activity for {role}')
                 occurrence.append(dict(invocation=i, role=role, count=len(rows), **summarize(rows)))
                 parent_work.extend(rows)
+                parent_roles[role].extend(rows)
         # The copy completion is an external readiness observation. Use a clock which advances
         # only during actual compute or replay-copy activity; host dispatch gaps cost nothing.
         from itertools import chain
@@ -207,7 +222,10 @@ def attribute_step(step, marks, diagnostic, summarize):
             local = clock(max((r['end_ns'] for r in predecessor), default=0))
             waits.append(dict(invocation=i, block=b, copy_ready_ms=ready, local_ready_ms=local,
                               exposed_ms=max(0., ready-local), copy_active_ms=summarize(rows)['active_ms']))
-        samples.append(dict(waits=waits, phase=phase, mb=mb, cmd_uid=uid, roles=occurrence, **summarize(parent_work)))
+        overlap = [forward_overlap(groups, uid, i) for i in range(len(invs))] if phase == 'forward' else []
+        samples.append(dict(phase=phase, mb=mb, cmd_uid=uid, roles=occurrence, waits=waits, forward_overlap=overlap,
+            role_totals={role: dict(count=len(rows), **summarize(rows)) for role, rows in parent_roles.items()},
+            count=len(parent_work), **summarize(parent_work)))
     require(sum(len(rows) for rows in (*groups.values(), *excluded.values())) == len(step['activities']),
             'activity conservation failed')
     step_roles = defaultdict(lambda: defaultdict(list))

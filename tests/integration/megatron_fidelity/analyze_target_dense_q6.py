@@ -300,17 +300,19 @@ def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense")
     timing.validate_capture(business, row, lines)
     grouped = defaultdict(list)
     if mode in ("on", "on_nvtx"):
+        from context_budget_protocol import measured_window
+        window = measured_window(case)
         parsed = [(line, *trace_utils.parse_trace_line(line)[1:]) for line in lines]
         offsets = {name: min(fields["batch_id"] for _, operation, fields in parsed if operation == name)
                    for _, name, _ in parsed if name != "ddp_grad_comm"}
         for line, name, fields in parsed:
             width = 1 if name in ("dp_allreduce", "optimizer_step") else case.microbatches
             ordinal = (fields["iter"] if name == "ddp_grad_comm" else
-                       5 + (fields["batch_id"] - offsets[name]) // width)
-            if ordinal not in range(5, 15):
+                       window.start + (fields["batch_id"] - offsets[name]) // width)
+            if ordinal not in window:
                 raise ValueError("Trace command is outside the measured window")
             grouped[ordinal].append(line)
-        for sample in business["samples"][5:]:
+        for sample in business["samples"][window.start:window.stop]:
             business_traces = {command["trace"] for command in sample["commands"]}
             if not business_traces <= set(grouped[sample["ordinal"]]):
                 raise ValueError("Trace commands do not match their exact business sample")
@@ -387,9 +389,13 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
         report = json.loads(sidecar)
         raw = "\n".join(lines_by_rank[rank]) + "\n"
         digest = hashlib.sha256(raw.encode()).hexdigest()
-        timed_replay = budget is not None and report.get('recorded_steps') == 15
+        timed_replay = budget is not None and 'recorded_steps' in report
         if timed_replay:
+            from context_budget_protocol import measured_window
             require = timing.require
+            measured = measured_window(case)
+            require(report.get('recorded_steps') == case.steps and report.get('warmup_steps') == measured.start,
+                    f'Rank {rank}: recorded_steps/warmup_steps differ from the {case.name} protocol')
             full_trace = path.with_name(f'rank{rank}.txt')
             require(report['trace_sha256'] == sha256(full_trace), f'Rank {rank}: replay trace changed')
             _, grouped = capture_samples(Inputs(path.parent), path.name, full_trace.name, rank, 'on', case.name)
@@ -400,16 +406,18 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
                 or report["timing_mode"] != "on" or (not timed_replay and report["trace_sha256"] != digest)):
             raise ValueError(f"Rank {rank}: structural sidecar differs from the selected trace or topology")
         samples = report["samples"]
-        window = list(range(5, 15)) if timed_replay else [len(samples)-1]
+        window = list(measured) if timed_replay else [len(samples)-1]
         if (len(samples) != expected["train_iters"] or ordinal not in window
                 or [s["ordinal"] for s in samples if s["measured"]] != window):
+            if timed_replay:
+                raise ValueError(f"Rank {rank}: expected full {case.name} measured window {window}, got ordinal {ordinal}")
             raise ValueError(f"Rank {rank}: expected one measured final structural sample, got ordinal {ordinal}")
         sample = samples[ordinal]
         if not sample["measured"] or sample["ordinal"] != ordinal or "capture_error" in sample:
             raise ValueError(f"Rank {rank}: invalid structural sample {ordinal}")
         prepared = (traces / f'rank{rank}.txt').read_text().splitlines()
         # Rebase per-command counters only after validating the original all-step capture.
-        source_offsets = {name: (ordinal-5)*case.microbatches for name in timing.expected_counts(rank, 'on', case)['pp_per_measured_step']} if timed_replay else {}
+        source_offsets = {name: (ordinal-measured.start)*case.microbatches for name in timing.expected_counts(rank, 'on', case)['pp_per_measured_step']} if timed_replay else {}
         commands = list(rank_commands(case, rank, raw, sample["commands"], offsets=source_offsets))
         offsets = {}
         for name, fields in commands:
@@ -447,7 +455,7 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
         raise ValueError("Numerical CP comparison requires a bound diagnostic budget; placeholder costs refused")
     if case.cp > 1 and actual_ms is not None:
         check_formal_budget(case, attention_budget)
-        if not context_reports or any(read_json(path).get('recorded_steps') != 15 for path in context_reports.values()):
+        if not context_reports or any(read_json(path).get('recorded_steps') != case.steps for path in context_reports.values()):
             raise ValueError('Formal CP comparison needs the full qualified low-intrusion replay window')
     directory = output / mode / f"repetition{repetition}_sample{ordinal}"
     traces, schedule = prepare_sample(lines_by_rank, directory, case)
@@ -486,22 +494,25 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
             "simulation": str(destination), "simulation_sha256": sha256(destination)}
 
 
-def check_formal_budget(case, binding, forbidden=()):
+def check_formal_budget(case, binding, forbidden=(), *, submitted=()):
     from context_budget import bound_budget
     if not isinstance(binding, dict) or set(binding) != {'path', 'sha256', 'qualification_sha256'}:
         raise ValueError('Formal CP analysis requires a separately frozen diagnostic budget and digest; placeholders refused')
-    bound_budget(case, binding['path'], binding['sha256'], forbidden=set(forbidden),
-                 qualification=binding['qualification_sha256'], formal=True)
+    return bound_budget(case, binding['path'], binding['sha256'], forbidden=set(forbidden),
+                        qualification=binding['qualification_sha256'], formal=True, submitted=submitted)
 
 
-def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2), *, attention_budget=None):
+def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2), *, attention_budget=None, submitted=()):
     case = get_case(matrix.get("case", "dense"))
     case_options = {} if case.name == "dense" else {"case": case.name}
     if case.cp > 1:
-        check_formal_budget(case, attention_budget, inputs.sources.values())
+        bound = check_formal_budget(case, attention_budget, inputs.sources.values(), submitted=submitted)
     by_mode = {mode: {"repetitions": []} for mode in ("nvtx", "on_nvtx")}
     traces, active_traces, events = {}, {}, {}
     limitations = []
+    skipped_modes = ('event_on_nvtx', 'active_on_nvtx') if case.cp > 1 else ()
+    for mode in skipped_modes:
+        limitations.append(f"{mode} simulation NOT_RUN: CP scheduling requires the qualified, unprofiled event_on trace")
     for repetition in repetitions:
         summaries = {mode: [] for mode in by_mode}
         for rank in range(case.world):
@@ -563,6 +574,8 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
         set(active_traces.get(("active_on_nvtx", repetition, ordinal), {})) != set(range(case.world))
         for ordinal in range(5, 15))}
     for (mode, repetition, ordinal), ranks in sorted({**traces, **active_traces}.items()):
+        if mode in skipped_modes:
+            continue
         if mode == "active_on_nvtx" and repetition in incomplete_active:
             limitations.append(f"{mode} rep{repetition} sample{ordinal} NOT_RUN: diagnostic repetition has incomplete qualified conversion; no partial-window median")
             continue
@@ -571,8 +584,6 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
             continue
         run_options = case_options.copy()
         if case.cp > 1:
-            if mode != 'event_on':
-                continue  # Formal schedule input is the original low-intrusion trace only.
             run_options.update(attention_budget=attention_budget, context_reports={row['rank']: inputs.resolve(row['rank_business'])
                 for row in matrix['commands'] if row['mode'] == 'on' and row['repetition'] == repetition})
         try:
@@ -609,6 +620,9 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
             "compute": compute, "explanatory_compute": explanatory,
             "steps": compare_steps(completed, repetitions, **case_options), "simulation_samples": simulations,
             "simulation_failures": failures, "limitations": limitations}
+    if case.cp > 1:
+        result['harness_source_drift'] = {**matrix['prerequisite_evidence']['harness_source_drift'],
+                                          'attention_budget': bound.source_drift}
     if overlap is not None:
         result["overlap_structure"] = overlap
     return result
@@ -755,7 +769,7 @@ def main():
             policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
             if budget:
                 report['attention_budget'] = budget
-            report.update(analyze_formal(inputs, matrix, native, actual, output, policy, **({'attention_budget': budget} if budget else {})))
+            report.update(analyze_formal(inputs, matrix, native, actual, output, policy, **({'attention_budget': budget, 'submitted': plan['source_sha256'] if plan else ()} if budget else {})))
             report["q6_complete"] = report["compute"]["complete"] and report["steps"]["complete"]
             report["q6_passed"] = report["compute"]["passed"] and report["steps"]["passed"]
             if case.overlap_grad_reduce:
