@@ -14,7 +14,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from statistics import median
 
-from context_budget import (PROTOCOL, bound_budget, cell_key, compare_held, digest, freeze, get_case,
+from context_budget import (ForwardLanes, PROTOCOL, bound_budget, cell_key, compare_held, digest, freeze, get_case,
                             source_snapshot)
 from context_budget_protocol import budget_windows, measured_window
 from context_budget_diagnostic import causal_pair
@@ -60,6 +60,10 @@ class Profile:
 
     def db(self, path):
         with sqlite3.connect(path) as conn:
+            conn.execute('CREATE TABLE TARGET_INFO_GPU (name, computeMajor, computeMinor)')
+            conn.execute("INSERT INTO TARGET_INFO_GPU VALUES ('CPU stream fixture',0,0)")
+            conn.execute('CREATE TABLE TARGET_INFO_SYSTEM_ENV (name,value)')
+            conn.executemany('INSERT INTO TARGET_INFO_SYSTEM_ENV VALUES (?,?)', [(k, 'fixture') for k in ('NvDriverVersion','CudaDriverVersion')])
             for name, cols, rows in [('NVTX_EVENTS', 'start,end,globalTid,text', self.ranges),
                     ('CUPTI_ACTIVITY_KIND_RUNTIME', 'start,globalTid,correlationId', self.launches),
                     *(('CUPTI_ACTIVITY_KIND_'+k, 'start,end,streamId,globalPid,correlationId', v) for k, v in self.activities.items())]:
@@ -160,7 +164,7 @@ def fixture(directory, rank, case):
         assert te.AttnFuncWithCPAndKVP2P.forward() == 'evaluation' and len(p.ranges) == size
     db = directory / f'rank{rank}.sqlite'; p.db(db)
     business = directory / f'rank{rank}.json'
-    business.write_text(json.dumps(dict(case=case.name, rank=rank, timing_mode='nvtx', recorded_steps=case.steps, warmup_steps=window.start, pilot_steps=case.pilot_steps,
+    business.write_text(json.dumps(dict(case=case.name, rank=rank, torch='CPU fixture', timing_mode='nvtx', recorded_steps=case.steps, warmup_steps=window.start, pilot_steps=case.pilot_steps,
         execution_completed=True, passed=True, synthetic_fixture=True, budget_diagnostic=dict(protocol=PROTOCOL, run=run,
         manifest='1'*64, qualification_sha256='2'*64, CUDA_DEVICE_MAX_CONNECTIONS='1', sources=source_snapshot(case)[1]))))
     if case.pilot_steps is None:
@@ -223,7 +227,7 @@ def placement():
     return result
 
 
-def simulated_window(case, directory, structural, binding, prices):
+def simulated_window(case, directory, structural, binding, bound):
     """Make a marked fixture of the 15-step low-intrusion capture shape. Use no native durations as prices."""
     from analyze_target_dense_q6 import capture_samples, Inputs, simulate_sample
     from target_dense_timing_matrix import expected_counts
@@ -256,7 +260,9 @@ def simulated_window(case, directory, structural, binding, prices):
     run = simulate_sample('event_on', 0, window[-1], ranks, None, directory/'simulation', python=sys.executable,
                           case=case, context_reports=reports, attention_budget=binding)
     attn = json.loads(Path(run['simulation']).read_bytes())['attention']
+    prices = bound.cells
     assert attn['budget_ref'] == binding and attn['budget_cells'] == prices and attn['no_pending_work']
+    assert attn['lane_regime'] == bound.lane_regime
     checked = Counter()
     for node in attn['nodes']:
         if role := node.get('budget_role'):
@@ -282,12 +288,12 @@ def drift_controls(case, directory, load, prices):
                 rejected[key] = refused(load, key)
             else:
                 bound = load()
-                assert prices == bound.prices and bound.source_drift['freeze_to_current'] == dict(refrozen=[], unobserved=[key])
+                assert prices == bound.cells and bound.source_drift['freeze_to_current'] == dict(refrozen=[], unobserved=[key])
                 changed[key] = bound.source_drift['freeze_to_current']
     return dict(reported=changed, gated=rejected, **load().source_drift)
 
 
-def misplacement_controls(parent):
+def misplacement_controls(case, parent):
     # Give the observed parent enough prefix to move either side of the limit while keeping total work fixed.
     p = deepcopy(parent); prefix = p['active_ms']/8
     p['active_ms'] += prefix
@@ -297,12 +303,12 @@ def misplacement_controls(parent):
         for key in ('positions', 'compute_positions'):
             w[key] = {name: v+prefix for name, v in w[key].items()}
     original = {r['role']: r['active_ms'] for r in p['roles']}
-    base = compare_held(p, original); assert base['passed']
+    base = compare_held(case, p, original, forward_lanes=ForwardLanes.INDEPENDENT); assert base['passed']
     controls = {}
     for label, multiplier in [('below', .8), ('above', 1.2)]:
         delta = multiplier * base['tolerance_ms']; misplaced = original.copy()
         misplaced['before'] -= delta; misplaced['after'] += delta
-        check = compare_held(p, misplaced); first = check['waits'][0]
+        check = compare_held(case, p, misplaced, forward_lanes=ForwardLanes.INDEPENDENT); first = check['waits'][0]
         assert check['passed'] == (label == 'below') and abs(check['compute_error_ms']) < 1e-9
         for field in ('readiness_error_ms', 'graph_readiness_error_ms'):
             assert math.isclose(first[field], -delta, abs_tol=1e-12)
@@ -358,6 +364,7 @@ def pilot_controls(case, directory, budget, profiles):
                 assert r['fraction_of_shorter'] == expected_fraction
                 assert r['overlap_ms'] == expected_fraction * min(r['lane0_active_ms'], r['lane1_active_ms'])
     dist, = summary['forward_overlap'].values(); assert (dist['min'], dist['median'], dist['max']) == (0., .5, 1.)
+    assert dist['verdict'] == 'refused'
     failures['freeze'] = refused(lambda: freeze(case, [pair], wd/'invalid-budget.json'), 'pilot diagnostics are report-only')
     # Rebind the first input's paths AND digests, so rejection is from its pilot identity.
     altered = deepcopy(budget); x = altered['inputs'][0]
@@ -389,7 +396,7 @@ def gate(directory, structural):
     hashes[sim] = digest(previous); profiles[1][0].write_text(json.dumps(earlier))
     qualified = [(*pair, pair[0].with_suffix('.strict.json')) for pair in profiles]
     b = freeze(case, qualified, path); checksum = digest(path)
-    bound = bound_budget(case, path, checksum); prices = bound.prices
+    bound = bound_budget(case, path, checksum); prices = bound.cells
     assert bound.source_drift['diagnostic_to_freeze']['1'] == dict(refrozen=[sim], unobserved=[])
     assert bound.source_drift['between_ranks'] == {sim: {str(x['rank']): x['sources'][sim] for x in b['inputs']}}
     training, held = budget_windows(case)
@@ -424,8 +431,8 @@ def gate(directory, structural):
     assert max(abs(w['graph_pooling_error_ms']) for c in b['comparisons'] for w in c['waits']) > 1e-4
     p = b['samples'][-1]['parents'][0]
     corrupted = {r['role']: r['active_ms'] for r in p['roles']}; corrupted['before'] += p['active_ms']
-    assert not compare_held(p, corrupted)['passed']
-    misplacements = misplacement_controls(p)
+    assert not compare_held(case, p, corrupted, forward_lanes=ForwardLanes.INDEPENDENT)['passed']
+    misplacements = misplacement_controls(case, p)
     errors = {}; load = lambda: bound_budget(case, path, checksum)
     errors['case'] = refused(lambda: bound_budget(get_case('dense_te_cp1'), path, checksum), 'wrong case')
     errors['digest'] = refused(lambda: bound_budget(case, path, '0'*64), 'frozen budget changed')
@@ -482,7 +489,7 @@ def gate(directory, structural):
         assert len(formal['limitations']) == 2 and {m.split()[0] for m in formal['limitations']} == {'event_on_nvtx','active_on_nvtx'}
     from probe_context_budget_controls import (formal_controls, freeze_controls, inventory_controls,
                                                 landmark_controls, lane_controls, launch_controls, training_launch_controls)
-    simulation = simulated_window(case, directory, structural, binding, prices)
+    simulation = simulated_window(case, directory, structural, binding, bound)
     controls = dict(launch=launch_controls(case, profiles[0], refused),
                     training_launch={r: training_launch_controls(case, directory, r, refused) for r in (0, 3)},
                     inventory=inventory_controls(case, directory, b, refused), landmarks=landmark_controls(case),

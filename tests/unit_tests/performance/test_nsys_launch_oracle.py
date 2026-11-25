@@ -607,3 +607,43 @@ def test_cp2_training_launch_witnesses(monkeypatch, tmp_path, rank):
     from probe_context_budget_controls import training_launch_controls
 
     training_launch_controls(get_case('dense_te_cp2'), tmp_path, rank, refused)
+
+
+def test_forward_lane_binding_requires_the_full_regime_and_a_decisive_release(monkeypatch):
+    monkeypatch.syspath_prepend(str(root / 'tests/integration/megatron_fidelity'))
+    from context_budget import ForwardLanes, get_case, lane_regime, measured_window, overlap_summary, protocol
+    from context_budget_analysis import forward_overlap
+
+    case = get_case('dense_te_cp2')
+    roles = ('setup', 'partial.0', 'partial.1', 'correction.0', 'correction.1')
+    groups = {k: [dict(launch_ns=t, start_ns=t+1, end_ns=t+2, correlation_id=t, activity='kernel',
+                       stream=slot, budget_owner=dict(role=k))]
+              for k, t, slot in zip(roles, range(0, 50, 10), (7, 7, 13, 7, 13), strict=True)}
+    identity = dict(case=case.name, device='CPU fixture', CUDA_DEVICE_MAX_CONNECTIONS='1')
+    serial = forward_overlap(groups, 0, [], True)
+    assert serial['verdict'] == 'serial-in-issue-order'
+    samples = [dict(rank=r, step=step, lane_identity=identity, lane_capture=dict(run=r), parents=[
+        dict(phase='forward', mb=mb, forward_overlap=[dict(serial, invocation=i) for i in range(protocol(case).invocations)])
+        for mb in range(case.microbatches)]) for r in range(case.world) for step in measured_window(case)]
+    window = overlap_summary(case, samples)
+    with pytest.raises(ValueError, match='delayed peer release control'):
+        lane_regime(case, window, [])
+    early = dict(release_ns=5, drain_start_ns=10, drain_end_ns=11, partial1=[15, 16, 17], correction0=[20, 21, 22])
+    for local, policy in [([20, 21, 22], ForwardLanes.READY), ([20, 104, 105], ForwardLanes.ORDERED)]:
+        late = dict(early, release_ns=100, partial1=[15, 101, 102], correction0=local)
+        controls = [dict(protocol='cp-peer-release-v1', rank=r, identity=identity,
+                         trials=[dict(early=early, delayed=late)]) for r in range(case.world)]
+        bound = lane_regime(case, window, controls)
+        assert bound['policy'] == policy and bound['invocations'] == 2560
+    ambiguous = dict(late, correction0=[103, 104, 105])
+    controls[0] = dict(controls[0], trials=[dict(early=early, delayed=ambiguous)])
+    with pytest.raises(ValueError, match='does not distinguish'):
+        lane_regime(case, window, controls)
+    samples[-1]['lane_identity'] = dict(identity, CUDA_DEVICE_MAX_CONNECTIONS='8')
+    changed = overlap_summary(case, samples)
+    assert changed['stage=1/position=1']['verdict'] == 'refused'
+    with pytest.raises(ValueError, match='refused forward lane window'):
+        lane_regime(case, changed, controls)
+    samples[-1]['lane_identity'] = identity
+    samples[-1]['parents'][-1]['forward_overlap'].pop()
+    assert overlap_summary(case, samples)['stage=1/position=1']['reasons'] == ['incomplete invocation window']

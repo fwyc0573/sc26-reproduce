@@ -7920,3 +7920,123 @@ only sees receipts of its own checkout).
 
 **Known limitation, recorded in `future.md`.** Evidence binds absolute source paths of the
 checkout that produced it.
+
+### 2026-11-26 02:45 HKT: ownership rules accepted on real data; recording waited 48 minutes for quota; two more assignments queued
+
+**Ownership correction accepted (`0c5fbf8`, implementer `58b6ee2d`).** Lead reruns from this
+checkout: report-only analysis of both real pilot profiles exits 0 without a wrapper (rank 0:
+810 activities outside attention parents, 16 bookkeeping activities 0.026560 ms, 243 replay I/O;
+rank 3: 864 / 19 activities 0.034401 ms / 284); every other sample equals the earlier survey;
+adversarial probe exit 0; structural anchor 411.97 ms; focused tests 42 passed. Limits: the
+bookkeeping pattern is registered for ranks 0 and 3 only (ranks 1 and 2 are refused until their
+profiles exist) and it contains the microbatch count of this case as written positions; both are to
+be generalized by pipeline stage once the four-rank diagnostics exist.
+
+**Recording `exp-1126-014929-746135` did not start until about 18:37Z.** It was created at
+17:49:29Z and stayed `Pending` ("Insufficient GPU quota … Queue remaining: H800=1"): the
+`codesign` H800 quota is shared and another user was starting many one-GPU jobs; our own
+one-GPU jobs (copy-order test 17:5xZ, `dense_te_cp1` rank 0 at 18:07Z) were admitted past the
+waiting four-GPU job. Found by a read-only reading at 18:24Z (Pi `cp2-recording-eta-1126`); the
+lead's earlier accounting had assumed the recording was running. It reached `Starting` on node
+`gpu-h800-0260` at about 18:37Z after two legacy rank jobs finished (18:27Z and before 18:35Z).
+Lesson: check the phase of a multi-GPU job before submitting further one-GPU jobs of the same
+task; a waiting multi-GPU job can be passed by smaller ones.
+
+**Ticket 01 jobs.** `dense_te_cp1` rank 0 `exp-1126-020727-516044` (running since 18:08Z, node
+`gpu-h800-0157`), rank 1 `exp-1126-023815-170597` (created 18:38Z after the recording was bound;
+admission counted the recording through a sibling receipt placed in the CP worktree's task
+directory, nodes `0157` and `0260` excluded).
+
+**Legacy `dense_overlap` (marker `20261121b3formal6`).** `exp-1125-211214-774277` and
+`exp-1125-211505-755540` Succeeded (the latter at 18:27:16Z); `exp-1125-211010-915924` still
+running.
+
+**Implementer queue (one request at a time on the host service).** `05521516` elapsed-time
+landmarks in an unprofiled replay (budgets worktree, running); `c783f587` forward lane order bound
+to the measured regime (`codex/assignment_cp2_forward_lane_order_1126.md`, this checkout, files
+not bound by the recording, queued).
+
+### 2026-11-26 02:50 HKT: elapsed-time landmark instrument accepted on CPU (budgets worktree `6dc97a3`)
+
+**What it is (review `0cc4bf8d` F001, implementer `05521516`).** A separate replay purpose of the
+operand-qualified `dense_te_cp2` replay, without the profiler: `--attention-replay landmarks`
+records CUDA-event positions of the observed boundaries of every attention invocation (parent
+origin and end, setup, post issue and return, each partial and correction, joins, replay copies,
+exposed waits) on the stream that does the work; `--attention-replay marker-free` is the ordinary
+two-step `on` replay used as the control that shows how much the landmarks themselves cost.
+`report_attention_landmarks.py` checks that the role increments, transport, replay input/output,
+exposed waits and remainder add up to the independent command duration, and compares marked
+against control. Ordinary formal modes install nothing; the output is refused as timing evidence.
+No price, projection or simulator graph changed.
+
+**Lead reruns from the budgets checkout.** Adversarial budget probe exit 0; structural anchor
+411.97 ms; focused tests 57 passed (42 + 15 new); worker script syntax and `git diff --check`
+clean. `probe_context_operands.py` could not be rerun by the lead: its four-process gloo group
+fails in the lead's namespace with `Operation not permitted`, and the unchanged probe of this
+checkout fails the same way (control, `lm1852-operands-base.log`), so this is the lead's
+environment; the implementer's run on the host exited 0
+(`/data/ycfeng/tmp/codex-implement/05521516-752a-4a67-90fa-bc8b38b0cae0/operands-final.log`).
+NOT RUN on GPU: marker intrusion and every numerical price.
+
+**Evidence binding.** The change touches four files bound by the running recording
+(`target_dense_fake_work.py`, `context_operand_runtime.py`, `context_budget_protocol.py`,
+`target_dense_timing_matrix.py`). It stays in the budgets worktree until the recording and its
+qualification are released; then it is brought into this checkout, where the released pilot
+operands are bound, and the report-only pilot runs on one H800
+(`run_attention_landmark_pilot.sh`, ranks 3 and 0, marked and control, about 30 minutes).
+The existing drift rule reports the changed harness files; pinned target and library sources are
+unchanged (9 of 9 gating digests equal).
+
+**Implementer queue is shared.** The host service serves other projects too; `c783f587` (forward
+lane order) was still queued at 18:46Z behind requests of two other projects. Fifteen-step
+recording is running on `gpu-h800-0260` (in-progress business receipt written 18:41Z).
+
+### 2026-11-26 03:35 HKT: forward lane order accepted on CPU (`7352cd5`); late-peer policy sent to review; legacy case status
+
+**Forward lane order (review `0cc4bf8d` F004), completed on CPU.** Implementer `c783f587`
+(report `codex-implement-c783f587-d316-47c8-9f64-b877f404ec39/implementation.md`). The attention
+graph emits the library's forward sweeps in issue order; the schedule applies one rank-local
+resource order when the bound evidence shows that the two lanes never overlap. Three named
+policies: independent streams (structural default), serial with the device queue holding issue
+order, serial with a ready stream allowed to run. The held-out projection runs the same registered
+graph. Budget artifact format 4 binds device, driver, library source, connection setting, per-rank
+window evidence and the release policy.
+
+Lead reruns in this checkout (logs `/data/ycfeng/tmp/cp2-budgets-accept-1125/f4a1925-*`):
+
+| Check | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| `probe_context_budget.py` (fresh directory) | exit 0 | exit 0 | PASS |
+| Structural anchor via `native_replay.py` | 411.97 ms | 411.97 ms | PASS |
+| Focused tests (two files) | all pass | 46 passed | PASS |
+| Report-only on the real pilot profiles, ranks 0 and 3 | exit 0, 64 of 64 forward invocations serial in issue order | exit 0, 64 of 64 on both | PASS |
+| `git diff --check`, changed files inside the allowed seven | clean | clean | PASS |
+
+Not measured: which serial policy holds when the peer's tensor arrives late. In the one-GPU replay
+the recorded tensor is always copied 330 to 778 µs before it is needed, so the replay cannot show
+it. Model fixture: the two policies differ by 2 ms at the join (18 against 16 ms) for a release at
+12 ms.
+
+**Decision routed to review `bf6c98bb`** (`codex/review_request_cp2_late_peer_policy_1126.md`):
+whether the implementer's one-GPU gated control answers the native question. Lead's concern: the
+control gates a CUDA event, while natively the dependency is an NCCL receive whose kernel is
+launched when the exchange is posted; with one device connection it may hold later local work from
+the post, a behaviour neither serial policy describes. Alternative: a short native four-rank
+profile read for structure only, not one of the acceptance cells. In-progress.
+
+**Assigned `fa360652`** (`codex/assignment_cp2_lane_binding_entry_1126.md`): the numerical entry
+point keeps the binding and applies the policy to the replay's graphs
+(`simulate_trace_step.py`, not bound by the recording). In-progress.
+
+**Legacy `dense_overlap` case** (worktree `trace-fidelity-target-reductions`). Ranks 1 to 3 of
+marker `20261121b3formal6`: 12 of 12 commands PASS, released (`0d43e45`). Rank 0 was preempted
+after 2 of 12 commands; its release is refused because the platform keeps a stale `running`
+container state; the receipt stays unreleased and is not evidence. Implementer `5bd9fe83` ported
+the faster hashing (`18eb1c5`, 15 identity tests pass on the lead's rerun) and found that rank 0
+cannot be rerun alone: the formal comparison builds every fake-rank receipt name from one replay
+marker. Options, a user decision: a fresh four-rank matrix (about 22 H800-hours), a changed
+provenance rule that lets one comparison combine two markers, or defer. Pending the user.
+
+**Fifteen-step recording** `exp-1126-014929-746135`: iteration 13 of 15 at 19:19:38Z, about
+170 s per iteration, 856 GB written; terminal receipts and CPU qualification pending (executor
+`cp2-order-pilot-1125` turn 7). CP1 control: rank 0 strict replay exact, both rank jobs running.

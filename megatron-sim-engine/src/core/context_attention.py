@@ -1,6 +1,8 @@
 """Schedule matched context attention exchanges on the participating ranks' clocks."""
 from collections import defaultdict
 from dataclasses import dataclass
+from enum import Enum
+from heapq import heappop, heappush
 from collections.abc import Callable
 import math
 
@@ -51,14 +53,23 @@ class Transfer:
                       'p2p_src_index': 0, 'p2p_dst_index': 1, 'p2p_direction': '0->1'})
 
 
+class ForwardLanes(str, Enum):
+    INDEPENDENT = 'independent-streams'
+    ORDERED = 'serial-in-issue-order/queue-held'
+    READY = 'serial-in-issue-order/ready-stream'
+
+
 class AttentionGraph:
     """One forward or backward parent per rank. Edges, not host timestamps, set readiness."""
 
-    def __init__(self, identity, parents, costs):
+    def __init__(self, identity, parents, costs, *, forward_lanes=None):
         self.identity = identity
         self.parents = parents
         self.costs = costs
-        self.nodes = {}
+        self.forward_lanes = None if forward_lanes is None else ForwardLanes(forward_lanes)
+        self.landmarks = {}
+        self._submissions = {}
+        self.nodes = self._submissions
         self.transfers = {}
         self.requests = {}
         self.joins = {}
@@ -76,16 +87,71 @@ class AttentionGraph:
         return key
 
     def schedule(self, predict, mpu):
-        for key, node in self.nodes.items():
+        serial = (self.forward_lanes in (ForwardLanes.ORDERED, ForwardLanes.READY)
+                  and any(p.attention_phase == 'forward' for p in self.parents.values()))
+        # Resource edges belong to this schedule. A different release can reverse them
+        # without changing any submitted work or stream dependency.
+        nodes = ({k: dict(n, issue_index=i) for i, (k, n) in enumerate(self._submissions.items())}
+                 if serial else self._submissions)
+        self.nodes = nodes
+
+        def ready(node):
+            return (max(nodes[p]['finish_ms'] for p in node['predecessors'])
+                    if node['predecessors'] else self.arrivals[node['rank']])
+
+        last_compute = {}
+        def resource(node):
+            if serial and 'stream_slot' in node and node['phase'] == 'forward':
+                return last_compute.get(node['rank'])
+            return None
+
+        def finish(key):
+            node = nodes[key]
             if key in self.transfers:
                 request = self.transfers[key].request(mpu)
                 node['duration_ms'] = predict(request)
                 self.requests[key] = request
                 if not math.isfinite(node['duration_ms']) or node['duration_ms'] <= 0:
                     raise ValueError(f'Invalid predicted transfer duration for {key}: {node["duration_ms"]}')
-            starts = [self.nodes[p]['finish_ms'] for p in node['predecessors']]
-            ready = max(starts) if starts else self.arrivals[node['rank']]
-            node.update(ready_ms=ready, finish_ms=ready + node['duration_ms'])
+            if prior := resource(node):
+                node['resource_predecessor'] = prior
+                if prior not in node['predecessors']:
+                    node['predecessors'] = [*node['predecessors'], prior]
+            if 'stream_slot' in node:
+                last_compute[node['rank']] = key
+            start = ready(node)
+            node.update(ready_ms=start, finish_ms=start + node['duration_ms'])
+
+        if not serial or self.forward_lanes is not ForwardLanes.READY:
+            for key in nodes:
+                finish(key)
+            return
+
+        # A stream-enqueued wait can leave a later submission runnable. Order runnable
+        # nodes by earliest service time; TE issue order breaks ties on a free resource.
+        children = defaultdict(list)
+        remaining = {}; queue = []; ordered = {}
+        for issue, (key, node) in enumerate(nodes.items()):
+            remaining[key] = len(node['predecessors'])
+            for pred in node['predecessors']:
+                children[pred].append((issue, key))
+            if not remaining[key]:
+                heappush(queue, (ready(node), issue, key))
+        while queue:
+            t, issue, key = heappop(queue)
+            prior = resource(nodes[key])
+            if prior and nodes[prior]['finish_ms'] > t:
+                heappush(queue, (nodes[prior]['finish_ms'], issue, key))
+                continue
+            finish(key)
+            ordered[key] = nodes[key]
+            for child_issue, child in children[key]:
+                remaining[child] -= 1
+                if not remaining[child]:
+                    heappush(queue, (ready(nodes[child]), child_issue, child))
+        if len(ordered) != len(nodes):
+            raise ValueError(f'{self.identity}: cyclic attention dependencies')
+        self.nodes = ordered
 
 
 def cell_key(stage, position, phase, role):
@@ -101,11 +167,31 @@ def ring_roles(phase, degree):
             *(block_role(kind, i) for i in range(degree) for kind in ('partial', 'correction')))
 
 
-def p2p_attention(graph, phase, invocations):
-    """TE's causal BF16 ring: alternating forward streams, synchronous dKV correction in backward."""
+def matched_posts(graph, suffix, use, exchanges):
+    posts, handles = defaultdict(list), defaultdict(list)
+    for edge in exchanges:
+        pair = []
+        for endpoint in (edge.send, edge.recv):
+            post = graph.node('post', endpoint.rank, f'{suffix}/{endpoint.name}', [use[endpoint.rank]])
+            posts[endpoint.rank].append(post)
+            pair.append(post)
+        link = graph.node('transfer', None, suffix, pair, identity=edge.identity)
+        graph.transfers[link] = edge
+        for endpoint in (edge.send, edge.recv):
+            handles[endpoint.rank].append(link)
+    return posts, handles
+
+
+def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts, price=None):
+    """Emit TE sweeps in issue order, retaining each stream's real dependencies."""
     members = graph.parents
+    degree = len(members) if degree is None else degree
+    forward = phase == 'forward'
+
+    index = 0
     def work(kind, rank, suffix, dependencies, role):
-        node = graph.node(kind, rank, suffix, dependencies, graph.costs(rank, role))
+        duration = graph.costs(rank, role) if price is None else price(index, role)
+        node = graph.node(kind, rank, suffix, dependencies, duration)
         graph.nodes[node]['budget_role'] = role
         return node
 
@@ -115,36 +201,36 @@ def p2p_attention(graph, phase, invocations):
             previous = {r: work('non_attention', r, f'inv{index}/gap', [previous[r]], 'between') for r in members}
         previous = {r: work('attention_setup', r, f'inv{index}', [previous[r]], 'setup') for r in members}
         stream = {r: [previous[r], previous[r]] for r in members}
-        handles = {r: [] for r in members}
+        handles = defaultdict(list)
         correction = previous.copy()
-        # One partial per KV block, including the block this rank owns.
-        for block in range(len(members)):
-            slot = block % 2 if phase == 'forward' else 0
-            suffix = f'inv{index}/block{block}'
-            use = {r: graph.node('first_use', r, suffix, [stream[r][slot], *handles[r]]) for r in members}
-            posts = defaultdict(list)
-            current = defaultdict(list)
-            for edge in exchanges.get(block, ()):
-                pair = []
-                for endpoint in (edge.send, edge.recv):
-                    post = graph.node('post', endpoint.rank, f'{suffix}/{endpoint.name}', [use[endpoint.rank]])
-                    posts[endpoint.rank].append(post)
-                    pair.append(post)
-                link = graph.node('transfer', None, suffix, pair, identity=edge.identity)
-                graph.transfers[link] = edge
-                for endpoint in (edge.send, edge.recv):
-                    current[endpoint.rank].append(link)
-            for rank in members:
-                partial = work('partial_attention', rank, suffix, [use[rank], *posts[rank]], block_role('partial', block))
-                # Forward merges the two streams' partial results in block order. Backward also
-                # drains both current Work handles before correcting/forwarding the dKV buffer.
-                drain = current[rank] if phase == 'backward' else []
-                correction[rank] = work('correction', rank, suffix,
-                    [partial, correction[rank], *drain], block_role('correction', block))
-                stream[rank][slot] = correction[rank]
-            handles = current
+        partial = {}
+        for sweep in range(degree + int(forward)):
+            if sweep < degree:
+                slot = sweep % 2 if forward else 0
+                suffix = f'inv{index}/block{sweep}'
+                use = {r: graph.node('first_use', r, suffix, [stream[r][slot], *handles[r]]) for r in members}
+                posts, handles = post(graph, suffix, use, exchanges.get(sweep, ()))
+                for r in members:
+                    deps = [use[r], *posts[r]]
+                    partial[r, sweep] = work('partial_attention', r, suffix, deps, block_role('partial', sweep))
+                    graph.nodes[partial[r, sweep]]['stream_slot'] = slot
+                    if sweep in exchanges:
+                        graph.landmarks[r, index, sweep] = dict(post=use[r], local_ready=use[r] if forward else partial[r, sweep])
+            block = sweep - int(forward)
+            if block >= 0:
+                for r in members:
+                    deps = [partial[r, block], correction[r]]
+                    if not forward:
+                        deps.extend(handles[r])  # dQ is in the partial; dKV consumes this drain.
+                    correction[r] = work('correction', r, f'inv{index}/block{block}', deps, block_role('correction', block))
+                    slot = block % 2 if forward else 0
+                    graph.nodes[correction[r]]['stream_slot'] = slot
+                    stream[r][slot] = correction[r]
         previous = {r: graph.node('join', r, f'inv{index}', [*stream[r], correction[r], *handles[r]]) for r in members}
-        if phase == 'forward':
+        if forward:
+            for r in members:
+                for block in exchanges:
+                    graph.landmarks[r, index, block]['join'] = previous[r]
             previous = {r: work('attention_finish', r, f'inv{index}', [previous[r]], 'finish') for r in members}
     graph.joins = {r: work('non_attention', r, 'tail', [previous[r]], 'after') for r in members}
 

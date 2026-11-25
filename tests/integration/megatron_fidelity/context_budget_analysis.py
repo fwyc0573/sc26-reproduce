@@ -1,6 +1,7 @@
 """Resolve qualified replay launches to occurrences of the roles serialized by the ring graph."""
 from bisect import bisect_right
 from collections import defaultdict
+from itertools import groupby
 import re
 
 from analyze_nsys_launches import breakdown, cmd_identity, innermost, launch_phase
@@ -139,7 +140,7 @@ class CausalPairInvocation:
         if self.lanes[1][0] <= t < self.lanes[2][1]:
             # The same host sweep can issue both roles: only the correlated stream selects one.
             slots = self.streams[row['stream']]
-            if self.report_only and not slots:
+            if self.report_only and len(slots) != 1:
                 return 'unresolved_lane'
             require(len(slots) == 1, f'{self.where}: unknown or ambiguous mixed stream for correlation {row["correlation_id"]}')
             return block_role('partial', 1) if slots == {1} else block_role('correction', 0)
@@ -147,13 +148,31 @@ class CausalPairInvocation:
         sweep, slot = lane
         # The two unmixed sweeps must agree with their stream anchors.
         slots = self.streams[row['stream']]
+        if self.report_only and slots != {slot}:
+            return 'unresolved_lane'
         require(slots == {slot}, f'{self.where}: ambiguous stream {row["stream"]}, correlation {row["correlation_id"]}')
         return block_role('partial', sweep) if sweep < 2 and slots == {sweep % 2} else block_role('correction', sweep - 1)
 
 
+FORWARD_ISSUE = ('setup', 'partial.0', 'partial.1', 'correction.0', 'correction.1')
+
+
+def lane_verdict(row):
+    expected = [*FORWARD_ISSUE, *(['finish'] if 'finish' in row['times'] else [])]
+    if (row['missing'] or row['role_runs'] != expected or any(len(s) != 1 for s in row['streams'])
+            or len(row['streams']) != 2 or row['streams'][0] == row['streams'][1]):
+        return 'refused'
+    if row['overlap_ms'] > 0:
+        return 'overlapping'
+    if all(row['times'][a]['last_end_ns'] <= row['times'][b]['first_launch_ns'] for a,b in zip(expected, expected[1:])):
+        return 'serial-in-issue-order'
+    return 'refused'
+
+
 def forward_overlap(groups, i, missing_roles, scopes_complete):
-    local = groups['partial.0'] + groups['correction.0']
-    remote = groups['partial.1']
+    roles = {k: groups.get(k, []) for k in (*FORWARD_ISSUE, 'finish')}
+    local = roles['partial.0'] + roles['correction.0']
+    remote = roles['partial.1'] + roles['correction.1']
 
     def measure(select):
         a, b = ([(r['start_ns'], r['end_ns']) for r in lane if select(r)] for lane in (local, remote))
@@ -162,25 +181,35 @@ def forward_overlap(groups, i, missing_roles, scopes_complete):
         return dict(lane0_active_ms=x/1e6, lane1_active_ms=y/1e6, overlap_ms=both/1e6 if x and y else None,
                     fraction_of_shorter=both/min(x, y) if x and y else None)
 
-    first = min((r['launch_ns'] for r in remote), default=None)
-    earlier = [r['end_ns'] for r in local if first is not None and r['launch_ns'] < first]
     missing = list(missing_roles)
+    missing.extend(k for k in FORWARD_ISSUE if not roles[k] and k not in missing)
     if not scopes_complete: missing.append('lane scopes')
     if groups.get('unresolved_lane'): missing.append('unresolved stream')
-    all_work = measure(lambda _: True)
-    if not missing and all_work['fraction_of_shorter'] is None: missing.append('empty lane')
-    ordered = sorted((r for rows in groups.values() for r in rows), key=lambda r: (r['launch_ns'], r['correlation_id']))
-    return dict(invocation=i, missing=missing, **all_work, kernels=measure(lambda r: r['activity']=='kernel'),
-                memory=measure(lambda r: r['activity']!='kernel'), lane1_first_launch_ns=first,
-                earlier_lane0_last_end_ns=max(earlier, default=None),
-                lane1_issued_with_lane0_outstanding=(bool(earlier and first < max(earlier)) if not missing else None),
-                launch_order=[r['budget_owner']['role'] for r in ordered])
+    if any(r['stream'] is None for r in local + remote): missing.append('missing stream ID')
+    streams = [sorted({r['stream'] for r in lane if r['stream'] is not None}) for lane in (local, remote)]
+    if any(len(s) != 1 for s in streams) or streams[0] == streams[1]:
+        missing.append('two distinct streams')
+    ordered = sorted((r for rows in roles.values() for r in rows), key=lambda r: (r['launch_ns'], r['correlation_id']))
+    if any(not r['launch_ns'] <= r['start_ns'] < r['end_ns'] for r in ordered):
+        missing.append('launch/device times')
+    runs = [k for k, _ in groupby(r['budget_owner']['role'] for r in ordered)]
+    times = {k: dict(first_launch_ns=min(r['launch_ns'] for r in rows), last_launch_ns=max(r['launch_ns'] for r in rows),
+                     first_start_ns=min(r['start_ns'] for r in rows), last_end_ns=max(r['end_ns'] for r in rows))
+             for k, rows in roles.items() if rows}
+    gaps = {f'{a}->{b}': times[b]['first_launch_ns'] - times[a]['last_end_ns']
+            for a, b in zip(runs, runs[1:])}
+    work = measure(lambda _: True)
+    row = dict(invocation=i, missing=missing, streams=streams, role_runs=runs, times=times,
+               issue_gaps_ns=gaps, **work, kernels=measure(lambda r: r['activity']=='kernel'),
+               memory=measure(lambda r: r['activity']!='kernel'))
+    row['verdict'] = lane_verdict(row)
+    return row
 
 
-def active_clock(rows):
-    """Cumulative interval union at a device timestamp; dispatch gaps never advance this clock."""
+def interval_clock(intervals):
+    """Cumulative union up to a timestamp, in the units of the intervals."""
     starts, ends, totals = [], [], []
-    for a, b in sorted((r['start_ns'], r['end_ns']) for r in rows):
+    for a, b in sorted(intervals):
         if ends and a <= ends[-1]:
             ends[-1] = max(ends[-1], b)
         else:
@@ -188,8 +217,13 @@ def active_clock(rows):
             starts.append(a); ends.append(b)
     def clock(t):
         j = bisect_right(starts, t) - 1
-        return (totals[j] + min(ends[j], t) - starts[j]) / 1e6 if j >= 0 else 0.
+        return totals[j] + min(ends[j], t) - starts[j] if j >= 0 else 0.
     return clock
+
+
+def active_clock(rows):
+    clock = interval_clock((r['start_ns'], r['end_ns']) for r in rows)
+    return lambda ns: clock(ns) / 1e6
 
 
 def attribute_step(step, marks, diagnostic, summarize, commands):
@@ -322,6 +356,11 @@ def attribute_step(step, marks, diagnostic, summarize, commands):
             if phase == 'forward':
                 row = forward_overlap({role: groups[uid, i, role] for role in roles}, i, missing, strategy.lane_scopes_complete)
                 require(report_only or not row['missing'], f'{uid}/inv{i}: {row["missing"]}')
+                post, drain = strategy.posts[0], strategy.drains[0]
+                copy = copies[uid, i, 0]
+                row['peer'] = dict(post_host_ns=[post['start'], post['end']], drain_host_ns=[drain['start'], drain['end']],
+                                   copy_first_launch_ns=min((r['launch_ns'] for r in copy), default=None),
+                                   copy_last_end_ns=max((r['end_ns'] for r in copy), default=None))
                 overlap.append(row)
         # The copy completion is an external readiness observation. Use a clock which advances
         # only during actual compute or replay-copy activity; host dispatch gaps cost nothing.
