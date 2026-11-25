@@ -7955,3 +7955,38 @@ running.
 landmarks in an unprofiled replay (budgets worktree, running); `c783f587` forward lane order bound
 to the measured regime (`codex/assignment_cp2_forward_lane_order_1126.md`, this checkout, files
 not bound by the recording, queued).
+
+### 2026-11-26 02:50 HKT: elapsed-time landmark instrument accepted on CPU (budgets worktree `6dc97a3`)
+
+**What it is (review `0cc4bf8d` F001, implementer `05521516`).** A separate replay purpose of the
+operand-qualified `dense_te_cp2` replay, without the profiler: `--attention-replay landmarks`
+records CUDA-event positions of the observed boundaries of every attention invocation (parent
+origin and end, setup, post issue and return, each partial and correction, joins, replay copies,
+exposed waits) on the stream that does the work; `--attention-replay marker-free` is the ordinary
+two-step `on` replay used as the control that shows how much the landmarks themselves cost.
+`report_attention_landmarks.py` checks that the role increments, transport, replay input/output,
+exposed waits and remainder add up to the independent command duration, and compares marked
+against control. Ordinary formal modes install nothing; the output is refused as timing evidence.
+No price, projection or simulator graph changed.
+
+**Lead reruns from the budgets checkout.** Adversarial budget probe exit 0; structural anchor
+411.97 ms; focused tests 57 passed (42 + 15 new); worker script syntax and `git diff --check`
+clean. `probe_context_operands.py` could not be rerun by the lead: its four-process gloo group
+fails in the lead's namespace with `Operation not permitted`, and the unchanged probe of this
+checkout fails the same way (control, `lm1852-operands-base.log`), so this is the lead's
+environment; the implementer's run on the host exited 0
+(`/data/ycfeng/tmp/codex-implement/05521516-752a-4a67-90fa-bc8b38b0cae0/operands-final.log`).
+NOT RUN on GPU: marker intrusion and every numerical price.
+
+**Evidence binding.** The change touches four files bound by the running recording
+(`target_dense_fake_work.py`, `context_operand_runtime.py`, `context_budget_protocol.py`,
+`target_dense_timing_matrix.py`). It stays in the budgets worktree until the recording and its
+qualification are released; then it is brought into this checkout, where the released pilot
+operands are bound, and the report-only pilot runs on one H800
+(`run_attention_landmark_pilot.sh`, ranks 3 and 0, marked and control, about 30 minutes).
+The existing drift rule reports the changed harness files; pinned target and library sources are
+unchanged (9 of 9 gating digests equal).
+
+**Implementer queue is shared.** The host service serves other projects too; `c783f587` (forward
+lane order) was still queued at 18:46Z behind requests of two other projects. Fifteen-step
+recording is running on `gpu-h800-0260` (in-progress business receipt written 18:41Z).
