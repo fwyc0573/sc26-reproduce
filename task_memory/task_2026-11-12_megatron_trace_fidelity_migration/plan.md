@@ -484,3 +484,48 @@ Port frontier1115hy: Native Dense completepublication60/240/814/1822source relea
 Target Torch2.11 state-audit prerequisite1117l: unlike old eager/backward-only observation, AOTAutograd requires forward graph generation and deterministic backward execution to agree. The target observer scopes its existing deterministic diagnostic context around train_step and records this scope. Native fusion stays enabled; default/off timing remains a separate unmodified configuration. Complete matched target native/fake state must use this same diagnostic scope. CPU proofs do not establish CUDA or timing acceptance.
 
 Batch capture checkpoint zzdg, 2026-11-19: the native `get_batch` capture slice is complete for CPU admission. Company CPU `exp-1119-162906-586335` Succeeded/exit0/restart0 with 936 unchanged source hashes; 41 regressions pass and actual PP2/PP8 native pipeline traces replay all ranks to completion with get_batch/forward/backward equal to microbatches. The PP2 deadlock came from the simulator pairing a standalone steady `recv_forward` with the following `get_batch`; the fix keeps the fused path only for native partner pairs. Next: (1) P3 label the late loss-scale autograd root and diagnose the remaining 5 kernels/32 memcpy per sample, then a new CPU readiness job because the GPU launcher binds `core020_capture.py`/`cmd.py`; (2) Dense 4×1 H800 CUDA timing recapture with get_batch (zzdh launcher, readiness rebound if sources change), optionally a parallel 4 H800 native observer rerun within the 8 H800 ceiling; (3) actual four-rank simulator admission. TP2 broadcast numerical prediction, Qwen CUDA timing, overlap, formal B/A and P7 remain unfinished. Scope, target, thresholds and protocol unchanged.
+
+## Context-parallel support, 2026-11-25
+
+New capability on the pinned 0.20.0 target: context parallelism (CP), covering both the Megatron-Core
+capture hijack and the simulator engine. Scope, thresholds and protocol are unchanged; CP cases are
+additions and no registered case changes its configuration, evidence identity or published result.
+
+Design record: `design_context_parallel.md`. Independent design review:
+`codex-review-faf3fdec-f193-437b-9ca1-8e6bc0bf59b7/review.md` (verdict `changes_required` on the
+initial design assumptions; three P1 and two P2 findings).
+
+Tickets own the behaviour, acceptance criteria and status. This section keeps only scope, the
+dependency graph and the verification strategy.
+
+Dependency graph: `01 -> 02 -> 03 -> 04`. Strictly linear; no parallel ticket work.
+
+- `tickets/01-dense-te-control.md` — dense Transformer Engine case at CP1.
+- `tickets/02-cp2-exchanges-captured-and-predicted.md` — CP2 structural path.
+- `tickets/03-cp2-operands-qualified-and-compared.md` — CP2 numerical result.
+- `tickets/04-cp4-ring-distinct-peers.md` — CP4 ring and the timing-model choice.
+
+Decisions taken before the tickets were written, both by the user:
+
+- The CP2 core is split into a structural ticket (02) and a numerical ticket (03) rather than one
+  combined ticket, so a structural failure does not consume a GPU window reserved for calibration.
+- Only the default `p2p` communication spine is planned now. The gradient-group, sequence-parallel,
+  gradient-overlap and MoE extensions are recorded in `future.md` and are not tickets.
+
+Verification strategy: each ticket is accepted on the established protocol — 5 warmup plus 10
+measured steps, 3 repetitions, every rank, untrimmed samples, absolute and relative errors, 5% per
+total and per phase compute and 10% whole step — and on evidence produced for that ticket's own case.
+A failure is an acceptable ticket outcome only when it is attributed; ticket 01 exists so that a CP
+failure can be attributed to either the Transformer Engine baseline or the CP addition. Structural
+acceptance in ticket 02 must come from the formal entry point, not from an isolated resolver or
+backend test. GPU windows stay inside the existing aggregate eight-H800 ceiling.
+
+Two corrections this design round made to the project's own stated position, both verified locally:
+
+- The registered Transformer Engine cases are measured and diagnosed, **not** passing baselines.
+  `expert_replicas` passes 88 of 96 compute cells with `q6_passed=False`; `tensor_parallel` passes 85
+  of 96 and 0 of 3 steps. They are controls to cite, not a baseline to inherit.
+- The simulator drops CP work before prediction at one tensor-parallel and one expert-parallel rank,
+  because the per-command parallel-dimension table lists only tensor and expert for forward and
+  backward. The communication domain itself already resolves CP point-to-point correctly, so the cost
+  resolver was never the gap.

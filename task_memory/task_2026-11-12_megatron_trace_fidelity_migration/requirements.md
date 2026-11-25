@@ -348,3 +348,23 @@ Question: ds4-exec Pi turns fail with HTTP 403 `model deepseek-v4.1-flash-sys is
 ```
 
 The user will restore the ds4-exec model access, or supply a replacement model. Platform operations stay on ds4-exec; B.4 GPU work waits until the route works again. Independent B.3 implementation continues.
+
+## Context-parallel support, 2026-11-25
+
+[Original Request] 调用codex-review，与其探讨：如何在v0.20.0版本的基础上添加对cp的支持（需要同时覆盖
+megatron core 的haijack 和 simulator engine）。创建tickets，实现与校准。
+
+Read as: add context-parallel (CP) support on the pinned Megatron-Core 0.20.0 target, covering both
+the capture hijack over Megatron-Core and the simulator engine; discuss the design with an
+independent review first; then create tickets, implement, and calibrate.
+
+Explicit decisions:
+
+- The CP2 core work is split into a structural ticket and a numerical ticket, rather than one
+  combined ticket. Asked and answered 2026-11-25.
+- Only the default `p2p` communication spine is planned now, tickets 01 through 04. The
+  gradient-group, sequence-parallel, gradient-overlap and MoE extensions are deferred to `future.md`
+  and are not tickets. Asked and answered 2026-11-25.
+
+Standing instruction carried forward: delegate detailed implementation work to `codex-implement` and
+route key decisions and junctures to `codex-review`.
