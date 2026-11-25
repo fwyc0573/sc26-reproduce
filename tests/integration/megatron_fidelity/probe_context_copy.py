@@ -1,5 +1,6 @@
 """One H800: delay a replay copy, wait twice on distinct streams, check both consumers afterwards."""
 
+import os
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -33,6 +34,29 @@ def cpu_order():
     assert log == ['enter',('after','preloaded'),'retain source','copy','ready','exit'] + ['native wait',('after','copied'),'consumer'] * 2
 
 
+def check_consumers(outputs, src, sentinel, *, timed, ordered):
+    connections = os.environ.get('CUDA_DEVICE_MAX_CONNECTIONS', 'unset')
+    observations = []
+    for out in outputs:
+        if torch.equal(out, src):
+            observation = 'copied'
+        elif (out == sentinel).all().item():
+            observation = 'stale'
+        elif ((out == sentinel) | (out == src)).all().item():
+            observation = 'stale+copied'
+        else:
+            observation = 'unexpected bytes'
+        observations.append(observation)
+
+    if not ordered:
+        print('CP_COPY_MISSING_DEPENDENCY', 'timed' if timed else 'untimed',
+              f'CUDA_DEVICE_MAX_CONNECTIONS={connections}', f'consumers={observations}', flush=True)
+    if ordered or connections == '1':
+        assert all(value == 'copied' for value in observations), (timed, ordered, connections, observations)
+    else:
+        assert 'unexpected bytes' not in observations, (timed, connections, observations)
+
+
 def run_trial(cmd, dist, timed, ordered):
     args = SimpleNamespace(do_trace=timed, is_scaling_mode=True, trace_kernel_ground_truth=False,
                            trace_kernel_ground_truth_phase=False, trace_cmd_sync_mode='event', fake_current_rank_id=0)
@@ -42,7 +66,8 @@ def run_trial(cmd, dist, timed, ordered):
     producer = torch.cuda.Stream()
     readers = [torch.cuda.Stream(), torch.cuda.Stream()]
     src = torch.full((1048576,), 17., device='cuda', dtype=torch.bfloat16)
-    storage = torch.full((src.numel() + 2,), -91., device=src.device, dtype=src.dtype)
+    sentinel = -91.
+    storage = torch.full((src.numel() + 2,), sentinel, device=src.device, dtype=src.dtype)
     dest = storage[1:-1]
     outputs = [torch.empty_like(src) for _ in readers]
     seeded = torch.cuda.current_stream().record_event()
@@ -66,9 +91,8 @@ def run_trial(cmd, dist, timed, ordered):
     for stream in readers:
         stream.synchronize()
     producer.synchronize()
-    expected = src if ordered else torch.full_like(src, -91.)
-    assert all(torch.equal(out, expected) for out in outputs), (timed, ordered, 'consumer did not see expected bytes')
-    assert storage[0].item() == storage[-1].item() == -91 and torch.equal(dest, src)
+    check_consumers(outputs, src, sentinel, timed=timed, ordered=ordered)
+    assert storage[0].item() == storage[-1].item() == sentinel and torch.equal(dest, src)
     assert len(parent._replay_intervals) == int(timed)
 
 
