@@ -1,7 +1,9 @@
 """Observe dense native/fake work identity before accepting timing comparisons."""
 
 import argparse
-from contextlib import contextmanager
+from collections import deque
+from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import ExitStack, contextmanager
 from functools import wraps
 import hashlib
 import json
@@ -37,16 +39,105 @@ def tensor_identity(tensor, scale=None):
     cpu = tensor.detach().contiguous().cpu()
     if scale is not None:
         cpu = cpu * scale
-    raw_bytes = cpu.reshape(-1).view(torch.uint8).numpy().tobytes()
-    raw_sha256 = hashlib.sha256(raw_bytes).hexdigest()
-    if cpu.is_floating_point():
-        cpu = cpu.clone()
-        cpu[cpu == 0] = 0
-    normalized_bytes = cpu.reshape(-1).view(torch.uint8).numpy().tobytes()
-    return {"shape": list(cpu.shape), "dtype": str(cpu.dtype),
-            "sha256": hashlib.sha256(normalized_bytes).hexdigest(),
-            "raw_sha256": raw_sha256}
+    return _cpu_identity(cpu)
 
+
+def _cpu_identity(cpu):
+    import numpy as np
+    import torch
+
+    flat = cpu.reshape(-1)
+    raw = np.ascontiguousarray(flat.view(torch.uint8).numpy())
+    shape, dtype = list(cpu.shape), str(cpu.dtype)
+    exponents = {torch.bfloat16: 0x7f80, torch.float16: 0x7c00,
+                 torch.float32: 0x7f800000, torch.float64: 0x7ff0000000000000}
+    if cpu.dtype in exponents:
+        words = raw.view(f"u{cpu.element_size()}")
+        # Fork the running SHA only at the first block whose bytes actually change.
+        original, normalized = hashlib.sha256(), None
+        block_elements = (4 << 20) // cpu.element_size()
+        for offset in range(0, words.size, block_elements):
+            block = words[offset:offset + block_elements]
+            canonical = block
+            # Include subnormals: Torch's comparison can flush them to zero.
+            if np.any(((block & exponents[cpu.dtype]) == 0) & (block != 0)):
+                zeros = (flat[offset:offset + block.size] == 0).numpy() & (block != 0)
+                if zeros.any():
+                    canonical = block.copy()
+                    canonical[zeros] = 0
+                    if normalized is None:
+                        normalized = original.copy()
+            original.update(block)
+            if normalized is not None:
+                normalized.update(canonical)
+        raw_sha256 = original.hexdigest()
+        sha256 = normalized.hexdigest() if normalized is not None else raw_sha256
+    else:
+        sha256 = raw_sha256 = hashlib.sha256(raw).hexdigest()
+        if cpu.is_floating_point():
+            canonical = cpu.clone()
+            canonical[canonical == 0] = 0
+            sha256 = hashlib.sha256(canonical.reshape(-1).view(torch.uint8).numpy()).hexdigest()
+    return {"shape": shape, "dtype": dtype, "sha256": sha256, "raw_sha256": raw_sha256}
+
+
+def _identity_workers():
+    """Share the affinity and ancestor CFS quotas among torchrun's local ranks."""
+    cpus = len(os.sched_getaffinity(0))
+    groups = {}
+    for line in Path('/proc/self/cgroup').read_text().splitlines():
+        _, controllers, group = line.split(':', 2)
+        if not controllers or 'cpu' in controllers.split(','):
+            groups['cgroup' if controllers else 'cgroup2'] = Path(group)
+    for line in Path('/proc/self/mountinfo').read_text().splitlines():
+        mount, fs = line.split(' - ')
+        kind, _, options = fs.split()[:3]
+        if kind not in groups or (kind == 'cgroup' and 'cpu' not in options.split(',')):
+            continue
+        root, location = map(Path, mount.split()[3:5])
+        group = groups[kind]
+        relative = group.relative_to(root if group.is_relative_to(root) else '/')
+        directory = location / relative
+        while directory.is_relative_to(location):
+            if kind == 'cgroup2' and (directory / 'cpu.max').is_file():
+                quota, period = (directory / 'cpu.max').read_text().split()
+                if quota != 'max':
+                    cpus = min(cpus, int(quota) // int(period))
+            elif kind == 'cgroup' and (directory / 'cpu.cfs_quota_us').is_file():
+                quota = int((directory / 'cpu.cfs_quota_us').read_text())
+                if quota > 0:
+                    cpus = min(cpus, quota // int((directory / 'cpu.cfs_period_us').read_text()))
+            directory = directory.parent
+    return max(1, cpus // int(os.environ.get('LOCAL_WORLD_SIZE', 1)))
+
+
+def tensor_identities(tensors):
+    """Hash a snapshot in order, staging device reads on the calling thread."""
+    identities, pending = [], deque()
+    outstanding = largest = 0
+    pool = None
+    with ExitStack() as join:
+        for tensor in tensors:
+            size = tensor.numel() * tensor.element_size()
+            if size < 1 << 20:
+                identities.append(tensor_identity(tensor))
+                continue
+            if pool is None:
+                workers = _identity_workers()
+                pool = join.enter_context(ThreadPoolExecutor(workers))
+            largest = max(largest, size)
+            # The serial audit held a CPU tensor and both full byte strings.
+            while pending and (len(pending) >= workers or outstanding + size > 3 * largest):
+                future, extent = pending.popleft()
+                future.result()
+                outstanding -= extent
+            cpu = tensor.detach().contiguous().cpu()
+            future = pool.submit(_cpu_identity, cpu)
+            del cpu
+            identities.append(future)
+            pending.append((future, size))
+            outstanding += size
+    return [item.result() if isinstance(item, Future) else item for item in identities]
 
 
 def save_gradient_snapshot(parameters, destination, rank, iteration):
