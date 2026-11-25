@@ -1,4 +1,4 @@
-"""CPU qualify registered overlap arguments using the existing native prepare-only entry."""
+"""CPU qualify registered frozen arguments using the existing native prepare-only entry."""
 
 import argparse
 import json
@@ -10,6 +10,19 @@ from target_timing_cases import CASES, get_case, training_arguments
 import target_dense_timing_matrix as timing
 
 
+def prepared_rank_matches(case, rank, row, arguments):
+    if not (row["execution_completed"] and row["rank"] == rank and row["arguments"] == arguments
+            and row["microbatches"] == case.microbatches):
+        return False
+    if case.overlap_grad_reduce:
+        return row["overlap_configuration"] == {
+            "world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
+            "global_batch_size": case.global_batch, "overlap_grad_reduce": True,
+            "ddp_bucket_size": case.bucket_size}
+    from probe_target_model_constructors import expected_control
+    return row.get("case") == case.name and row.get("resolved_configuration") == expected_control(case)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, required=True)
@@ -18,7 +31,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
     case = get_case(options.case)
-    timing.require(case.overlap_grad_reduce, "CPU qualification requires an overlap registry case")
+    timing.require(case.configuration is not None, "CPU qualification requires frozen arguments")
     configuration = json.loads(case.configuration.read_text())
     arguments = training_arguments(case, None)
     options.temporary_directory.mkdir(parents=True, exist_ok=False)
@@ -28,20 +41,16 @@ def main():
         command = [timing.PYTHON, "-B", str(Path(__file__).with_name("capture_target_native.py")),
             "--target-source", str(options.target_source), "--output-directory", str(prepared_dir),
             "--warmup-steps", "5", "--timing-mode", "off", "--prepare-only",
-            "--device-capability", "9", "0", *arguments]
+            "--device-capability", "9", "0", *([] if case.overlap_grad_reduce else ["--case", case.name,
+                "--prepare-cache-directory", str(options.temporary_directory.resolve() / "cache")]), *arguments]
         environment = dict(os.environ, RANK=str(rank), WORLD_SIZE=str(case.world), LOCAL_RANK="0")
         completed = subprocess.run(command, cwd=timing.ROOT, env=environment,
                                    text=True, capture_output=True)
         if completed.returncode:
             raise RuntimeError(completed.stdout + completed.stderr)
         prepared = json.loads((prepared_dir / "prepared.json").read_text())
-        timing.require(prepared["execution_completed"] and prepared["arguments"] == arguments
-                       and prepared["rank"] == rank and prepared["microbatches"] == case.microbatches
-                       and prepared["overlap_configuration"] == {
-                           "world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
-                           "global_batch_size": case.global_batch, "overlap_grad_reduce": True,
-                           "ddp_bucket_size": case.bucket_size},
-                       "Pinned target prepare-only admission did not preserve the overlap arguments/rank")
+        timing.require(prepared_rank_matches(case, rank, prepared, arguments),
+                       "Pinned target prepare-only admission differs from the registered rank/configuration")
         timing.require(all(timing.verify_hashes(prepared["source_sha256"]).values()),
                        "Native CPU admission sources changed")
         prepared_ranks.append(prepared)
@@ -49,8 +58,7 @@ def main():
         "target_source": str(options.target_source.resolve()), "target_commit": configuration["target_commit"],
         "python": prepared_ranks[0]["python"], "torch": prepared_ranks[0]["torch"],
         "world_size": case.world, "native_deterministic_backward": case.deterministic_backward,
-        "bucket_size": case.bucket_size, "bucket_selection_evidence": configuration["bucket_selection_evidence"],
-        "layout_status": configuration.get("layout_status", "native operand capture required"),
+        "bucket_size": case.bucket_size,
         "arguments": arguments, "prepared_ranks": prepared_ranks,
         "cases": [{"case": case.name, "world_size": case.world, "arguments": arguments,
                    "ranks": [{"rank": rank, "microbatches": case.microbatches} for rank in range(case.world)]
@@ -59,6 +67,9 @@ def main():
             str(timing.ROOT / "tests/integration/megatron_fidelity/capture_target_native.py"): timing.sha256(
                 timing.ROOT / "tests/integration/megatron_fidelity/capture_target_native.py"),
             str(case.configuration.resolve()): timing.sha256(case.configuration)}}
+    if case.overlap_grad_reduce:
+        output.update(bucket_selection_evidence=configuration["bucket_selection_evidence"],
+                      layout_status=configuration.get("layout_status", "native operand capture required"))
     for prepared in prepared_ranks:
         output["source_sha256"].update(prepared["source_sha256"])
     output["source_sha256"].update({str(path): timing.sha256(path) for path in

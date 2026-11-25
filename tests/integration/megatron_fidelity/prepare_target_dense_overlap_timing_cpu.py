@@ -1,4 +1,4 @@
-"""Prepare CPU readiness for registered overlap timing cases."""
+"""Prepare CPU readiness for registered timing cases with frozen arguments."""
 
 import argparse
 from collections import Counter
@@ -27,7 +27,8 @@ def source_paths(case, target, probe_scripts):
     paths = timing.task_module_sources([Path(__file__), *probe_scripts])
     # The native preparation probe runs the all-rank capture as a subprocess, so import tracing
     # cannot reach it even though the readiness evidence comes out of it.
-    paths.add(Path(__file__).resolve().parent / "capture_target_native.py")
+    capture = Path(__file__).with_name("capture_target_native.py").resolve()
+    paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture]))
     paths.add(timing.ROOT / "megatron-sim-engine/src/core/simu_engine.py")
     paths.update(target.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
@@ -58,7 +59,7 @@ def source_manifest(paths, children):
 
 def prepare(case_name, target_source, temporary_directory, native_cpu_output, output):
     case = get_case(case_name)
-    timing.require(case.overlap_grad_reduce, "This readiness entry point requires a registered overlap case")
+    timing.require(case.configuration is not None, "CPU readiness requires frozen training arguments")
     target = Path(target_source).resolve()
     temporary = Path(temporary_directory).resolve()
     temporary.mkdir(parents=True, exist_ok=False)
@@ -73,17 +74,22 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
     replay_report = temporary / ("dense-replay.json" if case.family == "dense" else "qwen-parallel-replay.json")
     replay_directory = temporary / ("dense-replay" if case.family == "dense" else "qwen-parallel-replay")
     dense_report = temporary / "qwen-overlap-replay.json"
-    # Every registered overlap case runs two pipeline stages, so both families depend on the
-    # reduction command the capture installs over the schedule's two gradient-sync call sites and
-    # on the bucket seam it patches. Both probes read only the pinned target, not the case.
+    constructor_report = temporary / "model-constructors.json"
     commands = [[timing.PYTHON, "-B", str(integration / "prepare_target_overlap_cpu.py"),
          "--case", case.name, "--target-source", str(target),
          "--temporary-directory", str(temporary / "native-prepare"), "--output", str(cpu_report)],
         [timing.PYTHON, "-B", str(integration / "probe_target_capture.py"),
-         "--target-source", str(target), "--output", str(capture_report)],
-        [timing.PYTHON, "-B", str(integration / "probe_target_gradient_buckets.py"),
-         "--target-source", str(target), "--output", str(bucket_report)]]
-    names = ["native_cpu_preparation", "capture_seam_fixture", "gradient_bucket_fixture"]
+         "--target-source", str(target), "--output", str(capture_report)]]
+    names = ["native_cpu_preparation", "capture_seam_fixture"]
+    if case.overlap_grad_reduce:
+        commands.append([timing.PYTHON, "-B", str(integration / "probe_target_gradient_buckets.py"),
+            "--target-source", str(target), "--output", str(bucket_report)])
+        names.append("gradient_bucket_fixture")
+    else:
+        commands.append([timing.PYTHON, "-B", str(integration / "probe_target_model_constructors.py"),
+            "--target-source", str(target), "--ready-report", str(cpu_report), "--world-size", str(case.world),
+            "--temporary-directory", str(short_tmp), "--output", str(constructor_report)])
+        names.append("model_constructors")
     if case.family == "dense":
         commands.append(
             [timing.PYTHON, "-B", str(integration / "probe_target_dense_replay.py"),
@@ -106,20 +112,30 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
                    and native_cpu["case"] == case.name and native_cpu["world_size"] == case.world,
                    "All-rank native CPU preparation is incomplete")
     capture = json.loads(capture_report.read_text())
-    bucket = json.loads(bucket_report.read_text())
     capture_fixture_ready(capture)
-    timing.require(bucket["passed"] and bucket["execution_completed"]
-                   and bucket["bucket_replay_fixture"]["passed"]
-                   and bucket["bucket_replay_fixture"]["production_replay_patch_installed"]
-                   and bucket["bucket_replay_fixture"]["async_work_handle_preserved"]
-                   and bucket["bucket_replay_fixture"]["ddp_wait_completed_each_reduction"],
-                   "Pinned target bucket replay fixture is incomplete")
     probe_reports = {"capture_fixture": {"passed": True, "report": str(capture_report),
-            "report_sha256": timing.sha256(capture_report), "cases": len(capture["cases"])},
-        "bucket_fixture": {"passed": True, "report": str(bucket_report),
+            "report_sha256": timing.sha256(capture_report), "cases": len(capture["cases"])}}
+    children = [native_cpu]
+    if case.overlap_grad_reduce:
+        bucket = json.loads(bucket_report.read_text())
+        timing.require(bucket["passed"] and bucket["execution_completed"]
+                       and bucket["bucket_replay_fixture"]["passed"]
+                       and bucket["bucket_replay_fixture"]["production_replay_patch_installed"]
+                       and bucket["bucket_replay_fixture"]["async_work_handle_preserved"]
+                       and bucket["bucket_replay_fixture"]["ddp_wait_completed_each_reduction"],
+                       "Pinned target bucket replay fixture is incomplete")
+        children.append(bucket)
+        probe_reports["bucket_fixture"] = {"passed": True, "report": str(bucket_report),
             "report_sha256": timing.sha256(bucket_report), "cases": len(bucket["cases"]),
-            "replay": bucket["bucket_replay_fixture"]}}
-    children = [native_cpu, bucket]
+            "replay": bucket["bucket_replay_fixture"]}
+    else:
+        constructors = json.loads(constructor_report.read_text())
+        timing.require(constructors["passed"] and constructors["execution_completed"]
+                       and constructors["case"] == case.name and constructors["arguments"] == native_cpu["arguments"]
+                       and [s["rank"] for s in constructors["stages"]] == list(range(case.world)),
+                       "Pinned target TE constructors are incomplete")
+        children.append(constructors)
+        probe_reports["constructors"] = constructors
     if case.family == "dense":
         replay = json.loads(replay_report.read_text())
         timing.require(replay["passed"] and replay["execution_completed"],

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
+from prepare_target_overlap_cpu import prepared_rank_matches
 from release_target_dense_timing_matrix import verify_release
 from run_target_overlap_operands import capture_command
 from submit_target_dense_timing_matrix import inspect_job
@@ -17,9 +18,33 @@ TARGET_COMMIT = "685fb8bd970185e9ac3283fe32a5d6667bf4b268"
 RECIPE_RECEIPT = timing.ORIGINAL / "target_dense_operand_submission_1115fk.json"
 
 
+def validate_control_readiness(case, readiness, qualification_path):
+    from probe_target_model_constructors import expected_control, te_stage_matches
+    arguments = training_arguments(case, None)
+    constructors = readiness["constructors"]
+    stages = constructors["stages"]
+    native = readiness["native_cpu_preparation"]
+    timing.require(readiness["passed"] and readiness["execution_completed"] and readiness["case"] == case.name
+        and readiness["target_commit"] == TARGET_COMMIT and Path(readiness["target_source"]).resolve() == timing.TARGET
+        and native["passed"] and native["ranks"] == case.world and Path(native["report"]).resolve() == qualification_path
+        and native["report_sha256"] == timing.sha256(qualification_path)
+        and readiness["capture_fixture"]["passed"] and readiness["replay"]["passed"]
+        and constructors["passed"] and constructors["execution_completed"] and constructors["case"] == case.name
+        and constructors["arguments"] == arguments
+        and constructors["resolved_configuration"] == expected_control(case)
+        and [s["rank"] for s in stages] == list(range(case.world)) and all(
+            te_stage_matches(s, case, s["rank"], arguments) for s in stages),
+        "CPU readiness lacks case-bound Dense TE constructors, capture or replay")
+    hashes = readiness["source_sha256"]
+    required = (qualification_path, case.configuration.resolve(), Path(__file__).with_name("probe_target_model_constructors.py"),
+                timing.TARGET / "pretrain_gpt.py", timing.TARGET / "megatron/core/extensions/transformer_engine.py")
+    timing.require(all(str(path) in hashes for path in required) and all(timing.verify_hashes(hashes).values()),
+                   "CPU readiness sources missing or changed")
+
+
 def prepare_plan(case, qualification_path, task=None):
     case = get_case(case)
-    timing.require(case.overlap_grad_reduce, "Native overlap operands require a registered overlap case")
+    timing.require(case.configuration is not None, "Native operands require a frozen configuration")
     task = Path(task or timing.TASK).resolve()
     qualification_path = Path(qualification_path).resolve()
     qualified = json.loads(qualification_path.read_text())
@@ -32,12 +57,8 @@ def prepare_plan(case, qualification_path, task=None):
         and qualified["native_deterministic_backward"] is case.deterministic_backward,
         "CPU qualification differs from the registered native operand case")
     ranks = qualified["prepared_ranks"]
-    timing.require([row["rank"] for row in ranks] == list(range(case.world)) and all(
-        row["execution_completed"] and row["arguments"] == arguments
-        and row["microbatches"] == case.microbatches and row["overlap_configuration"] == {
-            "world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
-            "global_batch_size": case.global_batch, "overlap_grad_reduce": True,
-            "ddp_bucket_size": case.bucket_size} for row in ranks), "CPU qualification omits a case rank")
+    timing.require(len(ranks) == case.world and all(prepared_rank_matches(case, rank, row, arguments)
+        for rank, row in enumerate(ranks)), "CPU qualification omits or changes a case rank")
     timing.require(all(timing.verify_hashes(qualified["source_sha256"]).values()), "CPU qualified source changed")
     prior = json.loads(RECIPE_RECEIPT.read_text())
     timing.require(prior["freeze_released"] and prior["owner_exit_code"] == 0
@@ -54,6 +75,11 @@ def prepare_plan(case, qualification_path, task=None):
     paths.update((case.configuration.resolve(), qualification_path, RECIPE_RECEIPT))
     paths.update(Path(name) for name in qualified["source_sha256"])
     paths.update(Path(name) for name in runtime)
+    if not case.overlap_grad_reduce:
+        readiness_path = case.evidence(task)["readiness"]
+        readiness = json.loads(readiness_path.read_text())
+        validate_control_readiness(case, readiness, qualification_path)
+        paths.update([readiness_path, *(Path(name) for name in readiness["source_sha256"])])
     timing.verify_readable(paths)
     cloud = case.native_directory()
     stem = f"{case.native_stem}_{case.native_marker}"
@@ -76,6 +102,9 @@ def prepare_plan(case, qualification_path, task=None):
         "verified_path": str(task / f"{stem}_verified.json"),
         "recipe": recipe,
         "scope": "Native initialization, RNG, PP/reduction and applicable TP/EP/MoE operands; native DDP layout authority. Diagnostic copies/waits; no timing or replay qualification."}
+    if not case.overlap_grad_reduce:
+        plan.update(readiness=str(readiness_path), readiness_sha256=timing.sha256(readiness_path),
+                    scope="Diagnostic native Dense TE initialization, work/state, PP and reduction operands; no timing.")
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
         timing.require(not Path(plan[key]).exists(), "Native operand marker already exists: " + plan[key])
     return plan
@@ -101,7 +130,9 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
         for rank in range(case.world):
             case.bucket_layout(rank, business)
         verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
-            "release_evidence": evidence, "bucket_layout_source": "native_grad_data_tensor_identity"}
+            "release_evidence": evidence}
+        if case.overlap_grad_reduce:
+            verified["bucket_layout_source"] = "native_grad_data_tensor_identity"
         destination = Path(receipt["verified_path"])
         if destination.exists():
             timing.require(json.loads(destination.read_text()) == verified, "Native operand verification changed")
@@ -114,7 +145,7 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=[name for name, case in CASES.items() if case.overlap_grad_reduce], required=True)
+    parser.add_argument("--case", choices=[name for name, case in CASES.items() if case.configuration is not None], required=True)
     parser.add_argument("--cpu-qualification", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--release-owner-exit-code", type=int)

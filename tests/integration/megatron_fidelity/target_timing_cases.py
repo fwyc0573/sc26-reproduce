@@ -78,7 +78,7 @@ class TimingCase:
         return "target_qwen_" + self.name
 
     def evidence(self, task=TASK):
-        if self.overlap_grad_reduce:
+        if self.configuration is not None:
             return {
                 "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
                 "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
@@ -136,6 +136,13 @@ CASES.update({
         _OVERLAP / "expert_replicas_overlap.json"),
 })
 
+# Matched CP1 control for the later dense context-parallel cases. No calibrated residual policy.
+CASES["dense_te_cp1"] = TimingCase(
+    "dense_te_cp1", "dense", 2, 1, 2, 1, 4, 4,
+    "target_dense_te_cp1_native_inputs", "20261125cp1inputs", "target_dense_te_cp1_operand",
+    "20261125cp1operands", "20261125cp1formal", DENSE_PHASES, {"native": None, "fake": None},
+    configuration=Path(__file__).with_name("frozen_cases") / "dense_te_cp1.json",
+    cp=1, timing_stem="target_dense_te_cp1")
 
 
 def get_case(name="dense"):
@@ -158,7 +165,8 @@ def training_arguments(case, business):
     if case.configuration is not None:
         import json
         configuration = json.loads(case.configuration.read_text())
-        if configuration["case"] != case.name or configuration["bucket_size"] != case.bucket_size:
+        if (configuration["case"] != case.name or configuration["bucket_size"] != case.bucket_size
+                or configuration["world_size"] != case.world):
             raise ValueError("Frozen configuration differs from registry")
         arguments = configuration["arguments"]
         if case.overlap_grad_reduce and (arguments.count("--overlap-grad-reduce") != 1
@@ -173,7 +181,7 @@ def training_arguments(case, business):
             row = next(row for row in business["commands"] if row.get("case") == case.name)
             command = row["training_arguments"]
             if command != arguments:
-                raise ValueError("Native overlap operands used different training arguments")
+                raise ValueError("Native operands used different training arguments")
         return list(arguments)
     row = next(row for row in business["commands"] if row.get("case") == case.name)
     command = row["command"]

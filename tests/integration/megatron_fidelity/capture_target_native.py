@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--warmup-steps", type=int, required=True)
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"), required=True)
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--prepare-cache-directory", type=Path)
     parser.add_argument("--device-capability", type=int, nargs=2)
     parser.add_argument("--audit-work", action="store_true")
     parser.add_argument("--case")
@@ -36,15 +37,23 @@ def main():
     if options.record_overlap_events and not any(
             argument == "--overlap-grad-reduce" for argument in training_args):
         parser.error("Overlap event observation requires --overlap-grad-reduce")
-    if options.case and not options.audit_work:
-        parser.error("A timing case is only valid for native operand audit")
+    if options.case and not (options.prepare_only or options.audit_work):
+        parser.error("A timing case is only valid for CPU preparation or native operand audit")
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
         parser.error("Work audit requires timing-mode off and actual native execution")
+    if options.prepare_cache_directory and not options.prepare_only:
+        parser.error("A scratch dataset cache is only valid for CPU preparation")
     if options.device_capability and not options.prepare_only:
         parser.error("Device capability fixtures are restricted to prepare-only qualification")
     target = options.target_source.resolve()
     root = Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(target))
+    case = None
+    if options.case:
+        from target_timing_cases import get_case, training_arguments
+        case = get_case(options.case)
+        if case.configuration is None or training_args != training_arguments(case, None):
+            parser.error("Native operand training arguments differ from the registered case")
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
     import torch
     import pretrain_gpt as entry
@@ -81,6 +90,10 @@ def main():
     identity_paths = [Path(__file__), root / "megatron/profiler/cmd.py", root / "megatron/profiler/core020_capture.py",
         root / "megatron/profiler/core020_process_groups.py", target / "pretrain_gpt.py",
         target / "megatron/training/training.py", target / "megatron/core/pipeline_parallel/schedules.py"]
+    if case is not None and not case.overlap_grad_reduce:
+        from probe_target_model_constructors import resolved_control
+        report["case"] = case.name
+        report["resolved_configuration"] = resolved_control(args, model_cfg.transformer)
     if options.prepare_only:
         import numpy as np
         from megatron.core.datasets import helpers_cpp
@@ -95,7 +108,8 @@ def main():
             actual = getattr(helpers_cpp, "build_sample_idx_" + suffix)(sizes, docs, 4, 1, 20, True, 1)
             assert np.array_equal(actual, expected), actual
         report["helper_calls_exact"] = 2
-        report["layer_norm"] = LocalSpecProvider().layer_norm().__name__
+        if case is None or case.overlap_grad_reduce:
+            report["layer_norm"] = LocalSpecProvider().layer_norm().__name__
         report["microbatches"] = get_num_microbatches()
         if args.overlap_grad_reduce:
             report["overlap_configuration"] = {
@@ -109,7 +123,11 @@ def main():
             try:
                 with groups.logical_model_parallel(args.rank, args.world_size, args.tensor_model_parallel_size,
                         args.pipeline_model_parallel_size, args.expert_model_parallel_size,
-                        get_embedding_ranks=entry.get_embedding_ranks), redirect_stdout(io.StringIO()):
+                        get_embedding_ranks=entry.get_embedding_ranks), redirect_stdout(io.StringIO()), ExitStack() as dataset:
+                    if options.prepare_cache_directory:
+                        # The worker cache remains frozen in argv; CPU admission writes only scratch.
+                        dataset.enter_context(patch.object(args, "data_cache_path", str(options.prepare_cache_directory)))
+                        report["dataset_cache_override"] = str(options.prepare_cache_directory)
                     counts = [args.global_batch_size * args.train_iters, args.global_batch_size * args.eval_iters,
                               args.global_batch_size * args.eval_iters]
                     datasets = entry.train_valid_test_datasets_provider(counts)
@@ -137,25 +155,17 @@ def main():
     cmd_module = load_module("target_coarse_cmd", root / "megatron/profiler/cmd.py")
     capture_module = load_module("target_coarse_capture", root / "megatron/profiler/core020_capture.py")
     if options.audit_work:
-        from target_timing_cases import get_case
-        overlap_case = get_case(options.case) if options.case else None
-        if overlap_case is not None:
-            if not overlap_case.overlap_grad_reduce:
-                parser.error("Explicit native operand cases require overlap")
-            from target_timing_cases import training_arguments
-            if training_args != training_arguments(overlap_case, None):
-                parser.error("Native operand training arguments differ from the registered case")
         from target_qwen_work_audit import NATIVE_WORK_AUDITS
         if args.num_experts not in NATIVE_WORK_AUDITS:
             raise ValueError("Native work audit has no qualified model configuration for this expert count")
-        audit_options = {"overlap_case": overlap_case} if overlap_case is not None else {}
+        audit_options = {"overlap_case": case} if case is not None else {}
         capture = NATIVE_WORK_AUDITS[args.num_experts](entry, options.output_directory / "audit", **audit_options)
         report["scope"] = "Native work/state and operand audit; not timing acceptance."
         identity_paths.extend(root / "tests/integration/megatron_fidelity" / name for name in
             ("target_work_audit.py", "target_qwen_work_audit.py", "target_moe_work_audit.py",
              "target_reduction_capture.py", "dense_reduction_replay.py", "audit_old_dense_work.py"))
-        if overlap_case is not None:
-            identity_paths.extend((Path(__file__).with_name("target_timing_cases.py"), overlap_case.configuration))
+        if case is not None:
+            identity_paths.extend((Path(__file__).with_name("target_timing_cases.py"), case.configuration))
     else:
         capture = capture_module.CoarseCapture(cmd_module.CMD, options.warmup_steps, options.timing_mode)
         capture.record_overlap_events = options.record_overlap_events

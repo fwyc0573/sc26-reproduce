@@ -84,11 +84,11 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
             samples = directory / "samples"
             if case.family == "dense":
                 command = [PYTHON, "-u", str(Path(__file__).with_name("target_dense_fake_work.py")),
-                           "--target-source", str(TARGET), "--native-directory", str(case.native_directory() if case.overlap_grad_reduce else NATIVE),
-                           "--qualification-report", str(case.evidence(TASK)["qualification"] if case.overlap_grad_reduce else QUALIFICATION),
+                           "--target-source", str(TARGET), "--native-directory", str(case.native_directory() if case.configuration else NATIVE),
+                           "--qualification-report", str(case.evidence(TASK)["qualification"] if case.configuration else QUALIFICATION),
                            "--output-directory", str(samples), "--rank", str(rank),
                            "--timing-mode", mode, "--warmup-steps", "5"]
-                if case.overlap_grad_reduce:
+                if case.configuration is not None:
                     command.extend(("--case", case.name))
             else:
                 command = [PYTHON, "-u", str(Path(__file__).with_name("target_qwen_fake_work.py")),
@@ -109,7 +109,7 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
                          "trace": str(samples / f"rank{rank}.txt"),
                          "profile": str(profile) if profile else None,
                          "command": command, "expected": expected}
-            if case.overlap_grad_reduce:
+            if case.configuration is not None:
                 row["case"] = case.name
             rows.append(row)
     if case.family != "dense" and not case.overlap_grad_reduce:
@@ -145,7 +145,7 @@ def task_module_sources(entries):
 def source_paths(case="dense", task=None):
     case = get_case(case)
     integration = Path(__file__).parent
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         evidence = case.evidence(task or TASK)
         paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"])
         paths.update(TARGET.rglob("*.py"))
@@ -245,7 +245,7 @@ def verify_readable(paths):
 
 def prerequisites(paths, case="dense", task=None):
     case = get_case(case)
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         files = case.evidence(task or TASK)
         native_owner = json.loads(files["native_submission"].read_text())
         native = json.loads(files["native_business"].read_text())
@@ -282,7 +282,7 @@ def prerequisites(paths, case="dense", task=None):
         require(readiness["passed"] and readiness["execution_completed"]
                 and readiness["case"] == case.name,
                 "Overlap fake replay CPU readiness is incomplete or stale")
-        require(readiness["capture_fixture"]["passed"] and readiness["bucket_fixture"]["passed"],
+        require(readiness["capture_fixture"]["passed"] and (not case.overlap_grad_reduce or readiness["bucket_fixture"]["passed"]),
                 "Overlap capture seam and bucket CPU readiness is incomplete")
         if case.family == "dense":
             require(readiness["replay"]["passed"],
@@ -296,11 +296,22 @@ def prerequisites(paths, case="dense", task=None):
                     "Qwen overlap CPU timing replay admission incomplete")
         require(native["deterministic_backward"] is case.deterministic_backward,
                 "Native operand deterministic_backward differs from case registry")
+        arguments = training_arguments(case, native)
+        native_target, native_drift = target_source_drift(native_owner["source_sha256"], paths)
+        require(all(native_target.values()), "Frozen native target source changed")
+        evidence = {"native_operands_released": True, "native_release_verified": True,
+            "qualification_released": True, "cpu_replay_readiness": True, "training_arguments": arguments,
+            "native_business_sha256": sha256(files["native_business"]),
+            "harness_source_drift": {"native_submission": native_drift,
+                "qualification": qualified_drift, "cpu_qualification": cpu_drift, "readiness": readiness_drift}}
+        if not case.overlap_grad_reduce:
+            require(native_owner["source_sha256"].get(str(files["readiness"])) == sha256(files["readiness"]),
+                    "Native TE submission did not bind this readiness receipt")
+            return evidence
         for rank in range(case.world):
             layout = case.bucket_layout(rank, native)
             require(layout and len({json.dumps(row, sort_keys=True) for row in layout}) == len(layout),
                     f"Native rank {rank} has an empty or duplicated bucket layout")
-        arguments = training_arguments(case, native)
         bucket_collective_orders = {}
         for rank in range(case.world):
             for step in range(15):
@@ -315,20 +326,10 @@ def prerequisites(paths, case="dense", task=None):
                     f"Qualified native bucket order is incomplete for rank {rank} step {step}")
                 bucket_collective_orders.setdefault(str(rank), {})[str(step)] = [
                     row["ddp_bucket_metadata"] for row in observed]
-        native_target, native_drift = target_source_drift(native_owner["source_sha256"], paths)
-        require(all(native_target.values()), "Frozen native target source changed")
-        return {"native_operands_released": True, "native_release_verified": True,
-            "qualification_released": True, "cpu_replay_readiness": True,
-            "training_arguments": arguments,
-            "native_business_sha256": sha256(files["native_business"]),
-            "bucket_collective_orders": bucket_collective_orders,
-            "bucket_layouts": {str(rank): case.bucket_layout(rank, native)
-                for rank in range(case.world)},
-            "native_bucket_layouts": {str(rank): len(case.bucket_layout(rank, native))
-                for rank in range(case.world)},
-            "harness_source_drift": {"native_submission": native_drift,
-                "qualification": qualified_drift, "cpu_qualification": cpu_drift,
-                "readiness": readiness_drift}}
+        evidence.update(bucket_collective_orders=bucket_collective_orders,
+            bucket_layouts={str(rank): case.bucket_layout(rank, native) for rank in range(case.world)},
+            native_bucket_layouts={str(rank): len(case.bucket_layout(rank, native)) for rank in range(case.world)})
+        return evidence
     if case.family != "dense":
         files = case.evidence(task or TASK)
         native = json.loads(files["native_submission"].read_text())
@@ -417,7 +418,7 @@ def prerequisites(paths, case="dense", task=None):
 
 def prepare_matrix(case="dense", marker=None):
     case = get_case(case)
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         marker = marker or case.marker
         require(marker == case.marker, "Dense overlap uses its registry formal marker")
         cloud = CLOUD / f"{case.prefix}_timing_{marker}"
@@ -444,7 +445,8 @@ def prepare_matrix(case="dense", marker=None):
                 "planned_strict_state_rank_steps": case.world * 15,
                 "planned_coarse_records": sum(row["expected"]["coarse_records"] for row in commands),
                 "planned_pp_records": sum(row["expected"]["pp_records"] for row in commands),
-                "planned_ddp_grad_comm_records": sum(row["expected"]["ddp_grad_comm_records"] for row in commands),
+                **({"planned_ddp_grad_comm_records": sum(row["expected"]["ddp_grad_comm_records"] for row in commands)}
+                   if case.overlap_grad_reduce else {}),
                 "gpu_run_completed": False, "formal_accuracy_passed": False}}
     if case.family != "dense":
         marker = marker or case.marker
@@ -519,7 +521,7 @@ def prepare_matrix(case="dense", marker=None):
 
 def validate_matrix(matrix):
     case = get_case(matrix.get("case", "dense"))
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         require(matrix["marker"] == case.marker and matrix["status"] == "prepared_not_submitted"
                 and matrix["submitted"] is False, "Dense overlap formal matrix marker/status changed")
         require(matrix["cloud_directory"] == str(CLOUD / f"{case.prefix}_timing_{case.marker}"),
@@ -554,7 +556,7 @@ def validate_capture(verdict, row, trace_lines):
     case = get_case(row.get("case", "dense"))
     rank, mode, expected = row["rank"], row["mode"], row["expected"]
     require(verdict["rank"] == rank and verdict["passed"] and verdict["execution_completed"], "Fake capture did not complete/pass")
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         require(verdict.get("case") == case.name, "Fake timing report belongs to another case")
     require(verdict["timing_mode"] == mode and verdict["warmup_steps"] == 5
             and verdict["recorded_steps"] == 15 and verdict["pipeline_receives"] == expected["pipeline_receives"],

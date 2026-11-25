@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 import target_dense_timing_matrix as timing
+from target_timing_cases import get_case
 
 
 def main():
@@ -51,7 +52,7 @@ def main():
         timing.require(qualified["passed"] and qualified["execution_completed"]
             and qualified["case"] == plan["case"]
             and qualified["native_business_sha256"] == plan["native_business_sha256"]
-            and qualified["total_rank_steps"] == 60,
+            and qualified["total_rank_steps"] == 15 * get_case(plan["case"]).world,
             "CPU qualifier did not publish complete source-bound overlap evidence")
         report.update(execution_completed=True, passed=True,
             qualification_sha256=timing.sha256(local_report),

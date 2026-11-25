@@ -38,13 +38,19 @@ def inspect_rank(case, directory, rank):
     audit = json.loads(path.read_text())
     timing.require(audit["execution_completed"] and audit["optimizer_norms_finite"]
         and audit["logical_rank"] == rank and audit["case"] == case.name
-        and audit["overlap_grad_reduce"] is True and audit["ddp_bucket_size"] == case.bucket_size
-        and audit["bucket_layout_source"] == "native_grad_data_tensor_identity"
+        and audit["overlap_grad_reduce"] is case.overlap_grad_reduce and audit["ddp_bucket_size"] == case.bucket_size
         and len(audit["steps"]) == 15 and audit["parameter_shapes"] and audit["initial_rng_state"],
         "Incomplete native overlap rank work: " + str(path))
-    layout = audit["bucket_layout"]
-    timing.require(layout and all(rank in row["group_ranks"] for row in layout),
-                   "Native bucket layout is empty or has incorrect participants")
+    layout = audit.get("bucket_layout", [])
+    if case.overlap_grad_reduce:
+        timing.require(audit["bucket_layout_source"] == "native_grad_data_tensor_identity" and layout
+                       and all(rank in row["group_ranks"] for row in layout),
+                       "Native bucket layout is empty or has incorrect participants")
+    else:
+        from probe_target_model_constructors import expected_control, te_stage_matches
+        timing.require(not layout and audit["resolved_configuration"] == expected_control(case)
+            and te_stage_matches(audit["model_stage"], case, rank, training_arguments(case, None)),
+            "Native training did not observe the registered Dense TE configuration and stage")
     identity = lambda row: json.dumps(row, sort_keys=True)
     expected_buckets = Counter(map(identity, layout))
     timing.require(all(count == 1 for count in expected_buckets.values()), "Duplicate native layout bucket")
@@ -58,10 +64,13 @@ def inspect_rank(case, directory, rank):
             "Incomplete native overlap step")
         timing.require(step["optimizer"]["update_successful"] and step["optimizer"]["grad_norm_finite"],
                        "Native overlap optimizer did not complete a finite update")
-        if case.family == "dense":
+        if case.family == "dense" and case.overlap_grad_reduce:
             timing.require(step["optimizer"]["unscale_calls_total"] == ordinal + 1
                 and step["optimizer"]["scaler_updates"] == [False] * (ordinal + 1),
                 "Native Dense loss scaling differs from the original operand capture")
+        elif case.family == "dense":
+            timing.require(step["optimizer"]["unscale_calls_total"] == 0 and step["optimizer"]["scaler_updates"] == []
+                           and step["optimizer"]["loss_scale"] == 1.0, "BF16 control unexpectedly used loss scaling")
         for field in ("pre_dp_grads", "post_dp_grads", "grads_before_optimizer", "optimizer_state",
                       "model_weights_after_optimizer", "rng_before_step", "rng_after_step"):
             timing.require(step[field], "Missing native state boundary: " + field)
@@ -79,7 +88,7 @@ def inspect_rank(case, directory, rank):
                 timing.require(record["members"] == metadata["group_ranks"], "Bucket collective participants differ")
                 buckets.append(identity(metadata))
         timing.require(Counter(buckets) == expected_buckets
-            and step["ddp_bucket_collectives"] == len(layout), "Missing, duplicate or changed native bucket reduction")
+            and step.get("ddp_bucket_collectives", 0) == len(layout), "Missing, duplicate or changed native bucket reduction")
         pipeline_count = 0
         for microbatch, boundary in enumerate(step["pipeline"]):
             timing.require(boundary["microbatch"] == microbatch and boundary["output"] is not None,

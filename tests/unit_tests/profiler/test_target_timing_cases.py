@@ -1096,3 +1096,83 @@ def test_native_capture_shutdown_releases_target_process_groups(modules, monkeyp
     capture.shut_down_distributed()
     assert observed == []
     assert "shut_down_distributed()" in Path(capture.__file__).read_text()
+
+
+def test_dense_te_cp1_uses_only_its_own_inputs_and_full_window(modules, tmp_path):
+    case = modules.cases.get_case("dense_te_cp1")
+    evidence = case.evidence(tmp_path)
+    assert all(case.name in path.name for path in evidence.values())
+    for other in modules.cases.CASES.values():
+        if other != case:
+            assert set(evidence.values()).isdisjoint(other.evidence(tmp_path).values())
+            assert {case.native_marker, case.operand_marker, case.marker}.isdisjoint(
+                {other.native_marker, other.operand_marker, other.marker})
+    frozen = json.loads(case.configuration.read_text())
+    provenance = frozen["provenance"]
+    assert modules.timing.sha256(case.configuration.parent / provenance["base"]) == provenance["base_sha256"]
+    args = modules.cases.training_arguments(case, None)
+    assert (case.world, case.tp, case.pp, case.ep, case.cp, case.microbatches) == (2, 1, 2, 1, 1, 4)
+    assert args[args.index("--context-parallel-size") + 1] == "1"
+    assert int(args[args.index("--seq-length") + 1]) % (2 * 4) == 0
+    assert case.residual_policies == {"native": None, "fake": None}
+    with pytest.raises(FileNotFoundError) as failure:
+        modules.timing.prerequisites([], case, tmp_path)
+    assert Path(failure.value.filename) == evidence["native_submission"]
+    rows = [row for rank in range(case.world) for row in modules.timing.rank_commands(tmp_path, rank, case)]
+    assert len(rows) == len({row["output_directory"] for row in rows}) == 24
+    for row in rows:
+        command, counts = row["command"], row["expected"]
+        assert row["case"] == command[command.index("--case") + 1] == case.name
+        assert command[command.index("--native-directory") + 1] == str(case.native_directory())
+        assert command[command.index("--qualification-report") + 1] == str(case.evidence()["qualification"])
+        timed = row["mode"] in ("on", "on_nvtx")
+        assert counts["coarse_records"] == ((140, 180)[row["rank"]] if timed else 0)
+        assert counts["pp_records"] == (80 if timed else 0) and counts["pipeline_receives"] == 60
+        assert "ddp_grad_comm_records" not in counts
+
+
+@pytest.mark.parametrize("field,wrong", [("transformer_impl", "local"), ("sequence_parallel", True), ("cp", 2)])
+def test_dense_te_cp1_native_admission_checks_resolved_values(modules, field, wrong):
+    preparer = importlib.import_module("prepare_target_overlap_cpu")
+    probe = importlib.import_module("probe_target_model_constructors")
+    case = modules.cases.get_case("dense_te_cp1")
+    args = modules.cases.training_arguments(case, None)
+    row = {"execution_completed": True, "case": case.name, "rank": 1, "arguments": args,
+           "microbatches": 4, "resolved_configuration": probe.expected_control(case)}
+    assert preparer.prepared_rank_matches(case, 1, row, args)
+    row["resolved_configuration"][field] = wrong
+    assert not preparer.prepared_rank_matches(case, 1, row, args)
+
+
+def test_dense_te_cp1_submit_requires_both_te_stages_and_source_bound_readiness(modules, monkeypatch, tmp_path):
+    submit = importlib.import_module("submit_target_overlap_operands")
+    probe = importlib.import_module("probe_target_model_constructors")
+    case = modules.cases.get_case("dense_te_cp1")
+    target = tmp_path / "target"
+    monkeypatch.setattr(modules.timing, "TARGET", target)
+    qualification = case.evidence(tmp_path)["cpu_qualification"]
+    entry = target / "pretrain_gpt.py"
+    extension = target / "megatron/core/extensions/transformer_engine.py"
+    extension.parent.mkdir(parents=True)
+    for path in (qualification, entry, extension):
+        path.write_text("fixture")
+    paths = (qualification, case.configuration, Path(probe.__file__), entry, extension)
+    stages = [{"rank": rank, "pp_rank": rank, "layers": 16, "mask": "causal", "pre_process": rank == 0,
+               "post_process": rank == 1, "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention"}
+              for rank in (0, 1)]
+    readiness = {"passed": True, "execution_completed": True, "case": case.name, "target_source": str(target),
+        "target_commit": submit.TARGET_COMMIT, "native_cpu_preparation": {"passed": True, "ranks": 2,
+            "report": str(qualification), "report_sha256": modules.timing.sha256(qualification)},
+        "capture_fixture": {"passed": True}, "replay": {"passed": True},
+        "constructors": {"passed": True, "execution_completed": True, "case": case.name, "stages": stages,
+            "resolved_configuration": probe.expected_control(case), "arguments": modules.cases.training_arguments(case, None)},
+        "source_sha256": {str(path): modules.timing.sha256(path) for path in paths}}
+    submit.validate_control_readiness(case, readiness, qualification)
+    original = stages[1]["core_attention"]
+    stages[1]["core_attention"] = "megatron.core.transformer.dot_product_attention.DotProductAttention"
+    with pytest.raises(ValueError, match="TE constructors"):
+        submit.validate_control_readiness(case, readiness, qualification)
+    stages[1]["core_attention"] = original
+    del readiness["source_sha256"][str(qualification)]
+    with pytest.raises(ValueError, match="readiness sources"):
+        submit.validate_control_readiness(case, readiness, qualification)

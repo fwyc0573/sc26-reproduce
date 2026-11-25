@@ -160,12 +160,11 @@ class NativeWorkAudit:
                 resolved.pipeline_model_parallel_size, resolved.expert_model_parallel_size,
                 resolved.context_parallel_size, resolved.global_batch_size,
                 resolved.overlap_grad_reduce, resolved.ddp_bucket_size)
-            expected = (case.world, case.tp, case.pp, case.ep, 1, case.global_batch,
+            expected = (case.world, case.tp, case.pp, case.ep, case.cp, case.global_batch,
                 case.overlap_grad_reduce, case.bucket_size)
             if actual != expected:
                 raise ValueError("Native operand audit arguments differ from the registered case")
-        if self.allow_overlap:
-            self.report.update(case=self.overlap_case.name, overlap_grad_reduce=True,
+            self.report.update(case=case.name, overlap_grad_reduce=self.allow_overlap,
                 ddp_bucket_size=resolved.ddp_bucket_size)
 
     def observe_work(self):
@@ -244,6 +243,14 @@ class NativeWorkAudit:
             scheduler = bound.arguments["opt_param_scheduler"]
             config = bound.arguments["config"]
             if not self.report["steps"]:
+                if self.overlap_case is not None and not self.allow_overlap:
+                    from probe_target_model_constructors import expected_control, inspect_te_stage, resolved_control
+                    chunk, = unwrap_model(self.model)
+                    observed = resolved_control(resolved, chunk.config)
+                    if observed != expected_control(self.overlap_case):
+                        raise ValueError(f"Native Dense TE configuration differs from the control: {observed}")
+                    self.report.update(resolved_configuration=observed,
+                        model_stage=inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config))
                 self.initialize(optimizer, scheduler)
             self.ordinal = len(self.report["steps"])
             self.current = {"iteration": bound.arguments["iteration"], "forward_count": 0,

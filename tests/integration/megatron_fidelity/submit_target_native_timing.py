@@ -47,10 +47,10 @@ def native_commands(case, business, cloud):
 def prepare_plan(case, marker, task=None):
     case = get_case(case)
     task = Path(task or timing.TASK)
-    timing.require(case.family == "qwen" or case.overlap_grad_reduce,
+    timing.require(case.family == "qwen" or case.configuration is not None,
                    "Only registered Qwen and overlap cases have native timing plans")
     timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid native marker")
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         timing.require(marker == case.marker, "Dense overlap uses its registry native timing marker")
     paths = timing.source_paths(case, task)
     evidence = timing.prerequisites(paths, case, task)
@@ -89,6 +89,8 @@ def prepare_plan(case, marker, task=None):
                 for rank in range(case.world)},
             "capture_flag": "--record-overlap-events"}
     else:
+        if case.family == "dense":
+            del plan["routing_observability"]
         temporary = f"/tmp/q6-n{case.tp}"
     timing.require(len(socket_path(temporary + "/00").encode()) <= 107, "Native AF_UNIX path too long")
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):

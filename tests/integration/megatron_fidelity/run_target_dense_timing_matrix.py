@@ -17,7 +17,7 @@ from target_timing_cases import get_case, socket_path
 def run_strict_state_replay(matrix, rank, rows, report, save, runner=subprocess.run):
     """Require one untimed exact state replay before overlap timing windows."""
     case = get_case(matrix["case"])
-    timing.require(case.overlap_grad_reduce, "Strict state preflight is overlap-only")
+    timing.require(case.configuration is not None, "Strict state preflight requires case-bound operands")
     first = rows[0]
     command = list(first["command"])
     timing.require(command[0] == timing.PYTHON and "--timing-mode" in command,
@@ -42,14 +42,18 @@ def run_strict_state_replay(matrix, rank, rows, report, save, runner=subprocess.
                    "Overlap strict state replay did not publish its business and audit reports")
     verdict = json.loads(business_path.read_text())
     comparison = verdict.get("comparison", {})
+    steps = comparison.get("steps", [])
+    if case.overlap_grad_reduce:
+        policy_matches = (comparison.get("state_comparison_policy") ==
+            "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions"
+            and comparison.get("excluded_state_fields") == ["pre_dp_grads"])
+    else:
+        policy_matches = not comparison.get("excluded_state_fields") and all(
+            step.get("fields_equal", {}).get("pre_dp_grads") is True for step in steps)
     timing.require(verdict.get("case") == case.name and verdict.get("passed")
                    and verdict.get("execution_completed") and comparison.get("exact")
-                   and len(comparison.get("steps", [])) == 15
-                   and all(step.get("exact") for step in comparison["steps"])
-                   and comparison.get("state_comparison_policy") ==
-                       "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions"
-                   and comparison.get("excluded_state_fields") == ["pre_dp_grads"],
-                   "Overlap strict replay did not exactly match native per-step state under the registered policy")
+                   and len(steps) == 15 and all(step.get("exact") for step in steps) and policy_matches,
+                   "Strict replay did not exactly match native per-step state under the registered policy")
     result = {"passed": True, "execution_completed": True, "case": case.name, "rank": rank,
         "comparison": comparison, "business": str(business_path), "audit": str(audit_path),
         "business_sha256": timing.sha256(business_path), "audit_sha256": timing.sha256(audit_path),
@@ -157,7 +161,7 @@ def main():
         report["gpu"] = gpu
         timing.require(len(gpu.splitlines()) == 1 and "H800" in gpu, "Worker requires exactly one H800")
         save()
-        if case.overlap_grad_reduce:
+        if case.configuration is not None:
             run_strict_state_replay(matrix, rank, rows, report, save)
         code = run_commands(rows, report, save)
     except Exception as error:

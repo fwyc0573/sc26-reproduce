@@ -18,7 +18,7 @@ from target_timing_cases import IMAGE, get_case, training_arguments, worker_reci
 
 def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
     case = get_case(case_name)
-    timing.require(case.overlap_grad_reduce, "Operand replay qualification requires a registered overlap case")
+    timing.require(case.configuration is not None, "Operand replay qualification requires frozen arguments")
     qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
     if case.family == "qwen":
         timing.require((case.world // (case.tp * case.pp) == 4) == (ring_schedule is not None),

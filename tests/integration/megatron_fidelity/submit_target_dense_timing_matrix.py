@@ -112,7 +112,7 @@ def worker_command(matrix_path, matrix, rank):
             "--matrix", str(matrix_path), "--rank", str(rank)])
         timing.require(prior["image"] == IMAGE, "Timing image is not the accepted digest")
         return prior, ["/bin/bash", "-c", recipe]
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         prior = json.loads(case.evidence(timing.TASK)["native_submission"].read_text())
         temporary = f"/tmp/b3-dense-overlap-r{rank}"
         timing.require(len(socket_path(temporary + "/00").encode()) <= 107,
@@ -246,7 +246,7 @@ def main():
               "node_exclusion_check": exclusion_check,
               "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
               "source_sha256": matrix["source_sha256"], "freeze_released": False}
-    if case.family != "dense":
+    if case.family != "dense" or (case.configuration is not None and not case.overlap_grad_reduce):
         report["case"] = case.name
     timing.write_json(receipt_path, report, exclusive=True)
     previous_wait = RJobWorkers.wait

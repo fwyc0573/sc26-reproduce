@@ -58,7 +58,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--native-directory", type=Path, required=True)
-    parser.add_argument("--case", choices=("dense", "dense_overlap"), default="dense")
+    from target_timing_cases import CASES, get_case
+    parser.add_argument("--case", choices=[c.name for c in CASES.values() if c.family == "dense"], default="dense")
     parser.add_argument("--chunk-elements", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
@@ -70,12 +71,11 @@ def main():
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business = json.loads((native / "business.json").read_text())
-    from target_timing_cases import get_case
     case = get_case(options.case)
     if not business.get("execution_completed") or not business.get("qualified_native_operands"):
         raise ValueError("Target native operand capture is incomplete")
-    if case.overlap_grad_reduce and business.get("case") != case.name:
-        raise ValueError("Native overlap operand business belongs to another case")
+    if case.configuration is not None and (business.get("case") != case.name or native != case.native_directory()):
+        raise ValueError("Native operand business or directory belongs to another case")
     audits = {}
     for row in business["ranks"]:
         path = Path(row["report"])
@@ -83,12 +83,12 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != row["report_sha256"]:
             raise ValueError("Target native audit changed after publication")
         audits[row["rank"]] = json.loads(path.read_text())
-    if sorted(audits) != list(range(4)):
-        raise ValueError("Target Dense native publication must contain all four ranks")
+    if sorted(audits) != list(range(case.world)):
+        raise ValueError("Target Dense native publication must contain every registered rank")
     layouts = {}
+    if case.configuration is not None and business.get("total_rank_steps") != case.world * 15:
+        raise ValueError("Native publication has an incomplete rank-step window")
     if case.overlap_grad_reduce:
-        if business.get("total_rank_steps") != case.world * 15:
-            raise ValueError("Native overlap publication has an incomplete rank-step window")
         for rank, audit in audits.items():
             layout = case.bucket_layout(rank, business)
             if audit.get("bucket_layout") != layout:
@@ -98,6 +98,8 @@ def main():
     if len(steps) != 1 or next(iter(steps)) == 0:
         raise ValueError("Target native ranks have unequal or empty step windows")
     step_count = next(iter(steps))
+    if case.configuration is not None and step_count != 15:
+        raise ValueError("Native operands do not cover the registered fifteen-step window")
     report = {"scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
         "torch": torch.__version__, "chunk_elements": options.chunk_elements,
@@ -136,7 +138,7 @@ def main():
         if not audit["execution_completed"] or not audit["optimizer_norms_finite"]:
             raise ValueError("Target native audit has incomplete work or a non-finite optimizer")
         for ordinal, step in enumerate(audit["steps"]):
-            if [step[key] for key in ("forward_count", "backward_count", "finalization_count", "optimizer_count")] != [4, 4, 1, 1]:
+            if [step[key] for key in ("forward_count", "backward_count", "finalization_count", "optimizer_count")] != [case.microbatches, case.microbatches, 1, 1]:
                 raise ValueError("Target native step does not contain all required work")
             manifest = Path(step["native_reduction_inputs"])
             manifest.resolve().relative_to(native)
@@ -227,7 +229,8 @@ def main():
                 report["reductions"].append(reduction_result)
                 del inputs, peers, payload
             for microbatch, boundary in enumerate(step["pipeline"]):
-                peer = rank + 2 if rank < 2 else rank - 2
+                stage_width = case.world // case.pp
+                peer = rank + stage_width if rank in case.stage_ranks(0) else rank - stage_width
                 peer_boundary = audits[peer]["steps"][ordinal]["pipeline"][microbatch]
                 for prefix, field, peer_field in (("activation", "input", "output"),
                                                   ("grad", "output_gradient", "input_gradient")):
@@ -245,10 +248,10 @@ def main():
                     del tensor
             print("TARGET_DENSE_NATIVE_STEP_QUALIFIED", rank, ordinal,
                   len(report["reductions"]), len(report["pipeline"]), flush=True)
-    if len(report["pipeline"]) != 4 * step_count * 4:
+    if len(report["pipeline"]) != case.world * step_count * case.microbatches:
         raise ValueError("Target native pipeline publication has missing operands")
-    report.update(execution_completed=True, passed=True, ranks=4, steps=step_count,
-        total_rank_steps=4 * step_count, pipeline_operands=len(report["pipeline"]),
+    report.update(execution_completed=True, passed=True, ranks=case.world, steps=step_count,
+        total_rank_steps=case.world * step_count, pipeline_operands=len(report["pipeline"]),
         input_only_reductions=len(report["reductions"]))
     if case.overlap_grad_reduce:
         scalar_groups = []
@@ -273,6 +276,8 @@ def main():
                 Path(__file__).with_name("audit_old_dense_work.py"), Path(__file__).with_name("compare_dense_work_audits.py"))})
     else:
         report["source_sha256"] = {str(Path(__file__).resolve()): hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    if case.configuration is not None:
+        report["case"] = case.name
     for path in (options.output, options.local_report):
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x") as stream:

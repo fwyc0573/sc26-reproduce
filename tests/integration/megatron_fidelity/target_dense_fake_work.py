@@ -104,7 +104,7 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed():
                 yield self
 
-    return WorkAudit(entry, directory, overlap_case=case if case.overlap_grad_reduce else None)
+    return WorkAudit(entry, directory, overlap_case=case if case.configuration is not None else None)
 
 
 def main():
@@ -113,11 +113,15 @@ def main():
     parser.add_argument("--native-directory", type=Path, required=True)
     parser.add_argument("--qualification-report", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--rank", type=int, choices=range(4), required=True)
-    parser.add_argument("--case", choices=("dense", "dense_overlap"), default="dense")
+    from target_timing_cases import CASES, get_case, training_arguments
+    parser.add_argument("--rank", type=int, required=True)
+    parser.add_argument("--case", choices=[c.name for c in CASES.values() if c.family == "dense"], default="dense")
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int, default=5)
     options = parser.parse_args()
+    case = get_case(options.case)
+    if options.rank not in range(case.world):
+        parser.error("Rank outside the registered case")
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -135,20 +139,26 @@ def main():
     if hashlib.sha256(audit_path.read_bytes()).hexdigest() != row["report_sha256"]:
         raise ValueError("Native rank audit changed after publication")
     reference = json.loads(audit_path.read_text())
-    from target_timing_cases import get_case
-    case = get_case(options.case)
-    if case.overlap_grad_reduce and business.get("case") != case.name:
-        raise ValueError("Native operands belong to another overlap case")
-    if case.overlap_grad_reduce and (len(business.get("ranks", [])) != case.world
-            or any(len(item.get("steps", [])) != 15 for item in business["ranks"])):
-        raise ValueError("Native overlap business report does not cover every rank and step")
+    if case.configuration is not None:
+        if (business.get("case") != case.name or qualified.get("case") != case.name
+                or native != case.native_directory()):
+            raise ValueError("Native operands belong to another registered case")
+        if (len(business.get("ranks", [])) != case.world
+                or any(len(item.get("steps", [])) != 15 for item in business["ranks"])):
+            raise ValueError("Native operand capture does not cover every rank and step")
     initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
     initial_path = Path(initial["path"])
     stat = initial_path.stat()
     if stat.st_size != initial["bytes"] or stat.st_mtime_ns != initial["mtime_ns"]:
         raise ValueError("Native initialization changed after CPU qualification")
     target = options.target_source.resolve()
-    if target != Path(business["command"][business["command"].index("--target-source") + 1]).resolve():
+    if case.configuration is not None:
+        command = next(item["command"] for item in business["commands"] if item["case"] == case.name)
+        training_args = training_arguments(case, business)
+    else:
+        command = business["command"]
+        training_args = command[command.index("--audit-work") + 1:]
+    if target != Path(command[command.index("--target-source") + 1]).resolve():
         raise ValueError("Fake target source differs from the native capture source")
     sys.path.insert(0, str(target))
     import torch
@@ -161,12 +171,6 @@ def main():
         raise ValueError("Fake training must use the pinned target entry")
     if torch.cuda.device_count() != 1:
         raise ValueError("Target Dense strict fake work requires one physical GPU")
-    command = business["command"]
-    if case.overlap_grad_reduce:
-        from target_timing_cases import training_arguments
-        training_args = training_arguments(case, business)
-    else:
-        training_args = command[command.index("--audit-work") + 1:]
     os.environ.update(RANK=str(options.rank), WORLD_SIZE=str(len(business["ranks"])), LOCAL_RANK="0")
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
     args = entry.parse_and_validate_args(args_defaults={"tokenizer_type": "NullTokenizer"})
@@ -206,7 +210,7 @@ def main():
               "torch": torch.__version__, "native_nan_check": native_nan_check,
               "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
-    if case.overlap_grad_reduce:
+    if case.configuration is not None:
         report["case"] = case.name
     try:
         if capture is None:
