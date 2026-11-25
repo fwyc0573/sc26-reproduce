@@ -46,13 +46,13 @@ four-H800 capture of this case, which belongs to this ticket.
 **Blocked by:** 01's registration and CPU qualification only. 01's native measurement does not gate
 this ticket.
 
-**Status:** in-progress (capture half accepted on CPU evidence 2026-11-25; native four-H800 capture and simulator half pending)
+**Status:** in-progress (capture criteria met by the native four-H800 capture `exp-1125-180940-019259` on 2026-11-25; simulator half in review)
 
-- [ ] Both the batched and the direct form of the ring helper are observed, verified by exercising
+- [x] Both the batched and the direct form of the ring helper are observed, verified by exercising
       each form rather than by reading the code. Forward and backward exchange counts, bytes, and
       directed send-to-receive matches are checked against the ring structure for the resolved
       configuration.
-- [ ] Every exchange recorded on one rank has an identified matched remote counterpart; a missing
+- [x] Every exchange recorded on one rank has an identified matched remote counterpart; a missing
       final gradient exchange, a wrong peer or a swapped round fails loudly and names the rank, the
       round and the unmatched endpoint.
 - [ ] A non-empty context-parallel child record is visible to the simulator at one tensor-parallel and
