@@ -1,6 +1,6 @@
 """Freeze CP role prices from four independent qualified diagnostic replay SQLite exports."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import dataclass
 from hashlib import sha256
@@ -11,19 +11,20 @@ import re
 import sqlite3
 from statistics import median
 import sys
+from types import SimpleNamespace
 from typing import NamedTuple
 
 from target_timing_cases import ROOT, get_case
 sys.path.insert(0, str(ROOT / 'megatron-sim-engine'))
-from src.core.context_attention import ATTENTION_STRATEGIES, cell_key, block_role
+from src.core.context_attention import ATTENTION_STRATEGIES, AttentionGraph, ForwardLanes, cell_key
 from analyze_nsys_launches import analyze, step_ordinal
-from context_budget_analysis import CausalPairInvocation, require, role_at
+from context_budget_analysis import CausalPairInvocation, interval_clock, lane_verdict, require, role_at
 from context_budget_diagnostic import PROTOCOL, causal_pair, budget_source_paths
 from context_budget_protocol import budget_windows, measured_window, timing_protocol
 from context_operands import protocol, require_release, seal
 from target_dense_timing_matrix import TARGET, PYTHON
 
-FORMAT = 'qualified-cp-role-medians-v3'
+FORMAT = 'qualified-cp-role-medians-v4'
 
 
 def digest(path):
@@ -97,53 +98,41 @@ def replay_identity(report, case, *, report_only=False):
     return d
 
 
-def project(parent, price, *, replay_copy):
-    """Project the same observed releases. Only replay puts the copy on the posting stream.
-
-    t includes exposed external delays. compute advances only during the union of work;
-    differences of its coordinates measure adjacent compute segments without charging the copy.
-    """
-    t = compute = price(0, 'before')
-    positions = []
-    def work(duration):
-        nonlocal t, compute
-        t += duration
-        compute += duration
+def project(case, parent, price, *, replay_copy, forward_lanes):
+    """Run the production graph for one rank, substituting observed release times for peers."""
+    phase = parent['phase']
+    graph = AttentionGraph('held', {0: SimpleNamespace(cmd_uid='held', attention_phase=phase)},
+                           None, forward_lanes=ForwardLanes(forward_lanes))
+    graph.arrivals[0] = 0.
+    exchanges = defaultdict(dict)
     for w in parent['waits']:
-        i, b, ready = w['invocation'], w['block'], w['copy_ready_ms']
-        if b == 0:
-            if i: work(price(i, 'between'))
-            work(price(i, 'setup'))
-        points = {'post': (t, compute)}
-        if parent['phase'] == 'forward':
-            points['local_ready'] = (t, compute)
-            local_start = max(t, ready) if replay_copy else t
-            remote_start = max(t, ready)
-            local_end = local_start + price(i, 'partial.0') + price(i, 'correction.0')
-            remote_end = remote_start + price(i, 'partial.1')
-            # Union of the two lanes' service intervals, excluding any release gap.
-            compute += local_end-local_start + remote_end-remote_start - max(0., min(local_end, remote_end)-remote_start)
-            t = max(local_end, remote_end)
-            work(price(i, 'correction.1'))
-            points['join'] = (t, compute)  # p2p_attention's join is after both corrections, before finish.
-            work(price(i, 'finish'))
-        else:
-            if replay_copy: t = max(t, ready)
-            work(price(i, block_role('partial', b)))
-            points['local_ready'] = (t, compute)
-            t = max(t, ready)
-            work(price(i, block_role('correction', b)))
-        positions.append(points)
-    work(price(i, 'after'))
-    return compute, positions
+        exchanges[w['invocation']][w['block']] = [w['copy_ready_ms']]
+
+    def observed_post(graph, suffix, use, releases):
+        if not releases:
+            return {0: []}, {0: []}
+        release, = releases
+        ready = graph.node('observed_release', 0, suffix, [], release)
+        # Replay copies on the posting stream; a native transfer leaves local work runnable.
+        return {0: [ready] if replay_copy else []}, {0: [use[0], ready]}
+
+    STRATEGIES[case.context_operands].graph.build(graph, phase, exchanges, degree=case.cp, post=observed_post, price=price)
+    graph.schedule(None, None)
+    compute = interval_clock((n['ready_ms'], n['finish_ms']) for n in graph.nodes.values() if 'budget_role' in n)
+    def position(key):
+        t = graph.nodes[key]['finish_ms']
+        return t, compute(t)
+    return compute(graph.nodes[graph.joins[0]]['finish_ms']), [
+        {name: position(key) for name, key in graph.landmarks[0,w['invocation'],w['block']].items()}
+        for w in parent['waits']]
 
 
-def compare_held(parent, prices):
+def compare_held(case, parent, prices, *, forward_lanes):
     occurrence = {(r['invocation'], r['role']): r['active_ms'] for r in parent['roles']}
     pooled = lambda _, role: prices[role]
-    compute, replay = project(parent, pooled, replay_copy=True)
-    full, original = project(parent, lambda i, role: occurrence[i, role], replay_copy=False)
-    pooled_compute, graph = project(parent, pooled, replay_copy=False)
+    compute, replay = project(case, parent, pooled, replay_copy=True, forward_lanes=forward_lanes)
+    full, original = project(case, parent, lambda i, role: occurrence[i, role], replay_copy=False, forward_lanes=forward_lanes)
+    pooled_compute, graph = project(case, parent, pooled, replay_copy=False, forward_lanes=forward_lanes)
     fraction = timing_protocol()['compute_error_limit']
     active = parent['active_ms']; limit = fraction * active
     require(limit > 0, 'missing measured parent activity for readiness comparison')
@@ -227,9 +216,10 @@ def check_samples(case, samples, steps):
                 require(all(not row['missing'] for row in p['forward_overlap']), parent+' incomplete forward lanes')
 
 
-def pool(case, samples):
+def pool(case, samples, *, release_controls=()):
     training, held = budget_windows(case)
     check_samples(case, samples, (*training, *held))
+    regime = lane_regime(case, overlap_summary(case, samples), release_controls)
     by_cell = defaultdict(list)
     for s in samples:
         if s['step'] in training:
@@ -247,26 +237,116 @@ def pool(case, samples):
             for p in s['parents']:
                 prices = {r['role']: cells[cell_key(stage, position, p['phase'], r['role'])]['active_ms'] for r in p['roles']}
                 comparisons.append(dict(rank=s['rank'], step=s['step'], phase=p['phase'], mb=p['mb'],
-                                        **STRATEGIES[case.context_operands].compare(p, prices)))
-    return cells, comparisons
+                                        **STRATEGIES[case.context_operands].compare(case, p, prices, forward_lanes=regime['policy'])))
+    return cells, comparisons, regime
 
 
 def overlap_summary(case, samples):
-    grouped = defaultdict(list)
-    for s in samples:
-        stage, position = divmod(s['rank'], case.cp)
-        grouped[f'stage={stage}/position={position}'].extend(row for p in s['parents'] for row in p['forward_overlap'])
     result = {}
-    for key, rows in grouped.items():
-        valid = [r for r in rows if not r['missing']]
+    coordinates = {(step, mb, i) for step in measured_window(case) for mb in range(case.microbatches)
+                   for i in range(protocol(case).invocations)}
+    for rank in sorted({s['rank'] for s in samples}):
+        window = [s for s in samples if s['rank'] == rank]
+        scoped = [((s['step'], p['mb'], row['invocation']), row) for s in window
+                  for p in s['parents'] if p['phase'] == 'forward' for row in p['forward_overlap']]
+        rows = [row for _, row in scoped]
+        require(all(row['verdict'] == lane_verdict(row) for row in rows), 'forward lane verdict differs from evidence')
+        counts = Counter(row['verdict'] for row in rows)
         def stats(values):
             return dict(count=len(values), zero=values.count(0.), min=min(values, default=None),
                         median=median(values) if values else None, max=max(values, default=None))
-        result[key] = dict(**stats([r['fraction_of_shorter'] for r in valid]), missing=len(rows)-len(valid),
-                           opportunity=sum(r['lane1_issued_with_lane0_outstanding'] for r in valid),
-                           kernels=stats([r['kernels']['fraction_of_shorter'] for r in valid if r['kernels']['fraction_of_shorter'] is not None]),
-                           memory=stats([r['memory']['fraction_of_shorter'] for r in valid if r['memory']['fraction_of_shorter'] is not None]))
+        def fractions(path):
+            parts = (row[path] if path else row for row in rows if not row['missing'])
+            return stats([p['fraction_of_shorter'] for p in parts if p['fraction_of_shorter'] is not None])
+        gaps = defaultdict(list)
+        for row in rows:
+            for name, gap in row['issue_gaps_ns'].items(): gaps[name].append(gap)
+        identity = window[0]['lane_identity']
+        reasons = []
+        if len(rows) != len(coordinates) or {coord for coord, _ in scoped} != coordinates:
+            reasons.append('incomplete invocation window')
+        capture = window[0]['lane_capture']
+        if not identity or any((s['lane_identity'], s['lane_capture']) != (identity, capture) for s in window):
+            reasons.append('missing or changed execution identity')
+        if len(counts) != 1 or 'refused' in counts:
+            reasons.append('mixed or unresolved lane evidence')
+        stage, position = divmod(rank, case.cp)
+        result[f'stage={stage}/position={position}'] = dict(rank=rank, stage=stage, position=position,
+            capture=capture, identity=identity, expected=len(coordinates), observed=len(rows), verdict_counts=dict(counts),
+            verdict='refused' if reasons else next(iter(counts)), reasons=reasons, missing=sum(bool(r['missing']) for r in rows),
+            **fractions(None), kernels=fractions('kernels'), memory=fractions('memory'),
+            issue_gaps_ns={k: dict(**stats(v), outstanding=sum(x < 0 for x in v)) for k, v in gaps.items()})
     return result
+
+
+def delayed_release_policy(control, rank_row):
+    """Classify an independently delayed readiness token from its measured control landmarks."""
+    require(control.get('protocol') == 'cp-peer-release-v1' and control.get('identity') == rank_row['identity']
+            and control.get('rank') == rank_row['rank'], 'peer release control rank or execution identity mismatch')
+    policies = set()
+    trials = control.get('trials', [])
+    require(trials, 'missing early/delayed peer release trials')
+    for trial in trials:
+        for arm in ('early', 'delayed'):
+            row = trial[arm]
+            release, drain, returned = (row.get(k) for k in ('release_ns', 'drain_start_ns', 'drain_end_ns'))
+            local, remote = row.get('correction0', []), row.get('partial1', [])
+            require(len(local) == len(remote) == 3, 'missing launch/start/end in peer release control')
+            require(all(type(t) is int for t in (release, drain, returned, *remote, *local))
+                    and drain < returned <= remote[0] < local[0] and
+                    all(api <= start < end for api, start, end in (remote, local)) and release <= remote[1],
+                    'invalid peer release control timestamps')
+            if arm == 'early':
+                require(release <= drain and remote[2] <= local[0], 'early control did not reproduce serial issue order')
+            else:
+                early = trial['early']
+                require(release - drain > early['correction0'][2] - early['drain_start_ns'],
+                        'peer release not delayed beyond the early correction window')
+                if local[2] <= release:
+                    policies.add(ForwardLanes.READY)
+                else:
+                    # The host must either be held inside the drain, or have submitted the
+                    # independent correction while the remote stream was demonstrably blocked.
+                    require((release <= returned or local[0] < release) and remote[2] <= local[1],
+                            'delayed release does not distinguish rank-local compute policies')
+                    policies.add(ForwardLanes.ORDERED)
+    require(len(policies) == 1, 'mixed delayed release behavior')
+    return policies.pop()
+
+
+def lane_regime(case, summary, controls):
+    rows = list(summary.values())
+    require({r['rank'] for r in rows} == set(range(case.world)), 'incomplete lane regime rank window')
+    require(all(r['verdict'] != 'refused' for r in rows), 'refused forward lane window')
+    require(all((r['identity'], r['verdict']) == (rows[0]['identity'], rows[0]['verdict']) for r in rows),
+            'mixed execution setting, identity or lane verdict across ranks')
+    verdict = rows[0]['verdict']
+    if verdict == 'overlapping':
+        require(not controls, 'unexpected serial control for overlapping forward lanes')
+        policy = ForwardLanes.INDEPENDENT
+    else:
+        require(verdict == 'serial-in-issue-order', 'unknown forward lane verdict')
+        by_rank = {c['rank']: c for c in controls}
+        require(len(by_rank) == len(controls) == len(rows) and by_rank.keys() == {r['rank'] for r in rows},
+                'serial lane regime requires a matched delayed peer release control for each rank')
+        policies = {delayed_release_policy(by_rank[r['rank']], r) for r in rows}
+        require(len(policies) == 1, 'mixed delayed release behavior across ranks')
+        policy = policies.pop()
+    return dict(identity=rows[0]['identity'], verdict=verdict, policy=policy.value,
+                invocations=sum(r['observed'] for r in rows))
+
+
+def release_controls(inputs):
+    controls = []
+    for receipt in inputs:
+        if 'peer_release' in receipt:
+            raw = Path(receipt['peer_release']).read_bytes()
+            require(sha256(raw).hexdigest() == receipt['peer_release_sha256'], 'changed delayed peer release control')
+            control = json.loads(raw)
+            require(control.get('business_sha256') == receipt['business_sha256'] and control.get('rank') == receipt['rank'],
+                    'delayed peer release control not bound to diagnostic replay')
+            controls.append(control)
+    return controls
 
 
 def readiness_summary(case, comparisons):
@@ -311,7 +391,7 @@ def diagnostic_input(case, business, db, gated, current, *, report_only=False):
     require(type(rank) is int and rank in range(case.world), 'invalid diagnostic rank')
     receipt = dict(kind=PROTOCOL, rank=rank, run=d['run'], business=str(business.resolve()),
                    business_sha256=sha256(raw).hexdigest(), sqlite=str(db.resolve()), sources=d['sources'],
-                   CUDA_DEVICE_MAX_CONNECTIONS=d['CUDA_DEVICE_MAX_CONNECTIONS'], synthetic_fixture=report.get('synthetic_fixture', False))
+                   torch=report.get('torch'), CUDA_DEVICE_MAX_CONNECTIONS=d['CUDA_DEVICE_MAX_CONNECTIONS'], synthetic_fixture=report.get('synthetic_fixture', False))
     drift = source_drift(d['sources'], current, gated, submitted=current)
     return case, report, receipt, drift
 
@@ -320,6 +400,25 @@ def observed_phase_producer(sources):
     profiler = ROOT / 'megatron/profiler'
     return (sources.get(str(profiler / 'core020_capture.py')) == 'aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931'
             and sources.get(str(profiler / 'cmd.py')) == '9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb')
+
+
+def lane_identity(case, receipt, conn):
+    tables = {t for t, in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if not {'TARGET_INFO_GPU', 'TARGET_INFO_SYSTEM_ENV'} <= tables:
+        return None
+    devices = conn.execute('SELECT name, computeMajor, computeMinor FROM TARGET_INFO_GPU').fetchall()
+    versions = conn.execute("SELECT DISTINCT name,value FROM TARGET_INFO_SYSTEM_ENV "
+                            "WHERE name IN ('NvDriverVersion','CudaDriverVersion')").fetchall()
+    drivers = dict(versions)
+    connections = receipt['CUDA_DEVICE_MAX_CONNECTIONS']
+    if connections is not None and not re.fullmatch(r'[1-9][0-9]*', str(connections)):
+        return None
+    te = [v for k, v in receipt['sources'].items() if k.endswith('/attention/dot_product_attention/context_parallel.py')]
+    if (len(devices) != 1 or len(versions) != 2 or len(drivers) != 2 or not all(drivers.values()) or len(te) != 1 or not receipt['torch']
+            or not all(v is not None for v in devices[0])):
+        return None
+    return dict(case=case.name, strategy=case.context_operands, device=list(devices[0]), drivers=drivers,
+                torch=receipt['torch'], te_sha256=te[0], CUDA_DEVICE_MAX_CONNECTIONS=receipt['CUDA_DEVICE_MAX_CONNECTIONS'])
 
 
 def read_profile(case, receipt, *, report_only=False):
@@ -333,6 +432,7 @@ def read_profile(case, receipt, *, report_only=False):
         ):
             require(receipt['sources'].get(str(TARGET / path)) == checksum, 'unregistered bookkeeping source: ' + path)
     with closing(sqlite3.connect(db.resolve().as_uri()+'?mode=ro&immutable=1', uri=True)) as conn:
+        identity = lane_identity(case, receipt, conn)
         result = analyze(conn, 'dense_native_sample', warmup_steps=window.start, budget=dict(rank=receipt['rank'], run=receipt['run'],
             strategy=STRATEGIES[case.context_operands], degree=case.cp, microbatches=case.microbatches,
             invocations=protocol(case).invocations, report_only=report_only,
@@ -345,7 +445,10 @@ def read_profile(case, receipt, *, report_only=False):
     require(receipt['business_sha256'] == digest(receipt['business']) and sqlite_sha == digest(db),
             'diagnostic inputs changed during construction')
     receipt.update(sqlite_sha256=sqlite_sha, orphans_before_window=result['orphans_before_window'])
-    return steps[window.start:window.stop]
+    window_steps = steps[window.start:window.stop]
+    for step in window_steps:
+        step['budget'].update(lane_identity=identity, lane_capture=dict(run=receipt['run'], sqlite_sha256=sqlite_sha))
+    return window_steps
 
 
 def report_profile(case, business, db):
@@ -392,8 +495,10 @@ def freeze(case, profiles, output):
     for business, db, *strict in profiles:
         _, report, receipt, drift = diagnostic_input(case, business, db, gated, current)
         d = report['budget_diagnostic']; rank = report['rank']
-        require(len(strict) == 1, f'rank {rank}: need one strict business report')
-        strict_path, = strict
+        require(len(strict) in (1, 2), f'rank {rank}: need one strict business report and optionally one peer release control')
+        strict_path = strict[0]
+        if len(strict) == 2:
+            receipt.update(peer_release=str(strict[1].resolve()), peer_release_sha256=digest(strict[1]))
         strict_sha = strict_receipt(case, strict_path, report)
         identity = dict(synthetic_fixture=report.get('synthetic_fixture', False),
                         **{k: d[k] for k in ('manifest', 'qualification_sha256')})
@@ -415,9 +520,9 @@ def freeze(case, profiles, output):
                     print(json.dumps({k: row[k] for k in ('activity','activity_id','correlation_id','launch_tid','stream',
                           'launch_ns','start_ns','end_ns','budget_owner')}), file=f)
         receipt.update(ledger=str(ledger.resolve()), ledger_sha256=digest(ledger), samples_sha256=seal([s['budget'] for s in steps]))
-    cells, comparisons = pool(case, samples)
+    cells, comparisons, regime = pool(case, samples, release_controls=release_controls(inputs))
     readiness, segment_bias = readiness_summary(case, comparisons)
-    result = dict(format=FORMAT, case=case.name, **provenance, sources=current, diagnostic_source_drift=rank_drift,
+    result = dict(format=FORMAT, case=case.name, lane_regime=regime, **provenance, sources=current, diagnostic_source_drift=rank_drift,
         between_rank_sources=differences,
         inputs=inputs, training_steps=list(training), held_steps=list(held),
         statistic='Median per role occurrence across training steps, microbatches and like invocations. All nodes consume active_ms (interval union); gpu_activity_ms is work summed across streams.',
@@ -432,8 +537,21 @@ def freeze(case, profiles, output):
 
 
 class BoundBudget(NamedTuple):
-    prices: dict
+    cells: dict
     source_drift: dict
+    lane_regime: dict
+
+    def bind_forward_lanes(self, graphs):
+        policy = ForwardLanes(self.lane_regime['policy'])
+        for graph in graphs:
+            graph.forward_lanes = policy
+
+    @property
+    def prices(self):
+        # The existing numerical entry point consumes only prices and constructs independent streams.
+        require(self.lane_regime['policy'] == ForwardLanes.INDEPENDENT,
+                'serial numerical replay requires passing the bound lane regime to AttentionGraph')
+        return self.cells
 
 
 def bound_budget(case, path, expected, *, forbidden=(), qualification=None, formal=False, submitted=()):
@@ -448,7 +566,8 @@ def bound_budget(case, path, expected, *, forbidden=(), qualification=None, form
     gated, current = source_snapshot(case)
     freeze_drift = source_drift(b['sources'], current, gated, submitted)
     # Diagnose missing evidence by rank/step/parent/landmark before checking its seal.
-    cells, comparisons = pool(case, b['samples'])
+    cells, comparisons, regime = pool(case, b['samples'], release_controls=release_controls(b['inputs']))
+    require(b.get('lane_regime') == regime, 'forward lane regime does not reproduce')
     rank_drift = {}
     require(sorted(x['rank'] for x in b['inputs']) == list(range(case.world)), 'incomplete diagnostic rank inputs')
     for x in b['inputs']:
@@ -460,8 +579,14 @@ def bound_budget(case, path, expected, *, forbidden=(), qualification=None, form
         strict_path = x.get('strict_business')
         require(strict_receipt(case, strict_path, report) == x.get('strict_business_sha256'), f'changed strict replay input: {strict_path}')
         rank_drift[str(x['rank'])] = source_drift(d['sources'], b['sources'], gated, submitted=b['sources'])
+        with closing(sqlite3.connect(Path(x['sqlite']).as_uri()+'?mode=ro&immutable=1', uri=True)) as conn:
+            require(x['torch'] == report.get('torch') and lane_identity(case, x, conn) == regime['identity'],
+                    'diagnostic execution identity mismatch')
+        rank_samples = [s for s in b['samples'] if s['rank'] == x['rank']]
+        capture = dict(run=x['run'], sqlite_sha256=x['sqlite_sha256'])
+        require(all(s['lane_capture'] == capture for s in rank_samples), 'forward lane capture binding mismatch')
         require(x['sources'] == d['sources'] and x['CUDA_DEVICE_MAX_CONNECTIONS'] == d['CUDA_DEVICE_MAX_CONNECTIONS']
-                and x['samples_sha256'] == seal([s for s in b['samples'] if s['rank'] == x['rank']]),
+                and x['samples_sha256'] == seal(rank_samples),
                 'diagnostic source, environment or sample binding mismatch')
         require(report.get('synthetic_fixture', False) == b['synthetic_fixture'] and
                 report['rank'] == x['rank'] and d['run'] == x['run'] and all(d[k] == b[k] for k in
@@ -482,13 +607,13 @@ def bound_budget(case, path, expected, *, forbidden=(), qualification=None, form
     require(b['diagnostic_source_drift'] == rank_drift and b['between_rank_sources'] == differences
             and b['forward_overlap'] == overlap_summary(case, b['samples'])
             and (b['readiness'], b['segment_bias']) == readiness_summary(case, comparisons), 'summaries do not reproduce from frozen inputs')
-    return BoundBudget(prices, dict(diagnostic_to_freeze=rank_drift, between_ranks=differences, freeze_to_current=freeze_drift))
+    return BoundBudget(prices, dict(diagnostic_to_freeze=rank_drift, between_ranks=differences, freeze_to_current=freeze_drift), regime)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--case', required=True); parser.add_argument('--profile', nargs='+', type=Path, action='append', required=True,
-        metavar='PATH', help='Diagnostic business, SQLite, and (for freeze) same-rank strict replay business')
+        metavar='PATH', help='Diagnostic business, SQLite, and (for freeze) same-rank strict replay business and optional delayed peer release control')
     parser.add_argument('--report-only', action='store_true', help='Summarize one pilot or full profile; do not freeze prices')
     parser.add_argument('--output', type=Path, help='Fresh JSON output; optional for --report-only')
     args = parser.parse_args(); case = get_case(args.case)

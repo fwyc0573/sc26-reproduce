@@ -6,7 +6,7 @@ import sqlite3
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from context_budget import (STRATEGIES, bound_budget, compare_held, digest, freeze, pool,
+from context_budget import (ForwardLanes, STRATEGIES, bound_budget, compare_held, digest, freeze, pool,
                             readiness_summary, report_profile, source_classes)
 from context_budget_protocol import budget_windows, measured_window
 from context_operands import protocol, seal
@@ -247,8 +247,8 @@ def landmark_controls(case):
             t=local+.1;active+=3.1
         p=dict(phase='backward',active_ms=17.2,roles=[dict(invocation=0,role=k,active_ms=v) for k,v in orig.items()],waits=waits)
         delta=7.-2*before; alt=orig|dict(before=before+delta,after=after-delta)
-        assert compare_held(p,orig)['passed']
-        c=compare_held(p,alt); post=c['waits'][0]['landmarks']['post']; assert not c['passed'] and abs(c['compute_error_ms'])<1e-12
+        assert compare_held(case, p,orig, forward_lanes=ForwardLanes.INDEPENDENT)['passed']
+        c=compare_held(case, p,alt, forward_lanes=ForwardLanes.INDEPENDENT); post=c['waits'][0]['landmarks']['post']; assert not c['passed'] and abs(c['compute_error_ms'])<1e-12
         assert post['observed_error_ms']==post['occurrence_graph_error_ms']==delta
         result[f'backward_shift_{delta:+g}']=dict(accepted=c['passed'], limit_ms=c['tolerance_ms'], compute_error_ms=c['compute_error_ms'],post=post)
     # Only the graph join moves; repay the displacement in attention_finish. Test the same local prices
@@ -258,11 +258,11 @@ def landmark_controls(case):
         join=max(2.,release)+6.; p=dict(phase='forward', active_ms=12., roles=[dict(invocation=0,role=k,active_ms=v) for k,v in orig.items()],
             waits=[dict(invocation=0, block=0, positions=dict(post=2.,local_ready=2.,join=join),compute_positions=dict(post=2.,local_ready=2.,join=8.),
                         copy_ready_ms=release, local_ready_ms=2.,exposed_ms=max(0.,release-2.),copy_active_ms=.02)])
-        assert compare_held(p,orig)['passed']
-        c=compare_held(p,orig|{'correction.1':2.,'finish':1.}); w=c['waits'][0]
+        assert compare_held(case, p,orig, forward_lanes=ForwardLanes.INDEPENDENT)['passed']
+        c=compare_held(case, p,orig|{'correction.1':2.,'finish':1.}, forward_lanes=ForwardLanes.INDEPENDENT); w=c['waits'][0]
         assert not c['passed'] and abs(c['compute_error_ms'])<1e-12 and w['landmarks']['join']['observed_error_ms']==1. and w['readiness_error_ms']==0.
         result['forward_exposed' if release else 'forward_hidden']=dict(accepted=c['passed'],exposed_ms=w['exposed_ms'],landmarks=w['landmarks'])
-        small=compare_held(p,orig|{'correction.1':1.4,'finish':1.6}); assert small['passed']
+        small=compare_held(case, p,orig|{'correction.1':1.4,'finish':1.6}, forward_lanes=ForwardLanes.INDEPENDENT); assert small['passed']
         _,bias=readiness_summary(case,[dict(rank=0,phase='forward',**small)])
         assert any(r['cell'].endswith('join.0') and r['basis']=='observed' for r in bias['flagged'])
         result['non_gating_bias']=dict(accepted=small['passed'],flags=bias['flagged'],join_segment=bias['by_cell'][next(k for k in bias['by_cell'] if k.endswith('join.0'))])
@@ -316,15 +316,31 @@ def lane_controls(case,directory,pair,refused):
         result[label]=dict(row=row,freeze=refused(lambda:freeze(case,[(business,dest,full), *[(directory/f'rank{r}.json',directory/f'rank{r}.sqlite',
                                directory/f'rank{r}.strict.json') for r in range(1,case.world)]],wd/'invalid.json'),
                            'missing GPU activity' if label=='empty' else 'unexpected forward stream scopes'))
-    def row(role,kind,launch,start,end): return dict(activity=kind,launch_ns=launch,start_ns=start,end_ns=end,
-                    correlation_id=launch,budget_owner=dict(role=role))
-    for name,first,device_start,expected_opp,overlap in [('partial',11,13,True,3),('no_opportunity',21,22,False,0)]:
-        # Local launches issued *after* remote submission must not create a spurious opportunity.
-        groups={'partial.0':[row('partial.0','kernel',1,10,16)],'correction.0':[row('correction.0','memcpy',22,30,35)],
-            'partial.1':[row('partial.1','kernel',first,device_start,device_start+6),row('partial.1','memset',23,31,34)]}
-        r=forward_overlap(groups,0,[],True);assert r['kernels']['overlap_ms']==overlap/1e6 and r['memory']['overlap_ms']==3/1e6
-        assert r['lane1_issued_with_lane0_outstanding'] is expected_opp and r['launch_order']==['partial.0','partial.1','correction.0','partial.1']
-        result[name]=r
+    def row(role, stream, launch, start, end, activity='kernel'):
+        return dict(activity=activity, launch_ns=launch, start_ns=start, end_ns=end, stream=stream,
+                    correlation_id=launch, budget_owner=dict(role=role))
+    groups = {k: [row(k, *args)] for k, args in {
+        'setup': (17, 1, 2, 3), 'partial.0': (17, 4, 5, 14), 'partial.1': (23, 8, 10, 17),
+        'correction.0': (17, 12, 15, 20, 'memcpy'), 'correction.1': (23, 19, 21, 24, 'memset')}.items()}
+    overlap = forward_overlap(groups, 0, [], True)
+    assert overlap['verdict'] == 'overlapping' and overlap['kernels']['overlap_ms'] == 4/1e6
+    assert overlap['issue_gaps_ns']['partial.1->correction.0'] == -5
+    assert overlap['issue_gaps_ns']['partial.0->partial.1'] == -6
+    result['positive_overlap'] = overlap
+    groups['correction.0'][0]['launch_ns'] = 7
+    mixed = forward_overlap(groups, 0, [], True)
+    assert mixed['verdict'] == 'refused' and mixed['overlap_ms'] > 0
+    result['mixed_order'] = mixed
+    for name, first, device_start, intersection in [('partial', 11, 13, 3), ('no_opportunity', 21, 22, 0)]:
+        groups = {'setup': [row('setup', 17, 0, 0, 1)], 'partial.0': [row('partial.0', 17, 1, 10, 16)],
+                  'correction.0': [row('correction.0', 17, 22, 30, 35, 'memcpy')],
+                  'partial.1': [row('partial.1', 23, first, device_start, device_start+6),
+                                row('partial.1', 23, 23, 31, 34, 'memset')],
+                  'correction.1': [row('correction.1', 23, 36, 37, 38)]}
+        measured = forward_overlap(groups, 0, [], True)
+        assert measured['kernels']['overlap_ms'] == intersection/1e6 and measured['memory']['overlap_ms'] == 3/1e6
+        assert measured['verdict'] == 'refused'  # A second remote partial launch follows the local correction.
+        result[name] = measured
     return result
 
 
