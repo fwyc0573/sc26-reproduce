@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 import torch
 from megatron.core import parallel_state
 import megatron.core.pipeline_parallel.schedules as schedules
@@ -16,26 +17,38 @@ from megatron.training import get_args
 from megatron.training.checkpointing import get_rng_state
 from megatron.core.utils import unwrap_model
 
-from audit_old_dense_work import tensor_identity
+from audit_old_dense_work import tensor_identities, tensor_identity
 from dense_reduction_replay import DenseReductionCapture
 from target_reduction_capture import capture_native_reductions
 
 
 def state_identities(value):
     """Fingerprint checkpoint tensors while preserving native state structure."""
-    if torch.is_tensor(value):
-        return tensor_identity(value)
-    if isinstance(value, dict):
-        return {key: state_identities(item) for key, item in value.items()}
-    if isinstance(value, (tuple, list)):
-        return [state_identities(item) for item in value]
-    # Native RNG checkpoints contain NumPy arrays and scalar values.
-    import numpy as np
-    if isinstance(value, np.ndarray):
-        return tensor_identity(torch.from_numpy(value.copy()))
-    if isinstance(value, np.generic):
-        return value.item()
-    return value
+    leaves = []
+
+    def structure(item):
+        if torch.is_tensor(item) or isinstance(item, np.ndarray):
+            fields = {}
+            leaves.append((item, fields))
+            return fields
+        if isinstance(item, dict):
+            return {key: structure(child) for key, child in item.items()}
+        if isinstance(item, (tuple, list)):
+            return [structure(child) for child in item]
+        return item.item() if isinstance(item, np.generic) else item
+
+    checkpoint = structure(value)
+    identities = tensor_identities(torch.from_numpy(item.copy()) if isinstance(item, np.ndarray) else item
+                                   for item, _ in leaves)
+    for (_, fields), identity in zip(leaves, identities, strict=True):
+        fields.update(identity)
+    return checkpoint
+
+
+def _named_identities(parameters):
+    parameters = list(parameters)
+    identities = tensor_identities(tensor for _, tensor in parameters)
+    return [{"name": name, **fields} for (name, _), fields in zip(parameters, identities, strict=True)]
 
 
 def returned_loss(loss, last_stage):
@@ -112,11 +125,10 @@ class NativeWorkAudit:
                 for name, param in chunk.named_parameters()]
 
     def gradients(self):
-        return [{"name": name, **tensor_identity(param.main_grad)}
-                for name, param in self.parameters() if hasattr(param, "main_grad")]
+        return _named_identities((name, param.main_grad) for name, param in self.parameters() if hasattr(param, "main_grad"))
 
     def weights(self):
-        return [{"name": name, **tensor_identity(param)} for name, param in self.parameters()]
+        return _named_identities(self.parameters())
 
     def rng_state(self):
         return get_rng_state("torch", parallel_state.get_tensor_model_parallel_group(),
