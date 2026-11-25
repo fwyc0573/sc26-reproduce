@@ -44,12 +44,20 @@ def budget_windows(case):
     return window[:half], window[half:]
 
 
-def validate_replay_mode(case, mode, warmup, diagnostic):
-    if diagnostic:
+def validate_replay_mode(case, mode, warmup, diagnostic, attention=None):
+    if attention is not None:
+        if (diagnostic or case.name != 'dense_te_cp2' or not case.context_operands or mode != 'on'
+                or attention not in ('landmarks', 'marker-free')
+                or case.pilot_steps not in (None, 2)
+                or (attention == 'marker-free' and case.pilot_steps != 2)):
+            raise ValueError('Attention landmarks require qualified CP on replay; marker-free control requires the two-step pilot')
+        if warmup != measured_window(case).start:
+            raise ValueError(f'{case.name}: attention replay requires --warmup-steps {measured_window(case).start}')
+    elif diagnostic:
         if not case.context_operands or mode != 'nvtx':
             raise ValueError('Budget diagnostic requires the separate qualified CP nvtx replay')
         expected = measured_window(case).start
         if warmup != expected:
             raise ValueError(f'{case.name}: diagnostic requires --warmup-steps {expected}')
     elif case.pilot_steps is not None and mode is not None:
-        raise ValueError('A pilot is for strict replay only unless the separate NVTX budget diagnostic is requested')
+        raise ValueError('A pilot is for strict replay only unless a separate report-only attention replay is requested')
