@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-25 | First version: lead acceptance of commit `10f1431` (correction after review `d5510b05`). |
+| 2026-11-25 | Added the closure of the second review (`4c3ac0ba`): lead acceptance of commit `3091de4`, with the reviewer's own probes rerun against the corrected tree. |
 
 ## What was being decided
 
@@ -70,5 +71,59 @@ times did not change (96.97 ms; 97.97 ms with either delayed edge).
   sub-step precision check were read but not rerun by the lead.
 - The pre-existing suite failures (missing simulator profiles and dependencies, frozen
   residual-policy provenance) are unchanged and out of scope.
-- A second independent review (`codex-review` `4c3ac0ba`) is in progress; ticket 02's simulator
-  criteria are ticked only after its verdict.
+- The second independent review (`codex-review` `4c3ac0ba`) returned `changes_required`; its
+  closure is the next section.
+
+## Closure of the second review (commit `3091de4`)
+
+**What was being decided.** Review `4c3ac0ba` confirmed the valid native replay and showed that the
+same formal entry point still accepted inputs it should refuse (false group membership,
+contradictory participants, comparisons that were not independent). The correction
+(`codex/assignment_cp2_simulator_fix2_1125.md`, implementer report
+`codex-implement-f5d64df1-a09a-4654-a0a8-17415e2cb1d8/implementation.md`) passes if every input the
+reviewer got accepted is now refused before an export, the positive controls still pass, and the
+valid results do not move.
+
+**Method.** The lead reran the reviewer's own probe scripts, unmodified, from
+`/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/` against the corrected
+worktree, with the output root `R` pointed at a fresh lead scratch
+(`/data/ycfeng/tmp/cp2-sim-accept2-1125/`). Environment as in the first section, sourced from the
+reviewer's `env` with `R` and `TMPDIR` overridden. The three suite runs need loopback networking
+and were run on the host by Pi `cp2-sim-accept2-tests-1125` (read-only mode; logs in
+`/data/ycfeng/tmp/ds4_runs/cp2-sim-accept2-tests-1125/scratch/host/`).
+
+| Check | Command | Expected | Actual | Verdict |
+| --- | --- | --- | --- | --- |
+| Valid native replay | `REQUEST_LOG=$R/native.calls PYTHONPATH=$I/charge-observer:$PYTHONPATH python -B native_replay.py $W $N $R/native-replay` | 411.97 ms; 768 transfers priced once (256 forward, 512 backward); 1,610,612,736 bytes; 1,620 of 1,620 children as 1,536 / 4 / 8 / 72 | identical; the independent request observer logged 768 distinct context-parallel requests, each once | PASS |
+| Reduction membership and pipeline extents (ticket criteria 5 and 6) | read from the same export | dense reduction on `[0, 1]` and `[2, 3]`; captured pipeline shape unchanged | dense reduction 13,760,724,992 bytes on `[0, 1]` and 13,727,203,328 bytes on `[2, 3]` on all four ranks; embedding reduction 838,860,800 bytes on `[0, 2]` and `[1, 3]`; all 32 pipeline views `[128, 1, 4096]` BF16, 1,048,576 bytes | PASS |
+| CPU admission (ticket criterion 7) | `inspect_capture(get_case('dense_te_cp2'), /data/ycfeng/tmp/cp2-gpu-20261125)` | four ranks, 768 matched transfers | four ranks, 768 matched, 1,610,612,736 bytes, bucket groups `[0, 1]` and `[2, 3]` | PASS |
+| Source mutations | `mutations.py` (16 mutations on the native sample and on the fixture) | every false membership, moved child, extent or operator disagreement refused by both the worker check and the formal route, naming rank, parent and child; the consistent pipeline-extent change still passes | 30 of 30 refused with rank, parent and ordinal; `pp_shape` (changed on both ends) admitted with 1,620 of 1,620 on both inputs | PASS |
+| One-element buckets | `scalar.py` | unlabelled one-element reductions refused; labelled one accepted | `scalar_two` and `scalar_unset` refused at rank 0, `dp_allreduce`, child 2 on both inputs; `scalar_labelled` accepted with 6 dense bucket views | PASS |
+| One-sided pipeline extent | `pp_one.py` | refused before pricing | refused at rank 1, `send_forward`, batch 0 on both inputs | PASS |
+| False membership under a real tensor-parallel pair | `lyingtp.py` | a row declaring `[0]` cannot hide the resolved group `[0, 1]` | refused, naming the resolved members | PASS |
+| Moved local call | `completed.py`, `owner.py` | reconciliation refuses a local call carried by another command | refused: "singleton carried by optimizer_step with logical owner ..." | PASS |
+| Mutated completed send view | lead variant `lead_alias.py` (the reviewer's `alias.py` asserts an object identity that the correction removed on purpose, so it stops before its mutation) | halved payload or shape refused; unmodified control completes | both refused at rank 0, `forward_step`, child 0; control completes at 411.97 ms | PASS |
+| Prepared trace differs from raw | `prepared.py` | batch swap and pipeline extent change refused at binding | refused, naming `batch_id` and `input__shape` | PASS |
+| Model-placeholder mode | `modelprobe.py` | refused for a context-parallel group of two | "Model mode does not support CP2 attention", rank 0, `forward_step`, child 0 | PASS |
+| Cases without context parallelism | `regression.py real`, `six_cases.py six`, `comparesix.py` | identical to the outputs the reviewer produced before the correction | ten real dense samples identical in per-rank operations, step time and prepared files; predictor log of 180 requests byte-identical; six synthetic cases identical, 508 requests | PASS |
+| Focused tests (host executor) | `pytest test_context_attention_simulation.py test_context_exchanges.py` | 33 passed, loopback tests executed | 33 passed | PASS |
+| Engine suite | `pytest megatron-sim-engine/tests --continue-on-collection-errors` (lead and host executor) | the recorded 12 failure and error IDs, no others | 9 failed, 187 passed, 3 errors; ID sets identical | PASS (suite itself remains red) |
+| Profiler suite (host executor) | `pytest tests/unit_tests/profiler --continue-on-collection-errors` | the recorded 22 IDs, no others | 21 failed, 855 passed, 1 error; ID sets identical | PASS (suite itself remains red) |
+
+**One exported value changed, as intended.** Pipeline handoffs in a bound context-parallel replay
+now keep full precision instead of rounding to 0.01 ms, so later timestamps carry the unrounded
+value (largest difference on the native export: 53.54 to 53.54000000000031 ms). Step times are
+unchanged. The implementer lists every changed timestamp in
+`/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/timing-deltas.json`; the lead
+checked the step totals, not each pointer.
+
+**Limits of this closure.**
+
+- Closure was checked by the lead with the reviewer's probes, not by a third independent review.
+  The same files are reviewed again when ticket 03 adds measured budgets.
+- The lead's first rerun command was started with the output root still pointing at the reviewer's
+  scratch. It stopped at an existing directory before simulating, but its redirect replaced the
+  reviewer's `native.log` there with a traceback. The reviewer's exports, request log and result
+  files are untouched; the replaced log's content (411.97 ms, 768 transfers, four rank lines) is
+  the first row of the table above, reproduced in the lead scratch.
+- Step time 411.97 ms still comes from placeholder attention costs. No accuracy claim.

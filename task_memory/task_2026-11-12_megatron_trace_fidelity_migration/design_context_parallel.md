@@ -7,6 +7,7 @@
 | 2026-11-25 | First record: communication inventory and extension points, established by reading the pinned target, the capture and the simulator. |
 | 2026-11-25 | Rewritten after the independent design review and local verification. Three first-record statements were wrong and are corrected here: a calibrated Transformer Engine baseline does not exist; the simulator's cost resolver does not refuse context-parallel point-to-point; the two sequence shapes are not inconsistent. The open decisions are recorded as settled. |
 | 2026-11-25 | Capture section rewritten for what was built: the published child record contract, the ring structure confirmed against the installed Transformer Engine source, the limits of the observer, and the timing rule the simulator must follow (second review `e0cb61d3`). |
+| 2026-11-25 | Added the adopted design of operand qualification for context-parallel exchanges (ticket 03), after design review `465b591b`: stream-ordered in-place copy, separate wire and cross-run equality rules, launch-role budget attribution, two admissions, returned-loss comparison, cost and GPU order. |
 
 ## Scope
 
@@ -189,6 +190,128 @@ key/value block or a gradient block from a CP peer has no source for it. The est
 operand qualification, which pipeline receive buffers already use; CP blocks have no equivalent yet,
 and the matched-work audit rejects two context-parallel ranks outright. Ticket 03 owns this. Lifting
 the audit guard without qualified operands would time work that never happened.
+
+## Operand qualification of context-parallel exchanges
+
+Design for ticket 03, first half. Proposed by the lead
+(`codex/review_request_cp2_operands_design_1125.md`), reviewed before implementation by
+`codex-review` `465b591b` (`codex-review-465b591b-b6d8-4e24-bad1-4916cdd29c5a/review.md`), verdict
+sound with changes. What follows is the adopted design, with the review's five changes folded in.
+
+**Measured starting point.** On a Torch `fake` process group, `isend`, `irecv` and
+`batch_isend_irecv` return handles whose `wait()` succeeds and leave the receive buffer untouched
+(`/data/ycfeng/tmp/cp2-operand-design-1125/fake_p2p_probe.py`). In a one-GPU replay every block a
+rank "receives" from its context-parallel peer is therefore whatever the buffer held before.
+
+**What crosses the boundary at two context-parallel ranks.** Three messages per attention
+invocation and rank pair, each one whole peer send: forward, one flat key/value block; backward
+round 0, the key/value block saved from the last forward step; backward round 1, one flat
+key/value-gradient block. Nothing is accumulated across messages by the transport; gradients are
+corrected locally.
+
+**Native recording (operand run, timing off).** The recorder observes the batched point-to-point
+call on the context-parallel group inside the forward and backward parents. It validates both
+endpoints before posting, calls the original once, waits on all returned requests (without pairing
+endpoints to handles, because Torch returns one handle or several depending on coalescing), then
+snapshots each sent block and records the identity of each completed receive. The native handles
+are returned unchanged so the library still performs its own waits. A direct, unbatched call on
+this group is refused before it is issued: the registered case takes the batched branch on H800,
+and waiting on a lone send before its mate is posted can deadlock. The immediate wait keeps every
+arithmetic dependency; it removes the overlap, which is why this run is never timed.
+
+**One derivation of endpoint identity.** The timing capture and the untimed recorder must name an
+exchange identically (step, pass, microbatch, attention invocation, round, source rank, destination
+rank). The capture's derivation is stateful: a weak map from autograd context to invocation index
+and per-direction round counters. It is extracted into one small stateful object that both callers
+own an instance of, per training parent; the untimed recorder runs for every parent, including
+warmup and timing-off steps, where no timing command exists. The published trace rows do not
+change.
+
+**CPU qualification.** For every step and directed transfer the sender's stored block equals,
+byte for byte, the identity the receiver recorded after completion; the inventory equals the ring
+inventory of the registered case; no stored record is unreferenced; files are unchanged since
+recording. This is the *wire* rule and it has no exception.
+
+**Replay on one GPU.** The qualified blocks of one step are loaded to the device before the step,
+outside any timed command. At the post, replay copies the block into the original destination
+tensor or view (same storage, offset, shape, dtype and aliases) inside the replay input/output
+range, and does not restore the previous bytes afterwards: the library keeps the last forward
+key/value block for backward, so restoring would corrupt a later input. The copy needs an explicit
+ordering edge to its consumer. In forward the library posts on its original CUDA stream and then
+waits and consumes on the context-parallel stream; a fake wait orders nothing, so a copy that only
+returned on the host can be read stale or half-written. Replay therefore returns a wrapper around
+the batch's handles whose wait makes the *current* stream wait for the copy's completion event,
+on every repeated wait and without a global synchronization. Hashing or synchronizing in a test
+would hide exactly this defect, so the GPU check uses a delayed producer and a poisoned
+destination with neither.
+
+**Two equality rules.** Wire qualification (above) compares whole payloads. The strict state replay
+additionally compares each *locally computed* send with this rank's native record, so that a
+divergence is reported at the first exchange it reaches instead of being masked by the injected
+peer block. That comparison cannot be whole-buffer: on the second rank of each context-parallel
+pair, the final key/value-gradient message carries, for each of the key and value gradients, one
+sequence half that the local pass never wrote and that the receiver overwrites. Those halves are
+allocator residue and differ between two correct runs. The cross-run rule compares every defined
+lane exactly and excludes only that rank's, role's and round's overwritten halves, located through
+the resolved layout rather than as "the last half of the flat message". The full digest is kept as
+an observation.
+
+**Admission.** The work audit refuses a context-parallel degree other than one today. It gains two
+separate admissions instead of a relaxed check: a native audit is admitted with the registered
+recorder active; a strict or timed replay is admitted with a context-parallel operand manifest
+bound to case, sources, group, rank, step and file digests. This is a separate binding from the
+gradient-overlap qualification argument, which would select the overlap code path the
+non-overlapping CP2 case does not have. The structural capture of ticket 02 qualifies neither.
+During timed replay the full endpoint key is checked at every exchange, not only count, shape and
+dtype, and every record of the rank must be consumed exactly once per parent and step.
+
+**Returned loss.** The existing strict comparison covers the differentiated loss, gradients,
+optimizer state, weights and RNG, but not the loss dictionary the training step returns. It is
+captured and compared on every last-stage step and required to be empty elsewhere.
+
+**Determinism.** Nothing found says that exposing one GPU instead of four changes the attention
+backend for the same logical group and inputs, and nothing proves it either. The runs record the
+selected attention backend, the context-parallel layout, dropout and determinism settings and keep
+the native connection setting. If a defined lane differs, a short native-against-native comparison
+from the same initial state comes before any conclusion about replay. Deterministic kernels are
+not switched on and the equality test is not loosened.
+
+**Compute budgets (second half).** Post and wait events are landmarks, not prices. In backward the
+round-0 handles are waited after the local query-gradient update and waited again at the top of
+round 1, so counting waits invents a drain; in forward, the partial attention on the
+context-parallel stream and the first block's correction on the original stream share one host
+interval. Budgets are attributed by the role of each GPU launch, on the existing kernel
+ground-truth path: the launch analysis is extended to carry rank, pass, invocation, block and role
+next to launch correlation and stream; replay copies stay excluded; activity sum and union are both
+measured. CUDA event gaps remain a coarse cross-check only.
+
+**Cost.** The one-rank-per-stage control stored 447 GiB (408 GiB of reduction inputs) and ran for
+2 h 03 min. For this case the estimate is about 0.98 TB (0.89 TiB): 825 GB of dense reduction
+inputs, 50 GB of embedding reduction inputs, 82 GB of initial states, 24 GB of context-parallel
+sends. Every two-member reduction input is needed, because each rank's replay rebuilds the
+reduction from its own gradient and the peer's stored one. Safe savings: serialize only the logical
+extent of a view (a 2 MiB view of a two-lane allocation otherwise serializes to 4.2 MB), store
+identity only for verified single-member reductions, deduplicate byte-identical blocks. Runtime is
+unknown until the pilot.
+
+**Gates before GPU time** (all on CPU): the real batched helper for both rank parities and both
+stage pairs, with coalesced and per-operation handles, repeated waits, view offsets and aliases,
+ordering of copy, event, wait and consumer, refusal of direct calls and untouched other groups;
+fresh identity state across steps, passes, warmup and timing-off execution with sixteen invocations
+per parent and all sixty rank-steps consumed; independent mutations of peer, round, role, final
+gradient record, file byte, manifest binding and an unused record, each rejected naming rank and
+exchange; poisoned undefined lanes accepted and a changed defined bit rejected; both loss paths;
+the one-rank-per-stage case unchanged.
+
+**GPU order.** (1) One H800: delayed two-stream copy and consumer test. (2) Four H800, a few
+steps, separately labelled pilot on the unchanged registered arithmetic; CPU-qualify it; replay
+one even and one odd logical rank; measure writer memory and bandwidth. Pilot evidence is never a
+formal receipt. (3) Four H800: the full fifteen-step, timing-off operand run; CPU qualification of
+every initial state, pipeline boundary, reduction and directed transfer. (4) Four strict replays,
+one H800 each, starting with the last-stage second rank (partial gradient block and returned
+loss). (5) Diagnostic and low-intrusion replay controls; budgets frozen. (6) The formal comparison:
+five warmup and ten measured steps, three repetitions, every rank. Steps 3 onward wait for ticket
+01's published measurement and ticket 02's acceptance.
 
 ## Settled decisions
 

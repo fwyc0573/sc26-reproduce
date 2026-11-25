@@ -42,17 +42,43 @@ simulator review (`codex-review` `d5510b05`, Part B; adopted 2026-11-25):
   the exposed waits unchanged. Split further only when held-out evidence requires it.
 - Budgets are frozen independently of the native cells used for acceptance.
 
+Decisions carried over from the design review of operand qualification (`codex-review` `465b591b`,
+verdict sound with changes; adopted 2026-11-25; details in `design_context_parallel.md`, section
+"Operand qualification of context-parallel exchanges"):
+
+- The native run records every sent block and the identity of every completed receive. Replay copies
+  the qualified block into the original destination and makes the library's own wait order the
+  consuming GPU stream after that copy; a copy that merely returned on the host is not ordered before
+  a consumer on another stream.
+- Two equality rules, not one. Between native sender and native receiver every byte must agree.
+  Between the native run and replay, a locally computed send is compared on the bytes the arithmetic
+  defines; the half of the final key/value-gradient block that the receiver overwrites is allocator
+  residue, differs between correct runs, and is excluded for exactly that rank, role and round.
+- Compute budgets are attributed by the role of each GPU launch (which block of which invocation it
+  belongs to), not by the host interval between a post and a wait: the library waits on the same
+  exchange twice in backward, and in forward two streams work inside one host interval.
+- The audit admits two context-parallel ranks in two distinct ways: a native run with the registered
+  recorder active, or a replay bound to a qualified operand manifest. The structural capture of
+  ticket 02 qualifies neither.
+- GPU order: a one-GPU test of the stream-ordered copy, then a short four-GPU native pilot with
+  qualification and replay of one even and one odd rank, and only then the full fifteen-step operand
+  run. The full run stores about 0.98 TB; the pilot measures writer capacity first and is never
+  promoted to a formal receipt.
+
 **Blocked by:** 02, and 01's published measurement.
 
 **Status:** ready-for-agent
 
 - [ ] Native operands for every context-parallel exchange are qualified and bound to this case, and
-      replay consumes them in order, checking identity before the first consumer reads the buffer and
-      restoring the original destination buffer afterwards.
+      replay consumes them in order. Replay copies the qualified payload into the original
+      destination tensor or view, preserving its storage, offset, shape, dtype and aliases, and
+      orders the copy before the first consuming stream reads it.
 - [ ] A wrong peer, a swapped round, a missing final gradient exchange or an unconsumed operand fails
       before any timing is admitted, naming the rank and the exchange.
 - [ ] Loss, gradients and optimizer state after replay match the native run for this case, so the
-      compute being timed is the compute the native run did.
+      compute being timed is the compute the native run did. The loss returned by each last-stage
+      step is compared directly, and every defined byte of every locally computed send is compared
+      at the exchange where it is sent.
 - [ ] Operand recording and replay input/output are demonstrably outside the timed interval, with the
       evidence shown rather than asserted.
 - [ ] The attention strategy's local compute budgets are measured on the operand-qualified replay,

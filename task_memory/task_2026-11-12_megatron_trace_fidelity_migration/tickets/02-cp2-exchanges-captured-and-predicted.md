@@ -46,7 +46,7 @@ four-H800 capture of this case, which belongs to this ticket.
 **Blocked by:** 01's registration and CPU qualification only. 01's native measurement does not gate
 this ticket.
 
-**Status:** in-progress (capture criteria met by the native four-H800 capture `exp-1125-180940-019259` on 2026-11-25; simulator criteria 3 and 4 confirmed by review `4c3ac0ba`; criteria 5 to 7 held until the review's eight findings are corrected, brief `codex/assignment_cp2_simulator_fix2_1125.md`)
+**Status:** done (capture criteria met by the native four-H800 capture `exp-1125-180940-019259`; simulator criteria confirmed by review `4c3ac0ba` and, for criteria 5 to 7, by the lead's closure of that review on commit `3091de4`, `test_report_2026-11-25_dense_te_cp2_simulator_structure.md`. Structure only: the step time uses placeholder attention costs; ticket 03 owns the numbers.)
 
 - [x] Both the batched and the direct form of the ring helper are observed, verified by exercising
       each form rather than by reading the code. Forward and backward exchange counts, bytes, and
@@ -61,12 +61,12 @@ this ticket.
 - [x] A non-zero context-parallel transfer is exported and predicted through the **formal** entry
       point, not through an isolated resolver or backend test. Delaying one synthetic ring edge moves
       the first dependent consumer and leaves independent work where it was.
-- [ ] The dense gradient reduction is recorded with its real two-rank membership and predicted as a
+- [x] The dense gradient reduction is recorded with its real two-rank membership and predicted as a
       two-rank reduction on every rank. A record whose membership is missing fails loudly instead of
       being filtered as single-GPU communication.
-- [ ] Captured pipeline payload shapes are consumed as observed, never re-divided by the
+- [x] Captured pipeline payload shapes are consumed as observed, never re-divided by the
       context-parallel or sequence-parallel degree; only a synthetic schedule derives a shape. A
       captured extent stays identical through the first replay.
-- [ ] The whole step simulates to completion on all four ranks and the CPU admission passes. The
+- [x] The whole step simulates to completion on all four ranks and the CPU admission passes. The
       additive child trace contract is reviewed before this ticket closes, since it changes a
       published trace shape.

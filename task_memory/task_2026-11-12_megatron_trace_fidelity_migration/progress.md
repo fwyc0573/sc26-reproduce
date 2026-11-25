@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Ticket 02 closed: the correction after review `4c3ac0ba` (`3091de4`) was accepted by the lead with the reviewer's own probes; every input the review got accepted is now refused, valid results unchanged. Ticket 03's operand-qualification design reviewed (`465b591b`, sound with changes) and adopted into the ticket and the design document. |
 | 2026-11-25 | Second review `4c3ac0ba` of the ticket 02 simulator half: `changes_required` (2 P1, 5 P2, 1 P3). The valid native replay is confirmed; inputs with false group membership or contradictory participants are still certified. Criteria 3 and 4 ticked, 5 to 7 held; correction assigned (`codex/assignment_cp2_simulator_fix2_1125.md`). |
 | 2026-11-25 | Simulator half of ticket 02 corrected after review `d5510b05` and accepted by the lead (`10f1431`): the completed schedule is reconciled against the source trace; the native `dense_te_cp2` sample replays with 1,620 of 1,620 source children accounted for and 768 transfers priced once. Second review `4c3ac0ba` in progress. |
 | 2026-11-25 | Native four-H800 capture of `dense_te_cp2` succeeded on the first attempt (`exp-1125-180940-019259`): 768 matched context-parallel transfers, 1,610,612,736 bytes, as predicted; ticket 02's two capture criteria are met. |
@@ -7729,3 +7730,54 @@ the final join.
 
 Next: (1) correction through `codex-implement`; (2) lead closure check and criteria 5 to 7;
 (3) ticket 03 design of operand qualification, consulted with `codex-review` in parallel.
+
+### 2026-11-25 20:15 HKT — Ticket 02 closed; ticket 03 design adopted (completed / in-progress)
+
+**Ticket 02, simulator half (completed).** The correction assigned after review `4c3ac0ba`
+(`codex-implement` `f5d64df1`, report
+`codex-implement-f5d64df1-a09a-4654-a0a8-17415e2cb1d8/implementation.md`) is accepted and committed
+as `3091de4`. Reason: the formal entry point certified inputs with false group membership or
+contradictory participants. Expectation: every such input refused before an export, valid results
+unchanged. Method: the lead reran the reviewer's own probe scripts against the corrected tree with
+a fresh output root, plus the non-context-parallel regression and the three suites. Result: all
+refused (30 source mutations, the one-element buckets, the one-sided pipeline extent, the moved
+local call, the mutated completed view, the prepared-trace changes, the model-placeholder run); the
+native sample still gives 411.97 ms, 768 transfers priced once, 1,620 of 1,620 children; ten real
+dense samples and six synthetic cases identical with byte-identical predictor requests; suites keep
+exactly their recorded failure identifiers. Details and commands:
+`test_report_2026-11-25_dense_te_cp2_simulator_structure.md`, section "Closure of the second
+review". Ticket 02 is `done`; it remains a structural result with placeholder attention costs.
+
+Two things to know. The reviewer's `alias.py` could not be rerun as written: it asserts that the
+scheduled view and the intake record are the same object, which the correction removed on purpose;
+a lead variant applies the same mutation and is refused. And the lead's first rerun command was
+started with the output root still set to the reviewer's scratch; it stopped before simulating but
+replaced the reviewer's `native.log` there. No other reviewer file changed.
+
+**Ticket 03, design (completed).** The lead's proposal for qualifying context-parallel operands
+(`codex/review_request_cp2_operands_design_1125.md`) was reviewed before implementation
+(`codex-review` `465b591b`, report `codex-review-465b591b-b6d8-4e24-bad1-4916cdd29c5a/review.md`):
+sound with changes. Adopted decisions, recorded in ticket 03 and in `design_context_parallel.md`
+("Operand qualification of context-parallel exchanges"):
+
+1. The replay copy must be ordered before its consumer across CUDA streams; a copy that returned on
+   the host is not. Replay wraps the batch's handles so the library's own wait orders the consuming
+   stream after the copy.
+2. Two equality rules: byte-for-byte between native sender and receiver; between native and replay,
+   only bytes the arithmetic defines (half of the final gradient block on the second rank of each
+   pair is allocator residue).
+3. Budgets are attributed by the role of each GPU launch, not by host intervals between post and
+   wait.
+4. Two admissions in the work audit: native with the registered recorder, replay with a bound
+   operand manifest.
+5. The returned loss is compared directly.
+
+Ticket 03's first criterion was reworded accordingly ("restoring the original destination buffer"
+was wrong: the library keeps the last forward block for backward). Cost: about 0.98 TB of cloud
+storage for the full fifteen-step operand run, runtime unknown; a short four-GPU pilot comes first.
+
+**Next.** (1) Ticket 03 first half through `codex-implement`: shared endpoint identity, native
+recorder, CPU qualification, stream-ordered replay, the two admissions, returned loss, and the CPU
+gates (brief `codex/assignment_cp2_operands_1125.md`). (2) Budget attribution by launch role as a
+second assignment. (3) GPU steps only after the CPU gates; the full operand run also waits for
+ticket 01's published measurement and a cloud-capacity check.
