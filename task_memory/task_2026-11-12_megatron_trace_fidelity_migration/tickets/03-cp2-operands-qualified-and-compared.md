@@ -67,7 +67,7 @@ verdict sound with changes; adopted 2026-11-25; details in `design_context_paral
 
 **Blocked by:** 02, and 01's published measurement.
 
-**Status:** ready-for-agent
+**Status:** in-progress — recording, qualification and replay accepted on CPU (`28140d1`, `test_report_2026-11-25_dense_te_cp2_operand_path_cpu.md`); no criterion is ticked until its GPU evidence exists.
 
 - [ ] Native operands for every context-parallel exchange are qualified and bound to this case, and
       replay consumes them in order. Replay copies the qualified payload into the original

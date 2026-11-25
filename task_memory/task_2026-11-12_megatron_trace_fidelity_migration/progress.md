@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-25 | Ticket 03, first half accepted on CPU (`28140d1`): the native run records every value exchanged between context-parallel ranks, CPU qualification checks sender against receiver, replay copies the recorded value into the library's buffer and orders each consuming stream after it. Three lead-review corrections landed first (admission gates on target and library sources only; no extra allocator call; timed replay reads only what it consumes). Cloud volume has 24.72 TiB free. GPU sequence next. |
 | 2026-11-25 | Ticket 02 closed: the correction after review `4c3ac0ba` (`3091de4`) was accepted by the lead with the reviewer's own probes; every input the review got accepted is now refused, valid results unchanged. Ticket 03's operand-qualification design reviewed (`465b591b`, sound with changes) and adopted into the ticket and the design document. |
 | 2026-11-25 | Second review `4c3ac0ba` of the ticket 02 simulator half: `changes_required` (2 P1, 5 P2, 1 P3). The valid native replay is confirmed; inputs with false group membership or contradictory participants are still certified. Criteria 3 and 4 ticked, 5 to 7 held; correction assigned (`codex/assignment_cp2_simulator_fix2_1125.md`). |
 | 2026-11-25 | Simulator half of ticket 02 corrected after review `d5510b05` and accepted by the lead (`10f1431`): the completed schedule is reconciled against the source trace; the native `dense_te_cp2` sample replays with 1,620 of 1,620 source children accounted for and 768 transfers priced once. Second review `4c3ac0ba` in progress. |
@@ -7781,3 +7782,42 @@ recorder, CPU qualification, stream-ordered replay, the two admissions, returned
 gates (brief `codex/assignment_cp2_operands_1125.md`). (2) Budget attribution by launch role as a
 second assignment. (3) GPU steps only after the CPU gates; the full operand run also waits for
 ticket 01's published measurement and a cloud-capacity check.
+
+## 2026-11-25 22:05 HKT: ticket 03 first half accepted on CPU (`28140d1`) (completed); GPU sequence pending
+
+**What was accepted.** Recording, wire qualification, stream-ordered replay, strict comparison of
+local sends, returned-loss comparison, and separate pilot and formal admission for `dense_te_cp2`.
+Implemented by `codex-implement` `205436b5`, corrected by `9262a499` after the lead review.
+
+**Lead review findings and their reason.**
+
+1. Admission compared every harness file with the current tree. Reason to change: the established
+   rule (`target_source_drift`) gates a released artifact on the source that defines what was
+   measured and only reports harness movement; under the first version the 0.98 TB recording would
+   have been refused after the next harness edit. Result: nine gating files, fifteen reported files,
+   drift published under `harness_source_drift.context_native`; the lane-selection rule for the
+   final gradient send is bound in the manifest.
+2. Replay marked the library's receive buffer as used on the consumer stream, which the native
+   library never does. Reason to change: allocator reuse inside timed attention would differ from
+   native. Result: removed.
+3. Timed replay read its own sends without using them. Result: 384 MiB fewer reads per rank-step.
+
+**Verification.** `test_report_2026-11-25_dense_te_cp2_operand_path_cpu.md`. Lead reruns: ordering
+check and both plan-only commands (hashes equal the implementer's). Host reruns through Pi
+`cp2-operands-verify-1125` (read-only): operand probe (60 rank-steps per mode, 40 refusals), capture,
+dense replay and constructor probes, 20 focused tests, both suites with failure identifiers identical
+to the recorded baseline (engine 187/9/3, profiler 855/21/1).
+
+**Capacity.** Pi `cloud-capacity-1125`: 24.72 TiB free on the cloud volume; the task directory holds
+5,227.59 GiB. The fifteen-step recording (about 0.89 TiB) fits without any deletion.
+
+**Decision on where work happens next.** A submitted GPU plan binds the source bytes of this
+worktree until its job is released, and the second half of ticket 03 (compute budgets) edits the
+same files. This worktree therefore stays the home of the GPU recording and its replays; the second
+half is implemented in a sibling worktree branched from `28140d1` and merged back when no job is
+bound.
+
+**Pending, in order.** One-H800 stream-ordering test; two-step four-H800 pilot with CPU
+qualification and strict replay of one even and one odd rank; fifteen-step recording (after ticket
+01's measurement is published); four strict replays starting with rank 3; diagnostic replay and
+budget freeze; formal comparison.
