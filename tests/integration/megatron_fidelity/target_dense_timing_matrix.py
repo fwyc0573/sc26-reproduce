@@ -570,12 +570,18 @@ def validate_matrix(matrix):
     require(matrix["commands"] == expected, "Matrix commands/counts/order differ from the fixed protocol")
 
 
-def validate_capture(verdict, row, trace_lines):
+def validate_capture(verdict, row, trace_lines, allow_fixture=False):
+    where = f"rank {verdict.get('rank')} {verdict.get('timing_mode')} capture"
+    require('budget_diagnostic' not in verdict, where+': budget diagnostic is not ordinary timing evidence')
+    require(verdict.get('pilot_steps') is None, where+': pilot is not full timing evidence')
+    require(allow_fixture or not verdict.get('synthetic_fixture'), where+': synthetic fixture is not formal evidence')
     case = get_case(row.get("case", "dense"))
     rank, mode, expected = row["rank"], row["mode"], row["expected"]
     require(verdict["rank"] == rank and verdict["passed"] and verdict["execution_completed"], "Fake capture did not complete/pass")
     if case.configuration is not None:
         require(verdict.get("case") == case.name, "Fake timing report belongs to another case")
+    samples = verdict["samples"]
+    require(len(samples) == case.steps, where+": incomplete full sample coverage (pilot or truncated window)")
     require(verdict["timing_mode"] == mode and verdict["warmup_steps"] == 5
             and verdict["recorded_steps"] == 15 and verdict["pipeline_receives"] == expected["pipeline_receives"],
             "Fake mode/window/receive count mismatch")
@@ -604,8 +610,6 @@ def validate_capture(verdict, row, trace_lines):
                         if item.get("ddp_bucket_metadata") is not None]
             require(sorted(json.dumps(item, sort_keys=True) for item in observed) == layout_ids,
                     "Fake replay reductions differ from the published DDP bucket layout")
-    samples = verdict["samples"]
-    require(len(samples) == 15, "Incomplete fake samples")
     for ordinal, sample in enumerate(samples):
         require(sample["ordinal"] == ordinal and sample["measured"] is (ordinal >= 5), "Measured sample membership changed")
         require((sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) ==

@@ -12,7 +12,7 @@ from src.core.megatron_trace import parse_megatron_cmd
 from src.core.context_trace import AttentionReplay, PARENT_BASIS, capture_memberships, match_exchanges, read_children, trace_fields
 
 
-def rank_commands(case, rank, raw, commands):
+def rank_commands(case, rank, raw, commands, *, offsets=None):
     """Read in simulator order. PP writes only TXT; each other CMD also has a sidecar row."""
     inventory = expected_counts(rank, 'on', case)
     pp = inventory['pp_per_measured_step']
@@ -37,7 +37,7 @@ def rank_commands(case, rank, raw, commands):
             if fields['sub_operations']:
                 raise ValueError(f'{where}: unexpected pipeline child 0: {fields["sub_operations"][0]}')
             if (fields.get('group_kind') != 'pp'
-                    or fields.get('batch_id') != counts[name] or counts[name] >= pp[name]):
+                    or fields.get('batch_id') != counts[name] + (offsets or {}).get(name, 0) or counts[name] >= pp[name]):
                 raise ValueError(f'{where}: unexpected pipeline record for microbatch {counts[name]}')
         else:
             cmd = commands[position] if position < len(commands) else {}

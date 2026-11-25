@@ -77,8 +77,12 @@ class ContextOperands:
         self.ordinal, self.active, self.parent = 0, False, None
 
     @classmethod
-    def replay(cls, case, directory, business, qualified, business_sha, rank, reference, *, timed, submitted=(), **kwargs):
-        need(not timed or case.pilot_steps is None, rank, 'manifest binding', 'pilot is for strict replay only')
+    def replay(cls, case, directory, business, qualified, business_sha, rank, reference, *, timed, submitted=(),
+               diagnostic_capture=None, **kwargs):
+        if timed and case.pilot_steps is not None:
+            from context_budget_protocol import validate_replay_mode
+            validate_replay_mode(case, getattr(diagnostic_capture, 'timing_mode', 'timed'),
+                                 getattr(diagnostic_capture, 'warmup_steps', None), diagnostic_capture is not None)
         manifest, drift = admit(case, business, qualified, business_sha, rank, submitted)
         need(reference.get('logical_rank') == rank and reference.get('case') == case.name and
              len(reference['steps']) == case.steps, rank, 'manifest binding', 'wrong rank audit')

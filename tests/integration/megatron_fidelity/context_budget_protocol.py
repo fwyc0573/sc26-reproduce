@@ -1,0 +1,55 @@
+"""Step windows and acceptance scale for a qualified attention diagnostic."""
+from functools import cache
+import json
+import math
+
+from target_dense_timing_matrix import DEFAULT_MATRIX
+
+
+@cache
+def timing_protocol():
+    # The released Dense timing matrix is available before there is a CP timing submission.
+    protocol = json.loads(DEFAULT_MATRIX.read_bytes()).get('protocol', {})
+    for key, minimum in [('warmup_steps', 0), ('measured_steps', 1)]:
+        if type(protocol.get(key)) is not int or protocol[key] < minimum:
+            raise ValueError(f'{DEFAULT_MATRIX}: missing or invalid protocol.{key}')
+    limit = protocol.get('compute_error_limit')
+    if not isinstance(limit, (int, float)) or not math.isfinite(limit) or not 0 < limit < 1:
+        raise ValueError(f'{DEFAULT_MATRIX}: missing or invalid protocol.compute_error_limit')
+    return protocol
+
+
+def measured_window(case):
+    steps = getattr(case, 'steps', None)
+    if type(steps) is not int or steps <= 0:
+        raise ValueError(f'{case.name}: missing or invalid case.steps')
+    if case.pilot_steps is not None:
+        if steps != case.pilot_steps:
+            raise ValueError(f'{case.name}: pilot_steps disagrees with case.steps')
+        return range(steps - 1, steps)  # The short diagnostic observes the final pilot step.
+    protocol = timing_protocol()
+    warmup, measured = protocol['warmup_steps'], protocol['measured_steps']
+    if warmup + measured != steps:
+        raise ValueError(f'{case.name}: case.steps={steps} differs from protocol window {warmup}+{measured}')
+    return range(warmup, steps)
+
+
+def budget_windows(case):
+    if case.pilot_steps is not None:
+        raise ValueError(f'{case.name}: pilot diagnostics are report-only')
+    window = measured_window(case)
+    half = len(window) // 2
+    if not half:
+        raise ValueError(f'{case.name}: measured window needs both training and held-out steps')
+    return window[:half], window[half:]
+
+
+def validate_replay_mode(case, mode, warmup, diagnostic):
+    if diagnostic:
+        if not case.context_operands or mode != 'nvtx':
+            raise ValueError('Budget diagnostic requires the separate qualified CP nvtx replay')
+        expected = measured_window(case).start
+        if warmup != expected:
+            raise ValueError(f'{case.name}: diagnostic requires --warmup-steps {expected}')
+    elif case.pilot_steps is not None and mode is not None:
+        raise ValueError('A pilot is for strict replay only unless the separate NVTX budget diagnostic is requested')

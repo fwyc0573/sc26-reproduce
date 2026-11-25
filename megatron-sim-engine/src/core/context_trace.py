@@ -6,7 +6,7 @@ import math
 
 from src.utils.message_size_calculator import get_tensor_data_size
 
-from .context_attention import ATTENTION_STRATEGIES, CP_DIRECTIONS, CP_PASSES, AttentionGraph, Endpoint, Transfer
+from .context_attention import ATTENTION_STRATEGIES, CP_DIRECTIONS, CP_PASSES, AttentionGraph, Endpoint, Transfer, cell_key
 from .megatron_trace import parse_megatron_cmd, split_fields, trace_value
 
 DIRECTIONS = tuple(CP_DIRECTIONS)
@@ -356,11 +356,23 @@ class AttentionReplay:
             raise ValueError('Context attention parents are already bound')
         for (members, phase, batch), pairs in self._pairs.items():
             prefix = f"rep{self.spec['repetition']}/sample{self.spec['ordinal']}/{phase}/mb{batch}/cp" + ','.join(map(str, members))
-            costs = self.spec['compute_costs'][phase]
-            for key in ('remainder_ms', 'partial_ms', 'correction_ms'):
-                if type(costs[key]) not in (float, int) or not math.isfinite(costs[key]) or costs[key] < 0:
-                    raise ValueError(f'{prefix}: invalid structural compute assumption {key}={costs[key]}')
-            graph = AttentionGraph(prefix, {r: parents[r, phase, batch] for r in members}, costs)
+            costs = {}
+            for position, rank in enumerate(members):
+                stage = parents[rank, phase, batch].stage_id
+                for role in self.strategy.roles(phase, len(members)):
+                    key = cell_key(stage, position, phase, role)
+                    if 'budget_cells' in self.spec:
+                        value = self.spec['budget_cells'].get(key)
+                    else:
+                        # The explicitly structural API retains its original three assumptions.
+                        legacy = {'before': 'remainder_ms', 'partial': 'partial_ms', 'correction': 'correction_ms'}
+                        old = legacy.get(role.split('.')[0])
+                        value = self.spec['compute_costs'][phase].get(old) if old else 0.
+                    if type(value) not in (float, int) or not math.isfinite(value) or value < 0:
+                        raise ValueError(f'{prefix}: missing or invalid compute budget {key}: {value}')
+                    costs[rank, role] = value
+            graph = AttentionGraph(prefix, {r: parents[r, phase, batch] for r in members},
+                                   lambda r, role, table=costs: table[r, role])
             invocations = defaultdict(lambda: defaultdict(list))
             for send, recv in pairs:
                 index, turn = send.fields['invocation'], send.fields['round']

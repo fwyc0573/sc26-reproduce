@@ -70,6 +70,12 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
         "build_active_compute_trace.py", "prepare_old_dense_simulation.py", "compare_old_dense_simulation.py",
         "analyze_old_dense_controls.py", "run_old_dense_native_controls.py", "simulate_trace_step.py",
         "target_dense_timing_matrix.py", "submit_qwen_parallel_capture.py", "target_timing_cases.py")}
+    # capture_samples uses the timing protocol even for the non-CP matrices.
+    files.update((scripts / 'context_budget_protocol.py', timing.DEFAULT_MATRIX))
+    if case.context_operands:
+        files.update(scripts / name for name in ('context_budget.py', 'context_budget_analysis.py',
+            'context_budget_diagnostic.py', 'context_operands.py', 'context_exchanges.py',
+            'probe_target_model_constructors.py', 'target_dense_fake_work.py'))
     files.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
     simulator = ROOT / "megatron-sim-engine"
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):
@@ -116,7 +122,7 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     return sorted(files)
 
 
-def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None):
+def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None, *, attention_budget=None, attention_budget_sha256=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
     task = Path(task).resolve()
@@ -126,6 +132,15 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
     case = get_case(matrix_data.get("case", "dense"))
     native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
     case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
+    budget = {}
+    if case.cp > 1 and kind == 'formal':
+        from analyze_target_dense_q6 import check_formal_budget
+        if not attention_budget or not attention_budget_sha256:
+            raise ValueError('Formal CP plan requires an independently frozen budget and SHA-256')
+        binding = dict(path=str(Path(attention_budget).resolve()), sha256=attention_budget_sha256,
+                       qualification_sha256=read_json(attention_budget).get('qualification_sha256'))
+        check_formal_budget(case, binding)
+        budget['attention_budget'] = binding
     protocol = matrix_data["protocol"]
     if ((protocol["warmup_steps"], protocol["measured_steps"], protocol["repetitions"]) != (5, 10, 3)
             or protocol["compute_error_limit"] != 0.05 or protocol["simulated_step_error_limit"] != 0.10
@@ -150,7 +165,7 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
     verify_sources(hashes)
     return {"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
             "case": case.name, "native_marker": native_marker,
-            "kind": kind, "marker": marker, "matrix": str(matrix), "matrix_marker": matrix_data["marker"],
+            **budget, "kind": kind, "marker": marker, "matrix": str(matrix), "matrix_marker": matrix_data["marker"],
             "task_directory": str(task), "data_root": str(CLOUD_BASE), "output_directory": str(output),
             "local_report": str(local_report), "plan_path": str(plan_path), "receipt_path": str(receipt_path),
             "image": IMAGE, "gpu": 0, "cpu": 4, "mem_gb": 64, "replicas": 1,
@@ -305,11 +320,14 @@ def main():
     parser.add_argument("--native-marker")
     parser.add_argument("--matrix", type=Path)
     parser.add_argument("--fake-residual-policy", type=Path)
+    parser.add_argument("--attention-budget", type=Path)
+    parser.add_argument("--attention-budget-sha256")
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case)
     matrix = options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
-    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker)
+    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker,
+                        attention_budget=options.attention_budget, attention_budget_sha256=options.attention_budget_sha256)
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
     from steptron.utils.stepmind_control import RJobWorkers

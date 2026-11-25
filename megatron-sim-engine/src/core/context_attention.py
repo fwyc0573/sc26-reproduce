@@ -88,11 +88,32 @@ class AttentionGraph:
             node.update(ready_ms=ready, finish_ms=ready + node['duration_ms'])
 
 
+def cell_key(stage, position, phase, role):
+    return f'stage={stage}/position={position}/pass={phase}/role={role}'
+
+
+def block_role(kind, block):
+    return f'{kind}.{block}'
+
+
+def ring_roles(phase, degree):
+    return ('before', 'between', 'after', 'setup', *(('finish',) if phase == 'forward' else ()),
+            *(block_role(kind, i) for i in range(degree) for kind in ('partial', 'correction')))
+
+
 def p2p_attention(graph, phase, invocations):
     """TE's causal BF16 ring: alternating forward streams, synchronous dKV correction in backward."""
     members = graph.parents
-    previous = {r: graph.node('non_attention', r, 'parent', [], graph.costs['remainder_ms']) for r in members}
+    def work(kind, rank, suffix, dependencies, role):
+        node = graph.node(kind, rank, suffix, dependencies, graph.costs(rank, role))
+        graph.nodes[node]['budget_role'] = role
+        return node
+
+    previous = {r: work('non_attention', r, 'parent', [], 'before') for r in members}
     for index, exchanges in sorted(invocations.items()):
+        if index:
+            previous = {r: work('non_attention', r, f'inv{index}/gap', [previous[r]], 'between') for r in members}
+        previous = {r: work('attention_setup', r, f'inv{index}', [previous[r]], 'setup') for r in members}
         stream = {r: [previous[r], previous[r]] for r in members}
         handles = {r: [] for r in members}
         correction = previous.copy()
@@ -114,22 +135,25 @@ def p2p_attention(graph, phase, invocations):
                 for endpoint in (edge.send, edge.recv):
                     current[endpoint.rank].append(link)
             for rank in members:
-                partial = graph.node('partial_attention', rank, suffix, [use[rank], *posts[rank]], graph.costs['partial_ms'])
+                partial = work('partial_attention', rank, suffix, [use[rank], *posts[rank]], block_role('partial', block))
                 # Forward merges the two streams' partial results in block order. Backward also
                 # drains both current Work handles before correcting/forwarding the dKV buffer.
                 drain = current[rank] if phase == 'backward' else []
-                correction[rank] = graph.node('correction', rank, suffix,
-                    [partial, correction[rank], *drain], graph.costs['correction_ms'])
+                correction[rank] = work('correction', rank, suffix,
+                    [partial, correction[rank], *drain], block_role('correction', block))
                 stream[rank][slot] = correction[rank]
             handles = current
         previous = {r: graph.node('join', r, f'inv{index}', [*stream[r], correction[r], *handles[r]]) for r in members}
-    graph.joins = previous
+        if phase == 'forward':
+            previous = {r: work('attention_finish', r, f'inv{index}', [previous[r]], 'finish') for r in members}
+    graph.joins = {r: work('non_attention', r, 'tail', [previous[r]], 'after') for r in members}
 
 
 @dataclass(frozen=True)
 class AttentionStrategy:
     rounds: Callable
     build: Callable
+    roles: Callable
     description: str
 
 
@@ -139,7 +163,7 @@ def ring_rounds(degree, phase):
             'backward': (-1, (1,) + (2,) * (degree - 2) + (1,))}[phase]
 
 
-ATTENTION_STRATEGIES = {'p2p': AttentionStrategy(ring_rounds, p2p_attention,
+ATTENTION_STRATEGIES = {'p2p': AttentionStrategy(ring_rounds, p2p_attention, ring_roles,
     "Transformer Engine 2.20.2 causal BF16 p2p readiness graph; waits and first use are modeled. "
     "Backward partial_ms includes the local query-gradient update before the current exchange wait; "
     "correction_ms covers only the key/value-gradient correction after that wait. "

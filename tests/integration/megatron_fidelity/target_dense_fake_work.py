@@ -10,10 +10,8 @@ import sys
 from unittest.mock import patch
 
 
-def compare_work(reference, candidate, case="dense"):
-    """Compare all recorded arithmetic and state boundaries without copying results."""
-    from compare_dense_work_audits import identity
-
+def comparison_fields(case):
+    """Arithmetic and state comparisons required for this case in an exact replay receipt."""
     initial_fields = ("parameter_shapes", "optimizer_initial_state", "scheduler_initial_state",
                       "gradient_scaling_factors", "shared_weights", "initial_rng_state")
     step_fields = ("iteration", "forward_count", "backward_count", "finalization_count",
@@ -21,12 +19,19 @@ def compare_work(reference, candidate, case="dense"):
                    "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
                    "model_weights_after_optimizer", "scheduler_before_step", "collective_count",
                    "rng_after_step")
-    from target_timing_cases import get_case
-    case = get_case(case)
     if case.context_operands:
         step_fields += ("returned_loss",)
     if not case.overlap_grad_reduce:
         step_fields = step_fields[:8] + ("pre_dp_grads",) + step_fields[8:]
+    return initial_fields, step_fields
+
+
+def compare_work(reference, candidate, case="dense"):
+    """Compare all recorded arithmetic and state boundaries without copying results."""
+    from compare_dense_work_audits import identity
+    from target_timing_cases import get_case
+    case = get_case(case)
+    initial_fields, step_fields = comparison_fields(case)
     initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
     steps = []
     for ordinal, (expected, actual) in enumerate(zip(reference["steps"], candidate["steps"], strict=True)):
@@ -121,14 +126,22 @@ def main():
     parser.add_argument("--rank", type=int, required=True)
     parser.add_argument("--case", choices=[c.name for c in CASES.values() if c.family == "dense"], default="dense")
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
-    parser.add_argument("--warmup-steps", type=int, default=5)
+    parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--attention-budget-diagnostic", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case).operand_window(options.pilot_steps)
-    if options.pilot_steps is not None and options.timing_mode is not None:
-        parser.error("A pilot is eligible only for strict replay")
+    if options.attention_budget_diagnostic or case.pilot_steps is not None:
+        from context_budget_protocol import validate_replay_mode
+        try:
+            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic)
+        except ValueError as error:
+            parser.error(str(error))
     if options.rank not in range(case.world):
         parser.error("Rank outside the registered case")
+    if options.timing_mode and options.warmup_steps is None:
+        from target_dense_timing_matrix import expected_counts
+        options.warmup_steps = expected_counts(0, 'off')['warmup_steps']
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
@@ -233,7 +246,8 @@ def main():
             cmd = load_module("cp_untimed_cmd", Path(__file__).resolve().parents[3] / "megatron/profiler/cmd.py").CMD
             replay_range = lambda: cmd.replay_io_range(None)
         cp = ContextOperands.replay(case, native / "samples/audit/context", business, qualified,
-            business_sha, options.rank, reference, timed=capture is not None, io_range=replay_range, submitted=[Path(__file__).resolve()])
+            business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
+            io_range=replay_range, submitted=[Path(__file__).resolve()])
         observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
@@ -243,8 +257,29 @@ def main():
     if case.configuration is not None:
         report["case"] = case.name
         if case.context_operands:
+            from probe_target_model_constructors import resolved_control
+            config = model_cfg.transformer
+            report.update(arguments=training_args, resolved_configuration=resolved_control(args, config),
+                context_attention=dict(cp_comm_type=config.cp_comm_type, num_query_groups=config.num_query_groups,
+                                       kv_channels=config.kv_channels),
+                qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest())
             report["pilot_steps"] = case.pilot_steps
             report["harness_source_drift"] = cp.harness_source_drift
+    if options.attention_budget_diagnostic:
+        from uuid import uuid4
+        from context_budget_diagnostic import installed, source_hashes, PROTOCOL
+        from context_operands import seal
+        run = uuid4().hex
+        report['budget_diagnostic'] = dict(protocol=PROTOCOL, run=run, manifest=seal(cp.manifest),
+            qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest(),
+            CUDA_DEVICE_MAX_CONNECTIONS=os.environ.get('CUDA_DEVICE_MAX_CONNECTIONS'),
+            sources=source_hashes(case, target, Path(torch.__file__).resolve().parents[1]))
+
+        @contextmanager
+        def diagnostic(operand_observer):
+            with operand_observer, installed(case, cp, capture, run):
+                yield
+        observation = diagnostic(observation)
     try:
         if capture is None:
             with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation:
@@ -253,6 +288,9 @@ def main():
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
             candidate = json.loads(candidate_path.read_text())
             verdict = compare_work(reference, candidate, case)
+            if case.context_operands:
+                from context_operands import seal
+                report['context_manifest_sha256'] = seal(cp.manifest)
             report.update(comparison=verdict, pipeline_receives=len(received),
                           recorded_state_steps=len(audit.report["steps"]))
             if not verdict["exact"]:
@@ -279,8 +317,11 @@ def main():
     finally:
         if capture is not None:
             report["samples"] = capture.samples
+            trace = "\n".join(capture.traces.get(options.rank, [])) + "\n"
             with (options.output_directory / f"rank{options.rank}.txt").open("x") as output:
-                output.write("\n".join(capture.traces.get(options.rank, [])) + "\n")
+                output.write(trace)
+            if case.context_operands:
+                report['trace_sha256'] = hashlib.sha256(trace.encode()).hexdigest()
         paths = (Path(__file__), audit_path, options.qualification_report)
         report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         with (options.output_directory / "business.json").open("x") as output:
