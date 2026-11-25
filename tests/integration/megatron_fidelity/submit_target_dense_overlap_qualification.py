@@ -16,8 +16,9 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import IMAGE, get_case, training_arguments, worker_recipe
 
 
-def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
-    case = get_case(case_name)
+def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None):
+    base = get_case(case_name)
+    case = base.operand_window(pilot_steps)
     timing.require(case.configuration is not None, "Operand replay qualification requires frozen arguments")
     qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
     if case.family == "qwen":
@@ -31,12 +32,15 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
     native = json.loads(evidence["native_business"].read_text())
     native_verified = json.loads(evidence["native_verified"].read_text())
     cpu = json.loads(evidence["cpu_qualification"].read_text())
+    if case.cp > 1:
+        from context_operands import binding
+        binding(case, native, timing.sha256(evidence["native_business"]), "all")
     timing.require(native_owner["freeze_released"] and native_owner["owner_exit_code"] == 0
         and native_owner["terminal"]["phase"] == "Succeeded" and native_owner["image"] == IMAGE,
         "Native overlap operands must be successfully released")
     timing.require(native["execution_completed"] and native["qualified_native_operands"]
         and native["source_hashes_unchanged"] and native["case"] == case.name
-        and native["total_rank_steps"] == case.world * 15,
+        and native["total_rank_steps"] == case.world * case.steps,
         "Native overlap capture is incomplete")
     timing.require(native_verified["passed"]
         and native_verified["business_sha256"] == timing.sha256(evidence["native_business"]),
@@ -44,7 +48,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
     timing.require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
         and cpu["target_source"] == str(timing.TARGET)
         and all(timing.verify_hashes(cpu["source_sha256"]).values())
-        and cpu["arguments"] == training_arguments(case, native),
+        and cpu["arguments"] == training_arguments(base, None) and training_arguments(case, native) == training_arguments(case, None),
         "Native overlap CPU preparation is incomplete or differs from the frozen command")
     for rank in range(case.world):
         case.bucket_layout(rank, native)
@@ -57,6 +61,10 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
         "--target-source", str(timing.TARGET), "--native-directory", str(case.native_directory()),
         "--case", case.name, "--chunk-elements", "4194304", "--output", str(cloud / "qualification.json"),
         "--local-report", str(output)]
+    if case.cp > 1:
+        command.extend(("--submission-plan", str(plan_path)))
+    if case.pilot_steps is not None:
+        command.extend(("--pilot-steps", str(case.pilot_steps)))
     if case.family == "qwen":
         command.extend(("--threads", "16"))
     if ring_schedule is not None:
@@ -93,6 +101,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None):
         "plan_path": str(plan_path), "command": command, "recipe": recipe,
         "source_sha256": {str(path): timing.sha256(path) for path in paths},
         "scope": "CPU-only input identity and local-plus-peer reduction reconstruction; no training or timing evidence."}
+    if case.cp > 1:
+        plan.update(pilot_steps=case.pilot_steps)
     for path in (plan_path, receipt, output):
         timing.require(not path.exists(), "Dense overlap qualification marker already exists: " + str(path))
     return plan
@@ -172,6 +182,12 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                         timing.require(report["passed"] and report["execution_completed"]
                             and report["native_business_sha256"] == plan["native_business_sha256"],
                             "CPU qualification report is incomplete or bound to different operands")
+                        if get_case(plan['case']).context_operands:
+                            from context_operands import admit
+                            case = get_case(plan['case']).operand_window(plan.get('pilot_steps'))
+                            business = json.loads(Path(plan['native_business']).read_text())
+                            admit(case, business, report, plan['native_business_sha256'], 'all')
+                            receipt['qualification_sha256'] = timing.sha256(plan['qualification_report'])
                 receipt["freeze_released"] = phase in timing.TERMINAL_PHASES and receipt["source_hashes_unchanged"]
             except Exception as error:
                 receipt["release_error"] = {"type": type(error).__name__, "message": str(error)}
@@ -188,15 +204,17 @@ def main():
     parser.add_argument("--ring-schedule", type=Path)
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--pilot-steps", type=int)
     options = parser.parse_args()
     if options.prepare:
-        plan = prepare_plan(options.case, ring_schedule=options.ring_schedule)
+        plan = prepare_plan(options.case, ring_schedule=options.ring_schedule, pilot_steps=options.pilot_steps)
         timing.write_json(Path(plan["plan_path"]), plan, exclusive=True)
         print(json.dumps({"plan": plan["plan_path"], "gpu": 0, "cpu": plan["cpu"],
                           "output": plan["qualification_report"]}, indent=2))
         return 0
-    plan_path = (options.plan or Path(get_case(options.case).evidence()["qualification_submission"].parent
-        / f"{get_case(options.case).operand_stem}_qualification_plan_{get_case(options.case).operand_marker}.json")).resolve()
+    case = get_case(options.case).operand_window(options.pilot_steps)
+    plan_path = (options.plan or Path(case.evidence()["qualification_submission"].parent
+        / f"{case.operand_stem}_qualification_plan_{case.operand_marker}.json")).resolve()
     plan = json.loads(plan_path.read_text())
     timing.require(plan["plan_path"] == str(plan_path), "Qualification plan path changed")
     from brainpp.rjob.struct import Task

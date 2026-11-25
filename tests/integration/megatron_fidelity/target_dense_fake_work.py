@@ -1,7 +1,7 @@
 """Audit or time target Dense fake training with qualified original native operands."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -23,6 +23,8 @@ def compare_work(reference, candidate, case="dense"):
                    "rng_after_step")
     from target_timing_cases import get_case
     case = get_case(case)
+    if case.context_operands:
+        step_fields += ("returned_loss",)
     if not case.overlap_grad_reduce:
         step_fields = step_fields[:8] + ("pre_dp_grads",) + step_fields[8:]
     initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
@@ -77,6 +79,8 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             return self.replay._report_path(self.replay.rank)
 
     class WorkAudit(audit_module.NativeWorkAudit):
+        cp_mode = "strict"
+
         def initialize(self, optimizer, scheduler):
             rng = restore_initial_state(self.model, optimizer, scheduler,
                                         reference["initial_state"]["path"], reference)
@@ -118,16 +122,30 @@ def main():
     parser.add_argument("--case", choices=[c.name for c in CASES.values() if c.family == "dense"], default="dense")
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int, default=5)
+    parser.add_argument("--pilot-steps", type=int)
     options = parser.parse_args()
-    case = get_case(options.case)
+    case = get_case(options.case).operand_window(options.pilot_steps)
+    if options.pilot_steps is not None and options.timing_mode is not None:
+        parser.error("A pilot is eligible only for strict replay")
     if options.rank not in range(case.world):
         parser.error("Rank outside the registered case")
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    qualified = json.loads(options.qualification_report.read_text())
     business_path = native / "business.json"
+    if case.cp > 1:
+        from context_operands import need
+        for path in (options.qualification_report, business_path):
+            need(path.is_file(), options.rank, 'manifest binding', f'missing {path}')
+    qualified = json.loads(options.qualification_report.read_text())
     business = json.loads(business_path.read_text())
+    if case.cp > 1:
+        from context_operands import admit, require_release
+        business_sha = hashlib.sha256(business_path.read_bytes()).hexdigest()
+        admit(case, business, qualified, business_sha, options.rank)
+        owner_file = case.evidence()['qualification_submission']
+        owner = json.loads(owner_file.read_bytes()) if owner_file.is_file() else {}
+        require_release(case, owner, hashlib.sha256(options.qualification_report.read_bytes()).hexdigest(), options.rank)
     if not (qualified["passed"] and qualified["execution_completed"]
             and business["qualified_native_operands"] and business["execution_completed"]
             and qualified["native_directory"] == str(native)
@@ -137,6 +155,8 @@ def main():
     audit_path = Path(row["report"])
     audit_path.resolve().relative_to(native)
     if hashlib.sha256(audit_path.read_bytes()).hexdigest() != row["report_sha256"]:
+        if case.cp > 1:
+            need(False, options.rank, 'manifest binding', 'native rank audit changed after publication')
         raise ValueError("Native rank audit changed after publication")
     reference = json.loads(audit_path.read_text())
     if case.configuration is not None:
@@ -144,7 +164,7 @@ def main():
                 or native != case.native_directory()):
             raise ValueError("Native operands belong to another registered case")
         if (len(business.get("ranks", [])) != case.world
-                or any(len(item.get("steps", [])) != 15 for item in business["ranks"])):
+                or any(len(item.get("steps", [])) != case.steps for item in business["ranks"])):
             raise ValueError("Native operand capture does not cover every rank and step")
     initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
     initial_path = Path(initial["path"])
@@ -205,6 +225,16 @@ def main():
         capture.cmd_args.fake_current_rank_id = options.rank
         capture.cmd_args.is_scaling_mode = True
         replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
+    observation = nullcontext()
+    if case.cp > 1:
+        from context_operand_runtime import ContextOperands
+        from capture_target_native import load_module
+        if capture is None:
+            cmd = load_module("cp_untimed_cmd", Path(__file__).resolve().parents[3] / "megatron/profiler/cmd.py").CMD
+            replay_range = lambda: cmd.replay_io_range(None)
+        cp = ContextOperands.replay(case, native / "samples/audit/context", business, qualified,
+            business_sha, options.rank, reference, timed=capture is not None, io_range=replay_range, submitted=[Path(__file__).resolve()])
+        observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
               "torch": torch.__version__, "native_nan_check": native_nan_check,
@@ -212,9 +242,12 @@ def main():
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
     if case.configuration is not None:
         report["case"] = case.name
+        if case.context_operands:
+            report["pilot_steps"] = case.pilot_steps
+            report["harness_source_drift"] = cp.harness_source_drift
     try:
         if capture is None:
-            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received:
+            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
@@ -230,7 +263,7 @@ def main():
             with capture.installed(entry), replay_dense_steps(native, reference, replay_range,
                     qualification=qualified if case.overlap_grad_reduce else None,
                     case=case, native_business=business) as reductions, \
-                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received:
+                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received, observation:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             for sample, expected in zip(capture.samples, reference["steps"], strict=True):

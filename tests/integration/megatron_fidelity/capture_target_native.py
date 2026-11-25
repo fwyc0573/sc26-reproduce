@@ -44,8 +44,11 @@ def main():
     parser.add_argument("--device-capability", type=int, nargs=2)
     parser.add_argument("--audit-work", action="store_true")
     parser.add_argument("--case")
+    parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--record-overlap-events", action="store_true")
     options, training_args = parser.parse_known_args()
+    if options.pilot_steps is not None and not (options.case and options.audit_work):
+        parser.error("Pilot window requires a named untimed native operand audit")
     if options.record_overlap_events and not any(
             argument == "--overlap-grad-reduce" for argument in training_args):
         parser.error("Overlap event observation requires --overlap-grad-reduce")
@@ -63,7 +66,7 @@ def main():
     case = None
     if options.case:
         from target_timing_cases import get_case, training_arguments
-        case = get_case(options.case)
+        case = get_case(options.case).operand_window(options.pilot_steps)
         if not (options.prepare_only or options.audit_work or case.dense_te and case.cp > 1):
             parser.error("A named structural trace requires a dense context-parallel TE case")
         if case.configuration is None or training_args != training_arguments(case, None):
@@ -188,7 +191,14 @@ def main():
     entry.train_valid_test_datasets_provider.is_distributed = True
     try:
         observation = capture.installed() if options.audit_work else capture.installed(entry)
-        with observation:
+        with ExitStack() as stack:
+            stack.enter_context(observation)
+            if options.audit_work and case is not None and case.cp > 1:
+                from context_operand_runtime import ContextOperands
+                from context_operands import source_paths
+                identity_paths.extend(source_paths(case, target, Path(torch.__file__).resolve().parents[1]))
+                cp = ContextOperands(case, capture.directory / "context", "native")
+                stack.enter_context(cp.installed(audit=capture))
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
         report["execution_completed"] = True

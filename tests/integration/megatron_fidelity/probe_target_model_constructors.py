@@ -1,7 +1,7 @@
 """Qualify actual Dense constructors before allocating target training GPUs."""
 
 import argparse
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from dataclasses import replace
 import gc
 import hashlib
@@ -124,7 +124,9 @@ def probe_te_control(options, ready, case):
                             get_embedding_ranks=entry.get_embedding_ranks, context_parallel_size=case.cp) as groups:
                         # TE's base constructor checks availability even for CPU/meta parameters.
                         # No TE class, module constructor, allocation kernel or attention op is replaced.
-                        with FakeTensorMode(), torch.device("meta"), patch.object(torch.cuda, "is_available", return_value=True):
+                        # The CP constructor caches a stream for later attention calls. No kernels run here.
+                        stream = patch.object(TEDotProductAttention, "cp_stream", object()) if case.cp > 1 else nullcontext()
+                        with stream, FakeTensorMode(), torch.device("meta"), patch.object(torch.cuda, "is_available", return_value=True):
                             model = GPTModelBuilder(model_cfg).build_model(groups)
                             stage = inspect_te_stage(model, groups.pp.rank(), config, case)
                             if any(p.untyped_storage().device.type != "meta" for p in model.parameters()):
@@ -139,6 +141,8 @@ def probe_te_control(options, ready, case):
               "constructor_overrides": overrides, "scope": "Real GPT/TE module tree, meta storage; Gloo singleton, "
               "logical groups, SM90 properties and CUDA availability metadata only. No forward, backward or CUDA kernels.",
               "source_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(sources)}}
+    if case.cp > 1:
+        report["cp_stream_fixture"] = "opaque constructor-only stream; no execution"
     with options.output.open("x") as stream:
         json.dump(report, stream, indent=2)
     print("TARGET_TE_META_CONSTRUCTORS_PASS", case.name, [(s["rank"], s["layers"], s["core_attention"]) for s in stages])

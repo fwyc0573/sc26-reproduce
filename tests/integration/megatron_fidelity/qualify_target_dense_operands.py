@@ -63,6 +63,8 @@ def main():
     parser.add_argument("--chunk-elements", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
+    parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--submission-plan", type=Path, help="Sources refrozen by the submitting CP qualifier")
     options = parser.parse_args()
     if options.chunk_elements <= 0:
         parser.error("chunk-elements must be positive")
@@ -71,7 +73,10 @@ def main():
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business = json.loads((native / "business.json").read_text())
-    case = get_case(options.case)
+    case = get_case(options.case).operand_window(options.pilot_steps)
+    if case.cp > 1:
+        from context_operands import binding
+        binding(case, business, hashlib.sha256((native / 'business.json').read_bytes()).hexdigest(), 'all')
     if not business.get("execution_completed") or not business.get("qualified_native_operands"):
         raise ValueError("Target native operand capture is incomplete")
     if case.configuration is not None and (business.get("case") != case.name or native != case.native_directory()):
@@ -86,7 +91,7 @@ def main():
     if sorted(audits) != list(range(case.world)):
         raise ValueError("Target Dense native publication must contain every registered rank")
     layouts = {}
-    if case.configuration is not None and business.get("total_rank_steps") != case.world * 15:
+    if case.configuration is not None and business.get("total_rank_steps") != case.world * case.steps:
         raise ValueError("Native publication has an incomplete rank-step window")
     if case.overlap_grad_reduce:
         for rank, audit in audits.items():
@@ -98,13 +103,21 @@ def main():
     if len(steps) != 1 or next(iter(steps)) == 0:
         raise ValueError("Target native ranks have unequal or empty step windows")
     step_count = next(iter(steps))
-    if case.configuration is not None and step_count != 15:
-        raise ValueError("Native operands do not cover the registered fifteen-step window")
+    if case.configuration is not None and step_count != case.steps:
+        raise ValueError("Native operands do not cover the registered training window")
     report = {"scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
         "torch": torch.__version__, "chunk_elements": options.chunk_elements,
         "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
         "initial_states": [], "reductions": [], "pipeline": []}
+    if case.cp > 1:
+        from context_operands import qualify
+        submitted = (json.loads(options.submission_plan.read_bytes())['source_sha256']
+                     if options.submission_plan else [Path(__file__).resolve()])
+        report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',
+                                                    report['native_business_sha256'], submitted)
+        report['harness_source_drift'] = {'context_native': drift}
+        report['pilot_steps'] = case.pilot_steps
     scalar_candidates = {}
     for rank, audit in audits.items():
         initial_path = Path(audit["initial_state"]["path"])

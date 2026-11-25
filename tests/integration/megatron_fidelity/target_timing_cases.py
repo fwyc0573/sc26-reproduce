@@ -1,6 +1,6 @@
 """One registry for target timing protocols, topology, inputs and residual policies."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 
@@ -42,6 +42,24 @@ class TimingCase:
     timing_stem: str | None = None
 
     transformer_impl: str = "local"
+
+    context_operands: str | None = None
+    operand_readiness: str | None = None
+    argument_qualification: str | None = None
+    pilot_steps: int | None = None
+
+    @property
+    def steps(self):
+        return self.pilot_steps or 15
+
+    def operand_window(self, steps=None):
+        if steps is None:
+            return self
+        if not self.context_operands or type(steps) is not int or not 0 < steps < 15:
+            raise ValueError("A CP operand pilot needs between 1 and 14 training steps")
+        suffix = f"_pilot{steps}"
+        return replace(self, pilot_steps=steps, native_marker=self.native_marker + suffix,
+                       operand_marker=self.operand_marker + suffix)
 
     @property
     def dense_te(self):
@@ -89,10 +107,10 @@ class TimingCase:
                 "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
                 "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
                 "native_verified": Path(task) / f"{self.native_stem}_{self.native_marker}_verified.json",
-                "cpu_qualification": Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json",
+                "cpu_qualification": Path(task) / (self.argument_qualification or f"{self.operand_stem}_cpu_{self.operand_marker}.json"),
                 "qualification_submission": Path(task) / f"{self.operand_stem}_qualification_submission_{self.operand_marker}.json",
                 "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
-                "readiness": Path(task) / f"{self.prefix}_timing_cpu_{self.marker}.json",
+                "readiness": Path(task) / (self.operand_readiness or f"{self.prefix}_timing_cpu_{self.marker}.json"),
                 "configuration": self.configuration,
             }
         return {
@@ -152,7 +170,10 @@ def dense_te_case(name, world, cp, marker):
 
 
 for case in (dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
-             dense_te_case("dense_te_cp2", 4, 2, "20261125cp2")):
+             replace(dense_te_case("dense_te_cp2", 4, 2, "20261125cp2"),
+                     context_operands="p2p_causal_bf16_cp2",
+                     argument_qualification="target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json",
+                     operand_readiness="cp2_operand_path_cpu_gates_20261125.json")):
     CASES[case.name] = case
 
 
@@ -190,6 +211,8 @@ def training_arguments(case, business):
                      if "--context-parallel-size" in arguments else "1")
         if frozen_cp != str(case.cp):
             raise ValueError("Frozen arguments disagree with the registry context-parallel size")
+        if case.pilot_steps is not None:
+            arguments[arguments.index("--train-iters") + 1] = str(case.pilot_steps)
         if business is not None:
             row = next(row for row in business["commands"] if row.get("case") == case.name)
             command = row["training_arguments"]

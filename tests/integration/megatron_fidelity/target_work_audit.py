@@ -38,6 +38,13 @@ def state_identities(value):
     return value
 
 
+def returned_loss(loss, last_stage):
+    if not isinstance(loss, dict) or bool(loss) != last_stage or any(
+            not isinstance(key, str) or not torch.is_tensor(value) or value.ndim != 0 for key, value in loss.items()):
+        raise ValueError(f"Invalid returned loss dictionary for last_stage={last_stage}")
+    return {key: tensor_identity(value) for key, value in loss.items()}
+
+
 def _bucket_sort_key(row):
     return (row["buffer_kind"], row["param_dtype"], row["bucket_id"],
             row["bucket_offset"], tuple(row["parameters"]))
@@ -85,6 +92,8 @@ class NativeWorkAudit:
     must run separately from the coarse timing controls.
     """
 
+    cp_mode = "native"
+
     def __init__(self, entry, directory, case=None):
         self.entry = entry
         self.directory = Path(directory)
@@ -94,6 +103,7 @@ class NativeWorkAudit:
         self.reductions = None
         self.unscale_calls = 0
         self.scaler_updates = []
+        self.cp_operands = None
         self.case = case
         self.allow_overlap = bool(case and case.overlap_grad_reduce)
 
@@ -147,11 +157,13 @@ class NativeWorkAudit:
         self.report["initial_state"] = {"path": str(destination), "bytes": destination.stat().st_size}
 
     def validate_configuration(self, resolved):
+        cp_ok = resolved.context_parallel_size == 1 or (self.cp_operands is not None
+            and self.cp_operands.admits(self.case, resolved.rank, self.cp_mode))
         if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != 2
-                or resolved.expert_model_parallel_size != 1 or resolved.context_parallel_size != 1
+                or resolved.expert_model_parallel_size != 1 or not cp_ok
                 or resolved.use_distributed_optimizer
                 or (resolved.overlap_grad_reduce and not self.allow_overlap)):
-            raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 and no distributed optimizer")
+            raise ValueError("This native operand audit requires Dense TP1/PP2, CP1 or active registered CP operands, and no distributed optimizer")
         if resolved.overlap_grad_reduce and (resolved.ddp_bucket_size is None or resolved.ddp_bucket_size <= 0):
             raise ValueError("Overlap operand capture requires an explicit positive DDP bucket size")
         if self.case is not None:
@@ -316,6 +328,8 @@ class NativeWorkAudit:
                                 record_scaler_update(child.grad_scaler.update)))
                     stack.enter_context(self.observe_work())
                     result = original_step(*args, **kwargs)
+                    if self.cp_operands is not None:
+                        self.current["returned_loss"] = returned_loss(result[0], self.rank in self.case.stage_ranks(self.case.pp - 1))
                     manifest = self.reductions.finish()
                     self.current["native_reduction_inputs"] = str(manifest)
                     self.current["collective_count"] = len(self.reductions.records)

@@ -1,0 +1,734 @@
+{
+  "case": "dense_te_cp2",
+  "pilot_steps": null,
+  "context_operand_gates": "p2p_causal_bf16_cp2",
+  "date": "2026-11-25",
+  "working_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+  "base_commit": "bfacbacea78adb2d26e0fcf86edfb4cab0b17580",
+  "target_source": "/data/ycfeng/tmp/megatron-target-685fb8b",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "execution_completed": true,
+  "passed": true,
+  "scope": "CPU operand readiness only; the real H800 capture supplies structural rows, never qualified payloads. Scaled synthetic autograd, real TE batched helper, Gloo and fake CPU peers; no H800 timing, full training equality, or compute budgets.",
+  "environment": {
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "torch": "2.11.0+cu130",
+    "transformer_engine": "2.20.2",
+    "cwd": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/tmp",
+    "setup": {
+      "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/env",
+      "sha256": "4d11badbc47006a8200c218521cae22aa30c3a16cee7a5858b1f47824ff745b5"
+    },
+    "exports": {
+      "W": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+      "S": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e",
+      "P": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "H": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity",
+      "T": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "MASTER_ADDR": "127.0.0.1",
+      "SIMULATOR_HARDWARE_TYPE": "H800_SXM",
+      "TMPDIR": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/tmp",
+      "PYTHONPATH": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron-sim-engine:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "commands": {
+    "loopbacks": "$P -B -m pytest $W/tests/unit_tests/profiler/test_context_exchanges.py -q -p no:randomly -p no:cacheprovider --basetemp=$S/trace",
+    "engine": "$P -B -m pytest $W/megatron-sim-engine/tests -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=$S/engine-final",
+    "prof": "$P -B -m pytest $W/tests/unit_tests/profiler -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=$S/prof-final",
+    "operand": "$P -B $H/probe_context_operands.py --directory $S/accepted-gates --structural-directory /data/ycfeng/tmp/cp2-gpu-20261125",
+    "read_structural": "PYTHONPATH=$H:$PYTHONPATH $P -B -c \"from context_exchanges import inspect_capture; from target_timing_cases import get_case; from pathlib import Path; r,n=inspect_capture(get_case('dense_te_cp2'), Path('/data/ycfeng/tmp/cp2-gpu-20261125'));print(len(r),n);assert (len(r),n)==(4,{'matched_transfers':768,'sent_bytes':1610612736})\"",
+    "copy_order": "PYTHONPATH=$H:$PYTHONPATH $P -B -c 'from probe_context_copy import cpu_order; cpu_order(); print(\"CP_COPY_WAIT_ORDER_PASS\")'",
+    "capture": "$P -B $H/probe_target_capture.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output $S/capture.json",
+    "replay": "$P -B $H/probe_target_dense_replay.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --directory $S/replay --output $S/replay.json",
+    "constructors": "CUDA_DEVICE_MAX_CONNECTIONS=1 $P -B $H/probe_target_model_constructors.py --target-source /data/ycfeng/tmp/megatron-target-685fb8b --ready-report $T/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json --world-size 4 --temporary-directory $TMPDIR --output $S/constructors.json",
+    "pilot_plan": "$P -B $H/submit_target_overlap_operands.py --case dense_te_cp2 --cpu-qualification $T/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json --plan-only --pilot-steps 2",
+    "formal_plan": "$P -B $H/submit_target_overlap_operands.py --case dense_te_cp2 --cpu-qualification $T/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json --plan-only",
+    "cp1_and_capture_controls": "$P -B -m pytest $W/tests/unit_tests/profiler/test_context_exchanges.py $W/tests/unit_tests/profiler/test_target_timing_cases.py -k 'dense_te_cp1 or context_exchanges' -q -p no:randomly -p no:cacheprovider --basetemp=$S/controls"
+  },
+  "checks": {
+    "loopbacks": {
+      "status": "PASS",
+      "expected": "15 passed; loopbacks executed; no skips",
+      "observed": "15 passed",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/trace.log",
+        "sha256": "5ec4ba38b6f201ac7c46c2ac593b9ff03cffdc903ae1ff041ac5e2bf5a2b6665"
+      }
+    },
+    "read_structural": {
+      "status": "PASS",
+      "expected": "4 ranks, 768 matched sends, 1610612736 bytes",
+      "observed": {
+        "matched_transfers": 768,
+        "sent_bytes": 1610612736,
+        "ranks": 4,
+        "endpoint_rows": 1536
+      },
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/reader.log",
+        "sha256": "373346f11ae5e758a7aa4ecb3b0d2aaab1ad4c247352abbf020b9e3730412ac4"
+      }
+    },
+    "operand": {
+      "status": "PASS",
+      "expected": "full native/strict/timed/off, separately qualified pilot, corrupt input refused",
+      "observed": {
+        "passed": true,
+        "native_steps": 60,
+        "strict_steps": 60,
+        "timed_steps": 60,
+        "timing_off_steps": 60,
+        "pilot_native_steps": 8,
+        "pilot_strict_steps": 8,
+        "blocks": 11520,
+        "structural": {
+          "matched_transfers": 768,
+          "sent_bytes": 1610612736,
+          "ranks": 4,
+          "endpoint_rows": 1536
+        },
+        "loss": {
+          "reduced_input_and_output_exact": true,
+          "differentiated_loss_unchanged": true,
+          "only_failed_field": "returned_loss",
+          "non_last_empty": true
+        },
+        "qualification_sha256": "6a4e28e9c515411449a6495840b6d70f388064d70e7fc4222ed90d66ccb9a126",
+        "refusals": {
+          "defined bit": "CP rank 1 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 0, 'round': 1, 'group_ranks': [0, 1], 'source_rank': 1, 'destination_rank': 0, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'dkv'}: defined local send differs; observed full digest cdd06b4b3885df6c61fe03ed42cd0e7a60408453c29171b4b4dbde852a0ce267",
+          "short invocation": "CP rank 1 exchange {'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 1, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'kv'}: expected {'step': 0, 'microbatch': 0, 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 0, 'round': 1, 'role': 'dkv', 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}, live round 0",
+          "timed send inventory": "CP rank 1 exchange step 0 binding: rank inventory changed",
+          "swapped live rounds": "CP rank 1 exchange {'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'dkv'}: expected {'step': 0, 'microbatch': 0, 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 0, 'round': 0, 'role': 'kv', 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}, live round 1",
+          "pilot timed replay": "CP rank 1 exchange manifest binding: pilot is for strict replay only",
+          "pilot qualification": "CP rank 0 exchange manifest binding: absent, stale, structural-only, wrong case or pilot native receipt",
+          "pilot at formal qualification planner": "CP rank all exchange manifest binding: absent, stale, structural-only, wrong case or pilot native receipt",
+          "pilot at formal timing matrix": "CP rank all exchange manifest binding: absent, stale, structural-only, wrong case or pilot native receipt",
+          "ticket 02 receipt": "CP rank all exchange manifest binding: absent, stale, structural-only, wrong case or pilot native receipt",
+          "pilot readiness": "CP rank all exchange readiness: formal CPU gates required",
+          "unreleased qualification": "CP rank 0 exchange manifest binding: qualification is not the released CPU wire report",
+          "destination_rank": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 3, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'kv'}: unexpected endpoint; expected {'step': 0, 'microbatch': 0, 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'role': 'kv', 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}",
+          "round": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 1, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'kv'}: unexpected endpoint; expected {'step': 0, 'microbatch': 0, 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'role': 'kv', 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}",
+          "role": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'dkv'}: unexpected endpoint; expected {'step': 0, 'microbatch': 0, 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'role': 'kv', 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}",
+          "unresolved defined lanes": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'kv'}: unsupported resolved layout {'format': 'thd', 'k': [2, 2, 2, 1, 2], 'v': [2, 2, 2, 1, 2], 'mask': 'causal', 'a2a_size': 1, 'fp8': False, 'dropout': 0.1, 'deterministic': False, 'backend': 'cpu fixture'}",
+          "swapped equal-shape rounds": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 0, 'round': 1, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'dkv'}: unexpected endpoint; expected {'step': 0, 'microbatch': 0, 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 0, 'round': 0, 'role': 'kv', 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}",
+          "missing final gradient": "CP rank 0 exchange {'step': 0, 'microbatch': 3, 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 15, 'round': 1, 'role': 'dkv', 'group_ranks': [0, 1], 'source_rank': 1, 'destination_rank': 0, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64}: missing endpoint",
+          "unused record": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'backward', 'invocation': 15, 'round': 1, 'group_ranks': [0, 1], 'source_rank': 1, 'destination_rank': 0, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 3, 'role': 'dkv'}: unexpected endpoint; expected None",
+          "file byte": "CP rank 0 exchange {'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [32], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 64, 'step': 0, 'microbatch': 0, 'role': 'kv'}: changed wire bytes: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/context/rank0/step0/forward_mb0_i0_r0_kv_to1.bin",
+          "unreferenced stored block": "CP rank 0 exchange rank0/step0/extra.bin: unreferenced stored block",
+          "unused wire byte": "CP rank 0 exchange (0, 'backward', 0, 0, 1, 'dkv', 1, 0): peer wire mismatch",
+          "missing manifest": "CP rank 0 exchange manifest binding: missing or stale wire qualification",
+          "wrong case": "CP rank 0 exchange manifest binding: missing or stale wire qualification",
+          "stale manifest": "CP rank 0 exchange manifest binding: missing or stale wire qualification",
+          "changed protocol": "CP rank 0 exchange manifest binding: missing or stale wire qualification",
+          "changed manifest lanes": "CP rank 0 exchange manifest binding: missing or stale wire qualification",
+          "changed binding": "CP rank 0 exchange manifest binding: missing or stale wire qualification",
+          "structural-only": "CP rank 0 exchange manifest binding: absent, stale, structural-only, wrong case or pilot native receipt",
+          "pilot": "CP rank 0 exchange manifest binding: absent, stale, structural-only, wrong case or pilot native receipt",
+          "changed source case.json": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/case.json",
+          "changed source pretrain_gpt.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/target/pretrain_gpt.py",
+          "changed source training.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/target/megatron/training/training.py",
+          "changed source transformer_engine.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/target/megatron/core/extensions/transformer_engine.py",
+          "changed source schedules.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/target/megatron/core/pipeline_parallel/schedules.py",
+          "changed source context_parallel.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/env/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py",
+          "changed source backends.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/env/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py",
+          "changed source dot_product_attention.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/env/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py",
+          "changed source distributed_c10d.py": "CP rank 1 exchange manifest binding: missing or changed recorded source: /data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/env/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py",
+          "changed defined lanes": "CP rank 1 exchange manifest binding: native protocol or lane rule changed",
+          "loss on non-last stage": "Invalid returned loss dictionary for last_stage=False"
+        },
+        "harness_source_drift": {
+          "refrozen": [
+            "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/work/tests/integration/megatron_fidelity/target_dense_fake_work.py"
+          ],
+          "unobserved": [
+            "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/source_drift/work/megatron/profiler/core020_capture.py"
+          ]
+        },
+        "timed_host_cost": {
+          "exchanges": 7680,
+          "fixture_payload_bytes": 64,
+          "clock": "perf_counter_ns",
+          "pre_execute_median_us": 62.454,
+          "post_execute_median_us": 28.187,
+          "exchange_minus_execute_median_us": 90.7905,
+          "in_clock_two_direct_wrappers_median_us": 0.76285546875,
+          "timed_block_reads": {
+            "irecv": 11520
+          }
+        }
+      },
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates.log",
+        "sha256": "29dadbb53d113df960bb102293884336be03705c53f79d8f5c829b5cdb84eb27"
+      }
+    },
+    "copy_order": {
+      "status": "PASS",
+      "expected": "copy, event, original wait and current-stream wait before both consumers",
+      "observed": "CP_COPY_WAIT_ORDER_PASS",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/copy-order.log",
+        "sha256": "090061a17ae5259b1178e348a34a62dd3369b1dc40dfbc6bf645ebed410ed225"
+      }
+    },
+    "capture": {
+      "status": "PASS",
+      "expected": "16 combinations",
+      "observed": "TARGET_CAPTURE_CPU_PASS 16",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/capture.log",
+        "sha256": "5cacf88538b9d5b8a2146c665233a4dd5143e5af04db9bedce5b313a104ec953"
+      }
+    },
+    "replay": {
+      "status": "PASS",
+      "expected": "two stage fixtures",
+      "observed": "TARGET_DENSE_NATIVE_REPLAY_CPU_PASS 2",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/replay.log",
+        "sha256": "b8bbdcee571ded7878fa6b2ee13f168254664899fc57eb40edc1b355ceecd37c"
+      }
+    },
+    "constructors": {
+      "status": "PASS",
+      "expected": "four BF16/causal TE stages",
+      "observed": "16 layers on each of four meta ranks",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/constructors.log",
+        "sha256": "c772fee64b2c0923b1c1212d1595eec3f5af62a496e08402d1b4b46db087cc1e"
+      }
+    },
+    "engine": {
+      "status": "PASS (baseline identifiers exact; pytest exit 1)",
+      "expected": [
+        "ERROR megatron-sim-engine/tests/unit/test_build_ddp_slowdown_assets.py",
+        "ERROR megatron-sim-engine/tests/unit/test_collective_sim_profiles.py",
+        "ERROR megatron-sim-engine/tests/unit/test_prepare_case_kernel_metrics.py",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_reducescatter_flow",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_uses_global_placement_from_mpu",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_dense_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_moe_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_file_as_report_output_directory",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_missing_optimizer_in_generated_schedule",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_generated_pp2_schedule_produces_rank0_json_and_markdown",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_collective_sim.py::test_collective_sim_backend_fail_fast_on_nonzero_zero_duration",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_registry.py::test_default_config_uses_collective_sim_backend"
+      ],
+      "observed": [
+        "ERROR megatron-sim-engine/tests/unit/test_build_ddp_slowdown_assets.py",
+        "ERROR megatron-sim-engine/tests/unit/test_collective_sim_profiles.py",
+        "ERROR megatron-sim-engine/tests/unit/test_prepare_case_kernel_metrics.py",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_reducescatter_flow",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_uses_global_placement_from_mpu",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_dense_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_moe_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_file_as_report_output_directory",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_missing_optimizer_in_generated_schedule",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_generated_pp2_schedule_produces_rank0_json_and_markdown",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_collective_sim.py::test_collective_sim_backend_fail_fast_on_nonzero_zero_duration",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_registry.py::test_default_config_uses_collective_sim_backend"
+      ],
+      "summary": "9 failed, 187 passed, 9 warnings, 3 errors in 11.24s",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/engine-final.log",
+        "sha256": "a567360a471e94fd26376d80f9d64e8f9964e647faec8847efe3806e9498584d"
+      }
+    },
+    "prof": {
+      "status": "PASS (baseline identifiers exact; pytest exit 1)",
+      "expected": [
+        "ERROR tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[0]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[1]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[2]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[3]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups"
+      ],
+      "observed": [
+        "ERROR tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[0]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[1]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[2]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[3]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups"
+      ],
+      "summary": "21 failed, 855 passed, 3 warnings, 1 error in 89.55s (0:01:29)",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/prof-final.log",
+        "sha256": "1ea2bcb78772dad3600ca267f0d0aeca1a3a2afcc05e80deedde750c32faa4a0"
+      }
+    },
+    "pilot_plan": {
+      "status": "PASS",
+      "expected": "4 H800 timing off 2 iterations",
+      "observed": {
+        "steps": 2,
+        "gpu": 4,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2",
+        "estimated_decimal_GB_before_PP_and_metadata": 202.34,
+        "exact_CP_bytes": 3221225472,
+        "flags": [
+          "--audit-work",
+          "--timing-mode off"
+        ],
+        "pilot_steps": 2,
+        "projection_sha256": "4c51429e6013a41e431ff6d7abd6dfbaa846df667182e2c59506098b8acbd30c",
+        "verified_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2_verified.json"
+      }
+    },
+    "formal_plan": {
+      "status": "PASS",
+      "expected": "4 H800 timing off 15 iterations",
+      "observed": {
+        "steps": 15,
+        "gpu": 4,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs",
+        "estimated_decimal_GB_before_PP_and_metadata": 981.59,
+        "exact_CP_bytes": 24159191040,
+        "flags": [
+          "--audit-work",
+          "--timing-mode off"
+        ],
+        "pilot_steps": null,
+        "projection_sha256": "6ae8f7e1e75d252d2c02d04d9dac9b48d3dcb6782b5ea46f7d47ef4b00dc2da7",
+        "verified_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_native_inputs_20261125cp2inputs_verified.json"
+      }
+    },
+    "cp1_and_capture_controls": {
+      "status": "PASS",
+      "expected": "loopbacks executed, CP1 control unchanged",
+      "observed": "20 passed, 191 deselected, no skips",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/controls.log",
+        "sha256": "6a344858e9911fc002385bbae33d99404f7da969b286f6e25b9ef5fe5506d8e9"
+      }
+    },
+    "compact_views": {
+      "status": "PASS",
+      "expected": "one file per send, only logical extent",
+      "observed": "all 11520 formal and 1536 pilot fixture files exactly 64 bytes (32 BF16 elements); original views alias larger allocations"
+    }
+  },
+  "constructors": {
+    "passed": true,
+    "execution_completed": true,
+    "case": "dense_te_cp2",
+    "arguments": [
+      "--num-layers",
+      "32",
+      "--hidden-size",
+      "4096",
+      "--ffn-hidden-size",
+      "16384",
+      "--num-attention-heads",
+      "32",
+      "--seq-length",
+      "256",
+      "--max-position-embeddings",
+      "2048",
+      "--micro-batch-size",
+      "1",
+      "--global-batch-size",
+      "4",
+      "--train-iters",
+      "15",
+      "--lr",
+      "0.00015",
+      "--min-lr",
+      "0.00001",
+      "--lr-decay-iters",
+      "320000",
+      "--lr-decay-style",
+      "cosine",
+      "--weight-decay",
+      "0.01",
+      "--lr-warmup-fraction",
+      "0.01",
+      "--clip-grad",
+      "1.0",
+      "--bf16",
+      "--mock-data",
+      "--dataloader-type",
+      "cyclic",
+      "--tokenizer-type",
+      "NullTokenizer",
+      "--vocab-size",
+      "51200",
+      "--make-vocab-size-divisible-by",
+      "128",
+      "--log-interval",
+      "1",
+      "--eval-iters",
+      "1",
+      "--eval-interval",
+      "100000",
+      "--tensor-model-parallel-size",
+      "1",
+      "--pipeline-model-parallel-size",
+      "2",
+      "--transformer-impl",
+      "transformer_engine",
+      "--data-cache-path",
+      "/data/ycfeng/tmp/megatron-core020-dense-te-cp2-cache",
+      "--expert-model-parallel-size",
+      "1",
+      "--context-parallel-size",
+      "2"
+    ],
+    "resolved_configuration": {
+      "world_size": 4,
+      "tp": 1,
+      "pp": 2,
+      "ep": 1,
+      "cp": 2,
+      "dp": 1,
+      "transformer_impl": "transformer_engine",
+      "sequence_parallel": false,
+      "bf16": true,
+      "fp16": false,
+      "params_dtype": "torch.bfloat16",
+      "num_experts": null,
+      "use_distributed_optimizer": false,
+      "overlap_grad_reduce": false,
+      "ddp_bucket_size": null,
+      "seq_length": 256,
+      "micro_batch_size": 1,
+      "global_batch_size": 4,
+      "train_iters": 15
+    },
+    "stages": [
+      {
+        "pp_rank": 0,
+        "layers": 16,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": true,
+        "post_process": false,
+        "rank": 0,
+        "parameters": 3440181248
+      },
+      {
+        "pp_rank": 0,
+        "layers": 16,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": true,
+        "post_process": false,
+        "rank": 1,
+        "parameters": 3440181248
+      },
+      {
+        "pp_rank": 1,
+        "layers": 16,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": true,
+        "rank": 2,
+        "parameters": 3431800832
+      },
+      {
+        "pp_rank": 1,
+        "layers": 16,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": true,
+        "rank": 3,
+        "parameters": 3431800832
+      }
+    ],
+    "torch": "2.11.0+cu130",
+    "te": "2.20.2",
+    "constructor_overrides": {
+      "use_cpu_initialization": true,
+      "init_model_with_meta_device": true,
+      "perform_initialization": false
+    },
+    "scope": "Real GPT/TE module tree, meta storage; Gloo singleton, logical groups, SM90 properties and CUDA availability metadata only. No forward, backward or CUDA kernels.",
+    "source_sha256": {
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py": "1d17d075c4c4c9154f2895e38a8ab5c605ec8a73e47dfdc9848e7e615649c835",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py": "74d0d0ebd634afda1490f60a090e8bfac520b5745189868c74abfcc05cf93529",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json": "6d33800d6831fce2204f65e50ab83d957550838f51ed6bffdbc06e39100dbbc0",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2.json": "28a78d823f1f9dd2eeb65d8b77afaf28d06ecb78f2d789f0ca16fa9be177c0ac",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/probe_target_model_constructors.py": "584283abf175f7663cb9855fc9c7024a46c82760f81b4afb122e440ff7994b2a",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py": "6ee4807baa38389691e5ecf19472ee933f2ac5b6fe51b3e3cf26539388b77bf4",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5"
+    },
+    "cp_stream_fixture": "opaque constructor-only stream; no execution"
+  },
+  "native_cpu_preparation": {
+    "passed": true,
+    "ranks": 4,
+    "report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json",
+    "report_sha256": "6d33800d6831fce2204f65e50ab83d957550838f51ed6bffdbc06e39100dbbc0",
+    "source_count": 1661,
+    "scope": "Published frozen argument and per-rank preparation only"
+  },
+  "capture_fixture": {
+    "passed": true,
+    "report": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/capture.json",
+    "report_sha256": "9aa58a66895eac392b61b8cfa91838bd880b22a25f094e35a6cef12bd94788fb",
+    "cases": 16
+  },
+  "replay": {
+    "passed": true,
+    "report": "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/replay.json",
+    "report_sha256": "0b6b2d224f799fc19aa50c555a08fae0cc1f3711f37a33a42a431fb12ab2af75",
+    "cases": 2
+  },
+  "source_sha256": {
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py": "6d899518b49922b5a7f09e8bb9a88d26f7980e8c5720f970d19aca9be5831ecf",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py": "4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py": "1d17d075c4c4c9154f2895e38a8ab5c605ec8a73e47dfdc9848e7e615649c835",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py": "74d0d0ebd634afda1490f60a090e8bfac520b5745189868c74abfcc05cf93529",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/core020_capture.py": "aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron-sim-engine/src/core/context_trace.py": "4222ee220f3888fde174a383e309eaa8c70817b642adb44f3b44816c06b877fa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json": "6d33800d6831fce2204f65e50ab83d957550838f51ed6bffdbc06e39100dbbc0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/capture_target_native.py": "ca8ff92c8d2533c296c7d943e80c6e226b534a833b659b19b4df41ca2e4e05aa",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_exchanges.py": "b3efdfb1716c41ec1346ff3ad2fba6f5b6d61ed8473debf04ff20667fe5e7305",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_operand_runtime.py": "671cdee8395d5cb6b0fb58c788323aeb02ae274f28c1c25ba9009ae8c146d7f5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_operands.py": "c7ff2017a5ae842d13c51461cf3f2e25fddfbde4bcaadc80cfff21e8fbf02460",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/dense_reduction_replay.py": "b6bb91edf666776a20cd4a2426b978af02b945735f42bd7862300fa30226e4b3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2.json": "28a78d823f1f9dd2eeb65d8b77afaf28d06ecb78f2d789f0ca16fa9be177c0ac",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/probe_context_copy.py": "f6b183b8454c2c460a7743e7c55960bc3a10dea50e1fef8ee24e454fc59b1e35",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/probe_context_operands.py": "08cbc734c5b3f71a7736ff722962d8362dfee829fcdd463a0447916e3f393490",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/probe_target_capture.py": "9e19c047000253fc1e55b24a196e374346ceafce566f21fbbdeafc8f312a1edf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/probe_target_dense_replay.py": "a6bd2db212744d4c01bd06209e8c8b77dc4ef4916af952608bae1c2612ec49d8",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/probe_target_model_constructors.py": "584283abf175f7663cb9855fc9c7024a46c82760f81b4afb122e440ff7994b2a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "d19ade37d6833b5f093c31c2b9ec976ff97753f470704491222081b0f80d36dd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/run_target_dense_overlap_qualification.py": "eab2b0678c1a3576e11038318a28840ae35ba274a0c25be41937efe819b593c9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "3d6d25527e63699eab4274fa3163d0c313d64745ea0515837a16b2bd963dc8a6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/submit_target_dense_overlap_qualification.py": "f2e3096e0652d7955ec0f44b80ce1a751ad7a2a055d02c541312c7c4d759aa57",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/submit_target_overlap_operands.py": "0180eea985cae8c351fba0696271d1b0755997dc66bde617810e121d5bde7529",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_fake_work.py": "67cedf5868f11387b27fa1bd156eda76454347a34727cda3369736ec1dbbf88d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_replay.py": "efc55781ee6410c2f49589a93f84478387fea846936a3f5ff480cde9bb2f8828",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "aa634a6846760521d710e81b009ad59345b917f583be80134f5fc18dbcb3340b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_timing_cases.py": "fa9e2206089254a8cc58713e25c4b0bc48a88f8cdc793634501389accd3de139",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_work_audit.py": "629103c826add1b6caa977368e23ce0cbabde0300432ea598184d09ed76d8200",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/unit_tests/profiler/test_context_exchanges.py": "c957db150f8d141ed0815a7d4ae78cdfc58d576f70011b94b4ab0e97eb4541c6",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py": "6ee4807baa38389691e5ecf19472ee933f2ac5b6fe51b3e3cf26539388b77bf4",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5"
+  },
+  "input_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex-review-465b591b-b6d8-4e24-bad1-4916cdd29c5a/review.md": "7575ba9e0f9a5dda6ec3e8723466cdd1ca09b6cf52db819834e25d4fca63e406",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/cp2_simulator_review2_closure_20261125.json": "2797c646a66c143054f2fbf4f7b6d27a5910ef7efdf8925632f8ab8057db9688",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/design_context_parallel.md": "77db235d1013d7a773246db9c78deac3b59057d8beb3c08e4cdddef0d68394f2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json": "6d33800d6831fce2204f65e50ab83d957550838f51ed6bffdbc06e39100dbbc0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_exchanges_business_20261125cp2inputs.json": "3bc4774d7af10681f1c65e5b6847df2aecce234a5def3860e10a89581cdfde46",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/test_report_2026-11-25_dense_te_cp2_exchange_capture.md": "fe967f5759a1a3b90a66a208a83546b7321aed542db3286d4631c4c648a17f8f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/tickets/03-cp2-operands-qualified-and-compared.md": "f6ce5bb7a5250806896c685fdbb746fbcd241a21df7e77512ac928efe79f7056",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2.json": "28a78d823f1f9dd2eeb65d8b77afaf28d06ecb78f2d789f0ca16fa9be177c0ac",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank0.json": "7e5bccc742c3357aca8d1733ae630388a61322aa2c6fc5e4a73278215a2be950",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank1.json": "0be44e223626b9157d158cb77b90f3afeb59688a0302b27f476fd73b24938510",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank2.json": "f79b2c8669ea24c64485842111d1c18986002018270f1658e0a975143a72232d",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank3.json": "89b7d72a39bcbb87c72bd3c086aca381eecbe648cbc79daa16c407714935153a",
+    "/data/ycfeng/tmp/cp2-gpu-20261125/samples/rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex/assignment_cp2_operands_1125.md": "f07607f4d371b955e335293742b4368907677478ffc5cc559c18bc2567eca76d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex/assignment_cp2_operands_fix_1125.md": "c244a4cca175b4b6839ac428c4aa0fbb99433ce6b5fca0c665a49895d4e27b3a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex-implement-205436b5-111e-45e4-81db-df1479e9afb9/implementation.md": "1f13b4971e6b84a12c7a3e69beccae0d34ff44b526f051c76aabb8d7d0d30de7"
+  },
+  "fixture_output_sha256": {
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/business.json": "40e9e2d802001f0ec97506546e8092bf191e5e2f8db25ae60fd2ac12b3566381",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/fixture.json": "1a9f4205941f6a4b02d4e41116cc0097691170a03bb1253255cd7ac7a1a90249",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/business.json": "d578633cd83a8a3a76e47f4a2228ca2d604e711e710fbbecf802d25dfc95b9fe",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/fixture.json": "1a9f4205941f6a4b02d4e41116cc0097691170a03bb1253255cd7ac7a1a90249",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/qualification.json": "1f973f214d89b77903d1979b5954502a7a1d8a2d352761099bf343edc974e47c",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/rank0.json": "dc3b261d0afe2d7623b8ca22e813c51d8fcb115bb57a9467ebb4c4ebd5a749ea",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/rank1.json": "daa26523aa78b561e2edece0ec30a4f8c1a32f2b143815792d56852fd051da94",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/rank2.json": "45c4385a8a210183290e0d76d6101026efe711f65fb217f7dd5ef24fe0c86d61",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/pilot2/rank3.json": "e1890df1dacde40d3532756e656e54955555c49d171d840785f595510c4c8a40",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/qualification.json": "6a4e28e9c515411449a6495840b6d70f388064d70e7fc4222ed90d66ccb9a126",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/rank0.json": "84fee69e5f9eb5b13a9d172ebe833719cb595dcfaab1f5462616ba3e6b158119",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/rank1.json": "ac508b174ac048ffbad8f7e7052057e8c720db7d6d055d66f91ae13074fa5468",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/rank2.json": "ad959446eee5230a8286e325cc5eb900e7bddccce0adfe695813c0bbef06d711",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/rank3.json": "fbdec24360d42a91430ed71b6f1ccf0f5067a5253e6f41096397c56a39ee3abb",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/timed_host_rank0.json": "23d74ccb6bde119a60d63c82052d47fc38574c38695b4434ce9c6eb35e4b070d",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/timed_host_rank1.json": "5dbfd45f0abe44e898b823a3bbd4ee01bce53c33b24e119a4f9eb0d051db0093",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/timed_host_rank2.json": "88efeff079267934a7b1849a5e4797dabd919a5a3749f43c500e4946af1e962f",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/accepted-gates/timed_host_rank3.json": "1926ce1e5976c9ccb0c30cf0d39aaa31ea3d13be7f65f4517d2e815b429ce14b",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/capture.json": "9aa58a66895eac392b61b8cfa91838bd880b22a25f094e35a6cef12bd94788fb",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/constructors.json": "a074ead70698bb68d7d94f9fae9c7029c99887db7092e72bd675c8c3b75d7c88",
+    "/data/ycfeng/tmp/codex-implement/9262a499-b1af-47da-8102-2906daa29b2e/replay.json": "0b6b2d224f799fc19aa50c555a08fae0cc1f3711f37a33a42a431fb12ab2af75"
+  },
+  "planning": {
+    "pilot": {
+      "steps": 2,
+      "gpu": 4,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2",
+      "estimated_decimal_GB_before_PP_and_metadata": 202.34,
+      "exact_CP_bytes": 3221225472,
+      "flags": [
+        "--audit-work",
+        "--timing-mode off"
+      ],
+      "pilot_steps": 2,
+      "projection_sha256": "4c51429e6013a41e431ff6d7abd6dfbaa846df667182e2c59506098b8acbd30c",
+      "verified_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2_verified.json"
+    },
+    "formal": {
+      "steps": 15,
+      "gpu": 4,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs",
+      "estimated_decimal_GB_before_PP_and_metadata": 981.59,
+      "exact_CP_bytes": 24159191040,
+      "flags": [
+        "--audit-work",
+        "--timing-mode off"
+      ],
+      "pilot_steps": null,
+      "projection_sha256": "6ae8f7e1e75d252d2c02d04d9dac9b48d3dcb6782b5ea46f7d47ef4b00dc2da7",
+      "verified_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_native_inputs_20261125cp2inputs_verified.json"
+    }
+  },
+  "writer_capacity": {
+    "estimate_basis": "82.46 decimal GB fixed initialization plus 824.64 dense + 50.33 embedding + 24.16 CP decimal GB over 15 steps. Add ~16 MiB PP per global step, smaller reductions, reports and filesystem overhead.",
+    "cp_writer_payload_per_rank_bytes": 2097152,
+    "cp_receive_preload_per_rank_bytes": 402653184,
+    "memory": "Synchronous writer, no queue, one contiguous immutable host snapshot/rank, shared with memoryview hash and write. 8 MiB total CP payload across four writers, plus metadata, file buffering and OS cache. Existing dense reduction hashing may hold about 3-4 times a 13.76 GB gradient per rank; 256 GB node capacity and sustained I/O unverified. Pilot publishes process RSS, CUDA allocation/reservation high-water, CP write and full step seconds plus CP/reduction/PP byte counts and initialization size.",
+    "timed_cp_block_bytes_read_per_rank_step_before": 805306368,
+    "timed_cp_block_bytes_read_per_rank_step_after": 402653184,
+    "formal_timed_cp_bytes_no_longer_read_or_hashed": 24159191040
+  },
+  "te_lines": {
+    "file": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py",
+    "batch_and_parity": "112-151, 1637-1644, 2453-2461",
+    "layout_and_first_use": "1789-1799, 1905-1946",
+    "never_restore": "2311-2356: final forward KV is saved for backward",
+    "defined_lanes": "2623-2629, 2693-2734, 2952-2967, 2993-3021: uninitialized dKV, final send, split into K/V, odd writes half zero of each, even overwrites half one."
+  },
+  "limitations": [
+    "Gloo work wait is consumptive. Native fixture drains each actual Gloo Work once behind a repeatable test handle and checks identity and later TE waits. Both handle multiplicities are exercised; native NCCL multiplicity and repeat waits need pilot. FakeWork receives each underlying wait.",
+    "Wire comparison is over raw bytes; local strict comparison normalizes signed zero only on defined lanes. Timed path checks endpoint keys and live layout only.",
+    "Fixture covers a real autograd ring schedule and TE transport, not the fused CUDA attention kernels. Host time ranges / CPU mock do not establish GPU stream timing or concurrency."
+  ],
+  "not_run": {
+    "delayed_two_consumer_cuda": "one visible H800: $P -B $H/probe_context_copy.py; both ordered and missing-edge trials, untimed and timed",
+    "gpu_pilot_and_full": "lead only, separate pilot qualification and strict rank replays before formal run",
+    "budget_attribution_and_numerical_comparison": "outside assigned first half"
+  },
+  "context_sources": {
+    "gating": [
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2.json",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py"
+    ],
+    "reported": [
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/cmd.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/core020_capture.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/capture_target_native.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_operand_runtime.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_operands.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/run_target_overlap_operands.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_replay.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_reduction_capture.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_timing_cases.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_work_audit.py"
+    ]
+  },
+  "context_registration": {
+    "protocol": "p2p_causal_bf16_cp2",
+    "partial_local_send": {
+      "when": {
+        "pass": "backward",
+        "role": "dkv",
+        "round": 1
+      },
+      "source_group_index": 1,
+      "half_axis": {
+        "sbhd": 1,
+        "bshd": 2
+      },
+      "defined_half": 0
+    }
+  },
+  "corrections": {
+    "previous_evidence_sha256": "2758315392717e02811ca82dd0cf192229754bdb25b3d1ea3fabc71fcd878070",
+    "A": {
+      "status": "PASS",
+      "prior_refusals_retained": 27,
+      "total_refusals": 40,
+      "observed": "Qualified fixture sources mirrored under scratch: byte changes to harness and profiler admitted, immutable native manifest stayed equal, both drift buckets populated. Each of nine gated source files rejected by path. Changing the effective partial-send rule or released manifest fields refused."
+    },
+    "B": {
+      "status": "PASS",
+      "observed": "CPU order: producer waits for preload and registers source lifetime, copies, records completion; each of two waits preserves original wait result and orders current consumer. Destination mock has no record_stream. No CUDA execution."
+    },
+    "C": {
+      "status": "PASS",
+      "observed": {
+        "exchanges": 7680,
+        "fixture_payload_bytes": 64,
+        "clock": "perf_counter_ns",
+        "pre_execute_median_us": 62.454,
+        "post_execute_median_us": 28.187,
+        "exchange_minus_execute_median_us": 90.7905,
+        "in_clock_two_direct_wrappers_median_us": 0.76285546875,
+        "timed_block_reads": {
+          "irecv": 11520
+        }
+      },
+      "method": "All four fixture ranks, 10 measured steps after five warmups, 192 batched exchanges/rank-step. perf_counter_ns around outer batch entry/return less the nested execute interval. Pre includes the frame snapshot and full endpoint/layout checks, post includes range/copy/completion wrappers. Medians computed over individual pairs. Later Work.wait, step preload and CUDA driver/device execution are not measured.",
+      "inside_transport_clock": "The two nested component dispatches traverse the in_batch fast path of the extra interceptor. Estimated by alternating paired no-op dispatch with and without the real pass-through, 51 trials per rank, 256 pairs/trial. All CP arithmetic/layout checks and copy/event setup are outside the CMD transport interval. No host-device synchronization or device-to-host copy in the timed exchange path.",
+      "reference": "Native structural capture reports 150 us median host launch for a 2 MiB send plus a 2 MiB receive. No link completion time was measured; 2^21 bytes / 100 decimal GB/s = 20.97 us is an illustrative serialization time only."
+    }
+  }
+}

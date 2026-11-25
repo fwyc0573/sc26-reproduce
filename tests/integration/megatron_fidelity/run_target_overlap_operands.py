@@ -23,6 +23,8 @@ def capture_command(case, target, directory, *, exchanges=False):
         extra = ["--parallel-input-directory", str(Path(directory) / "parallel")]
         if case.deterministic_backward:
             extra.append("--deterministic-backward")
+    if case.pilot_steps is not None:
+        extra.extend(("--pilot-steps", str(case.pilot_steps)))
     argv = training_arguments(case, None)
     steps = int(argv[argv.index("--train-iters") + 1])
     observation = (["--warmup-steps", str(steps - 1), "--timing-mode", "on"] if exchanges else
@@ -42,7 +44,7 @@ def inspect_rank(case, directory, rank):
     timing.require(audit["execution_completed"] and audit["optimizer_norms_finite"]
         and audit["logical_rank"] == rank and audit["case"] == case.name
         and audit["overlap_grad_reduce"] is case.overlap_grad_reduce and audit["ddp_bucket_size"] == case.bucket_size
-        and len(audit["steps"]) == 15 and audit["parameter_shapes"] and audit["initial_rng_state"],
+        and len(audit["steps"]) == case.steps and audit["parameter_shapes"] and audit["initial_rng_state"],
         "Incomplete native overlap rank work: " + str(path))
     layout = audit.get("bucket_layout", [])
     if case.overlap_grad_reduce:
@@ -60,6 +62,9 @@ def inspect_rank(case, directory, rank):
     initial = Path(audit["initial_state"]["path"])
     timing.require(initial.stat().st_size == audit["initial_state"]["bytes"], "Incomplete native initialization")
     steps = []
+    if case.cp > 1:
+        from context_operands import check_step, protocol
+        cp = protocol(case)
     for ordinal, step in enumerate(audit["steps"]):
         timing.require([step[name] for name in ("forward_count", "backward_count", "finalization_count", "optimizer_count")]
             == [case.microbatches, case.microbatches, 1, 1]
@@ -92,7 +97,7 @@ def inspect_rank(case, directory, rank):
                 buckets.append(identity(metadata))
         timing.require(Counter(buckets) == expected_buckets
             and step.get("ddp_bucket_collectives", 0) == len(layout), "Missing, duplicate or changed native bucket reduction")
-        pipeline_count = 0
+        pipeline_count = pipeline_bytes = 0
         for microbatch, boundary in enumerate(step["pipeline"]):
             timing.require(boundary["microbatch"] == microbatch and boundary["output"] is not None,
                            "Incomplete native pipeline boundary")
@@ -100,8 +105,18 @@ def inspect_rank(case, directory, rank):
                 operand = directory / "samples/audit/pipeline" / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
                 timing.require(operand.is_file() == (boundary[field] is not None), "Missing native pipeline operand")
                 pipeline_count += int(operand.is_file())
+                if case.context_operands and operand.is_file():
+                    pipeline_bytes += operand.stat().st_size
         steps.append({"ordinal": ordinal, "reductions": len(reduction["records"]),
             "ddp_bucket_collectives": len(buckets), "pipeline_operands": pipeline_count})
+        if case.cp > 1:
+            writer = step['context_writer']
+            steps[-1].update(context_writer=writer, operand_file_bytes={
+                'cp': writer['bytes'], 'pipeline': pipeline_bytes,
+                'reduction': sum(record['bytes'] for record in reduction['records'])})
+            steps[-1]['context_sha256'] = check_step(cp, rank, ordinal, step.get('context_exchanges', []))
+            timing.require(isinstance(step.get('returned_loss'), dict) and bool(step['returned_loss']) ==
+                           (rank in case.stage_ranks(case.pp - 1)), f'CP rank {rank} step {ordinal} missing returned loss')
     return {"rank": rank, "report": str(path), "report_sha256": timing.sha256(path),
         "bucket_layout": layout, "initial_state": audit["initial_state"], "steps": steps}
 
@@ -114,7 +129,7 @@ def main():
     receipt = json.loads(Path(plan["receipt_path"]).read_text())
     timing.require(timing.sha256(options.plan) == receipt["matrix_sha256"], "Operand plan/receipt binding changed")
     timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native operand source changed")
-    case = get_case(plan["case"])
+    case = get_case(plan["case"]).operand_window(plan.get("pilot_steps"))
     cloud = Path(plan["cloud_directory"])
     cloud.relative_to(timing.CLOUD)
     import torch
@@ -133,6 +148,10 @@ def main():
         "deterministic_backward": case.deterministic_backward, "worker_node": node,
         "python": sys.version, "torch": torch.__version__, "worker_h800": devices,
         "commands": [dict(plan["commands"][0])], "scope": plan["scope"]}
+
+    if case.cp > 1 and not exchanges:
+        report.update(context_source_sha256=plan['context_source_sha256'], context_registration=plan['context_registration'],
+                      pilot_steps=case.pilot_steps)
 
     def save():
         for destination in (cloud / "business.json", Path(plan["local_report"])):

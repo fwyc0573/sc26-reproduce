@@ -142,11 +142,19 @@ def task_module_sources(entries):
     return found
 
 
+def require_context_evidence(case, files):
+    if case.context_operands:
+        from context_operands import need
+        for key in ('native_business', 'qualification', 'qualification_submission', 'readiness'):
+            need(files[key].is_file(), 'all', 'manifest binding', f'missing {files[key]}')
+
+
 def source_paths(case="dense", task=None):
     case = get_case(case)
     integration = Path(__file__).parent
     if case.configuration is not None:
         evidence = case.evidence(task or TASK)
+        require_context_evidence(case, evidence)
         paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"])
         paths.update(TARGET.rglob("*.py"))
         paths.update(integration / name for name in (
@@ -206,23 +214,23 @@ def verify_hashes(hashes):
     return verdict
 
 
-def target_source_drift(frozen, submitted=()):
+def target_source_drift(frozen, submitted=(), *, immutable=()):
     """Split a frozen set into the immutable target checkout and harness entries that moved.
 
     A released artifact stays valid only while the target source it observed is unchanged, so
-    those digests gate consumption. The harness files that produced it keep evolving, and the
-    artifact's own content checks establish that it still describes this case, so their movement
-    is reported to the consumer instead of blocking it. ``refrozen`` entries are recorded again
+    those digests and any explicit immutable inputs gate consumption. The harness files keep
+    evolving; the artifact's content checks establish that it still describes this case, so we
+    report their movement instead of blocking it. ``refrozen`` entries are recorded again
     by the submission being prepared; ``unobserved`` entries moved without any receipt noting it.
     """
     verdict = verify_hashes(frozen)
-    under_target = {path: passed for path, passed in verdict.items()
-                    if Path(path).is_relative_to(TARGET)}
+    gated = {path: passed for path, passed in verdict.items()
+             if Path(path).is_relative_to(TARGET) or path in immutable}
     submitted = {str(path) for path in submitted}
-    moved = [path for path, passed in verdict.items() if not passed and path not in under_target]
+    moved = [path for path, passed in verdict.items() if not passed and path not in gated]
     drift = {"refrozen": sorted(path for path in moved if path in submitted),
              "unobserved": sorted(path for path in moved if path not in submitted)}
-    return under_target, drift
+    return gated, drift
 
 
 def readiness_source_drift(receipt, submitted):
@@ -247,12 +255,20 @@ def prerequisites(paths, case="dense", task=None):
     case = get_case(case)
     if case.configuration is not None:
         files = case.evidence(task or TASK)
+        require_context_evidence(case, files)
         native_owner = json.loads(files["native_submission"].read_text())
         native = json.loads(files["native_business"].read_text())
         native_verified = json.loads(files["native_verified"].read_text())
         qualification_owner = json.loads(files["qualification_submission"].read_text())
         qualified = json.loads(files["qualification"].read_text())
         readiness = json.loads(files["readiness"].read_text())
+        if case.cp > 1:
+            from context_operands import admit, require_release
+            require(case.pilot_steps is None and readiness.get('pilot_steps') is None and
+                    readiness.get('context_operand_gates') == case.context_operands,
+                    'CP rank all exchange readiness: formal CPU gates required')
+            _, context_drift = admit(case, native, qualified, sha256(files['native_business']), 'all', paths)
+            require_release(case, qualification_owner, sha256(files['qualification']), 'all')
         for receipt in (native_owner, qualification_owner):
             require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
                     and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
@@ -304,6 +320,8 @@ def prerequisites(paths, case="dense", task=None):
             "native_business_sha256": sha256(files["native_business"]),
             "harness_source_drift": {"native_submission": native_drift,
                 "qualification": qualified_drift, "cpu_qualification": cpu_drift, "readiness": readiness_drift}}
+        if case.cp > 1:
+            evidence["harness_source_drift"]["context_native"] = context_drift
         if case.dense_te:
             require(native_owner["source_sha256"].get(str(files["readiness"])) == sha256(files["readiness"]),
                     "Native TE submission did not bind this readiness receipt")

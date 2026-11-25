@@ -21,6 +21,9 @@ RECIPE_RECEIPT = timing.ORIGINAL / "target_dense_operand_submission_1115fk.json"
 
 def validate_control_readiness(case, readiness, qualification_path):
     from probe_target_model_constructors import expected_control, te_stage_matches
+    if case.context_operands:
+        timing.require(readiness.get('context_operand_gates') == case.context_operands and
+                       readiness.get('pilot_steps') is None, 'CP rank all exchange readiness: formal CPU gates required')
     arguments = training_arguments(case, None)
     constructors = readiness["constructors"]
     stages = constructors["stages"]
@@ -73,9 +76,11 @@ def validate_cpu_manifest(case, qualified, pinned):
                        f'CPU rank {rank} source manifest disagrees with aggregate')
 
 
-def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
+def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_steps=None):
     case = get_case(case)
     timing.require(case.configuration is not None, "Native operands require a frozen configuration")
+    if pilot_steps is not None and exchanges:
+        raise ValueError("A structural trace cannot record pilot operands")
     if exchanges:
         timing.require(case.dense_te and case.cp > 1 and case.world == case.cp * case.pp
             and case.tp == case.ep == 1 and not case.overlap_grad_reduce,
@@ -83,6 +88,8 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
     task = Path(task or timing.TASK).resolve()
     qualification_path = Path(qualification_path).resolve()
     qualified = json.loads(qualification_path.read_text())
+    if case.context_operands:
+        timing.require(qualified.get('pilot_steps') is None, 'CP rank all exchange readiness: pilot input is not formal evidence')
     arguments = training_arguments(case, None)
     timing.require(qualified["passed"] and qualified["execution_completed"]
         and qualified["case"] == case.name and qualified["target_commit"] == TARGET_COMMIT
@@ -133,12 +140,22 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
         readiness = json.loads(readiness_path.read_text())
         validate_control_readiness(case, readiness, qualification_path)
         paths.update([readiness_path, *(Path(name) for name in readiness["source_sha256"])])
+    cp_sources = None
+    if case.cp > 1 and not exchanges:
+        from context_operands import protocol, source_paths
+        cp_paths = source_paths(case, timing.TARGET, Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages')
+        cp_sources = {str(p): timing.sha256(p) for p in cp_paths}
+        timing.require(all(readiness['source_sha256'].get(p) == d for p, d in cp_sources.items()),
+                       'CP operand CPU gates exercised different sources')
+        paths.update(cp_paths)
+    case = case.operand_window(pilot_steps)
+    arguments = training_arguments(case, None)
     timing.verify_readable(paths)
     native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem
     stem = f"{native_stem}_{case.native_marker}"
     cloud = timing.CLOUD / stem
     recipe = worker_recipe(prior, f"/tmp/b3-{case.world}", cloud, 8)
-    if exchanges:
+    if exchanges or case.cp > 1:
         timing.require("export CUDA_DEVICE_MAX_CONNECTIONS=1" in recipe.splitlines(),
                        "Native H800 CP recipe requires CUDA_DEVICE_MAX_CONNECTIONS=1")
     if case.deterministic_backward:
@@ -165,6 +182,11 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
     elif case.dense_te:
         plan.update(readiness=str(readiness_path), readiness_sha256=timing.sha256(readiness_path),
                     scope="Diagnostic native Dense TE initialization, work/state, PP and reduction operands; no timing.")
+    if cp_sources is not None:
+        plan.update(pilot_steps=case.pilot_steps, context_registration=protocol(case).registration,
+                    context_source_sha256=cp_sources,
+                    scope='Native CP operand pilot; strict replay only.' if case.pilot_steps else
+                          'Formal native CP operand recording; CPU wire qualification required before replay.')
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
         timing.require(not Path(plan[key]).exists(), "Native operand marker already exists: " + plan[key])
     return plan
@@ -181,7 +203,7 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
     timing.require("/mnt/codesign-exp" in json.dumps(job["spec"]), "Native operand cloud mount absent")
     if owner_exit_code == 0:
         business = json.loads(Path(receipt["local_report"]).read_text())
-        case = get_case(receipt["case"])
+        case = get_case(receipt["case"]).operand_window(receipt.get("pilot_steps"))
         if receipt.get("capture_exchanges"):
             timing.require(not business["qualified_native_operands"] and business["exchanges"]["matched_transfers"] > 0,
                            "Native CP trace lacks matched transfers")
@@ -196,6 +218,12 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
             case.bucket_layout(rank, business)
         verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
             "release_evidence": evidence}
+        if case.context_operands and not receipt.get('capture_exchanges'):
+            from context_operands import binding, need
+            binding(case, business, verified['business_sha256'], 'all')
+            need(business['context_source_sha256'] == receipt.get('context_source_sha256'), 'all',
+                 'manifest binding', 'native sources differ from plan')
+            verified['pilot_steps'] = case.pilot_steps
         if case.overlap_grad_reduce:
             verified["bucket_layout_source"] = "native_grad_data_tensor_identity"
         destination = Path(receipt["verified_path"])
@@ -213,12 +241,13 @@ def main():
     parser.add_argument("--case", choices=[name for name, case in CASES.items() if case.configuration is not None], required=True)
     parser.add_argument("--cpu-qualification", type=Path, required=True)
     parser.add_argument("--capture-exchanges", action="store_true")
+    parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--plan-only", action="store_true", help="Build the source-bound plan without a platform client")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--release-owner-exit-code", type=int)
     options = parser.parse_args()
     if options.plan_only:
-        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges)
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps)
         print(json.dumps(plan, indent=2))
         return 0
     from brainpp.rjob.struct import Task
@@ -227,14 +256,14 @@ def main():
     from steptron.utils.stepmind_control import RJobWorkers
 
     if options.release_owner_exit_code is not None:
-        case = get_case(options.case)
+        case = get_case(options.case).operand_window(options.pilot_steps)
         path = (timing.TASK / f"{case.prefix}_exchanges_submission_{case.native_marker}.json"
                 if options.capture_exchanges else case.evidence()["native_submission"])
         receipt = json.loads(path.read_text())
         result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
         timing.write_json(path, receipt)
     else:
-        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges)
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps)
         result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks,
             get_rjob_client(), worker_entry="run_target_overlap_operands.py", release=release_operands)
     print(json.dumps(result, indent=2))

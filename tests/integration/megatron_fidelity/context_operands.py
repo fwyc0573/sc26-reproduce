@@ -1,0 +1,251 @@
+"""Registered CP operand inventory, native wire qualification and replay admission (CPU)."""
+
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from target_timing_cases import training_arguments
+
+
+def seal(value):
+    return sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def need(ok, rank, exchange, message):
+    if not ok:
+        raise ValueError(f'CP rank {rank} exchange {exchange}: {message}')
+
+
+def source_paths(case, target, packages):
+    """Paths frozen together at recording; only arithmetic and wire sources gate later use."""
+    h = Path(__file__).resolve().parent
+    reported = [h / name for name in ('context_operands.py', 'context_operand_runtime.py', 'target_timing_cases.py',
+            'capture_target_native.py', 'target_work_audit.py', 'run_target_overlap_operands.py',
+            'qualify_target_dense_operands.py', 'target_dense_fake_work.py', 'target_dense_replay.py',
+            'target_reduction_capture.py', 'dense_reduction_replay.py', 'audit_old_dense_work.py',
+            'compare_dense_work_audits.py')] + [
+        h.parents[2] / 'megatron/profiler/core020_capture.py', h.parents[2] / 'megatron/profiler/cmd.py']
+    gating = [case.configuration.resolve(), target / 'pretrain_gpt.py', target / 'megatron/training/training.py',
+        target / 'megatron/core/extensions/transformer_engine.py', target / 'megatron/core/pipeline_parallel/schedules.py',
+        packages / 'transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py',
+        packages / 'transformer_engine/pytorch/attention/dot_product_attention/backends.py',
+        packages / 'transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py',
+        packages / 'torch/distributed/distributed_c10d.py']
+    return dict.fromkeys(reported, 'reported') | dict.fromkeys(gating, 'gating')
+
+
+class CausalPair:
+    """Transport and defined lanes of TE's non-FP8 two-rank causal P2P path."""
+
+    rounds = {'forward': ('kv',), 'backward': ('kv', 'dkv')}
+
+    dtype = 'bfloat16'
+    # All other sends compare every lane. Axes index the [K/V, *resolved K shape] view.
+    partial_send = {'when': {'pass': 'backward', 'role': 'dkv', 'round': 1}, 'source_group_index': 1,
+                    'half_axis': {'sbhd': 1, 'bshd': 2}, 'defined_half': 0}
+
+    @property
+    def registration(self):
+        return {'protocol': self.case.context_operands, 'partial_local_send': self.partial_send}
+
+    @staticmethod
+    def parent(capture, phase, rank, members):
+        return capture.ExchangeParent(phase, rank, members)
+
+    @staticmethod
+    def intercept(capture, group, exchange):
+        return capture.intercept_cp(group, lambda candidate: candidate is group, exchange)
+
+    @staticmethod
+    def check_post(rank, where, primitive, endpoints):
+        need(primitive == 'batch_isend_irecv' and len(endpoints) == 2, rank, where,
+             'registered batched pair required before post')
+
+    @staticmethod
+    def layout_and_round(phase, frame):
+        # Use the installed invocation's post-reshape dimensions, not the Megatron interface default.
+        ctx = frame['ctx']
+        def get(name):
+            return frame[name] if phase == 'forward' else getattr(ctx, name)
+        return {'format': get('qkv_format'), 'k': list(get('k_shape')), 'v': list(get('v_shape')),
+                'mask': get('attn_mask_type'), 'a2a_size': get('cp_size_a2a'), 'fp8': get('fp8'),
+                'dropout': get('dropout_p'), 'deterministic': get('deterministic'),
+                'backend': (str(frame['fused_attn_backend']) if get('use_fused_attention') else
+                            'flash4' if get('use_flash_attn_4') else 'flash3' if get('use_flash_attn_3') else 'flash2')}, frame['i']
+
+    def __init__(self, case):
+        self.case = case
+        argv = training_arguments(case, None)
+        number = lambda key: int(argv[argv.index(key) + 1])
+        self.invocations = number('--num-layers') // case.pp
+        self.batch = number('--micro-batch-size')
+        self.sequence = number('--seq-length') // case.cp
+        self.heads = number('--num-attention-heads')
+        self.channels = number('--hidden-size') // self.heads
+        self.elements = 2 * self.batch * self.sequence * self.heads * self.channels
+        if not (case.dense_te and case.cp == 2 and case.world == case.cp * case.pp and case.tp == case.ep == 1
+                and not case.overlap_grad_reduce and '--bf16' in argv and number('--seq-length') % 4 == 0):
+            raise ValueError('Unsupported configuration for the causal BF16 pair')
+
+    def members(self, rank):
+        return list(self.case.stage_ranks(rank // self.case.cp))
+
+    def expected(self, rank, step, phase, mb):
+        members = self.members(rank)
+        local = members.index(rank)
+        peer = members[1 - local]
+        directions = ('isend', 'irecv') if local == 0 else ('irecv', 'isend')
+        for inv in range(self.invocations):
+            for turn, role in enumerate(self.rounds[phase]):
+                for direction in directions:
+                    src, dst = (rank, peer) if direction == 'isend' else (peer, rank)
+                    yield {'step': step, 'microbatch': mb, 'group': 'cp', 'comm_func': direction,
+                           'primitive': 'batch_isend_irecv', 'pass': phase, 'invocation': inv, 'round': turn,
+                           'role': role, 'group_ranks': members, 'source_rank': src, 'destination_rank': dst,
+                           'input__shape': [self.elements], 'input__dtype': 'torch.' + self.dtype,
+                           'payload_bytes': self.elements * 2}
+
+    def check_layout(self, rank, endpoint, layout):
+        fmt = layout.get('format')
+        shapes = {'bshd': [self.batch, 2, self.sequence // 2, self.heads, self.channels],
+                  'sbhd': [2, self.sequence // 2, self.batch, self.heads, self.channels]}
+        need(fmt in shapes and layout.get('k') == layout.get('v') == shapes[fmt]
+             and layout.get('mask') == 'causal' and layout.get('fp8') is False
+             and layout.get('a2a_size') == 1 and isinstance(layout.get('backend'), str)
+             and type(layout.get('deterministic')) is bool and isinstance(layout.get('dropout'), (float, int)),
+             rank, endpoint, f'unsupported resolved layout {layout}')
+
+    def defined(self, tensor, endpoint, layout):
+        rule = self.partial_send
+        if (any(endpoint[key] != value for key, value in rule['when'].items()) or
+                endpoint['source_rank'] != endpoint['group_ranks'][rule['source_group_index']]):
+            return tensor
+        # TE context_parallel.py:2962-2967,2993-3021: select the written half of each gradient.
+        halves = tensor.view(2, *layout['k'])
+        return halves.select(rule['half_axis'][layout['format']], rule['defined_half'])
+
+
+STRATEGIES = {'p2p_causal_bf16_cp2': CausalPair}
+
+
+def protocol(case):
+    if case.context_operands not in STRATEGIES:
+        raise ValueError(f'No context operand registration for {case.name}')
+    return STRATEGIES[case.context_operands](case)
+
+
+def wire_key(ep):
+    return tuple(ep[k] for k in ('step', 'pass', 'microbatch', 'invocation', 'round', 'role',
+                                 'source_rank', 'destination_rank'))
+
+
+def block_name(ep):
+    return ('rank{source_rank}/step{step}/{pass}_mb{microbatch}_i{invocation}_r{round}_'
+            '{role}_to{destination_rank}.bin').format_map(ep)
+
+
+def check_step(spec, rank, step, records):
+    """Check order within each independently scheduled parent, including endpoint parity."""
+    parents = {(phase, mb): iter(spec.expected(rank, step, phase, mb)) for phase in spec.rounds
+               for mb in range(spec.case.microbatches)}
+    for row in records:
+        ep = row['endpoint']
+        key = ep.get('pass'), ep.get('microbatch')
+        expected = next(parents.get(key, iter(())), None)
+        need(ep == expected, rank, ep, f'unexpected endpoint; expected {expected}')
+        spec.check_layout(rank, ep, row['layout'])
+        digest = row.get('raw_sha256')
+        need(isinstance(digest, str) and len(digest) == 64, rank, ep, 'missing wire digest')
+    for entries in parents.values():
+        unused = next(entries, None)
+        need(unused is None, rank, unused, 'missing endpoint')
+    return seal(records)
+
+
+def read_block(directory, row, rank):
+    ep = row['endpoint']
+    path = directory / block_name(ep)
+    need(path.is_file() and path.resolve().is_relative_to(directory.resolve()), rank, ep, f'missing block {path}')
+    with path.open('rb') as stream:
+        data = bytearray(ep['payload_bytes'])
+        need(stream.readinto(data) == len(data) and not stream.read(1), rank, ep, f'wrong file extent: {path}')
+    need(sha256(data).hexdigest() == row['raw_sha256'], rank, ep, f'changed wire bytes: {path}')
+    return data
+
+
+def binding(case, business, business_sha, rank, submitted=()):
+    """Reconstruct the expected certificate from the published native inventory."""
+    import target_dense_timing_matrix as timing
+    where = 'manifest binding'
+    sources = business.get('context_source_sha256', {})
+    paths = source_paths(case, timing.TARGET, Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages')
+    need(business.get('case') == case.name and business.get('pilot_steps') == case.pilot_steps
+         and business.get('execution_completed') and business.get('source_hashes_unchanged')
+         and business.get('qualified_native_operands') and business.get('total_rank_steps') == case.steps * case.world
+         and len(business.get('ranks', [])) == case.world, rank, where,
+         'absent, stale, structural-only, wrong case or pilot native receipt')
+    gated = {str(p) for p, policy in paths.items() if policy == 'gating'}
+    verdict, drift = timing.target_source_drift(sources, submitted, immutable=gated)
+    for path in sorted(gated | verdict.keys()):
+        need(verdict.get(path), rank, where, f'missing or changed recorded source: {path}')
+    spec = protocol(case)  # Validate the config digest before interpreting its bytes.
+    need(business.get('context_registration') == spec.registration, rank, where, 'native protocol or lane rule changed')
+    groups = []
+    for owner, row in enumerate(business['ranks']):
+        steps = row.get('steps', [])
+        need(row['rank'] == owner and len(steps) == case.steps, owner, where, 'rank/window mismatch')
+        hashes = []
+        for i, item in enumerate(steps):
+            digest = item.get('context_sha256')
+            need(item.get('ordinal') == i and isinstance(digest, str) and len(digest) == 64,
+                 owner, f'step {i} binding', 'missing native inventory')
+            hashes.append(digest)
+        groups.append({'rank': owner, 'group': spec.members(owner), 'steps': hashes, 'audit_sha256': row['report_sha256']})
+    return {**spec.registration, 'case': case.name, 'pilot_steps': case.pilot_steps,
+            'sources': sources, 'native_business_sha256': business_sha, 'ranks': groups}, drift
+
+
+def admit(case, business, qualified, business_sha, rank, submitted=()):
+    expected, drift = binding(case, business, business_sha, rank, submitted)
+    need(qualified.get('passed') and qualified.get('execution_completed') and qualified.get('case') == case.name
+         and qualified.get('pilot_steps') == case.pilot_steps and qualified.get('native_business_sha256') == business_sha
+         and qualified.get('context_manifest') == expected, rank, 'manifest binding', 'missing or stale wire qualification')
+    return expected, drift
+
+
+def qualify(case, business, audits, directory, business_sha, submitted=()):
+    cert, drift = binding(case, business, business_sha, 'all', submitted)
+    spec = protocol(case)
+    for rank in range(case.world):
+        audit = audits.get(rank, {})
+        need(audit.get('case') == case.name and audit.get('logical_rank') == rank
+             and len(audit.get('steps', ())) == case.steps, rank, 'manifest binding', 'wrong native rank audit/window')
+    files = set()
+    for step in range(case.steps):
+        wires = defaultdict(dict)
+        for rank in range(case.world):
+            records = audits[rank]['steps'][step].get('context_exchanges', [])
+            digest = check_step(spec, rank, step, records)
+            need(digest == cert['ranks'][rank]['steps'][step], rank, f'step {step} binding', 'changed native inventory')
+            for row in records:
+                ep = row['endpoint']
+                if ep['comm_func'] == 'isend':
+                    read_block(directory, row, rank)
+                    files.add(block_name(ep))
+                wires[wire_key(ep)][ep['comm_func']] = (row['raw_sha256'], row['layout'])
+        for key, sides in wires.items():
+            need('isend' in sides and sides.get('irecv') == sides['isend'], key[-1], key, 'peer wire mismatch')
+    for path in directory.rglob('*'):
+        if not path.is_dir():
+            name = str(path.relative_to(directory))
+            need(name in files, name.split('/')[0].removeprefix('rank'), name, 'unreferenced stored block')
+    return cert, drift
+
+
+def require_release(case, owner, qualification_sha, rank):
+    need(owner.get('case') == case.name and owner.get('pilot_steps') == case.pilot_steps
+         and owner.get('freeze_released') and owner.get('owner_exit_code') == 0
+         and owner.get('terminal', {}).get('phase') == 'Succeeded'
+         and owner.get('qualification_sha256') == qualification_sha, rank, 'manifest binding',
+         'qualification is not the released CPU wire report')
