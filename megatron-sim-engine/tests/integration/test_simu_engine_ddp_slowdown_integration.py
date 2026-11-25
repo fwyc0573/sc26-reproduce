@@ -54,8 +54,7 @@ def _build_manager() -> TimelinesManager:
     manager.global_waiting_pool = {}
     manager.global_finished_operations = {}
     manager.completed_cmd_operations_by_uid = {}
-    manager.pending_ddp_wait_finish_times_by_uid = {}
-    manager.pending_ddp_unassigned_finish_times_by_rank = {}
+    manager.pending_ddp_buckets_by_wait = {}
     manager.async_ddp_comm_available_by_rank = {}
     manager.slowdown_enabled = True
     manager.slowdown_assets = SimpleNamespace(
@@ -766,7 +765,6 @@ def _build_shared_uid_manager() -> TimelinesManager:
     manager.slowdown_runtime_comm_schedules_by_uid = {}
     manager.slowdown_processed_backward_cmd_uids = set()
     manager.completed_cmd_operations_by_uid = {}
-    manager.pending_ddp_wait_finish_times_by_uid = {}
     return manager
 
 
@@ -790,10 +788,9 @@ def test_cross_rank_reused_uid_has_rank_local_slowdown_state() -> None:
         (1, "cmd-shared"),
     }
     assert manager.slowdown_runtime_comm_schedules_by_uid == {}
-    assert set(manager.pending_ddp_wait_finish_times_by_uid) == {
-        (0, "wait-shared"),
-        (1, "wait-shared"),
-    }
+    for rank, timeline in timelines.items():
+        assert manager._consume_pending_ddp_overlap_finish_times(timeline, 'wait-shared') == [
+            op.finish_time for op in timeline.comm_timeline]
     assert [operation.duration for operation in timelines[0].comm_timeline] == [3.0, 3.0]
     assert [operation.duration for operation in timelines[1].comm_timeline] == [4.0, 4.0]
 

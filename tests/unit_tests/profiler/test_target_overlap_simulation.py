@@ -1,12 +1,14 @@
 """CPU overlap admission and per-rank native/simulated structural comparisons."""
 
 from copy import deepcopy
+from dataclasses import replace
 import importlib
 import json
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -151,6 +153,151 @@ def test_unlabelled_reduction_leaves_its_own_bucket_records_unconsumed(modules, 
     with pytest.raises(ValueError, match="Unconsumed DDP overlap trace overlay remains for rank 2"):
         simulator.simulate(traces, schedule, world_size=4, local_size=4, pp_size=2,
             tp_size=1, exp_size=1, microbatches=4, case="dense_overlap")
+
+
+def replay_overlap(modules, tmp_path, lines):
+    analysis, _, simulator = modules
+    trace, schedule = analysis.prepare_sample(lines, tmp_path, "dense_overlap")
+    return simulator.simulate(trace, schedule, world_size=4, local_size=4, pp_size=2,
+        tp_size=1, exp_size=1, microbatches=4, case="dense_overlap")
+
+
+@pytest.mark.parametrize("native", [False, True])
+def test_unresolved_bucket_wait_cannot_hide_behind_paired_sibling(modules, tmp_path, native):
+    lines = synthetic_traces(bubble=True, native=native)
+    for rank in (2, 3):
+        index = next(i for i, line in enumerate(lines[rank]) if ":ddp_grad_comm(" in line)
+        sibling = (lines[rank][index].replace(f"fake-r{rank}-b0", f"fake-r{rank}-b1")
+                   .replace("bucket_id=0", "bucket_id=1").replace("bucket_offset=0", "bucket_offset=10000000")
+                   .replace(f"wait_cmd_uid=wait-r{rank}", "wait_cmd_uid=absent"))
+        lines[rank].insert(index + 1, sibling)
+    with pytest.raises(ValueError, match=r"rank 2:.*fake-r2-b1.*wait_cmd_uid=absent"):
+        replay_overlap(modules, tmp_path, lines)
+
+
+@pytest.mark.parametrize("wait_uid", ["wait-r0", None])
+def test_hook_bucket_requires_a_labelled_wait(modules, tmp_path, wait_uid):
+    lines = synthetic_traces()
+    lines[0] = [line.replace(",op_semantics=metadata_placeholder", "")
+                .replace("wait_cmd_uid=wait-r0", f"wait_cmd_uid={wait_uid}") for line in lines[0]]
+    # A launch-only legacy record can lack a wait UID. Leave it unassigned at collection too.
+    if wait_uid is None:
+        lines[0] = sorted(lines[0], key=lambda line: ":ddp_grad_comm(" in line)
+    with pytest.raises(ValueError, match=rf"rank 0:.*fake-r0-b0.*wait_cmd_uid={wait_uid}"):
+        replay_overlap(modules, tmp_path, lines)
+
+
+def test_duplicate_input_bucket_uid_is_not_two_emissions(modules, tmp_path):
+    lines = synthetic_traces()
+    lines[0] = [line.replace("comm_uid=fake-r0-b1", "comm_uid=fake-r0-b0") for line in lines[0]]
+    with pytest.raises(ValueError, match=r"rank 0:.*duplicate.*fake-r0-b0"):
+        replay_overlap(modules, tmp_path, lines)
+
+
+@pytest.mark.parametrize("domain,flag,status,valid", [
+    ("actual", False, "completed", True), ("metadata_only", True, "completed", True),
+    ("metadata_only", True, "launch_only", True), (None, True, None, True),
+    ("actual", False, "failed", False), ("metadata_only", True, "failed", False),
+    ("unknown", False, "completed", False), ("actual", True, "completed", False),
+    ("metadata_only", False, "completed", False), ("actual", False, None, False),
+])
+def test_bucket_observation_admission(modules, tmp_path, domain, flag, status, valid):
+    from src.core.simu_engine import MODE_SIMULATE, process_mg_files
+
+    line = bucket_line(0, 0, 5, 100., trigger="bwd", trigger_op="backward_step", trigger_batch_id=3, native=True)
+    line = line.replace(",timing_domain=actual", "" if domain is None else f",timing_domain={domain}")
+    line = line.replace("metadata_only=False", f"metadata_only={flag}")
+    line = line.replace(",status=completed", "" if status is None else f",status={status}")
+    (tmp_path / "rank0.txt").write_text(line + "\n")
+    args = (tmp_path, {0: SimpleNamespace(_get_pp_local_rank=lambda: 0)}, MODE_SIMULATE, {}, True,
+            SimpleNamespace(world_size=2, pp_size=1, tp_size=1, dp_size=2), 1)
+    if valid:
+        assert process_mg_files(*args)[0].operations_list[0].cmd_uid == "fake-r0-b0"
+    else:
+        with pytest.raises(ValueError, match=r"fake-r0-b0.*timing_domain=.*metadata_only=.*status="):
+            process_mg_files(*args)
+
+
+@pytest.mark.parametrize("explicit_base", [False, True])
+def test_expanded_finalize_orders_embedding_after_interior_bucket_launch(modules, tmp_path, explicit_base):
+    analysis, _, _ = modules
+    lines = synthetic_traces(bubble=True, native=not explicit_base)
+    observed = 0. if explicit_base else .01
+    for rank, rank_lines in lines.items():
+        i = next(i for i, line in enumerate(rank_lines) if ":dp_allreduce(" in line)
+        _, _, fields = analysis.trace_utils.parse_trace_line(rank_lines[i])
+        # The capture timestamps the call at entry; it ends .02 ms before the parent.
+        child = (f"trace_src_func=all_reduce,duration={observed},timestamp={float(fields['timestamp']) - .02 - observed},"
+                 f"input__shape=[10000000],input__dtype=torch.float32,group=ep,comm_func=allreduce,"
+                 f"group_ranks={[rank % 2, rank % 2 + 2]}")
+        base = ",finalize_base_duration_ms=0.2" if explicit_base else ""
+        rank_lines[i] = rank_lines[i].replace("sub_operations=[]", f"sub_operations={[child]!r}{base}")
+    result = replay_overlap(modules, tmp_path, lines)
+    for rank in result["ranks"]:
+        wait, = [op for op in rank["compute"] if op["name"] == "dp_allreduce"]
+        embedding, = [op for op in rank["communication"] if op["name"] == "ep_allreduce"]
+        buckets = [op for op in rank["communication"] if "trace_metadata" in op]
+        if rank["rank"] >= 2:
+            assert buckets[0]["join_time"] == pytest.approx(wait["join_time"] + .10)
+        prefix = .2 - .02 - observed
+        assert embedding["join_time"] == pytest.approx(max(wait["join_time"] + prefix, buckets[-1]["finish_time"]))
+        assert embedding["duration"] > observed
+        optimizer, = [op for op in rank["compute"] if op["name"] == "optimizer_step"]
+        assert optimizer["join_time"] == pytest.approx(embedding["finish_time"] + .02)
+
+
+def pp1_engine(modules, tmp_path, lines, *, profile=False):
+    from src.core.simu_engine import MODE_PROFILE
+
+    analysis, _, simulator = modules
+    case = replace(analysis.get_case("dense_overlap"), world=2, pp=1)
+    trace, schedule = analysis.prepare_sample(lines, tmp_path, case)
+    groups = simulator.ParallelGroupManager(local_size=2, world_size=2, pp_size=1, tp_size=1, exp_size=1)
+    mpu = groups.get_mpu_info()
+    ranks = simulator.RankManager(mpu, 2, groups.get_all_groups()).get_rank_zoos()
+    engine = simulator.SimulatorEngine(trace_filepath=str(trace), torchgraph_filepath=str(trace),
+        stages_scheduling_filepath=str(schedule), strategy="no-pipelining", framwork="megatron-lm",
+        running_mode=MODE_PROFILE if profile else simulator.MODE_SIMULATE, cc_backend_name="analytical")
+    engine.optimization_enabled = False
+    engine._set_mpu_info_and_init_key_relationship(mpu)
+    engine._init_tmp_stages_dataset_and_timeline_manager(ranks, mpu)
+    return engine
+
+
+def pp1_hooks():
+    return {rank: [line for line in lines if ":send_" not in line and ":recv_" not in line]
+            for rank, lines in synthetic_traces().items() if rank < 2}
+
+
+@pytest.mark.parametrize("keep_hooks", [False, True])
+def test_no_pipelining_refuses_self_launch_before_dispatch(modules, tmp_path, keep_hooks):
+    lines = pp1_hooks()
+    for rank, rank_lines in lines.items():
+        if not keep_hooks:
+            rank_lines[:] = [line for line in rank_lines if ":ddp_grad_comm(" not in line]
+        wait = next(i for i, line in enumerate(rank_lines) if ":dp_allreduce(" in line)
+        _, _, fields = modules[0].trace_utils.parse_trace_line(rank_lines[wait])
+        rank_lines.insert(wait, bucket_line(rank, 3, 5, float(fields['timestamp']) - .1, trigger=f"wait-r{rank}",
+            trigger_op="dp_allreduce", trigger_batch_id=5, native=False))
+    with pytest.raises(ValueError, match=r"no-pipelining.*does not support self-launched.*overlay"):
+        pp1_engine(modules, tmp_path, lines)  # Construction, before the strategy can dispatch.
+
+
+@pytest.mark.parametrize("profile,field,value,error", [
+    (False, "wait_cmd_uid=wait-r0", "wait_cmd_uid=absent", "wait_cmd_uid=absent"),
+    (True, "wait_cmd_uid=wait-r0", "wait_cmd_uid=absent", "wait_cmd_uid=absent"),
+    (True, "trigger_cmd_uid=backward_step-r0-3", "trigger_cmd_uid=absent", "trigger_cmd_uid=absent"),
+    (True, "group_ranks=[0, 1]", "group_ranks=[0]", "no emitted operation"),
+])
+def test_no_pipelining_hook_consumption(modules, tmp_path, profile, field, value, error):
+    lines = pp1_hooks()
+    engine = pp1_engine(modules, tmp_path / "valid", lines, profile=profile)
+    engine.start_running()
+    for rank, timeline in engine.timeline_manager.stages_timeline_process_dict.items():
+        assert [op.cmd_uid for op in timeline.comm_timeline] == [f"fake-r{rank}-b{i}" for i in range(3)]
+    lines[0] = [line.replace(field, value) if "fake-r0-b2" in line else line for line in lines[0]]
+    with pytest.raises(ValueError, match=rf"rank 0:.*fake-r0-b2.*{error}"):
+        pp1_engine(modules, tmp_path / "stale", lines, profile=profile).start_running()
 
 
 @pytest.mark.parametrize("overlap,case,message", [

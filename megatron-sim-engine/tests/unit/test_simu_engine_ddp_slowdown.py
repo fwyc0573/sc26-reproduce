@@ -612,8 +612,7 @@ def test_ddp_overlap_comm_replay_remains_offset_based_when_slowdown_disabled() -
     manager = TimelinesManager.__new__(TimelinesManager)
     manager.slowdown_enabled = False
     manager.completed_cmd_operations_by_uid = {}
-    manager.pending_ddp_wait_finish_times_by_uid = {}
-    manager.pending_ddp_unassigned_finish_times_by_rank = {}
+    manager.pending_ddp_buckets_by_wait = {}
     manager.async_ddp_comm_available_by_rank = {}
     manager._predict_profile_overlap_comm_duration = lambda _op: 3.0
 
@@ -652,7 +651,7 @@ def test_ddp_overlap_comm_replay_remains_offset_based_when_slowdown_disabled() -
 
     assert operation.join_time == pytest.approx(203.0)
     assert operation.finish_time == pytest.approx(206.0)
-    assert manager.pending_ddp_wait_finish_times_by_uid[(0, "wait-1")] == [pytest.approx(206.0)]
+    assert manager._consume_pending_ddp_overlap_finish_times(timeline, "wait-1") == [pytest.approx(206.0)]
 
 
 def test_simulate_backward_slowdown_schedule_preserves_residual_duration() -> None:
