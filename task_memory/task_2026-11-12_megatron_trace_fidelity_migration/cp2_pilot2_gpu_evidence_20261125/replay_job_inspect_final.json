@@ -1,0 +1,61 @@
+{
+ "name": "exp-1125-235613-933044",
+ "creator": "i-fengyicheng",
+ "preemptible": "no",
+ "created": "2026-11-25T15:56:14Z",
+ "phase": "Succeeded",
+ "startTime": null,
+ "finishTime": "2026-11-25T16:47:37Z",
+ "queue_reason": null,
+ "stop_annotations": {},
+ "task_annotations": {
+  "kubebrain.brainpp.cn/auto-port-num": "2",
+  "kubebrain.brainpp.cn/filestore-volume": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant",
+  "stepboard.stepfun.com/enabled": "false",
+  "stepboard.stepfun.com/exp": "stepmind",
+  "stepboard.stepfun.com/project": "default_project",
+  "stepboard.stepfun.com/steptron_commit": "UNKNOWN_COMMIT_ID"
+ },
+ "job_annotation_keys": [
+  "kubebrain.brainpp.cn/filestore-volume",
+  "kubebrain.brainpp.cn/gang-start",
+  "kubebrain.brainpp.cn/pod-group-enabled",
+  "kubebrain.brainpp.cn/showname",
+  "rjob.brainpp.cn/configmap-ready-default",
+  "rjob.brainpp.cn/enable-jobutil-config",
+  "rjob.brainpp.cn/labels",
+  "rjob.brainpp.cn/rjob-pod-created",
+  "rjob.brainpp.cn/rjob-queue-approved",
+  "rjob.brainpp.cn/rjob-running",
+  "rjob.brainpp.cn/rjob-scheduled",
+  "rjob.brainpp.cn/worker-regulate-name",
+  "stepboard.stepfun.com/enabled",
+  "stepboard.stepfun.com/exp",
+  "stepboard.stepfun.com/project",
+  "stepboard.stepfun.com/steptron_commit",
+  "stepfun.com/critical-problem",
+  "stepmind.com/estimated-resource",
+  "stepmind.com/final-resource",
+  "stepmind.com/queue-approved-stage",
+  "stepmind.com/queue-name"
+ ],
+ "replicas_requested": 1,
+ "positiveTags": [
+  "H800"
+ ],
+ "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+ "resources": {
+  "limits": {
+   "cpu": "8",
+   "memory": "125Gi",
+   "nvidia.com/gpu": "1"
+  },
+  "requests": {
+   "cpu": "8",
+   "memory": "125Gi",
+   "nvidia.com/gpu": "1"
+  }
+ },
+ "replica_state": []
+}

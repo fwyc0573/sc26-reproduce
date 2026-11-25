@@ -1,0 +1,1845 @@
+{
+  "scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
+  "execution_completed": true,
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "chunk_elements": 4194304,
+  "native_business_sha256": "bb3336be2c0b515204356f1163bcb3cc8855ad994aa3b22fde3c3bd689aa0df7",
+  "initial_states": [
+    {
+      "rank": 0,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/initial/rank0.pt",
+      "bytes": 20641281221,
+      "mtime_ns": 1795618560984341380,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 1,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/initial/rank1.pt",
+      "bytes": 20641281221,
+      "mtime_ns": 1795618561497693179,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 2,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/initial/rank2.pt",
+      "bytes": 20590999407,
+      "mtime_ns": 1795618541663365612,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 3,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/initial/rank3.pt",
+      "bytes": 20590999407,
+      "mtime_ns": 1795618541275086793,
+      "model_optimizer_rng_scheduler_exact": true
+    }
+  ],
+  "reductions": [
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        3440181248
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        4,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        5,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6,
+        18
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        3440181248
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        0,
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        4,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        0,
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        5,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        4,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        5,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6,
+        18
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        1,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        4,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        1,
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        5,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 7,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 8,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 9,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 10,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 11,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 12,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        12,
+        12
+      ],
+      "shape": [
+        3431800832
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 19,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        19,
+        19
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 6,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 7,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 8,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 9,
+      "members": [
+        2
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 10,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 11,
+      "members": [
+        2
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 12,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        12,
+        12
+      ],
+      "shape": [
+        3431800832
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 18,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        18,
+        18
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 7,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 8,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 9,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 10,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 11,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 6,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 7,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 8,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 9,
+      "members": [
+        3
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 10,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 11,
+      "members": [
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    }
+  ],
+  "pipeline": [
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb0.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb1.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb2.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb3.pt",
+      "bytes": 1050153,
+      "receive_and_peer_send_exact": true
+    }
+  ],
+  "context_manifest": {
+    "protocol": "p2p_causal_bf16_cp2",
+    "partial_local_send": {
+      "when": {
+        "pass": "backward",
+        "role": "dkv",
+        "round": 1
+      },
+      "source_group_index": 1,
+      "half_axis": {
+        "sbhd": 1,
+        "bshd": 2
+      },
+      "defined_half": 0
+    },
+    "case": "dense_te_cp2",
+    "pilot_steps": 2,
+    "sources": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_operands.py": "c7ff2017a5ae842d13c51461cf3f2e25fddfbde4bcaadc80cfff21e8fbf02460",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/context_operand_runtime.py": "671cdee8395d5cb6b0fb58c788323aeb02ae274f28c1c25ba9009ae8c146d7f5",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_timing_cases.py": "fa9e2206089254a8cc58713e25c4b0bc48a88f8cdc793634501389accd3de139",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/capture_target_native.py": "ca8ff92c8d2533c296c7d943e80c6e226b534a833b659b19b4df41ca2e4e05aa",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_work_audit.py": "629103c826add1b6caa977368e23ce0cbabde0300432ea598184d09ed76d8200",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "3d6d25527e63699eab4274fa3163d0c313d64745ea0515837a16b2bd963dc8a6",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "d19ade37d6833b5f093c31c2b9ec976ff97753f470704491222081b0f80d36dd",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_fake_work.py": "67cedf5868f11387b27fa1bd156eda76454347a34727cda3369736ec1dbbf88d",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_dense_replay.py": "efc55781ee6410c2f49589a93f84478387fea846936a3f5ff480cde9bb2f8828",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/dense_reduction_replay.py": "b6bb91edf666776a20cd4a2426b978af02b945735f42bd7862300fa30226e4b3",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/audit_old_dense_work.py": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/core020_capture.py": "aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2.json": "28a78d823f1f9dd2eeb65d8b77afaf28d06ecb78f2d789f0ca16fa9be177c0ac",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py": "6ee4807baa38389691e5ecf19472ee933f2ac5b6fe51b3e3cf26539388b77bf4",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py": "4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py": "6d899518b49922b5a7f09e8bb9a88d26f7980e8c5720f970d19aca9be5831ecf",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py": "1d17d075c4c4c9154f2895e38a8ab5c605ec8a73e47dfdc9848e7e615649c835",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803"
+    },
+    "native_business_sha256": "bb3336be2c0b515204356f1163bcb3cc8855ad994aa3b22fde3c3bd689aa0df7",
+    "ranks": [
+      {
+        "rank": 0,
+        "group": [
+          0,
+          1
+        ],
+        "steps": [
+          "6518a6c561f649d1184f0177b7f3ed7fc220d596b5e12c6fba9f1ccba80f7275",
+          "562c5508de97507e8f3e022c9e6227fbd5abc3311a6734209c64aa639f1e6cb0"
+        ],
+        "audit_sha256": "308b2f84385f89e6f1c4c14106d6bee80306f82b7e87fd59646b91a55f644b85"
+      },
+      {
+        "rank": 1,
+        "group": [
+          0,
+          1
+        ],
+        "steps": [
+          "c1e9f5c59b109bdfd0afcc545f31dc7fd204503299cfd46cd735c21575810ed5",
+          "d1d6caa81101a2f7dd663faec7742c9385de9494c43a062888ed1d856b5a75c1"
+        ],
+        "audit_sha256": "3c73de32810150f001556b363e010d9c780d0d9184c3d51e36a231d51b33ddb2"
+      },
+      {
+        "rank": 2,
+        "group": [
+          2,
+          3
+        ],
+        "steps": [
+          "cb32df2c222a0e241129e58f4b88ee6f9deb0643f35d2bb68da403c9eacf40a8",
+          "08d21304982f218054c86358579a304b139dcd244501f3c6920dcb7e8e91992c"
+        ],
+        "audit_sha256": "1e72f5b7561f6b14ef962a89cd36568a2acb20fe0d642d6faeb4089d44955e02"
+      },
+      {
+        "rank": 3,
+        "group": [
+          2,
+          3
+        ],
+        "steps": [
+          "a018a5f80313b073a4113d3d49e91522df461faf2242de1722db7aba39cb9135",
+          "417d5f200e171dbf0a98161a6472c91c2310e9168c763cd3eddbd8b325e20141"
+        ],
+        "audit_sha256": "9b71be5e91db8db84343f3eba6552b3172829bbbe7b6bec1c3b8b28faceaee2f"
+      }
+    ]
+  },
+  "harness_source_drift": {
+    "context_native": {
+      "refrozen": [],
+      "unobserved": []
+    }
+  },
+  "pilot_steps": 2,
+  "passed": true,
+  "ranks": 4,
+  "steps": 2,
+  "total_rank_steps": 8,
+  "pipeline_operands": 32,
+  "input_only_reductions": 74,
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "d19ade37d6833b5f093c31c2b9ec976ff97753f470704491222081b0f80d36dd"
+  },
+  "case": "dense_te_cp2"
+}
