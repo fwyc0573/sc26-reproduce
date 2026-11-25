@@ -8040,3 +8040,49 @@ provenance rule that lets one comparison combine two markers, or defer. Pending 
 **Fifteen-step recording** `exp-1126-014929-746135`: iteration 13 of 15 at 19:19:38Z, about
 170 s per iteration, 856 GB written; terminal receipts and CPU qualification pending (executor
 `cp2-order-pilot-1125` turn 7). CP1 control: rank 0 strict replay exact, both rank jobs running.
+
+### 2026-11-26 05:20 HKT: recording and qualification released; review `bf6c98bb` adopted; strict replays and price pilot launched
+
+**Fifteen-step native recording, completed.** `exp-1126-014929-746135`, four H800: Succeeded,
+`owner_exit_code 0`, `freeze_released true`, 60 rank-steps, 11,520 context files (60 x 192),
+915 GB, about 168 s per step, container 18:41:35Z to 19:25:30Z, no preemption or cleanup event.
+**CPU qualification, completed.** `exp-1126-033230-676720`: `passed true`, 60 rank-steps, 240
+pipeline operands, 542 input-only reductions, released; report SHA-256 `64c0fda7…` bound to
+recording business `2b4c2ad3…`. The lead recomputed both digests locally. Receipts committed
+(`06b5a1e`). Ticket 03 criteria are ticked only after the four strict replays.
+
+**Numerical entry point (`8184b8d`), completed on CPU.** Implementer `fa360652`: `simulate` keeps
+the budget binding, applies the lane policy to the replay's graphs, exports the regime; the price
+accessor that discarded the binding is removed. Lead reruns: probe exit 0, anchor 411.97 ms,
+48 tests passed. Report `test_report_2026-11-26_dense_te_cp2_forward_lane_order_cpu.md`.
+
+**Review `bf6c98bb` (`changes_required`), adopted by the lead.** The lead's concern is upheld: the
+one-GPU gated control cannot select the native behaviour under a late peer. From the pinned
+sources: the NCCL send/receive kernel is submitted when the exchange is posted, on the process
+group's own stream; the default `req.wait()` is a stream event wait, not a host block. So two
+mechanisms exist that neither serial lane policy describes (local work held from the post; host
+issue held at the drain). Decisions taken on the review's advice:
+
+1. Evidence: a separate native four-rank diagnostic with a deliberately late peer post, an
+   undisturbed condition and a sham, read for structure only; never an acceptance cell; only the
+   categorical ordering and its provenance may enter the model. Assigned `00f29975` (budgets
+   worktree, `codex/assignment_cp2_late_peer_native_diagnostic_1126.md`).
+2. Model: the two mechanisms become edges of the attention strategy enabled by a bound condition,
+   separate from the lane policy; the selector must refuse the review's three counterexamples.
+   Assigned `f07f30a6` (this worktree, `codex/assignment_cp2_peer_dependency_edges_1126.md`).
+3. Strict replays and the price pilot proceed now; the numerical freeze waits for the mechanism.
+
+Both assignments were still queued at 21:15Z behind a request of another project.
+
+**Checkout state.** Budgets branch merged here (`5f3dba4`): brings the elapsed landmark
+instrument (`6dc97a3`). Lead reruns after the merge: probe exit 0, anchor 411.97 ms, 63 tests
+passed (48 + 15). The merge changes four harness files bound by the recording; strict replays
+report them as drift (pinned target and library sources unchanged).
+
+**GPU, in progress** (2 CP1 + 4 + 1 = 7 of 8 H800):
+- executor `cp2-order-pilot-1125` turn 8: four one-H800 full-window strict replays, output
+  `…/target_dense_te_cp2_strict_replay_20261126/rank<R>`, about 65 minutes each;
+- executor `cp2-elapsed-pilot-1126`: report-only elapsed-time pilot, ranks 3 and 0, marked and
+  control, output `…/target_dense_te_cp2_pilot2_elapsed_20261126`, about 30 minutes;
+- CP1 control (`cp1-formal2-1126` turn 2): rank 0 at 8 of 12 timed commands, rank 1 at 6 of 12,
+  no failure, both strict replays exact.
