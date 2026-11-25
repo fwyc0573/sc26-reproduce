@@ -7596,9 +7596,10 @@ Observations that matter for the next steps:
   between stages (`group=ep`, `[0, 2]` and `[1, 3]`) and a one-element reduction on the
   model-parallel group (`group=mp`). The simulator half must be checked on this real sample, not only
   on the fixture.
-- Admission accounting did not see the `dense_overlap` timing job `exp-1125-172619-975101` because
-  its receipt was written under a marker the scan does not read by job name; the job was already
-  terminal, so the ceiling of 8 H800 was respected (2 + 4). Recorded as a follow-up on the scan.
+- Admission accounting counted 2 active (the running `dense_te_cp1` job) plus 4 requested, 6 of the
+  8 H800 ceiling. The `dense_overlap` timing job `exp-1125-172619-975101` does not appear in the
+  ledger because its receipt already records a terminal phase, which `account_gpus` skips before any
+  platform lookup; that is the intended behaviour, not a gap.
 
 Receipts added: `target_dense_te_cp2_exchanges_20261125cp2inputs_plan.json`,
 `…_submission_20261125cp2inputs.json`, `…_business_20261125cp2inputs.json`,
