@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 from src.core.static_graphs.rank_manager import RankZoo
 from src.core.static_graphs.parallel_group_manager import MPUInfo
 from src.core.context_attention import CP_OPERATIONS, CP_PASSES, reject_unpaired_endpoint
-from src.core.context_trace import read_children
+from src.core.context_trace import capture_memberships, read_children
 from src.core.megatron_trace import parse_megatron_cmd
 from src.core.comm_sim.nccl_comm import get_comm_op_exc_time
 from src.core.cc_backend import CommunicationPredictionRequest, create_cc_backend
@@ -200,8 +200,8 @@ class Operation:
         self.waiting_acc = waiting_acc
         self.waiting_time = 0
 
-    def comm_set_join_time(self, join_time):
-        self.join_time = round(join_time,2)
+    def comm_set_join_time(self, join_time, *, exact=False):
+        self.join_time = join_time if exact else round(join_time, 2)
 
     def comm_set_waiting_finish_time(self, waiting_time):
         # DEBUG: Log timing calculation for communication operations
@@ -210,6 +210,10 @@ class Operation:
             print(f"  Before: join_time={getattr(self, 'join_time', 'None')}, waiting_time={getattr(self, 'waiting_time', 'None')}, duration={self.duration}, finish_time={getattr(self, 'finish_time', 'None')}")
             print(f"  Setting waiting_time={waiting_time}")
 
+        if hasattr(self, 'transport_start'):
+            self.waiting_time = self.transport_start - self.join_time
+            self.finish_time = self.transport_start + self.duration
+            return
         self.waiting_time = round(waiting_time,2)
         self.finish_time = round(self.join_time + waiting_time + self.duration,2)
         # self.finish_time = self.join_time + self.duration
@@ -1903,7 +1907,8 @@ class TimelinesManager:
                 self.global_finished_operations[current_format_operantion_name] = operation
                 return
 
-            operation.comm_set_join_time(last_operation_time)
+            exact_pp = parallel_kind == 'pp' and getattr(self, 'attention', None) is not None
+            operation.comm_set_join_time(last_operation_time, exact=exact_pp)
             if comm_kind == "p2p_fused" and parallel_kind == "pp" and not operation.mg_is_last_iteration:
                 '''
                 pp类型fused_comm,2个comm. ops情况:
@@ -1911,7 +1916,7 @@ class TimelinesManager:
                     steady的last_iteration只有send_backward(单op)
                 '''
                 # 设定另一个op的join时间
-                next_operation.comm_set_join_time(last_operation_time)
+                next_operation.comm_set_join_time(last_operation_time, exact=exact_pp)
 
                 # 校验matching ops 是否注册
                 can_start_comm_process, comm_matching_operation_list, comm_matching_operation_format_name_list = \
@@ -2536,10 +2541,14 @@ class TimelinesManager:
             comm_kind=comm_kind,
         )
 
-        data_size = 0
-        for operation in comm_op_list:
-            operation_data_size = self._get_comm_data_size(operation, len(comm_group))
-            data_size = max(data_size, operation_data_size)
+        if getattr(self, 'attention', None) is not None:
+            data_size = self.attention.prediction_bytes(comm_op_list, comm_group)
+            if parallel_kind == 'pp':
+                start = max(op.join_time for op in comm_op_list)
+                for op in comm_op_list:
+                    op.transport_start = start
+        else:
+            data_size = max(self._get_comm_data_size(op, len(comm_group)) for op in comm_op_list)
 
         request = CommunicationPredictionRequest.from_raw(
             comm_group=comm_group,
@@ -3803,8 +3812,7 @@ def process_ds_profile_files(directory):
     return torch_graph_op_excution_record_dict
 
 def _command_children(rank, name, fields, placement):
-    return read_children(rank, name, fields, getattr(placement, 'cp_groups', None) or (),
-                         getattr(placement, 'dp_cp_groups', None))
+    return read_children(rank, name, fields, capture_memberships(placement))
 
 
 def _cmd_has_parallel_suboperations(cmd_name, mpu, sub_operations=None):
@@ -5794,7 +5802,10 @@ class SimulatorEngine():
                 # (the first segment when the command expands) so completion can reconcile it.
                 local_calls = [c for c in getattr(matched_trace_operation, 'source_children', ()) if c.kind == 'singleton']
                 if local_calls:
-                    part_override_operations_list[0].local_calls = local_calls
+                    carrier = part_override_operations_list[0]
+                    if carrier is not operation:
+                        carrier.logical_owner = (rank_id, operation.name, operation.batch_id, operation.cmd_uid)
+                    carrier.local_calls = local_calls
                 override_operations_list.extend(part_override_operations_list)
                 not_simulating_cmd_dict.update(part_not_simulating_cmd_dict)
                 override_operations_list.extend(copy.deepcopy(ddp_overlap_operations))
@@ -6492,11 +6503,6 @@ class SimulatorEngine():
         if running_mode == MODE_PROFILE:
             stages_dict = process_trace_or_scheduling_files(my_filepath=trace_filepath, mpu=mpu, rank_instances_dict=rank_instances_dict, running_mode=running_mode, 
                                                                  torch_graph_stage_op_dict=torch_graph_stage_op_dict, is_trace=True, framework=framework)
-            if framework == 'megatron-lm' and mpu.cp_size > 1:
-                child = next((c for stage in stages_dict.values() for op in stage.operations_list
-                              for c in getattr(op, 'source_children', ()) if c.kind == 'endpoint'), None)
-                detail = f'{child.location}: {child.fields}' if child else f'ranks {sorted(stages_dict)}'
-                raise ValueError(f'Profile mode does not support CP{mpu.cp_size} attention: {detail}')
             trace_stages_dict = stages_dict
         elif running_mode == MODE_MODEL:
             if trace_filepath is not None:
@@ -6520,6 +6526,11 @@ class SimulatorEngine():
             single_gpu_load_2 = end_time - single_gpu_load_start_2
         else:
             raise ValueError(f"Invalid running mode: {running_mode}")
+        if framework == 'megatron-lm' and running_mode in (MODE_PROFILE, MODE_MODEL) and mpu.cp_size > 1:
+            child = next((c for stage in stages_dict.values() for op in stage.operations_list
+                          for c in getattr(op, 'source_children', ()) if c.kind == 'endpoint'), None)
+            detail = f'{child.location}: {child.fields}' if child else f'ranks {sorted(stages_dict)}'
+            raise ValueError(f'{running_mode.capitalize()} mode does not support CP{mpu.cp_size} attention: {detail}')
         # stages_dict = process_trace_or_scheduling_files(stages_scheduling_filepath, mpu, rank_instances_dict, running_mode, torch_graph_stage_op_dict)
 
         # sim_load_time = single_gpu_load_1 + single_gpu_load_2

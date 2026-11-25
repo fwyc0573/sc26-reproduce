@@ -114,7 +114,9 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False):
     if exchanges:
         from probe_target_model_constructors import expected_control
         paths.update(timing.ROOT / 'megatron-sim-engine/src/core' / name for name in
-                     ('context_trace.py', 'context_attention.py', 'megatron_trace.py'))
+                     ('context_trace.py', 'context_attention.py', 'megatron_trace.py', 'static_graphs/parallel_group_manager.py',
+                      'static_graphs/rank_manager.py', 'static_graphs/sim_parallel_state.py'))
+        paths.add(timing.ROOT / 'megatron-sim-engine/src/utils/message_size_calculator.py')
         expected = expected_control(case)
         timing.require(expected["bf16"] and not (expected["fp16"] or expected["sequence_parallel"]
             or expected["use_distributed_optimizer"]) and expected["seq_length"] % (2 * case.cp) == 0

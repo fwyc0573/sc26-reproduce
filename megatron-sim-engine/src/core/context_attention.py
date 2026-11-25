@@ -47,7 +47,7 @@ class Transfer:
             comm_group=[self.send.rank, self.recv.rank], op_name=self.send.name,
             data_size_bytes=row['payload_bytes'], group_kind='cp', domain_dims=('CP',),
             tensor_shape=row['input__shape'], tensor_dtype=row['input__dtype'], mpu_info=mpu,
-            metadata={'transfer_id': self.identity, 'group_ranks': row['group_ranks'],
+            metadata={'transfer_id': self.identity, 'group_ranks': list(row['group_ranks']),
                       'p2p_src_index': 0, 'p2p_dst_index': 1, 'p2p_direction': '0->1'})
 
 
@@ -60,6 +60,7 @@ class AttentionGraph:
         self.costs = costs
         self.nodes = {}
         self.transfers = {}
+        self.requests = {}
         self.joins = {}
         self.arrivals = {}
 
@@ -77,7 +78,9 @@ class AttentionGraph:
     def schedule(self, predict, mpu):
         for key, node in self.nodes.items():
             if key in self.transfers:
-                node['duration_ms'] = predict(self.transfers[key].request(mpu))
+                request = self.transfers[key].request(mpu)
+                node['duration_ms'] = predict(request)
+                self.requests[key] = request
                 if not math.isfinite(node['duration_ms']) or node['duration_ms'] <= 0:
                     raise ValueError(f'Invalid predicted transfer duration for {key}: {node["duration_ms"]}')
             starts = [self.nodes[p]['finish_ms'] for p in node['predecessors']]

@@ -1,0 +1,2404 @@
+{
+  "date": "2026-11-25",
+  "working_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator",
+  "code_base": "618db65c0a897daf66e124ab467277a3a7493050 (code identical to 10f1431)",
+  "scope": "Structural dense_te_cp2, four-H800 captured input replayed on CPU. Explicit placeholder costs; no native numerical accuracy claim.",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "env": {
+    "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/env",
+    "sha256": "d9c0c92cd810d5b73a3371c319b85e55f74efa762595a0a05bf915b8f5b4399e"
+  },
+  "prior_receipt": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-simulator/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/cp2_simulator_source_consumption_20261125.json",
+    "sha256": "01b428beb0f6cc68e05cc884aa1ffe63661b01b29eca96fb741020891a9daf0f"
+  },
+  "source_cases": {
+    "native/duplicate_parent": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/duplicate_parent/samples",
+      "sha256": {
+        "rank0.json": "8946683ae689c521600867a42282d31b9028fe9b824e578f81731081cc152a8a",
+        "rank0.txt": "40c5121951c3391addcc6520deff05ab5e9cad4b665181042c4b5e7c1d88b139",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "Rank 0 raw parent dp_allreduce at line 22: excess dp_allreduce batch 0",
+      "formal_diagnostic": "Rank 0 parent dp_allreduce: duplicate or missing batch IDs; duplicate batches [0], observed [0, 0]",
+      "simulation_written": false
+    },
+    "native/ep_local": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/ep_local/samples",
+      "sha256": {
+        "rank0.json": "71d487578d949d23f6a20d2eba3462fb5124d8c20472b796c3876feede55038c",
+        "rank0.txt": "d78aadc5e2e6fe9996291f7f6799f76101bbc32434cd8503eb2e7dd0f83ddd59",
+        "rank1.json": "18406183a63840061d103ff3e027b9e06af7b4f5bb5becfbd554db8d30b9e4ad",
+        "rank1.txt": "6aef87e85b5f262a0ed08e22c152f3a08c9457935bfd5a383e8fd13afee8da30",
+        "rank2.json": "be27d436a3eed53d5fe5370efa794aebe483d5703536c56c556e62be6d3dbeee",
+        "rank2.txt": "1f5ce110212c2a78e5b6dce113b3039b7367602ae469b8a164717047318dba6d",
+        "rank3.json": "79bb78802930c7677f4c7deea99334dc9b2f16087f3a25dc1babe6893c51ebca",
+        "rank3.txt": "888ef242a7013287d6b6670f656bfb5925d9e470febcf0f85fa690bf61eb937d"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '5.3', 'timestamp': '10123168967.65', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'group': 'ep', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '5.3', 'timestamp': '10123168967.65', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'group': 'ep', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/ep_shape": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/ep_shape/samples",
+      "sha256": {
+        "rank0.json": "4315af3762df860306caa75f504373c3e037d06fd6bca7e89e4428e9c7dc5b66",
+        "rank0.txt": "b6511938a0c55bb0201a349d4a7a8b60c5940ccd856d90f9e9e015aa214ac03e",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "formal_diagnostic": "ValueError: rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "simulation_written": false,
+      "initial_cost_estimates": 0
+    },
+    "native/ep_stage": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/ep_stage/samples",
+      "sha256": {
+        "rank0.json": "4b7c34bc3e640e023e4dfce12af5aa35b8206e4364308371ded5f7cf9bf765be",
+        "rank0.txt": "1002c52097c979e6cb2c7ed755683d4cebb20be2ab608b3c7b421c06759950b6",
+        "rank1.json": "b1a892508e599a14bcc9893d92cfc6c6eb2006255dc1ebf06092eaf2cf631995",
+        "rank1.txt": "0680c758cf0a7f313c31fba4ba66b112c830384e49fec3449c316dd120739b38",
+        "rank2.json": "073cda21ec497fea13b26575d36ff43cfe5612b79c6e59d05a0b822405a9f3ea",
+        "rank2.txt": "7a66d12589ce4d57133bcf619d06cd9cd5420df8075be4d44083061246b7731b",
+        "rank3.json": "85e89078a87b8d290ed6a12c670e22116426982d026491e2a211d6dd69657efa",
+        "rank3.txt": "df49cc58a9f4a2e4684969a69b2dbd47bee95a0b286b9c43db9d668ed0ff702a"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '5.3', 'timestamp': '10123168967.65', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'group': 'ep', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '5.3', 'timestamp': '10123168967.65', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'group': 'ep', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/expert_pair": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/expert_pair/samples",
+      "sha256": {
+        "rank0.json": "7250ccb51d3aaff1bf564c19c044a1ddf92c8782afe51767ff1ab8b0d69071ec",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "de72412e0b4626ad9822d96998f41315ec5920cfb88f640aeee8a0be9d38938d",
+        "rank2.txt": "12c908b90ded8b6429eb8b217901ef78ba3474081f3d91b34e0335abdf1ec73c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 2 parent forward_step batch 0 child 34: unsupported exp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.07', 'timestamp': '10123168543.85', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'exp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 2 parent forward_step batch 0 child 34: unsupported exp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.07', 'timestamp': '10123168543.85', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'exp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/move_to_optimizer": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/move_to_optimizer/samples",
+      "sha256": {
+        "rank0.json": "fc8b3bfedb28cc85d9b5cb260d32c589777393b3186df2d0ebc1381a39844480",
+        "rank0.txt": "1e0bf1fc8af023198b3c7543beee8026c142920e06969ec866f00fef3f3eb4b0",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 1: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '10123168434.21', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168434.212696, 'launch_return_ms': 10123168434.400702}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 1: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '10123168434.21', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168434.212696, 'launch_return_ms': 10123168434.400702}",
+      "simulation_written": false
+    },
+    "native/move_to_recv": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/move_to_recv/samples",
+      "sha256": {
+        "rank0.json": "7250ccb51d3aaff1bf564c19c044a1ddf92c8782afe51767ff1ab8b0d69071ec",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "16c700b7c2e1793634f5e65a1e07b975ed71e2840b3420eb7a9477c46b667c86",
+        "rank2.txt": "8a6448519628976e5f1e0433ec972f742042dd34e1bf19480830d8e2343080b2",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "Rank 2 raw parent recv_forward at line 1: unexpected pipeline child 0: trace_src_func=isend,duration=0.0,timestamp=10123168489.55,group=cp,comm_func=isend,primitive=batch_isend_irecv,pass=forward,invocation=0,round=0,group_ranks=[2, 3],source_rank=2,destination_rank=3,input__shape=[1048576],input__dtype=torch.bfloat16,payload_bytes=2097152,op_semantics=async_launch,launch_start_ms=10123168489.550356,launch_return_ms=10123168489.78629",
+      "formal_diagnostic": "Rank 2 raw parent recv_forward at line 1: unexpected pipeline child 0: trace_src_func=isend,duration=0.0,timestamp=10123168489.55,group=cp,comm_func=isend,primitive=batch_isend_irecv,pass=forward,invocation=0,round=0,group_ranks=[2, 3],source_rank=2,destination_rank=3,input__shape=[1048576],input__dtype=torch.bfloat16,payload_bytes=2097152,op_semantics=async_launch,launch_start_ms=10123168489.550356,launch_return_ms=10123168489.78629",
+      "simulation_written": false
+    },
+    "native/mp_local": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/mp_local/samples",
+      "sha256": {
+        "rank0.json": "333f234ca7171dcf562ad2895b7224871d8f44169317ee06435ef980bfa204c8",
+        "rank0.txt": "f92cff2d00f9bbc611f4d301509dcc26d3ee6b7541f081deee4f5f15f2ea1732",
+        "rank1.json": "57064f0e10c7946d9d898b2886d1a4451df6b5501b61aa404fbcd83d16040a0e",
+        "rank1.txt": "8931c0e357d133230f278a1e9b8b1a0a76a1e3e7a97cf77d4d06653b86fe7cdf",
+        "rank2.json": "9341dbf029a2c1e18e1a04d64abbe32638fefac6fdcf86c20cd8fe49e9cc1662",
+        "rank2.txt": "4dd29ddc2288e00b3c6786bf3d9c552cdaffbc351c6db70f2ce211739031883d",
+        "rank3.json": "46887feb6df9fd06272e93b2fd192447f64f0bf0c52d935c158913964104da93",
+        "rank3.txt": "fe7630e45dad93ff42fffb2fe263fcd62d39e7d1e51ab11b5611b5f10be7ebac"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.01', 'timestamp': '10123169061.85', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'group': 'mp', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.01', 'timestamp': '10123169061.85', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'group': 'mp', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/mp_op": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/mp_op/samples",
+      "sha256": {
+        "rank0.json": "00e272ea9f2e666c7cb0d21ffe98a7f54a395d871165862fe43b2ebdaf872316",
+        "rank0.txt": "53ebc8e808233f3f77edc4989cf3cfbbb645ae245ca1fd11af75b811f5911d9a",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "formal_diagnostic": "ValueError: rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "simulation_written": false,
+      "initial_cost_estimates": 0
+    },
+    "native/mp_stage": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/mp_stage/samples",
+      "sha256": {
+        "rank0.json": "5e7336debfde1b6b32a15ea6b26bb5310311d4f53816af5a80dc64b5472d8508",
+        "rank0.txt": "e02d75a4aa9d41d1aa104d7fde142b469a65590c07237cbbf240be53edcdc0e3",
+        "rank1.json": "00a354b1552e800231d64777eadbc5b2d79983328b174f4bae3868be2872b69e",
+        "rank1.txt": "c6f0b41db25ec553116abd7480d674fa50f0e1e0eccf85cb4fa0fc50f1ff96b8",
+        "rank2.json": "e77a4c6cd64170ef235b8751c98b56455f86899fa512ed1682f5727fadcd3ab9",
+        "rank2.txt": "2e9896a36bc37a69274512ea1902748b72c23af034790cbbca9c631973ffcc40",
+        "rank3.json": "902fa17c78034e2670bb76bbef2013a37dc862465aa5cec1a9befc7f9880b9ed",
+        "rank3.txt": "643e76a49d1fe64a4374b23c72edf4c67d921cfc0d96ab5c59358c9f8e32c313"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.01', 'timestamp': '10123169061.85', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'group': 'mp', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.01', 'timestamp': '10123169061.85', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'group': 'mp', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/pp_one": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/pp_one/samples",
+      "sha256": {
+        "rank0.json": "7250ccb51d3aaff1bf564c19c044a1ddf92c8782afe51767ff1ab8b0d69071ec",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "9dffae07d47ab30c25f6593809b94cb87ca60d9f7fe05694da777a9ac23fe8d4",
+        "rank1.txt": "110a1b05b66cb8bfacf6b9a8ba2658f11083425974230a444ee03085040c8b19",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)",
+      "formal_diagnostic": "ValueError: rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)",
+      "simulation_written": false,
+      "initial_cost_estimates": 0
+    },
+    "native/pp_shape": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/pp_shape/samples",
+      "sha256": {
+        "rank0.json": "7250ccb51d3aaff1bf564c19c044a1ddf92c8782afe51767ff1ab8b0d69071ec",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "9dffae07d47ab30c25f6593809b94cb87ca60d9f7fe05694da777a9ac23fe8d4",
+        "rank1.txt": "110a1b05b66cb8bfacf6b9a8ba2658f11083425974230a444ee03085040c8b19",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "402582043dcef8910162a87cd02566399efa451d55302bee74766ef3a71d677d",
+        "rank3.txt": "c05cefc73aec1fdc5833bd31f0e9577b08beec01099c64ceef935b0fe29c2353"
+      },
+      "worker_counts": {
+        "matched_transfers": 768,
+        "sent_bytes": 1610612736
+      },
+      "output": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-source/native/pp_shape/event_on/repetition0_sample14/simulation.json",
+      "simulation_sha256": "a2a7c502c2828711bfa427f21435f55f1241a78c2bece8c0b1fe017e28e75c77",
+      "step_ms": 411.97,
+      "counts": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      }
+    },
+    "native/scalar_labelled": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/scalar_labelled/samples",
+      "sha256": {
+        "rank0.json": "d973a2f0b3fd67c121fff69c9e968fa76ab5bf614ce7e07ebc1a07f67b37e652",
+        "rank0.txt": "4830fbdf006338dc627db6b2dc9555e7bef2f0863e1391d01859fe86ed18e6dd",
+        "rank1.json": "5bf85dffe496351d2a8646998ef1e760c01eab4cc43f6639fa21695ff4b7c887",
+        "rank1.txt": "834bcb16a1e5c29f79d9421df9fa6f97bc2fd3fb0d94d7871d448e8dec435603",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_counts": {
+        "matched_transfers": 768,
+        "sent_bytes": 1610612736
+      },
+      "output": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-source/native/scalar_labelled/event_on/repetition0_sample14/simulation.json",
+      "simulation_sha256": "6da3468a7960acb4f820070ada5c886c8ebdccdd46ad9d9622d1a60f4e18f368",
+      "step_ms": 411.97,
+      "counts": {
+        "source_children": 1622,
+        "accounted_children": 1622,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 6,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      }
+    },
+    "native/scalar_two": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/scalar_two/samples",
+      "sha256": {
+        "rank0.json": "434741caec963dd564c5370c480c3cde20acc5fd93de3c227a9b839c016588c9",
+        "rank0.txt": "779e1dfe1e002ed618a3e3b61be8914917be7b11eb52a3b6320082ad4543af0d",
+        "rank1.json": "7b34f3395c0bedfebf4a7e5cfa9345f3d9cd3bf95bdc95b9ca2010ab1b9c3854",
+        "rank1.txt": "6845f12fc37cff18f5ae6eb30b8e666dda16e5ff8bc7117b74f6794791b647b2",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '10123168957.99', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'group': 'dp', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '10123168957.99', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'group': 'dp', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/scalar_unset": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/scalar_unset/samples",
+      "sha256": {
+        "rank0.json": "b9a0fc750ab2dd4dfd584d83311c50d27602557d12f4afdb311d2aae9062a8c7",
+        "rank0.txt": "c94c794c04d865eec00af86d7ddf848b0108e6244bc560473f2a6a6caf96df2e",
+        "rank1.json": "ba7f032b7d1bd17a741df2df6801faac297cad2e08f560fda63717f5c4f17e65",
+        "rank1.txt": "70072c8bd3877cff5c45f3766ca5628ff2ca1562c7bdc18725be57001ecf4623",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '10123168957.99', 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'group': 'dp', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '10123168957.99', 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'group': 'dp', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/singleton_move": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/singleton_move/samples",
+      "sha256": {
+        "rank0.json": "1e2b027f7cfeb4f77203441dc740c5404b850f689ebfe0fb9169d4a7ab46f6e7",
+        "rank0.txt": "217ff7b55daf08a68eced60bc28196eb3f0a2f7b5358a7f9c636df6c4752069b",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 1: unsupported tp child; resolved members [0]: {'trace_src_func': 'broadcast', 'duration': '0.0', 'timestamp': '10123168428.08', 'input__shape': [1, 256], 'input__dtype': 'torch.int64', 'group': 'tp', 'group_ranks': [0], 'async_op': False, 'reduce_op': None, 'source_rank': 0, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'broadcast'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 1: unsupported tp child; resolved members [0]: {'trace_src_func': 'broadcast', 'duration': '0.0', 'timestamp': '10123168428.08', 'input__shape': [1, 256], 'input__dtype': 'torch.int64', 'group': 'tp', 'group_ranks': [0], 'async_op': False, 'reduce_op': None, 'source_rank': 0, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'broadcast'}",
+      "simulation_written": false
+    },
+    "native/singleton_src": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/singleton_src/samples",
+      "sha256": {
+        "rank0.json": "bce06ed4af4ab244f89cef75bdca4ec0b06fea74d4e595658dac5802cc00a9a5",
+        "rank0.txt": "a80c69979da8c5cac8ccf7f789d95a3500bf0aaee22e0422c4e6412cf80cbf85",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 0 parent get_batch batch 0 child 0: broadcast source 1 differs from root 0",
+      "formal_diagnostic": "ValueError: CP rank 0 parent get_batch batch 0 child 0: broadcast source 1 differs from root 0",
+      "simulation_written": false
+    },
+    "native/tp_pair": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/tp_pair/samples",
+      "sha256": {
+        "rank0.json": "7250ccb51d3aaff1bf564c19c044a1ddf92c8782afe51767ff1ab8b0d69071ec",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "642d1c4b314a65886d9243b61f5f0417ed85e1973e545a15b94a8ceebc7e9a37",
+        "rank2.txt": "c1ad9f517d914e3b176774dc28641b50180973c17670532b92657773cbb5fbf9",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 2 parent forward_step batch 0 child 34: unsupported tp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.07', 'timestamp': '10123168543.85', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 2 parent forward_step batch 0 child 34: unsupported tp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.07', 'timestamp': '10123168543.85', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/ungrouped_scalar": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/ungrouped_scalar/samples",
+      "sha256": {
+        "rank0.json": "7cbf82b437ffa385fe2443fe97099963d78db338ba3bf835df5fdf5326d6ad17",
+        "rank0.txt": "053236120c6f83b5f734ac0067942ba00bc353f4e70b1b4bf77abdda62ec6141",
+        "rank1.json": "9746ab5ef957e5059bd08a22e83204f6921c8b0b97fe162287a1185a9c4c452b",
+        "rank1.txt": "fbb8e5916dd0e04bda0394e2364f0482b717c00045a11a01e174caedb4cd8d41",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "9c5cb55f3a288502b474b21d54881599df1927971dc80b5c0179a0697357b514",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '10123168957.99', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'group': 'dp', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '10123168957.99', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'group': 'dp', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/wrong_pass": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/native/wrong_pass/samples",
+      "sha256": {
+        "rank0.json": "7250ccb51d3aaff1bf564c19c044a1ddf92c8782afe51767ff1ab8b0d69071ec",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "eb63bcabbe3d101a4598e9171513a1b46b65b055e05f3413dc48cb4942bd9298",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "648cec06731237b95b07c596d73e274ed028af25c6ddcb55f69c85631ad2fa36",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "bdfb31102613c42e44f1762de0cca4f17f9d035c552f2f2a0f1451353f66ceee",
+        "rank3.txt": "2106b6b84bb4160a0673a4a0e2804f6752472748003ea6185f6c4640a9bffde7"
+      },
+      "worker_diagnostic": "CP rank 3 parent backward_step batch 0 child 0: irecv 2->3: unmatched endpoint: {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '10123168550.32', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [2, 3], 'source_rank': 2, 'destination_rank': 3, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168550.317432, 'launch_return_ms': 10123168550.525955}",
+      "formal_diagnostic": "ValueError: CP rank 3 parent backward_step batch 0 child 0: irecv 2->3: unmatched endpoint: {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '10123168550.32', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [2, 3], 'source_rank': 2, 'destination_rank': 3, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168550.317432, 'launch_return_ms': 10123168550.525955}",
+      "simulation_written": false
+    },
+    "fixture/duplicate_parent": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/duplicate_parent/samples",
+      "sha256": {
+        "rank0.json": "ac7a0fba8faa41cf801465dd4b50e1868df428810d1486cb3ee5e72f627a2f92",
+        "rank0.txt": "9e81322e2f2e884fb41aabefd4b9b0bcb9019119ab6b5080b2f60e1721f12da4",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "Rank 0 raw parent dp_allreduce at line 22: excess dp_allreduce batch 0",
+      "formal_diagnostic": "Rank 0 parent dp_allreduce: duplicate or missing batch IDs; duplicate batches [0], observed [0, 0]",
+      "simulation_written": false
+    },
+    "fixture/ep_local": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/ep_local/samples",
+      "sha256": {
+        "rank0.json": "01f0f84fdf9ecfc6557decda5330cfacb289ecaf08a4b7228597962526cd29e2",
+        "rank0.txt": "c3950c85ed73f1d36009ad802313cc1df5eeeaad77fe6e82967aacc4a5a1c010",
+        "rank1.json": "24da6377846259d5e54df2e6351337d990280866f74a862f00423fb42681eff6",
+        "rank1.txt": "260bf97cb124979eea0368db80ff3cee3347b4d37e2f130a20b9ca4da1bcb7cc",
+        "rank2.json": "01caadde23ce64a72d56e7c29cd032fd18acb998ee0425b818a3b3e9da315333",
+        "rank2.txt": "67eabd72aa69b8d489cbe28d4908dfedd51888aff36bc77964ca2997d24398d6",
+        "rank3.json": "a297a46828ba71228dee4de60c05b51b1e6dc7c647e1cbdd5a981b224170ab9f",
+        "rank3.txt": "6ddb1a7e07dc5e518313543542c4eedadef7baca1e50e43d4119514e47f88760"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.4000000000003', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group': 'ep', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.4000000000003', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group': 'ep', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/ep_shape": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/ep_shape/samples",
+      "sha256": {
+        "rank0.json": "1b10bf2e09370c6075808a90b2f636da13539e61fc7e2cc6872abf2a677df2d4",
+        "rank0.txt": "5a3a68a168218d8efa81e469bb11b3ccca16a3c009b47646eaa17a6376fad4a5",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "formal_diagnostic": "ValueError: rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "simulation_written": false,
+      "initial_cost_estimates": 0
+    },
+    "fixture/ep_stage": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/ep_stage/samples",
+      "sha256": {
+        "rank0.json": "66adcc814040e5e547656fc3f0aeba8d75a490f9f623ab79c0d33be9de7ef557",
+        "rank0.txt": "c49161b03c2ac82896a721bc618eb53d2515903832acb1e3ec974b27cb7dcc3c",
+        "rank1.json": "7550e199da3b0d987ee5927207e0c1cd643dbd53616c83f1c1a2c8be0a3ef886",
+        "rank1.txt": "fde4d505734b2e8960187716fc1612b809df660ef4901b33c0f9d65175856524",
+        "rank2.json": "86021ca29d54103e30372a97b36ff45807c1ddf24d8323efcf8f8f7a1ad08f6c",
+        "rank2.txt": "e6e158091c11b618aca4044562167966495d132a530ed844e6a13056da1890c0",
+        "rank3.json": "2c462c212b9eb4f467f1418881c5231e15895e86de7c98bc3bf158e74e749ce3",
+        "rank3.txt": "bc329b2155a2b37bec1ff0a0972f188c8022ee6b12e19b7d2bf2b742a1ede475"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.4000000000003', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group': 'ep', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 1: unsupported ep child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.4000000000003', 'input__shape': [51200, 4096], 'input__dtype': 'torch.float32', 'group': 'ep', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/expert_pair": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/expert_pair/samples",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "7ab1f0264cb50e8c6277873a0af710c981e7e416b48ddecdbf2ba79696b567aa",
+        "rank2.txt": "a0a1d6ef0584cdef3f52612bb9f3a1d12bfe97d756004bf95622cf660d6011b4",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 2 parent forward_step batch 0 child 34: unsupported exp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1202.1999999999998', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'exp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 2 parent forward_step batch 0 child 34: unsupported exp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1202.1999999999998', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'exp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/move_to_optimizer": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/move_to_optimizer/samples",
+      "sha256": {
+        "rank0.json": "3ecd9a963518eb4d6b00246a4241412fb930bbbcc117a842b946049b98565f23",
+        "rank0.txt": "4112f445e4a14c5f922ef5b9135524e16bc8cdd7c2526aabf2a07a670259434e",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 1: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 1: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "simulation_written": false
+    },
+    "fixture/move_to_recv": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/move_to_recv/samples",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "584b1cbac92589b4984f7ceb5e1c4ec0def54fc44c1051e0f409681d39cae5e0",
+        "rank2.txt": "a4e882fe3ed5f0845e1c4abd014244c3ad6534d5e1266dd1b24d4aeeb63f6e2d",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "Rank 2 raw parent recv_forward at line 1: unexpected pipeline child 0: trace_src_func=isend,duration=0.0,timestamp=1200.21,group=cp,comm_func=isend,primitive=batch_isend_irecv,pass=forward,invocation=0,round=0,group_ranks=[2, 3],source_rank=2,destination_rank=3,input__shape=[1048576],input__dtype=torch.bfloat16,payload_bytes=2097152,op_semantics=async_launch,launch_start_ms=1200.21,launch_return_ms=1200.211",
+      "formal_diagnostic": "Rank 2 raw parent recv_forward at line 1: unexpected pipeline child 0: trace_src_func=isend,duration=0.0,timestamp=1200.21,group=cp,comm_func=isend,primitive=batch_isend_irecv,pass=forward,invocation=0,round=0,group_ranks=[2, 3],source_rank=2,destination_rank=3,input__shape=[1048576],input__dtype=torch.bfloat16,payload_bytes=2097152,op_semantics=async_launch,launch_start_ms=1200.21,launch_return_ms=1200.211",
+      "simulation_written": false
+    },
+    "fixture/mp_local": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/mp_local/samples",
+      "sha256": {
+        "rank0.json": "d33188018ae277dba17aaa587d3e65ac9811d2dd20b99de195ca1d9bc9afe66e",
+        "rank0.txt": "961c4c4ea632c99e2eb4a24f1367f0a515a4f936d05e71b36c193e9b65ba6fce",
+        "rank1.json": "0266186fed5f1271faf824ef49b54fcf1bbcd4ff7f4f41646d758b26d9e8ff21",
+        "rank1.txt": "6c8cc772ae98553aef053ca6810794dda6f5f1ed1324a032188068cd39f453e7",
+        "rank2.json": "75945fe2031905c752feac11305c75ed0eeb98df9570a4f77d468b3cf7f2e059",
+        "rank2.txt": "71211a10ec04d5766f75edcfffbebe27e530396e6bd3589c54cd64b891eff469",
+        "rank3.json": "e90d2737f7b351fff567a5be3de8228814da2dd28dfb8ad91cb8832d0affc9d3",
+        "rank3.txt": "42adcd79e4cf64b5714665669d548e807c03f7d3101ab06416e2d2c6721df70d"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.9000000000003', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group': 'mp', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.9000000000003', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group': 'mp', 'group_ranks': [0], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/mp_op": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/mp_op/samples",
+      "sha256": {
+        "rank0.json": "39e4267a1e7efc61e2efcb4be1d94ceac9da3721805d0ede0c9f4512665795c0",
+        "rank0.txt": "1eb81906c455b5b97e176f9e9ea1ce7b3e9efed46fa23a1a6d0a5c0ebfa5a003",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "formal_diagnostic": "ValueError: rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "simulation_written": false,
+      "initial_cost_estimates": 0
+    },
+    "fixture/mp_stage": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/mp_stage/samples",
+      "sha256": {
+        "rank0.json": "532c43bb79f233e1b38cd068585c19347db3a4ce4b7316b5d7a3d78192a12425",
+        "rank0.txt": "56f17dea0324463722bcf855606fe5906f035f9c8a4036f2bc8aec9b46e4cfb4",
+        "rank1.json": "47d2921cf8391ef3aceb76d69a7fc84c65ecae8d4af55b843db5aaba7f586fe1",
+        "rank1.txt": "2361a8c96fe2367e83120a526df8c690444b8a5aca6dd010c8e1ee3184e38e71",
+        "rank2.json": "7a3d6183fd4bcc86229b7480f6784a0097c3f6acb6d31871d4af6036359724f5",
+        "rank2.txt": "bf3ccfa8033c5dc5e3e9b42382e06b28010f2b4067e03218ecd3677f0ca1e856",
+        "rank3.json": "b57e8d916a2d24fc10f412b627631a323ae3e7be5a4ec2d9922e381336245f8e",
+        "rank3.txt": "9058eefb0c74a9aaee4ea35bc3fe89752201bd5e896ab8db7cbc53b44f297b45"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.9000000000003', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group': 'mp', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 0: unsupported mp child; resolved members [0, 2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.9000000000003', 'input__shape': [1], 'input__dtype': 'torch.float32', 'group': 'mp', 'group_ranks': [0, 1], 'reduce_op': 'RedOpType.SUM', 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/pp_one": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/pp_one/samples",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ca5d594c8ba8ee2c019f3d9472c632076b012d1aec476e47e29718e359384490",
+        "rank1.txt": "d2df5fddd33143b1b894245d90db3625c5c177ff64163614cbb23ac149dc6d94",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)",
+      "formal_diagnostic": "ValueError: rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)",
+      "simulation_written": false,
+      "initial_cost_estimates": 0
+    },
+    "fixture/pp_shape": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/pp_shape/samples",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ca5d594c8ba8ee2c019f3d9472c632076b012d1aec476e47e29718e359384490",
+        "rank1.txt": "d2df5fddd33143b1b894245d90db3625c5c177ff64163614cbb23ac149dc6d94",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "50ce2dde7d458f58a938255690813608cd3675785d581f8170a771e7def7d3f8",
+        "rank3.txt": "8afcbc96c8e1958e06df40a314ccb110e9ded081d3cad5afa02af6c03be69c87"
+      },
+      "worker_counts": {
+        "matched_transfers": 768,
+        "sent_bytes": 1610612736
+      },
+      "output": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-source/fixture/pp_shape/event_on/repetition0_sample14/simulation.json",
+      "simulation_sha256": "fe1f490bf98b5b1ec63960b798b9d2a6f56d9c54f96860d2ca02b01c186979bf",
+      "step_ms": 96.97,
+      "counts": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      }
+    },
+    "fixture/scalar_labelled": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/scalar_labelled/samples",
+      "sha256": {
+        "rank0.json": "a4904f7d398b1e48cf5abe652dcdc917f5f3b5d04b38fbbf43da80e85f53360d",
+        "rank0.txt": "911429370454bcd271a94464abcf6d9bf4e5f574ccccd6c7ac85f43ea60e5c8a",
+        "rank1.json": "7deedb63bd2b71755999f9f0ea0c0f165df19a8f4e9624c16e8a8d3d0def41bb",
+        "rank1.txt": "986d951b32b51b9176269f539b8e7f56589dd963aea43aa00c4939b4a817bd78",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_counts": {
+        "matched_transfers": 768,
+        "sent_bytes": 1610612736
+      },
+      "output": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-source/fixture/scalar_labelled/event_on/repetition0_sample14/simulation.json",
+      "simulation_sha256": "81c259ce8636b6caa00bb430afb54cda669e6bc0b395353080ac84efc1d9f088",
+      "step_ms": 97.07,
+      "counts": {
+        "source_children": 1622,
+        "accounted_children": 1622,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 6,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      }
+    },
+    "fixture/scalar_two": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/scalar_two/samples",
+      "sha256": {
+        "rank0.json": "095f3b1890db564388f2aee7b1cd2431596d70b84b24372febae429dd6b4a4dc",
+        "rank0.txt": "3a7b1346541408c40280120ba0b37f1ed1fa84a49ec4e468495222144bc5ef58",
+        "rank1.json": "0c9f72e0266bcfe6afa77982ae777b0bd9916056414b244d49bc4a73fa089224",
+        "rank1.txt": "769ab00ab7ee5e3cfd96d71e939f75ea17d3cd697170357c3ab1558732072e65",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "simulation_written": false
+    },
+    "fixture/scalar_unset": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/scalar_unset/samples",
+      "sha256": {
+        "rank0.json": "685fb16935eee66ebd985519b54b3295596bd80d13d93a31875ee2c68de1c230",
+        "rank0.txt": "c6e0bcbc22ca01684ce6777b29024aba708ade68bad7d0ddc8ce6c336ceb4a2d",
+        "rank1.json": "0ab49c28ef07c355980419d22148fcdb130bf7a7253f74d8f16e05ae9b7ef013",
+        "rank1.txt": "6ea09d999063a046cffd7a7ce2d848a6740b60838f8aeceb700dc116589f1641",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "simulation_written": false
+    },
+    "fixture/singleton_move": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/singleton_move/samples",
+      "sha256": {
+        "rank0.json": "65eb7c48446b478bf93c0eef89251928d34724baa3abd83d30831f992fc7e7b6",
+        "rank0.txt": "1499255e336345e19f668c1907ffbef4cb87ffcc333db9c74abfffed216924eb",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 0 parent optimizer_step batch 0 child 1: unsupported tp child; resolved members [0]: {'trace_src_func': 'broadcast', 'duration': '0.0', 'timestamp': '1000.1', 'input__shape': [1, 256], 'input__dtype': 'torch.int64', 'group': 'tp', 'group_ranks': [0], 'source_rank': 0, 'async_op': False, 'reduce_op': None, 'comm_func': 'broadcast'}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent optimizer_step batch 0 child 1: unsupported tp child; resolved members [0]: {'trace_src_func': 'broadcast', 'duration': '0.0', 'timestamp': '1000.1', 'input__shape': [1, 256], 'input__dtype': 'torch.int64', 'group': 'tp', 'group_ranks': [0], 'source_rank': 0, 'async_op': False, 'reduce_op': None, 'comm_func': 'broadcast'}",
+      "simulation_written": false
+    },
+    "fixture/singleton_src": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/singleton_src/samples",
+      "sha256": {
+        "rank0.json": "60d2624eecb34df285c4f0f1003e8f52df8a55e1ee6f69c3c1e7bdb80e28cfbb",
+        "rank0.txt": "1d758e557f4dda1efca60822d1ae343d06dea452a4ae054f2296f9a1f220beec",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 0 parent get_batch batch 0 child 0: broadcast source 1 differs from root 0",
+      "formal_diagnostic": "ValueError: CP rank 0 parent get_batch batch 0 child 0: broadcast source 1 differs from root 0",
+      "simulation_written": false
+    },
+    "fixture/tp_pair": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/tp_pair/samples",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "038e5090fb90e59a9849c2a486dffae6fea012d5ad4c07ead7eb7b0646d8f1fa",
+        "rank2.txt": "8776f01c511c543f91d3718d30ab294c66032dacaedfea33f7d8cbc3f7ceddf9",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 2 parent forward_step batch 0 child 34: unsupported tp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1202.1999999999998', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'comm_func': 'allreduce'}",
+      "formal_diagnostic": "ValueError: CP rank 2 parent forward_step batch 0 child 34: unsupported tp child; resolved members [2]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1202.1999999999998', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0, 2], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/ungrouped_scalar": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/ungrouped_scalar/samples",
+      "sha256": {
+        "rank0.json": "519786accb3925b19f26a3d194c81f09a51b43c7c09a6d82b90a1ebd8856ffd8",
+        "rank0.txt": "e6f641837e0273da356549fbce47c6475207fa1d016e28317201020b55b1837f",
+        "rank1.json": "c913cec7ce162e35c81ed2f6bff4c1b29bcef4c62a7195af5e933edfb26c0b3b",
+        "rank1.txt": "1ea1062393274e2a3883b33c13fb0347ea60be9cd7812994e025987ad835c0da",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      },
+      "worker_diagnostic": "CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0], 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "formal_diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 2 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0], 'input__shape': [1], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "simulation_written": false
+    },
+    "fixture/wrong_pass": {
+      "source": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/mut/fixture/wrong_pass/samples",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "d50789a71e6a51b437da843ec243c53835134dd159e8cc26d483d648e178bbc1",
+        "rank3.txt": "b84a8f80829c761e00347986ad94f21f070075af5a89543ac6448a7faa0e576e"
+      },
+      "worker_diagnostic": "CP rank 3 parent backward_step batch 0 child 0: irecv 2->3: unmatched endpoint: {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '1302.21', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [2, 3], 'source_rank': 2, 'destination_rank': 3, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1302.21, 'launch_return_ms': 1302.211}",
+      "formal_diagnostic": "ValueError: CP rank 3 parent backward_step batch 0 child 0: irecv 2->3: unmatched endpoint: {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '1302.21', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [2, 3], 'source_rank': 2, 'destination_rank': 3, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1302.21, 'launch_return_ms': 1302.211}",
+      "simulation_written": false
+    }
+  },
+  "completed_prepared_mixed_and_model_faults": {
+    "native/payload": {
+      "diagnostic": "ValueError: rank 0 parent forward_step batch 0 child 0: scheduled send_cp differs from {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '10123168434.21', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168434.212696, 'launch_return_ms': 10123168434.400702}",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/native/payload/event_on/repetition0_sample14/simulation.log",
+        "sha256": "36e68d1a8097c6eb9ccd4c9f726de251410e6295e34543a07e5bcb72162781a9"
+      }
+    },
+    "native/nested": {
+      "diagnostic": "ValueError: rank 0 parent forward_step batch 0 child 0: scheduled send_cp differs from {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '10123168434.21', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168434.212696, 'launch_return_ms': 10123168434.400702}",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/native/nested/event_on/repetition0_sample14/simulation.log",
+        "sha256": "a77cb4428ef3a21c7867ddf6238650f4dad8a6b72d2a256d010d70a6590ce43b"
+      }
+    },
+    "native/request": {
+      "diagnostic": "ValueError: rank 0 parent forward_step batch 0 child 0: transfer rep0/sample14/forward/mb0/cp0,1/inv0/round0/0->1 priced ('send_cp', 'cp', (0, 1), [0, 1], (1048576,), 'torch.bfloat16', 1048576), expected ('send_cp', 'cp', (0, 1), [0, 1], (1048576,), 'torch.bfloat16', 2097152)",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/native/request/event_on/repetition0_sample14/simulation.log",
+        "sha256": "89b32b3d224b8ed36c8d3fb7976b2c8eaef4f73e1d18ed1dcbf28bef3e6d6c22"
+      }
+    },
+    "native/owner": {
+      "diagnostic": "ValueError: rank 0 parent get_batch batch 0 child 0: singleton carried by optimizer_step with logical owner (0, 'optimizer_step', 0, 'cmd-3bcce2ea00fd')",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/native/owner/event_on/repetition0_sample14/simulation.log",
+        "sha256": "9301058a1910c9c3bd44dd5249f0df58556740c73b650a32e3d6625d68c64cc3"
+      }
+    },
+    "native/batch": {
+      "diagnostic": "ValueError: rank 0 parent get_batch batch 0 child 0: singleton carried by get_batch with logical owner (0, 'get_batch', 1, 'cmd-3ec8e8dc6e2c')",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/native/batch/event_on/repetition0_sample14/simulation.log",
+        "sha256": "d1a0565598480a68af6ed4293ce8a4ed525cd749932caa6390c21103218e0d19"
+      }
+    },
+    "native/prepared-pp": {
+      "diagnostic": "Rank 1 parent send_forward batch 0 command ordinal 2: prepared trace changed source command or fields ['input__shape']",
+      "simulation_written": false,
+      "prepared_sha256": {
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.txt": "110a1b05b66cb8bfacf6b9a8ba2658f11083425974230a444ee03085040c8b19",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.txt": "c05cefc73aec1fdc5833bd31f0e9577b08beec01099c64ceef935b0fe29c2353"
+      }
+    },
+    "native/prepared-swap": {
+      "diagnostic": "Rank 0 parent forward_step batch 0 command ordinal 1: prepared trace changed source command or fields ['batch_id']",
+      "simulation_written": false,
+      "prepared_sha256": {
+        "rank0.txt": "bde7ab3d6d2ec611ecb946d8c543ff2ffe5a182a22a958f073c77357476eeedd",
+        "rank1.txt": "c27ec7065b6661dd6d4035e94c92b4fa0347dc20d21e9aae21a33bf871a347d1",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      }
+    },
+    "native/model": {
+      "diagnostic": "Model mode does not support CP2 attention: rank 0 parent forward_step batch 0 child 0: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '10123168434.21', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 10123168434.212696, 'launch_return_ms': 10123168434.400702}",
+      "simulation_written": false
+    },
+    "native/false-tp": {
+      "diagnostic": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child; resolved members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.07', 'timestamp': '10123168543.85', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "native/real-tp": {
+      "diagnostic": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child; resolved members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.07', 'timestamp': '10123168543.85', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0, 1], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'input_split_sizes': None, 'output_split_sizes': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/payload": {
+      "diagnostic": "ValueError: rank 0 parent forward_step batch 0 child 0: scheduled send_cp differs from {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/fixture/payload/event_on/repetition0_sample14/simulation.log",
+        "sha256": "39351c6107d708f30b7d7fdc6cf2922fba0539b32bd8e42c5f733600339064dd"
+      }
+    },
+    "fixture/nested": {
+      "diagnostic": "ValueError: rank 0 parent forward_step batch 0 child 0: scheduled send_cp differs from {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/fixture/nested/event_on/repetition0_sample14/simulation.log",
+        "sha256": "187ac5e34de5d3edd128adcee9abe010464f990503a8285939de496eeb465d3e"
+      }
+    },
+    "fixture/request": {
+      "diagnostic": "ValueError: rank 0 parent forward_step batch 0 child 0: transfer rep0/sample14/forward/mb0/cp0,1/inv0/round0/0->1 priced ('send_cp', 'cp', (0, 1), [0, 1], (1048576,), 'torch.bfloat16', 1048576), expected ('send_cp', 'cp', (0, 1), [0, 1], (1048576,), 'torch.bfloat16', 2097152)",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/fixture/request/event_on/repetition0_sample14/simulation.log",
+        "sha256": "465052a5e9d414f6256aee993e9fa98d60c26172eca6e0a77242a0ac798a1352"
+      }
+    },
+    "fixture/owner": {
+      "diagnostic": "ValueError: rank 0 parent get_batch batch 0 child 0: singleton carried by optimizer_step with logical owner (0, 'optimizer_step', 0, 'opt-r0')",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/fixture/owner/event_on/repetition0_sample14/simulation.log",
+        "sha256": "e067281b53b8253d83c293aad7aecc68281d530e0ca4e2d258344f4ff35768ef"
+      }
+    },
+    "fixture/batch": {
+      "diagnostic": "ValueError: rank 0 parent get_batch batch 0 child 0: singleton carried by get_batch with logical owner (0, 'get_batch', 1, 'get_batch-r0-1')",
+      "simulation_written": false,
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-faults/fixture/batch/event_on/repetition0_sample14/simulation.log",
+        "sha256": "13a93c2dc5e6c0ba319ed8b80fd5c7306fbd56b2f66fc31077bc0cc7ad115c97"
+      }
+    },
+    "fixture/prepared-pp": {
+      "diagnostic": "Rank 1 parent send_forward batch 0 command ordinal 2: prepared trace changed source command or fields ['input__shape']",
+      "simulation_written": false,
+      "prepared_sha256": {
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.txt": "d2df5fddd33143b1b894245d90db3625c5c177ff64163614cbb23ac149dc6d94",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.txt": "8afcbc96c8e1958e06df40a314ccb110e9ded081d3cad5afa02af6c03be69c87"
+      }
+    },
+    "fixture/prepared-swap": {
+      "diagnostic": "Rank 0 parent forward_step batch 0 command ordinal 1: prepared trace changed source command or fields ['batch_id']",
+      "simulation_written": false,
+      "prepared_sha256": {
+        "rank0.txt": "d4d3145de69632e3a2432fba7c5ea64de7f1d611d9cff84bb3e935aed4f13ce9",
+        "rank1.txt": "80ee3469dba882b3803444c49885db5f7c255490f54df845132ea3ac6ff1e87f",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      }
+    },
+    "fixture/model": {
+      "diagnostic": "Model mode does not support CP2 attention: rank 0 parent forward_step batch 0 child 0: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "simulation_written": false
+    },
+    "fixture/false-tp": {
+      "diagnostic": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child; resolved members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1202.1999999999998', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    },
+    "fixture/real-tp": {
+      "diagnostic": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child; resolved members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1202.1999999999998', 'input__shape': [128, 1], 'input__dtype': 'torch.float32', 'group': 'tp', 'group_ranks': [0, 1], 'async_op': False, 'reduce_op': 'RedOpType.SUM', 'source_rank': None, 'comm_func': 'allreduce'}",
+      "simulation_written": false
+    }
+  },
+  "contradictions_before_first_backend_request": {
+    "native/pp_one": {
+      "predictor_calls": 0,
+      "simulation_written": false,
+      "diagnostic": "ValueError: rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)"
+    },
+    "native/mp_op": {
+      "predictor_calls": 0,
+      "simulation_written": false,
+      "diagnostic": "ValueError: rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')"
+    },
+    "native/ep_shape": {
+      "predictor_calls": 0,
+      "simulation_written": false,
+      "diagnostic": "ValueError: rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')"
+    },
+    "fixture/pp_one": {
+      "predictor_calls": 0,
+      "simulation_written": false,
+      "diagnostic": "ValueError: rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)"
+    },
+    "fixture/mp_op": {
+      "predictor_calls": 0,
+      "simulation_written": false,
+      "diagnostic": "ValueError: rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')"
+    },
+    "fixture/ep_shape": {
+      "predictor_calls": 0,
+      "simulation_written": false,
+      "diagnostic": "ValueError: rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')"
+    }
+  },
+  "prior_rejections_and_readers": {
+    "misplaced": {
+      "formal": "ValueError: CP rank 0 parent get_batch batch 0 child 0: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+      "worker": "CP rank 0 parent get_batch batch 0 child 0: unexpected CP endpoint for group [0, 1]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}"
+    },
+    "unlabelled": {
+      "formal": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 1 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}",
+      "worker": "CP rank 0 parent dp_allreduce batch 0 child 1 bucket None: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False}"
+    },
+    "bad_extent": {
+      "formal": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 99999999}",
+      "worker": "CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 99999999}"
+    },
+    "duplicate": {
+      "formal": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0: duplicate child field group_ranks: trace_src_func=all_reduce,duration=0.0,timestamp=1025.3000000000004,group=dp,comm_func=allreduce,group_ranks=[0, 2],group_ranks=[0, 1],input__shape=[10000000],input__dtype=torch.float32,reduce_op=RedOpType.SUM,async_op=False,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=9999999",
+      "worker": "CP rank 0 parent dp_allreduce batch 0 child 0: duplicate child field group_ranks: trace_src_func=all_reduce,duration=0.0,timestamp=1025.3000000000004,group=dp,comm_func=allreduce,group_ranks=[0, 2],group_ranks=[0, 1],input__shape=[10000000],input__dtype=torch.float32,reduce_op=RedOpType.SUM,async_op=False,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=9999999"
+    },
+    "wrong-case": {
+      "formal": "ValueError: CP rank 0 parent forward_step batch 0 child 0: unexpected CP endpoint for group [0]: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}"
+    },
+    "expanded phase reader": "Rank-0 phase report does not support expanded context attention parents; use the attention report for arrival-to-join elapsed and compute children",
+    "expanded operation comparison": "Operation comparison does not support expanded context attention parents",
+    "removed endpoint": "rank 0 parent forward_step batch 0 child 0: expected one endpoint, scheduled 0: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+    "removed bucket": "rank 0 parent dp_allreduce batch 0 child 0: expected one dense_bucket, scheduled 0: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+    "duplicated bucket": "rank 0 parent dp_allreduce batch 0 child 0: expected one dense_bucket, scheduled 2: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 1], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+    "removed local singleton": "rank 0 parent get_batch batch 0 child 2: expected one singleton, scheduled 0: {'trace_src_func': 'broadcast', 'duration': '0.0', 'timestamp': '1000.1', 'input__shape': [1, 1, 256, 256], 'input__dtype': 'torch.bool', 'group': 'tp', 'group_ranks': [0], 'source_rank': 0, 'async_op': False, 'reduce_op': None, 'comm_func': 'broadcast'}",
+    "dense_te_cp1-reader": {
+      "schema_version": "sc26-ae-rank0-report-v1",
+      "model": "gpt175b",
+      "artifact_source": "prebaked",
+      "rank_id": 0,
+      "rank0_step_time_ms": 34.98,
+      "rank0_forward_step_duration_sum_ms": 8.0,
+      "rank0_backward_step_duration_sum_ms": 8.0,
+      "rank0_optimizer_step_duration_sum_ms": 0.5,
+      "rank0_comp_plus_comm_diagnostic_ms": 34.98,
+      "simulator_load_time_s": 1.0,
+      "simulator_execution_time_s": 1.0,
+      "simulator_wall_clock_s": 2.0
+    },
+    "profile CP2": "Profile mode does not support CP2 attention: rank 0 parent forward_step batch 0 child 0: {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}",
+    "CP2xTP2 simulate": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child; resolved members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.2', 'timestamp': '3.0', 'group': 'tp', 'group_ranks': [0, 1], 'comm_func': 'allreduce', 'input__shape': [128], 'input__dtype': 'torch.bfloat16'}",
+    "CP2xTP2 profile": "CP rank 0 parent forward_step batch 0 child 0: unsupported tp child; resolved members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.2', 'timestamp': '3.0', 'group': 'tp', 'group_ranks': [0, 1], 'comm_func': 'allreduce', 'input__shape': [128], 'input__dtype': 'torch.bfloat16'}",
+    "missing TP size": "'types.SimpleNamespace' object has no attribute 'tp_size'"
+  },
+  "focus_no_export": {
+    "test_invalid_sample_has_no_exp0": {
+      "diagnostic": "ValueError: rank 0 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(25600, 4096), dtype='torch.float32', reduction='RedOpType.SUM') disagrees with rank 2 parent dp_allreduce batch 0 child 1: PhysicalOperand(members=(0, 2), shape=(51200, 4096), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp1": {
+      "diagnostic": "ValueError: rank 0 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.MAX') disagrees with rank 2 parent optimizer_step batch 0 child 0: PhysicalOperand(members=(0, 2), shape=(1,), dtype='torch.float32', reduction='RedOpType.SUM')",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp2": {
+      "diagnostic": "ValueError: rank 1 parent send_forward batch 0 command ordinal 2: PhysicalOperand(members=(1, 3), shape=(64, 1, 4096), dtype='torch.bfloat16', reduction=None) disagrees with rank 3 parent recv_forward batch 0 command ordinal 0: PhysicalOperand(members=(1, 3), shape=(128, 1, 4096), dtype='torch.bfloat16', reduction=None)",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp3": {
+      "diagnostic": "ValueError: parent forward_step batch 0: CP rank 0 forward invocation 0 round 0 isend 0->2: unmatched endpoint; expected peer 1 in (0, 1)",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp4": {
+      "diagnostic": "ValueError: parent forward_step batch 0: CP rank 1 forward invocation 0 round 0: unmatched irecv 0->1; channel post 0: rank 0 sent {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}, rank 1 received {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '1100.12', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 1, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1100.12, 'launch_return_ms': 1100.1209999999999}",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp5": {
+      "diagnostic": "ValueError: parent backward_step batch 0: CP rank 1 backward invocation 0 round 1 irecv 0->1: unmatched endpoint; next round was 0",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp6": {
+      "diagnostic": "ValueError: parent backward_step batch 0: CP rank 0 backward invocation 0 round 1: missing isend 0->1",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp7": {
+      "diagnostic": "ValueError: parent forward_step batch 0: CP rank 1 forward invocation 0 round 0: unmatched irecv 0->1; channel post 0: rank 0 sent {'trace_src_func': 'isend', 'duration': '0.0', 'timestamp': '1000.11', 'group': 'cp', 'comm_func': 'isend', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1048576], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1000.11, 'launch_return_ms': 1000.111}, rank 1 received {'trace_src_func': 'irecv', 'duration': '0.0', 'timestamp': '1100.11', 'group': 'cp', 'comm_func': 'irecv', 'primitive': 'batch_isend_irecv', 'pass': 'forward', 'invocation': 0, 'round': 0, 'group_ranks': [0, 1], 'source_rank': 0, 'destination_rank': 1, 'input__shape': [1024, 1024], 'input__dtype': 'torch.bfloat16', 'payload_bytes': 2097152, 'op_semantics': 'async_launch', 'launch_start_ms': 1100.11, 'launch_return_ms': 1100.1109999999999}",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp8": {
+      "diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp9": {
+      "diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+      "simulation_written": false
+    },
+    "test_invalid_sample_has_no_exp10": {
+      "diagnostic": "ValueError: CP rank 0 parent dp_allreduce batch 0 child 0 bucket 0: invalid dense reduction; expected group=dp, members [0, 1]: {'trace_src_func': 'all_reduce', 'duration': '0.0', 'timestamp': '1025.3000000000004', 'group': 'dp', 'comm_func': 'allreduce', 'group_ranks': [0, 2], 'input__shape': [10000000], 'input__dtype': 'torch.float32', 'reduce_op': 'RedOpType.SUM', 'async_op': False, 'bucket_id': 0, 'bucket_offset': 0, 'bucket_numel_unpadded': 9999999}",
+      "simulation_written": false
+    }
+  },
+  "inputs": {
+    "native": {
+      "path": "/data/ycfeng/tmp/cp2-gpu-20261125/samples",
+      "sha256": {
+        "rank0.json": "7e5bccc742c3357aca8d1733ae630388a61322aa2c6fc5e4a73278215a2be950",
+        "rank0.txt": "b339478100fdba609464da608d2e48b8ed091e4cd4e3153dad7e53ef984e616b",
+        "rank1.json": "0be44e223626b9157d158cb77b90f3afeb59688a0302b27f476fd73b24938510",
+        "rank1.txt": "8a5624bf15c89f4d8a365646aa3f7023d024821a12559f659b1a7ae4541cbf18",
+        "rank2.json": "f79b2c8669ea24c64485842111d1c18986002018270f1658e0a975143a72232d",
+        "rank2.txt": "8356b56fadcb8798aa6a567d325c8459836bf45c99ce5339834fe6638abf815c",
+        "rank3.json": "89b7d72a39bcbb87c72bd3c086aca381eecbe648cbc79daa16c407714935153a",
+        "rank3.txt": "89d473069fdccee659e66b9f9b98129a90eed133a679e37bed03b54bf6267f60"
+      }
+    },
+    "review_fixture": {
+      "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/fixture",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      }
+    },
+    "focused_fixture": {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/native",
+      "sha256": {
+        "rank0.json": "0f75885e7c5270ccce6d4165898c4685952bcb5ea926de595f8b9a3e51188df9",
+        "rank0.txt": "d66be41fc941dbc642bd5d9a89ef6f6ad82f5c42eca8ba9b22bc36f391f85976",
+        "rank1.json": "ef1bc805adb754461f1426e0b7ebe30a3d7d464caf8aac8d076c359ebf426710",
+        "rank1.txt": "9014441651a82bc4262e5b873c2e260b49988b67ec86c7cab98a7256f560029f",
+        "rank2.json": "aa6bb553084e0359c196ac3d6353a2b96975ec405b881496629891944a76bbdf",
+        "rank2.txt": "4e2044f787bcd0dc732f5195d4dd495c66198f0945389ed32d756f053a28d589",
+        "rank3.json": "643f5897fc010f24aa304633e8028da4f41759767fa03be4354736678bae072d",
+        "rank3.txt": "290c49d3f72c871a78cbe63b58e83e951e393bc9c65c83e68ae7ad4fe4f39544"
+      }
+    }
+  },
+  "valid_replays": {
+    "native": {
+      "before": {
+        "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/native-replay/event_on/repetition0_sample14/simulation.json",
+        "sha256": "9d0f58f8d910b62473510e58f7d7c5e7f8211e5e28c6f08f1ce8e3a441f9e1af"
+      },
+      "after": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-native/event_on/repetition0_sample14/simulation.json",
+        "sha256": "4b7df3e03748d0095c93364d84bc49a229e574281bf95da08516fd644350badd"
+      },
+      "binding": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-native/event_on/repetition0_sample14/context_attention.json",
+        "sha256": "dbc2955cf87bdb752bfdddf8e97614bdffab9d3b3ca00b30fef7e911ec0bcfb3"
+      },
+      "step_ms": 411.97,
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rank_finish_ms": [
+        411.51,
+        411.97,
+        411.68,
+        411.74
+      ],
+      "placeholders": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        }
+      },
+      "parents": 32,
+      "pending_joins": [],
+      "unmatched": 0,
+      "reconciliation": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      },
+      "predictor_observer": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-native.calls",
+        "sha256": "d39843d74d5f716a1003fa0712873295ce9d42d15b8a21c181de2a020ee93d47"
+      },
+      "cp_requests": 768,
+      "pass_counts": {
+        "forward": 256,
+        "backward": 512
+      },
+      "charged_bytes": 1610612736,
+      "raw_children_per_rank": [
+        399,
+        399,
+        411,
+        411
+      ],
+      "raw_to_export": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/verify_checked.log",
+        "sha256": "7935100e76aaad8f72e46da952f7082118e450e4410fe55f05f68cefedd7ab42"
+      },
+      "remote_collectives": [
+        [
+          0,
+          "dp",
+          [
+            0,
+            1
+          ],
+          13760724992
+        ],
+        [
+          0,
+          "ep",
+          [
+            0,
+            2
+          ],
+          838860800
+        ],
+        [
+          0,
+          "mp",
+          [
+            0,
+            2
+          ],
+          4
+        ],
+        [
+          1,
+          "dp",
+          [
+            0,
+            1
+          ],
+          13760724992
+        ],
+        [
+          1,
+          "ep",
+          [
+            1,
+            3
+          ],
+          838860800
+        ],
+        [
+          1,
+          "mp",
+          [
+            1,
+            3
+          ],
+          4
+        ],
+        [
+          2,
+          "dp",
+          [
+            2,
+            3
+          ],
+          13727203328
+        ],
+        [
+          2,
+          "ep",
+          [
+            0,
+            2
+          ],
+          838860800
+        ],
+        [
+          2,
+          "mp",
+          [
+            0,
+            2
+          ],
+          4
+        ],
+        [
+          3,
+          "dp",
+          [
+            2,
+            3
+          ],
+          13727203328
+        ],
+        [
+          3,
+          "ep",
+          [
+            1,
+            3
+          ],
+          838860800
+        ],
+        [
+          3,
+          "mp",
+          [
+            1,
+            3
+          ],
+          4
+        ]
+      ],
+      "pipeline_views": 32,
+      "pipeline_operand": {
+        "shape": [
+          128,
+          1,
+          4096
+        ],
+        "dtype": "torch.bfloat16",
+        "bytes": 1048576
+      },
+      "changed_timestamps": {
+        "count": 5512,
+        "max_abs_ms": 3.126388037344441e-13,
+        "example_max": [
+          "/ranks/0/communication/327/join_time",
+          53.54,
+          53.54000000000031
+        ]
+      }
+    },
+    "base": {
+      "before": {
+        "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/focus/test_one_edge_moves_only_depen0/base/event_on/repetition0_sample14/simulation.json",
+        "sha256": "771400f634c7d268389eba50ef24c6aa9301fbe284d3759d38fc7d733dd3e9e1"
+      },
+      "after": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/base/event_on/repetition0_sample14/simulation.json",
+        "sha256": "b5f7233a1644ab244c9d8e5ab6f3ffb360c13f0bea2ae0a1ef6f080b6ab5f1e4"
+      },
+      "binding": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/base/event_on/repetition0_sample14/context_attention.json",
+        "sha256": "8010477a7b89a0d33e8993b3b24d470a67b2e6bd315e217d54ad7b8c16bd86c7"
+      },
+      "step_ms": 96.97,
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rank_finish_ms": [
+        96.97,
+        96.97,
+        96.97,
+        96.97
+      ],
+      "placeholders": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        }
+      },
+      "parents": 32,
+      "pending_joins": [],
+      "unmatched": 0,
+      "reconciliation": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      },
+      "predictor_observer": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/base.requests",
+        "sha256": "58b87c0dde4db8d2037f96b7e84f49a52dd6ac55b1e1e7703415b82a01d2c83c"
+      },
+      "cp_requests": 768,
+      "pass_counts": {
+        "forward": 256,
+        "backward": 512
+      },
+      "charged_bytes": 1610612736,
+      "changed_timestamps": {
+        "count": 5512,
+        "max_abs_ms": 1.6342482922482304e-13,
+        "example_max": [
+          "/ranks/2/communication/293/join_time",
+          61.16,
+          61.16000000000016
+        ]
+      }
+    },
+    "delay": {
+      "before": {
+        "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/focus/test_one_edge_moves_only_depen0/delay/event_on/repetition0_sample14/simulation.json",
+        "sha256": "778795a611545b3744eb6636ca7d2c4aaab244db53c591518e55b4f965e0c52c"
+      },
+      "after": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/delay/event_on/repetition0_sample14/simulation.json",
+        "sha256": "d49295f08cf9d1ce67642818d7f47a513d524e88976ba70a72c96b0ba440766c"
+      },
+      "binding": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/delay/event_on/repetition0_sample14/context_attention.json",
+        "sha256": "8010477a7b89a0d33e8993b3b24d470a67b2e6bd315e217d54ad7b8c16bd86c7"
+      },
+      "step_ms": 97.97,
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rank_finish_ms": [
+        97.97,
+        97.97,
+        97.97,
+        97.97
+      ],
+      "placeholders": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        }
+      },
+      "parents": 32,
+      "pending_joins": [],
+      "unmatched": 0,
+      "reconciliation": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      },
+      "predictor_observer": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/delay.requests",
+        "sha256": "29404cfe1445a3be0322f7f6512274d8800ab013c4f83c1bf2cd68f4b02e2b73"
+      },
+      "cp_requests": 768,
+      "pass_counts": {
+        "forward": 256,
+        "backward": 512
+      },
+      "charged_bytes": 1610612736,
+      "changed_timestamps": {
+        "count": 5512,
+        "max_abs_ms": 1.6342482922482304e-13,
+        "example_max": [
+          "/ranks/2/communication/293/join_time",
+          62.16,
+          62.16000000000016
+        ]
+      }
+    },
+    "backward": {
+      "before": {
+        "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/focus/test_one_edge_moves_only_depen0/backward/event_on/repetition0_sample14/simulation.json",
+        "sha256": "a9b4fb6cdc9558df00a897524b26a4bbc7afc0bd86ec6cf16a92c7e058d2388c"
+      },
+      "after": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/backward/event_on/repetition0_sample14/simulation.json",
+        "sha256": "ebd9804ce1c619e9616b1cd5a1b491986fd74cb153acad9bbb239b8e215b7656"
+      },
+      "binding": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/backward/event_on/repetition0_sample14/context_attention.json",
+        "sha256": "8010477a7b89a0d33e8993b3b24d470a67b2e6bd315e217d54ad7b8c16bd86c7"
+      },
+      "step_ms": 97.97,
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rank_finish_ms": [
+        97.97,
+        97.97,
+        97.97,
+        97.97
+      ],
+      "placeholders": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.02
+        }
+      },
+      "parents": 32,
+      "pending_joins": [],
+      "unmatched": 0,
+      "reconciliation": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      },
+      "predictor_observer": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_one_edge_moves_only_depen0/backward.requests",
+        "sha256": "8486eccf8a982c776a07ccf1c5861193d772d40e12b13855ec29994b873e5932"
+      },
+      "cp_requests": 768,
+      "pass_counts": {
+        "forward": 256,
+        "backward": 512
+      },
+      "charged_bytes": 1610612736,
+      "changed_timestamps": {
+        "count": 5512,
+        "max_abs_ms": 1.6342482922482304e-13,
+        "example_max": [
+          "/ranks/2/communication/293/join_time",
+          62.16,
+          62.16000000000016
+        ]
+      }
+    },
+    "subtick": {
+      "before": {
+        "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/focus/test_substep_work_reaches_the_0/substep/event_on/repetition0_sample14/simulation.json",
+        "sha256": "c7181493efe4d91cbe3bda048dfaaa1947ea6d8e00c9e9f3663bdfadd87d182a"
+      },
+      "after": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_substep_work_reaches_the_0/substep/event_on/repetition0_sample14/simulation.json",
+        "sha256": "d384f625b63e4ce12488797e64c50aa81259d025427b2ea6320601e727ebe0bb"
+      },
+      "binding": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus/test_substep_work_reaches_the_0/substep/event_on/repetition0_sample14/context_attention.json",
+        "sha256": "c163ba392669f99d6da7bb478b5d84378d613823863bf8d43cda838e3174df66"
+      },
+      "step_ms": 90.81,
+      "completed_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rank_finish_ms": [
+        90.81,
+        90.81,
+        90.81,
+        90.81
+      ],
+      "placeholders": {
+        "forward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.004
+        },
+        "backward": {
+          "remainder_ms": 0.13,
+          "partial_ms": 0.1,
+          "correction_ms": 0.004
+        }
+      },
+      "parents": 32,
+      "pending_joins": [],
+      "unmatched": 0,
+      "reconciliation": {
+        "source_children": 1620,
+        "accounted_children": 1620,
+        "scheduled_endpoints": 1536,
+        "scheduled_dense_buckets": 4,
+        "scheduled_other_collectives": 8,
+        "local_singletons": 72
+      },
+      "changed_timestamps": {
+        "count": 5514,
+        "max_abs_ms": 0.00400000000007239,
+        "example_max": [
+          "/ranks/0/communication/130/join_time",
+          25.58,
+          25.58400000000007
+        ]
+      },
+      "handoffs": {
+        "rank0/forward/mb0": {
+          "before": {
+            "parent_finish": 4.613999999999998,
+            "send_arrival": 4.61,
+            "recv_arrival": 0,
+            "transport_finish": 4.77,
+            "peer_finish": 4.77,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 4.613999999999998,
+            "send_arrival": 4.613999999999998,
+            "recv_arrival": 0,
+            "transport_finish": 4.773999999999998,
+            "peer_finish": 4.773999999999998,
+            "duration": 0.16
+          }
+        },
+        "rank0/forward/mb1": {
+          "before": {
+            "parent_finish": 25.58400000000007,
+            "send_arrival": 25.58,
+            "recv_arrival": 15.27,
+            "transport_finish": 25.74,
+            "peer_finish": 25.74,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 25.58400000000007,
+            "send_arrival": 25.58400000000007,
+            "recv_arrival": 15.267999999999985,
+            "transport_finish": 25.74400000000007,
+            "peer_finish": 25.74400000000007,
+            "duration": 0.16
+          }
+        },
+        "rank0/forward/mb2": {
+          "before": {
+            "parent_finish": 46.554000000000016,
+            "send_arrival": 46.55,
+            "recv_arrival": 36.24,
+            "transport_finish": 46.71,
+            "peer_finish": 46.71,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 46.554000000000016,
+            "send_arrival": 46.554000000000016,
+            "recv_arrival": 36.23800000000001,
+            "transport_finish": 46.71400000000001,
+            "peer_finish": 46.71400000000001,
+            "duration": 0.16
+          }
+        },
+        "rank0/forward/mb3": {
+          "before": {
+            "parent_finish": 67.52400000000002,
+            "send_arrival": 67.52,
+            "recv_arrival": 57.21,
+            "transport_finish": 67.68,
+            "peer_finish": 67.68,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 67.52400000000002,
+            "send_arrival": 67.52400000000002,
+            "recv_arrival": 57.207999999999984,
+            "transport_finish": 67.68400000000001,
+            "peer_finish": 67.68400000000001,
+            "duration": 0.16
+          }
+        },
+        "rank1/forward/mb0": {
+          "before": {
+            "parent_finish": 4.613999999999998,
+            "send_arrival": 4.61,
+            "recv_arrival": 0,
+            "transport_finish": 4.77,
+            "peer_finish": 4.77,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 4.613999999999998,
+            "send_arrival": 4.613999999999998,
+            "recv_arrival": 0,
+            "transport_finish": 4.773999999999998,
+            "peer_finish": 4.773999999999998,
+            "duration": 0.16
+          }
+        },
+        "rank1/forward/mb1": {
+          "before": {
+            "parent_finish": 25.58400000000007,
+            "send_arrival": 25.58,
+            "recv_arrival": 15.27,
+            "transport_finish": 25.74,
+            "peer_finish": 25.74,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 25.58400000000007,
+            "send_arrival": 25.58400000000007,
+            "recv_arrival": 15.267999999999985,
+            "transport_finish": 25.74400000000007,
+            "peer_finish": 25.74400000000007,
+            "duration": 0.16
+          }
+        },
+        "rank1/forward/mb2": {
+          "before": {
+            "parent_finish": 46.554000000000016,
+            "send_arrival": 46.55,
+            "recv_arrival": 36.24,
+            "transport_finish": 46.71,
+            "peer_finish": 46.71,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 46.554000000000016,
+            "send_arrival": 46.554000000000016,
+            "recv_arrival": 36.23800000000001,
+            "transport_finish": 46.71400000000001,
+            "peer_finish": 46.71400000000001,
+            "duration": 0.16
+          }
+        },
+        "rank1/forward/mb3": {
+          "before": {
+            "parent_finish": 67.52400000000002,
+            "send_arrival": 67.52,
+            "recv_arrival": 57.21,
+            "transport_finish": 67.68,
+            "peer_finish": 67.68,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 67.52400000000002,
+            "send_arrival": 67.52400000000002,
+            "recv_arrival": 57.207999999999984,
+            "transport_finish": 67.68400000000001,
+            "peer_finish": 67.68400000000001,
+            "duration": 0.16
+          }
+        },
+        "rank2/backward/mb0": {
+          "before": {
+            "parent_finish": 15.107999999999985,
+            "send_arrival": 15.11,
+            "recv_arrival": 4.77,
+            "transport_finish": 15.27,
+            "peer_finish": 15.27,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 15.107999999999985,
+            "send_arrival": 15.107999999999985,
+            "recv_arrival": 4.773999999999998,
+            "transport_finish": 15.267999999999985,
+            "peer_finish": 15.267999999999985,
+            "duration": 0.16
+          }
+        },
+        "rank2/backward/mb1": {
+          "before": {
+            "parent_finish": 36.07800000000001,
+            "send_arrival": 36.08,
+            "recv_arrival": 25.74,
+            "transport_finish": 36.24,
+            "peer_finish": 36.24,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 36.07800000000001,
+            "send_arrival": 36.07800000000001,
+            "recv_arrival": 25.74400000000007,
+            "transport_finish": 36.23800000000001,
+            "peer_finish": 36.23800000000001,
+            "duration": 0.16
+          }
+        },
+        "rank2/backward/mb2": {
+          "before": {
+            "parent_finish": 57.04799999999999,
+            "send_arrival": 57.05,
+            "recv_arrival": 46.71,
+            "transport_finish": 57.21,
+            "peer_finish": 57.21,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 57.04799999999999,
+            "send_arrival": 57.04799999999999,
+            "recv_arrival": 46.71400000000001,
+            "transport_finish": 57.207999999999984,
+            "peer_finish": 57.207999999999984,
+            "duration": 0.16
+          }
+        },
+        "rank2/backward/mb3": {
+          "before": {
+            "parent_finish": 78.0180000000002,
+            "send_arrival": 78.02,
+            "recv_arrival": 67.68,
+            "transport_finish": 78.18,
+            "peer_finish": 78.18,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 78.0180000000002,
+            "send_arrival": 78.0180000000002,
+            "recv_arrival": 67.68400000000001,
+            "transport_finish": 78.1780000000002,
+            "peer_finish": 78.1780000000002,
+            "duration": 0.16
+          }
+        },
+        "rank3/backward/mb0": {
+          "before": {
+            "parent_finish": 15.107999999999985,
+            "send_arrival": 15.11,
+            "recv_arrival": 4.77,
+            "transport_finish": 15.27,
+            "peer_finish": 15.27,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 15.107999999999985,
+            "send_arrival": 15.107999999999985,
+            "recv_arrival": 4.773999999999998,
+            "transport_finish": 15.267999999999985,
+            "peer_finish": 15.267999999999985,
+            "duration": 0.16
+          }
+        },
+        "rank3/backward/mb1": {
+          "before": {
+            "parent_finish": 36.07800000000001,
+            "send_arrival": 36.08,
+            "recv_arrival": 25.74,
+            "transport_finish": 36.24,
+            "peer_finish": 36.24,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 36.07800000000001,
+            "send_arrival": 36.07800000000001,
+            "recv_arrival": 25.74400000000007,
+            "transport_finish": 36.23800000000001,
+            "peer_finish": 36.23800000000001,
+            "duration": 0.16
+          }
+        },
+        "rank3/backward/mb2": {
+          "before": {
+            "parent_finish": 57.04799999999999,
+            "send_arrival": 57.05,
+            "recv_arrival": 46.71,
+            "transport_finish": 57.21,
+            "peer_finish": 57.21,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 57.04799999999999,
+            "send_arrival": 57.04799999999999,
+            "recv_arrival": 46.71400000000001,
+            "transport_finish": 57.207999999999984,
+            "peer_finish": 57.207999999999984,
+            "duration": 0.16
+          }
+        },
+        "rank3/backward/mb3": {
+          "before": {
+            "parent_finish": 78.0180000000002,
+            "send_arrival": 78.02,
+            "recv_arrival": 67.68,
+            "transport_finish": 78.18,
+            "peer_finish": 78.18,
+            "duration": 0.16
+          },
+          "after": {
+            "parent_finish": 78.0180000000002,
+            "send_arrival": 78.0180000000002,
+            "recv_arrival": 67.68400000000001,
+            "transport_finish": 78.1780000000002,
+            "peer_finish": 78.1780000000002,
+            "duration": 0.16
+          }
+        }
+      },
+      "rank0_corrections": [
+        256,
+        1.024,
+        1.0240000000001355
+      ]
+    }
+  },
+  "every_changed_export_value": {
+    "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/timing-deltas.json",
+    "sha256": "8d1ce22fe78937c35945b10b9ac8bcb06a6398604570e2ffd51da42b329c5606",
+    "format": "by arm: [JSON pointer, old ms, new ms]; absolute output paths excluded",
+    "reason": "Full precision on PP arrival, joint transport start and finish also propagates into later attention intervals. No other simulated field changed."
+  },
+  "non_cp_differential": {
+    "real": {
+      "samples": {
+        "repetition0_sample10": {
+          "step_ms": 588.0,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample10/simulation.json",
+            "sha256": "5c22fd3c3ca41116af209653cd629646814059bdc0b8d66b46c51c073b206012"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample10/simulation.json",
+            "sha256": "5384b4e24323810e8d59be5fe39d525ed5c313c58288e74968c98b9ff89e080c"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample10/simulation.json",
+            "sha256": "cd628d1893d4c7dcba883d8b85e58efb57fa0fb3f555b677209fa224c5606993"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "8276db8da65bbbc172012517dbd68482ecc0a17ab40f87baed9c5794235e38ed",
+            "rank1.txt": "ac696343801befeaa39d3464bba822bbaa58c5fadbdeaa530761d71c919c65bc",
+            "rank2.txt": "5462b34b07243c457de71891ed5ec0289d2956b28639090f86d195d9d2e978f2",
+            "rank3.txt": "57ef8f855b1c455369d4ecd9ed39948b30b491957d8573c1d819d6c38342889d"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample11": {
+          "step_ms": 1213.95,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample11/simulation.json",
+            "sha256": "39fab772b0e37883ff2799b31e05d54f2f98cd6c726adb7b914136fc22a75896"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample11/simulation.json",
+            "sha256": "253c461d9e1cfcce385812bd2846d32023d0b90f4b8ddc5b160caa522cda90c6"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample11/simulation.json",
+            "sha256": "4e9333d44e9ec257c062e59c028019c069eadd2c53438d15f0bc4112e1e5d0df"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "e6c8f51430cf7470cae5bef3cdc2fd91df24dbd7b864802895d10757e08adab9",
+            "rank1.txt": "b620de7bc15db78b1b9aabed560ada79d5b2b17a63f35227defc8d86e5db4261",
+            "rank2.txt": "23573e6edb23237882f4fb70785cf5b473553e8ba98a775c2da4bf4c88dc7ef8",
+            "rank3.txt": "e454d0ba583c678f4354b8cb884e0e8f3148ac2ed7f62eec89cffd0c091b74e5"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample12": {
+          "step_ms": 569.91,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample12/simulation.json",
+            "sha256": "9af7dca8f7e396343ebf459226bcce68bda831b54dcbcb231a45cbb9e3588b27"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample12/simulation.json",
+            "sha256": "1aafa8db39ae13e267edc89dec4e5fa3471f0c8795780ef3ada64a24a1c2f806"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample12/simulation.json",
+            "sha256": "dbb8fc788de0a2345e33ff416bc29f1c3254eb3560a418e0668c6be77745f623"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "cca575d4afb7a4409b806e4c2697505192b1923692d7602fa04cc24ac8878922",
+            "rank1.txt": "6f5768a4b5a43e3e4cd2494bd6f3e1fdc6ad15f26a94ccd33a0462f8b045d846",
+            "rank2.txt": "2ca56e2a4fb82e4ac26798a27bd2aad2a747b36e667b70f9ea2a6c986142e0ce",
+            "rank3.txt": "f8cd59d2feba02dcc2647820b3f45e9f8ef0aad3108d8727ccd8eeb3946f21e3"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample13": {
+          "step_ms": 594.38,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample13/simulation.json",
+            "sha256": "24ba5efd5f73ba323802c3e4df4dc3e3944952040e3241bea8569a7e101f3b6b"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample13/simulation.json",
+            "sha256": "afabc4293cd0551d2b301e224a077d557f8e1822b49da401c77fdf5d46b03597"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample13/simulation.json",
+            "sha256": "9503f3e4dd761939ac4fd60913159e9fa217cb07c2a8c59f1b8dfeea1f45ab48"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "46be8c9afcbc88a943d2e09b91796def14b9b4e4f7d40720f1d4a42da6242496",
+            "rank1.txt": "a5f6fdef8084e6d3097702f3879573327816dea704b86de634329cd4bb977b66",
+            "rank2.txt": "8ad3f5dc325afbbbe9c32df5c71fe0d1b1072ddef28e72da90036ee1696da1b6",
+            "rank3.txt": "b04189f6d947a8fcaa228782452df48ed7c61203941a0641437473b95254cc85"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample14": {
+          "step_ms": 582.78,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample14/simulation.json",
+            "sha256": "4ec424fbcb6cb4e5a517ae41483582e93b070245b53d6f52eb152348d6ad31f9"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample14/simulation.json",
+            "sha256": "ffcf1001c5cb897f7964392df917165d3cea53671427f2bbc30b3bf0fce78096"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample14/simulation.json",
+            "sha256": "90cb3c199a05cbff2e8657af3c9b78c8b59a1b78b3c50451d76d85febf228339"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "7484fed8edcfcf2c09d571c44a09fd9eae82f4cfbcf9ad74cc0f3d5cff08f7b5",
+            "rank1.txt": "d45b60856e42403088acb0686dbe4a181c96cc4d6c3859a9670f130abc81d3ce",
+            "rank2.txt": "383baa639f7fd6af8085175e40f50fe8947326c1d767eab0f7e099ce06964f5f",
+            "rank3.txt": "a5829f2383d4154a6bc1969910a111520791360cb803d88e9372de3450d96589"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample5": {
+          "step_ms": 581.52,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample5/simulation.json",
+            "sha256": "4b5303b11e0e5b33028bf0b0af3fb7874742f115abfc9d933cacce640f4968d7"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample5/simulation.json",
+            "sha256": "32e2fe4df7ecb2bf14467bec8d500cfb149a681cb77d11b0dee068fabde42c43"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample5/simulation.json",
+            "sha256": "6bf1e7f4c96be72ade0b9d2c8030c47c51f7da01424e698767be979018aa6fa8"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "66f16ece3461ce0add2a10ff1cdce5540a111f5cbcd551c7c2a64d0fabdb07af",
+            "rank1.txt": "6584cfd206756b0491a478594b6bd996d800ecfa65afdefe67c0e13b79cf5a03",
+            "rank2.txt": "05ad60524f785a3cf327f55ed28b0eb8d2e2f680ed1ee0db3e78b82085b6ef3e",
+            "rank3.txt": "0b72575634aeee64487a0d52fbc6ce52bcdba9b2e231fa9c2d653ea2343ccbe6"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample6": {
+          "step_ms": 581.63,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample6/simulation.json",
+            "sha256": "f80b79870ce09acf1984291c3e2e371499a79c09a9ddb03dbdb401a09d894fe1"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample6/simulation.json",
+            "sha256": "7ca2a2acace5553569fe0289ab2c340814b73e399e3dfef0a2e5d00c604dac86"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample6/simulation.json",
+            "sha256": "aa2f203475b4af584893af52654d9129343b092cb7abe11f2e56eca69aa7920a"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "a79e8e1fe7533a42f9b2adb472b78dac6af8d672446a043e27bd2d141a9978e6",
+            "rank1.txt": "0a4afb76447b3c53d75d6e338cc63b8a055add8cfa2ca02143cacd5fbbfb75ec",
+            "rank2.txt": "c4220d9cee9a3584af0e985cab01031c31e2faa6d454437b40f253946ff877ab",
+            "rank3.txt": "f0bfd1907f8c0df8bd7455762c81aafcb0b40212c615cbf33aebde347f38c7c5"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample7": {
+          "step_ms": 655.5,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample7/simulation.json",
+            "sha256": "a49487d7d5263c892dde6d2c49d0ca7325f1de75a93ee11fe91bef58af0f8e8d"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample7/simulation.json",
+            "sha256": "58ec73932a83b8c64ee1772cfeb1b7cf5d16928edb8c618a72b02edc499b1dd0"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample7/simulation.json",
+            "sha256": "489fd3ffd989b3254f5ca01ad8e159bdcff818ad01840992e02c5e95fda1d999"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "c92f21d772b200153c9a3afdac2654c1a16ac6e1de0b7263012f62694cc8923c",
+            "rank1.txt": "7be8f8f848bd2df2e2cedf4db29f9222be69431cecaaaff4992ed2ea6e870434",
+            "rank2.txt": "d68bf8a7aee336583ea2799644ecb68940b31f573c8ca62081221d875c4c585a",
+            "rank3.txt": "b723eb415e00792ea8b68b34abb8ac557058cc57f81bdd9fd00311daef651db1"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample8": {
+          "step_ms": 586.08,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample8/simulation.json",
+            "sha256": "bb50772d192847bd210a44185c52448bbf221787b267493d8c2b399d374ec118"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample8/simulation.json",
+            "sha256": "bc17a4c16945b9f22a93429a6d31d8410cd53d5f03fce7b349c5d170c05bfb12"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample8/simulation.json",
+            "sha256": "796ead076f345f463dce112468258151788d162ce7dc81952522566a8ce2e596"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "e85c9ac73682f69cfa0b6b4fced8f9c76615ce67f0e9ce8435f4b76ec58cf04a",
+            "rank1.txt": "be1a5a81a167a1a0ba2ab920fdbda7fe9dd02e769bdd1e8e9b98c1e58ab616f9",
+            "rank2.txt": "d038521bf6aabe2a882276a75e614e691d91b5fff1657539e8e65d20dc46a8fa",
+            "rank3.txt": "e9f58510ebcae87a08f38fe1bd6b8e4d42f9caccab428265696234fd7aad1eb9"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        },
+        "repetition0_sample9": {
+          "step_ms": 589.3,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real/event_on_nvtx/repetition0_sample9/simulation.json",
+            "sha256": "5e22324b2dc3f626637e76437c41f604ce0d1fd83f137a96f1875ecb76eec9f2"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/real/event_on_nvtx/repetition0_sample9/simulation.json",
+            "sha256": "22f198c32b7afb9e8966b69f8630abdb486b95f407a08ce5a26c33de85299afc"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/before/event_on_nvtx/repetition0_sample9/simulation.json",
+            "sha256": "fa11b149f3ab081e1731951f12d004734a51a8112a9ba44b58e64dee9191c9d6"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "a08ac5e5249da2e66e3e827fc782703d4d8616294a87be9cf0ac7b118c9a33a7",
+            "rank1.txt": "1d47bff5319d5c65079f407ea3514b73075b20e6b994523a13e7d2db1f1de1dd",
+            "rank2.txt": "1f689b41ec0394a5ebf285333d6177ce7ac86ffc2158b5f55d65d1b506c4de83",
+            "rank3.txt": "98d1b39a9728fd9cc47de8efab891bd81d20e7b25bbe505627048980dcef1cda"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/real.requests",
+            "sha256": "1c94f5d949dcb38e3bbb78b20162f803a7a5698a545fcf1df79dea3713324828"
+          }
+        }
+      },
+      "identical_requests": 180,
+      "checked": "per-rank operations including timings, completion, prepared rank bytes, predictor log bytes; compared to both review 10f1431 and 3714c11 outputs"
+    },
+    "six": {
+      "samples": {
+        "dense": {
+          "step_ms": 35.27,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/dense/event_on/repetition0_sample0/simulation.json",
+            "sha256": "a35178437dd11173d46269ffaa29e410d0803804ce976d7b144e743f6b64d4bd"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/six/dense/event_on/repetition0_sample0/simulation.json",
+            "sha256": "028387dd30b9e3fa1eb0962f40c9bc042a150a1ab645ef359633e23fc41c7754"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before/dense/event_on/repetition0_sample0/simulation.json",
+            "sha256": "56481ce85585f44be6209ddc2bb0f2eace8450a76955c096085ed1a87c13661e"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "b3bfbf2f7168212abdf34a39268a47a3042bdbd074f2a35610e86d58cb0dc664",
+            "rank1.txt": "e5f03f89757b098556b24046e5ed4e745b59acabaf0601ac98be47b2b40f1a74",
+            "rank2.txt": "00a30438fe5da7474e343e76439c3c6a06ff2974e361a9641f3de9c577e318a0",
+            "rank3.txt": "b5174e8bb618dab2e4877ee069bb540d9639eb7cb50174428fc9c553c7cff289"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/dense.requests",
+            "sha256": "da2c665235a5d5dd8211019a579a3dca942beee59687f13f6531393a9502e3f5"
+          }
+        },
+        "dense_overlap": {
+          "step_ms": 34.87,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/dense_overlap/event_on/repetition0_sample0/simulation.json",
+            "sha256": "50d730090574c89dbdb9cf8fd9bb52286d727203dcf78c7ec205dd49e1ccf627"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/six/dense_overlap/event_on/repetition0_sample0/simulation.json",
+            "sha256": "f1e4e348975032eda025cb4c86ef53ab49d3a4a0b0d1688cd0588ce1d2700f22"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before/dense_overlap/event_on/repetition0_sample0/simulation.json",
+            "sha256": "e9df87fee6fe631ec056bba0f30e14bcb0207203786012cc6f8cc1f28ce2887c"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "8d47d8a8b4920cbbf878df8eee923c5c54259ca3a0b5408edca6b221b55dec94",
+            "rank1.txt": "77c7a2737f61a27208adc97d691808ceeb547d83e604884c7c3d2c53deb6c4a3",
+            "rank2.txt": "d010c511345406aa3958df8718adf0e00560d838a49d8c94e985dbc52246a0e9",
+            "rank3.txt": "863908d1cd72d4d02f7b5f77d8047baadd22b94072cd767f8e56e22a599ba112"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/dense_overlap.requests",
+            "sha256": "bef10714c25e65a9e0c9b62464ed88a4b0154705a499eb5e4e597a0d3909addf"
+          }
+        },
+        "dense_te_cp1": {
+          "step_ms": 34.98,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/dense_te_cp1/event_on/repetition0_sample0/simulation.json",
+            "sha256": "678d3941b7bc2477dd80de70af61b795f4ddb537a64ab0c089fa5e08b7e1fad0"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/six/dense_te_cp1/event_on/repetition0_sample0/simulation.json",
+            "sha256": "bd8b80de9facdf6cae34bfcb41de9eccf1badeacd716eb44982e4ba278b0735a"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before/dense_te_cp1/event_on/repetition0_sample0/simulation.json",
+            "sha256": "874ca59a37771675615dc53091e096ff7e6e4471a5d381b8f04dc33e9b0820bf"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "b3bfbf2f7168212abdf34a39268a47a3042bdbd074f2a35610e86d58cb0dc664",
+            "rank1.txt": "a5163c1ea57f1a53ecb6f2b9381d2d82e047c0115f79d4c706290eaac4f5f95b"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/dense_te_cp1.requests",
+            "sha256": "4bf47f9c7e408616489d022ea6b791ff8bbff785a95c4adb6172336e3e3f9a1b"
+          }
+        },
+        "expert_replicas": {
+          "step_ms": 72.06,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/expert_replicas/event_on/repetition0_sample0/simulation.json",
+            "sha256": "339856c2be2a8ebcd3f3d6d78b58d8786c568ef5777dead5d396b52c062b0801"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/six/expert_replicas/event_on/repetition0_sample0/simulation.json",
+            "sha256": "a56887e518e757d295ca970747b8286a15565f08dbb6b334dcb025fa8c8521e5"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before/expert_replicas/event_on/repetition0_sample0/simulation.json",
+            "sha256": "c94ad9b94ff40d48b85b13dc5ad9428871863dd4da79b25c0508509c1cb3316e"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "5649c5d9e2a11c114f5c165998920cf57214671446168d7d026195896762451d",
+            "rank1.txt": "2cca818b776e2bd8c680e8efd6e6013947791e941bfaa49370ee8293cd4af60a",
+            "rank2.txt": "c935d5199358fbc6749ec84f7553b056bfa7e8c9e9dff17296950f8edb985b9c",
+            "rank3.txt": "36ccf013d7dfc204857a468b76699ad0459b428e679c81ddb700ff2aba335019",
+            "rank4.txt": "89ab867fecb7157802368a7cdaf4f2d42d836cb37b18c7adf079bc0ffa28369a",
+            "rank5.txt": "c380868a593aafb7178c4572b54b621f572e91525c6c482d37d861b2471484de",
+            "rank6.txt": "c5ef76490132bbf729e607d4cadf0f09ff5191b9bf9d929a6287e795d236cb75",
+            "rank7.txt": "379e3e73d40abd72d8a476538a7eda23931451133344690f86096b869a137889"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/expert_replicas.requests",
+            "sha256": "514e07bbf85d761a20cbb77787db270d326fe5ef77ff100dd0dd0defd8259d84"
+          }
+        },
+        "expert_replicas_overlap": {
+          "step_ms": 36.86,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/expert_replicas_overlap/event_on/repetition0_sample0/simulation.json",
+            "sha256": "d18324d03a5d268a5bc174b8c852a272797fb501c2b351e1a0e8a2084b7d7d4d"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/six/expert_replicas_overlap/event_on/repetition0_sample0/simulation.json",
+            "sha256": "1c6b58afc334e5c8d0df1c5a66d5cbd7e5d9b8a194b55ce3a56382cea2b8595e"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before/expert_replicas_overlap/event_on/repetition0_sample0/simulation.json",
+            "sha256": "bc1c485c903b0c812fb3d17e73917154d040180d89dfeb55237ae6192285e220"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "85fccf09f27791a51ba5fd507228eddb1e677777d206aed192885490bc354abc",
+            "rank1.txt": "08874bedfd3a603256bc18b1419fa6f86f56425aa04d970b7a6b9609b7c27ef3",
+            "rank2.txt": "e6090c5bc2214a3783eeb5f98eaeb61ff677cc1b2e9539124218127435cf5454",
+            "rank3.txt": "85575a2505fc0f632ebe2c8eaee4aa8c6fc20f66456ef007488aae3e66d7cf58",
+            "rank4.txt": "ed7ca8fc0e9300e6f31f277fbe02dc41937462d73a9bcbb5c7c4b98b921fd778",
+            "rank5.txt": "e0370f3918291148d350e320a871ce6084fe0cd744141c98fef355c9ada71274",
+            "rank6.txt": "b6f8b0e8741873e054d57e24be8fa6f1605288c5b6bb4617d28a225fb27f0ce7",
+            "rank7.txt": "da2689a32e99228341d88e3ffc1461efa8b9ce453db39a1eec5a637d0d092341"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/expert_replicas_overlap.requests",
+            "sha256": "f89cce125defcb8c9b0d7d9cd1b2d43a0bdc2f5a9767851004013aeb413fd4e1"
+          }
+        },
+        "tensor_parallel": {
+          "step_ms": 74.23,
+          "output": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/tensor_parallel/event_on/repetition0_sample0/simulation.json",
+            "sha256": "7b43de410cc1950367f7ab5dd36e3e5e93413e4faa796ca6a15af3b097be7aec"
+          },
+          "output_review": {
+            "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/six/tensor_parallel/event_on/repetition0_sample0/simulation.json",
+            "sha256": "e7f6a2a16fd5392f2cf1a51de3bcb27ebfa371949defe2228c4aea82bf6a484a"
+          },
+          "output_3714c11": {
+            "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/six-before/tensor_parallel/event_on/repetition0_sample0/simulation.json",
+            "sha256": "233a0e94b6416e6c3db5c02ae93eab260a60ab8e0ba7e762d647f14488283425"
+          },
+          "prepared_sha256": {
+            "rank0.txt": "1dc0b861431c25a4e27d9122c3438d7db292e94145b1a64e67f9ba1d6ed6b70e",
+            "rank1.txt": "8eed5c4a21ea4017c20dd9d73ce8fa041b974ec683278c5851405e4a8b4ff8b2",
+            "rank2.txt": "69584777d21227b201fd7e485898ea74f71377291037d05ef11c9eb9f897d22d",
+            "rank3.txt": "25b0e9a3eef99a3b2ecccd7a80ae8b7b3bcc55365e76df6af040ea5ad3b3062f",
+            "rank4.txt": "fa09d875711318c5eb013bb0de58bb3f2dca597d3d52e7ee2fdc1f242df34c0b",
+            "rank5.txt": "b3fe5707e09615ad4472ca59ed378ccb76f6a84ee3a699b50a511abc20c32c1f",
+            "rank6.txt": "3e01a6c8f055b4e89c5519335bf1737dd714933382d6d85a0f611c0f9e2452b1",
+            "rank7.txt": "5f1924e7710a8dc4cb197a90504d5524fba54b23522da01726f0c5772af51e71"
+          },
+          "predictor_log": {
+            "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/six/tensor_parallel.requests",
+            "sha256": "1bced1c61245bd28eed7c111ae863491de79cd5ebd9e00bf8dbe3877ce38b028"
+          }
+        }
+      },
+      "identical_requests": 508,
+      "checked": "per-rank operations including timings, completion, prepared rank bytes, predictor log bytes; compared to both review 10f1431 and 3714c11 outputs"
+    }
+  },
+  "tests": {
+    "engine": {
+      "raw": "FAIL",
+      "failure_id_comparison": "PASS",
+      "summary": "9 failed, 187 passed, 9 warnings, 3 errors in 21.81s",
+      "ids": [
+        "ERROR megatron-sim-engine/tests/unit/test_build_ddp_slowdown_assets.py",
+        "ERROR megatron-sim-engine/tests/unit/test_collective_sim_profiles.py",
+        "ERROR megatron-sim-engine/tests/unit/test_prepare_case_kernel_metrics.py",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_reducescatter_flow",
+        "FAILED megatron-sim-engine/tests/integration/test_cc_backend_integration.py::test_collective_sim_backend_uses_global_placement_from_mpu",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_dense_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_optimization.py::test_moe_model_optimization",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_file_as_report_output_directory",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_cli_rejects_missing_optimizer_in_generated_schedule",
+        "FAILED megatron-sim-engine/tests/integration/test_rank0_report_integration.py::test_generated_pp2_schedule_produces_rank0_json_and_markdown",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_collective_sim.py::test_collective_sim_backend_fail_fast_on_nonzero_zero_duration",
+        "FAILED megatron-sim-engine/tests/unit/test_cc_backend_registry.py::test_default_config_uses_collective_sim_backend"
+      ],
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/checked-engine.log",
+        "sha256": "9eb09f69a56fd3306af99c29a568738384b3386d3bae99443a4cbd3923b770a4"
+      }
+    },
+    "prof": {
+      "raw": "FAIL",
+      "failure_id_comparison": "PASS",
+      "summary": "21 failed, 855 passed, 3 warnings, 1 error in 152.88s (0:02:32)",
+      "ids": [
+        "ERROR tests/unit_tests/profiler/test_scaling_replay_cache_paths.py",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[0]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[1]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[2]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_dense_fake_policy_qualifies_all_nine_provenance_groups_per_stage[3]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[0-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[1-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[2-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[3-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[4-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[5-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[6-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-expert_replicas]",
+        "FAILED tests/unit_tests/profiler/test_target_dense_residuals.py::test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage[7-tensor_parallel]",
+        "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_capture_shutdown_releases_target_process_groups"
+      ],
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-prof.log",
+        "sha256": "e35fe5afcd056aa8b58e0f64a633cc2ee24104c04fa4cda321a443468dd6490d"
+      }
+    },
+    "focused": {
+      "result": "PASS",
+      "summary": "33 passed, 1 warning in 58.51s",
+      "log": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/final-focus.log",
+        "sha256": "531b13fbb50d68ebbf2523bd2a5ab8d2f3fcee44e4150eb40e6e65f661590566"
+      },
+      "gloo_rank_outputs": {
+        "test_cp_primitives_2_0": {
+          "rank0.json": "1afb4551896c08e6cac97b481c9c73e2829608550550a2b7d3ef7e67f9a33d8c",
+          "rank1.json": "7a557521203ff7340be04225c3b81efe6eb4eacf1d31f2075e2460873b05d452"
+        },
+        "test_cp_primitives_4_0": {
+          "rank0.json": "1db80d5625701585210006926778a35b9a0dbd4cf36dbecd4f3fb58e9a82b8b6",
+          "rank1.json": "30b27e6bb2bae23c263882639aa614d312a1a94ee3ab2982d509131baece4aed",
+          "rank2.json": "59173117d3af1a179ed8d6a160b68f92a7460add4e476552ef4df789c32f3de8",
+          "rank3.json": "7263f80b9317690bec88295d6ad5a650e1135d8a2433a176b1f4def04aee476a"
+        }
+      },
+      "gloo_bucket": {
+        "rank0.json": "f7af89b7cca8596bfafa0b6358ecd972dd08499a7ec5a33576ee004ecfecc90d",
+        "rank1.json": "0373f38384d05199b520bb67e05b50e4b4397cd4aa4b97d79e2ec1230aa42307",
+        "rank2.json": "f2951ba6d6965e15636afd7c7b9454ba48d91b8cb58a26660aec50a48897933c",
+        "rank3.json": "e05039025c5e780925f271ca892b92d629ad15f26a6161514ae5433b3443de43"
+      }
+    },
+    "additional_rebase_file": {
+      "result": "2 failed, 2 passed before and after. The two full-step tests construct an MPU without the required cp_size. Both duplicate/missing-batch tests passed.",
+      "before": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/rebase-before.log",
+        "sha256": "b5bd52468d6a138a0a56f79f62891693adab66c54d3294711b1f61f970d4161b"
+      },
+      "after": {
+        "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/rebase.log",
+        "sha256": "c392bae2cef61b091961a3a1a9452ce73f2f5a880fa3429958b8a4a79770f028"
+      }
+    }
+  },
+  "worker_no_site_packages": {
+    "log": {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/worker.log",
+      "sha256": "9ddc8bbd9526e57ef8cc1391ebe1885d46dd87a1532f1b89b0d9ba236e485144"
+    },
+    "result": "native -- 768 matched, 1610612736 bytes, neither torch nor src.core.simu_engine imported"
+  },
+  "code_sha256": {
+    "megatron-sim-engine/src/core/context_attention.py": "4f98aa9691ab50743c147a074dceec52156dad7a312fc63e9d5676b05787275a",
+    "megatron-sim-engine/src/core/context_trace.py": "4222ee220f3888fde174a383e309eaa8c70817b642adb44f3b44816c06b877fa",
+    "megatron-sim-engine/src/core/simu_engine.py": "be6d977255b878540faa9304b7cb5d87b0cd3e2a6e0a68f3fb48f25f3ea81182",
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "2637b3e17b7adfdb7af390cb253bf6889cf0af9f4f89ec3d335febbc0be7a2ba",
+    "tests/integration/megatron_fidelity/context_exchanges.py": "b3efdfb1716c41ec1346ff3ad2fba6f5b6d61ed8473debf04ff20667fe5e7305",
+    "tests/integration/megatron_fidelity/prepare_old_dense_simulation.py": "6507c5923f921d7b2968b1d1402ff56a59015b965926e7207dfc4480a93a28c5",
+    "tests/integration/megatron_fidelity/simulate_trace_step.py": "1bac57b5dca2886a2bae8e3d9019a5e3dda6c912de45d5dea99512359c796693",
+    "tests/integration/megatron_fidelity/submit_target_overlap_operands.py": "9eb9dddbb0d6612b3fffd77a611b0f2ace16b14c03eef0be5ce527678dcc977a",
+    "tests/unit_tests/profiler/test_context_attention_simulation.py": "769f81a774e11eb6da0c839a07b5070b6ce2d03278b6662801e348cee1ddd6a0"
+  },
+  "rerun": "Source /data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/env; use new destinations for simulations, logs and differential outputs. Driver source and log hashes below.",
+  "commands": [
+    "cd \"$S/tmp\"; REQUEST_LOG=\"$S/checked-native.calls\" PYTHONPATH=\"$I/charge-observer:$PYTHONPATH\" \"$P\" -B \"$L/native_replay.py\" \"$W\" \"$N\" \"$S/checked-native\"",
+    "cd \"$S/tmp\"; \"$P\" -B \"$S/source_cases.py\" checked-source",
+    "cd \"$S/tmp\"; \"$P\" -B \"$S/pricing.py\" pricing",
+    "cd \"$S/tmp\"; \"$P\" -B \"$S/faults.py\" checked-faults",
+    "cd \"$S/tmp\"; R=\"$OLD\" \"$P\" -B \"$I/reviewer_cases.py\"",
+    "cd \"$S/tmp\"; R=\"$OLD\" \"$P\" -B \"$S/readers.py\"",
+    "cd \"$W\"; REQUESTS=\"$S/real.requests\" PYTHONPATH=\"$I0/observer:$PYTHONPATH\" \"$P\" -B \"$I0/regression.py\" real",
+    "cd \"$W\"; PYTHONPATH=\"$I0/observer:$PYTHONPATH\" \"$P\" -B \"$I0/six_cases.py\" six",
+    "cd \"$S/tmp\"; \"$P\" -B \"$S/verify_checked.py\"",
+    "cd \"$S/tmp\"; \"$P\" -B \"$REVIEW/comparesix.py\"",
+    "cd \"$S/tmp\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler/test_context_attention_simulation.py\" \"$W/tests/unit_tests/profiler/test_context_exchanges.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/final-focus\"",
+    "cd \"$S/tmp\"; \"$P\" -B -m pytest \"$W/megatron-sim-engine/tests\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/checked-engine\"",
+    "cd \"$S/tmp\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/profiler\" -q -p no:randomly -p no:cacheprovider --continue-on-collection-errors --basetemp=\"$S/final-prof\"",
+    "cd \"$S/tmp\"; \"$P\" -B -m pytest \"$W/tests/unit_tests/performance/test_dense_step_preparation.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/rebase\"",
+    "cd \"$S/tmp\"; PYTHONPATH=\"$S/baseline/megatron-sim-engine:$S/baseline:$W\" \"$P\" -B -m pytest \"$S/baseline/tests/unit_tests/performance/test_dense_step_preparation.py\" -q -p no:randomly -p no:cacheprovider --basetemp=\"$S/rebase-before\"",
+    "cd \"$S/tmp\"; \"$P\" -B \"$S/receipt.py\"",
+    "cd \"$W\"; git diff --check"
+  ],
+  "drivers": [
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/source_cases.py",
+      "sha256": "8d906e2c536c0797d36672d07ebc26b7ce2f0a753cc7f6cac53644ec0d297bc5"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/pricing.py",
+      "sha256": "ee294a79bb2aa259859ca17bad67abe81f55d70c7873c5539af661355d9bf48d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/faults.py",
+      "sha256": "480ba8e6f14db55e9b7be6983bbfca8e15efb5172d5f936f87f67d019d341fde"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/shim/sitecustomize.py",
+      "sha256": "7162dfde8050add48d133c42cd4b0493eb5b73f9d5d88066c5f92d401535f673"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/readers.py",
+      "sha256": "57c595b0dcf91786e64f3c8c2fc07503cf13efc9fffbdab8324835d00053d91a"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/verify_checked.py",
+      "sha256": "9d782dac49b21b793cc8997f3a71ef3a02be3988ea90d42e90ec7e69d8264352"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/f5d64df1-a09a-4654-a0a8-17415e2cb1d8/receipt.py",
+      "sha256": "4e338dc93b43147b8fa4c9f5d4674f5af78e8964f5bcf0af77f61d9b2268e5f8"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/verify.py",
+      "sha256": "c8bc170a0929fdaac7313d79d5e85956cdd6a76977abf9c34074faedf5c75d43"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-review/4c3ac0ba-a5fc-4281-a885-f4969e63b0f2/tmp/comparesix.py",
+      "sha256": "f2fcc43c910c88b8151e6b213d2dc8397efdffe3e955a4717a276169ca9a6b7d"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/reviewer_cases.py",
+      "sha256": "eeaaf65d98688a50a1c2e39957cc16531cdfcc23776d17fd0d1d00819028f2a7"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/fe4a9e45-c1d8-4845-8ff9-b65cb276ff96/charge-observer/sitecustomize.py",
+      "sha256": "0576a87ae6e3ad085fa78c73f406ff2601143e7cc01d9aedb56901fd9f56af85"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4/six_cases.py",
+      "sha256": "d8a0b727d50f9c6078a9c909657d3b2c33fbb239b05e060213f138c5702060dc"
+    },
+    {
+      "path": "/data/ycfeng/tmp/codex-implement/67a363a7-f049-4f5d-9654-c3662dadadc4/regression.py",
+      "sha256": "62aa3635ab54df7cf801fe10a949583a55798501ff8b60040c088f97b7fdc997"
+    },
+    {
+      "path": "/data/ycfeng/tmp/cp2-sim-accept-1125/native_replay.py",
+      "sha256": "9c2d04c705253c995ee192b558b94df502e5ba3b39cad353bfa818bd7039cb03"
+    }
+  ]
+}

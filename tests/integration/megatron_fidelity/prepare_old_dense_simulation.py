@@ -1,6 +1,7 @@
 """Prepare every measured Dense step for event-span and active-time simulation."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import sqlite3
@@ -20,7 +21,9 @@ def rebase_step_trace(lines):
     for name, values in batches.items():
         first = min(values)
         if sorted(values) != list(range(first, first + len(values))):
-            raise ValueError("A complete step has duplicate or missing batch IDs: " + name)
+            duplicates = [batch for batch, count in Counter(values).items() if count > 1]
+            raise ValueError(f"Rank {parsed[0][0]} parent {name}: duplicate or missing batch IDs; "
+                             f"duplicate batches {duplicates}, observed {values}")
         offsets[name] = first
     rebased = []
     for line, (_, name, fields) in zip(lines, parsed):

@@ -373,7 +373,7 @@ def prepare_sample(lines_by_rank, directory, case="dense"):
 
 def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordinal, costs):
     """Bind the structural sample's resolved settings to the original and rebased rank files."""
-    from context_exchanges import rank_commands
+    from context_exchanges import context_spec, parse_megatron_cmd, rank_commands
     from probe_target_model_constructors import expected_control
     from target_timing_cases import training_arguments
 
@@ -399,11 +399,23 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
         if not sample["measured"] or sample["ordinal"] != ordinal or "capture_error" in sample:
             raise ValueError(f"Rank {rank}: invalid structural sample {ordinal}")
         prepared = (traces / f'rank{rank}.txt').read_text().splitlines()
-        for (name, fields), line in zip(rank_commands(case, rank, raw, sample["commands"]), prepared, strict=True):
-            owner, command, row = trace_utils.parse_trace_line(line)
-            if ((owner, command, row.get('cmd_uid'), row['sub_operations']) !=
-                    (rank, name, fields.get('cmd_uid'), fields['sub_operations'])):
-                raise ValueError(f'Rank {rank} parent {name}: prepared trace changed source ownership or children')
+        commands = list(rank_commands(case, rank, raw, sample["commands"]))
+        offsets = {}
+        for name, fields in commands:
+            batch = fields['batch_id']
+            if batch is not None:
+                offsets[name] = min(batch, offsets.get(name, batch))
+        for index, ((name, fields), line) in enumerate(zip(commands, prepared, strict=True)):
+            prefix, owner, cmd = line.split(':', 2)
+            command, row = parse_megatron_cmd(cmd, rank)
+            expected_row = fields.copy()
+            if fields['batch_id'] is not None:
+                expected_row['batch_id'] -= offsets[name]
+            if (prefix, owner, command, row) != ('rank', str(rank), name, expected_row):
+                changed = sorted(k for k in row.keys() | expected_row.keys()
+                                 if k not in row or k not in expected_row or row[k] != expected_row[k])
+                raise ValueError(f'Rank {rank} parent {name} batch {fields["batch_id"]} command ordinal {index}: '
+                                 f'prepared trace changed source command or fields {changed}')
             if name in ("forward_step", "backward_step") and not (
                     type(fields["batch_id"]) is int and fields["batch_id"] in range(case.microbatches) and fields.get("cmd_uid")):
                 raise ValueError(f"Rank {rank}: invalid structural parent {name} batch {fields['batch_id']}")
@@ -414,11 +426,7 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
     if any(row["context_attention"] != spec for row in ranks):
         raise ValueError("Ranks disagree about the resolved context attention configuration")
     return {"case": case.name, "repetition": repetition, "ordinal": ordinal, "ranks": ranks,
-            "context_attention": spec, "compute_costs": costs,
-            "invocations": int(arguments[arguments.index("--num-layers") + 1]) // case.pp,
-            "kv_bytes": 2 * expected["micro_batch_size"] * (expected["seq_length"] // case.cp)
-                        * spec["num_query_groups"] * spec["kv_channels"] * 2,
-            "dtype": expected["params_dtype"]}
+            "compute_costs": costs, **context_spec(case, spec, expected, arguments)}
 
 
 def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense",

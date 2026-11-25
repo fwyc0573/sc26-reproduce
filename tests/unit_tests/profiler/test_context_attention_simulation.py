@@ -54,7 +54,8 @@ def native_sample(directory, mutation=None):
             _, name, fields = trace_utils.parse_trace_line(line)
             batch = fields['batch_id']
             if fields.get('group_kind') == 'pp':
-                fields.update(input__shape=[128, 1, 4096], input__dtype='torch.bfloat16')
+                width = 64 if mutation == 'pp-extent' and (rank, name, batch) == (1, 'send_forward', 0) else 128
+                fields.update(input__shape=[width, 1, 4096], input__dtype='torch.bfloat16')
             if name in ('forward_step', 'backward_step'):
                 phase = name.split('_')[0]
                 children = list(launches(rank, members, phase, 16, 2097152, fields['timestamp'] - fields['duration']))
@@ -81,13 +82,18 @@ def native_sample(directory, mutation=None):
                 fields['sub_operations'] = [f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]-.1},'
                     f'group=dp,comm_func=allreduce{group},input__shape=[10000000],input__dtype=torch.float32,'
                     'reduce_op=RedOpType.SUM,async_op=False,bucket_id=0,bucket_offset=0,bucket_numel_unpadded=9999999']
+                extent = 25600 if rank == 0 and mutation == 'embedding-extent' else 51200
                 fields['sub_operations'].append(f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]},'
-                    f'input__shape=[51200, 4096],input__dtype=torch.float32,group=ep,group_ranks={[rank % 2, rank % 2 + 2]},'
+                    f'input__shape=[{extent}, 4096],input__dtype=torch.float32,group=ep,group_ranks={[rank % 2, rank % 2 + 2]},'
                     'reduce_op=RedOpType.SUM,comm_func=allreduce')
+                if mutation == 'split' and rank == 0:
+                    fields['sub_operations'].append(fields['sub_operations'][1].replace('group=ep', 'group=tp')
+                                                   .replace('group_ranks=[0, 2]', 'group_ranks=[0]'))
             if name == 'optimizer_step':
+                op = 'MAX' if rank == 0 and mutation == 'optimizer-op' else 'SUM'
                 fields['sub_operations'] = [f'trace_src_func=all_reduce,duration=0.0,timestamp={fields["timestamp"]},'
                     f'input__shape=[1],input__dtype=torch.float32,group=mp,group_ranks={[rank % 2, rank % 2 + 2]},'
-                    'reduce_op=RedOpType.SUM,comm_func=allreduce']
+                    f'reduce_op=RedOpType.{op},comm_func=allreduce']
             if name == 'get_batch':
                 fields['sub_operations'] = [f'trace_src_func=broadcast,duration=0.0,timestamp={fields["timestamp"]},'
                     f'input__shape={shape},input__dtype={dtype},group=tp,group_ranks=[{rank}],source_rank={rank},'
@@ -229,6 +235,9 @@ AnalyticalCCBackend.predict = observed
 
 
 @pytest.mark.parametrize('mutation, message', [
+    ('embedding-extent', 'rank 0 parent dp_allreduce batch 0 child 1:'),
+    ('optimizer-op', 'rank 0 parent optimizer_step batch 0 child 0:'),
+    ('pp-extent', 'rank 1 parent send_forward batch 0 command ordinal'),
     ('peer', 'rank 0 forward invocation 0 round 0 isend 0->2'),
     ('invocation', 'rank 1 forward invocation 0 round 0: unmatched irecv 0->1'),
     ('round', 'rank 1 backward invocation 0 round 1 irecv 0->1'),
@@ -267,7 +276,7 @@ def test_four_rank_ring_uses_the_recorded_pair(monkeypatch, phase, remote):
                 'bucket_id=0,bucket_offset=0,bucket_numel_unpadded=2,input__shape=[2],input__dtype=torch.float32,'
                 'reduce_op=RedOpType.SUM']
             fields = dict(duration=3., cmd_uid=f'{name}-{r}', batch_id=0, timing_basis=PARENT_BASIS, sub_operations=texts)
-            children = read_children(r, name, fields, members, members)
+            children = read_children(r, name, fields, dict(cp=members, dp=members))
             commands.append((r, name, fields, children))
             if p != 'bucket':
                 op = Operation(name, wrank_id=r, batch_id=0, cmd_uid=fields['cmd_uid'], end_timestamp=4., trace_metadata=fields)
@@ -278,13 +287,14 @@ def test_four_rank_ring_uses_the_recorded_pair(monkeypatch, phase, remote):
     assert 'cp' in CMD_SUBOP_PARALLELISM[phase+'_step'] and _cmd_has_parallel_suboperations(phase+'_step', topology, rows[2])
     spec = dict(repetition=0, ordinal=0, compute_costs=COSTS, context_attention={'cp_comm_type': 'p2p'},
                 invocations=1, kv_bytes=2097152, dtype='torch.bfloat16')
-    replay = AttentionReplay(commands, [members], 1, spec)
+    memberships = [dict(cp=members, dp=members) for r in members]
+    replay = AttentionReplay(commands, memberships, 1, spec)
     with pytest.raises(ValueError, match='Missing scheduled CP parents'):
         replay.bind([])
     without_transfers = [(r, n, dict(f, sub_operations=[]), []) if n == phase+'_step' else (r, n, f, cs)
                          for r, n, f, cs in commands]
     with pytest.raises(ValueError, match=f'rank 0 {phase} invocation 0 round 0: missing isend'):
-        AttentionReplay(without_transfers, [members], 1, spec)
+        AttentionReplay(without_transfers, memberships, 1, spec)
     replay.bind(parents.values())
     backend = AnalyticalCCBackend(None)
     requests = {}
@@ -338,6 +348,14 @@ def test_substep_work_reaches_the_parent_join(tmp_path, monkeypatch):
             assert (op['join_time'], op['finish_time']) == (node['ready_ms'], node['finish_ms'])
         marker, = [op for op in rank['compute'] if op['cmd_uid'] == parent['cmd_uid'] and op['name'] == parent['phase']+'_step']
         assert nodes[parent['join_id']]['finish_ms'] == marker['join_time'] == marker['finish_time']
+        if (parent['phase'] == 'forward') == (rank['rank'] < 2):
+            phase = parent['phase']
+            peer = result['ranks'][rank['rank'] ^ 2]
+            send, = [op for op in rank['communication'] if op['name'] == 'send_'+phase and op['batch_id'] == marker['batch_id']]
+            recv, = [op for op in peer['communication'] if op['name'] == 'recv_'+phase and op['batch_id'] == marker['batch_id']]
+            assert send['join_time'] >= marker['finish_time']
+            start = max(send['join_time'], recv['join_time'])
+            assert send['finish_time'] == recv['finish_time'] == start + send['duration']
     for node in nodes.values():
         assert node['finish_ms'] - node['ready_ms'] == pytest.approx(node['duration_ms'])
         if node['predecessors']:
@@ -351,7 +369,8 @@ def test_child_intake_precedes_topology_and_command_filters(monkeypatch):
     from types import SimpleNamespace
 
     def read(parent, text, cp=(0, 1)):
-        return read_children(0, parent, dict(batch_id=0, cmd_uid='cmd-0', sub_operations=[text]), cp, [0, 1])
+        return read_children(0, parent, dict(batch_id=0, cmd_uid='cmd-0', sub_operations=[text]),
+                             dict(cp=list(cp), dp=[0, 1], tp=[0, 2], exp=[0, 2], mp=[0, 2], ep=[0, 2]))
 
     send = next(launches(0, [0, 1], 'forward', 1, 32, 1.))
     for parent, cp in [('get_batch', (0, 1)), ('forward_step', (0,))]:
@@ -367,8 +386,83 @@ def test_child_intake_precedes_topology_and_command_filters(monkeypatch):
     for group in ('tp', 'exp'):
         with pytest.raises(ValueError, match=f'rank 0 parent forward_step.*unsupported {group} child.*all_reduce'):
             read('forward_step', reduction+f',group={group},group_ranks=[0, 2]')
+    for parent, group, members in [('forward_step', 'tp', [0]), ('optimizer_step', 'mp', [0]),
+                                   ('dp_allreduce', 'ep', [0, 1])]:
+        with pytest.raises(ValueError, match=f'rank 0 parent {parent} batch 0 child 0'):
+            read(parent, reduction+f',group={group},group_ranks={members}')
+    for members in ([0], [0, 1]):
+        with pytest.raises(ValueError, match='rank 0 parent dp_allreduce batch 0 child 0 bucket None'):
+            read('dp_allreduce', reduction.replace('[20]', '[1]')+f',group=dp,group_ranks={members}')
     scalar, = read('optimizer_step', reduction.replace('[20]', '[1]')+',group=mp,group_ranks=[0, 2]')
     assert scalar.kind == 'collective'
     with pytest.raises(AttributeError, match='tp_size'):
         _cmd_has_parallel_suboperations('forward_step', SimpleNamespace(exp_size=1, cp_size=1), [reduction])
     assert not _cmd_has_parallel_suboperations('forward_step', SimpleNamespace(tp_size=1, exp_size=1, cp_size=1), [reduction])
+
+
+def test_completed_views_and_local_owners(monkeypatch, tmp_path):
+    from dataclasses import replace
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    from analyze_target_dense_q6 import prepare_sample, bind_context_sample
+    from target_timing_cases import get_case
+    import simulate_trace_step as runner
+
+    case = get_case('dense_te_cp2')
+    ranks, reports = native_sample(tmp_path / 'native', 'split')
+    traces, schedule = prepare_sample(ranks, tmp_path / 'run', case)
+    binding = traces.parent / 'context_attention.json'
+    binding.write_text(json.dumps(bind_context_sample(case, ranks, reports, traces, 0, 14, COSTS)))
+    report = runner.attention_report
+
+    def inspect(timelines):
+        rank = timelines.stages_timeline_process_dict[0]
+        op = next(o for o in rank.comm_timeline if o.name == 'send_cp')
+        graph = timelines.attention.parents[0, 'forward', op.batch_id]
+        request = graph.requests[op.transfer_id]
+        with monkeypatch.context() as patch:
+            patch.setitem(op.trace_metadata, 'payload_bytes', request.data_size_bytes // 2)
+            with pytest.raises(ValueError, match='rank 0 parent forward_step batch 0 child 0'):
+                report(timelines)
+        with monkeypatch.context() as patch:
+            patch.setitem(graph.requests, op.transfer_id, replace(request, data_size_bytes=request.data_size_bytes // 2))
+            with pytest.raises(ValueError, match='rank 0 parent forward_step batch 0 child 0'):
+                report(timelines)
+        op.trace_metadata['input__shape'][0] //= 2
+        with pytest.raises(ValueError, match='rank 0 parent forward_step batch 0 child 0'):
+            report(timelines)
+        op.trace_metadata['input__shape'][0] *= 2
+        batches = [o for o in rank.final_merge_timeline if o.name == 'get_batch']
+        call = batches[0].local_calls.pop(0)
+        for other in (batches[1], next(o for o in rank.final_merge_timeline if o.name == 'optimizer_step')):
+            with monkeypatch.context() as patch:
+                patch.setattr(other, 'local_calls', [call, *getattr(other, 'local_calls', ())], raising=False)
+                with pytest.raises(ValueError, match='rank 0 parent get_batch batch 0 child 0: singleton carried by'):
+                    report(timelines)
+        batches[0].local_calls.insert(0, call)
+        return report(timelines)
+
+    monkeypatch.setattr(runner, 'attention_report', inspect)
+    result = runner.simulate(traces, schedule, world_size=4, local_size=4, pp_size=2, tp_size=1, exp_size=1,
+                             microbatches=4, case=case, context_sample=binding)
+    assert result['attention']['reconciliation']['local_singletons'] == 73
+    segments = result['ranks'][0]['compute'] + result['ranks'][0]['communication']
+    split, = [op for op in segments if any(c['parent'] == 'dp_allreduce' for c in op.get('local_calls', []))]
+    assert split['name'] != 'dp_allreduce'
+
+
+def test_prepared_pipeline_must_match_raw_capture(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    from analyze_target_dense_q6 import prepare_sample, bind_context_sample
+    from target_timing_cases import get_case
+
+    case = get_case('dense_te_cp2')
+    ranks, reports = native_sample(tmp_path / 'native')
+    traces, _ = prepare_sample(ranks, tmp_path / 'run', case)
+    for rank, name in [(1, 'send_forward'), (3, 'recv_forward')]:
+        path = traces / f'rank{rank}.txt'
+        lines = path.read_text().splitlines()
+        index = next(i for i, line in enumerate(lines) if f':{name}(' in line)
+        lines[index] = lines[index].replace('[128, 1, 4096]', '[64, 1, 4096]')
+        path.write_text('\n'.join(lines) + '\n')
+    with pytest.raises(ValueError, match=r'Rank 1 parent send_forward batch 0 command ordinal .*input__shape'):
+        bind_context_sample(case, ranks, reports, traces, 0, 14, COSTS)

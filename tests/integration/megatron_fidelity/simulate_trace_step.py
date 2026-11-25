@@ -113,8 +113,8 @@ def attention_report(timelines):
                     if views.pop(view, 0) != 1:
                         raise ValueError(f'CP rank {endpoint.rank} transfer {key}: missing or duplicate timeline view')
                 transfers.append(dict(**node, endpoints=[asdict(edge.send), asdict(edge.recv)],
-                                      prediction_group=[edge.send.rank, edge.recv.rank],
-                                      prediction_bytes=edge.send.launch['payload_bytes'],
+                                      prediction_group=graph.requests[key].comm_group,
+                                      prediction_bytes=graph.requests[key].data_size_bytes,
                                       timing_provenance='analytical/send_recv', status='completed'))
             else:
                 nodes.append(node)
@@ -150,18 +150,25 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     engine.simulator_config.overlap = OverlapConfig(mode=overlap_mode)
     engine.simulator_config.slowdown = SlowdownConfig(enabled=False)
     engine._set_mpu_info_and_init_key_relationship(mpu)
-    engine._init_tmp_stages_dataset_and_timeline_manager(ranks, mpu)
+    replay = None
     if case.cp > 1:
         if (world_size, tp_size, pp_size, exp_size, microbatches) != (case.world, case.tp, case.pp, case.ep, case.microbatches) or context_sample is None:
             raise ValueError("Structural context replay needs its registered topology and bound sample")
         spec = json.loads(context_sample.read_text())
         if spec['case'] != case.name or [r['rank'] for r in spec['ranks']] != list(range(case.world)):
             raise ValueError("Context sample does not belong to the selected case/ranks")
+        traces = {}
         for row in spec['ranks']:
             rank = row['rank']
-            if sha256((Path(trace_directory) / f'rank{rank}.txt').read_bytes()).hexdigest() != row['prepared_sha256']:
+            raw = (Path(trace_directory) / f'rank{rank}.txt').read_bytes()
+            if sha256(raw).hexdigest() != row['prepared_sha256']:
                 raise ValueError(f'CP rank {rank}: prepared trace differs from bound structural sample')
-        engine.timeline_manager.attention = AttentionReplay.from_timelines(engine.timeline_manager, case.microbatches, spec)
+            traces[rank] = raw.decode()
+        replay = AttentionReplay.from_rank_traces(traces, ranks, microbatches, spec)
+    engine._init_tmp_stages_dataset_and_timeline_manager(ranks, mpu)
+    if replay is not None:
+        engine.timeline_manager.attention = replay.bind(op for tl in engine.timeline_manager.stages_timeline_process_dict.values()
+                                                      for op in tl.waiting_queue if hasattr(op, 'attention_phase'))
     engine.validate_global_placement_requirements()
     engine.start_running()
     timelines = engine.timeline_manager.stages_timeline_process_dict

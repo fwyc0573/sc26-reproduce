@@ -1,10 +1,13 @@
 """Intake for a captured context-parallel step. No scheduler or device dependencies."""
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+import json
 import math
 
+from src.utils.message_size_calculator import get_tensor_data_size
+
 from .context_attention import ATTENTION_STRATEGIES, CP_DIRECTIONS, CP_PASSES, AttentionGraph, Endpoint, Transfer
-from .megatron_trace import split_fields, trace_value
+from .megatron_trace import parse_megatron_cmd, split_fields, trace_value
 
 DIRECTIONS = tuple(CP_DIRECTIONS)
 PARENT_BASIS = 'inclusive_of_exchanges_and_waits'
@@ -130,8 +133,12 @@ class TraceChild:
     parent_uid: str
     ordinal: int
     kind: str
-    fields: dict
+    signature: str  # Immutable typed operand, including nested shapes and memberships.
     shape_text: str | None
+
+    @property
+    def fields(self):
+        return json.loads(self.signature)
 
     @property
     def key(self):
@@ -142,9 +149,29 @@ class TraceChild:
         return f'rank {self.rank} parent {self.parent} batch {self.batch} child {self.ordinal}'
 
 
-def read_children(rank, parent, fields, cp_members, bucket_group):
+# Frozen dense capture: producer, group, communication name and native primitive.
+CAPTURE_CALLS = {
+    ('get_batch', 'tp', 'broadcast', 'broadcast'): 'singleton',
+    ('forward_step', 'tp', 'allreduce', 'all_reduce'): 'singleton',
+    ('dp_allreduce', 'tp', 'allreduce', 'all_reduce'): 'singleton',
+    ('dp_allreduce', 'dp', 'allreduce', 'all_reduce'): 'dense_bucket',
+    ('dp_allreduce', 'ep', 'allreduce', 'all_reduce'): 'collective',
+    ('optimizer_step', 'mp', 'allreduce', 'all_reduce'): 'collective',
+    **{(parent, 'cp', op, op): 'endpoint' for parent in CP_PASSES for op in DIRECTIONS},
+}
+
+
+def capture_memberships(placement):
+    # The capture labels the dense gradient group (DP including CP) as dp.
+    return {key: getattr(placement, axis + '_groups', None) for key, axis in (
+        ('cp', 'cp'), ('dp', 'dp_cp'), ('tp', 'tp'), ('exp', 'exp'),
+        ('ep', 'ep'), ('mp', 'mp'), ('pp', 'pp'))}
+
+
+def read_children(rank, parent, fields, memberships):
     """Classify every row, including rows of commands the dimension gate would skip."""
     children = []
+    cp_members = memberships.get('cp') or ()
     batch, uid = fields.get('batch_id'), fields.get('cmd_uid')
     for ordinal, text in enumerate(fields.get('sub_operations') or ()):
         where = f'CP rank {rank} parent {parent} batch {batch} child {ordinal}'
@@ -154,29 +181,32 @@ def read_children(rank, parent, fields, cp_members, bucket_group):
         except (ValueError, TypeError) as error:
             raise ValueError(f'{where}: {error}: {text}') from error
         group, members = row.get('group'), row.get('group_ranks')
+        primitive = row.get('trace_src_func')
+        call = row.get('comm_func')
+        kind = CAPTURE_CALLS.get((parent, group, call, primitive)) if len(cp_members) > 1 else 'legacy'
         if is_exchange(row):
             if len(cp_members) <= 1 or parent not in CP_PASSES:
                 raise ValueError(f'{where}: unexpected CP endpoint for group {cp_members}: {row}')
-            kind = 'endpoint'
+            if kind != 'endpoint' or members != cp_members or row.get('pass') != CP_PASSES[parent]:
+                reason = ('invalid direction, primitive or op_semantics' if primitive != call else 'unmatched endpoint')
+                raise ValueError(f"{where}: {call} {row.get('source_rank')}->{row.get('destination_rank')}: {reason}: {row}")
         elif len(cp_members) <= 1:
             kind = 'legacy'
             row = raw  # Keep legacy profile fields (including their literal spelling) unchanged.
-        elif (any(k.startswith('bucket_') for k in row) or
-              (parent == 'dp_allreduce' and group == 'dp' and row.get('input__shape') != [1])):
-            if parent != 'dp_allreduce':
+        elif kind == 'dense_bucket' or any(k.startswith('bucket_') for k in row):
+            bucket_members(row, memberships['dp'], where)
+            if kind != 'dense_bucket':
                 raise ValueError(f'{where}: unexpected dense bucket {row}')
-            bucket_members(row, bucket_group, where)
-            kind = 'dense_bucket'
-        elif group in ('tp', 'exp') and members == [rank] and type(members[0]) is int and row.get('comm_func'):
-            kind = 'singleton'
-        elif (parent not in CP_PASSES and parent in ('dp_allreduce', 'optimizer_step') and
-              row.get('comm_func') == 'allreduce' and row.get('trace_src_func') == 'all_reduce' and
-              group in ('ep', 'mp', 'dp') and isinstance(members, list) and rank in members and
-              all(type(r) is int and r >= 0 for r in members) and len(set(members)) == len(members)):
-            kind = 'singleton' if len(members) == 1 else 'collective'
         else:
-            raise ValueError(f'{where}: unsupported {group} child: {row}')
-        children.append(TraceChild(rank, parent, batch, uid, ordinal, kind, row, raw.get('input__shape')))
+            resolved = memberships.get(group)
+            if (kind is None or not resolved or members != resolved or any(type(r) is not int for r in members)
+                    or (kind == 'singleton' and len(resolved) != 1)):
+                raise ValueError(f'{where}: unsupported {group} child; resolved members {resolved}: {row}')
+            if call == 'broadcast' and row.get('source_rank') != resolved[0]:
+                raise ValueError(f'{where}: broadcast source {row.get("source_rank")} differs from root {resolved[0]}')
+            if len(resolved) == 1:
+                kind = 'singleton'
+        children.append(TraceChild(rank, parent, batch, uid, ordinal, kind, json.dumps(row), raw.get('input__shape')))
     return children
 
 
@@ -185,18 +215,41 @@ def bucket_inventory(children):
     return [tuple(child.fields[k] for k in keys) for child in children]
 
 
+@dataclass(frozen=True)
+class PhysicalOperand:
+    members: tuple
+    shape: tuple
+    dtype: str
+    reduction: str | None
+
+    @classmethod
+    def from_row(cls, members, row):
+        return cls(tuple(members), tuple(row['input__shape']), row['input__dtype'], row.get('reduce_op'))
+
+    @property
+    def nbytes(self):
+        return get_tensor_data_size(list(self.shape), self.dtype)
+
+    def agreement(self, pipeline):
+        return self.members, self.shape if pipeline else math.prod(self.shape), self.dtype, self.reduction
+
+
 class AttentionReplay:
     """Validate the source first; bind only scheduled parents, never caller-supplied pairs."""
 
-    def __init__(self, commands, groups, microbatches, spec):
+    def __init__(self, commands, memberships, microbatches, spec):
         self.spec = spec
         self.children = {}
+        self.operands = {}  # source identity -> location and immutable operand
+        physical_calls = defaultdict(dict)
+        command_ordinals = Counter()
         self._pairs = {}
         self.buckets = defaultdict(list)
         self.parents = {}
         self.graphs = []
         self.pending = set()
         self._uids = {}
+        groups = list(dict.fromkeys(tuple(m['cp']) for m in memberships))
         ranks = [r for group in groups for r in group]
         if not ranks or len(set(ranks)) != len(ranks) or microbatches < 1:
             raise ValueError(f'Invalid context attention groups {groups} or microbatches {microbatches}')
@@ -209,20 +262,44 @@ class AttentionReplay:
             batch = fields.get('batch_id')
             if rank not in ranks or len(children) != len(fields['sub_operations']):
                 raise ValueError(f'CP rank {rank} parent {name} batch {batch}: unclassified source children or wrong group')
+            ordinal = command_ordinals[rank]
+            command_ordinals[rank] += 1
+            if fields.get('group_kind') == 'pp':
+                members = memberships[rank]['pp']
+                operand = PhysicalOperand.from_row(members, fields)
+                where = f'rank {rank} parent {name} batch {batch} command ordinal {ordinal}'
+                self.operands[rank, name, batch, fields['cmd_uid']] = where, operand
+                physical_calls['pp', operand.members, name.split('_')[1], batch][rank] = where, operand
             if name in CP_PASSES:
                 key = rank, CP_PASSES[name], batch
                 if (type(batch) is not int or batch not in range(microbatches) or key in self._uids
                         or fields.get('timing_basis') != PARENT_BASIS or not fields.get('cmd_uid')):
                     raise ValueError(f'CP rank {rank} parent {name} batch {batch}: duplicate or invalid parent')
                 self._uids[key] = fields['cmd_uid']
+            occurrences = Counter()
             for child in children:
                 if child.key in self.children:
                     raise ValueError(f'{child.location}: duplicate source child {child.fields}')
                 self.children[child.key] = child
                 if child.kind == 'endpoint':
                     endpoints[key].append(child)
-                elif child.kind == 'dense_bucket':
-                    self.buckets[rank].append(child)
+                elif child.kind in ('dense_bucket', 'collective'):
+                    row = child.fields
+                    operand = PhysicalOperand.from_row(row['group_ranks'], row)
+                    self.operands[child.key] = child.location, operand
+                    group = row['group']
+                    physical_calls[group, operand.members, name, batch, occurrences[group]][rank] = child.location, operand
+                    occurrences[group] += 1
+                    if child.kind == 'dense_bucket':
+                        self.buckets[rank].append(child)
+        # Compare the participants' source operands before the first physical prediction.
+        for (group, members, *_), participants in physical_calls.items():
+            first_where, first = next(iter(participants.values()))
+            if set(members) != participants.keys():
+                raise ValueError(f'{first_where}: expected members {members}, observed {list(participants)}')
+            for where, other in participants.values():
+                if other.agreement(group == 'pp') != first.agreement(group == 'pp'):
+                    raise ValueError(f'{first_where}: {first} disagrees with {where}: {other}')
         for members in groups:
             for rank in members:
                 buckets = self.buckets[rank]
@@ -253,14 +330,18 @@ class AttentionReplay:
                     sent_bytes=sum(s.fields['payload_bytes'] for pairs in self._pairs.values() for s, _ in pairs))
 
     @classmethod
-    def from_timelines(cls, timelines, microbatches, spec):
-        # These are the raw trace parents, not the profile expansion or filtered schedule.
-        commands = ((rank, op.name, op.trace_metadata, op.source_children)
-                    for rank, stage in timelines.trace_stages_dict.items() for op in stage.operations_list
-                    if 'trace_event_type' in op.trace_metadata)
-        replay = cls(commands, timelines.mpu_info.cp_groups, microbatches, spec)
-        return replay.bind(op for tl in timelines.stages_timeline_process_dict.values() for op in tl.waiting_queue
-                           if hasattr(op, 'attention_phase'))
+    def from_rank_traces(cls, traces, placements, microbatches, spec):
+        # Intake the digest-checked capture, before even the profile reader's initial cost estimates.
+        memberships = [capture_memberships(placements[r]) for r in range(len(placements))]
+
+        def commands():
+            for rank, raw in traces.items():
+                for line in raw.splitlines():
+                    _, _, cmd = line.split(':', 2)  # The raw-to-prepared binding checked the owner.
+                    name, fields = parse_megatron_cmd(cmd, rank)
+                    yield rank, name, fields, read_children(rank, name, fields, memberships[rank])
+
+        return cls(commands(), memberships, microbatches, spec)
 
     def bind(self, operations):
         parents = {}
@@ -303,16 +384,44 @@ class AttentionReplay:
         self.pending.remove(graph.identity)
         return graph
 
+    def operand_for(self, op):
+        if op.group_kind == 'pp':
+            key = op.wrank_id, op.name, op.batch_id, op.cmd_uid
+        else:
+            key = op.wrank_id, op.parent_name, op.batch_id, op.parent_uid, op.child_ordinal
+        return self.operands[key]
+
+    def prediction_bytes(self, operations, members):
+        sizes = []
+        for op in operations:
+            where, operand = self.operand_for(op)
+            shape = trace_value(op.tensor_shape) if isinstance(op.tensor_shape, str) else op.tensor_shape
+            if (tuple(members), tuple(shape), op.tensor_dtype, op.trace_metadata.get('reduce_op')) != (
+                    operand.members, operand.shape, operand.dtype, operand.reduction):
+                raise ValueError(f'{where}: scheduled {op.name} differs from agreed operand {operand}')
+            sizes.append(operand.nbytes)
+        # The frozen fused PP call has one backend request shared by both directions.
+        if len(set(sizes)) != 1:
+            raise ValueError(f'{where}: a single {op.name} prediction cannot price operand byte counts {sizes}')
+        return sizes[0]
+
     def reconcile(self, timelines):
         """Compare the unfiltered source to completed endpoint/collective views and local calls."""
         observed = Counter()
         for rank, timeline in timelines.items():
             for op in timeline.final_merge_timeline:
                 for local in getattr(op, 'local_calls', ()):
-                    if local.rank != rank or self.children.get(local.key) != local or local.kind != 'singleton':
-                        raise ValueError(f'{local.location}: unexpected singleton on rank {rank}: {local.fields}')
+                    owner = getattr(op, 'logical_owner', (op.wrank_id, op.name, op.batch_id, op.cmd_uid))
+                    if (local.rank != rank or local.key[:-1] != owner or self.children.get(local.key) != local
+                            or local.kind != 'singleton'):
+                        raise ValueError(f'{local.location}: singleton carried by {op.name} with logical owner {owner}')
                     observed[local.key] += 1
             for op in timeline.comm_timeline:
+                if op.group_kind != 'cp':
+                    where, operand = self.operand_for(op)
+                    if (op.prediction_bytes, tuple(op.prediction_group)) != (operand.nbytes, operand.members):
+                        raise ValueError(f'{where}: priced {op.prediction_bytes} bytes on {op.prediction_group}; '
+                                         f'expected {operand.nbytes} bytes on {operand.members}')
                 if op.group_kind == 'pp':  # Top-level pipeline commands have no source child.
                     continue
                 if not hasattr(op, 'child_ordinal'):
@@ -323,7 +432,16 @@ class AttentionReplay:
                     raise ValueError(f'Unexpected scheduled child {key}: {op.name}')
                 row = child.fields
                 if child.kind == 'endpoint':
-                    matches = (op.name == CP_DIRECTIONS[row['comm_func']][0] and op.trace_metadata == row)
+                    graph = self.parents[rank, CP_PASSES[child.parent], child.batch]
+                    request = graph.requests[op.transfer_id]
+                    expected = ('send_cp', 'cp', (row['source_rank'], row['destination_rank']), row['group_ranks'],
+                                tuple(row['input__shape']), row['input__dtype'], row['payload_bytes'])
+                    priced = (request.op_name, request.group_kind, request.comm_group, request.metadata['group_ranks'],
+                              request.tensor_shape, request.tensor_dtype, request.data_size_bytes)
+                    if expected != priced:
+                        raise ValueError(f'{child.location}: transfer {op.transfer_id} priced {priced}, expected {expected}')
+                    matches = (op.name == CP_DIRECTIONS[row['comm_func']][0] and op.trace_metadata == row
+                               and op.tensor_shape == row['input__shape'] and op.tensor_dtype == row['input__dtype'])
                 else:
                     matches = (op.name == f"{row['group']}_{row['comm_func']}" and
                                list(op.prediction_group) == row['group_ranks'] and op.tensor_shape == child.shape_text and

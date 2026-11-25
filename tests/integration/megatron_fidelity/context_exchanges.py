@@ -9,7 +9,7 @@ from target_dense_timing_matrix import ROOT, expected_counts
 
 sys.path.insert(0, str(ROOT / 'megatron-sim-engine'))
 from src.core.megatron_trace import parse_megatron_cmd
-from src.core.context_trace import AttentionReplay, PARENT_BASIS, match_exchanges, read_children, trace_fields
+from src.core.context_trace import AttentionReplay, PARENT_BASIS, capture_memberships, match_exchanges, read_children, trace_fields
 
 
 def rank_commands(case, rank, raw, commands):
@@ -44,6 +44,8 @@ def rank_commands(case, rank, raw, commands):
             if (line != cmd.get('trace') or name != cmd.get('name')
                     or fields['sub_operations'] != cmd.get('sub_operations') or fields.get('duration') != cmd.get('duration_ms')):
                 raise ValueError(f'{where}: expected sidecar parent {position}: {cmd.get("name", "<end>")}')
+            if name in inventory['coarse_per_measured_step'] and counts[name] == inventory['coarse_per_measured_step'][name]:
+                raise ValueError(f'{where}: excess {name} batch {fields.get("batch_id")}')
             position += 1
             if name in ('forward_step', 'backward_step') and not (
                     cmd.get('timing_basis') == fields.get('timing_basis') == PARENT_BASIS):
@@ -57,6 +59,20 @@ def rank_commands(case, rank, raw, commands):
         raise ValueError(f'Rank {rank} raw parent inventory: expected {expected}, observed {dict(counts)}')
 
 
+def context_spec(case, settings, expected, arguments):
+    from src.core.static_graphs.parallel_group_manager import ParallelGroupManager
+    from src.core.static_graphs.rank_manager import RankManager
+
+    groups = ParallelGroupManager(local_size=case.world, world_size=case.world, pp_size=case.pp,
+                                  tp_size=case.tp, exp_size=case.ep, cp_size=case.cp)
+    ranks = RankManager(groups.get_mpu_info(), case.world, groups.get_all_groups()).get_rank_zoos()
+    return dict(context_attention=settings, dtype=expected['params_dtype'],
+                invocations=int(arguments[arguments.index('--num-layers') + 1]) // case.pp,
+                kv_bytes=2 * expected['micro_batch_size'] * (expected['seq_length'] // case.cp)
+                         * settings['num_query_groups'] * settings['kv_channels'] * 2,
+                memberships=[capture_memberships(ranks[r]) for r in range(case.world)])
+
+
 def inspect_capture(case, cloud):
     """Read the single traced step; couple each sample to the actual raw CMD file."""
     from probe_target_model_constructors import expected_control
@@ -64,7 +80,6 @@ def inspect_capture(case, cloud):
 
     expected = expected_control(case)
     arguments = training_arguments(case, None)
-    layers = int(arguments[arguments.index('--num-layers') + 1]) // case.pp
     steps = expected['train_iters']
     commands, ranks = [], []
     for rank in range(case.world):
@@ -81,25 +96,21 @@ def inspect_capture(case, cloud):
         if 'capture_error' in sample:
             raise ValueError(f'Rank {rank}: {sample["capture_error"]}')
         raw = trace.read_bytes()
-        members = list(case.stage_ranks(rank // (case.world // case.pp)))
+        if rank == 0:
+            spec = context_spec(case, report['context_attention'], expected, arguments)
         for name, fields in rank_commands(case, rank, raw.decode(), sample['commands']):
-            children = read_children(rank, name, fields, members, members)
+            children = read_children(rank, name, fields, spec['memberships'][rank])
             commands.append((rank, name, fields, children))
         digest = sha256(raw).hexdigest()
         if report.get('trace_sha256') != digest:
             raise ValueError(f'Rank {rank} raw trace SHA-256 differs from its sidecar: {trace.name}')
-        spec = report['context_attention']
         ranks.append({'rank': rank, 'report': str(path), 'report_sha256': sha256(sidecar).hexdigest(),
                       'trace': str(trace), 'trace_sha256': digest,
-                      'context_attention': spec})
+                      'context_attention': report['context_attention']})
     settings = ranks[0]['context_attention']
     if any(row['context_attention'] != settings for row in ranks):
         raise ValueError('Ranks disagree about resolved attention settings')
-    kv_bytes = (2 * expected['micro_batch_size'] * (expected['seq_length'] // case.cp)
-                * settings['num_query_groups'] * settings['kv_channels'] * 2)
-    sample = AttentionReplay(commands, [list(case.stage_ranks(s)) for s in range(case.pp)], case.microbatches,
-                             dict(context_attention=settings, invocations=layers, kv_bytes=kv_bytes,
-                                  dtype=expected['params_dtype']))
+    sample = AttentionReplay(commands, spec['memberships'], case.microbatches, spec)
     for row in ranks:
         row['bucket_groups'] = [c.fields['group_ranks'] for c in sample.buckets[row['rank']]]
     return ranks, sample.exchange_counts()
