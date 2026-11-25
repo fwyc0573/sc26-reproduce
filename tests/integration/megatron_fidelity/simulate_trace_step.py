@@ -123,8 +123,10 @@ def attention_report(timelines):
     return dict(strategy=replay.spec['context_attention']['cp_comm_type'],
                 dependency_provenance=replay.strategy.description,
                 reconciliation=replay.reconcile(timelines.stages_timeline_process_dict),
-                compute_provenance="explicit structural assumptions, milliseconds per parent remainder, block partial and correction",
-                compute_costs=replay.spec['compute_costs'], rank_bindings=replay.spec['ranks'],
+                **(dict(compute_provenance='frozen diagnostic replay role unions', budget_ref=replay.spec['budget_ref'],
+                        budget_cells=replay.spec['budget_cells']) if 'budget_ref' in replay.spec else dict(
+                        compute_provenance="explicit structural assumptions, milliseconds per parent remainder, block partial and correction",
+                        compute_costs=replay.spec['compute_costs'])), rank_bindings=replay.spec['ranks'],
                 nodes=nodes, parents=parents, transfers=transfers, completed_ranks=sorted(completed),
                 pending_joins=pending, unmatched_transfers=len(views), no_pending_work=True)
 
@@ -157,6 +159,14 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         spec = json.loads(context_sample.read_text())
         if spec['case'] != case.name or [r['rank'] for r in spec['ranks']] != list(range(case.world)):
             raise ValueError("Context sample does not belong to the selected case/ranks")
+        if 'budget_cells' in spec:
+            raise ValueError('Inline CP budget cells are not a frozen budget file')
+        if 'budget_ref' in spec:
+            from context_budget import bound_budget
+            if 'compute_costs' in spec:
+                raise ValueError('Cannot mix placeholder costs and bound budgets')
+            ref = spec['budget_ref']
+            spec['budget_cells'] = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'])
         traces = {}
         for row in spec['ranks']:
             rank = row['rank']

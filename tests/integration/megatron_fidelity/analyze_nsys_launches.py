@@ -44,7 +44,10 @@ def step_ordinal(label):
     return None
 
 
-def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
+def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget=None):
+    if budget is not None:
+        from context_budget_analysis import PROTOCOL, attribute_step
+    landmarks = []
     ranges = []
     engine_ranges = []
     forward_calls = []
@@ -63,6 +66,8 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
         if text is None:
             continue
         row = {"start": start, "end": end, "tid": tid, "text": text}
+        if budget is not None and text.startswith(PROTOCOL + '|'):
+            landmarks.append(dict(row, fields=dict(field.split('=', 1) for field in text.split('|')[1:])))
         provenance_ranges[tid].append((start, end, text))
         if text.startswith(step_prefix + "|"):
             steps.append(row)
@@ -229,6 +234,8 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
     if len(ids) != len(set(ids)):
         raise ValueError("Ambiguous CUDA launch correlation within a process")
     orphans = [row[6] for row in rows if row[7] is None]
+    if budget is not None and orphans:
+        raise ValueError(f'GPU activity without launch provenance: correlations {orphans}')
     rows_by_pid = defaultdict(list)
     for order, item in enumerate(rows):
         if item[7] is not None:
@@ -284,6 +291,10 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
                 record["native_call"] = identity["fields"]["native_call"]
             if activity == "kernel":
                 record["kernel_id"] = activity_id
+            if budget is not None:
+                record['launch_parent'] = parent['fields'].get('cmd_uid') if parent else None
+                record['launch_op'] = parent['fields'].get('op') if parent else None
+                record['in_replay_io'] = any(r['fields'].get('phase') == 'replay_io' for r in enclosing)
             activities.append(record)
             if kind == "compute" and op is not None:
                 compute.append(record)
@@ -316,6 +327,10 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0):
             "unknown_kernels": [row for row in unknown if row["activity"] == "kernel"],
             "qualified": bool(activities) and not unknown and not orphans,
         })
+        if budget is not None and not is_warmup:
+            selected = [r for r in landmarks if breakdown.derive_global_pid(r['tid']) == step_pid
+                        and step['start'] <= r['start'] and r['end'] <= step['end']]
+            results[-1]['budget'] = attribute_step(results[-1], selected, budget, summarize)
     return {"steps": results, "activity_tables": activity_tables,
             "orphan_correlations": orphans, "qualified": all(row["qualified"] for row in results)}
 

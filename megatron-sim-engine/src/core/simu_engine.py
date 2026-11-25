@@ -2068,7 +2068,7 @@ class TimelinesManager:
                     view.attention_phase = parent.attention_phase
                     view.set_attention_interval(node['ready_ms'], node['finish_ms'])
                     self.stages_timeline_process_dict[endpoint.rank]._add_comm_op_to_timeline([view])
-            elif node['kind'] in ('non_attention', 'partial_attention', 'correction'):
+            elif 'budget_role' in node:
                 rank = node['rank']
                 parent = graph.parents[rank]
                 child = Operation(node['kind'], node['duration_ms'], op_kind='comp', wrank_id=rank,

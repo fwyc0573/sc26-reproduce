@@ -123,8 +123,12 @@ def main():
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int, default=5)
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--attention-budget-diagnostic", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case).operand_window(options.pilot_steps)
+    if options.attention_budget_diagnostic and (not case.context_operands or options.timing_mode != "nvtx"
+                                                or options.warmup_steps != 5):
+        parser.error("Budget diagnostic requires the separate qualified CP nvtx replay with five warmups")
     if options.pilot_steps is not None and options.timing_mode is not None:
         parser.error("A pilot is eligible only for strict replay")
     if options.rank not in range(case.world):
@@ -243,8 +247,28 @@ def main():
     if case.configuration is not None:
         report["case"] = case.name
         if case.context_operands:
+            from probe_target_model_constructors import resolved_control
+            config = model_cfg.transformer
+            report.update(arguments=training_args, resolved_configuration=resolved_control(args, config),
+                context_attention=dict(cp_comm_type=config.cp_comm_type, num_query_groups=config.num_query_groups,
+                                       kv_channels=config.kv_channels),
+                qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest())
             report["pilot_steps"] = case.pilot_steps
             report["harness_source_drift"] = cp.harness_source_drift
+    if options.attention_budget_diagnostic:
+        from uuid import uuid4
+        from context_budget_diagnostic import installed, source_hashes, PROTOCOL
+        from context_operands import seal
+        run = uuid4().hex
+        report['budget_diagnostic'] = dict(protocol=PROTOCOL, run=run, manifest=seal(cp.manifest),
+            qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest(),
+            sources=source_hashes(case, target, Path(torch.__file__).resolve().parents[1]))
+
+        @contextmanager
+        def diagnostic(operand_observer):
+            with operand_observer, installed(case, cp, capture, run):
+                yield
+        observation = diagnostic(observation)
     try:
         if capture is None:
             with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation:
@@ -279,8 +303,11 @@ def main():
     finally:
         if capture is not None:
             report["samples"] = capture.samples
+            trace = "\n".join(capture.traces.get(options.rank, [])) + "\n"
             with (options.output_directory / f"rank{options.rank}.txt").open("x") as output:
-                output.write("\n".join(capture.traces.get(options.rank, [])) + "\n")
+                output.write(trace)
+            if case.context_operands:
+                report['trace_sha256'] = hashlib.sha256(trace.encode()).hexdigest()
         paths = (Path(__file__), audit_path, options.qualification_report)
         report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         with (options.output_directory / "business.json").open("x") as output:
