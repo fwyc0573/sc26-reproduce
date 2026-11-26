@@ -206,6 +206,29 @@ seeing it:
       between roles, and it stays inside the 105-minute cap. Where a unit exceeds the cap it is split
       on the evidence rather than by assertion. The long case's unit contract accepts every unit
       without borrowing the short one-rank case's numbers. Added 2026-11-26 on review finding F004.
+
+      **Owner and method, decided by the lead 2026-11-26.** The owner is the short, separately
+      identified operand recording two criteria below — the one that measures cloud capacity, writer
+      rate and reader rate — extended to report elapsed evidence per rank and per unit. The memory
+      screen stays what it is and is not asked for this.
+
+      The method is a component split, because strict replay's elapsed time is dominated by reading
+      recorded values from the cloud volume and only one of those components grows with sequence
+      length. The registered store estimate for the short two-rank case decomposes as 825 GB of dense
+      reduction inputs, 50 GB of embedding reduction inputs, 82 GB of initial states and 24 GB of
+      context-parallel sends. The first three are parameter-sized and **sequence-independent**; only
+      the sends scale, by sixteen, to about 384 GB. That reproduces the recorded 1.35 TB long-case
+      estimate from the 0.98 TB short one, and it makes the read volume per rank-step grow by about
+      **1.37 times**, not by sixteen.
+
+      So the expectation the owner must test, stated before the data exists: a long-case strict unit
+      should land near 1.37 times the corresponding short-case unit. Against the registered 55-minute
+      one-rank bound that is about 75 minutes, and against the 62 to 66 minutes the two-rank pilot
+      forecast for a fifteen-step strict replay on the faster hashing code it is about 85 to 90
+      minutes. Both are inside the 105-minute cap and neither has much room, and the pilot's own
+      forecast already exceeds the registered one-rank bound, which is reason enough not to reuse
+      these numbers by analogy. If a measured unit exceeds the cap, the unit is split and the split is
+      justified by the measured reader rate rather than chosen to fit.
 - [ ] The 32 MiB peer transfer is measured on the actual topology, isolated and with both real
       stage pairs posting simultaneously, and the measured cost replaces the extrapolation. The
       effect of the correction on predicted peer release and on the critical path is reported.
