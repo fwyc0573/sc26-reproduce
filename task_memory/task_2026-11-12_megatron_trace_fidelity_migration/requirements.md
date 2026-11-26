@@ -564,3 +564,49 @@ pre-store exercise of the producer and reader is a **CPU contract exercise with 
 inputs**, distinct from a real long-case admission: ticket 07 supplies the ordinary operand release
 and strict evidence, and ticket 08 supplies the formal price window.
 
+### 2026-11-26: the user authorizes changing the parallel configuration and a larger submission
+
+`[Original Request]` 允许你通过修改并行配置来测试hijack版本的megatron以确保正常run（无oom）；对于真机完整
+拓扑的真机测试，允许你提交更大规模。
+调用codex-review来确认当前是否存在任务主线的偏离，继续推进。
+
+Two authorizations and one instruction:
+
+1. The parallel configuration may be changed so that the hijacked Megatron runs without running out
+   of memory. This is a lever I did not have before, and it supersedes the reasoning behind the depth
+   ladder: I had treated depth as the only setting that could move, because recomputation, optimizer
+   sharding and sequence parallelism each define a different workload. Parallel degrees are a
+   different kind of change — the same model and the same tokens, partitioned differently.
+2. For real-machine full-topology testing, a larger submission is permitted. No number was given, so
+   the scale is mine to propose and keep proportionate; the H800 pool is a shared 128-card quota and
+   the runbook pairs H800 with the `codesign` charged group.
+3. `codex-review` is to confirm whether the work has deviated from the task mainline.
+
+**Why this probably removes the need to cut depth.** The dominant memory term is sequence-independent
+parameter, optimizer and reduction state, about 71.6 GB per GPU at the current one-way tensor /
+two-stage pipeline geometry, against an 80 GiB card. Neither sequence length nor depth is what makes
+it large; the partition is. Both candidate changes attack that term directly, and the lead's
+arithmetic on the per-GPU state, with the replay's extra fp32 gradient copy included:
+
+| geometry | world | per-GPU parameters | state + replay copy | activations | staged receives | rough total |
+| --- | --- | --- | --- | --- | --- | --- |
+| TP1/PP2/CP2 (today) | 4 | 3.45e9 | 75.9 GB | 9.1 GB | 6.00 GiB | **over the card** |
+| TP2/PP2/CP2 | 8 | 1.72e9 | 37.9 GB | ~6 GB | 3.00 GiB | ~47 GB |
+| TP1/PP4/CP2 | 8 | 1.84e9 | 40.5 GB | ~9.1 GB | 6.00 GiB | ~56 GB |
+| TP2/PP4/CP2 | 16 | 0.92e9 | 20.2 GB | ~4.5 GB | 3.00 GiB | ~28 GB |
+
+Two details the lead derived rather than assumed. Tensor parallelism splits attention heads, so each
+rank's exchanged key/value block **halves**, which relieves the single-GPU replay staging that is the
+binding constraint rather than native memory. And a four-stage pipeline holds more microbatches in
+flight on the first stage, so halving the layers per stage does not halve activations — eight layers
+with four live microbatches is the same product as sixteen with two.
+
+This is arithmetic, not measurement, and the fit screen still decides. The open question, sent to
+review, is which lever to pull: tensor parallelism gives the most margin and shrinks the exchange
+payload, but combines tensor parallelism with Transformer Engine attention and context parallelism
+for the first time — the one registered tensor-parallel case is expert-parallel with the local
+attention implementation, not a dense Transformer Engine case — and it obliges the simulator to price
+in-layer collectives. A deeper pipeline keeps the calibration surface unchanged, since pipeline
+parallelism is already modelled, but changes the schedule and bubble structure that the whole-step
+comparison measures.
+
