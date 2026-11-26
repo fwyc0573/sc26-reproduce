@@ -89,6 +89,20 @@ Observation: the GPU is busy for about 7% of the native forward command. Inferen
 from GPU-active time, as the budget path does now, cannot reproduce the native command durations
 of this case; the two forward lanes run one after the other. Both points are with the reviewer.
 
+> **Correction, 2026-11-26 (review `d682dd8d` finding F006, re-flagged by `b84469c3` finding F007).**
+> The 7% figure is **withdrawn** and is not an observation. Its numerator is a one-GPU diagnostic
+> replay's forward parent compute union and its denominator is a *separate* four-rank native
+> structural capture's forward command span — two clocks, two executions and two scopes — so it is
+> not a native duty cycle, and no native host fraction is identified by this table. The 3.68 ms
+> forward parent also spans 16 invocations including non-attention work, and the backward parent is
+> about five times the forward, so no single forward-derived fraction applies across phases.
+> The surviving rows above are the per-invocation device and host medians, which are **separate
+> medians over the same 64 invocations**, not a matched pair from one invocation.
+> The second sentence's inference about the two lanes is also narrower than written: zero overlap was
+> observed in singleton replay against qualified restored data, which does not measure native
+> all-rank overlap, so whether the two lanes compose serially natively remains open. The rows are
+> preserved as the historical record of what this pilot measured.
+
 ## Limits
 
 - Two steps, two ranks, one profile per rank; `nsys` and the diagnostic hooks slow the host

@@ -37,46 +37,73 @@ things that must be true before the store is written.
 
 **Blocked by:** None (can start immediately; the registration and contract work is CPU-only).
 
-**Status:** in-progress — waiting on a GPU allocation. Everything that can be done on CPU is done as
-of 2026-11-26 (commits `3501e48`, `d86f4ce`, `321e3d8`; 531 tests verified by the lead plus the 15
-Gloo exchange tests on the host). The first criterion passes. The second passes for every path that
-can resolve today. The price basis for the third is chosen. The fit screen route for the fourth is
-built and its artifacts are demonstrably refused by every formal consumer, but **no rung has been
-measured**, so there is no fit verdict. The first rung needs about 19 GPU workers at a peak of four
-H800 cards and roughly 4.2 GPU-hours.
+**Status:** in-progress. Two of this ticket's criteria are CPU-only and **not finished**, so this
+ticket is not waiting on a GPU allocation; it has independently executable work on the critical path
+to the numerical result.
+
+The earlier wording here claimed "everything that can be done on CPU is done", which was wrong and is
+retracted on review `b84469c3` finding F001. What is actually true as of 2026-11-26 (commits
+`3501e48`, `d86f4ce`, `321e3d8`; 531 tests verified by the lead plus the 15 Gloo exchange tests on
+the host): the first criterion passes; the second passes for every path that can resolve today; the
+price basis for the third is **chosen but its producer and reader are not built**, which is the only
+positive path into the numerical simulator and is pure CPU work; and the fit screen route for the
+fifth is built and demonstrably refused by every formal consumer, but no rung has been measured, so
+there is no fit verdict. The per-rank elapsed allocation bound the replay matrix needs also has no
+owner and no evidence, and the fit route cannot supply it. The first fit rung needs about 19 GPU
+workers at a peak of four H800 cards and roughly 4.2 GPU-hours.
 
 **The lead's pre-measurement estimate of the fit, 2026-11-26.** This is arithmetic on the observed
 short-case figures, not a measurement, and the screen below is what decides. It is recorded here
 because it predicts that the model must shrink and so shapes what the screen should try first.
 
+**Units, corrected 2026-11-26 on review `b84469c3` finding F003.** The pinned target's memory
+reporter at `megatron/training/utils/common_utils.py:405-420` divides by `1024.0 * 1024.0` while
+labelling its output `memory (MB)`. Every figure this project has quoted in "MB" is therefore a
+**MiB**, and an 80 GiB card is **81,920** of those units, not the 85,899 used in the first version of
+this table. That single error made the first estimate about 3,979 MiB too optimistic in exactly the
+direction that would have let an infeasible shape through. The table below is rebuilt in MiB against
+81,920.
+
 Observed at sequence 256, single-GPU strict replay, rank 0 after the second optimizer iteration:
-59,471 MB allocated, 72,596 MB maximum allocated, 73,962 MB maximum reserved, against an 80 GiB card
-(85,899 MB in the same units). The 13,125 MB jump at the second iteration is almost exactly one
-fp32 gradient copy for this stage's 3.44e9 parameters, which is what each single-GPU replay needs to
-rebuild the two-member reduction from its own live gradient and the peer's stored one. Subtracting
-the shape-dependent parts leaves about 71,623 MB of parameter, optimizer and reduction state, which
-does not change with sequence length.
+59,471 MiB allocated, 72,596 MiB maximum allocated, 73,962 MiB maximum reserved — 72.23 GiB of an
+80 GiB card, leaving 7,958 MiB free. Two separate increments at that second iteration must not be
+conflated: maximum allocated rose 13,125 MiB and reserved rose 13,772 MiB. The 13,125 MiB figure is
+close to one fp32 gradient copy for this stage's 3,448,569,856 parameters, which is what each
+single-GPU replay needs in order to rebuild the two-member reduction from its own live gradient and
+the peer's stored one; that consistency supports the explanation but does not prove it. Subtracting
+this run's own staging (384 MiB) and activations (about 543 MiB) from the reserved peak leaves about
+**73,035 MiB** of parameter, optimizer and reduction state, which does not change with sequence
+length.
 
-At sequence 4096 two terms grow. Staged receives go from 403 MB to 6,442 MB per rank per step,
-because the block payload is 2 MiB at 256 and 33.55 MB at 4096 — the same payload model reproduces
-the review's 386.5 GB context-parallel send total exactly. Activations go from about 570 MB to about
-9,127 MB for sixteen layers and two live microbatches, with the attention score matrix excluded
-because fused attention does not materialize it.
+At sequence 4096 two terms grow. Staged receives go from 384 MiB to 6,144 MiB per rank per step,
+because the block payload is 2 MiB at 256 and 32 MiB at 4096 across 192 transfers — the same payload
+model reproduces the review's 386.5 GB context-parallel send total exactly. Activations go from about
+543 MiB to about 8,704 MiB for sixteen layers and two live microbatches, with the attention score
+matrix excluded because fused attention does not materialize it.
 
-| layers (total) | stage-0 parameters | estimated allocated | estimated reserved | margin |
-| --- | --- | --- | --- | --- |
-| 32 | 3.43e9 | 87,193 MB | 88,833 MB | **-2,933 MB** |
-| 30 | 3.23e9 | 82,193 MB | 83,739 MB | 2,160 MB |
-| 28 | 3.03e9 | 77,193 MB | 78,645 MB | 7,254 MB |
-| 26 | 2.83e9 | 72,194 MB | 73,552 MB | 12,348 MB |
+| layers (total) | stage-0 parameters | estimated reserved | margin against 81,920 MiB |
+| --- | --- | --- | --- |
+| 32 | 3,448,569,856 | ~87,883 MiB | **−5,963 MiB over** |
+| 30 | 3,247,190,016 | ~83,616 MiB | **−1,696 MiB over** |
+| 28 | 3,045,810,176 | ~79,350 MiB | 2,570 MiB |
+| 26 | 2,844,430,336 | ~75,083 MiB | 6,837 MiB |
 
-So the present 32-layer model is expected to exceed the card by about 3 GB in single-GPU strict
-replay at 4096, and 28 layers is expected to fit with about 7 GB of margin. Each layer removed from
-each stage frees about 5,000 MB. The estimate does not model fragmentation, communication buffers,
-kernel workspace or the extra cost of the profiled modes, all of which push the wrong way, and the
-activation coefficient is a heuristic. Treat 32 layers as expected to fail, 28 as the first shape to
-try, and let the measurement decide. Depth is reduced symmetrically on both stages in both cases,
-under new names, and nothing else about the workload changes.
+Each layer removed from each stage frees about 2,133 MiB of state. So in the corrected units the
+32-layer model is expected to exceed the card by about 6 GiB rather than 3, **30 layers is also
+expected to fail**, and 28 layers is the first depth expected to fit — with only about 2.5 GiB of
+margin, not the 7 GiB first claimed. The estimate still does not model fragmentation, communication
+buffers, kernel workspace or the extra cost of the profiled modes, all of which push the wrong way,
+and the activation coefficient remains a heuristic, so even the 28-layer margin is thin enough that
+the measurement genuinely decides.
+
+**This is also why depth is no longer the preferred lever.** The user's authorization of 2026-11-26
+to change the parallel configuration permits a four-stage pipeline, which cuts the dominant state
+term roughly in half and is estimated to leave about 30 GiB of headroom at the **full 32-layer**
+depth. That geometry, recorded in `requirements.md` as option B, is the proposed shape for this
+screen's first rung; the 32-to-28 depth ladder registered here is retained as the named fallback
+behind a bounded qualification attempt, because the strict replay route does not support four
+pipeline stages today. Where depth is reduced, it is reduced symmetrically on both stages in both
+cases, under new names, and nothing else about the workload changes.
 
 The decision thresholds are declared here, before the data exists, and may not be revised after
 seeing it:
@@ -121,9 +148,17 @@ seeing it:
       policy mapping. Three interfaces still refuse, correctly, and are listed here so they are not
       mistaken for defects: the elapsed observer has no measured rules file for a long case and will
       not borrow the short case's; the public recording report takes no case selector and will gain
-      one when long recordings exist; and the replay matrix has no measured per-rank allocation bound,
-      which the fit route below is what produces. Authoring any of those three before its measurement
-      would be inventing the evidence the refusal exists to demand.
+      one when long recordings exist; and the replay matrix has no measured per-rank elapsed
+      allocation bound.
+
+      **Corrected 2026-11-26 on review `b84469c3` finding F004.** The third of those refusals was
+      attributed here to the fit screen route, which cannot satisfy it. The fit route's children are
+      two-step distributed native runs, timing-off and profiled, plus selected-rank singleton strict
+      replays. The formal planner asks for something different in kind: an elapsed bound for **every**
+      rank's strict unit and for three repetition units, where each repetition encloses four cold
+      singleton modes including profile flush and publication, all inside the 105-minute cap. A rung
+      can fit in memory and the planner will still refuse, which was reproduced on the missing
+      `rank0/strict` bound. That bound now has its own criterion below.
 - [ ] One producer and one reader for the chosen price basis, specified before the data exists and
       bound to case, operands, sources, role and stream policy, and the pooling-versus-held-out
       split. Exercised end to end into the formal simulator with independent inputs. A GPU-active
@@ -164,9 +199,20 @@ seeing it:
       token floor, the width, head and feed-forward geometry, dtype, mask, transport, optimizer and
       schedule. Recomputation, optimizer sharding and sequence parallelism are not touched, because
       changing them defines a different workload.
+- [ ] The per-rank, per-unit elapsed allocation bound the formal planner requires is produced by a
+      named owner with its own evidence, separate from the memory screen. It covers every rank and
+      every unit the long case will actually schedule, including the cold profiled replay and the
+      publication step, either from measured components or from a stated and justified equivalence
+      between roles, and it stays inside the 105-minute cap. Where a unit exceeds the cap it is split
+      on the evidence rather than by assertion. The long case's unit contract accepts every unit
+      without borrowing the short one-rank case's numbers. Added 2026-11-26 on review finding F004.
 - [ ] The 32 MiB peer transfer is measured on the actual topology, isolated and with both real
       stage pairs posting simultaneously, and the measured cost replaces the extrapolation. The
       effect of the correction on predicted peer release and on the critical path is reported.
+      A formal transport receipt cannot be satisfied by the engine's extrapolated figure: the
+      point-to-point table ends at 10 MiB and the 32 MiB row nearby belongs to the all-reduce table,
+      so the 0.39 ms it returns has an unknown error in an unknown direction. Checked 2026-11-26 on
+      finding F007: no record currently claims that price was measured, and that must stay true.
 - [ ] The regime screen and the lane question are settled on matched non-acceptance profiles for
       both real context-parallel pairs, with a late-peer and a sham-peer control where the policy is
       otherwise unresolved. A verified positive intersection between a rank's two owned lane

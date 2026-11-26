@@ -502,13 +502,36 @@ Dependency graph, revised **2026-11-26** after the user set the calibration sequ
 least 2048 tokens per context-parallel rank (`requirements.md`, section "2026-11-26: the user
 enlarges the calibration sequence length") and on review `d682dd8d`:
 
-`05 -> 06 -> 07 -> 08 -> 04`, with `05` able to start immediately and its registration, harness and
-price-contract work being CPU-only. Tickets 01, 02 and 03 keep the short-context record at sequence
+`05 -> {06, 07} -> 08 -> 04`, with `05` able to start immediately and its registration, harness and
+price-contract work being CPU-only.
+
+**Relaxed 2026-11-26 on review `b84469c3` finding F005.** The graph previously read
+`05 -> 06 -> 07 -> 08`, requiring a completed one-rank numerical report before the two-rank operand
+qualification could begin. That is not a data dependency. The qualifier consumes the two-rank case's
+own recording, its restored states, its sends and its peer reductions; it never reads one-rank times.
+The place the control is genuinely required is ticket 08, for the comparison and the failure
+attribution, and ticket 08 still cannot close without it. Keeping the old edge meant a delayed
+one-rank matrix would idle every two-rank qualification task even after a legitimate go from ticket
+05. Serializing the two expensive allocations to live inside the shared quota remains sensible, and
+that is a scheduling choice to make at submission time, not a prerequisite to record here.
+
+Tickets 01, 02 and 03 keep the short-context record at sequence
 length 256 and no longer gate the numerical line: `01 -> 02 -> 03` stands as history, ticket 01's
 outstanding replay matrix is a short-context regression only, and ticket 03 is narrowed to the
 evidence it actually has. Ticket 04 now hangs off 08, not 03.
 
 The earlier graph was `01 registration -> 02`, `{01 measurement, 02} -> 03 -> 04`.
+
+**Shape of the long cases, decided 2026-11-26** (`requirements.md`, section "the geometry is chosen").
+The proposed full-depth geometry is one-way tensor parallel, **four** pipeline stages, no expert
+parallelism, two context-parallel ranks at 32 layers and sequence 4,096 — world 8, with the one-rank
+control at world 4. It is not runnable through today's strict route, so a CPU **four-stage
+qualification** through capture, qualification, strict consumption and simulator intake is the
+admission check that gates the eight-card submission. The registered 32-to-28 depth ladder at two
+stages is the named fallback if that qualification cannot pass. Two CPU tasks are therefore on the
+frontier together and independent of each other: the four-stage qualification, and ticket 05's
+local-readiness price producer and reader, which is the only positive path into the numerical
+simulator.
 
 - `tickets/01-dense-te-control.md` — dense Transformer Engine case at CP1, sequence 256. Short-context
   control; its pending replay matrix is off the long critical path and is scheduled only when a named
@@ -564,3 +587,8 @@ Two corrections this design round made to the project's own stated position, bot
   because the per-command parallel-dimension table lists only tensor and expert for forward and
   backward. The communication domain itself already resolves CP point-to-point correctly, so the cost
   resolver was never the gap.
+
+  **Dated 2026-11-26 on review `b84469c3` finding F007: this is the pre-ticket-02 diagnosis.** It
+  described the engine as it stood before ticket 02 extended the parallel-dimension table and the
+  endpoint matching, and it is preserved as the record of why that work was done. It is not a
+  statement about the engine's current behaviour, and no later claim should cite it as one.

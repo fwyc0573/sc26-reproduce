@@ -588,25 +588,107 @@ two-stage pipeline geometry, against an 80 GiB card. Neither sequence length nor
 it large; the partition is. Both candidate changes attack that term directly, and the lead's
 arithmetic on the per-GPU state, with the replay's extra fp32 gradient copy included:
 
-| geometry | world | per-GPU parameters | state + replay copy | activations | staged receives | rough total |
-| --- | --- | --- | --- | --- | --- | --- |
-| TP1/PP2/CP2 (today) | 4 | 3.45e9 | 75.9 GB | 9.1 GB | 6.00 GiB | **over the card** |
-| TP2/PP2/CP2 | 8 | 1.72e9 | 37.9 GB | ~6 GB | 3.00 GiB | ~47 GB |
-| TP1/PP4/CP2 | 8 | 1.84e9 | 40.5 GB | ~9.1 GB | 6.00 GiB | ~56 GB |
-| TP2/PP4/CP2 | 16 | 0.92e9 | 20.2 GB | ~4.5 GB | 3.00 GiB | ~28 GB |
+**Corrected 2026-11-26 on review `b84469c3` finding F003.** The table first written here had three
+errors, all mine and all in the optimistic direction. First, units: the pinned Megatron logger
+divides by 1024² while labelling its output `MB`, so every figure this project has called MB is
+actually MiB, and an 80 GiB card is **81,920** of those units rather than the 85,899 I had used —
+a 3,979 MiB error in the wrong direction. Second, the exchange count is per **stage**, so halving
+the layers per stage halves it: a four-stage pipeline posts 4 microbatches × 8 layers × 3 rounds =
+**96** transfers per rank per step, not 192, so its staging is 3 GiB and not 6. Third, under an equal
+head split a two-way tensor parallel four-stage geometry stages 1.5 GiB, not 3. Everything below is
+in MiB against 81,920, and the state column is derived by scaling the observed residual rather than
+from a bytes-per-parameter guess.
 
-Two details the lead derived rather than assumed. Tensor parallelism splits attention heads, so each
-rank's exchanged key/value block **halves**, which relieves the single-GPU replay staging that is the
-binding constraint rather than native memory. And a four-stage pipeline holds more microbatches in
-flight on the first stage, so halving the layers per stage does not halve activations — eight layers
-with four live microbatches is the same product as sixteen with two.
+The observed short-case anchor, rank 0, strict replay, second optimizer iteration: reserved
+**73,962 MiB** = 72.23 GiB, leaving 7,958 MiB of headroom on an 80 GiB card. Subtracting that run's
+own staging (384 MiB) and activations (about 543 MiB) leaves roughly **73,035 MiB** of
+sequence-independent state. Note also that the 13,125 MiB second-iteration step is the rise in
+*maximum allocated*; reserved rose 13,772 MiB. That the step is close to one fp32 gradient copy for
+this stage's parameters is consistent with that explanation but does not prove it.
 
-This is arithmetic, not measurement, and the fit screen still decides. The open question, sent to
-review, is which lever to pull: tensor parallelism gives the most margin and shrinks the exchange
-payload, but combines tensor parallelism with Transformer Engine attention and context parallelism
-for the first time — the one registered tensor-parallel case is expert-parallel with the local
-attention implementation, not a dense Transformer Engine case — and it obliges the simulator to price
-in-layer collectives. A deeper pipeline keeps the calibration surface unchanged, since pipeline
-parallelism is already modelled, but changes the schedule and bubble structure that the whole-step
-comparison measures.
+| geometry | world | stage-0 parameters | scaled state | activations | staged receives | rough total | margin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TP1/PP2/CP2 (today) | 4 | 3,448,569,856 | 73,035 | ~8,704 | 6,144 | ~87,883 | **−5,963 over** |
+| TP1/PP4/CP2 (**B**) | 8 | 1,837,531,136 | ~38,928 | ~8,704 | 3,072 | ~50,704 | ~31,216 |
+| TP2/PP2/CP2 | 8 | 1,732,870,144 | ~36,710 | ~4,352 | 3,072 | ~44,134 | ~37,786 |
+| TP2/PP4/CP2 | 16 | ~918,765,568 | ~19,464 | ~4,352 | 1,536 | ~25,352 | ~56,568 |
+
+So the current geometry is now estimated **about 6 GiB over** the card at sequence 4,096, worse than
+the 2,933 MB I first reported, because of the unit error. The four-stage option B has roughly 30 GiB
+of headroom at full 32-layer depth.
+
+Two details the lead derived rather than assumed, both confirmed on review. Tensor parallelism
+splits attention heads, so each rank's exchanged key/value block **halves**, which relieves the
+single-GPU replay staging that is the binding constraint rather than native memory. And a four-stage
+pipeline holds more microbatches in flight on the first stage, so halving the layers per stage does
+not halve activations — eight layers with four live microbatches is the same product as sixteen with
+two. The analytic parameter model was checked against the real Transformer Engine constructor output:
+201,379,840 parameters per layer reproduces the measured 3,448,569,856 and 3,431,800,832 stage totals
+exactly, implying a 51,200-token vocabulary.
+
+**One premise of option A was wrong.** I described the registered two-way tensor-parallel case as
+using the local attention implementation. It does not: that case is Qwen, two-way tensor parallel,
+two pipeline stages, 32 experts, and it is registered with Transformer Engine, whose spec selects the
+Transformer Engine fused attention. So tensor parallelism with Transformer Engine is exercised. The
+genuinely unexercised combination is **dense, non-sequence-parallel two-way tensor parallelism with
+Transformer Engine attention and context parallelism**, and the present context-parallel path refuses
+two-way tensor parallelism outright while the engine treats the relevant tensor-parallel children as
+singletons.
+
+This is arithmetic, not measurement, and the fit screen still decides.
+
+### 2026-11-26: the geometry is chosen — four pipeline stages at full depth, with the depth ladder as fallback
+
+Decided by the lead on review `b84469c3`, which recommended it over the three alternatives.
+
+**Proposed full-depth geometry (option B): one-way tensor parallel, four pipeline stages, no expert
+parallelism, two context-parallel ranks — world 8 — at 32 layers and sequence 4,096, with the
+one-rank control at one-way tensor parallel, four pipeline stages, world 4.** First spend: one node,
+eight H800 at peak, in the shared `codesign` quota.
+
+Why this one rather than the others:
+
+- It attacks the term that actually binds. The dominant cost is sequence-independent parameter,
+  optimizer and reduction state, about 73,035 MiB per GPU at two stages. Four stages halve the
+  parameters each rank holds, which is estimated to leave roughly 30 GiB of headroom at the **full**
+  32-layer depth. It solves the problem rather than moving it.
+- It adds **no new in-layer collective**. Tensor parallelism stays at one, so no attention or
+  feed-forward projection reduction appears that the simulator does not already price. Pipeline
+  parallelism is already captured, already modelled and already two stages, so the mechanism is
+  familiar even though the schedule is not.
+- It keeps the model the user cares about. The depth ladder's 28 layers is a different workload, and
+  in corrected units it fits with only about 2.5 GiB of margin, so it buys a thin pass on a model
+  nobody asked for.
+- Two-way tensor parallelism would give more margin and halve the exchange payload, but it combines
+  tensor parallelism with Transformer Engine attention and context parallelism for the first time,
+  and today's context-parallel path refuses two-way tensor parallelism outright while the engine
+  treats the relevant tensor-parallel children as singletons. Sixteen ranks at both levers is the
+  most representative shape and the widest new surface at once; it is not the first thing to try.
+
+**What it costs, stated plainly: it is not runnable through today's strict route.** Four stages is a
+new calibration surface in six concrete places, which is why the eight-card experiment has an
+admission check before it is submitted, not after. The native work audit refuses four stages for both
+context-parallel degrees. The operand qualifier uses one peer for both directions and expects
+`world x microbatches` pipeline receives per step; with four stages an interior rank receives its
+activation from one neighbour and its output gradient from another, so the job posts 48 receipts per
+step rather than 32. The timing matrix counts only two of an interior stage's four directions. The
+wire fixture is pinned to world 4 at two stages. The non-overlap qualifier refuses the four
+FP32 sum inputs an interior role produces. And on the engine side the pipeline agreement is keyed so
+that an interior rank's send and its receive land in the same entry. Removing the four-stage guard
+alone would hide all of this rather than fix it, and the single-GPU strict replay must additionally
+qualify an **interior** role with both boundaries, which the existing first-and-last sample never
+exercises.
+
+**So the sequence is: qualify, then spend.** The four-stage qualification runs on CPU through capture,
+qualification, strict consumption and simulator intake, with three separately matched cuts per lane,
+both interior neighbours, exact scalar reconstruction and rejection of a swapped boundary. A native
+world-eight success would answer none of that on its own.
+
+**Fallback, named in advance:** if the four-stage qualification cannot pass, the registered 32-to-28
+depth ladder at the present two-stage geometry is what runs instead, and the first unsupported
+operation is reported rather than turning this into a general topology project. The ladder is
+therefore retained, not retired, and re-sequenced behind a bounded four-stage attempt.
+
+The user's authorization permits this geometry change and a larger submission. It does not waive the
+fit screen or the price gates, and the arithmetic above remains arithmetic.
 

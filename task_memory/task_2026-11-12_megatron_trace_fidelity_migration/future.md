@@ -89,13 +89,26 @@ the first member returns a measured non-fit, the rung is already decided, so the
 recorder, qualification and eight measurement workers buy nothing. Roughly one recorder of about
 1,429 s plus eight short workers.
 
-Deliberately not changed. The pair order puts the one-rank control first, which de-risks the route
-itself on the cheaper case before the two-rank case commits a four-GPU structural capture, and that
-protection is worth more than the saving. The saving would only materialize in the branch where the
-one-rank control is the member that fails, which the staging arithmetic makes unlikely — it has no
-context-parallel staging at all. Acting on it would also reshape just-verified control flow and the
-published-receipt count its tests assert.
+**The reason first recorded here was false, and it is withdrawn (2026-11-26, review `b84469c3`
+finding F006).** I wrote that the pair order puts the one-rank control first and so de-risks the route
+on the cheaper case before the two-rank case commits a four-GPU structural capture. The controller
+does not do that. `submit_fit_screen.walk` prepares **both** members before recording either, and when
+wire evidence is missing and preparation is enabled, that preparation itself launches the distributed
+structural worker. The observed call order was prepare the one-rank case, prepare the two-rank case,
+then record the one-rank case. So the four-GPU capture can already have been paid for before the
+cheap control has measured anything, and the claimed protection does not exist. In the other
+direction, missing two-rank readiness can stop the pair before the one-rank control measures at all.
 
-Revisit only if a measurement shows the one-rank control failing at a rung, or if the screen is ever
-run over more than two rungs, where the wasted fraction grows.
+What that leaves is a real defect rather than a deferred saving: a decisive one-rank non-fit cannot
+produce a joint fit, yet the second case is still prepared and measured. The correction is to keep the
+cheap input checks up front, where they are, and move each case's **paid** case-specific preparation
+to after the previous case's verdict — or, if the preparation is wanted regardless, to budget it
+explicitly as a separate diagnostic rather than let it hide inside the screen's cost. The acceptance
+behaviour to verify is stated in ticket 05: a runner with missing two-rank wire evidence and a
+decisive one-rank non-fit publishes that result with no two-rank submission, while a fitting one-rank
+control still leads to full two-rank qualification.
+
+Still deferred rather than fixed, because it reshapes just-verified control flow and the
+published-receipt count its tests assert, and no rung has been measured yet. It is now listed as work
+to do before the screen's first paid rung, not as a judgement that the current order is better.
 

@@ -159,6 +159,12 @@ from the join of the invocation's dependency graph.
 
 `megatron-sim-engine/src/core/`.
 
+**This section is the pre-ticket-02 diagnosis, labelled 2026-11-26 on review `b84469c3` finding
+F007.** Every item below describes the engine as it stood before ticket 02's work on the
+parallel-dimension table and the endpoint matching, and it is kept because it records why that work
+was necessary. None of it should be read as the engine's present behaviour or cited as a current
+blocker.
+
 - **CP children are dropped before prediction.** The gate that asks whether a command has parallel
   sub-operations consults a per-command table of parallel dimensions, `CMD_SUBOP_PARALLELISM`, in
   which forward and backward list only tensor and expert. At one tensor-parallel and one

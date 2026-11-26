@@ -28,7 +28,14 @@ The native timing reference is collected and sealed in this ticket, because the 
 planner needs that release. Its acceptance values are not read while prices are being chosen; that
 separation is what makes the next ticket's comparison meaningful.
 
-**Blocked by:** 05's spending decision, and 06's measured control.
+**Blocked by:** 05's spending decision.
+
+Relaxed 2026-11-26 on review `b84469c3` finding F005: this ticket previously also waited on 06's
+measured control, which is not a dependency of anything it does. Qualification reads this case's own
+recording, restored states, sends and peer reductions, never the one-rank case's times. The control is
+required by ticket 08, for the comparison and the attribution, and ticket 08 still cannot close
+without it. Whether the two expensive allocations are nonetheless run one after the other is a
+submission-time scheduling choice inside the shared quota, not a precondition recorded here.
 
 **Status:** blocked
 

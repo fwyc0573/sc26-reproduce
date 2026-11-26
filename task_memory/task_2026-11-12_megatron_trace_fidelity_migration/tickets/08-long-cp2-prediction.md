@@ -13,6 +13,12 @@ steps and tested on the held-out second half.
 
 At 256 this comparison was never published, because the predicted step moved by 18% depending on
 where the unmeasured host issue time was assumed to sit, while device compute did not move at all.
+**Scope of that 18%, labelled 2026-11-26 on review `b84469c3` finding F007:** it is a CPU *fixture*
+result, not a job-level measurement. It comes from an eight-parent chain with a constructed
+zero-service counterparty, on ranks 0 and 3, which are not context-parallel peers of each other, and
+it has no complete-job denominator. Read it as evidence that the placement is not identifiable from
+the scalars, which is what it does establish, and never as the spread that ticket 05's 5% spending
+gate is measured against.
 Whether that ambiguity survives at the long shape is the open question ticket 05's screen answers: if
 the long case is device-dominated, the ambiguity shrinks; if it is not, the same wall is reached at a
 shape that matters. Either outcome is a result. What is not acceptable is a number that looks right
