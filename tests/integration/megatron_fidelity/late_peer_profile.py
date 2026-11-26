@@ -67,57 +67,63 @@ def calls(conn, inv):
     return sorted(apis,key=lambda x:x['start'])
 
 
+def wait_activity(conn, pid, call, reason):
+    ctx,dev,event,stream = one(conn.execute(
+        'select contextId,deviceId,eventId,streamId from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION '
+        'where globalPid=? and correlationId=?', (pid,call['corr'])), reason)
+    return dict(call=call,context=ctx,device=dev,event=event,stream=stream)
+
+
+def check_record_stream(conn, pid, call, ctx, dev, stream, reason):
+    # Some APIs export their source stream. Contradictory evidence still refuses the
+    # chain; neither the presence of this row nor its event ID selects a record or wait.
+    table = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT'
+    if columns(conn,table):
+        observed = list(conn.execute(f'select contextId,deviceId,streamId from {table} '
+                                    'where globalPid=? and correlationId=?', (pid,call['corr'])))
+        need(not observed or observed == [(ctx,dev,stream)], reason)
+
+
 def event_chain(conn, group, drain, kernels, apis, remote, blocking):
     pid = breakdown.derive_global_pid(group['tid'])
-    records, syncs = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT','CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
-    need(columns(conn,records) and columns(conn,syncs),'missing Work event activity')
-    gpu_stamp = 'deviceTimestamp' if 'deviceTimestamp' in columns(conn,records) else 'null'
-    stream = one({k['stream'] for k in kernels}, 'ambiguous NCCL stream')
-    saved, waited = [], []
-    for call in apis:
-        if call['result'] != 0:
-            continue
-        if 'EventRecord' in call['name'] and contained(call,group):
-            for ctx,dev,event,stamp in conn.execute(f'select contextId,deviceId,eventId,{gpu_stamp} from {records} '
-                    'where globalPid=? and streamId=? and correlationId=?',(pid,stream,call['corr'])):
-                saved.append(dict(call=call,context=ctx,device=dev,event=event,stream=stream,stamp=stamp))
-        if 'StreamWaitEvent' in call['name'] and contained(call,drain):
-            for ctx,dev,event,s in conn.execute(f'select contextId,deviceId,eventId,streamId from {syncs} '
-                    'where globalPid=? and correlationId=?',(pid,call['corr'])):
-                waited.append(dict(call=call,context=ctx,device=dev,event=event,stream=s))
-    record,wait = one(((r,w) for r in saved for w in waited if all(r[k] == w[k] for k in ('context','device','event'))
-        and r['call']['start'] >= max(k['api_end'] for k in kernels)), 'ambiguous completion: no unique grouped Work event')
+    syncs = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
+    need(columns(conn,syncs), 'missing Work wait activity')
+    ctx,dev,stream = one({(k['context'],k['device'],k['stream']) for k in kernels}, 'ambiguous NCCL stream')
+    reason = 'ambiguous completion: no unique grouped Work event'
+    # The pinned PyTorch Work uses the flagged record. NCCL's internal plain
+    # records can also be inside group_end, even after its last kernel launch.
+    rec = one((a for a in apis if contained(a,group) and a['result']==0 and 'EventRecordWithFlags' in a['name']), reason)
+    need(rec['start'] >= max(k['api_end'] for k in kernels), reason)
+    draining = [a for a in apis if contained(a,drain) and a['result']==0]
+    need(not any('EventRecord' in a['name'] for a in draining), reason)
+    call = one((a for a in draining if 'StreamWaitEvent' in a['name']), reason)
+    wait = wait_activity(conn,pid,call,'ambiguous drain wait activity')
+    need(wait['context']==ctx, 'drain wait and grouped Work have different CUDA contexts')
+    need(wait['device']==dev, 'drain wait and grouped Work have different CUDA device IDs')
     need(wait['stream'] == one({r['stream'] for r in remote},'ambiguous remote stream') != stream,
          'drain does not wait on consuming stream')
-    # CUDA can recycle event IDs. Do not bind a wait to an older recording on another stream/thread.
-    for table in ('CUPTI_ACTIVITY_KIND_RUNTIME','CUPTI_ACTIVITY_KIND_DRIVER'):
-        if columns(conn,table):
-            later = conn.execute(f'select 1 from {records} e join {table} a using(correlationId) '
-                'where e.globalPid=? and (a.globalTid & ?) = e.globalPid and e.contextId=? and e.deviceId=? and e.eventId=? '
-                'and a.start>? and a.start<? limit 1', (pid,~breakdown.GLOBAL_TID_LOCAL_MASK,record['context'],
-                    record['device'],record['event'],record['call']['start'],wait['call']['start'])).fetchone()
-            need(not later,'ambiguous completion: Work event re-recorded before drain')
-    lo = max(max(k['end_ns'] for k in kernels),record['call']['start'])
+    check_record_stream(conn,pid,rec,ctx,dev,stream,'wrong grouped Work record stream')
+    record = dict(call=rec,context=ctx,device=dev,stream=stream,stamp=None)
+    lo = max(max(k['end_ns'] for k in kernels),rec['start'])
     # First device use on the waiting stream is a causal upper bound, never the host return of wait().
     hi = min(k['start_ns'] for k in remote)
-    # Older exports have no device event timestamp. A later issue on *this same NCCL
-    # stream* gives another causal upper bound. Save its correlation so this improvement is auditable.
+    # No device timestamp is bound to the API record. Tighten the interval with
+    # the first proven successor on the NCCL stream, retaining its correlation.
     successor = None
-    if not record['stamp']:
-        for table in ACTIVITY_TABLES.values():
-            if not columns(conn,table):
-                continue
-            for start,end,corr in conn.execute(f'select start,end,correlationId from {table} where globalPid=? '
-                    'and contextId=? and deviceId=? and streamId=? and start>=? and start<? order by start',
-                    (pid,record['context'],record['device'],stream,lo,hi)):
-                for api_table in ('CUPTI_ACTIVITY_KIND_RUNTIME','CUPTI_ACTIVITY_KIND_DRIVER'):
-                    if not columns(conn,api_table):
-                        continue
-                    submit = conn.execute(f'select start,end,globalTid from {api_table} where correlationId=? and '
-                        '(globalTid & ?)=? and start>?',(corr,~breakdown.GLOBAL_TID_LOCAL_MASK,pid,record['call']['end'])).fetchone()
-                    if submit and start < hi:
-                        hi = start
-                        successor = dict(stream=stream,table=table,start=start,end=end,corr=corr,api=list(submit))
+    for table in ACTIVITY_TABLES.values():
+        if not columns(conn,table):
+            continue
+        for start,end,corr in conn.execute(f'select start,end,correlationId from {table} where globalPid=? '
+                'and contextId=? and deviceId=? and streamId=? and start>=? and start<? order by start',
+                (pid,ctx,dev,stream,lo,hi)):
+            for api_table in ('CUPTI_ACTIVITY_KIND_RUNTIME','CUPTI_ACTIVITY_KIND_DRIVER'):
+                if not columns(conn,api_table):
+                    continue
+                submit = conn.execute(f'select start,end,globalTid from {api_table} where correlationId=? and '
+                    '(globalTid & ?)=? and start>?',(corr,~breakdown.GLOBAL_TID_LOCAL_MASK,pid,rec['end'])).fetchone()
+                if submit and start < hi:
+                    hi = start
+                    successor = dict(stream=stream,table=table,start=start,end=end,corr=corr,api=list(submit))
     for a in apis:
         if not contained(a,drain) or a['result']!=0 or 'Synchronize' not in a['name']:
             continue
@@ -125,7 +131,7 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking):
         for ctx,dev,ev,s in conn.execute(f'select contextId,deviceId,eventId,streamId from {syncs} '
                 'where globalPid=? and correlationId=?',(pid,a['corr'])):
             if (ctx,dev)==(record['context'],record['device']) and (
-                    ('EventSynchronize' in a['name'] and ev==record['event']) or
+                    ('EventSynchronize' in a['name'] and ev==wait['event'] and ev is not None and ev>=0) or
                     ('StreamSynchronize' in a['name'] and s in (stream,wait['stream']) and
                      a['start']>=wait['call']['end']) or 'DeviceSynchronize' in a['name'] or 'CtxSynchronize' in a['name']):
                 a['work_sync'] = True
@@ -139,26 +145,27 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking):
         poll = [polls[0],polls[-1]]  # cudaErrorNotReady, cudaSuccess (driver_types.h)
         lo = max(lo,polls[-2]['start'])
         hi = min(hi,polls[-1]['end'])
-    stamp = record['stamp']
     need(lo <= hi, 'ambiguous completion: reversed Work bounds')
-    if stamp:
-        need(lo <= stamp <= hi,'ambiguous completion: event timestamp outside causal bounds')
-        lo = hi = stamp
     return dict(record=record,wait=wait,poll=poll,successor=successor,lower=lo,upper=hi)
 
 
-def join_event(conn, apis, row):
+def join_event(conn, row, drain_wait):
     """wait_stream records on the correction stream and waits on the original stream."""
     pid = breakdown.derive_global_pid(row['join']['tid'])
-    rec = one((a for a in apis if 'EventRecord' in a['name'] and a['result']==0), 'missing join event record')
-    wait = one((a for a in apis if 'StreamWaitEvent' in a['name'] and a['result']==0), 'missing join event wait')
+    apis = row['join_apis']  # extract() has applied same-TID, full-range containment.
+    rec = one((a for a in apis if 'EventRecord' in a['name'] and a['result']==0), 'join must contain one event record')
+    wait = one((a for a in apis if 'StreamWaitEvent' in a['name'] and a['result']==0), 'join must contain one stream wait')
     need(rec['end']<=wait['start'],'reversed join')
-    ctx,dev,ev,src = one(conn.execute('select contextId,deviceId,eventId,streamId from CUPTI_ACTIVITY_KIND_CUDA_EVENT '
-          'where globalPid=? and correlationId=?',(pid,rec['corr'])),'ambiguous join record')
-    dst, = one(conn.execute('select streamId from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION where globalPid=? '
-          'and correlationId=? and contextId=? and deviceId=? and eventId=?',(pid,wait['corr'],ctx,dev,ev)), 'ambiguous join wait')
-    need(src==row['roles']['correction.1'][0]['stream'] and dst==row['roles']['correction.0'][0]['stream'], 'wrong join streams')
-    return dict(context=ctx,device=dev,event=ev,source=src,destination=dst,record=rec['corr'],wait=wait['corr'])
+    activity = wait_activity(conn,pid,wait,'ambiguous join wait')
+    ctx,dev,dst = activity['context'],activity['device'],activity['stream']
+    # The pinned forward calls lane0.wait_stream(lane1). The drain wait and
+    # partial.1 independently anchor lane 1; the join wait exposes lane 0.
+    src = drain_wait['stream']
+    need((ctx,dev)==(drain_wait['context'],drain_wait['device']) and src!=dst and
+         {k['stream'] for k in row['roles']['correction.1']}=={src} and
+         {k['stream'] for k in row['roles']['correction.0']}=={dst}, 'wrong join streams')
+    check_record_stream(conn,pid,rec,ctx,dev,src,'wrong join streams')
+    return dict(context=ctx,device=dev,event=activity['event'],source=src,destination=dst,record=rec['corr'],wait=wait['corr'])
 
 
 def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, orphans):
@@ -264,7 +271,7 @@ def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, or
         row['completion'] = event_chain(conn,group,drain,kernels,apis,roles['partial.1'],settings['blocking_wait'])
         rec = row['completion']['record']
         need(all((k['device'],k['context'])==(rec['device'],rec['context']) for k in kernels+work), 'ambiguous CUDA context')
-        row['join_event'] = join_event(conn,row['join_apis'],row)
+        row['join_event'] = join_event(conn,row,row['completion']['wait'])
         # Any additional wait on the local lane must be explained before calling correction.0 runnable.
         row['other_dependencies'] = [a for a in apis if post['end'] <= a['start'] < roles['correction.0'][0]['launch_ns']
             and not contained(a,drain) and ('WaitEvent' in a['name'] or 'Synchronize' in a['name'])]

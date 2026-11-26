@@ -46,7 +46,7 @@ def recording(path,plan,rank,scenario):
         create table CUPTI_ACTIVITY_KIND_CUDA_EVENT(deviceId,contextId,eventId,streamId,globalPid,correlationId,deviceTimestamp);
         create table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION(deviceId,contextId,eventId,streamId,globalPid,correlationId);
         create table TARGET_INFO_CUDA_STREAM(processId,contextId,streamId,priority);''')
-    names = ['cudaLaunchKernel','cudaEventRecord','cudaStreamWaitEvent','ncclDevKernel_SendRecv','attention', 'cudaEventSynchronize','cudaEventQuery']
+    names = ['cudaLaunchKernel','cudaEventRecord','cudaStreamWaitEvent','ncclDevKernel_SendRecv','attention', 'cudaEventSynchronize','cudaEventQuery','cudaEventRecordWithFlags']
     conn.executemany('insert into StringIds values(?,?)',enumerate(names))
     state = settings(plan,rank)
     if scenario=='poll':state.update(blocking_wait=True,environment=dict(state['environment'],TORCH_NCCL_BLOCKING_WAIT='1'))
@@ -58,7 +58,7 @@ def recording(path,plan,rank,scenario):
         if variant=='mixed ranks': variant='ready' if rank==0 else 'queue'
         if variant=='overlapping post and drain holds':variant='both'
         if variant=='inconsistent': variant='post' if t['inv']>5 else 'queue'
-        if variant in ('failed sham','sham order','ambiguous event','bad condition','bad peer','overlap disturbances'): variant='queue'
+        if variant in ('failed sham','sham order','duplicate Work record','bad condition','bad peer','overlap disturbances'): variant='queue'
         base=(slot+1)*500*UNIT + rank*123456789
         shared=(slot+1)*500*UNIT
         if scenario in ('overlap disturbances','overlapping post and drain holds') and condition=='late-peer': shared=500*UNIT
@@ -68,10 +68,10 @@ def recording(path,plan,rank,scenario):
             text='|'.join([prefix,*(f'{k}={v}' for k,v in fields.items())]);conn.execute('insert into NVTX_EVENTS values(?,?,?,?)',(time(a),time(b),tid,text))
         def mark(a,b,event,**fields):scope(a,b,PURPOSE,event=event,**fields)
         seq=iter(range(slot*100+1,(slot+1)*100)); uid=f'cmd-{slot}'
-        def api(a,b,name):
-            ident=next(seq);conn.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,?)',(time(a),time(b),tid,ident,names.index(name),0));return ident
-        def kernel(a,b,start,end,stream,kind='attention'):
-            corr=api(a,b,'cudaLaunchKernel');conn.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,?,?,?,?,?,?)',
+        def api(a,b,name,thread=tid):
+            ident=next(seq);conn.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,?)',(time(a),time(b),thread,ident,names.index(name),0));return ident
+        def kernel(a,b,start,end,stream,kind='attention',thread=tid):
+            corr=api(a,b,'cudaLaunchKernel',thread);conn.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,?,?,?,?,?,?)',
                 (time(start),time(end),stream,pid,corr,names.index(kind),0,1))
         scope(-4,450,'dense_native_sample',rank=rank,sample=t['step'])
         scope(-3,449,'cmd_trace',rank=rank,op='forward_step',state='steady',stage=t['stage'],batch=t['mb'],iter=t['step'],cmd_uid=uid)
@@ -86,9 +86,7 @@ def recording(path,plan,rank,scenario):
         other=t['receiver'] if peer else t['peer']
         mark(10,22,'post',peer=rank if scenario=='bad peer' else other,block=0)
         mark(12,20,'group_end'); late=variant not in ('early','no opportunity'); rel=122 if late else 21
-        kernel(13,14,16,rel-2,22,'ncclDevKernel_SendRecv'); rec=api(16,17,'cudaEventRecord')
-        stamp=None if variant=='uncertain' else time(rel)
-        conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(?,?,?,?,?,?,?)',(0,1,slot,22,pid,rec,stamp))
+        kernel(13,14,16,rel-2,22,'ncclDevKernel_SendRecv'); api(16,17,'cudaEventRecordWithFlags')
         p0=(27,31); wait_end=38; shift=0
         if variant in ('post','uncertain','both'):p0=(124,125)
         if variant=='partial':p0=(27,124)
@@ -106,19 +104,24 @@ def recording(path,plan,rank,scenario):
         p0shift=shift if variant=='stall post' else 0
         mark(8,33+p0shift,'lane',sweep=0,slot=0);kernel(25+p0shift,26+p0shift,p0[0]+p0shift,p0[1]+p0shift,7)
         mark(33.2+p0shift,46+shift,'lane',sweep=1,slot=1);mark(34+p0shift,wait_end+p0shift,'drain',block=0)
-        wait=api(35+p0shift,36+p0shift,'cudaStreamWaitEvent');conn.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?,?)',(0,1,slot,13,pid,wait))
+        wait=api(35+p0shift,36+p0shift,'cudaStreamWaitEvent');conn.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?,?)',(0,1,1,13,pid,wait))
         if variant=='poll':
             busy=api(37,38,'cudaEventQuery');conn.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set returnValue=600 where correlationId=?',(busy,));api(123,124,'cudaEventQuery')
-            conn.execute('update CUPTI_ACTIVITY_KIND_CUDA_EVENT set deviceTimestamp=null where correlationId=?',(rec,))
         if variant in ('host','both'):
-            sync=api(37,124,'cudaEventSynchronize');conn.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?,?)',(0,1,slot,13,pid,sync))
-        if scenario=='ambiguous event' and altered:conn.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set eventId=-1 where correlationId=?',(wait,))
+            sync=api(37,124,'cudaEventSynchronize');conn.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?,?)',(0,1,1,13,pid,sync))
+        if scenario=='duplicate Work record' and altered:api(18,19,'cudaEventRecordWithFlags')
         kernel(40+shift,41+shift,*remote,13)
         mark(46.1+shift,53+shift,'lane',sweep=1,slot=0);kernel(47+shift,48+shift,*c0,7)
         mark(53.1+shift,61+shift,'lane',sweep=2,slot=1); c1=max(c0[1]+3,remote[1]+3,56+shift);kernel(54+shift,55+shift,c1,c1+3,13)
-        mark(63+shift,70+shift,'join');j=api(63.5+shift,64+shift,'cudaEventRecord');jw=api(65+shift,66+shift,'cudaStreamWaitEvent')
-        conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(?,?,?,?,?,?,?)',(0,1,slot+1000,13,pid,j,None))
-        conn.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?,?)',(0,1,slot+1000,7,pid,jw))
+        mark(63+shift,70+shift,'join');api(63.5+shift,64+shift,'cudaEventRecordWithFlags');jw=api(65+shift,66+shift,'cudaStreamWaitEvent')
+        conn.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?,?)',(0,1,2,7,pid,jw))
+        # NCCL also records an internal event after launch. It has an activity
+        # row; neither flagged PyTorch record does. The wait IDs repeat across trials.
+        internal=api(14.5,15,'cudaEventRecord')
+        conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(?,?,?,?,?,?,?)',(0,1,3,22,pid,internal,None))
+        if variant not in ('uncertain','legacy queue','poll'):
+            # Work release precedes this next device use on the same NCCL stream.
+            kernel(20.1,20.2,rel,rel+1,22,'ncclDevKernel_SendRecv',thread=tid+1)
     if scenario=='legacy queue':conn.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT drop column deviceTimestamp')
     conn.commit();conn.close();return dict(run=plan['run'],settings=state,clock=clock)
 
@@ -138,7 +141,7 @@ def run_profiles(tmp_path,scenario):
     ('partial',None,'partial hold'),('correction straddles',None,'partial hold'),('overlap',None,'real concurrent compute'),
     ('no opportunity',None,'no outstanding opportunity'),('failed sham',None,'failed sham'),
     ('inconsistent',None,'inconsistent trials'),('uncertain',None,'timestamp uncertainty spans deciding inequality'),
-    ('ambiguous event',None,'ambiguous completion: no unique grouped Work event'),
+    ('duplicate Work record',None,'ambiguous completion: no unique grouped Work event'),
     ('overlap disturbances',None,'previous disturbance not proven drained'),
     ('overlapping post and drain holds',None,'previous disturbance not proven drained')])
 def test_four_profiles(tmp_path,scenario,selection,reason):
@@ -147,6 +150,43 @@ def test_four_profiles(tmp_path,scenario,selection,reason):
     assert all(len(v['trials'])==2 for v in result.values())
     if reason=='previous disturbance not proven drained':
         assert not any(t.get('constraints') for v in result.values() for t in v['trials'])
+
+
+@pytest.mark.parametrize('scope,api,change,reason',[
+    ('group_end','cudaEventRecordWithFlags','early','ambiguous completion: no unique grouped Work event'),
+    ('group_end','cudaEventRecordWithFlags','other TID','ambiguous completion: no unique grouped Work event'),
+    ('drain','cudaStreamWaitEvent','duplicate','ambiguous completion: no unique grouped Work event'),
+    ('drain','cudaStreamWaitEvent','wrong device','drain wait and grouped Work have different CUDA device IDs'),
+    ('drain','cudaStreamWaitEvent','wrong destination','drain does not wait on consuming stream'),
+    ('join','cudaEventRecordWithFlags','duplicate','join must contain one event record'),
+    ('join','cudaEventRecordWithFlags','wrong source','wrong join streams'),
+    ('join','cudaStreamWaitEvent','outside','join must contain one stream wait'),
+    ('join','cudaStreamWaitEvent','early','reversed join'),
+    ('join','cudaStreamWaitEvent','wrong destination','wrong join streams'),
+])
+def test_pair_requires_containment_and_stream_evidence(tmp_path,scope,api,change,reason):
+    path = tmp_path/'rank0.sqlite'
+    plan = schedule(); native = recording(path,plan,0,'queue')
+    with sqlite3.connect(path) as conn:
+        start,end,tid = conn.execute('select start,end,globalTid from NVTX_EVENTS where text like ? order by start limit 1',
+                                     (PURPOSE+'|event='+scope+'%',)).fetchone()
+        corr, = conn.execute('select r.correlationId from CUPTI_ACTIVITY_KIND_RUNTIME r join StringIds s on s.id=r.nameId '
+                             'where s.value=? and r.globalTid=? and r.start>=? and r.end<=?', (api,tid,start,end)).fetchone()
+        if change=='duplicate':  # Must refuse even if the second API has no activity row.
+            conn.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME select start,end,globalTid,999999,nameId,returnValue '
+                         'from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=?', (corr,))
+        elif change=='other TID':
+            conn.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set globalTid=? where correlationId=?', (tid+1,corr))
+        elif change in ('early','outside'):
+            when = start if change=='early' else end
+            conn.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set start=?,end=? where correlationId=?', (when,when+1,corr))
+        elif change=='wrong source':
+            conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(0,1,99,7,?,?,null)', (tid&~0xffffff,corr))
+        elif change=='wrong device':
+            conn.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set deviceId=1 where correlationId=?', (corr,))
+        else:
+            conn.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set streamId=22 where correlationId=?', (corr,))
+    assert profile(path,plan,0,native)[0]['unresolved']==reason
 
 
 def test_coalesced_phase_uses_entered_command(tmp_path):
