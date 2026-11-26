@@ -8261,6 +8261,29 @@ remedy; it is to be measured before the CP2 matrix is planned.
   checkout).
 - Lesson recorded: the lead implemented a remedy before measuring the cause. Measure first.
 
+### 2026-11-26 08:00 HKT: native late-peer diagnostic accepted on CPU (`2715f0f`) and submitted to an H800 node
+
+- Accepted codex-implement `00f29975`, two modified and ten new files, report
+  `task_memory/.../codex-implement-00f29975-*/implementation.md`. Purpose: review `bf6c98bb` ruled
+  that the two new forward peer dependencies cannot be chosen from the existing replay or pilot
+  evidence, so a separate native four-rank experiment must establish which part of the receiver's
+  forward attention a late peer actually holds up.
+- Design as implemented: three conditions per run (undisturbed, late peer, sham) after five warm-up
+  steps, four trials per rank, only the designated peer's issuing thread waits on an mmapped signal
+  byte and sleeps `delay_ns` before its matching batched post; the receiver is never touched. The
+  release landmark is always the **receiver's** NCCL-stream group end, device activity, event record
+  or matching wait, never the sender's post and never the host wait's return. The frozen spec is
+  `tests/integration/megatron_fidelity/frozen_cases/late_peer_trials.json`.
+- Guard rails verified by the lead: `capture_target_native.py` installs the hook only on the
+  registered native NVTX path and rejects operand-audit and incompatible modes; every result sets
+  `serial_policy_qualified=false`; the reader emits no role price, gap price, link estimate,
+  slowdown, residual or step-time target, so reading its verdict does not expose any timing value
+  before the simulator inputs are frozen.
+- Submitted: marker `20261126latepeer01`, four H800, 1,827 bound source digests, through executor
+  label `cp2-latepeer-1126`; local evidence `/data/ycfeng/tmp/cp2-latepeer-20261126/`, cloud
+  destination `.../target_dense_te_cp2_late_peer_20261126latepeer01`. One dry run and exactly one
+  real submission were authorized; no retry.
+
 ### 2026-11-26 08:10 HKT: two forward peer-dependency edges and a provenance-gated selector accepted (`e7aa5a2`)
 
 - Accepted codex-implement `f07f30a6-22be-4e59-9118-7510e65ee89f`, eight files as assigned, report
@@ -8317,3 +8340,34 @@ direct an optimization.
   same local input at `dense_reduction_replay.py:313-319`. It also warns that caching the CP receive
   working sets is not available: at about 15 GB per rank-step, fifteen steps would be about 225 GB
   against the unit's 128,000 MiB host allocation.
+
+### 2026-11-26 15:50 HKT: the late-peer run succeeded, and its refusal is now correctly diagnosed as missing profiler evidence
+
+- The four-H800 native run completed cleanly: `exp-1126-130800-906245` on `gpu-h800-0083`, 1 minute
+  44 seconds, `Succeeded`, no cleanup or preemption, `owner_exit_code 0`, `freeze_released true`,
+  `source_hashes_unchanged true` over 1,827 digests, four `.nsys-rep` and four SQLite exports for
+  ranks 0 to 3. Every platform and artefact check passed. Full record in
+  `test_report_2026-11-26_dense_te_cp2_late_peer_native.md`.
+- The reader then refused all 48 invocation rows, and **the first diagnosis of that refusal was
+  wrong**. It claimed the disputed NCCL kernel's `cmd_uid` belonged to another `cmd_trace`. Accepted
+  codex-implement `7ffbfed8` proved the `cmd_uid` was **NULL** in all 48 cases: the shared analyzer
+  gives `nccl:coalesced` an inferred communication phase with `op=forward_step` and no identifier,
+  and uses that phase as the activity's identity. The earlier placement counts had compared device
+  execution against host scopes. Report
+  `task_memory/.../codex-implement-7ffbfed8-7c19-4aa0-b24c-f634cc52a229/implementation.md`.
+- With ownership corrected the reader recovers all 48 rows and all four roles, and refuses for a
+  different, verified reason: `ambiguous completion: no unique grouped Work event`. Each group end's
+  successful `cudaEventRecordWithFlags_v11010` has no correlated `CUPTI_ACTIVITY_KIND_CUDA_EVENT`
+  row, and a whole-export search by process, device, context and event identifier finds no recording
+  for **all 48 drain waits and all 48 join waits**. This is missing profiler evidence; it does not
+  show the native runtime failed to record the event.
+- Lead verification, independent of the implementer: corrected reader exit 0, witness seal
+  `83a02c75de5bef4a919ed1c8cf0d66b54fff2b9720c3f205700e343a4d015a48`, verdict output SHA-256
+  `8cfca0a29611a3d05284d28fd562a29e399a171cf10ba14c9507f25ee77f57f9`, recomputation from the witness
+  byte identical, the sealed first-generation witness still replays to its original output,
+  98 CPU tests passed, `git diff --check` clean, scope exactly the four declared files. Committed.
+- Consequence: **the native peer-hold ordering remains undecided**, and `delayed_release_policy` will
+  keep refusing to select one. Next action before spending another four-GPU capture: try a different
+  export of the preserved `.nsys-rep` files (kept at `/data/ycfeng/tmp/cp2-latepeer-20261126/profiles`,
+  227 MB) to see whether the flagged record's correlation, event identifier and source stream can be
+  recovered offline. Whether any exporter can do so is unverified.
