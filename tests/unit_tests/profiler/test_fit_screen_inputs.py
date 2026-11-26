@@ -17,7 +17,7 @@ from probe_target_model_constructors import fit_argument_readback
 from report_fit_screen_inputs import check_pilot_operands, read_shape
 from submit_target_dense_overlap_qualification import prepare_plan as qualify_plan
 import target_dense_timing_matrix as timing
-from target_timing_cases import CASES, FIT_LADDER, FIT_STEPS, fit_cpu_paths, get_case, training_arguments
+from target_timing_cases import CASES, FIT_LADDER, FIT_STEPS, fit_case, fit_cpu_paths, get_case, training_arguments
 
 
 @pytest.mark.parametrize('cp', [1, 2])
@@ -31,7 +31,7 @@ def test_depth_only_and_disjoint_evidence(cp):
     expected = argv.copy()
     expected[expected.index('--num-layers') + 1] = '28'
     cache = expected.index('--data-cache-path') + 1
-    expected[cache] = expected[cache].replace('s4096-cache', 's4096-l28-cache')
+    expected[cache] = expected[cache].removesuffix('-cache') + '-l28-cache'
     assert training_arguments(new, None) == expected
     assert all(expected[cache] not in training_arguments(other, None) for other in CASES.values()
                if other != new and other.configuration)
@@ -49,22 +49,44 @@ def test_worker_readback_and_geometry(depth, name):
     data = read_shape(name)
     _, published = fit_cpu_paths(name)
     assert Path(data['cpu_readiness_path']) == published
-    child = json.loads(published.read_bytes())['native_cpu_preparation']
+    receipt = json.loads(published.read_bytes())
+    child = receipt['native_cpu_preparation']
     assert (data['cpu_arguments_path'], data['cpu_arguments_sha256']) == (child['report'], child['report_sha256'])
     args = data['resolved_arguments']
     h, f, v, positions = (args[k] for k in ('--hidden-size', '--ffn-hidden-size', '--vocab-size', '--max-position-embeddings'))
     per_layer = 4*h*h + 2*h*f + 9*h + f  # QKV/out, MLP, biases and two affine norms
     assert args['--num-layers'] == depth
+    assert case.pp == args['--pipeline-model-parallel-size'] == 4
+    assert case.world == case.cp * case.pp
     for r, stage in enumerate(data['constructors']):
-        embedding = h*(v+positions) if r in case.stage_ranks(0) else h*v + 2*h
+        prev_rank, next_rank = case.pipeline_neighbors(r)
+        embedding = (h*(v+positions) if prev_rank is None else 0) + (h*v + 2*h if next_rank is None else 0)
         assert stage['parameters'] == per_layer*(depth//case.pp) + embedding
         assert stage['layers'] == depth//case.pp
-    assert data['selected_ranks'] == [0, case.world-1]
+    selected = data['selected_ranks']
+    assert selected == list(case.strict_sample_ranks())
+    assert [data['constructors'][r]['pp_rank'] for r in selected] == list(range(case.pp))
+    assert selected[-1] == case.world - 1
+    pp_receives = data['pipeline_receives_per_rank_step']
+    assert pp_receives == [case.microbatches * (1 if s['pp_rank'] in (0, case.pp - 1) else 2)
+                           for s in data['constructors']]
+    assert receipt['replay']['pipeline_receives_by_stage'] == [FIT_STEPS * pp_receives[r] for r in selected]
     local = args['--seq-length']//case.cp
     block = 2 * args['--micro-batch-size'] * local * h * 2  # K,V in BF16
-    receives = 3 * case.microbatches * depth//case.pp if case.context_operands else 0
-    assert data['cp_receive_bytes_per_rank_step'] == receives * block
-    assert data['two_step_cp_store_bytes'] == FIT_STEPS * case.world * receives * block
+    # Each local layer exchanges one forward block and two backward blocks per microbatch.
+    per_layer_bytes = 3 * case.microbatches * block if case.cp > 1 else 0
+    rank_bytes = [s['layers'] * per_layer_bytes for s in data['constructors']]
+    assert rank_bytes == [data['cp_receive_bytes_per_rank_step']] * case.world
+    assert data['two_step_cp_store_bytes'] == FIT_STEPS * sum(rank_bytes)
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+@pytest.mark.parametrize('suffix', ['', '_l28'])
+def test_two_stage_cases_stay_registered_outside_ladder(cp, suffix):
+    name = f'dense_te_cp{cp}_s4096{suffix}'
+    assert get_case(name).pp == 2
+    with pytest.raises(ValueError, match='not a registered memory fit rung'):
+        fit_case(name)
 
 
 def test_unknown_unregistered_and_missing_readback():

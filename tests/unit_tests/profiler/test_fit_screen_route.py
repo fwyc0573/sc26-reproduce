@@ -36,14 +36,18 @@ def test_real_commands_and_pilot_slots(cp):
     for _, pair in FIT_LADDER:
         case = route.window(pair[cp-1])
         rows = [worker.child(case, *slot) for slot in worker.slots(case)]
-        assert Counter(r['mode'] for r in rows) == {'off': 2, 'nvtx': 2, 'strict': 4}
+        assert Counter(r['mode'] for r in rows) == {
+            'off': FIT_REPETITIONS, 'nvtx': FIT_REPETITIONS, 'strict': FIT_REPETITIONS * case.pp}
+        for rep in range(FIT_REPETITIONS):
+            ranks = tuple(r['rank'] for r in rows if r['mode'] == 'strict' and r['repetition'] == rep)
+            assert ranks == case.strict_sample_ranks()
         assert len({r['cloud_directory'] for r in rows}) == len(rows)
         for row in rows:
             cmd = row['command']
             assert cmd[cmd.index('--pilot-steps')+1] == '2' and '--audit-work' not in cmd
             assert Path(row['directory']).is_relative_to(timing.CLOUD)
             if row['mode'] == 'strict':
-                assert row['rank'] in (0, case.world-1) and '--timing-mode' not in cmd and '--fit-memory' in cmd
+                assert '--timing-mode' not in cmd and '--fit-memory' in cmd
                 assert cmd[cmd.index('--qualification-report')+1] == str(case.evidence()['qualification'])
             else:
                 assert cmd[-len(training_arguments(case, None)):] == training_arguments(case, None)
@@ -72,7 +76,7 @@ def test_controller_order_and_repetition_decisions(fault, expected, depths):
             mode, rep, rank = slot
             verdict = 'fit'
             if 'l28' not in case.name or fault == 'every-rung':
-                if mode == 'strict' and rank == case.world - 1:
+                if mode == 'strict' and rank == case.strict_sample_ranks()[-1]:
                     if fault in ('oom','every-rung') or fault == 'straddle' and rep == 1:
                         verdict = 'nonfit'
                     if fault == 'validator' and rep == 0:
@@ -83,11 +87,12 @@ def test_controller_order_and_repetition_decisions(fault, expected, depths):
     assert len(published) == 2 * len(depths)
     for rec in published:
         case = route.window(rec['case'])
-        assert len(rec['children']) == 8 and rec['pilot_steps'] == FIT_STEPS
+        assert len(rec['children']) == FIT_REPETITIONS * (2 + case.pp) and rec['pilot_steps'] == FIT_STEPS
         assert [x[1] for x in calls if x[0] == case.name] == ['prepare','release',*worker.slots(case)]
     if fault == 'straddle':
         assert report['rungs'][0]['verdict'] == 'indeterminate'
-        assert published[0]['straddles'] == [{'mode':'strict', 'rank':1}]
+        last = route.window(published[0]['case']).strict_sample_ranks()[-1]
+        assert published[0]['straddles'] == [{'mode':'strict', 'rank':last}]
 
 
 @pytest.mark.parametrize('reader_fault', [False, True])
@@ -205,7 +210,8 @@ def actual_receipt(tmp_path_factory):
     assert path.parent == dest and '_incomplete_' in path.name and entry['sha256'] == timing.sha256(path)
     report = json.loads(path.read_bytes())
     assert report['case'] == case.name and report['pilot_steps'] == FIT_STEPS and report['verdict'] == 'unverified'
-    assert len(report['children']) == 8 and all(x['returncode'] is None for x in report['children'])
+    assert len(report['children']) == FIT_REPETITIONS * (2 + case.pp)
+    assert all(x['returncode'] is None for x in report['children'])
     return case, path
 
 

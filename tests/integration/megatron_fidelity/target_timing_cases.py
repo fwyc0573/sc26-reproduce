@@ -213,21 +213,22 @@ for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
                      operand_readiness="target_dense_te_cp2_s4096_operand_path_cpu_gates_20261126cp2s4096inputs.json")):
     CASES[case.name] = case
 
-# Full-depth four-stage experiment. The two-stage memory ladder remains its own protocol.
+# Both depths use the same four-stage topology and CP protocol under distinct identities.
 for cp in (1, 2):
-    name = f"dense_te_cp{cp}_s4096_pp4"
-    marker = f"20261126cp{cp}s4096pp4"
-    case = dense_te_case(name, 4 * cp, cp, marker, pp=4)
-    if cp > 1:
-        case = replace(case, context_operands="p2p_causal_bf16_cp2",
-                       argument_qualification=f"{case.prefix}_exchange_cpu_{case.native_marker}.json",
-                       operand_readiness=f"{case.prefix}_operand_path_cpu_gates_{case.native_marker}.json")
-    CASES[name] = case
+    for suffix in ("", "_l28"):
+        name = f"dense_te_cp{cp}_s4096_pp4{suffix}"
+        marker = f"20261126cp{cp}s4096pp4{suffix.lstrip('_')}"
+        case = dense_te_case(name, 4 * cp, cp, marker, pp=4)
+        if cp > 1:
+            case = replace(case, context_operands="p2p_causal_bf16_cp2",
+                           argument_qualification=f"{case.prefix}_exchange_cpu_{case.native_marker}.json",
+                           operand_readiness=f"{case.prefix}_operand_path_cpu_gates_{case.native_marker}.json")
+        CASES[name] = case
 
 # A rung is a *pair*: the control and the CP job must fit at the same depth.
 # This is a fit protocol, not a change to the ordinary 15-step operand window.
-FIT_LADDER = ((32, ("dense_te_cp1_s4096", "dense_te_cp2_s4096")),
-              (28, ("dense_te_cp1_s4096_l28", "dense_te_cp2_s4096_l28")))
+FIT_LADDER = ((32, ("dense_te_cp1_s4096_pp4", "dense_te_cp2_s4096_pp4")),
+              (28, ("dense_te_cp1_s4096_pp4_l28", "dense_te_cp2_s4096_pp4_l28")))
 FIT_STEPS = 2
 FIT_REPETITIONS = 2
 FIT_CPU_DIRECTORY = Path(__file__).with_name("fit_preparation")
@@ -252,7 +253,7 @@ def fit_cpu_paths(name):
     case, _ = fit_case(name)
     # Generic CPU preparation is reusable by a pilot. It is not the additional
     # structural/wire qualification required in a CP2 operand-readiness slot.
-    directory = FIT_CPU_DIRECTORY / case.name / "screen-v2"
+    directory = FIT_CPU_DIRECTORY / case.name / "screen-v4"
     return case.evidence(directory)["cpu_qualification"], directory / "generic_readiness.json"
 
 

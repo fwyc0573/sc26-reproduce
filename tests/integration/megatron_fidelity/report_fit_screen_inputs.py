@@ -67,6 +67,7 @@ def read_shape(name):
     last = selected[-1]
     timing.require(last % 2 == 1, f'{name}: last pipeline stage does not end on an odd rank')
     return dict(case=name, layers=depth, selected_ranks=list(selected), constructors=stages,
+                pipeline_receives_per_rank_step=[case.pipeline_receives_per_step(r) for r in range(case.world)],
                 resolved_arguments=observed, cpu_arguments_path=str(arguments), cpu_arguments_sha256=checksum,
                 cpu_readiness_path=str(readiness), cpu_readiness_sha256=timing.sha256(readiness),
                 two_step_cp_store_bytes=FIT_STEPS * cp_sends, cp_receive_bytes_per_rank_step=cp_receives)
