@@ -172,7 +172,16 @@ def main(*, fit_window=None):
                               args.global_batch_size * args.eval_iters]
                     datasets = entry.train_valid_test_datasets_provider(counts)
                     report["datasets"] = []
-                    for split, dataset, count in zip(("train", "valid", "test"), datasets, counts):
+                    interior = case and case.dense_te and all(
+                        peer is not None for peer in case.pipeline_neighbors(args.rank))
+                    if interior and entry.is_dataset_built_on_rank():
+                        raise ValueError("Interior Dense stage unexpectedly owns a dataset")
+                    for split, dataset, count in zip(("train", "valid", "test"), datasets, counts, strict=True):
+                        if interior:
+                            if dataset is not None:
+                                raise ValueError(f"Unexpected {split} dataset on interior Dense stage")
+                            report["datasets"].append({"split": split, "samples_checked": 0, "available_samples": 0})
+                            continue
                         assert len(dataset) >= count
                         for index in range(count):
                             sample = dataset[index]

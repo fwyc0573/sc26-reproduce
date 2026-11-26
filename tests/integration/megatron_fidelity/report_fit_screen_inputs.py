@@ -63,10 +63,10 @@ def read_shape(name):
             if rank:
                 timing.require(receives == cp_receives, f'{name}: unequal CP receive payload per rank')
             cp_receives = receives
-    first = case.stage_ranks(0)[0]
-    last = case.stage_ranks(case.pp - 1)[-1]
+    selected = case.strict_sample_ranks()
+    last = selected[-1]
     timing.require(last % 2 == 1, f'{name}: last pipeline stage does not end on an odd rank')
-    return dict(case=name, layers=depth, selected_ranks=[first, last], constructors=stages,
+    return dict(case=name, layers=depth, selected_ranks=list(selected), constructors=stages,
                 resolved_arguments=observed, cpu_arguments_path=str(arguments), cpu_arguments_sha256=checksum,
                 cpu_readiness_path=str(readiness), cpu_readiness_sha256=timing.sha256(readiness),
                 two_step_cp_store_bytes=FIT_STEPS * cp_sends, cp_receive_bytes_per_rank_step=cp_receives)

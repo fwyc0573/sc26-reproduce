@@ -158,7 +158,7 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
 
 @contextmanager
 def replay_dense_steps(native_directory, audit, replay_range, qualification=None, *,
-                       case=None, native_business=None, costs=None):
+                       case=None, native_business=None, costs=None, scalar_schedule=None):
     """Restore native initialization and replay reductions without the work audit.
 
     The existing strict reduction replay still verifies every local input and
@@ -210,7 +210,9 @@ def replay_dense_steps(native_directory, audit, replay_range, qualification=None
             rng = restore_initial_state(bound.arguments["model"], bound.arguments["optimizer"],
                 bound.arguments["opt_param_scheduler"], audit["initial_state"]["path"], audit)
             restore_rng_state(rng)
-        schedules = {} if qualification is None else {
+        # A non-overlap PP norm needs its arithmetic tree, not a second GPU copy
+        # of each unrelated gradient buffer for a parallel delegate.
+        schedules = {"scalar_schedule": scalar_schedule} if qualification is None else {
             "ring_schedule": qualification.get("ring_schedule"),
             "scalar_schedule": qualification["scalar_schedule"]}
         bucket_layout = bucket_by_tensor = None

@@ -15,8 +15,18 @@ def main():
     parser.add_argument('--target-source', type=Path, required=True)
     parser.add_argument('--output-directory', type=Path, required=True)
     parser.add_argument('--pipeline-stages', type=int, choices=(2, 8), default=2)
+    parser.add_argument('--case', help='Exercise the registered Dense TE pipeline and microbatch geometry')
     options = parser.parse_args()
     world, stages, microbatches = {2:(4,2,4), 8:(8,8,8)}[options.pipeline_stages]
+    layers = stages
+    if options.case:
+        from target_timing_cases import get_case, training_arguments
+        case = get_case(options.case)
+        if not case.dense_te or case.tp != 1 or case.ep != 1:
+            raise ValueError("Pipeline fixture requires a Dense TE TP1/EP1 case")
+        world, stages, microbatches = case.world, case.pp, case.microbatches
+        argv = training_arguments(case, None)
+        layers = int(argv[argv.index('--num-layers') + 1])
     sys.path.insert(0, str(options.target_source))
     import torch
     from megatron.core import parallel_state
@@ -95,7 +105,7 @@ def main():
         cases = []
         for rank in range(world):
             stage = rank // (world // stages)
-            config = TransformerConfig(num_layers=stages, hidden_size=4, num_attention_heads=1,
+            config = TransformerConfig(num_layers=layers, hidden_size=4, num_attention_heads=1,
                 gradient_accumulation_fusion=False, deallocate_pipeline_outputs=False,
                 pipeline_model_parallel_size=stages, pipeline_dtype=torch.float32)
             finalized = []

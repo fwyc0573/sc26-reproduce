@@ -69,7 +69,6 @@ def main():
     if options.chunk_elements <= 0:
         parser.error("chunk-elements must be positive")
     sys.path.insert(0, str(options.target_source.resolve()))
-    from target_work_audit import state_identities
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business = json.loads((native / "business.json").read_text())
@@ -83,13 +82,30 @@ def main():
         raise ValueError("Target native operand capture is incomplete")
     if case.configuration is not None and (business.get("case") != case.name or native != case.native_directory()):
         raise ValueError("Native operand business or directory belongs to another case")
+    submitted = (json.loads(options.submission_plan.read_bytes())['source_sha256']
+                 if options.submission_plan else [Path(__file__).resolve()])
+    report = qualify_capture(case, native, business, options.chunk_elements, submitted)
+    for path in (options.output, options.local_report):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x") as stream:
+            json.dump(report, stream, indent=2)
+    print("TARGET_DENSE_NATIVE_INPUTS_QUALIFIED", report["input_only_reductions"], report["pipeline_operands"], flush=True)
+    return 0
+
+
+def qualify_capture(case, native, business, chunk_elements, submitted):
+    """Check the bound rank reports and their actual checkpoint, wire and reduction files."""
+    from target_work_audit import state_identities
     audits = {}
     for row in business["ranks"]:
         path = Path(row["report"])
         path.resolve().relative_to(native)
         if hashlib.sha256(path.read_bytes()).hexdigest() != row["report_sha256"]:
             raise ValueError("Target native audit changed after publication")
-        audits[row["rank"]] = json.loads(path.read_text())
+        audit = json.loads(path.read_text())
+        if row["rank"] in audits or audit["logical_rank"] != row["rank"]:
+            raise ValueError("Duplicate or misplaced native rank report")
+        audits[row["rank"]] = audit
     if sorted(audits) != list(range(case.world)):
         raise ValueError("Target Dense native publication must contain every registered rank")
     layouts = {}
@@ -109,13 +125,11 @@ def main():
         raise ValueError("Native operands do not cover the registered training window")
     report = {"scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
-        "torch": torch.__version__, "chunk_elements": options.chunk_elements,
+        "torch": torch.__version__, "chunk_elements": chunk_elements,
         "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
         "initial_states": [], "reductions": [], "pipeline": []}
     if case.cp > 1:
         from context_operands import qualify
-        submitted = (json.loads(options.submission_plan.read_bytes())['source_sha256']
-                     if options.submission_plan else [Path(__file__).resolve()])
         report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',
                                                     report['native_business_sha256'], submitted)
         report['harness_source_drift'] = {'context_native': drift}
@@ -123,6 +137,7 @@ def main():
     if case.pilot_steps is not None:
         report['pilot_steps'] = case.pilot_steps
     scalar_candidates = {}
+    observed_records, matched_records = set(), set()
     for rank, audit in audits.items():
         initial_path = Path(audit["initial_state"]["path"])
         initial_path.resolve().relative_to(native)
@@ -154,6 +169,7 @@ def main():
     for rank, audit in audits.items():
         if not audit["execution_completed"] or not audit["optimizer_norms_finite"]:
             raise ValueError("Target native audit has incomplete work or a non-finite optimizer")
+        lane = list(range(rank % (case.world // case.pp), case.world, case.world // case.pp))
         for ordinal, step in enumerate(audit["steps"]):
             if [step[key] for key in ("forward_count", "backward_count", "finalization_count", "optimizer_count")] != [case.microbatches, case.microbatches, 1, 1]:
                 raise ValueError("Target native step does not contain all required work")
@@ -177,10 +193,17 @@ def main():
                 if len(observed) != len(set(observed)) or set(observed) != expected:
                     raise ValueError("Native overlap step omits, duplicates or changes a DDP bucket")
             for index, row in enumerate(records["records"]):
+                if (row["rank"], row["step"], row["ordinal"]) != (rank, ordinal, index):
+                    raise ValueError("Misplaced native reduction record")
+                observed_records.add((rank, ordinal, index))
                 members = row["members"]
-                if len(members) not in (1, 2, 4) or rank not in members:
+                world_status = (case.pp > 2 and members == list(range(case.world))
+                                and row["op"] == "SUM" and row["input_identity"]["shape"] == [1]
+                                and row["input_identity"]["dtype"] == "torch.int32")
+                if ((len(members) not in (1, 2, 4) and not world_status) or rank not in members
+                        or len(set(members)) != len(members)):
                     raise ValueError("Target Dense native reduction has an unqualified group size")
-                # Each group/ordinal is reconstructed once, then checked against both native outputs.
+                # Each group/ordinal is reconstructed once, then checked against every native output.
                 if rank != min(members):
                     continue
                 inputs = []
@@ -203,20 +226,21 @@ def main():
                     if payload["rank"] != peer or any(payload[key] != peer_record[key] for key in
                             ("step", "ordinal", "members", "op")):
                         raise ValueError("Native collective payload belongs to another boundary")
-                    if input_identity(payload["input"], options.chunk_elements) != peer_record["input_identity"]:
+                    if input_identity(payload["input"], chunk_elements) != peer_record["input_identity"]:
                         raise ValueError("Native original collective input changed")
                     inputs.append(payload["input"])
                     peers.append(peer_record)
-                # The released overlap-off report reconstructed every record through
-                # reduction_identity; only the overlap case publishes a scalar schedule,
-                # which its replay path requires.
-                scalar_sum = (case.overlap_grad_reduce
-                              and tree_sum_reduction(inputs[0], row["op"], members)
-                              and not exact_scalar_reduction(inputs[0], row["op"]))
+                    matched_records.add((peer, ordinal, peer_record["ordinal"]))
+                # A four-stage TP1 model-parallel lane contributes one FP32 norm
+                # operand per stage. Do not admit an unrelated group or a gradient buffer.
+                pipeline_scalar = (case.dense_te and case.pp > 2 and members == lane
+                                   and inputs[0].shape == (1,))
+                scalar_sum = ((case.overlap_grad_reduce or pipeline_scalar)
+                              and tree_sum_reduction(inputs[0], row["op"], members))
                 if scalar_sum:
-                    if row["op"] != "SUM" or inputs[0].dtype != torch.float32:
-                        raise ValueError("Dense overlap scalar-tree qualification requires FP32 SUM")
                     expected = identity(peers[0]["output_identity"])
+                    if any(identity(peer["output_identity"]) != expected for peer in peers):
+                        raise ValueError("Native scalar reduction peers report different completed outputs")
                     matching = [name for name, value in scalar_sum_trees(inputs)
                                 if identity(tensor_identity(value)) == expected]
                     key = (tuple(members), tuple(inputs[0].shape))
@@ -231,7 +255,7 @@ def main():
                     reconstructed = {"shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype)}
                     completed_exact = bool(matching)
                 else:
-                    reconstructed = reduction_identity(inputs, row["op"], options.chunk_elements)
+                    reconstructed = reduction_identity(inputs, row["op"], chunk_elements)
                     completed_exact = all(all(reconstructed[key] == peer["output_identity"][key]
                                               for key in reconstructed) for peer in peers)
                 if not completed_exact:
@@ -245,32 +269,46 @@ def main():
                         ddp_bucket_metadata=row.get("ddp_bucket_metadata"))
                 report["reductions"].append(reduction_result)
                 del inputs, peers, payload
+            if len(step["pipeline"]) != case.microbatches:
+                raise ValueError(f"Rank {rank} step {ordinal}: incomplete pipeline microbatch inventory")
+            previous, following = case.pipeline_neighbors(rank)
             for microbatch, boundary in enumerate(step["pipeline"]):
-                stage_width = case.world // case.pp
-                peer = rank + stage_width if rank in case.stage_ranks(0) else rank - stage_width
-                peer_boundary = audits[peer]["steps"][ordinal]["pipeline"][microbatch]
-                for prefix, field, peer_field in (("activation", "input", "output"),
-                                                  ("grad", "output_gradient", "input_gradient")):
+                if boundary["microbatch"] != microbatch:
+                    raise ValueError(f"Rank {rank} step {ordinal}: misplaced pipeline microbatch")
+                for prefix, field, peer_field, peer in (("activation", "input", "output", previous),
+                                                       ("grad", "output_gradient", "input_gradient", following)):
                     value = boundary[field]
-                    if value is None:
+                    if (value is None) != (peer is None):
+                        raise ValueError(f"Rank {rank} step {ordinal} mb {microbatch}: wrong {field} for peer {peer}")
+                    if peer is None:
                         continue
+                    peer_boundary = audits[peer]["steps"][ordinal]["pipeline"][microbatch]
                     path = native / "samples" / "audit" / "pipeline" / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
                     tensor = torch.load(path, mmap=True, map_location="cpu", weights_only=True)
                     observed = identity(tensor_identity(tensor))
                     if observed != identity(value) or observed != identity(peer_boundary[peer_field]):
-                        raise ValueError("Native pipeline receive differs from its recorded boundary or peer send")
+                        raise ValueError(f"Rank {rank} step {ordinal} mb {microbatch}: native pipeline receive differs "
+                                         f"from its {field} boundary or peer {peer} send")
                     report["pipeline"].append({"rank": rank, "peer": peer, "step": ordinal,
                         "microbatch": microbatch, "kind": prefix, "path": str(path),
                         "bytes": path.stat().st_size, "receive_and_peer_send_exact": True})
                     del tensor
             print("TARGET_DENSE_NATIVE_STEP_QUALIFIED", rank, ordinal,
                   len(report["reductions"]), len(report["pipeline"]), flush=True)
-    if len(report["pipeline"]) != case.world * step_count * case.microbatches:
+    if observed_records != matched_records:
+        raise ValueError("Native reduction inventory contains unmatched peer calls")
+    if len(report["pipeline"]) != step_count * sum(case.pipeline_receives_per_step(r) for r in audits):
         raise ValueError("Target native pipeline publication has missing operands")
     report.update(execution_completed=True, passed=True, ranks=case.world, steps=step_count,
         total_rank_steps=case.world * step_count, pipeline_operands=len(report["pipeline"]),
         input_only_reductions=len(report["reductions"]))
-    if case.overlap_grad_reduce:
+    if case.dense_te and case.pp > 2:
+        for rank in case.stage_ranks(0):
+            lane = tuple(range(rank, case.world, case.world // case.pp))
+            calls = scalar_candidates.get((lane, (1,)), {})
+            if set(calls.get("steps", ())) != set(range(step_count)):
+                raise ValueError(f"Missing completed FP32 SUM evidence for pipeline lane {lane}")
+    if case.overlap_grad_reduce or scalar_candidates:
         scalar_groups = []
         for group in scalar_candidates.values():
             trees = group.pop("matching_trees") or set()
@@ -284,6 +322,7 @@ def main():
             "native_input_directory": reduction_directory, "groups": scalar_groups,
             "scope": "One fixed arithmetic tree per captured scalar group, exact for every occurrence; no NCCL protocol claim.",
         }
+    if case.overlap_grad_reduce:
         report.update(case=case.name,
             state_comparison_policy="collective_inputs_and_reconstructed_outputs_authoritative_pre_dp_grads_observational",
             bucket_layouts={str(rank): layouts[rank] for rank in sorted(layouts)},
@@ -295,12 +334,7 @@ def main():
         report["source_sha256"] = {str(Path(__file__).resolve()): hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     if case.configuration is not None:
         report["case"] = case.name
-    for path in (options.output, options.local_report):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("x") as stream:
-            json.dump(report, stream, indent=2)
-    print("TARGET_DENSE_NATIVE_INPUTS_QUALIFIED", report["input_only_reductions"], report["pipeline_operands"], flush=True)
-    return 0
+    return report
 
 
 if __name__ == "__main__":

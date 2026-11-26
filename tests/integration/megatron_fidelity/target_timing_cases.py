@@ -146,6 +146,21 @@ class TimingCase:
         width = self.world // self.pp
         return range(stage * width, (stage + 1) * width)
 
+    def pipeline_neighbors(self, rank):
+        """Previous activation source and next output-gradient source in this lane."""
+        if rank not in range(self.world):
+            raise ValueError(f"{self.name}: pipeline rank {rank} outside the world")
+        width = self.world // self.pp
+        return (rank - width if rank >= width else None,
+                rank + width if rank + width < self.world else None)
+
+    def strict_sample_ranks(self):
+        """One rank per pipeline role, retaining the last lane on the loss stage."""
+        return tuple(self.stage_ranks(i)[-1 if i == self.pp - 1 else 0] for i in range(self.pp))
+
+    def pipeline_receives_per_step(self, rank):
+        return self.microbatches * sum(peer is not None for peer in self.pipeline_neighbors(rank))
+
 
 CASES = {
     "dense": TimingCase("dense", "dense", 4, 1, 2, 1, 4, 8,
@@ -175,9 +190,9 @@ CASES.update({
         _OVERLAP / "expert_replicas_overlap.json", transformer_impl="transformer_engine"),
 })
 
-def dense_te_case(name, world, cp, marker):
+def dense_te_case(name, world, cp, marker, *, pp=2):
     stem = f"target_{name}"
-    return TimingCase(name, "dense", world, 1, 2, 1, 4, 4,
+    return TimingCase(name, "dense", world, 1, pp, 1, 4, 4,
         f"{stem}_native_inputs", marker + "inputs", f"{stem}_operand", marker + "operands",
         marker + "formal", DENSE_PHASES, {"native": None, "fake": None},
         configuration=Path(__file__).with_name("frozen_cases") / f"{name}.json",
@@ -197,6 +212,17 @@ for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
                      argument_qualification="target_dense_te_cp2_s4096_exchange_cpu_20261126cp2s4096inputs.json",
                      operand_readiness="target_dense_te_cp2_s4096_operand_path_cpu_gates_20261126cp2s4096inputs.json")):
     CASES[case.name] = case
+
+# Full-depth four-stage experiment. The two-stage memory ladder remains its own protocol.
+for cp in (1, 2):
+    name = f"dense_te_cp{cp}_s4096_pp4"
+    marker = f"20261126cp{cp}s4096pp4"
+    case = dense_te_case(name, 4 * cp, cp, marker, pp=4)
+    if cp > 1:
+        case = replace(case, context_operands="p2p_causal_bf16_cp2",
+                       argument_qualification=f"{case.prefix}_exchange_cpu_{case.native_marker}.json",
+                       operand_readiness=f"{case.prefix}_operand_path_cpu_gates_{case.native_marker}.json")
+    CASES[name] = case
 
 # A rung is a *pair*: the control and the CP job must fit at the same depth.
 # This is a fit protocol, not a change to the ordinary 15-step operand window.

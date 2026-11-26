@@ -47,18 +47,19 @@ def worker(rank, directory, mode, original, fault=None, pilot_steps=None):
     from target_work_audit import NativeWorkAudit
 
     case = fixture(directory, original).operand_window(pilot_steps)
-    members = list(case.stage_ranks(rank // 2))
+    stage = rank // case.cp
+    members = list(case.stage_ranks(stage))
     if mode == 'native':
-        dist.init_process_group('gloo', init_method=(directory / 'rdv').as_uri(), rank=rank, world_size=4)
+        dist.init_process_group('gloo', init_method=(directory / 'rdv').as_uri(), rank=rank, world_size=case.world)
     else:
-        dist.init_process_group('fake', store=FakeStore(), rank=rank, world_size=4)
-    groups = [dist.new_group(list(case.stage_ranks(i))) for i in range(2)]
-    group = groups[rank // 2]
+        dist.init_process_group('fake', store=FakeStore(), rank=rank, world_size=case.world)
+    groups = [dist.new_group(list(case.stage_ranks(i))) for i in range(case.pp)]
+    group = groups[stage]
     root = directory / 'context'
     audit = NativeWorkAudit(None, directory, case=case)
     audit.report.update(logical_rank=rank, case=case.name)
-    args = NS(rank=rank, world_size=4, tensor_model_parallel_size=1, pipeline_model_parallel_size=2,
-              expert_model_parallel_size=1, context_parallel_size=2, use_distributed_optimizer=False,
+    args = NS(rank=rank, world_size=case.world, tensor_model_parallel_size=1, pipeline_model_parallel_size=case.pp,
+              expert_model_parallel_size=1, context_parallel_size=case.cp, use_distributed_optimizer=False,
               overlap_grad_reduce=False, global_batch_size=8, ddp_bucket_size=None)
     refused(lambda: audit.validate_configuration(args), 'active registered')
     meter = None
@@ -119,7 +120,7 @@ def worker(rank, directory, mode, original, fault=None, pilot_steps=None):
     local = members.index(rank)
     peer = members[1-local]
     # Stage 1 exercises the non-leading sequence-half axis, with batch > 1.
-    fmt = 'bshd' if rank >= 2 else 'sbhd'
+    fmt = 'bshd' if stage else 'sbhd'
     shape = [2, 2, 2, 1, 2]  # b=2 and local sequence length=4 in this fixture.
     base = torch.arange(cp.spec.elements, dtype=torch.bfloat16)
     records_posted = []
@@ -260,8 +261,8 @@ def worker(rank, directory, mode, original, fault=None, pilot_steps=None):
             if meter is not None:
                 for obj, attr, fn in ((torch.cuda,'synchronize',lambda: None),
                     (cp.capture, 'get_num_microbatches',lambda: case.microbatches), (cp.capture,'get_args',lambda: args),
-                    (ps, 'get_pipeline_model_parallel_rank',lambda: rank//2),
-                    (ps, 'get_pipeline_model_parallel_world_size',lambda: 2)):
+                    (ps, 'get_pipeline_model_parallel_rank',lambda: stage),
+                    (ps, 'get_pipeline_model_parallel_world_size',lambda: case.pp)):
                     stack.enter_context(patch.object(obj, attr, fn))
                 stack.enter_context(meter.installed(NS(get_batch=lambda: None)))
             stack.enter_context(cp.installed(audit=None if meter else audit, capture=meter))

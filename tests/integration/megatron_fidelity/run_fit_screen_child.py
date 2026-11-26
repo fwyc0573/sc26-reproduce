@@ -15,7 +15,7 @@ from target_timing_cases import FIT_REPETITIONS, fit_case, training_arguments
 
 
 def selected(case):
-    return (case.stage_ranks(0)[0], case.stage_ranks(case.pp - 1)[-1])
+    return case.strict_sample_ranks()
 
 
 def slots(case):

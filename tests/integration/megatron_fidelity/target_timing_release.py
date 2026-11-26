@@ -64,7 +64,8 @@ def strict_content(case, rank, business, binding=None):
     if case.context_operands:
         from context_operands import report_identity
         report_identity(case, rank, business, binding)
-        require(business.get("pipeline_receives") == case.steps * case.microbatches, "Incomplete strict pipeline window")
+    if case.context_operands or case.pp > 2:
+        require(business.get("pipeline_receives") == case.steps * case.pipeline_receives_per_step(rank), "Incomplete strict pipeline window")
 
 
 def check_audit_window(case, rank, window, binding):

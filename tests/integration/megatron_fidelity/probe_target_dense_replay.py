@@ -18,7 +18,15 @@ def main():
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--case", help="Use the registered pipeline roles and microbatch count")
     options = parser.parse_args()
+    from target_timing_cases import get_case, training_arguments
+    case = get_case(options.case or "dense")
+    width = case.microbatches
+    layers = case.pp
+    if case.configuration is not None:
+        argv = training_arguments(case, None)
+        layers = int(argv[argv.index("--num-layers") + 1])
     options.directory.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(options.target_source.resolve()))
     from megatron.core.optimizer.optimizer import ChainedOptimizer, FP32Optimizer
@@ -59,7 +67,9 @@ def main():
         return original_tensor(*args, **kwargs)
 
     try:
-        for stage in (0, 1):
+        for stage in range(case.pp):
+            first, last = stage == 0, stage == case.pp - 1
+            receives_per_window = 2 * width * (int(not first) + int(not last))
             model = Model()
             adam = torch.optim.Adam(model.parameters(), lr=0.1)
             with patch.object(torch, "tensor", cpu_scalar):
@@ -91,23 +101,24 @@ def main():
             assert torch.equal(torch.get_rng_state(), rng[0]["torch_rng_state"])
             assert torch.equal(tensor_parallel.get_cuda_rng_tracker().get_states()["model-parallel-rng"],
                                rng[0]["rng_tracker_states"]["model-parallel-rng"])
-            config = TransformerConfig(num_layers=2, hidden_size=4, num_attention_heads=1,
+            config = TransformerConfig(num_layers=layers, hidden_size=4, num_attention_heads=1,
+                pipeline_model_parallel_size=case.pp, pipeline_dtype=torch.float32,
                 gradient_accumulation_fusion=False, deallocate_pipeline_outputs=False)
             config.grad_scale_func = lambda tensor: tensor
             directory = options.directory / f"pipeline_stage{stage}"
             directory.mkdir()
             for step in range(2):
                 boundaries = []
-                for microbatch in range(4):
-                    activation = torch.full((1, 4), float(microbatch + 1)) if stage else None
-                    gradient = torch.full((1, 1), float(microbatch + 1)) if not stage else None
+                for microbatch in range(width):
+                    activation = torch.full((1, 4), float(microbatch + 1)) if not first else None
+                    gradient = torch.full((1, 1), float(microbatch + 1)) if not last else None
                     boundaries.append({"input": tensor_identity(activation),
                                        "output_gradient": tensor_identity(gradient)})
                     if activation is not None:
                         torch.save(activation, directory / f"activation_to_rank{stage}_iter{step}_mb{microbatch}.pt")
                     if gradient is not None:
                         torch.save(gradient, directory / f"grad_to_rank{stage}_iter{step}_mb{microbatch}.pt")
-                audit["steps"].append({"pipeline": boundaries, "forward_count": 4, "backward_count": 4})
+                audit["steps"].append({"pipeline": boundaries, "forward_count": width, "backward_count": width})
             checked = []
 
             def forward_func(iterator, module):
@@ -116,22 +127,22 @@ def main():
 
             def native_step():
                 adam.zero_grad()
-                for microbatch in range(4):
-                    incoming = torch.full((1, 4), -9.0, requires_grad=True) if stage else None
-                    gradient = torch.full((1, 1), -8.0) if not stage else None
+                for microbatch in range(width):
+                    incoming = torch.full((1, 4), -9.0, requires_grad=True) if not first else None
+                    gradient = torch.full((1, 1), -8.0) if not last else None
                     incoming_pointer = None if incoming is None else incoming.data_ptr()
                     gradient_pointer = None if gradient is None else gradient.data_ptr()
-                    output, tokens = schedules.forward_step(forward_func, None, model, 4,
-                        [incoming], [], config, 1, current_microbatch=microbatch, is_last_stage=bool(stage))
+                    output, tokens = schedules.forward_step(forward_func, None, model, width,
+                        [incoming], [], config, 1, current_microbatch=microbatch, is_last_stage=last)
                     weight = model.linear.weight.detach().clone()
                     received_grad = schedules.backward_step([incoming], output, [gradient], config)
-                    if stage:
+                    if not first:
                         assert incoming.data_ptr() == incoming_pointer
                         assert torch.equal(incoming, torch.full_like(incoming, microbatch + 1.0))
                         # Native loss scales each microbatch by the four-microbatch count.
-                        assert torch.equal(incoming.grad, weight / 4)
+                        assert torch.equal(incoming.grad, weight / width if last else weight * gradient.item())
                         assert torch.equal(received_grad[0], incoming.grad)
-                    else:
+                    if not last:
                         assert gradient.data_ptr() == gradient_pointer
                         assert torch.equal(gradient, torch.full_like(gradient, microbatch + 1.0))
                     checked.append({"microbatch": microbatch, "original_object_and_gradient_exact": True})
@@ -144,7 +155,7 @@ def main():
                     assert training.train_step() == "native_result"
                 assert training.train_step is native_step
             assert schedules.forward_step is original_forward and schedules.backward_step is original_backward
-            assert len(replayed) == len(checked) == 8
+            assert len(replayed) == receives_per_window and len(checked) == 2 * width
             native = options.directory / f"timing_native_stage{stage}"
             for step in range(2):
                 capture = DenseReductionCapture(native / "samples/audit/reductions", stage, step)
@@ -192,10 +203,10 @@ def main():
                     for _ in range(2):
                         assert training.train_step([model], optimizer, scheduler) == "native_result"
                 assert training.train_step is timing_step and torch.distributed.all_reduce is fake_reduce
-            assert len(reductions) == 2 and len(timed_receives) == 8
+            assert len(reductions) == 2 and len(timed_receives) == receives_per_window
             assert all(row["collectives"][0]["local_input_exact"] and
                        row["collectives"][0]["output_exact"] for row in reductions)
-            assert intervals == ["enter", "exit"] * 18
+            assert intervals == ["enter", "exit"] * (4 * width + 2)
             timing_calls.clear()
             intervals.clear()
 
@@ -216,16 +227,16 @@ def main():
                     for _ in range(2):
                         assert training.train_step([model], optimizer, scheduler) == "native_result"
                 assert training.train_step is timing_step and torch.distributed.all_reduce is parallel_reduce
-            assert len(qualified) == 2 and len(qualified_receives) == 8
+            assert len(qualified) == 2 and len(qualified_receives) == receives_per_window
             assert all(row["collectives"][0]["local_input_exact"] and
                        row["collectives"][0]["output_exact"] for row in qualified)
-            assert intervals == ["enter", "exit"] * 20
+            assert intervals == ["enter", "exit"] * (4 * width + 4)
             report["cases"].append({"stage": stage, "initial_model_optimizer_scheduler_rng_exact": True,
-                "native_steps": 2, "native_forward_backward_pairs": len(replayed),
+                "native_steps": 2, "native_forward_backward_pairs": 2 * width,
                 "receives_preserved": len(replayed), "native_functions_restored": True,
                 "timing_replay_steps": len(reductions), "timing_replay_receives": len(timed_receives),
-                "timing_forward_backward_pairs": len(timed_receives),
-                "replay_intervals": 18, "native_fake_handle_preserved": True,
+                "timing_forward_backward_pairs": 2 * width,
+                "replay_intervals": 4 * width + 2, "native_fake_handle_preserved": True,
                 "qualified_replay_steps": len(qualified), "qualified_replay_intervals": len(intervals) // 2,
                 "parallel_delegate_received_original_send": True})
             bad_receives = [("missing receive", None),
@@ -233,8 +244,8 @@ def main():
                             ("unexpected terminal receive", torch.ones(1, 4))]
             for kind, value in bad_receives:
                 def invalid_step():
-                    return schedules.forward_step(forward_func, None, model, 4,
-                        [value], [], config, 1, current_microbatch=0, is_last_stage=bool(stage))
+                    return schedules.forward_step(forward_func, None, model, width,
+                        [value], [], config, 1, current_microbatch=0, is_last_stage=last)
                 try:
                     with patch.object(training, "train_step", invalid_step), replay_pipeline_inputs(directory, audit):
                         training.train_step()

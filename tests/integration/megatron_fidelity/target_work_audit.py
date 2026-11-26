@@ -58,6 +58,21 @@ def returned_loss(loss, last_stage):
     return {key: tensor_identity(value) for key, value in loss.items()}
 
 
+def shared_weight_identities(model):
+    result = []
+    for chunk in unwrap_model(model):
+        if not chunk.share_embeddings_and_output_weights:
+            continue
+        weight = chunk.shared_embedding_or_output_weight()
+        # The pinned GPT model returns None when this stage owns neither tied copy.
+        if (weight is not None) != (chunk.pre_process or chunk.post_process):
+            raise ValueError("Tied embedding weight differs from pipeline stage ownership")
+        if weight is not None:
+            result.append({"pre_process": chunk.pre_process, "post_process": chunk.post_process,
+                           **tensor_identity(weight)})
+    return result
+
+
 def _bucket_sort_key(row):
     return (row["buffer_kind"], row["param_dtype"], row["bucket_id"],
             row["bucket_offset"], tuple(row["parameters"]))
@@ -150,12 +165,7 @@ class NativeWorkAudit:
             scheduler_initial_state=scheduler.state_dict(),
             gradient_scaling_factors=[bucket.gradient_scaling_factor for chunk in self.model
                 for buffer in chunk.buffers + chunk.expert_parallel_buffers for bucket in buffer.buckets])
-        self.report["shared_weights"] = []
-        for chunk in unwrap_model(self.model):
-            if chunk.share_embeddings_and_output_weights:
-                self.report["shared_weights"].append({"pre_process": chunk.pre_process,
-                    "post_process": chunk.post_process,
-                    **tensor_identity(chunk.shared_embedding_or_output_weight())})
+        self.report["shared_weights"] = shared_weight_identities(self.model)
         rng = self.rng_state()
         self.report["initial_rng_state"] = state_identities(rng)
         destination = self.directory / "initial" / f"rank{self.rank}.pt"
@@ -171,11 +181,13 @@ class NativeWorkAudit:
     def validate_configuration(self, resolved):
         cp_ok = resolved.context_parallel_size == 1 or (self.cp_operands is not None
             and self.cp_operands.admits(self.case, resolved.rank, self.cp_mode))
-        if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != 2
-                or resolved.expert_model_parallel_size != 1 or not cp_ok
+        if not cp_ok:
+            raise ValueError("CP capture requires active registered CP operands for this rank and mode")
+        if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != (self.case.pp if self.case else 2)
+                or resolved.expert_model_parallel_size != 1
                 or resolved.use_distributed_optimizer
                 or (resolved.overlap_grad_reduce and not self.allow_overlap)):
-            raise ValueError("This native operand audit requires Dense TP1/PP2, CP1 or active registered CP operands, and no distributed optimizer")
+            raise ValueError("This native operand audit requires Dense TP1/EP1, the registered pipeline and optimizer configuration")
         if resolved.overlap_grad_reduce and (resolved.ddp_bucket_size is None or resolved.ddp_bucket_size <= 0):
             raise ValueError("Overlap operand capture requires an explicit positive DDP bucket size")
         if self.case is not None:

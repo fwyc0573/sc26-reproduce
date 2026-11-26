@@ -40,6 +40,10 @@ def validate_control_readiness(case, readiness, qualification_path):
         and [s["rank"] for s in stages] == list(range(case.world)) and all(
             te_stage_matches(s, case, s["rank"], arguments) for s in stages),
         "CPU readiness lacks case-bound Dense TE constructors, capture or replay")
+    if case.pp > 2:
+        timing.require(readiness['replay'].get('pipeline_receives_by_stage') == [
+            2 * case.pipeline_receives_per_step(case.stage_ranks(i)[0]) for i in range(case.pp)],
+            f'{case.name}: missing exact two-step CPU replay of both interior pipeline boundaries')
     hashes = readiness["source_sha256"]
     required = (qualification_path, case.configuration.resolve(), Path(__file__).with_name("probe_target_model_constructors.py"),
                 timing.TARGET / "pretrain_gpt.py", timing.TARGET / "megatron/core/extensions/transformer_engine.py")

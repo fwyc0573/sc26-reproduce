@@ -74,19 +74,22 @@ def expected_counts(rank, mode, case="dense", native_business=None):
               "dp_allreduce": 1, "optimizer_step": 1}
     if rank in case.stage_ranks(case.pp - 1):
         coarse["loss_func"] = width
-    pp = {"send_forward": width, "recv_backward": width} if rank in case.stage_ranks(0) else {
-        "recv_forward": width, "send_backward": width}
+    pp = {}
+    if rank not in case.stage_ranks(case.pp - 1):
+        pp.update(send_forward=width, recv_backward=width)
+    if rank not in case.stage_ranks(0):
+        pp.update(recv_forward=width, send_backward=width)
     if case.overlap_grad_reduce and native_business is None:
         native_business = json.loads(case.evidence(TASK)["native_business"].read_text())
     bucket_layout = case.bucket_layout(rank, native_business) if case.overlap_grad_reduce else []
     bucket_events = len(bucket_layout) if timed else 0
     result = {"recorded_steps": 15, "warmup_steps": 5, "measured_steps": 10,
-            "pipeline_receives": 15 * width, "strict_reductions": 15,
+            "pipeline_receives": 15 * sum(n for name, n in pp.items() if name.startswith("recv_")), "strict_reductions": 15,
             "coarse_per_measured_step": coarse if timed else {},
             "pp_per_measured_step": pp if timed else {},
             "coarse_records": sum(coarse.values()) * 10 if timed else 0,
-            "pp_records": 20 * width if timed else 0,
-            "raw_records": (sum(coarse.values()) + 2 * width) * 10 if timed else 0,
+            "pp_records": 10 * sum(pp.values()) if timed else 0,
+            "raw_records": (sum(coarse.values()) + sum(pp.values())) * 10 if timed else 0,
             "profile_required": mode in ("nvtx", "on_nvtx")}
     if case.overlap_grad_reduce:
         result.update(ddp_grad_comm_per_measured_step=bucket_events,

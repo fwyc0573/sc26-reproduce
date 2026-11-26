@@ -234,6 +234,19 @@ class PhysicalOperand:
         return self.members, self.shape if pipeline else math.prod(self.shape), self.dtype, self.reduction
 
 
+def pipeline_cut(lane, rank, name, where):
+    """Physical endpoints in stage order; a terminal rank cannot wrap around the lane."""
+    if name in ('send_forward', 'recv_backward'):
+        cut = lane.index(rank)
+    elif name in ('recv_forward', 'send_backward'):
+        cut = lane.index(rank) - 1
+    else:
+        raise ValueError(f'{where}: unknown pipeline direction {name}')
+    if cut not in range(len(lane) - 1):
+        raise ValueError(f'{where}: no pipeline peer in that direction')
+    return lane[cut:cut + 2]
+
+
 class AttentionReplay:
     """Validate the source first; bind only scheduled parents, never caller-supplied pairs."""
 
@@ -265,11 +278,14 @@ class AttentionReplay:
             ordinal = command_ordinals[rank]
             command_ordinals[rank] += 1
             if fields.get('group_kind') == 'pp':
-                members = memberships[rank]['pp']
-                operand = PhysicalOperand.from_row(members, fields)
+                lane = memberships[rank]['pp']
                 where = f'rank {rank} parent {name} batch {batch} command ordinal {ordinal}'
+                operand = PhysicalOperand.from_row(pipeline_cut(lane, rank, name, where), fields)
+                participants = physical_calls['pp', operand.members, name.split('_')[1], batch]
+                if rank in participants:
+                    raise ValueError(f'{where}: duplicate pipeline endpoint on cut {operand.members}')
                 self.operands[rank, name, batch, fields['cmd_uid']] = where, operand
-                physical_calls['pp', operand.members, name.split('_')[1], batch][rank] = where, operand
+                participants[rank] = where, operand
             if name in CP_PASSES:
                 key = rank, CP_PASSES[name], batch
                 if (type(batch) is not int or batch not in range(microbatches) or key in self._uids

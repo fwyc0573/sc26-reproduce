@@ -55,7 +55,6 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
     """Reuse native work observers and retain identities without duplicate tensor dumps."""
     import torch
     import target_work_audit as audit_module
-    from megatron.core.utils import unwrap_model
     from audit_old_dense_work import tensor_identity
     from compare_dense_work_audits import identity
     from dense_reduction_replay import DenseReductionReplay
@@ -97,13 +96,10 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             rng = restore_initial_state(self.model, optimizer, scheduler,
                                         reference["initial_state"]["path"], reference)
             restore_rng_state(rng)
-            shared = [{"pre_process": chunk.pre_process, "post_process": chunk.post_process,
-                       **tensor_identity(chunk.shared_embedding_or_output_weight())}
-                      for chunk in unwrap_model(self.model) if chunk.share_embeddings_and_output_weights]
             self.report.update(scope="Target Dense fake work/state with original native operands; not timing acceptance.",
                 logical_rank=self.rank, physical_rank=0,
                 parameter_shapes=self.weights(), optimizer_initial_state=audit_module.state_identities(optimizer.state_dict()),
-                scheduler_initial_state=scheduler.state_dict(), shared_weights=shared,
+                scheduler_initial_state=scheduler.state_dict(), shared_weights=audit_module.shared_weight_identities(self.model),
                 initial_rng_state=audit_module.state_identities(self.rng_state()),
                 gradient_scaling_factors=[bucket.gradient_scaling_factor for chunk in self.model
                     for buffer in chunk.buffers + chunk.expert_parallel_buffers for bucket in buffer.buckets])
@@ -258,7 +254,7 @@ def main():
     capture = None
     if options.timing_mode is None:
         audit = replay_audit(entry, options.output_directory / "audit", reference, native,
-                             case, business, qualified if case.overlap_grad_reduce else None, costs)
+                             case, business, qualified if case.overlap_grad_reduce or case.pp > 2 else None, costs)
     else:
         from capture_target_native import load_module
         root = Path(__file__).resolve().parents[3]
@@ -356,6 +352,7 @@ def main():
                 scope="Target Dense coarse timing with strict native input replay; accuracy comparison is separate.")
             with capture.installed(entry), replay_dense_steps(native, reference, replay_range,
                     qualification=qualified if case.overlap_grad_reduce else None,
+                    scalar_schedule=qualified["scalar_schedule"] if case.pp > 2 and not case.overlap_grad_reduce else None,
                     case=case, native_business=business, costs=costs) as reductions, \
                     replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received, observation, accounting:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,

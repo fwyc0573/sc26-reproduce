@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 from src.core.static_graphs.rank_manager import RankZoo
 from src.core.static_graphs.parallel_group_manager import MPUInfo
 from src.core.context_attention import CP_OPERATIONS, CP_PASSES, reject_unpaired_endpoint
-from src.core.context_trace import capture_memberships, read_children
+from src.core.context_trace import capture_memberships, pipeline_cut, read_children
 from src.core.megatron_trace import parse_megatron_cmd
 from src.core.comm_sim.nccl_comm import get_comm_op_exc_time
 from src.core.cc_backend import CommunicationPredictionRequest, create_cc_backend
@@ -2523,6 +2523,14 @@ class TimelinesManager:
             )
 
         comm_kind, parallel_kind = self._get_comm_operation_kind_and_parallel_dimension(first_operation)
+        if parallel_kind == 'pp' and first_operation.name in MG_COMM_OPERATION and len(comm_group) > 2:
+            lane = comm_group
+            comm_group = pipeline_cut(lane, first_operation.wrank_id, first_operation.name, 'pipeline prediction')
+            if ({op.wrank_id for op in comm_op_list} != set(comm_group) or any(
+                    pipeline_cut(lane, op.wrank_id, op.name, 'pipeline prediction') != comm_group
+                    or op.tensor_shape != first_operation.tensor_shape or op.tensor_dtype != first_operation.tensor_dtype
+                    for op in comm_op_list)):
+                raise ValueError(f'Pipeline endpoints differ on cut {comm_group}')
         if (comm_kind == "p2p_fused" and first_operation.name in MG_COMM_OPERATION
                 and len(comm_op_list) == 2):
             comm_kind = "p2p"

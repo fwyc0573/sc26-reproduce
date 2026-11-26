@@ -100,6 +100,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
         commands.append(
             [timing.PYTHON, "-B", str(integration / "probe_target_dense_replay.py"),
              "--target-source", str(target), "--directory", str(replay_directory),
+             "--case", case.name,
              "--output", str(replay_report)])
         names.append("dense_state_replay_fixture")
     else:
@@ -144,12 +145,15 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
         probe_reports["constructors"] = constructors
     if case.family == "dense":
         replay = json.loads(replay_report.read_text())
-        timing.require(replay["passed"] and replay["execution_completed"],
+        timing.require(replay["passed"] and replay["execution_completed"]
+                       and [row["stage"] for row in replay["cases"]] == list(range(case.pp)),
                        "Pinned target Dense state/pipeline replay fixture is incomplete")
         children.append(replay)
         probe_reports.update(
             replay={"passed": True, "report": str(replay_report),
                 "report_sha256": timing.sha256(replay_report), "cases": len(replay["cases"])})
+        if case.pp > 2:
+            probe_reports["replay"]["pipeline_receives_by_stage"] = [row["receives_preserved"] for row in replay["cases"]]
     else:
         parallel = json.loads(replay_report.read_text())
         timing.require(parallel["passed"] and parallel["execution_completed"]
