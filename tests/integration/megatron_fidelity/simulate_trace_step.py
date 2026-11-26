@@ -179,10 +179,10 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         replay = AttentionReplay.from_rank_traces(traces, ranks, microbatches, spec)
     engine._init_tmp_stages_dataset_and_timeline_manager(ranks, mpu)
     if replay is not None:
+        if bound is not None:
+            replay.strategy = bound.bind_strategy(replay.strategy)
         engine.timeline_manager.attention = replay.bind(op for tl in engine.timeline_manager.stages_timeline_process_dict.values()
                                                       for op in tl.waiting_queue if hasattr(op, 'attention_phase'))
-        if bound is not None:
-            bound.bind_forward_lanes(replay.graphs)
     engine.validate_global_placement_requirements()
     engine.start_running()
     timelines = engine.timeline_manager.stages_timeline_process_dict

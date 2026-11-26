@@ -628,17 +628,32 @@ def test_forward_lane_binding_requires_the_full_regime_and_a_decisive_release(mo
     window = overlap_summary(case, samples)
     with pytest.raises(ValueError, match='delayed peer release control'):
         lane_regime(case, window, [])
-    early = dict(release_ns=5, drain_start_ns=10, drain_end_ns=11, partial1=[15, 16, 17], correction0=[20, 21, 22])
+    early = dict(release_ns=5, drain_start_ns=10, drain_end_ns=11, partial0=[2, 3, 8], partial1=[15, 16, 17], correction0=[20, 21, 22])
     for local, policy in [([20, 21, 22], ForwardLanes.READY), ([20, 104, 105], ForwardLanes.ORDERED)]:
         late = dict(early, release_ns=100, partial1=[15, 101, 102], correction0=local)
-        controls = [dict(protocol='cp-peer-release-v1', rank=r, identity=identity,
+        controls = [dict(protocol='cp-peer-release-v1', rank=r, identity=identity, sham=dict(passed=True),
                          trials=[dict(early=early, delayed=late)]) for r in range(case.world)]
         bound = lane_regime(case, window, controls)
         assert bound['policy'] == policy and bound['invocations'] == 2560
-    ambiguous = dict(late, correction0=[103, 104, 105])
-    controls[0] = dict(controls[0], trials=[dict(early=early, delayed=ambiguous)])
-    with pytest.raises(ValueError, match='does not distinguish'):
-        lane_regime(case, window, controls)
+        assert bound['peer_holds'] == dict(partial_start=False, drain_return=False)
+    # Only rank 0 changes. A decisive control on the other three cannot qualify it.
+    with pytest.raises(ValueError, match='control for each rank'):
+        lane_regime(case, window, controls[1:])
+    queued = dict(late, partial1=[15, 110, 111], correction0=[20, 114, 115])
+    control = dict(controls[0], trials=[dict(early=early, delayed=queued)])
+    assert lane_regime(case, window, [control, *controls[1:]])['policy'] == ForwardLanes.ORDERED
+    for change, reason in [
+        (dict(partial0=[2, 101, 108]), 'partial did not finish before peer release'),
+        (dict(drain_end_ns=102, partial1=[105, 110, 111], correction0=[112, 114, 115]), 'late host issue'),
+        (dict(correction0=[103, 114, 115]), 'late host issue'),
+        (dict(partial0=[]), 'missing partial0'),
+    ]:
+        changed = dict(control, trials=[dict(early=early, delayed=queued | change)])
+        with pytest.raises(ValueError, match=reason):
+            lane_regime(case, window, [changed, *controls[1:]])
+    for sham in ({'passed': False}, {}, None):
+        with pytest.raises(ValueError, match='missing or failed peer release sham'):
+            lane_regime(case, window, [dict(control, sham=sham), *controls[1:]])
     samples[-1]['lane_identity'] = dict(identity, CUDA_DEVICE_MAX_CONNECTIONS='8')
     changed = overlap_summary(case, samples)
     assert changed['stage=1/position=1']['verdict'] == 'refused'

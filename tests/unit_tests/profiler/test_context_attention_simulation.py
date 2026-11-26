@@ -468,47 +468,98 @@ def test_prepared_pipeline_must_match_raw_capture(tmp_path, monkeypatch):
         bind_context_sample(case, ranks, reports, traces, 0, 14, COSTS)
 
 
-@pytest.mark.parametrize('policy,early,late', [('independent-streams', 9., 16.),
-    ('serial-in-issue-order/queue-held', 12., 18.), ('serial-in-issue-order/ready-stream', 12., 16.)])
-def test_peer_release_composes_the_same_join_in_graph_and_projection(monkeypatch, policy, early, late):
+# (local partial start, local correction start, join), in milliseconds since parent arrival.
+@pytest.mark.parametrize('lanes,held,early,late', [
+    ('independent-streams', (), (2, 6, 9), (2, 6, 16)),
+    ('independent-streams', ('partial_start',), (3, 7, 10), (12, 16, 19)),
+    ('independent-streams', ('drain_return',), (2, 6, 9), (2, 12, 16)),
+    ('independent-streams', ('partial_start', 'drain_return'), (3, 7, 10), (12, 16, 19)),
+    ('serial-in-issue-order/queue-held', (), (2, 9, 12), (2, 15, 18)),
+    ('serial-in-issue-order/ready-stream', (), (2, 9, 12), (2, 6, 16)),
+    *((f'serial-in-issue-order/{policy}', held, early, late)
+      for policy in ('queue-held', 'ready-stream') for held, early, late in [
+          (('partial_start',), (3, 10, 13), (12, 19, 22)),
+          (('drain_return',), (2, 9, 12), (2, 15, 18))]),
+])
+def test_peer_release_composes_the_same_join_in_graph_and_projection(monkeypatch, lanes, held, early, late):
     from types import SimpleNamespace
     monkeypatch.syspath_prepend(str(INTEGRATION))
-    from context_budget import BoundBudget, get_case, project
-    from src.core.context_attention import AttentionGraph, p2p_attention
+    from context_budget import STRATEGIES, get_case, project
+    from src.core.context_attention import AttentionGraph, PeerHolds
 
+    case = get_case('dense_te_cp2')
     prices = {'before': 2., 'setup': 0., 'partial.0': 4., 'partial.1': 3., 'correction.0': 2.,
               'correction.1': 1., 'finish': 2., 'after': 1.}
     ranks = {r: SimpleNamespace(cmd_uid=str(r), attention_phase='forward') for r in (0, 1)}
-    edges = [SimpleNamespace(identity=f'{r}->{1-r}', send=SimpleNamespace(rank=r, name='send'),
-                             recv=SimpleNamespace(rank=1-r, name='recv'), request=lambda _: None) for r in ranks]
+    edges = [SimpleNamespace(identity=str(r), send=SimpleNamespace(rank=r, name='send'),
+                             recv=SimpleNamespace(rank=1-r, name='recv'), request=lambda _, src=r: src) for r in ranks]
     graph = AttentionGraph('test', ranks, lambda r, role: prices[role])
-    p2p_attention(graph, 'forward', {0: {0: edges}})
-    BoundBudget({}, {}, dict(policy=policy)).bind_forward_lanes([graph])
+    execution = dict(forward_lanes=lanes, peer_holds=PeerHolds(**dict.fromkeys(held, True)))
+    STRATEGIES[case.context_operands].graph.build(graph, 'forward', {0: {0: edges}}, **execution)
     graph.arrivals = dict.fromkeys(ranks, 0.)
-    for release, join in [(3., early), (12., late), (3., early)]:
-        graph.schedule(lambda _: release-2., None)
+    # Both directions can be the slow one; compare the last early schedule to the first.
+    for releases, expected in [((3., 2.5), early), ((3., 12.), late), ((3., 2.5), early)]:
+        charged = []
+        def predict(src):
+            charged.append(src)
+            return releases[src] - 2.
+        graph.schedule(predict, None)
+        assert sorted(charged) == [0, 1] and len(graph.transfers) == 2
+        for edge in edges:
+            link = graph.nodes[edge.identity]
+            assert (link['ready_ms'], link['finish_ms']) == (2., releases[edge.send.rank])
+        release = max(releases)
         parent = dict(phase='forward', waits=[dict(invocation=0, block=0, copy_ready_ms=release)])
-        _, [projected] = project(get_case('dense_te_cp2'), parent, lambda i, role: prices[role],
-                                 replay_copy=False, forward_lanes=policy)
+        _, [projected] = project(case, parent, lambda i, role: prices[role], replay_copy=False, **execution)
         seen = set()
         for key, node in graph.nodes.items():
             assert set(node['predecessors']) <= seen
             seen.add(key)
         for rank in ranks:
-            landmarks = graph.landmarks[rank, 0, 0]
-            assert {k: graph.nodes[n]['finish_ms'] for k,n in landmarks.items()} == {k:v[0] for k,v in projected.items()}
-            assert projected['join'][0] == join
-            assert graph.nodes[graph.joins[rank]]['finish_ms'] == join + 3.
-            roles = {n['budget_role']: n for n in graph.nodes.values() if n['rank'] == rank and 'budget_role' in n}
-            assert roles['partial.0']['ready_ms'] == 2. and roles['partial.1']['ready_ms'] >= release
-            if release == 12.:
-                assert roles['correction.0']['ready_ms'] == (15. if policy.endswith('queue-held') else 6.)
-        assert all(graph.nodes[e.identity]['ready_ms'] == 2. for e in edges)
+            nodes = graph.nodes; prefix = f'test/r{rank}/inv0/block0'
+            partial = nodes[prefix+'/partial_attention']; correction = nodes[prefix+'/correction']
+            join = nodes[graph.landmarks[rank, 0, 0]['join']]['finish_ms']
+            assert (partial['ready_ms'], correction['ready_ms'], join) == expected
+            assert {k:v[0] for k,v in projected.items()} == dict(post=2., local_ready=2.,
+                partial_start=expected[0], correction_start=expected[1], join=expected[2])
+            assert nodes[graph.joins[rank]]['finish_ms'] == join + 3.
+            assert nodes[f'test/r{rank}/inv0/block1/first_use']['ready_ms'] == release
+            assert nodes[prefix+'/first_use']['finish_ms'] == 2.
+            assert set(partial['predecessors']) & graph.transfers.keys() == (graph.transfers.keys() if 'partial_start' in held else set())
+            if 'drain_return' in held:
+                drain = nodes[prefix+'/drain_return']; issue = nodes[prefix+'/correction_issue']
+                assert set(drain['predecessors']) == graph.transfers.keys() and drain['duration_ms'] == 0.
+                assert issue['predecessors'] == [drain['id']] and issue['finish_ms'] == release
+                assert issue['id'] in correction['predecessors'] and drain['id'] not in partial['predecessors']
 
 
-@pytest.mark.parametrize('policy,delayed_join', [('serial-in-issue-order/queue-held', 18.),
-                                                 ('serial-in-issue-order/ready-stream', 16.)])
-def test_numerical_entry_applies_and_reports_the_bound_lanes(tmp_path, monkeypatch, policy, delayed_join):
+def test_forward_peer_holds_leave_backward_graph_and_prices_unchanged(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    from context_budget import STRATEGIES, get_case
+    from src.core.context_attention import AttentionGraph, ForwardLanes, PeerHolds
+
+    ranks = {r: SimpleNamespace(cmd_uid=str(r), attention_phase='backward') for r in (0, 1)}
+    turns = {b: [SimpleNamespace(identity=f'{b}/{r}', request=lambda _, src=r: src,
+             send=SimpleNamespace(rank=r, name='send'), recv=SimpleNamespace(rank=1-r, name='recv')) for r in ranks]
+             for b in (0, 1)}
+    def backward(holds):
+        graph = AttentionGraph('test', ranks, lambda r, role: r + 1.)
+        STRATEGIES[get_case('dense_te_cp2').context_operands].graph.build(graph, 'backward', {0: turns},
+                forward_lanes=ForwardLanes.READY, peer_holds=holds)
+        graph.arrivals = dict.fromkeys(ranks, 0.)
+        graph.schedule(lambda src: 1. if src else 10., None)
+        assert len(graph.requests) == len(graph.transfers) == 4
+        return graph.nodes
+    original = backward(PeerHolds())
+    for holds in (PeerHolds(partial_start=True), PeerHolds(drain_return=True), PeerHolds(True, True)):
+        assert backward(holds) == original
+
+
+@pytest.mark.parametrize('held,early_join,late_joins', [(None, 12., (18., 16.)),
+    ('partial_start', 13., (22., 22.)), ('drain_return', 12., (18., 18.))])
+@pytest.mark.parametrize('lanes', ['queue-held', 'ready-stream'])
+def test_numerical_entry_applies_and_reports_the_bound_execution(tmp_path, monkeypatch, lanes, held, early_join, late_joins):
     monkeypatch.syspath_prepend(str(INTEGRATION))
     import context_budget
     from analyze_target_dense_q6 import bind_context_sample, prepare_sample
@@ -528,7 +579,8 @@ def test_numerical_entry_applies_and_reports_the_bound_lanes(tmp_path, monkeypat
     cells = {context_budget.cell_key(*divmod(rank, case.cp), phase, role): prices.get(role, 0.)
              for rank in range(case.world) for phase in ('forward', 'backward')
              for role in strategy.roles(phase, case.cp)}
-    regime = dict(policy=policy, identity={'case': case.name, 'device': 'test fixture'},
+    regime = dict(policy='serial-in-issue-order/'+lanes, identity={'case': case.name, 'device': 'test fixture'},
+                  peer_holds={key: key == held for key in ('partial_start', 'drain_return')},
                   verdict='serial-in-issue-order', invocations=2560)
     bound = context_budget.BoundBudget(cells, {}, regime)
     monkeypatch.setattr(context_budget, 'bound_budget', lambda *args, **kwargs: bound)
@@ -545,8 +597,11 @@ def test_numerical_entry_applies_and_reports_the_bound_lanes(tmp_path, monkeypat
     attention = result['attention']
     assert attention['lane_regime'] == regime and attention['budget_ref'] == ref
     nodes = {node['id']: node for node in attention['nodes']}
+    assert len(attention['transfers']) == 768 and attention['no_pending_work']
     for rank in (0, 1):
-        for inv, expected in [(0, 12.), (1, delayed_join)]:
+        for inv, expected in [(0, early_join), (1, late_joins[lanes == 'ready-stream'])]:
             prefix = f'rep0/sample14/forward/mb0/cp0,1/r{rank}/inv{inv}'
             start = nodes[prefix+'/attention_setup']['ready_ms']
+            partial_start = (3. if inv == 0 else 12.) if held == 'partial_start' else 2.
+            assert nodes[prefix+'/block0/partial_attention']['ready_ms'] - start == pytest.approx(partial_start)
             assert nodes[prefix+'/join']['finish_ms'] - start == pytest.approx(expected)

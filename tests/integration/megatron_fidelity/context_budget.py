@@ -2,7 +2,8 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
+from functools import partial
 from hashlib import sha256
 import json
 import math
@@ -16,7 +17,7 @@ from typing import NamedTuple
 
 from target_timing_cases import ROOT, get_case
 sys.path.insert(0, str(ROOT / 'megatron-sim-engine'))
-from src.core.context_attention import ATTENTION_STRATEGIES, AttentionGraph, ForwardLanes, cell_key
+from src.core.context_attention import ATTENTION_STRATEGIES, AttentionGraph, ForwardLanes, PeerHolds, cell_key
 from analyze_nsys_launches import analyze, step_ordinal
 from context_budget_analysis import CausalPairInvocation, interval_clock, lane_verdict, require, role_at
 from context_budget_diagnostic import PROTOCOL, causal_pair, budget_source_paths
@@ -24,7 +25,7 @@ from context_budget_protocol import budget_windows, measured_window, timing_prot
 from context_operands import protocol, require_release, seal
 from target_dense_timing_matrix import TARGET, PYTHON
 
-FORMAT = 'qualified-cp-role-medians-v4'
+FORMAT = 'qualified-cp-role-medians-v5'
 
 
 def digest(path):
@@ -98,11 +99,11 @@ def replay_identity(report, case, *, report_only=False):
     return d
 
 
-def project(case, parent, price, *, replay_copy, forward_lanes):
+def project(case, parent, price, *, replay_copy, forward_lanes, peer_holds=PeerHolds()):
     """Run the production graph for one rank, substituting observed release times for peers."""
     phase = parent['phase']
     graph = AttentionGraph('held', {0: SimpleNamespace(cmd_uid='held', attention_phase=phase)},
-                           None, forward_lanes=ForwardLanes(forward_lanes))
+                           None)
     graph.arrivals[0] = 0.
     exchanges = defaultdict(dict)
     for w in parent['waits']:
@@ -113,26 +114,29 @@ def project(case, parent, price, *, replay_copy, forward_lanes):
             return {0: []}, {0: []}
         release, = releases
         ready = graph.node('observed_release', 0, suffix, [], release)
-        # Replay copies on the posting stream; a native transfer leaves local work runnable.
+        # Only the replay copy occupies the posting stream. The strategy gates native work on handles.
         return {0: [ready] if replay_copy else []}, {0: [use[0], ready]}
 
-    STRATEGIES[case.context_operands].graph.build(graph, phase, exchanges, degree=case.cp, post=observed_post, price=price)
+    STRATEGIES[case.context_operands].graph.build(graph, phase, exchanges, degree=case.cp, post=observed_post,
+                                                 price=price, forward_lanes=forward_lanes, peer_holds=peer_holds)
     graph.schedule(None, None)
     compute = interval_clock((n['ready_ms'], n['finish_ms']) for n in graph.nodes.values() if 'budget_role' in n)
-    def position(key):
-        t = graph.nodes[key]['finish_ms']
+    def position(name, key):
+        t = graph.nodes[key]['ready_ms' if name in ('partial_start', 'correction_start') else 'finish_ms']
         return t, compute(t)
     return compute(graph.nodes[graph.joins[0]]['finish_ms']), [
-        {name: position(key) for name, key in graph.landmarks[0,w['invocation'],w['block']].items()}
+        {name: position(name, key) for name, key in graph.landmarks[0,w['invocation'],w['block']].items()}
         for w in parent['waits']]
 
 
-def compare_held(case, parent, prices, *, forward_lanes):
+def compare_held(case, parent, prices, *, forward_lanes, peer_holds=PeerHolds()):
     occurrence = {(r['invocation'], r['role']): r['active_ms'] for r in parent['roles']}
     pooled = lambda _, role: prices[role]
     compute, replay = project(case, parent, pooled, replay_copy=True, forward_lanes=forward_lanes)
-    full, original = project(case, parent, lambda i, role: occurrence[i, role], replay_copy=False, forward_lanes=forward_lanes)
-    pooled_compute, graph = project(case, parent, pooled, replay_copy=False, forward_lanes=forward_lanes)
+    # Transfer the observed release into the native graph; replay itself still uses a stream copy.
+    native = dict(replay_copy=False, forward_lanes=forward_lanes, peer_holds=peer_holds)
+    full, original = project(case, parent, lambda i, role: occurrence[i, role], **native)
+    pooled_compute, graph = project(case, parent, pooled, **native)
     fraction = timing_protocol()['compute_error_limit']
     active = parent['active_ms']; limit = fraction * active
     require(limit > 0, 'missing measured parent activity for readiness comparison')
@@ -206,7 +210,7 @@ def check_samples(case, samples, steps):
             require(actual == expected, parent+' exchange order')
             for w in p['waits']:
                 for key in ('positions', 'compute_positions'):
-                    inventory(w.get(key, {}), ('post', 'local_ready', 'join') if phase == 'forward' else ('post', 'local_ready'),
+                    inventory(w.get(key, {}), ('post', 'local_ready', 'partial_start', 'correction_start', 'join') if phase == 'forward' else ('post', 'local_ready'),
                               f'{parent} inv{w["invocation"]} exchange {w["block"]} {key}')
                 require(w.get('local_ready_ms') == w['positions']['local_ready'] and w.get('copy_ready_ms') is not None
                         and w.get('copy_active_ms') is not None,
@@ -237,7 +241,7 @@ def pool(case, samples, *, release_controls=()):
             for p in s['parents']:
                 prices = {r['role']: cells[cell_key(stage, position, p['phase'], r['role'])]['active_ms'] for r in p['roles']}
                 comparisons.append(dict(rank=s['rank'], step=s['step'], phase=p['phase'], mb=p['mb'],
-                                        **STRATEGIES[case.context_operands].compare(case, p, prices, forward_lanes=regime['policy'])))
+                                        **STRATEGIES[case.context_operands].compare(case, p, prices, **forward_execution(regime))))
     return cells, comparisons, regime
 
 
@@ -280,38 +284,43 @@ def overlap_summary(case, samples):
 
 
 def delayed_release_policy(control, rank_row):
-    """Classify an independently delayed readiness token from its measured control landmarks."""
+    """Return (lane policy, peer holds) for one rank. A v1 control cannot establish a peer hold."""
     require(control.get('protocol') == 'cp-peer-release-v1' and control.get('identity') == rank_row['identity']
             and control.get('rank') == rank_row['rank'], 'peer release control rank or execution identity mismatch')
+    require(isinstance(control.get('sham'), dict) and control['sham'].get('passed') is True,
+            'missing or failed peer release sham')
     policies = set()
     trials = control.get('trials', [])
     require(trials, 'missing early/delayed peer release trials')
     for trial in trials:
-        for arm in ('early', 'delayed'):
-            row = trial[arm]
+        for timing in ('early', 'delayed'):
+            row = trial[timing]
             release, drain, returned = (row.get(k) for k in ('release_ns', 'drain_start_ns', 'drain_end_ns'))
             local, remote = row.get('correction0', []), row.get('partial1', [])
-            require(len(local) == len(remote) == 3, 'missing launch/start/end in peer release control')
-            require(all(type(t) is int for t in (release, drain, returned, *remote, *local))
-                    and drain < returned <= remote[0] < local[0] and
-                    all(api <= start < end for api, start, end in (remote, local)) and release <= remote[1],
+            first = row.get('partial0', [])
+            require(all(isinstance(role, (tuple, list)) and len(role) == 3 for role in (first, remote, local)),
+                    'missing partial0/partial1/correction0 launch/start/end in peer release control')
+            require(all(type(t) is int for t in (release, drain, returned, *first, *remote, *local))
+                    and first[0] < drain < returned <= remote[0] < local[0] and
+                    all(api <= start < end for api, start, end in (first, remote, local)) and release <= remote[1],
                     'invalid peer release control timestamps')
-            if arm == 'early':
-                require(release <= drain and remote[2] <= local[0], 'early control did not reproduce serial issue order')
+            if timing == 'early':
+                require(release <= drain and first[2] <= remote[0] and remote[2] <= local[0], 'early control did not reproduce serial issue order')
             else:
                 early = trial['early']
                 require(release - drain > early['correction0'][2] - early['drain_start_ns'],
                         'peer release not delayed beyond the early correction window')
-                if local[2] <= release:
+                require(first[2] < release, 'local partial did not finish before peer release')
+                require(local[0] < release, 'delayed release does not distinguish queue order from late host issue')
+                require(first[2] <= local[1], 'local correction started before its partial finished')
+                if local[2] < release:
                     policies.add(ForwardLanes.READY)
                 else:
-                    # The host must either be held inside the drain, or have submitted the
-                    # independent correction while the remote stream was demonstrably blocked.
-                    require((release <= returned or local[0] < release) and remote[2] <= local[1],
+                    require(remote[2] <= local[1],
                             'delayed release does not distinguish rank-local compute policies')
                     policies.add(ForwardLanes.ORDERED)
     require(len(policies) == 1, 'mixed delayed release behavior')
-    return policies.pop()
+    return policies.pop(), PeerHolds()
 
 
 def lane_regime(case, summary, controls):
@@ -323,7 +332,7 @@ def lane_regime(case, summary, controls):
     verdict = rows[0]['verdict']
     if verdict == 'overlapping':
         require(not controls, 'unexpected serial control for overlapping forward lanes')
-        policy = ForwardLanes.INDEPENDENT
+        policy, holds = ForwardLanes.INDEPENDENT, PeerHolds()
     else:
         require(verdict == 'serial-in-issue-order', 'unknown forward lane verdict')
         by_rank = {c['rank']: c for c in controls}
@@ -331,8 +340,8 @@ def lane_regime(case, summary, controls):
                 'serial lane regime requires a matched delayed peer release control for each rank')
         policies = {delayed_release_policy(by_rank[r['rank']], r) for r in rows}
         require(len(policies) == 1, 'mixed delayed release behavior across ranks')
-        policy = policies.pop()
-    return dict(identity=rows[0]['identity'], verdict=verdict, policy=policy.value,
+        policy, holds = policies.pop()
+    return dict(identity=rows[0]['identity'], verdict=verdict, policy=policy.value, peer_holds=asdict(holds),
                 invocations=sum(r['observed'] for r in rows))
 
 
@@ -345,6 +354,8 @@ def release_controls(inputs):
             control = json.loads(raw)
             require(control.get('business_sha256') == receipt['business_sha256'] and control.get('rank') == receipt['rank'],
                     'delayed peer release control not bound to diagnostic replay')
+            if control.get('protocol') == 'cp-peer-release-v1':
+                require(receipt['synthetic_fixture'], 'v1 peer release control lacks native diagnostic provenance')
             controls.append(control)
     return controls
 
@@ -526,7 +537,7 @@ def freeze(case, profiles, output):
         between_rank_sources=differences,
         inputs=inputs, training_steps=list(training), held_steps=list(held),
         statistic='Median per role occurrence across training steps, microbatches and like invocations. All nodes consume active_ms (interval union); gpu_activity_ms is work summed across streams.',
-        comparison_basis='Held steps: observed replay releases on a GPU-active clock. Check compute envelopes and uncensored post, local first-use and forward lane-join positions (pooled minus observed, pooled minus occurrence graph). Adjacent compute segment bias is descriptive only. Placement tolerance is protocol.compute_error_limit times measured parent activity. No native acceptance or modeled link cost.',
+        comparison_basis='Held steps: observed replay releases on a GPU-active clock. Check compute envelopes and uncensored post, local first-use, forward partial/correction starts and lane-join positions (pooled minus observed, pooled minus occurrence graph). Adjacent compute segment bias is descriptive only. Placement tolerance is protocol.compute_error_limit times measured parent activity. No native acceptance or modeled link cost.',
         node_statistic={role: 'active_ms' for phase in ('forward', 'backward')
                         for role in STRATEGIES[case.context_operands].graph.roles(phase, case.cp)},
         cells=cells, samples=samples, comparisons=comparisons, readiness=readiness, segment_bias=segment_bias,
@@ -536,15 +547,18 @@ def freeze(case, profiles, output):
     return result
 
 
+def forward_execution(regime):
+    return dict(forward_lanes=ForwardLanes(regime['policy']), peer_holds=PeerHolds(**regime['peer_holds']))
+
+
 class BoundBudget(NamedTuple):
     cells: dict
     source_drift: dict
     lane_regime: dict
 
-    def bind_forward_lanes(self, graphs):
-        policy = ForwardLanes(self.lane_regime['policy'])
-        for graph in graphs:
-            graph.forward_lanes = policy
+    def bind_strategy(self, strategy):
+        # Bind this replay's builder before AttentionReplay.bind emits any exchange edges.
+        return replace(strategy, build=partial(strategy.build, **forward_execution(self.lane_regime)))
 
 
 def bound_budget(case, path, expected, *, forbidden=(), qualification=None, formal=False, submitted=()):
@@ -581,7 +595,7 @@ def bound_budget(case, path, expected, *, forbidden=(), qualification=None, form
         require(x['sources'] == d['sources'] and x['CUDA_DEVICE_MAX_CONNECTIONS'] == d['CUDA_DEVICE_MAX_CONNECTIONS']
                 and x['samples_sha256'] == seal(rank_samples),
                 'diagnostic source, environment or sample binding mismatch')
-        require(report.get('synthetic_fixture', False) == b['synthetic_fixture'] and
+        require(report.get('synthetic_fixture', False) is b['synthetic_fixture'] is x['synthetic_fixture'] and
                 report['rank'] == x['rank'] and d['run'] == x['run'] and all(d[k] == b[k] for k in
                 ('manifest','qualification_sha256')), 'diagnostic input binding mismatch')
     require(not formal or b['synthetic_fixture'] is False, 'synthetic fixture cannot price a native acceptance comparison')

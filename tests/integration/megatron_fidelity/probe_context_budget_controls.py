@@ -255,8 +255,9 @@ def landmark_controls(case):
     # with a released peer and a delayed one. Both the replay and graph see that peer unchanged.
     for release in (0.,5.):
         orig={'before':2.,'setup':0.,'partial.0':4.,'correction.0':1.,'partial.1':1.,'correction.1':1.,'finish':2.,'after':2.}
-        join=max(2.,release)+6.; p=dict(phase='forward', active_ms=12., roles=[dict(invocation=0,role=k,active_ms=v) for k,v in orig.items()],
-            waits=[dict(invocation=0, block=0, positions=dict(post=2.,local_ready=2.,join=join),compute_positions=dict(post=2.,local_ready=2.,join=8.),
+        start=max(2.,release); join=start+6.; p=dict(phase='forward', active_ms=12., roles=[dict(invocation=0,role=k,active_ms=v) for k,v in orig.items()],
+            waits=[dict(invocation=0, block=0, positions=dict(post=2.,local_ready=2.,partial_start=start,correction_start=start+4.,join=join),
+                        compute_positions=dict(post=2.,local_ready=2.,partial_start=2.,correction_start=6.,join=8.),
                         copy_ready_ms=release, local_ready_ms=2.,exposed_ms=max(0.,release-2.),copy_active_ms=.02)])
         assert compare_held(case, p,orig, forward_lanes=ForwardLanes.INDEPENDENT)['passed']
         c=compare_held(case, p,orig|{'correction.1':2.,'finish':1.}, forward_lanes=ForwardLanes.INDEPENDENT); w=c['waits'][0]
@@ -371,7 +372,7 @@ def formal_controls(case,directory,budget,refused):
                     freeze_released=True,terminal=dict(phase='Succeeded'),owner_exit_code=0)))
         inputs=[]
         for x in budget['inputs']:
-            x=dict(x); inputs.append(x)
+            x=dict(x, synthetic_fixture=False); inputs.append(x)
             for key in ('business','strict_business'):
                 data=json.loads(Path(x[key]).read_bytes());del data['synthetic_fixture']
                 if key=='business': data['budget_diagnostic'].update(manifest=seal(manifest),qualification_sha256=sha)

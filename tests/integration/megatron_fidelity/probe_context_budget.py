@@ -422,7 +422,7 @@ def gate(directory, structural):
             assert abs(before['active_ms']-3*value)<1e-12 and abs(before['gpu_activity_ms']-5*value)<1e-12
             assert before['occurrences'] == len(training)*case.microbatches
     assert all(c['passed'] for c in b['comparisons'])
-    assert len(b['readiness']) == case.world * 7  # post/local for every exchange and one forward join
+    assert len(b['readiness']) == case.world * 9  # post/local for each exchange, two forward starts and the join
     for cell in b['readiness'].values():
         for stats in cell.values():
             assert 0 <= stats['p95_abs_fraction'] <= stats['max_abs_fraction']

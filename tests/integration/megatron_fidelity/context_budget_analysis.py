@@ -380,6 +380,8 @@ def attribute_step(step, marks, diagnostic, summarize, commands):
             times = dict(post=post, local_ready=local)
             if phase == 'forward' and not overlap[i]['missing']:
                 # Match p2p_attention's join of the two corrected lanes before attention_finish.
+                for role, landmark in [('partial', 'partial_start'), ('correction', 'correction_start')]:
+                    times[landmark] = min(r['start_ns'] for r in groups[uid, i, block_role(role, b)])
                 times['join'] = max(r['end_ns'] for role in ('partial.0', 'correction.0', 'partial.1', 'correction.1')
                                     for r in groups[uid, i, role])
             ready = clock(max(r['end_ns'] for r in rows))

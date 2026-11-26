@@ -59,6 +59,13 @@ class ForwardLanes(str, Enum):
     READY = 'serial-in-issue-order/ready-stream'
 
 
+@dataclass(frozen=True)
+class PeerHolds:
+    """Bound CP2 dependencies on completion of the rank's grouped exchange."""
+    partial_start: bool = False
+    drain_return: bool = False
+
+
 class AttentionGraph:
     """One forward or backward parent per rank. Edges, not host timestamps, set readiness."""
 
@@ -182,11 +189,17 @@ def matched_posts(graph, suffix, use, exchanges):
     return posts, handles
 
 
-def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts, price=None):
+def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts, price=None,
+                  forward_lanes=None, peer_holds=PeerHolds()):
     """Emit TE sweeps in issue order, retaining each stream's real dependencies."""
     members = graph.parents
     degree = len(members) if degree is None else degree
     forward = phase == 'forward'
+    if forward:
+        if forward_lanes is not None:
+            graph.forward_lanes = ForwardLanes(forward_lanes)
+        if peer_holds != PeerHolds() and degree != 2:
+            raise ValueError('Peer holds are only defined for CP2 forward attention')
 
     index = 0
     def work(kind, rank, suffix, dependencies, role):
@@ -204,25 +217,38 @@ def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts,
         handles = defaultdict(list)
         correction = previous.copy()
         partial = {}
+        drain_return = {}
         for sweep in range(degree + int(forward)):
             if sweep < degree:
                 slot = sweep % 2 if forward else 0
                 suffix = f'inv{index}/block{sweep}'
                 use = {r: graph.node('first_use', r, suffix, [stream[r][slot], *handles[r]]) for r in members}
+                if forward and sweep == 1 and peer_holds.drain_return:
+                    # The first drain waits on the Work returned by the *preceding* post.
+                    drain_return = {r: graph.node('drain_return', r, f'inv{index}/block0', handles[r]) for r in members}
                 posts, handles = post(graph, suffix, use, exchanges.get(sweep, ()))
                 for r in members:
                     deps = [use[r], *posts[r]]
+                    if forward and sweep == 0 and peer_holds.partial_start:
+                        deps.extend(handles[r])  # Both directions of this post, not the peer's post time.
                     partial[r, sweep] = work('partial_attention', r, suffix, deps, block_role('partial', sweep))
                     graph.nodes[partial[r, sweep]]['stream_slot'] = slot
                     if sweep in exchanges:
                         graph.landmarks[r, index, sweep] = dict(post=use[r], local_ready=use[r] if forward else partial[r, sweep])
+                        if forward:
+                            graph.landmarks[r, index, sweep]['partial_start'] = partial[r, sweep]
             block = sweep - int(forward)
             if block >= 0:
                 for r in members:
                     deps = [partial[r, block], correction[r]]
+                    if block == 0 and drain_return:
+                        # Issue can proceed on host return, even while partial.1 is in service.
+                        deps.append(graph.node('correction_issue', r, f'inv{index}/block0', [drain_return[r]]))
                     if not forward:
                         deps.extend(handles[r])  # dQ is in the partial; dKV consumes this drain.
                     correction[r] = work('correction', r, f'inv{index}/block{block}', deps, block_role('correction', block))
+                    if forward and block in exchanges:
+                        graph.landmarks[r, index, block]['correction_start'] = correction[r]
                     slot = block % 2 if forward else 0
                     graph.nodes[correction[r]]['stream_slot'] = slot
                     stream[r][slot] = correction[r]
@@ -253,4 +279,4 @@ ATTENTION_STRATEGIES = {'p2p': AttentionStrategy(ring_rounds, p2p_attention, rin
     "Transformer Engine 2.20.2 causal BF16 p2p readiness graph; waits and first use are modeled. "
     "Backward partial_ms includes the local query-gradient update before the current exchange wait; "
     "correction_ms covers only the key/value-gradient correction after that wait. "
-    "Posts do not model host issue order or charge launch intervals.")}
+    "Forward CP2 peer holds gate local partial service or host return at the first drain when bound; posts and issue have no launch cost.")}
