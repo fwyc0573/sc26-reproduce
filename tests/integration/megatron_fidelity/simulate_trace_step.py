@@ -115,7 +115,8 @@ def attention_report(timelines):
                 transfers.append(dict(**node, endpoints=[asdict(edge.send), asdict(edge.recv)],
                                       prediction_group=graph.requests[key].comm_group,
                                       prediction_bytes=graph.requests[key].data_size_bytes,
-                                      timing_provenance='analytical/send_recv', status='completed'))
+                                      timing_provenance=('separate directed service trial' if graph.transport_service else
+                                                         'analytical/send_recv'), status='completed'))
             else:
                 nodes.append(node)
     if views:
@@ -126,7 +127,7 @@ def attention_report(timelines):
                 context_mode=replay.spec['context_mode'],
                 **(dict(compute_provenance="explicit structural assumptions, no timing claim",
                         compute_costs=replay.spec['compute_costs']) if replay.spec['context_mode'] == 'structural' else dict(
-                        compute_provenance=('independently frozen held-out-qualified replay budget' if replay.spec['context_mode'] == 'formal'
+                        compute_provenance=('wait-free local readiness from independent held-out-qualified replay' if replay.spec['context_mode'] == 'formal'
                                             else 'frozen diagnostic replay role unions, no timing claim'),
                         budget_ref=replay.spec['budget_ref'], budget_cells=replay.spec['budget_cells'])),
                 rank_bindings=replay.spec['ranks'],
@@ -134,7 +135,7 @@ def attention_report(timelines):
                 pending_joins=pending, unmatched_transfers=len(views), no_pending_work=True)
 
 
-def context_prices(case, spec):
+def context_prices(case, spec, *, price_domain='H800_SXM'):
     """Only the declared purpose determines whether placeholders or diagnostic prices may run."""
     if 'budget_cells' in spec:
         raise ValueError('Inline CP budget cells are not a frozen budget file')
@@ -150,13 +151,15 @@ def context_prices(case, spec):
         raise ValueError('CP budget replay requires independently frozen prices; placeholders refused')
     if mode == 'formal':
         from analyze_target_dense_q6 import read_formal_budget
-        return read_formal_budget(case, ref['path'], ref['sha256'], ref['qualification_sha256'])
+        return read_formal_budget(case, ref['path'], ref['sha256'], ref['qualification_sha256'],
+                                  forbidden={v for row in spec.get('ranks', []) for k,v in row.items() if k.endswith('_sha256')},
+                                  price_domain=price_domain)
     from context_budget import bound_budget
     return bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'], formal=False)
 
 
 def simulate(trace_directory, schedule_directory, *, world_size, local_size,
-             pp_size, tp_size, exp_size, microbatches, case="dense", context_sample=None):
+             pp_size, tp_size, exp_size, microbatches, case="dense", context_sample=None, price_domain="H800_SXM"):
     """Execute every rank with the registry's strict overlap assertion."""
     case = get_case(case)
     overlap_mode = "on" if case.overlap_grad_reduce else "off"
@@ -184,7 +187,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         spec = json.loads(context_sample.read_text())
         if spec['case'] != case.name or [r['rank'] for r in spec['ranks']] != list(range(case.world)):
             raise ValueError("Context sample does not belong to the selected case/ranks")
-        bound = context_prices(case, spec)
+        bound = context_prices(case, spec, price_domain=price_domain)
         if bound is not None:
             spec['budget_cells'] = bound.cells
         traces = {}
@@ -228,6 +231,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     extra = {}
     if case.cp > 1:
         extra['attention'] = attention_report(engine.timeline_manager)
+        if bound is not None and spec['context_mode'] == 'formal':
+            extra['attention']['price_domain'] = bound.domain
         if bound is not None:
             extra['attention']['lane_regime'] = bound.lane_regime
         extra['parallel_groups'] = {name: groups.get_all_groups()[name]

@@ -384,7 +384,9 @@ def formal_controls(case,directory,budget,refused):
         binding=dict(path=str(path),sha256=digest(path),qualification_sha256=sha)
         with patch.object(type(case),'evidence',return_value=dict(qualification=cert,qualification_submission=receipt)):
             from context_budget import bound_budget
-            assert bound_budget(case,path,binding['sha256'],qualification=sha,formal=True).cells
+            assert bound_budget(case,path,binding['sha256'],qualification=sha).cells
+            result['union_as_formal']=refused(lambda:bound_budget(case,path,binding['sha256'],qualification=sha,formal=True),
+                                               'GPU-active union')
             result['synthetic_on_sidecars']=refused(lambda:capture_samples(Inputs(reports[0].parent),reports[0].name,
                 'rank0.txt',0,'on',case),'synthetic fixture is not formal evidence')
     return result

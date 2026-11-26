@@ -631,9 +631,10 @@ def test_context_price_provenance_is_declared(tmp_path, monkeypatch):
         context_prices(case, prices | {'context_mode': 'formal'})
     with pytest.raises(ValueError, match='GPU-active union'):
         context_prices(case, ref | {'context_mode': 'formal'})
-    # Exercise resolution, not an invented elapsed budget: the reader is the test double here.
+    # An unknown format cannot select the diagnostic union reader through the formal entry.
     path.write_text(json.dumps(header | {'format': 'elapsed-reader-test-double'}))
     ref['budget_ref']['sha256'] = context_budget.digest(path)
     monkeypatch.setattr(context_budget, 'bound_budget', lambda *a, **kw: kw['formal'])
-    assert context_prices(case, ref | {'context_mode': 'formal'}) is True
+    with pytest.raises(ValueError, match='unknown price format'):
+        context_prices(case, ref | {'context_mode': 'formal'})
     assert context_prices(case, ref | {'context_mode': 'budget_diagnostic'}) is False

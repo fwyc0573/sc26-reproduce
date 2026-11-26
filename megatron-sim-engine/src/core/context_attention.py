@@ -79,6 +79,8 @@ class AttentionGraph:
         self.nodes = self._submissions
         self.transfers = {}
         self.requests = {}
+        self.transport_service = None
+        self.requires_transport_service = False
         self.joins = {}
         self.arrivals = {}
 
@@ -116,7 +118,12 @@ class AttentionGraph:
             node = nodes[key]
             if key in self.transfers:
                 request = self.transfers[key].request(mpu)
-                node['duration_ms'] = predict(request)
+                if self.transport_service is None:
+                    if self.requires_transport_service:
+                        raise ValueError(f'{key}: local readiness requires separate transport service')
+                    node['duration_ms'] = predict(request)
+                else:
+                    node['duration_ms'] = self.transport_service(self.transfers[key])
                 self.requests[key] = request
                 if not math.isfinite(node['duration_ms']) or node['duration_ms'] <= 0:
                     raise ValueError(f'Invalid predicted transfer duration for {key}: {node["duration_ms"]}')
@@ -128,6 +135,11 @@ class AttentionGraph:
                 last_compute[node['rank']] = key
             start = ready(node)
             node.update(ready_ms=start, finish_ms=start + node['duration_ms'])
+            if 'required_releases' in node:
+                releases = node['required_releases']
+                local = max(nodes[p]['finish_ms'] for p in node['predecessors'] if p not in releases)
+                release = max(nodes[p]['finish_ms'] for p in releases)
+                node.update(local_readiness_ms=local, release_ms=release, exposed_wait_ms=max(0., release-local))
 
         if not serial or self.forward_lanes is not ForwardLanes.READY:
             for key in nodes:
@@ -174,6 +186,13 @@ def ring_roles(phase, degree):
             *(block_role(kind, i) for i in range(degree) for kind in ('partial', 'correction')))
 
 
+def readiness_roles(phase, degree):
+    device = ring_roles(phase, degree)
+    posts = range(degree - 1 if phase == 'forward' else degree)
+    return (*device, *('issue.' + role for role in device),
+            *(f'issue.post.{i}' for i in posts), 'issue.join')
+
+
 def matched_posts(graph, suffix, use, exchanges):
     posts, handles = defaultdict(list), defaultdict(list)
     for edge in exchanges:
@@ -190,7 +209,7 @@ def matched_posts(graph, suffix, use, exchanges):
 
 
 def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts, price=None,
-                  forward_lanes=None, peer_holds=PeerHolds()):
+                  forward_lanes=None, peer_holds=PeerHolds(), readiness=False, transport_service=None):
     """Emit TE sweeps in issue order, retaining each stream's real dependencies."""
     members = graph.parents
     degree = len(members) if degree is None else degree
@@ -201,10 +220,29 @@ def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts,
         if peer_holds != PeerHolds() and degree != 2:
             raise ValueError('Peer holds are only defined for CP2 forward attention')
 
+    graph.transport_service = transport_service
+    graph.requires_transport_service = readiness
+    cursor = {}
+
+    def submit(rank, suffix, role):
+        if not readiness:
+            return []
+        role = 'issue.' + role
+        node = graph.node('host_enqueue', rank, suffix + '/' + role,
+                          [cursor[rank]] if rank in cursor else [], graph.costs(rank, role))
+        graph.nodes[node]['issue_role'] = role
+        cursor[rank] = node
+        return [node]
+
+    def wait(node, releases):
+        if readiness and releases:
+            graph.nodes[node]['required_releases'] = list(releases)
+        return node
+
     index = 0
     def work(kind, rank, suffix, dependencies, role):
         duration = graph.costs(rank, role) if price is None else price(index, role)
-        node = graph.node(kind, rank, suffix, dependencies, duration)
+        node = graph.node(kind, rank, suffix, [*dependencies, *submit(rank, suffix, role)], duration)
         graph.nodes[node]['budget_role'] = role
         return node
 
@@ -222,17 +260,31 @@ def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts,
             if sweep < degree:
                 slot = sweep % 2 if forward else 0
                 suffix = f'inv{index}/block{sweep}'
-                use = {r: graph.node('first_use', r, suffix, [stream[r][slot], *handles[r]]) for r in members}
+                # The dependent forward partial may be submitted while its stream is waiting.
+                # Evaluate exposed delay at that consumer with its submission/resource frontiers.
+                consumer_handles = handles if readiness and forward and sweep == 1 else defaultdict(list)
+                use = {}
+                for r in members:
+                    releases = [] if consumer_handles[r] else handles[r]
+                    issue = submit(r, suffix, f'post.{sweep}') if sweep in exchanges else []
+                    use[r] = wait(graph.node('first_use', r, suffix, [stream[r][slot], *releases, *issue]), releases)
                 if forward and sweep == 1 and peer_holds.drain_return:
                     # The first drain waits on the Work returned by the *preceding* post.
-                    drain_return = {r: graph.node('drain_return', r, f'inv{index}/block0', handles[r]) for r in members}
+                    drain_return = {r: wait(graph.node('drain_return', r, f'inv{index}/block0',
+                            [*([cursor[r]] if readiness else []), *handles[r]]), handles[r]) for r in members}
+                    if readiness:
+                        cursor.update(drain_return)
                 posts, handles = post(graph, suffix, use, exchanges.get(sweep, ()))
                 for r in members:
-                    deps = [use[r], *posts[r]]
+                    deps = [use[r], *posts[r], *consumer_handles[r]]
                     if forward and sweep == 0 and peer_holds.partial_start:
                         deps.extend(handles[r])  # Both directions of this post, not the peer's post time.
                     partial[r, sweep] = work('partial_attention', r, suffix, deps, block_role('partial', sweep))
                     graph.nodes[partial[r, sweep]]['stream_slot'] = slot
+                    if consumer_handles[r]:
+                        wait(partial[r, sweep], consumer_handles[r])
+                    if forward and sweep == 0 and peer_holds.partial_start:
+                        wait(partial[r, sweep], handles[r])
                     if sweep in exchanges:
                         graph.landmarks[r, index, sweep] = dict(post=use[r], local_ready=use[r] if forward else partial[r, sweep])
                         if forward:
@@ -247,12 +299,15 @@ def p2p_attention(graph, phase, invocations, *, degree=None, post=matched_posts,
                     if not forward:
                         deps.extend(handles[r])  # dQ is in the partial; dKV consumes this drain.
                     correction[r] = work('correction', r, f'inv{index}/block{block}', deps, block_role('correction', block))
+                    if not forward:
+                        wait(correction[r], handles[r])
                     if forward and block in exchanges:
                         graph.landmarks[r, index, block]['correction_start'] = correction[r]
                     slot = block % 2 if forward else 0
                     graph.nodes[correction[r]]['stream_slot'] = slot
                     stream[r][slot] = correction[r]
-        previous = {r: graph.node('join', r, f'inv{index}', [*stream[r], correction[r], *handles[r]]) for r in members}
+        previous = {r: graph.node('join', r, f'inv{index}', [*stream[r], correction[r], *handles[r],
+                            *submit(r, f'inv{index}', 'join')]) for r in members}
         if forward:
             for r in members:
                 for block in exchanges:

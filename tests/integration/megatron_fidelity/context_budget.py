@@ -604,6 +604,7 @@ def bound_budget(case, path, expected, *, forbidden=(), qualification=None, form
                 report['rank'] == x['rank'] and d['run'] == x['run'] and all(d[k] == b[k] for k in
                 ('manifest','qualification_sha256')), 'diagnostic input binding mismatch')
     require(not formal or b['synthetic_fixture'] is False, 'synthetic fixture cannot price a native acceptance comparison')
+    require(not formal, 'GPU-active union budgets cannot price elapsed CP work')
     prices = {}
     for rank in range(case.world):
         for phase in ('forward', 'backward'):

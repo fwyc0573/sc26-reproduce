@@ -475,7 +475,7 @@ def bind_structural_sample(case, lines_by_rank, reports, traces, repetition, ord
             **({"budget_ref": budget} if context_mode == "budget_diagnostic" else {"compute_costs": costs}), **context_spec(case, spec, expected, arguments)}
 
 
-def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, ordinal, budget):
+def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, ordinal, budget, *, price_domain='H800_SXM'):
     """Join only selected attempts, in their original ordinal, before rebasing counters."""
     from probe_target_model_constructors import expected_control
     from target_timing_cases import training_arguments
@@ -491,7 +491,11 @@ def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, o
     ranks = []
     for selected in sorted(rows, key=lambda r: r['rank']):
         rank = selected['rank']
-        report, grouped = capture_samples(inputs, selected['rank_business'], selected['trace'], rank, 'on', case)
+        fixture = price_domain == 'cpu-contract'
+        timing.require(inputs.context_bindings.get(rank), 'CP sample lacks its selected operand binding')
+        report, grouped = capture_samples(inputs, selected['rank_business'], selected['trace'], rank, 'on', case,
+                                         allow_fixture=fixture)
+        timing.require(report.get('synthetic_fixture', False) is fixture, 'CP trace and price measurement domains differ')
         timing.require(report['qualification_sha256'] == budget['qualification_sha256'] and
                        grouped.get(ordinal) == lines_by_rank[rank], 'CP budget qualification or selected ordinal differs')
         sample = report['samples'][ordinal]
@@ -513,7 +517,9 @@ def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, o
             "budget_ref": budget, **context_spec(case, spec, expected, arguments)}
 
 
-def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=()):
+def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=(), price_domain='H800_SXM'):
+    """Resolve one content-bound price before opening comparison cells. Native callers use H800 only."""
+    from context_readiness import read
     timing.require(path and checksum and qualification, 'CP analysis requires a separately frozen attention budget and SHA-256')
     timing.require(checksum not in forbidden, 'Acceptance input cannot serve as a CP budget')
     raw = Path(path).read_bytes()
@@ -521,17 +527,12 @@ def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, sub
     budget = json.loads(raw)
     timing.require(budget.get('pilot_steps') is None and case.pilot_steps is None,
                    'A pilot cannot supply a formal CP price')
-    timing.require(budget.get('case') == case.name and budget.get('qualification_sha256') == qualification and
-                   budget.get('synthetic_fixture') is False and budget.get('transferable') is True,
+    timing.require(budget.get('qualification_sha256') == qualification, 'Budget uses foreign operands')
+    timing.require(budget.get('case') == case.name and budget.get('transferable') is True and
+                   budget.get('synthetic_fixture') is (price_domain == 'cpu-contract'),
                    'Budget is not held-out-qualified ordinary evidence for the selected operand release')
-    # Ticket 03 superseded pricing from GPU-active interval unions. Do not open
-    # native samples with this historical diagnostic format, even if transferable.
     timing.require(budget.get('format') != 'qualified-cp-role-medians-v5', 'GPU-active union budgets cannot price elapsed CP work')
-    try:
-        from context_budget import bound_budget
-    except ImportError as error:
-        raise ValueError('CP numerical analysis requires the qualified attention budget reader and simulator') from error
-    return bound_budget(case, path, checksum, qualification=qualification, forbidden=set(forbidden), formal=True, submitted=submitted)
+    return read(case, budget, qualification, forbidden, price_domain)
 
 
 def formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=()):
@@ -539,14 +540,14 @@ def formal_budget(case, path, checksum, qualification, forbidden=(), *, submitte
     return dict(path=str(Path(path).resolve()), sha256=checksum, qualification_sha256=qualification)
 
 
-def checked_budget(case, binding, inputs, *, submitted=()):
+def checked_budget(case, binding, inputs, *, submitted=(), price_domain='H800_SXM'):
     timing.require(isinstance(binding, dict) and set(binding) == {'path', 'sha256', 'qualification_sha256'},
                    'CP analysis needs a frozen budget file and digest; placeholders refused')
     timing.require(set(inputs.context_bindings) == set(range(case.world)) and all(
         row['qualification_sha256'] == binding['qualification_sha256'] for row in inputs.context_bindings.values()),
         'Budget is not for all four selected operand releases')
     return read_formal_budget(case, binding['path'], binding['sha256'], binding['qualification_sha256'],
-                              set(inputs.expected.values()) | set(inputs.sources.values()), submitted=submitted)
+                              set(inputs.expected.values()) | set(inputs.sources.values()), submitted=submitted, price_domain=price_domain)
 
 
 def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense",
