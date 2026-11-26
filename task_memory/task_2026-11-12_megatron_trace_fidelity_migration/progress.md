@@ -7705,3 +7705,40 @@ diagnostic; (4) only after the lane-overlap result: the fifteen-step recording.
   recommends the first with the third as fallback. The highest-value question asked is what
   verification each *timed* command must still perform per step given a released strict certificate
   for the same rank, matrix, initial state and qualified operands.
+
+### 2026-11-26 09:35 HKT: review `4b948c85` decided the unit question; two findings must close before CP2 is registered
+
+- Verdict `changes_required`, two P1 and two P2 findings, report
+  `task_memory/.../codex-review-4b948c85-08cc-4dd6-af01-1cf250646d1f/review.md`, committed as
+  `7def7ca`.
+- **The unit design is kept.** One strict job plus three repetition jobs per rank stays, and the
+  effective 105-minute limit stays. The highest-value question is answered: a timed command may
+  inherit full state exactness from its rank's released strict certificate and does **not** need its
+  own per-step state or weight proof, but it must still prove it ran the registered work on the
+  qualified inputs — the live pipeline, reduction and context-parallel checks it performs today. None
+  of them may be dropped.
+- **F001, P1, must close first.** `target_timing_release.py:45-66` accepts a strict report on a
+  generic set of 17 non-overlap step fields and does not require `returned_loss`,
+  `qualification_sha256` or `context_manifest_sha256`. The reviewer removed all three from a genuine
+  rank-0 CP2 strict report in memory and `strict_verdict` accepted it. Registering CP2 on this
+  predicate would let all twelve timed commands of a rank inherit a certificate weaker than ticket 03
+  requires. The fix is to take the required field set from the CP2 producer's
+  `comparison_fields(case)` and to bind qualification, manifest, audit and owner, in every mode.
+- **F003, P2.** Express the limit as `0 < upper_elapsed <= 120 - margin` with a frozen policy version
+  carrying a bound per rank and per unit and the evidence for its components; a missing bound refuses.
+  Keep margin 15, which reproduces today's 105. Never edit an active freeze in place: changing the
+  global scalar to 116 made the valid CP1 plan fail with `Unit freeze differs from registry`.
+- **F002, P1** corrected the lead's diagnosis of where a replay step spends its time; see the
+  simulator checkout's 09:30 entry. Option A survives only as "measure by caller and by mode first,
+  then make the smallest justified change", with a two-part equivalence gate on any digest-producing
+  change.
+- **F004, P2.** The fallback of one job per timed command is **unavailable** as things stand:
+  `submit_target_dense_timing_matrix.py:141-183,195-209` serializes a resource and node *exclusions*,
+  not a positive reservation of one physical board, and matching UUIDs after the fact or resubmitting
+  until they agree would invalidate the pairing and replacement policy. Splitting would also mean
+  4 strict plus 48 timed jobs with the recovery allowance still held at the logical repetition.
+- Consequence for `dense_te_cp2`: no bound may be registered yet, so `get_case('dense_te_cp2')` keeps
+  refusing. Assignment `14f0a911-f85a-4f13-b431-ac75daf4c838` closes F001 and F003
+  (`codex/assignment_cp2_strict_predicate_and_duration_policy_1126.md`); the F002 measurement is a
+  separate assignment in the simulator checkout. Returning to the user for the platform exemption
+  flag stays the last resort and is the user's decision alone.
