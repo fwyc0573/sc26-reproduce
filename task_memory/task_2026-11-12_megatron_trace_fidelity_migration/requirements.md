@@ -709,3 +709,39 @@ this case's own structural capture — one node, eight H800, fifteen iterations 
 traced — followed by the wire gate on a network-capable host. The two-step operand recording after it
 would store about 48 GiB of context-parallel sends alone.
 
+
+### 2026-11-26: the fit ladder moves onto four stages, and the two-stage fallback is retired
+
+The geometry decision above left the two-stage depth ladder in place as a named fallback. That
+fallback's trigger condition has now lapsed: it existed in case the four-stage route failed its
+admission check, and the admission check passed the same day. Leaving the fit screen aimed at the
+two-stage pair would mean measuring memory for a geometry we have decided against, and then spending
+on a geometry we never measured.
+
+So both ladder rungs move onto four stages. The first rung is 32 layers over four stages, the chosen
+geometry, which already exists as two registered cases with frozen configurations. The second rung is
+28 layers over four stages, which has to be created.
+
+The reason the second rung cannot simply be the existing two-stage 28-layer pair is a guard already
+in the suite. `test_depth_only_and_disjoint_evidence` requires each rung's frozen configuration to
+name the previous rung's configuration as its provenance base, carry that file's real hash, and
+differ from it in `--num-layers` and the private data-cache path only. That guard is the whole reason
+the ladder can be read as a depth ladder: it proves a non-fit verdict advanced depth and nothing else.
+A rung that also changed the pipeline degree would break the guarantee, not just the test. Keeping the
+guard therefore forces the second rung to be derived from the four-stage 32-layer configuration.
+
+The two-stage cases stay registered, with their configurations and their published receipts. They
+stop being fit rungs, so `fit_case` refuses them, and the two `screen-v3` receipts published for the
+two-stage 32-layer pair become unused rather than wrong; they stay on disk as the record of a route
+not taken.
+
+The two-stage 32-layer pair is dropped from the ladder rather than kept as an extra rung for checking
+the memory model. The corrected arithmetic puts it about 5,963 MiB over an 81,920 MiB card, and a
+measured rung costs roughly four GPU-hours, so it would most likely buy a confirmed failure. The
+first rung already tests the model as a side effect: its prediction is about 50,704 MiB against
+81,920, so roughly 31 GiB of headroom, and an observed peak anywhere near the card limit would show
+the model is badly wrong at the moment we most need to know.
+
+One consequence for the GPU ask: the first rung's two-rank member is now world size 8 rather than 4,
+so peak concurrency rises from four cards to eight. That is inside the one-node, eight-H800 budget
+the geometry decision already assumed, and inside the aggregate ceiling of eight.

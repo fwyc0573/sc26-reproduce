@@ -9440,3 +9440,125 @@ Everything about actual device execution remains NOT_RUN: the memory peaks, allo
 the long wire qualification, store throughput and the spending decision. No authorization to spend
 follows from host checks.
 
+
+### The price has a positive definition now, and it holds under a causal test
+
+**completed, 2026-11-26.** Ticket 05 criterion 3 is closed, committed as `3855df1`, evidence in
+`test_report_2026-11-26_price_contract.md`. The producer and reader are
+`tests/integration/megatron_fidelity/context_readiness.py` over the new format
+`qualified-cp-local-readiness-v1`. Reason: every earlier candidate priced something that already
+contained the quantity the simulator is supposed to predict, so the contract could only be verified
+negatively, by listing what it refused. Expectation stated before the run: a delay injected into one
+rank's peer post must move the other rank's exposed wait and its successor by the same amount while
+the frozen price file does not change at all. Method: two complete four-rank scheduler runs on CPU
+with independently scripted clocks, baseline, sham and delayed-peer controls, and transport taken
+from actual 2 MiB POSIX pipe transfers. Result: rank 0's exposed wait moved 3.058193 -> 23.058193 ms
+and its pipeline successor's start moved 112.258193 -> 132.258193 ms for a 20 ms delay; rank 0's own
+local readiness stayed 0.2 ms; the price file was byte-identical. 25 contract tests pass, covering
+768 uniquely charged directed transfers with two endpoint views each and 24 refusal categories.
+
+Formal admission through the historical v5 union reader is closed. Its writer stays, because the
+diagnostic simulated window and the per-rank launch ledger still read those cells; deleting the
+writer would remove working diagnostics to no benefit.
+
+Limit, stated plainly: this is a CPU contract exercise. The transport number is a pipe measurement at
+2 MiB and was deliberately not extrapolated to the 32 MiB block, so no H800 price and no long-sequence
+measurement exists yet. Those stay with ticket 07's operand release and ticket 08's price window.
+
+### A single test file had been hiding about 37 test outcomes across the profiler suite
+
+**completed, 2026-11-26,** committed as `4b5519c`. Found while checking whether the two new suites had
+regressed anything: `test_pp4_operand_qualification.py` passed when run alone and failed in a
+whole-directory run with `ModuleNotFoundError: No module named 'megatron.core'; 'megatron' is not a
+package`. Cause, not symptom: `tests/unit_tests/profiler/test_interception_comm_scaling_mode.py`
+called `sys.modules.setdefault("megatron", types.ModuleType("megatron"))` at module level. A plain
+module has no `__path__`, so once that stub was installed every later `megatron.core...` import in the
+same interpreter failed. Its loader calls sit at module level, so merely collecting the file was
+enough. Fix: import the real package, which is importable here, and keep the stub only for the
+`megatron.profiler` submodule the module under test needs.
+
+Measured effect on the full profiler directory: **59 failed / 1079 passed / 29 errors** before,
+**31 failed / 1117 passed / 20 errors** after. One leak accounted for 28 failures and 9 errors in
+unrelated suites. Worth recording why it survived so long: both delegated executors compared their
+runs against a "pre-existing failure inventory" that already contained the polluted outcomes, so the
+comparison was stable and the pollution invisible. A matching-identities comparison cannot find a
+defect that is in the baseline.
+
+Remaining failures in that directory, all reproduced in isolation and none from today's work: 20 in
+`test_target_dense_residuals.py` from the path-identity binding to the other worktree, already in
+`future.md`; 2 Gloo-namespace failures in `test_pp4_simulator_intake.py`; and 4 isolated failures in
+`test_scaling_replay_cache_paths`, `test_qwen_parallel_replay`, `test_parallel_collective_capture` and
+`test_context_attention_landmarks`.
+
+### The fit screen's readiness receipts had to be republished, and that cannot run here
+
+**completed, 2026-11-26.** Both of today's assignments changed harness sources that the published
+`screen-v2` CPU readiness manifests bind by hash, so those manifests refuse with `CPU argument
+receipt, frozen configuration or readiness sources changed` and 25 checks across
+`test_fit_screen_inputs.py` and `test_fit_screen_route.py` fail. That refusal is the gate working, and
+CPU readiness is cheap to republish, so the remedy is one publication against the final sources. I
+bumped the active slot in `target_timing_cases.fit_cpu_paths` from `screen-v2` to `screen-v3` and left
+the earlier slots untouched, since each preserves the sources it was produced at.
+
+I could not run the publication. `prepare_target_dense_overlap_timing_cpu.py --fit-preparation` reaches
+`capture_target_native.py:162`, which calls `distributed.init_process_group("gloo", ...)`, and Gloo
+fails in my network namespace with `[enforce fail at .../gloo/transport/tcp/device.cc:186] rv != -1.
+-1 vs -1. Operation not permitted` — the same limit that blocks `test_context_exchanges.py` and
+`test_pp4_simulator_intake.py`. An earlier attempt also failed with `FileExistsError` because the
+producer creates its own temporary directory exclusively; each case needs a path that does not yet
+exist. Delegated the four publications to the host executor as request
+`5abb4f94-0b2b-4187-8e57-29e40bf2cc73` under `umask 022`, with the binding decision and the
+no-overwrite rule fixed in the assignment. Until it returns, the active slot points at an empty
+directory, which is a worse state than the stale receipts it replaced, so nothing else should touch
+`target_timing_cases.py` in the meantime.
+
+The publication succeeded on the host executor's first attempt, as request
+`5abb4f94-0b2b-4187-8e57-29e40bf2cc73`, evidence in `test_report_2026-11-26_readiness_v3.md`. Four
+`screen-v3` manifests, 1,703 recorded sources each and zero hash disagreements across all 6,812
+entries; all 34 earlier receipt files byte-identical; both fit suites back to 50 passed from 25
+passed / 8 failed / 17 errors. I accepted it on that evidence and then immediately superseded it, for
+the reason in the next entry.
+
+### The fit ladder was measuring a geometry we had decided against
+
+**completed, 2026-11-26,** committed as `8b78f02`, evidence in `test_report_2026-11-26_fit_ladder_pp4.md`.
+
+Found while deciding the four-stage fit protocol, which was the next item reserved to me: `fit_case`
+refused both four-stage names as unregistered rungs, so the ladder still consisted of the two-stage
+pairs. That is not a missing registration, it is the wrong target. The geometry decision made four
+stages at full depth the route we intend to run and kept the two-stage depth ladder only as a
+fallback for the case where the four-stage route failed admission — and admission passed the same
+day. So the screen would have measured memory for a geometry we had rejected, and we would then have
+financed a geometry we never measured.
+
+The shape of the fix was forced by a guard already in the suite, which is worth recording because it
+decided the design. `test_depth_only_and_disjoint_evidence` requires each rung's frozen configuration
+to name the previous rung's configuration as its provenance base, carry that file's real hash, and
+differ from it in `--num-layers` and the private data-cache path only. That is what makes a non-fit
+verdict mean "depth was too large" rather than "something changed". A second rung at two stages would
+have broken the guarantee, not merely the test, so the shallow rung had to be derived from the
+four-stage full-depth configuration. Both rungs are therefore four-stage: 32 layers, then 28.
+
+Independent check of every figure the executor reported, against rules derived separately before the
+run. Pipeline receives per rank-step: 24 at one context-parallel rank and 48 at two, matching
+`2 x (pipeline - 1) x microbatches x cp`, distributed over lanes as 4,8,8,4 and summing correctly;
+the replay fixture independently preserved 8,16,16,8 per stage over two steps, which is twice the
+per-step pattern. Context-parallel receives: 96 transfers of 32 MiB, so 3,221,225,472 bytes per
+rank-step, exactly 3 GiB, and 51,539,607,552 over the two-step window, exactly 48 GiB — the same 48
+GiB the geometry note had derived by hand. At the shallow rung, 84 transfers, 2,818,572,288 bytes and
+45,097,156,608 bytes, exactly 2,688 MiB and 42 GiB. Layers per stage 8 and 7. Both new frozen
+configurations' provenance hashes agree with their parents, and their resolved arguments differ from
+their parents in `--num-layers` and the cache path only, which I checked by parsing the files rather
+than by rerunning the guard. Both suites: **54 passed** in my own run from fresh scratch, up from 50.
+
+Two consequences for the spending request, which the next revision of the GPU ask must carry. A case
+now schedules 12 measurement children rather than 8 — two timing-off, two profiled, and two strict
+repetitions on each of four stages — so a paired rung is 24 measurement workers instead of 16. And
+the two-rank member is world size 8, so peak concurrency rises from four cards to eight, which is
+inside the one-node, eight-H800 budget the geometry decision already assumed and at the aggregate
+ceiling of eight.
+
+The two-stage cases stay registered and keep their receipts; the two `screen-v3` manifests for the
+two-stage full-depth pair are now unused rather than wrong, and stay on disk as the record of a route
+not taken. Readiness for the four names the new ladder uses is published as `screen-v4`, again 1,703
+sources per manifest with no disagreements, with `screen-v3` and earlier slots unchanged.

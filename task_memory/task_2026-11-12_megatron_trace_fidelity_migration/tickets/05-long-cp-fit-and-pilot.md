@@ -159,6 +159,17 @@ seeing it:
       one when long recordings exist; and the replay matrix has no measured per-rank elapsed
       allocation bound.
 
+      **The case set this criterion covers changed on 2026-11-26.** The fit ladder moved onto four
+      pipeline stages, so the names a run actually traverses are now
+      `dense_te_cp{1,2}_s4096_pp4` at 32 layers and `dense_te_cp{1,2}_s4096_pp4_l28` at 28. The
+      two-stage pairs stay registered cases and keep their receipts, but `fit_case` refuses them, so
+      they are no longer part of this criterion. The reasoning is in `requirements.md` under "the fit
+      ladder moves onto four stages". Every figure the four-stage cases report was checked against
+      independently derived rules and agreed: 24 and 48 pipeline receives per rank-step over lanes
+      4,8,8,4; 96 and 84 context-parallel transfers of 32 MiB, so exactly 3 GiB and 2,688 MiB per
+      rank-step; 48 GiB and 42 GiB over the two-step window. The three interfaces listed above still
+      refuse for the same three reasons, which are unchanged by the move.
+
       **Corrected 2026-11-26 on review `b84469c3` finding F004.** The third of those refusals was
       attributed here to the fit screen route, which cannot satisfy it. The fit route's children are
       two-step distributed native runs, timing-off and profiled, plus selected-rank singleton strict
@@ -167,7 +178,7 @@ seeing it:
       singleton modes including profile flush and publication, all inside the 105-minute cap. A rung
       can fit in memory and the planner will still refuse, which was reproduced on the missing
       `rank0/strict` bound. That bound now has its own criterion below.
-- [ ] One producer and one reader for the chosen price basis, specified before the data exists and
+- [x] One producer and one reader for the chosen price basis, specified before the data exists and
       bound to case, operands, sources, role and stream policy, and the pooling-versus-held-out
       split. Exercised end to end into the formal simulator with independent inputs. A GPU-active
       union artifact, a relabelled header, a pilot artifact, foreign operands, missing held-out
@@ -202,6 +213,27 @@ seeing it:
       exercise and not a long-case admission. Demanding a genuine long-case receipt before collecting
       that case's own inputs would be another circular dependency; ticket 07 supplies the operand
       release and strict evidence, and ticket 08 supplies the formal price window.
+
+      **Satisfied on 2026-11-26**, recorded in `test_report_2026-11-26_price_contract.md` and
+      committed as `3855df1`. The producer and reader are
+      `tests/integration/megatron_fidelity/context_readiness.py` (`freeze`, `evaluate`, `read`) over
+      the format `qualified-cp-local-readiness-v1`. The causal witness is positive rather than
+      definitional: delaying rank 1's post by 20 ms raised rank 0's exposed wait from 3.058193 to
+      23.058193 ms and moved its pipeline successor's start from 112.258193 to 132.258193 ms, while
+      the frozen price file stayed byte-identical and rank 0's own local readiness stayed at 0.2 ms.
+      So the delay really is an output of the graph. One execution charges all 156 local price cells,
+      160 held-out parent comparisons and 768 uniquely charged directed transfers, each with exactly
+      two endpoint views. 25 contract tests cover the two four-rank scheduler runs and 24 refusal
+      cases, which include the GPU-active union, a relabelled header, a pilot artifact, foreign
+      operands, held-out content, acceptance-derived local, policy and transport evidence, a missing
+      directed service, an inclusive exchange span, a censored timestamp, a wait inside first use, a
+      late restore, preload counted as local work, a backend mismatch and a host gap. Formal
+      admission through the old v5 union reader is closed; its writer stays because the diagnostic
+      window and the launch ledger still read those cells.
+
+      The transport term came from actual 2 MiB POSIX pipe transfers timed on one clock, not from an
+      extrapolation to 32 MiB, so this exercise carries no H800 price and no long-sequence
+      measurement. Those remain with tickets 07 and 08.
 - [ ] The fit screen above is measured and published for both cases. On failure the model is
       reduced symmetrically on both pipeline stages, in both cases, under new names, preserving the
       token floor, the width, head and feed-forward geometry, dtype, mask, transport, optimizer and
