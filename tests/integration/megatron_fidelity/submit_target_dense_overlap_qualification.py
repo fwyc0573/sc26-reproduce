@@ -28,6 +28,9 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         timing.require(ring_schedule is None, "Dense overlap qualification does not use a ring hypothesis")
     task = Path(task or timing.TASK).resolve()
     evidence = case.evidence(task)
+    if case.dense_te:
+        for key in ('native_submission', 'native_business', 'native_verified', 'cpu_qualification'):
+            timing.require(evidence[key].is_file(), f'{case.name}: missing native operand {key}: {evidence[key]}')
     native_owner = json.loads(evidence["native_submission"].read_text())
     native = json.loads(evidence["native_business"].read_text())
     native_verified = json.loads(evidence["native_verified"].read_text())
@@ -35,6 +38,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     if case.cp > 1:
         from context_operands import binding
         binding(case, native, timing.sha256(evidence["native_business"]), "all")
+    if case.dense_te:
+        timing.require(native_owner.get("case") == case.name, f"{case.name}: foreign native operand release owner")
     timing.require(native_owner["freeze_released"] and native_owner["owner_exit_code"] == 0
         and native_owner["terminal"]["phase"] == "Succeeded" and native_owner["image"] == IMAGE,
         "Native overlap operands must be successfully released")

@@ -116,7 +116,8 @@ def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, bin
                 same_device(report["placement"], result["finished_placement"])
             result.update(verdict="PASS", passed=True)
             result["finished_at"] = utc()
-            if report.get('case', row.get('case')) == 'dense_te_cp2':
+            case_name = report.get('case', row.get('case'))
+            if case_name is not None and timing.get_case(case_name).context_operands:
                 cost = directory / 'worker-replay-cost.json'
                 result['worker_replay_cost'] = str(cost)
                 validated = monotonic_ns()

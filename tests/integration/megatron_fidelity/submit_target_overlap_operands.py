@@ -23,7 +23,8 @@ def validate_control_readiness(case, readiness, qualification_path):
     from probe_target_model_constructors import expected_control, te_stage_matches
     if case.context_operands:
         timing.require(readiness.get('context_operand_gates') == case.context_operands and
-                       readiness.get('pilot_steps') is None, 'CP rank all exchange readiness: formal CPU gates required')
+                       readiness.get('pilot_steps') is None, f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
+                       '(case-bound structural capture and BF16 wire qualification/replay checks)')
     arguments = training_arguments(case, None)
     constructors = readiness["constructors"]
     stages = constructors["stages"]
@@ -81,12 +82,14 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     timing.require(case.configuration is not None, "Native operands require a frozen configuration")
     if pilot_steps is not None and exchanges:
         raise ValueError("A structural trace cannot record pilot operands")
+    window = case.operand_window(pilot_steps)
     if exchanges:
         timing.require(case.dense_te and case.cp > 1 and case.world == case.cp * case.pp
             and case.tp == case.ep == 1 and not case.overlap_grad_reduce,
             "Structural CP capture requires dense TE, TP1/DP1/EP1 without gradient overlap")
     task = Path(task or timing.TASK).resolve()
     qualification_path = Path(qualification_path).resolve()
+    timing.require(qualification_path.is_file(), f"{case.name}: missing all-rank CPU argument qualification: {qualification_path}")
     qualified = json.loads(qualification_path.read_text())
     if case.context_operands:
         timing.require(qualified.get('pilot_steps') is None, 'CP rank all exchange readiness: pilot input is not formal evidence')
@@ -137,6 +140,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         paths.add(Path(__file__).with_name("capture_target_native.py"))
     elif case.dense_te:
         readiness_path = case.evidence(task)["readiness"]
+        timing.require(readiness_path.is_file(), f"{case.name}: missing case-bound CPU operand readiness: {readiness_path}")
         readiness = json.loads(readiness_path.read_text())
         validate_control_readiness(case, readiness, qualification_path)
         paths.update([readiness_path, *(Path(name) for name in readiness["source_sha256"])])
@@ -148,7 +152,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         timing.require(all(readiness['source_sha256'].get(p) == d for p, d in cp_sources.items()),
                        'CP operand CPU gates exercised different sources')
         paths.update(cp_paths)
-    case = case.operand_window(pilot_steps)
+    case = window
     arguments = training_arguments(case, None)
     timing.verify_readable(paths)
     native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem

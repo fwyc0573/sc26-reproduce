@@ -11,7 +11,7 @@ from pathlib import Path
 from attention_elapsed_plan import read_plan, require
 from context_operands import admit, protocol, require_release
 from report_attention_landmarks import decoded, read_business, read_sidecar
-from target_timing_cases import get_case
+from target_timing_cases import CP2_OPERANDS, get_case
 
 
 def parent_intervals(parent, expected, duration):
@@ -55,15 +55,19 @@ def parent_intervals(parent, expected, duration):
     return raw, cuts
 
 
-def report_recording():
+def _report_recording(case):
     from target_dense_timing_matrix import sha256
 
-    case = get_case('dense_te_cp2')
+    spec = protocol(case)
     files = case.evidence()
+    for key, measurement in (('native_business', 'timing-off native operand writer inventory'),
+                             ('qualification', 'all-rank operand qualification'),
+                             ('qualification_submission', 'released operand qualification owner')):
+        require(files[key].is_file(), f'{case.name}: missing {measurement}: {files[key]}')
     business = json.loads(files['native_business'].read_bytes())
     qualified = json.loads(files['qualification'].read_bytes())
     owner = json.loads(files['qualification_submission'].read_bytes())
-    spec = protocol(case)
+    require(business.get('case') == case.name, f'{case.name}: foreign native writer receipt')
     command, = [c['command'] for c in business['commands'] if c['case'] == case.name]
     require(command[command.index('--timing-mode')+1] == 'off' and '--audit-work' in command,
             'operand recorder did not run in the separate timing-off audit')
@@ -79,6 +83,10 @@ def report_recording():
                     sum(ep['payload_bytes'] for ep in sends) == writer['bytes'] == step['operand_file_bytes']['cp']
                     and 0 < writer['write_seconds'] <= writer['step_seconds'], 'wrong native writer inventory')
             print(rank, i, f"{writer['step_seconds']:.6f}", f"{writer['write_seconds']:.6f}", writer['bytes'])
+
+
+def report_recording():
+    _report_recording(CP2_OPERANDS)
 
 
 def report(directory):

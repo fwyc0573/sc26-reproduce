@@ -338,6 +338,14 @@ def test_ddp_cp_bucket_membership(captured_step):
     case, tmp_path = captured_step
     ranks, totals = inspect_capture(case, tmp_path)
     assert len(ranks) == 4 and totals == {'matched_transfers': 12, 'sent_bytes': 384}
+    from probe_context_operands import match_structural_rows
+    # Direct Gloo endpoints match the structural inventory, but are not the TE batched operand protocol.
+    with pytest.raises(ValueError, match="structural endpoint .*'primitive': 'isend'.*differs from .*'batch_isend_irecv'"):
+        match_structural_rows(tmp_path, case)
+    # The same complete, real capture presented to the long reader is foreign.
+    from target_timing_cases import get_case
+    with pytest.raises(ValueError, match='Incomplete structural capture for rank 0'):
+        match_structural_rows(tmp_path, get_case('dense_te_cp2_s4096'))
     print('worker matched raw CP2/PP2 traces', totals)
 
 

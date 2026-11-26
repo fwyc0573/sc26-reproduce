@@ -25,6 +25,14 @@ def rules():
     return json.loads(RULES.read_bytes())
 
 
+def observer_rules(case):
+    gate = rules()
+    require(case.context_operands, f'{case.name}: attention observer requires a registered CP operand protocol')
+    require(case.name == gate['case'], f'{case.name}: missing case-bound attention observer evidence: resolved TE '
+            'backend, layout, connection setting and rank-specific diagnostic launch ledgers')
+    return gate
+
+
 def sparse_boundary(position, phase, inv, block, name):
     """One dispatch pair (or a single copy release) per invocation, including memory use.
 
@@ -147,15 +155,16 @@ def read_plan(path):
     raw = path.read_bytes()
     plan = json.loads(raw)
     gate = plan['gate']
-    case = get_case(plan['case']).operand_window(plan['pilot_steps'])
+    base = get_case(plan['case'])
+    registration = observer_rules(base)
+    case = base.operand_window(plan['pilot_steps'])
     require(
         plan['protocol'] == PROTOCOL
-        and case.name == rules()['case']
-        and case.context_operands == rules()['strategy'],
+        and case.context_operands == registration['strategy'],
         'unregistered case or plan version',
     )
-    require(plan['pilot_steps'] in (None, rules()['pilot_steps']), 'unregistered window')
-    ranks = rules()['pilot_ranks'] if case.pilot_steps else list(range(case.world))
+    require(plan['pilot_steps'] in (None, registration['pilot_steps']), 'unregistered window')
+    ranks = registration['pilot_ranks'] if case.pilot_steps else list(range(case.world))
     require(
         plan['ranks'] == ranks
         and plan['phases'] == list(protocol(case).rounds)
@@ -164,7 +173,7 @@ def read_plan(path):
         'plan coverage differs from registered case',
     )
     require(set(plan['ledgers']) == {str(r) for r in ranks}, 'wrong diagnostic ledger ranks')
-    require(gate == rules(), 'plan gate differs from registered rules')
+    require(gate == registration, 'plan gate differs from registered rules')
     require(plan['arguments'] == training_arguments(case, None), 'plan configuration differs')
     want = list(schedule(ranks, gate))
     launches = plan['launches']

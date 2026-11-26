@@ -171,17 +171,19 @@ def test_joined_worker_cost_includes_shutdown_and_publication(tmp_path):
             meter.worker_receipt(path, **(kw | bad))
 
 
-@pytest.mark.parametrize('child_mode', ['on_nvtx', 'wrong-mode'])
-def test_cp_worker_publishes_join_or_fails(tmp_path, monkeypatch, child_mode):
+@pytest.mark.parametrize(('case_name', 'child_mode'), [
+    ('dense_te_cp2', 'on_nvtx'), ('dense_te_cp2', 'wrong-mode'),
+    ('dense_te_cp2_s4096', 'on_nvtx'), ('dense_te_cp2_s4096', 'wrong-mode'), ('dense_te_cp1_s4096', None)])
+def test_cp_worker_publishes_join_or_fails(tmp_path, monkeypatch, case_name, child_mode):
     from types import SimpleNamespace
     import run_target_dense_timing_matrix as worker
-    row = worker.timing.rank_commands(tmp_path, 0, 'dense_te_cp2')[3]
+    row = worker.timing.rank_commands(tmp_path, 0, case_name)[3]
     assert row['mode'] == 'on_nvtx'
     monkeypatch.setenv('TMPDIR', str(tmp_path))
     monkeypatch.setattr(worker, 'socket_path', lambda _: 'cpu-fixture')
     # This is a worker accounting fixture. Capture validation has its own full-window tests.
     monkeypatch.setattr(worker.timing, 'validate_capture', lambda *args, **kwargs: {})
-    report = {'rank': 0, 'case': 'dense_te_cp2', 'commands': [dict(row)]}
+    report = {'rank': 0, 'case': case_name, 'commands': [dict(row)]}
     output = tmp_path / 'worker.json'
 
     def save():
@@ -194,11 +196,15 @@ def test_cp_worker_publishes_join_or_fails(tmp_path, monkeypatch, child_mode):
         Path(row['rank_business']).write_text('{"synthetic_fixture": true}')
         Path(row['trace']).write_text('\n')
         Path(row['profile']).write_bytes(b'fixture')
-        meter.write_cost(base / meter.CHILD, meter.ReplayCosts(0, child_mode, 5).receipt())
+        if child_mode is not None:
+            meter.write_cost(base / meter.CHILD, meter.ReplayCosts(0, child_mode, 5).receipt())
         return SimpleNamespace(returncode=0)
 
     code = worker.run_commands([row], report, save, child)
     result = report['commands'][0]
+    if child_mode is None:
+        assert code == 0 and result['passed'] and 'worker_replay_cost' not in result
+        return
     if child_mode != 'on_nvtx':
         assert code and not result['passed'] and 'mismatch' in result['error']
         return

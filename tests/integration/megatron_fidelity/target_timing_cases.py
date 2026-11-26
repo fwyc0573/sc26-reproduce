@@ -51,6 +51,11 @@ class TimingCase:
     argument_qualification: str | None = None
     pilot_steps: int | None = None
 
+    # Names the measured witness that lets a diagnostic profile attribute schedule gaps and launch
+    # ancestry for this case. A case whose replay profile has not been measured leaves it unset and
+    # the diagnostic reader refuses rather than attributing another case's witness.
+    diagnostic_bookkeeping: str | None = None
+
     @property
     def steps(self):
         return 15 if self.pilot_steps is None else self.pilot_steps
@@ -58,7 +63,9 @@ class TimingCase:
     def operand_window(self, steps=None):
         if steps is None:
             return self
-        if not self.context_operands or type(steps) is not int or not 0 < steps < 15:
+        if not self.context_operands:
+            raise ValueError(f"{self.name}: shortened operand windows require a registered CP operand protocol")
+        if type(steps) is not int or not 0 < steps < 15:
             raise ValueError("A CP operand pilot needs between 1 and 14 training steps")
         suffix = f"_pilot{steps}"
         return replace(self, pilot_steps=steps, native_marker=self.native_marker + suffix,
@@ -180,8 +187,14 @@ for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
                      marker="20261126cp1formal4", released_timing_marker="20261125cp1formal"),
              replace(dense_te_case("dense_te_cp2", 4, 2, "20261125cp2"),
                      context_operands="p2p_causal_bf16_cp2",
+                     diagnostic_bookkeeping="cp2_pilot_bookkeeping",
                      argument_qualification="target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json",
-                     operand_readiness="cp2_operand_path_cpu_gates_20261125.json")):
+                     operand_readiness="cp2_operand_path_cpu_gates_20261125.json"),
+             dense_te_case("dense_te_cp1_s4096", 2, 1, "20261126cp1s4096"),
+             replace(dense_te_case("dense_te_cp2_s4096", 4, 2, "20261126cp2s4096"),
+                     context_operands="p2p_causal_bf16_cp2",
+                     argument_qualification="target_dense_te_cp2_s4096_exchange_cpu_20261126cp2s4096inputs.json",
+                     operand_readiness="target_dense_te_cp2_s4096_operand_path_cpu_gates_20261126cp2s4096inputs.json")):
     CASES[case.name] = case
 
 CP2_OPERANDS = CASES["dense_te_cp2"]

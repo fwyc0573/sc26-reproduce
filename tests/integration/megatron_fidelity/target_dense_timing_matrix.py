@@ -3,6 +3,7 @@
 import argparse
 import ast
 import copy
+import errno
 import os
 from tempfile import NamedTemporaryFile
 from collections import Counter
@@ -162,10 +163,24 @@ def task_module_sources(entries):
 
 
 def require_context_evidence(case, files):
-    if case.context_operands:
-        from context_operands import need
-        for key in ('native_business', 'qualification', 'qualification_submission', 'readiness'):
-            need(files[key].is_file(), 'all', 'manifest binding', f'missing {files[key]}')
+    if not (case.dense_te or case.context_operands):
+        return
+    missing = {
+        'native_submission': 'released native operand capture owner',
+        'native_business': 'all-rank timing-off native operand recording',
+        'native_verified': 'native operand release verification',
+        'qualification': 'all-rank operand qualification',
+        'qualification_submission': 'released operand qualification owner',
+        'readiness': 'case-bound CPU operand readiness',
+        'cpu_qualification': 'all-rank CPU argument qualification',
+    }
+    for key, measurement in missing.items():
+        if not files[key].is_file():
+            why = f'{case.name}: missing {measurement}'
+            if case.context_operands:
+                from context_operands import need
+                need(False, 'all', 'manifest binding', f'{why}: {files[key]}')
+            raise FileNotFoundError(errno.ENOENT, why, files[key])
 
 
 def source_paths(case="dense", task=None):
@@ -285,10 +300,13 @@ def prerequisites(paths, case="dense", task=None):
             from context_operands import admit, require_release
             require(case.pilot_steps is None and readiness.get('pilot_steps') is None and
                     readiness.get('context_operand_gates') == case.context_operands,
-                    'CP rank all exchange readiness: formal CPU gates required')
+                    f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
+                       '(case-bound structural capture and BF16 wire qualification/replay checks)')
             _, context_drift = admit(case, native, qualified, sha256(files['native_business']), 'all', paths)
             require_release(case, qualification_owner, sha256(files['qualification']), 'all')
         for receipt in (native_owner, qualification_owner):
+            if case.dense_te:
+                require(receipt.get("case") == case.name, f"{case.name}: foreign operand release owner")
             require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
                     and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
                     "Dense overlap prerequisite is not successfully released")
@@ -484,6 +502,8 @@ def released_native_reference(case, paths):
     paths = set(paths)
     native = {key: TASK / f"{case.prefix}_native_timing_{key}_{case.native_timing_marker}.json"
               for key in ("plan", "submission", "business", "verified")}
+    for key, path in native.items():
+        require(path.is_file(), f"{case.name}: missing released native off/NVTX timing reference ({key}): {path}")
     owner = json.loads(native["submission"].read_text())
     verified = json.loads(native["verified"].read_text())
     require(owner["case"] == case.name and owner["marker"] == case.native_timing_marker
@@ -526,7 +546,8 @@ def unit_contract(case, version=None):
         for unit in ("strict", "rep0", "rep1", "rep2"):
             key = f"rank{rank}/{unit}"
             bound = bounds.get(case.name, {}).get(key)
-            require(bound is not None, f"{case.name} {key}: no registered per-rank/unit elapsed bound (missing elapsed estimate)")
+            require(bound is not None, f"{case.name} {key}: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate "
+                    "from a measured pilot (startup through worker publication, including cold children and profile flush)")
             if "version" in policy:
                 minutes = bound["upper_elapsed_minutes"]
                 parts = bound["components"]
@@ -556,6 +577,14 @@ def replay_resources(policy):
             "positive_tags": ["H800"], "aggregate_gpu_limit": policy["aggregate_gpu_limit"]}
 
 
+def _matrix_prerequisites(case, paths):
+    if case.released_timing_marker:
+        return replay_retry_prerequisites(case, paths)
+    if case.dense_te or case.context_operands:
+        return released_native_reference(case, paths)
+    return paths, prerequisites(paths, case)
+
+
 def prepare_matrix(case="dense", marker=None):
     case = get_case(case)
     version = registry.ACTIVE_POLICY
@@ -564,13 +593,7 @@ def prepare_matrix(case="dense", marker=None):
     require(marker and re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in
             (case.marker, case.native_timing_marker), "Use a fresh replay marker")
     cloud = CLOUD / f"{case.prefix}_timing_{marker}"
-    paths = source_paths(case)
-    if case.released_timing_marker:
-        paths, evidence = replay_retry_prerequisites(case, paths)
-    elif case.context_operands:
-        paths, evidence = released_native_reference(case, paths)
-    else:
-        evidence = prerequisites(paths, case)
+    paths, evidence = _matrix_prerequisites(case, source_paths(case))
     paths = sorted(set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
         ("submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py")]))
     files = case.evidence(TASK)

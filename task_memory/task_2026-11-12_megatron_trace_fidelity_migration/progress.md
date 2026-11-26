@@ -9193,3 +9193,67 @@ path correctly waiting on measured evidence that must refuse with a message nami
 or a change to a registry mechanism or data format that comes back to the lead for a decision. The
 brief forbids inventing an allocation bound for a case that has never run.
 
+### Long cases registered and verified — ticket 05 criterion 1 closed, criterion 2 partial
+
+`codex-implement` `e805e8e3` returned `partial`, which is the honest outcome:
+`test_report_2026-11-26_long_case_registration.md`. Reviewed the whole change set and reran the
+checks myself rather than accepting the reported counts.
+
+**Registered.** `dense_te_cp2_s4096` (world 4, TP1/PP2/EP1/CP2) and `dense_te_cp1_s4096` (world 2)
+through the unchanged registry, each with its own frozen argument file and its own evidence
+identities. I compared the frozen arguments key by key against the short cases: exactly three differ
+— `--seq-length` 256 to 4096, `--max-position-embeddings` 2048 to 4096, and the private data cache
+path. Nothing else about the workload moved.
+
+**Geometry verified from the arguments, not from a constant.** My own run of the registered protocol:
+
+| case | local sequence | block payload | sends and receives per rank-step | staged per rank-step |
+| --- | --- | --- | --- | --- |
+| `dense_te_cp2` | 128 | 2,097,152 B | 192 + 192 | 0.375 GiB |
+| `dense_te_cp2_s4096` | 2048 | 33,554,432 B | 192 + 192 | 6.000 GiB |
+
+The 6.000 GiB figure is exactly the staging term in my memory estimate above, so that estimate now
+rests on the harness's own derivation rather than on my arithmetic.
+
+**Refusals verified by running them.** Both long cases refuse `unit_contract` naming the missing
+measurement ("no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from a
+measured pilot"). Both refuse the attention observer — the two-rank case for missing resolved
+backend, layout, connection setting and per-rank launch ledgers, the one-rank case because it has no
+context-parallel operand protocol at all. The one-rank case refuses the context-parallel-only
+shortened operand window at entry. No bound, hash or measurement was invented anywhere, which is
+what the brief forbade. Registered allocation bounds still exist for `dense_te_cp1` alone;
+`dense_te_cp2` refusing `unit_contract` is pre-existing, since its replay matrix was never planned.
+
+**One correction I made to the executor's work.** It registered the diagnostic bookkeeping witness as
+a third key inside `residual_policies`, a mapping whose other values are artifact paths or `None`.
+A string label there is a different kind of thing, and one existing consumer iterates that mapping's
+values expecting paths or dictionaries (it silently skips a string, so nothing broke, but the next
+reader would be misled). Moved it to its own registry field `diagnostic_bookkeeping` on
+`TimingCase`, with `context_budget.read_profile` reading that field. Short `dense_te_cp2` keeps the
+witness; every other case, including both long ones, has `None` and refuses.
+
+**Verification.** 454 tests pass in one run after my correction: the new long-case suite 9, operand
+refusals 8, placement 7, input/output intervals 13, replay costs 11, and the matrix, overlap and
+registry group 406. Commands and environment as recorded in the test report. `test_context_exchanges.py`
+(15 tests, Gloo subprocesses) cannot run in this namespace and was run on the host by the executor,
+reported passing. The short cases' published artifacts, frozen files and command rows are unchanged.
+
+**Three interface decisions the executor correctly refused to take, and what I decided:**
+
+1. *A separate fit route.* Formal native timing requires full windows and already-qualified
+   operands, so it cannot serve as the cheap pre-store fit screen, and shortening the iteration
+   count would either fail validation or silently lose the separation between a screen and a
+   receipt. **Authorized**, as its own identity and receipt: two native iterations off and profiled
+   plus two strict iterations with real inputs, on selected ranks, reporting second-iteration
+   allocated, reserved and board peaks. It must not be able to satisfy a formal slot.
+2. *Case-selectable observer and recording-report inputs.* **Deferred, deliberately.** The observer's
+   rules file is measured per-case evidence; a long case has none, and authoring one before the
+   measurement would be inventing the evidence the refusal exists to demand. The selector lands when
+   the long measurement exists. The refusals now in place are the correct behaviour meanwhile.
+3. *Splitting a replay unit that exceeds the 105-minute cap.* **Deferred** until a unit is measured.
+   Deciding it now would be guessing.
+
+Also noted for the next GPU step: the generic readiness writer exits at its readability check when
+its destination has a non-traversable private ancestor, so the long cases' argument receipts need a
+worker-readable location. Operational prerequisite, not a defect.
+

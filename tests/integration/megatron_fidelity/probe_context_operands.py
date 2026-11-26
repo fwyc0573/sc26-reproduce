@@ -22,8 +22,7 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import get_case
 
 
-def fixture(directory):
-    original = get_case('dense_te_cp2')
+def fixture(directory, original):
     return replace(original, configuration=directory / 'fixture.json', name='cpu_pair', global_batch=8)
 
 
@@ -36,7 +35,7 @@ def refused(fn, text):
     raise AssertionError(f'accepted invalid input: {text}')
 
 
-def worker(rank, directory, mode, fault=None, pilot_steps=None):
+def worker(rank, directory, mode, original, fault=None, pilot_steps=None):
     import megatron.training.training as training
     import megatron.core.pipeline_parallel.schedules as schedules
     from megatron.core import parallel_state as ps
@@ -47,7 +46,7 @@ def worker(rank, directory, mode, fault=None, pilot_steps=None):
     from context_operand_runtime import ContextOperands
     from target_work_audit import NativeWorkAudit
 
-    case = fixture(directory).operand_window(pilot_steps)
+    case = fixture(directory, original).operand_window(pilot_steps)
     members = list(case.stage_ranks(rank // 2))
     if mode == 'native':
         dist.init_process_group('gloo', init_method=(directory / 'rdv').as_uri(), rank=rank, world_size=4)
@@ -283,12 +282,13 @@ def worker(rank, directory, mode, fault=None, pilot_steps=None):
         if mode == 'off':
             assert len(meter.samples) == case.steps and not any(s['commands'] for s in meter.samples)
         if mode == 'timed':
-            assert len(meter.samples) == 15 and not any(s['commands'] for s in meter.samples[:5])
-            assert len(samples) == (case.steps - meter.warmup_steps) * 192
+            assert len(meter.samples) == case.steps and not any(s['commands'] for s in meter.samples[:meter.warmup_steps])
+            pairs = sum(map(len, cp.spec.rounds.values())) * cp.spec.invocations * case.microbatches
+            assert len(samples) == (case.steps - meter.warmup_steps) * pairs
             (directory / f'timed_host_rank{rank}.json').write_text(json.dumps({
                 'samples_ns': samples, 'block_reads': reads, 'dispatch_ns': dispatch_cost(cp, group, base, peer)}))
-            for sample in meter.samples[5:]:
-                assert check_published_rows(sample, rank, case) == 384
+            for sample in meter.samples[meter.warmup_steps:]:
+                assert check_published_rows(sample, rank, case) == 2 * pairs
         print('CP_OPERAND_RANK_PASS', rank, mode, cp.ordinal, flush=True)
     finally:
         dist.destroy_process_group()
@@ -324,10 +324,11 @@ def dispatch_cost(cp, group, tensor, peer):
         return dist.batch_isend_irecv([NS(op=op, group=group, tensor=tensor, peer=peer) for op in (dist.isend, dist.irecv)])
 
 
-def host_cost(directory, world):
-    reports = [json.loads((directory / f'timed_host_rank{rank}.json').read_bytes()) for rank in range(world)]
+def host_cost(directory, case):
+    reports = [json.loads((directory / f'timed_host_rank{rank}.json').read_bytes()) for rank in range(case.world)]
     samples = [pair for report in reports for pair in report['samples_ns']]
-    return {'exchanges': len(samples), 'fixture_payload_bytes': 64, 'clock': 'perf_counter_ns',
+    payload = next(wire.protocol(case).expected(0, 0, 'forward', 0))['payload_bytes']
+    return {'exchanges': len(samples), 'fixture_payload_bytes': payload, 'clock': 'perf_counter_ns',
             'pre_execute_median_us': median(pre for pre, post in samples) / 1000,
             'post_execute_median_us': median(post for pre, post in samples) / 1000,
             'exchange_minus_execute_median_us': median(pre + post for pre, post in samples) / 1000,
@@ -357,20 +358,34 @@ def check_published_rows(sample, rank, case):
                 assert (start, stop) == previous
             previous = start, stop
             assert child.pop('op_semantics') == 'async_launch' and float(child.pop('duration')) == 0.
-            assert child.pop('trace_src_func') == expected['comm_func'] and child == expected
+            timing.require(child.pop('trace_src_func') == expected['comm_func'] and child == expected,
+                           f'{case.name} rank {rank}: structural endpoint {child} differs from {expected}')
             checked += 1
     assert set(microbatches.values()) == {case.microbatches}
     return checked
 
 
-def match_structural_rows(directory):
+def match_structural_rows(directory, case):
     from context_exchanges import inspect_capture
-    case = get_case('dense_te_cp2')
+    spec = wire.protocol(case)
+    for rank in range(case.world):
+        for suffix in ('json', 'txt'):
+            path = directory / 'samples' / f'rank{rank}.{suffix}'
+            timing.require(path.is_file(), f'{case.name}: missing measured structural capture {path}')
     ranks, counts = inspect_capture(case, directory)
-    assert counts == {'matched_transfers': 768, 'sent_bytes': 1610612736}
-    checked = sum(check_published_rows(json.loads(Path(row['report']).read_bytes())['samples'][-1], row['rank'], case)
-                  for row in ranks)
-    assert checked == 1536
+    transfers = sent = checked = 0
+    for row in ranks:
+        rank = row['rank']
+        sample = json.loads(Path(row['report']).read_bytes())['samples'][-1]
+        checked += check_published_rows(sample, rank, case)
+        for phase in spec.rounds:
+            for mb in range(case.microbatches):
+                for endpoint in spec.expected(rank, sample['ordinal'], phase, mb):
+                    if endpoint['comm_func'] == 'isend':
+                        transfers += 1
+                        sent += endpoint['payload_bytes']
+    timing.require(counts == {'matched_transfers': transfers, 'sent_bytes': sent} and checked == 2 * transfers,
+                   f'{case.name}: measured structural exchanges differ from the frozen operand protocol')
     return dict(counts, ranks=len(ranks), endpoint_rows=checked)
 
 
@@ -474,9 +489,24 @@ def main():
     parser.add_argument('--structural-directory', type=Path, required=True)
     options = parser.parse_args()
     directory = options.directory.resolve()
+    rank_zero = options.structural_directory / 'samples/rank0.json'
+    timing.require(rank_zero.is_file(), f'Missing measured structural capture: {rank_zero}')
+    original = get_case(json.loads(rank_zero.read_bytes())['case'])
+    structural = match_structural_rows(options.structural_directory, original)
+    structural_receipt = timing.TASK / f'{original.prefix}_exchanges_business_{original.native_marker}.json'
+    timing.require(structural_receipt.is_file(), f'{original.name}: missing native structural receipt {structural_receipt}')
+    recorded = json.loads(structural_receipt.read_bytes())
+    timing.require(recorded['case'] == original.name and recorded['execution_completed']
+                   and recorded['exchanges'] == {k: structural[k] for k in ('matched_transfers', 'sent_bytes')},
+                   f'{original.name}: structural capture differs from its native receipt')
+    for rank, row in zip(range(original.world), recorded['ranks'], strict=True):
+        path = rank_zero.with_name(f'rank{rank}.json')
+        timing.require(row['rank'] == rank and row['report_sha256'] == timing.sha256(path)
+                       and row['trace_sha256'] == timing.sha256(path.with_suffix('.txt')),
+                       f'{original.name}: rank {rank} structural capture differs from its native receipt')
     directory.mkdir(exist_ok=False)
-    case = fixture(directory)
-    original = get_case('dense_te_cp2'); frozen = json.loads(original.configuration.read_bytes())
+    case = fixture(directory, original)
+    frozen = json.loads(original.configuration.read_bytes())
     frozen['case'] = case.name
     for key, value in {'--seq-length':8, '--num-attention-heads':1, '--hidden-size':2, '--micro-batch-size':2,
                        '--global-batch-size':8}.items():
@@ -489,8 +519,7 @@ def main():
     from probe_context_copy import cpu_order
 
     def run(mode, path=directory, pilot_steps=None):
-        torch.multiprocessing.start_processes(worker, (path, mode, None, pilot_steps), nprocs=case.world, start_method='fork')
-    structural = match_structural_rows(options.structural_directory)
+        torch.multiprocessing.start_processes(worker, (path, mode, original, None, pilot_steps), nprocs=case.world, start_method='fork')
     run('native')
     def publish(window, path):
         spec = wire.protocol(window)
@@ -527,16 +556,16 @@ def main():
                                      ('timed', 'short invocation', 'live round 0'),
                                      ('timed', 'timed send inventory', 'rank inventory changed'),
                                      ('timed', 'swapped live rounds', 'live round 1')]:
-        reject(fault, lambda: worker(1, directory, mode, fault), diagnostic)
+        reject(fault, lambda: worker(1, directory, mode, original, fault), diagnostic)
         assert 'CP rank 1 exchange' in refusals[fault]
     pilot = directory / 'pilot2'
     pilot.mkdir()
-    fixture(pilot).configuration.write_bytes(case.configuration.read_bytes())
+    fixture(pilot, original).configuration.write_bytes(case.configuration.read_bytes())
     run('native', pilot, 2)
-    _, pilot_business, pilot_sha, _, pilot_report = publish(fixture(pilot).operand_window(2), pilot)
+    _, pilot_business, pilot_sha, _, pilot_report = publish(fixture(pilot, original).operand_window(2), pilot)
     run('strict', pilot, 2)
     from context_operand_runtime import ContextOperands
-    reject('pilot timed replay', lambda: ContextOperands.replay(fixture(pilot).operand_window(2), pilot / 'context',
+    reject('pilot timed replay', lambda: ContextOperands.replay(fixture(pilot, original).operand_window(2), pilot / 'context',
            pilot_business, pilot_report, pilot_sha, 1, {}, timed=True), 'pilot is for strict replay only')
     reject('pilot qualification', lambda: wire.admit(case, pilot_business, pilot_report, pilot_sha, 0),
            'CP rank 0 exchange manifest binding')
@@ -553,9 +582,7 @@ def main():
         files[key].write_text(json.dumps(payload))
     reject('pilot at formal qualification planner', lambda: qualification_plan(case, task), 'CP rank all exchange manifest binding')
     reject('pilot at formal timing matrix', lambda: timing.prerequisites([], case, task), 'CP rank all exchange manifest binding')
-    formal = get_case('dense_te_cp2')
-    structural_receipt = timing.TASK / f'{formal.prefix}_exchanges_business_{formal.native_marker}.json'
-    reject('ticket 02 receipt', lambda: wire.binding(formal, json.loads(structural_receipt.read_bytes()),
+    reject('ticket 02 receipt', lambda: wire.binding(original, recorded,
            timing.sha256(structural_receipt), 'all'), 'CP rank all exchange manifest binding')
     from submit_target_overlap_operands import validate_control_readiness
     reject('pilot readiness', lambda: validate_control_readiness(case, {'pilot_steps': 2}, case.configuration),
@@ -564,8 +591,8 @@ def main():
            'CP rank 0 exchange manifest binding')
     rows = audits[0]['steps'][0]['context_exchanges']
     for field, value in [('destination_rank',3), ('round',1), ('role','dkv')]:
-        ep = rows[0]['endpoint']; original = ep[field]; ep[field] = value
-        reject(field, qualify,'CP rank 0 exchange');ep[field] = original
+        ep = rows[0]['endpoint']; saved = ep[field]; ep[field] = value
+        reject(field, qualify,'CP rank 0 exchange');ep[field] = saved
     first = rows[0]
     reject('unresolved defined lanes', lambda: wire.protocol(case).check_layout(0, first['endpoint'],
            dict(first['layout'], format='thd')), 'unsupported resolved layout')
@@ -600,11 +627,14 @@ def main():
     for name, altered in [('structural-only',dict(business,qualified_native_operands=False)),('pilot',dict(business,pilot_steps=2))]:
         reject(name,lambda:wire.admit(case,altered,q,digest,0),'CP rank 0 exchange manifest binding')
     drift = check_source_drift(case, business, audits, directory, reject)
-    cost = host_cost(directory, case.world)
+    cost = host_cost(directory, case)
     loss = check_returned_loss(directory, case, reject)
     cpu_order()
-    print(json.dumps({'passed':True,'native_steps':60,'strict_steps':60,'timed_steps':60,'timing_off_steps':60,
-                      'pilot_native_steps':8,'pilot_strict_steps':8,'blocks':11520,'structural':structural,'loss':loss,
+    steps = business['total_rank_steps']; pilot_steps = pilot_business['total_rank_steps']
+    blocks = sum(row['endpoint']['comm_func'] == 'isend' for audit in audits.values()
+                 for step in audit['steps'] for row in step['context_exchanges'])
+    print(json.dumps({'passed':True,'native_steps':steps,'strict_steps':steps,'timed_steps':steps,'timing_off_steps':steps,
+                      'pilot_native_steps':pilot_steps,'pilot_strict_steps':pilot_steps,'blocks':blocks,'structural':structural,'loss':loss,
                       'qualification_sha256':timing.sha256(directory/'qualification.json'),'refusals':refusals,
                       'harness_source_drift':drift, 'timed_host_cost':cost},indent=2))
 

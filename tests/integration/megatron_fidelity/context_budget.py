@@ -434,8 +434,13 @@ def lane_identity(case, receipt, conn):
 
 def read_profile(case, receipt, *, report_only=False):
     """Attribute the same launches for report-only and budget construction; never write inputs."""
+    training_schedule = not receipt['synthetic_fixture']
+    if training_schedule:
+        require(case.context_operands, f'{case.name}: diagnostic bookkeeping requires a registered CP operand protocol')
+        require(case.diagnostic_bookkeeping == 'cp2_pilot_bookkeeping',
+                f"{case.name} rank {receipt['rank']}: missing measured diagnostic bookkeeping witness "
+                "(schedule gaps and launch ancestry from this case's replay profile)")
     db = Path(receipt['sqlite']); sqlite_sha = digest(db); window = measured_window(case)
-    training_schedule = case.name == 'dense_te_cp2' and not receipt['synthetic_fixture']
     if training_schedule and receipt['rank'] in (0, 3):
         for path, checksum in (
             ('megatron/core/pipeline_parallel/schedules.py', '4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171'),

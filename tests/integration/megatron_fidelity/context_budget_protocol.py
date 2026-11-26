@@ -46,9 +46,9 @@ def budget_windows(case):
 
 def validate_replay_mode(case, mode, warmup, diagnostic, attention=None):
     if attention is not None:
-        from attention_elapsed_plan import PURPOSES, rules
-        registration = rules()
-        if (diagnostic or case.name != registration['case'] or case.context_operands != registration['strategy']
+        from attention_elapsed_plan import PURPOSES, observer_rules
+        registration = observer_rules(case)
+        if (diagnostic or case.context_operands != registration['strategy']
                 or mode != 'on' or attention not in PURPOSES or case.pilot_steps not in (None, registration['pilot_steps'])):
             raise ValueError('Attention observer requires the registered qualified CP on replay window')
         if warmup != measured_window(case).start:
