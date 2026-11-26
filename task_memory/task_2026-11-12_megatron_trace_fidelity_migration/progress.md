@@ -8951,9 +8951,26 @@ the finding stands but the raw directory is gone. `codex-implement/ccf7eeb6-…/
 cache named only in a command line. Four cited `tmp` directories were already absent before the
 cleanup, their parents last written hours earlier; the executors had removed their own scratch.
 
-Not deleted, because they belong to other tasks and need the user's decision: a 37 GB safetensors
-shard at `/data/ycfeng/tmp/br-resume-1011/tb-hf100-sparse-shard-20261012c.safetensors`, a 20 GB
-`glm53_inventory/` under `codex-implement/8f390843-…`, an 883 MB `fresh-schedule.json` under
+Not deleted, because they belong to other tasks and need the user's decision: a 20 GB
+`glm53_inventory/` under `codex-implement/8f390843-…`, an 842 MB `fresh-schedule.json` under
 `v2-frozen-inputs-20261111`, and roughly 600-690 MB safetensors each under four other task scratch
-directories. Separately, 2,757 root-owned directories totalling 2,793 MB are inventoried at
-`/data/ycfeng/tmp/ds4_runs/cleanup-1126/root_owned.txt` and need the user's own `sudo` to remove.
+directories. Separately, root-owned directories totalling about 2.8 GB are inventoried at
+`/data/ycfeng/tmp/ds4_runs/cleanup-1126/root_owned.txt`; they were created by container runs writing
+as root and need the user's own `sudo` to remove.
+
+One earlier item on that list was wrong and is corrected here. `br-resume-1011/tb-hf100-sparse-shard-20261012c.safetensors`
+was recorded as 37 GB from its apparent size. It is a sparse file: apparent size 37,182,322,912
+bytes, allocated eight 512-byte blocks. It occupies 4 KB and is not a disk-space item at all. Size
+large files with `du` or `stat -c %b`, not with `find -size` or `ls -l`, before proposing a deletion.
+
+### Next assigned: the four operand refusals (ticket 03, criterion 2)
+
+- in-progress: codex-implement `71dbd21f-8935-42e2-8766-1720893e87ec`
+  (`gpt-6.2-astra-azure-sys-bg`/`high`), brief
+  `/data/ycfeng/tmp/cp2-lead-1126/assignment_operand_refusals_1126.md`, write scope
+  `tests/integration/megatron_fidelity/` and `tests/unit_tests/profiler/` plus one report file.
+  Operand qualification is implemented and has formal evidence that a correct manifest replays
+  exactly; what is unproven is that a wrong one refuses. A wrong peer, a swapped round, a missing
+  final key/value-gradient exchange and an unconsumed operand must each fail on the real admission
+  path before timing is admitted, naming the rank and the exchange. CPU-only, no GPU, chosen because
+  it is independent of the pricing question and closes a criterion outright.
