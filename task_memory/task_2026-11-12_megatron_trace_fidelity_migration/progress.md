@@ -9620,3 +9620,26 @@ incomplete receipt, so a failure costs one eight-GPU job rather than a rung.
 
 Everything downstream remains NOT_RUN: the memory peaks, allocator variability between repetitions,
 the host wire gate, store throughput and the spending decision.
+
+**Measured, same day: the rung fits with wide margin.** Job `exp-1127-014331-902793` reached
+`Succeeded` with container exit code 0 and no restarts on node `gpu-h800-0501`, completing all 15
+iterations at 531-555 ms each. **The binding peak is rank 1 at 41,618 MiB reserved against 81,920
+MiB, which is 50.8% of the card and leaves 40,302 MiB.** No out-of-memory error of any kind appears
+in the worker log. The first pipeline stage is heaviest, at about 41.6 GiB on both of its
+context-parallel ranks, against about 33 GiB on the lightest stage. The pre-measurement prediction of
+50,704 MiB was high by 9,086 MiB, a relative error of 21.8% of the measured value, which is the safe
+direction.
+
+The exchange geometry measured on the machine equals what the registry predicts from the frozen
+configuration alone: 96 context-parallel receives per rank-step, 768 matched transfers per step
+across eight ranks, 33,554,432 bytes each, 25,769,803,776 bytes per step, 120 rank-steps. The
+pipeline payload `send_forward` carries `[2048, 1, 4096]`, half of the 4,096 sequence, so the hijack's
+pipeline view agrees with the context-parallel split. The host wire gate then passed with 120 native,
+strict, timed and timing-off steps, and the launcher moved on to the control case's recorder,
+`exp-1127-015156-835137`.
+
+Full evidence, including the per-rank table, the predicted-against-measured comparisons and the
+checks that did not apply, is in `test_report_2026-11-26_pp4_structural_fit.md`. Two consequences:
+the shallow 28-layer rung is not expected to be reached, and the formal fit verdict still waits on the
+screen's own measurement children, because strict replay preloads operands and profiling adds
+instrumentation, neither of which this capture measures.
