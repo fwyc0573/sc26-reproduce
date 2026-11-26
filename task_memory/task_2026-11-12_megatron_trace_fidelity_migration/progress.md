@@ -8877,3 +8877,83 @@ resolved `megatron.core` to the repository's vendored copy and failed on a circu
 belongs to the "simulator" group, which includes the target and passes it; it is now deselected from
 "units". The earlier "one expected failure" in that group was this flavour artifact, not a project
 defect.
+
+## 2026-11-26, later: issue placement is decisive, so the step has no defensible point price
+
+- completed (codex-implement `c0ff149b-a1d9-49ef-981c-9ecb2005a4de`, outcome `partial`, report
+  `codex-implement-c0ff149b-a1d9-49ef-981c-9ecb2005a4de/implementation.md`, findings
+  `test_report_2026-11-26_cp2_placement_propagation.md`): the study the pricing-basis review
+  prescribed. It prices each attention role from the device intervals it owns in the diagnostic
+  exports, enumerates the rank-local issue placements the existing evidence does not rule out,
+  propagates every combination through the production graph and the engine's own
+  `_schedule_context_parent`, and screens candidates against the marker-free replay aggregates.
+
+  The answer is that placement is material. Holding device service, per-invocation issue amount,
+  peer arrival and scheduling policy fixed, and moving issue from local work to dependent
+  submission, the eight-parent chain maximum moves 140.239 -> 165.770 ms on rank 0 (25.531 ms,
+  18.21%) and 140.038 -> 165.261 ms on rank 3 (25.223 ms, 18.01%). Across the 21 placements per rank
+  that survive all twelve marker-free launches the spread is wider still, 157.613 -> 243.340 ms on
+  rank 0 (54.4%) and 158.446 -> 239.845 ms on rank 3 (51.4%). The device-compute union moves by less
+  than 0.000001 ms across all of them, so the ambiguity is entirely in scheduling, not in the device
+  price.
+
+- Lead review: the six new files are all inside the assigned scope, and the harness composes
+  production objects rather than reimplementing them — `AttentionGraph`, `ATTENTION_STRATEGIES`,
+  `AttentionReplay` and `TimelinesManager._schedule_context_parent` are the real ones, and the only
+  new behaviour is the host-issue node that `IssueGraph.node` inserts. No budget, admission rule,
+  protocol or v5 guard was touched. Independent rerun in the lead's own scratch with the simulator
+  flavour: existing `test_context_attention_simulation`, `test_context_attention_landmarks`,
+  `test_late_peer_native` and `test_nsys_launch_oracle` give **129 passed** in 268.55 s, and the new
+  `test_cp2_placement.py` gives **7 passed** — the counts the report claims.
+
+  The headline numbers were checked against the archive rather than taken from the report. The
+  archive is 4,193,216 bytes with SHA-256 `bc7213ed3ec02d905ab67d0a4e8a725b99031666fb70bc1a015a5e1665fc55f7`,
+  and `spreads.json` gives the five diagnostic-scale placements a pair width of 25.53103300000012 ms
+  at 0.18205381927790212 relative on rank 0 and 25.2229219999993 ms at 0.1801143656564529 on rank 3,
+  matching the report to every published digit. The two witness scenarios are also as described: at
+  identical device service, scenario 761 completes the first forward parent at 20.482482 ms and
+  scenario 777 at 27.781188 ms, differing only in where the issue sits (local ready 1.460399 vs
+  0.069136, dependent submission 12.17 vs 13.630399).
+
+- Decision taken on that basis: **no point price for the native step is published for this case.**
+  The deliverable at sequence length 256 is the role-level device-service characterization plus
+  labelled conditional ranges, with native elapsed time left explicitly unqualified. This follows the
+  pricing-basis review's own fallback clause and needs no new GPU allocation. The discriminating
+  evidence, if an elapsed prediction is later required, is when the forward issuer can submit
+  dependent work relative to the first drain return and the peer release, measured on an actual
+  matched context-parallel pair — ranks 0 and 3 are on different pipeline stages and are not peers,
+  and only ordinal 1 was ever measured, so coverage of the protocol's pooling ordinals 5-9 and
+  held-out ordinals 10-14 is 0/5 and 0/5.
+
+- Finding worth carrying: the v2 marker reader in the canonical simulator checkout now refuses with
+  `changed instrument source .../target_dense_fake_work.py`, because that file has changed since the
+  pilot captured with it (capture bytes `61ae90f9…`, present bytes `7b890551…`). The executor read
+  the receipts by restoring the capture bytes into a private read-only view for one process, which
+  leaves every digest check in force. The durable repair is to stop editing an instrument file that
+  frozen receipts bind by digest, or to re-capture; it is not to relax the reader.
+
+### Scratch cleanup, and what was lost
+
+`/data/ycfeng` was at 90% (918G used, 106G free). Removed, under the user's instruction to clear
+useless large artifacts: the lead's own regenerable pytest base directories and probe outputs under
+`/data/ycfeng/tmp/cp2-lead-1126` (1.4G -> 342M), and the uncited executor scratch subdirectories of
+this task's 48 finished `codex-implement` requests, 247 directories and 6.51 GiB. The active request
+`c0ff149b` and all 42 subdirectories that a committed task document cites by path were skipped; the
+cited-path list is at `/data/ycfeng/tmp/cp2-lead-1126/cleanup/cited.txt` and the selection logic at
+`cleanup/prune.py`. The 122 request directories belonging to other tasks, 42.7 GiB, were not touched.
+
+Two things were nevertheless deleted that a document mentions, and both are recorded here rather
+than quietly left. `codex-implement/af249479-…/final` held the raw fixture output of the 2026-11-19
+pipeline-admission regression; the citation in `progress.md` carried a trailing colon, so the
+path-prefix match missed it. Its conclusion is already transcribed in that same entry (PP2 ranks 0-3
+4/4, PP8 ranks 0-7 8/8, `execution_completed` true) and the 41-test rerun logs survive beside it, so
+the finding stands but the raw directory is gone. `codex-implement/ccf7eeb6-…/matplotlib` was a font
+cache named only in a command line. Four cited `tmp` directories were already absent before the
+cleanup, their parents last written hours earlier; the executors had removed their own scratch.
+
+Not deleted, because they belong to other tasks and need the user's decision: a 37 GB safetensors
+shard at `/data/ycfeng/tmp/br-resume-1011/tb-hf100-sparse-shard-20261012c.safetensors`, a 20 GB
+`glm53_inventory/` under `codex-implement/8f390843-…`, an 883 MB `fresh-schedule.json` under
+`v2-frozen-inputs-20261111`, and roughly 600-690 MB safetensors each under four other task scratch
+directories. Separately, 2,757 root-owned directories totalling 2,793 MB are inventoried at
+`/data/ycfeng/tmp/ds4_runs/cleanup-1126/root_owned.txt` and need the user's own `sudo` to remove.
