@@ -39,6 +39,39 @@ things that must be true before the store is written.
 
 **Status:** ready-for-agent
 
+**The lead's pre-measurement estimate of the fit, 2026-11-26.** This is arithmetic on the observed
+short-case figures, not a measurement, and the screen below is what decides. It is recorded here
+because it predicts that the model must shrink and so shapes what the screen should try first.
+
+Observed at sequence 256, single-GPU strict replay, rank 0 after the second optimizer iteration:
+59,471 MB allocated, 72,596 MB maximum allocated, 73,962 MB maximum reserved, against an 80 GiB card
+(85,899 MB in the same units). The 13,125 MB jump at the second iteration is almost exactly one
+fp32 gradient copy for this stage's 3.44e9 parameters, which is what each single-GPU replay needs to
+rebuild the two-member reduction from its own live gradient and the peer's stored one. Subtracting
+the shape-dependent parts leaves about 71,623 MB of parameter, optimizer and reduction state, which
+does not change with sequence length.
+
+At sequence 4096 two terms grow. Staged receives go from 403 MB to 6,442 MB per rank per step,
+because the block payload is 2 MiB at 256 and 33.55 MB at 4096 — the same payload model reproduces
+the review's 386.5 GB context-parallel send total exactly. Activations go from about 570 MB to about
+9,127 MB for sixteen layers and two live microbatches, with the attention score matrix excluded
+because fused attention does not materialize it.
+
+| layers (total) | stage-0 parameters | estimated allocated | estimated reserved | margin |
+| --- | --- | --- | --- | --- |
+| 32 | 3.43e9 | 87,193 MB | 88,833 MB | **-2,933 MB** |
+| 30 | 3.23e9 | 82,193 MB | 83,739 MB | 2,160 MB |
+| 28 | 3.03e9 | 77,193 MB | 78,645 MB | 7,254 MB |
+| 26 | 2.83e9 | 72,194 MB | 73,552 MB | 12,348 MB |
+
+So the present 32-layer model is expected to exceed the card by about 3 GB in single-GPU strict
+replay at 4096, and 28 layers is expected to fit with about 7 GB of margin. Each layer removed from
+each stage frees about 5,000 MB. The estimate does not model fragmentation, communication buffers,
+kernel workspace or the extra cost of the profiled modes, all of which push the wrong way, and the
+activation coefficient is a heuristic. Treat 32 layers as expected to fail, 28 as the first shape to
+try, and let the measurement decide. Depth is reduced symmetrically on both stages in both cases,
+under new names, and nothing else about the workload changes.
+
 The decision thresholds are declared here, before the data exists, and may not be revised after
 seeing it:
 

@@ -9138,3 +9138,58 @@ Ticket and plan changes made (documentation only, no code yet):
 - `plan.md` dependency graph replaced: `05 -> 06 -> 07 -> 08 -> 04`, with `01 -> 02 -> 03` kept as
   the short-context record. Includes why the long line starts with a screen rather than a capture.
 
+### The long shape probably does not fit at 32 layers — lead estimate, 2026-11-26
+
+Verified the review's F003 premise directly rather than taking it on trust, then did the arithmetic.
+`/data/ycfeng/tmp/cp2-formal-20261126/strict_rank0.log:2112,2126` and `strict_rank3.log:18,20`:
+single-GPU strict replay at sequence 256, after the **second** optimizer iteration, reserved
+73,962 MB on rank 0 and 73,630 MB on rank 3 of an 80 GiB card (85,899 MB in Megatron's units). After
+the first iteration it was only 60,190 MB, so a one-iteration run would have looked comfortable.
+
+The 13,125 MB jump between the two iterations is one fp32 gradient copy for this stage's 3,440,181,248
+parameters (13,761 MB), which is what each single-GPU replay needs in order to rebuild the two-member
+reduction from its own live gradient plus the peer's stored one. That is a property of the replay
+method, not of the shape, so it does not shrink at a longer sequence.
+
+Removing the shape-dependent parts leaves about 71,623 MB of sequence-independent parameter,
+optimizer and reduction state. At sequence 4096 the two shape-dependent terms grow: staged receives
+from 403 MB to 6,442 MB per rank per step (block payload 2 MiB to 33.55 MB — the same payload model
+reproduces the review's 386.5 GB context-parallel send total exactly, which is the check that it is
+right), and activations from about 570 MB to about 9,127 MB at sixteen layers and two live
+microbatches, with the attention score matrix excluded because fused attention does not materialize
+it. My first pass wrongly included that term and came out 3x too high; the corrected figure agrees
+with the reviewer's independent estimate.
+
+Result: 32 layers at 4096 is expected to exceed the card by about 2,900 MB in strict replay, 30
+layers to be marginal at about 2,200 MB of headroom, and 28 layers to fit with about 7,300 MB. Each
+layer removed from each stage frees about 5,000 MB. Recorded in ticket 05 with the table.
+
+This is an estimate, not a measurement: it does not model fragmentation, communication buffers,
+kernel workspace, or the extra cost of the profiled replay modes, and the 34-byte-per-token
+activation coefficient is a heuristic. All of those push the wrong way. The consequence for the plan
+is that the fit screen should try **28 layers total (14 per stage) at sequence 4096 first** rather
+than spending an allocation on 32, and that depth is the lever — reduced symmetrically on both
+stages in both cases, under new names, with the token floor, width, head and feed-forward geometry,
+dtype, mask, transport, optimizer, topology and four-microbatch schedule all preserved.
+
+Also verified independently, as the second finding that corrects a number this project would have
+relied on: the analytical point-to-point cost table for two ranks on one node holds only 2,048 B and
+10,485,760 B for `send_recv`, while the 33,554,432 B entry nearby belongs to `allreduce_ring`
+(`megatron-sim-engine/src/core/comm_sim/nccl_comm.py:252-256`). A 32 MiB peer transfer at sequence
+4096 is past the table's last point, so the 0.39 ms the model returns is an extrapolation in an
+unknown direction, and every placement would agree around the same wrong price. Ticket 05 requires
+it measured on the real topology, isolated and with both real stage pairs posting at once.
+
+### Assignment: register the long cases and make them runnable
+
+`codex-implement` `e805e8e3`, brief at `/data/ycfeng/tmp/cp2-lead-1126/assignment_long_case_registration_1126.md`,
+submitted against commit `f07de45`, write scope `tests/integration/megatron_fidelity/` and
+`tests/unit_tests/profiler/` plus one report file. Delivers ticket 05's first two criteria: register
+`dense_te_cp2_s4096` and `dense_te_cp1_s4096` through the unchanged registry with their own frozen
+arguments and evidence identities, show the derived exchange geometry follows from those arguments,
+show the short cases' receipts refuse the new names and that the short cases are untouched, and then
+enumerate every harness path a real run traverses and classify each one: a defect to fix in place, a
+path correctly waiting on measured evidence that must refuse with a message naming what is missing,
+or a change to a registry mechanism or data format that comes back to the lead for a decision. The
+brief forbids inventing an allocation bound for a case that has never run.
+
