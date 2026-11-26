@@ -519,6 +519,8 @@ def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, sub
     raw = Path(path).read_bytes()
     timing.require(hashlib.sha256(raw).hexdigest() == checksum, 'CP attention budget changed')
     budget = json.loads(raw)
+    timing.require(budget.get('pilot_steps') is None and case.pilot_steps is None,
+                   'A pilot cannot supply a formal CP price')
     timing.require(budget.get('case') == case.name and budget.get('qualification_sha256') == qualification and
                    budget.get('synthetic_fixture') is False and budget.get('transferable') is True,
                    'Budget is not held-out-qualified ordinary evidence for the selected operand release')

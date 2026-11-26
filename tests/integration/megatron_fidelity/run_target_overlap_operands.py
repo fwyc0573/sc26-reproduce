@@ -149,6 +149,8 @@ def main():
         "python": sys.version, "torch": torch.__version__, "worker_h800": devices,
         "commands": [dict(plan["commands"][0])], "scope": plan["scope"]}
 
+    if case.pilot_steps is not None:
+        report["pilot_steps"] = case.pilot_steps
     if case.cp > 1 and not exchanges:
         report.update(context_source_sha256=plan['context_source_sha256'], context_registration=plan['context_registration'],
                       pilot_steps=case.pilot_steps)

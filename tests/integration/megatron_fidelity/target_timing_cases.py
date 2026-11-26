@@ -63,13 +63,14 @@ class TimingCase:
     def operand_window(self, steps=None):
         if steps is None:
             return self
-        if not self.context_operands:
-            raise ValueError(f"{self.name}: shortened operand windows require a registered CP operand protocol")
+        if not self.context_operands and not (self.cp == 1 and any(self.name in pair for _, pair in FIT_LADDER)):
+            raise ValueError(f"{self.name}: shortened operand windows require a registered fit case or CP operand protocol")
         if type(steps) is not int or not 0 < steps < 15:
-            raise ValueError("A CP operand pilot needs between 1 and 14 training steps")
+            raise ValueError("An operand pilot needs between 1 and 14 training steps")
         suffix = f"_pilot{steps}"
         return replace(self, pilot_steps=steps, native_marker=self.native_marker + suffix,
-                       operand_marker=self.operand_marker + suffix)
+                       operand_marker=self.operand_marker + suffix,
+                       argument_qualification=self.evidence()["cpu_qualification"].name)
 
     @property
     def dense_te(self):
@@ -196,6 +197,38 @@ for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
                      argument_qualification="target_dense_te_cp2_s4096_exchange_cpu_20261126cp2s4096inputs.json",
                      operand_readiness="target_dense_te_cp2_s4096_operand_path_cpu_gates_20261126cp2s4096inputs.json")):
     CASES[case.name] = case
+
+# A rung is a *pair*: the control and the CP job must fit at the same depth.
+# This is a fit protocol, not a change to the ordinary 15-step operand window.
+FIT_LADDER = ((32, ("dense_te_cp1_s4096", "dense_te_cp2_s4096")),
+              (28, ("dense_te_cp1_s4096_l28", "dense_te_cp2_s4096_l28")))
+FIT_STEPS = 2
+FIT_REPETITIONS = 2
+FIT_CPU_DIRECTORY = Path(__file__).with_name("fit_preparation")
+
+for case in (dense_te_case("dense_te_cp1_s4096_l28", 2, 1, "20261126cp1s4096l28"),
+             replace(dense_te_case("dense_te_cp2_s4096_l28", 4, 2, "20261126cp2s4096l28"),
+                     context_operands="p2p_causal_bf16_cp2",
+                     argument_qualification="target_dense_te_cp2_s4096_l28_exchange_cpu_20261126cp2s4096l28inputs.json",
+                     operand_readiness="target_dense_te_cp2_s4096_l28_operand_path_cpu_gates_20261126cp2s4096l28inputs.json")):
+    CASES[case.name] = case
+
+
+def fit_case(name):
+    case = get_case(name)
+    for depth, names in FIT_LADDER:
+        if name in names:
+            return case, depth
+    raise ValueError(f"{name}: not a registered memory fit rung")
+
+
+def fit_cpu_paths(name):
+    case, _ = fit_case(name)
+    # Generic CPU preparation is reusable by a pilot. It is not the additional
+    # structural/wire qualification required in a CP2 operand-readiness slot.
+    directory = FIT_CPU_DIRECTORY / case.name / "screen-v2"
+    return case.evidence(directory)["cpu_qualification"], directory / "generic_readiness.json"
+
 
 CP2_OPERANDS = CASES["dense_te_cp2"]
 

@@ -277,12 +277,16 @@ def readiness_source_drift(receipt, submitted):
     return drift
 
 
+def verify_traversable(path):
+    require(all(parent.stat().st_mode & stat.S_IXOTH for parent in Path(path).parents),
+            f"Worker source has a non-traversable parent: {path}")
+
+
 def verify_readable(paths):
     for path in paths:
         path = Path(path)
         require(bool(path.stat().st_mode & stat.S_IROTH), f"Worker source is not world-readable: {path}")
-        require(all(parent.stat().st_mode & stat.S_IXOTH for parent in path.parents),
-                f"Worker source has a non-traversable parent: {path}")
+        verify_traversable(path)
 
 
 def prerequisites(paths, case="dense", task=None):
@@ -307,6 +311,8 @@ def prerequisites(paths, case="dense", task=None):
         for receipt in (native_owner, qualification_owner):
             if case.dense_te:
                 require(receipt.get("case") == case.name, f"{case.name}: foreign operand release owner")
+                # A terminal owner can otherwise be paired with somebody else's full-window business.
+                ordinary_capture(receipt)
             require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
                     and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
                     "Dense overlap prerequisite is not successfully released")
@@ -504,8 +510,13 @@ def released_native_reference(case, paths):
               for key in ("plan", "submission", "business", "verified")}
     for key, path in native.items():
         require(path.is_file(), f"{case.name}: missing released native off/NVTX timing reference ({key}): {path}")
-    owner = json.loads(native["submission"].read_text())
-    verified = json.loads(native["verified"].read_text())
+    require(case.pilot_steps is None, f"{case.name}: pilot cannot supply a formal native timing reference")
+    # A copied pilot must refuse in any slot, even if its owner and verifier
+    # agree on the copied bytes. Pilot windows retain the formal timing stem.
+    receipts = {key: json.loads(path.read_bytes()) for key, path in native.items()}
+    for receipt in receipts.values():
+        ordinary_capture(receipt)
+    owner, verified = receipts["submission"], receipts["verified"]
     require(owner["case"] == case.name and owner["marker"] == case.native_timing_marker
             and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
             and owner["freeze_released"] and owner["source_hashes_unchanged"] and owner["image"] == IMAGE

@@ -9360,3 +9360,71 @@ board-memory reading, validator-fault isolation and ladder advancement, and asks
 cost as runs times duration so the allocation request can be sized honestly. The working tree is
 deliberately **not** committed while two tests fail.
 
+### The fit screen route is built and CPU-verified; no fit verdict exists yet
+
+`codex-implement` `fe0d25f3` returned `implemented`:
+`codex-implement-fe0d25f3-.../implementation.md` and
+`test_report_2026-11-26_fit_screen_route_decisions.md`. I reviewed it and reran the checks rather
+than accepting the counts.
+
+**Verified myself.** 531 tests pass in my own two runs: long cases 9, fit screen inputs 18, new fit
+screen route 32, placement 7, operand refusals 8, input/output intervals 13, replay costs 11
+(98 together), and the matrix group 406 plus dense reductions 27 (433 together). The executor ran the
+15 Gloo exchange tests on the host, which this namespace cannot do, for 546 in total. Both previously
+failing parameterizations pass.
+
+**The cache-path fix is correct and the rule was not weakened.** Each 28-layer frozen argument list
+now differs from its 32-layer parent in exactly `--num-layers` and `--data-cache-path`, which I
+checked by comparing the two lists element by element. The isolation assertion is still there
+verbatim. The only change to that test file is 15 lines at the one-rank pilot window, which is
+decision 2 working as intended: the one-rank case now gets the ordinary window instead of being
+refused for lacking a wire protocol, and it still refuses, at the real missing prerequisite.
+
+**A reachable promotion path existed and is now closed.** This is the finding worth keeping. On real
+released one-rank operands, labelling the terminal qualification owner as belonging to the two-step
+pilot — and changing nothing else — previously left the replay matrix's prerequisite check
+**successful**. A screen's cheap pilot could therefore have financed a formal replay matrix. The
+matrix now applies its existing ordinary-capture predicate to Transformer Engine operand release
+owners and refuses with "pilot is not full-window timing evidence", and the two-rank native owner is
+checked independently of its readiness hash. Both directions are tested against real released
+operands with the owner label as the only mutation, and the reverse direction — formal evidence
+presented in a screen's slots — refuses as "foreign pilot operand qualification". I read both tests
+and confirmed they use real evidence rather than a fixture.
+
+**Formal exclusion was demonstrated with a real receipt, not an argument.** The controller published
+an actual two-rank long-screen receipt, whose missing wire prerequisite correctly left it
+`unverified` with eight unrun slots and no counters, and those exact bytes were refused on 17 formal
+input paths: argument and readiness gates, manifest binding, qualification planner and release check,
+matrix prerequisites and capture validation, strict release, four native timing reference slots, the
+price writer, the strict price input, the bound budget reader, the formal analysis reader and the
+formal simulator.
+
+**What the route does.** Per case: two cold distributed timing-off workers, two cold distributed
+profiled workers, and two strict repetitions on each selected rank — ranks 0 and 1 for the one-rank
+case, 0 and 3 for the two-rank case, because the first stage owns the position table and the last
+owns the output head, final norm and loss, and the odd two-rank member posts its receive first and
+has a different defined-half rule for its last key/value-gradient send. The outer second training
+step includes strict preload, work, optimizer and checks, resets the allocator high-water marks and
+samples board usage by physical GPU identifier. A measured non-fit advances 32 to 28; a same-mode
+split between fit and non-fit is `indeterminate` and also advances. A typed CUDA out-of-memory is
+distinguished from a crash, and a failed screen observer leaves its own child unverified while the
+controller collects the other slots, so an auxiliary fault cannot cancel healthy work or finance the
+next rung.
+
+**The GPU ask, which is what I need from the user.** One rung is 3 modes times 2 repetitions times
+2 cases, so 12 logical measurements. Because each native measurement is distributed and each strict
+repetition needs its own singleton worker, that is 16 measurement workers, plus 2 recorders and —
+given today's missing wire evidence — one four-GPU structural capture: **19 GPU workers and 42
+individual GPU allocations per rung, at a peak concurrency of four H800 cards**, well inside the
+aggregate ceiling of eight. Both rungs double that to 38 workers and 84 allocations. The duration
+proxy, built from non-acceptance short two-rank history rather than from any long measurement, is
+about **4.2 GPU-hours for the first rung** and 8.48 for both, plus roughly an hour of CPU
+qualification, host gates and queueing. The inputs are 72 s per structural or ordinary native worker,
+1,429 s per pilot recorder, 1,009 s per CPU qualifier and 585 s per singleton. Longer sequences,
+profiling, cold starts and operand traffic can all raise it, so this sizes a request and is not an
+upper bound.
+
+Everything about actual device execution remains NOT_RUN: the memory peaks, allocator variability,
+the long wire qualification, store throughput and the spending decision. No authorization to spend
+follows from host checks.
+

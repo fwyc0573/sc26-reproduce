@@ -33,7 +33,7 @@ def rank_sources(root, target, case):
     return paths
 
 
-def main():
+def main(*, fit_window=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
@@ -81,6 +81,15 @@ def main():
             parser.error("A named structural trace requires a dense context-parallel TE case")
         if case.configuration is None or (not peer_plan and training_args != training_arguments(case, None)):
             parser.error("Native operand training arguments differ from the registered case")
+    if fit_window is not None:
+        from fit_screen_memory import require_window, observe_step
+        from target_timing_cases import training_arguments
+        require_window(fit_window)
+        if (case is not None or options.prepare_only or options.audit_work or peer_plan or options.record_overlap_events
+                or options.timing_mode not in ('off', 'nvtx') or options.warmup_steps != fit_window.steps - 1
+                or training_args != training_arguments(fit_window, None)):
+            parser.error('Native fit child requires the registered ordinary pilot command')
+        case = fit_window
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
     import torch
     import pretrain_gpt as entry
@@ -115,7 +124,9 @@ def main():
         "arguments": training_args, "rank": args.rank, "timing_mode": options.timing_mode,
         "warmup_steps": options.warmup_steps, "execution_completed": False}
     identity_paths = rank_sources(root, target, case)
-    if case is not None and case.dense_te:
+    if case is not None and case.pilot_steps is not None:
+        report.update(case=case.name, pilot_steps=case.pilot_steps)
+    if case is not None and case.dense_te and fit_window is None:
         from probe_target_model_constructors import resolved_control
         report["case"] = case.name
         report["resolved_configuration"] = resolved_control(args, model_cfg.transformer)
@@ -213,6 +224,8 @@ def main():
                 import late_peer_native
                 report['late_peer'] = {}
                 stack.enter_context(late_peer_native.installed(peer_plan, args.rank, capture, torch, report['late_peer']))
+            if fit_window is not None:
+                stack.enter_context(observe_step(case, args.rank, args, model_cfg.transformer, report, options.output_directory))
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
         report["execution_completed"] = True

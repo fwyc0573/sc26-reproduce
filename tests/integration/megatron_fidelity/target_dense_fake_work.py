@@ -135,6 +135,7 @@ def main():
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--fit-memory", action="store_true")
     purpose = parser.add_mutually_exclusive_group()
     purpose.add_argument("--attention-budget-diagnostic", action="store_true")
     from attention_elapsed_plan import PURPOSES
@@ -145,6 +146,11 @@ def main():
     if not (bool(options.attention_replay) == bool(options.attention_plan) == bool(options.attention_slot)):
         parser.error('attention replay needs a predeclared plan and launch slot')
     case = get_case(options.case).operand_window(options.pilot_steps)
+    if options.fit_memory:
+        from fit_screen_memory import require_window, observe_step
+        require_window(case)
+        if options.timing_mode or options.attention_replay or options.attention_budget_diagnostic:
+            parser.error('Fit replay requires the strict operand audit')
     if options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
         from context_budget_protocol import validate_replay_mode
         try:
@@ -178,9 +184,13 @@ def main():
         if case.context_operands:
             from context_operands import admit, require_release
             admit(case, business, qualified, business_sha, options.rank)
+        if case.context_operands or case.pilot_steps is not None:
+            from context_operands import require_release
             owner_file = case.evidence()['qualification_submission']
             owner = json.loads(read(owner_file)) if owner_file.is_file() else {}
             require_release(case, owner, qualification_sha, options.rank)
+        if any(row.get('pilot_steps') != case.pilot_steps for row in (qualified, business)):
+            raise ValueError('Operand qualification or business belongs to a different pilot window')
         if not (qualified["passed"] and qualified["execution_completed"]
                 and business["qualified_native_operands"] and business["execution_completed"]
                 and qualified["native_directory"] == str(native)
@@ -283,6 +293,8 @@ def main():
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
     if case.configuration is not None:
         report["case"] = case.name
+        if case.pilot_steps is not None:
+            report.update(pilot_steps=case.pilot_steps, qualification_sha256=qualification_sha)
         if case.context_operands:
             from probe_target_model_constructors import resolved_control
             config = model_cfg.transformer
@@ -321,7 +333,9 @@ def main():
     accounting = costs.installed(cp, audit) if costs is not None else nullcontext()
     try:
         if capture is None:
-            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation, accounting:
+            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation, accounting, \
+                    (observe_step(case, options.rank, args, model_cfg.transformer, report, options.output_directory)
+                     if options.fit_memory else nullcontext()):
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"

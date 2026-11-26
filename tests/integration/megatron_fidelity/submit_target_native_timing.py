@@ -23,25 +23,27 @@ MOUNTS = ["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"]
 def native_commands(case, business, cloud):
     case = get_case(case)
     arguments = training_arguments(case, business)
-    commands = []
-    for mode in ("off", "nvtx"):
-        for repetition in range(3):
-            tag = f"repetition{repetition}_{mode}"
-            directory = Path(cloud) / (tag + "_samples")
-            command = [timing.PYTHON, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", str(case.world),
-                str(Path(__file__).with_name("capture_target_native_timing.py")),
-                *( ["--record-overlap-events"] if case.overlap_grad_reduce else [] ),
-                *(["--deterministic-backward"] if case.deterministic_backward else []),
-                "--target-source", str(timing.TARGET),
-                "--output-directory", str(directory), "--warmup-steps", "5", "--timing-mode", mode, *arguments]
-            profile = Path(cloud) / (tag + ".nsys-rep") if mode == "nvtx" else None
-            if profile:
-                command = ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none", "--cpuctxsw=none",
-                    "--output=" + str(Path(cloud) / tag), *command]
-            commands.append({"case": case.name, "mode": mode, "repetition": repetition, "tag": tag,
-                "world_size": case.world, "directory": str(directory), "command": command,
-                "profile": str(profile) if profile else None})
-    return commands
+    return [native_command(case, arguments, cloud, mode, repetition)
+            for mode in ("off", "nvtx") for repetition in range(3)]
+
+
+def native_command(case, arguments, cloud, mode, repetition, *, entry=None, extra=(), warmup=5):
+    entry = entry or Path(__file__).with_name("capture_target_native_timing.py")
+    tag = f"repetition{repetition}_{mode}"
+    directory = Path(cloud) / (tag + "_samples")
+    command = [timing.PYTHON, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", str(case.world),
+        str(entry), *extra,
+        *( ["--record-overlap-events"] if case.overlap_grad_reduce else [] ),
+        *(["--deterministic-backward"] if case.deterministic_backward else []),
+        "--target-source", str(timing.TARGET),
+        "--output-directory", str(directory), "--warmup-steps", str(warmup), "--timing-mode", mode, *arguments]
+    profile = Path(cloud) / (tag + ".nsys-rep") if mode == "nvtx" else None
+    if profile:
+        command = ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none", "--cpuctxsw=none",
+            "--output=" + str(Path(cloud) / tag), *command]
+    return {"case": case.name, "mode": mode, "repetition": repetition, "tag": tag,
+        "world_size": case.world, "directory": str(directory), "command": command,
+        "profile": str(profile) if profile else None}
 
 
 def prepare_plan(case, marker, task=None):

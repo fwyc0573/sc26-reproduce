@@ -167,7 +167,9 @@ def test_unmeasured_paths_refuse(cp, tmp_path):
         with pytest.raises(ValueError, match=case.name + '.*' + reason):
             read_profile(case, {'rank': rank, 'synthetic_fixture': False})
     if cp == 1:
-        with pytest.raises(ValueError, match='shortened operand windows require a registered CP operand protocol'):
+        pilot = case.operand_window(2)
+        assert not pilot.context_operands and pilot.evidence()['cpu_qualification'] == case.evidence()['cpu_qualification']
+        with pytest.raises(ValueError, match='missing all-rank CPU argument qualification'):
             operand_plan(case, tmp_path / 'no-arguments.json', tmp_path, pilot_steps=2)
     else:
         with pytest.raises(ValueError, match='case-bound structural capture and BF16 wire qualification/replay checks'):

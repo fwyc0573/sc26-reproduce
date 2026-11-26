@@ -140,6 +140,9 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         paths.add(Path(__file__).with_name("capture_target_native.py"))
     elif case.dense_te:
         readiness_path = case.evidence(task)["readiness"]
+        if pilot_steps is not None and not case.context_operands:
+            from target_timing_cases import fit_cpu_paths
+            _, readiness_path = fit_cpu_paths(case.name)
         timing.require(readiness_path.is_file(), f"{case.name}: missing case-bound CPU operand readiness: {readiness_path}")
         readiness = json.loads(readiness_path.read_text())
         validate_control_readiness(case, readiness, qualification_path)
@@ -186,6 +189,8 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     elif case.dense_te:
         plan.update(readiness=str(readiness_path), readiness_sha256=timing.sha256(readiness_path),
                     scope="Diagnostic native Dense TE initialization, work/state, PP and reduction operands; no timing.")
+    if case.pilot_steps is not None:
+        plan["pilot_steps"] = case.pilot_steps
     if cp_sources is not None:
         plan.update(pilot_steps=case.pilot_steps, context_registration=protocol(case).registration,
                     context_source_sha256=cp_sources,
@@ -222,6 +227,9 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
             case.bucket_layout(rank, business)
         verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
             "release_evidence": evidence}
+        if case.pilot_steps is not None:
+            timing.require(business.get("pilot_steps") == case.pilot_steps, "Native operand pilot window changed")
+            verified["pilot_steps"] = case.pilot_steps
         if case.context_operands and not receipt.get('capture_exchanges'):
             from context_operands import binding, need
             binding(case, business, verified['business_sha256'], 'all')

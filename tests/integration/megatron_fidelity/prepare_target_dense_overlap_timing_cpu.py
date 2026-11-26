@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 import target_dense_timing_matrix as timing
-from target_timing_cases import get_case
+from target_timing_cases import fit_cpu_paths, get_case
 
 
 def run_probe(name, command, root, environment):
@@ -57,10 +57,16 @@ def source_manifest(paths, children):
     return hashes
 
 
-def prepare(case_name, target_source, temporary_directory, native_cpu_output, output):
+def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False):
     case = get_case(case_name)
     timing.require(case.configuration is not None, "CPU readiness requires frozen training arguments")
     target = Path(target_source).resolve()
+    cpu_report = Path(native_cpu_output).resolve()
+    output_path = Path(output).resolve()
+    for destination in (cpu_report, output_path):
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        timing.verify_traversable(destination)
+        timing.require(not destination.exists(), f"CPU publication already exists: {destination}")
     temporary = Path(temporary_directory).resolve()
     temporary.mkdir(parents=True, exist_ok=False)
     short_tmp = temporary / "tmp"
@@ -68,7 +74,6 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
     environment = dict(os.environ, CUDA_VISIBLE_DEVICES="", TMPDIR=str(short_tmp),
                        PYTHONDONTWRITEBYTECODE="1", MASTER_ADDR="127.0.0.1")
     integration = Path(__file__).resolve().parent
-    cpu_report = Path(native_cpu_output).resolve()
     capture_report = temporary / "capture-seams.json"
     bucket_report = temporary / "gradient-buckets.json"
     replay_report = temporary / ("dense-replay.json" if case.family == "dense" else "qwen-parallel-replay.json")
@@ -88,7 +93,8 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
     if case.dense_te:
         commands.append([timing.PYTHON, "-B", str(integration / "probe_target_model_constructors.py"),
             "--target-source", str(target), "--ready-report", str(cpu_report), "--world-size", str(case.world),
-            "--temporary-directory", str(short_tmp), "--output", str(constructor_report)])
+            "--temporary-directory", str(short_tmp), "--output", str(constructor_report),
+            *(["--fit-readback"] if fit_preparation else [])])
         names.append("model_constructors")
     if case.family == "dense":
         commands.append(
@@ -169,8 +175,6 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
             "passed": True, "report": str(cpu_report), "report_sha256": timing.sha256(cpu_report), "ranks": case.world},
         "probes": probes, "python": sys.version, **probe_reports,
         "source_sha256": source_manifest(paths, children)}
-    output_path = Path(output).resolve()
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     timing.write_json(output_path, report, exclusive=True)
     print("TARGET_OVERLAP_TIMING_CPU_READY", case.name, output_path, flush=True)
     return report
@@ -181,11 +185,19 @@ def main():
     parser.add_argument("--case", required=True)
     parser.add_argument("--target-source", type=Path, default=timing.TARGET)
     parser.add_argument("--temporary-directory", type=Path, required=True)
-    parser.add_argument("--native-cpu-output", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fit-preparation", action="store_true",
+                        help="Publish only generic CPU readiness at this fit case's worker-readable paths")
+    parser.add_argument("--native-cpu-output", type=Path)
+    parser.add_argument("--output", type=Path)
     options = parser.parse_args()
+    if options.fit_preparation:
+        if options.native_cpu_output or options.output:
+            parser.error("--fit-preparation uses the registered argument and aggregate destinations")
+        options.native_cpu_output, options.output = fit_cpu_paths(options.case)
+    elif not (options.native_cpu_output and options.output):
+        parser.error("provide --native-cpu-output and --output, or use --fit-preparation")
     prepare(options.case, options.target_source, options.temporary_directory,
-            options.native_cpu_output, options.output)
+            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation)
     return 0
 
 

@@ -76,12 +76,12 @@ def between_rank_sources(case, inputs):
 
 
 def replay_identity(report, case, *, report_only=False):
+    require(report_only or (report.get('pilot_steps') is None and case.pilot_steps is None),
+            'pilot diagnostics are report-only')
     d = report.get('budget_diagnostic', {})
     require(report.get('case') == case.name and report.get('timing_mode') == 'nvtx' and report.get('passed')
             and report.get('execution_completed') and d.get('protocol') == PROTOCOL,
             'input is not a completed qualified diagnostic replay (native acceptance samples forbidden)')
-    require(report_only or (report.get('pilot_steps') is None and case.pilot_steps is None),
-            'pilot diagnostics are report-only')
     window = measured_window(case)
     require(report.get('pilot_steps') == case.pilot_steps and report.get('recorded_steps') == case.steps and
             report.get('warmup_steps') == window.start, f'{case.name}: diagnostic recorded_steps/warmup_steps mismatch')

@@ -77,6 +77,8 @@ def main():
     if case.cp > 1:
         from context_operands import binding
         binding(case, business, hashlib.sha256((native / 'business.json').read_bytes()).hexdigest(), 'all')
+    if business.get('pilot_steps') != case.pilot_steps:
+        raise ValueError('Native operand business belongs to a different pilot window')
     if not business.get("execution_completed") or not business.get("qualified_native_operands"):
         raise ValueError("Target native operand capture is incomplete")
     if case.configuration is not None and (business.get("case") != case.name or native != case.native_directory()):
@@ -117,6 +119,8 @@ def main():
         report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',
                                                     report['native_business_sha256'], submitted)
         report['harness_source_drift'] = {'context_native': drift}
+        report['pilot_steps'] = case.pilot_steps
+    if case.pilot_steps is not None:
         report['pilot_steps'] = case.pilot_steps
     scalar_candidates = {}
     for rank, audit in audits.items():

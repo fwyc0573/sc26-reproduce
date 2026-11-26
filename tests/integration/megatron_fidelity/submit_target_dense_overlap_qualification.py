@@ -29,17 +29,26 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     task = Path(task or timing.TASK).resolve()
     evidence = case.evidence(task)
     if case.dense_te:
-        for key in ('native_submission', 'native_business', 'native_verified', 'cpu_qualification'):
+        for key in ('native_submission', 'native_business', 'native_verified'):
             timing.require(evidence[key].is_file(), f'{case.name}: missing native operand {key}: {evidence[key]}')
     native_owner = json.loads(evidence["native_submission"].read_text())
     native = json.loads(evidence["native_business"].read_text())
     native_verified = json.loads(evidence["native_verified"].read_text())
+    if case.pilot_steps is not None and native_owner.get('cpu_qualification'):
+        # Follow the very argument receipt that the released recorder used, including retry slots.
+        evidence['cpu_qualification'] = Path(native_owner['cpu_qualification'])
+        timing.require(timing.sha256(evidence['cpu_qualification']) == native_owner['qualification_sha256'],
+                       'Pilot recorder CPU argument receipt changed')
+    timing.require(evidence['cpu_qualification'].is_file(), f"{case.name}: missing native operand cpu_qualification")
     cpu = json.loads(evidence["cpu_qualification"].read_text())
     if case.cp > 1:
         from context_operands import binding
         binding(case, native, timing.sha256(evidence["native_business"]), "all")
     if case.dense_te:
         timing.require(native_owner.get("case") == case.name, f"{case.name}: foreign native operand release owner")
+    if case.dense_te:
+        timing.require(all(r.get('pilot_steps') == case.pilot_steps for r in (native, native_owner, native_verified)),
+                       'Native operand release belongs to a different pilot window')
     timing.require(native_owner["freeze_released"] and native_owner["owner_exit_code"] == 0
         and native_owner["terminal"]["phase"] == "Succeeded" and native_owner["image"] == IMAGE,
         "Native overlap operands must be successfully released")
@@ -106,7 +115,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         "plan_path": str(plan_path), "command": command, "recipe": recipe,
         "source_sha256": {str(path): timing.sha256(path) for path in paths},
         "scope": "CPU-only input identity and local-plus-peer reduction reconstruction; no training or timing evidence."}
-    if case.cp > 1:
+    if case.context_operands or case.pilot_steps is not None:
         plan.update(pilot_steps=case.pilot_steps)
     for path in (plan_path, receipt, output):
         timing.require(not path.exists(), "Dense overlap qualification marker already exists: " + str(path))
@@ -192,6 +201,8 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                             case = get_case(plan['case']).operand_window(plan.get('pilot_steps'))
                             business = json.loads(Path(plan['native_business']).read_text())
                             admit(case, business, report, plan['native_business_sha256'], 'all')
+                        if get_case(plan['case']).context_operands or plan.get('pilot_steps') is not None:
+                            timing.require(report.get('pilot_steps') == plan.get('pilot_steps'), 'Qualification pilot window changed')
                             receipt['qualification_sha256'] = timing.sha256(plan['qualification_report'])
                 receipt["freeze_released"] = phase in timing.TERMINAL_PHASES and receipt["source_hashes_unchanged"]
             except Exception as error:

@@ -12,7 +12,7 @@ from unittest.mock import patch
 from audit_old_dense_work import deterministic_backward
 
 
-def run_capture(argv):
+def run_capture(argv, *, fit_window=None):
     """Run capture_target_native.main under optional train_step determinism."""
     parser = argparse.ArgumentParser(description=__doc__, add_help=False)
     parser.add_argument("--target-source", type=Path, required=True)
@@ -59,7 +59,7 @@ def run_capture(argv):
     with ExitStack() as patches:
         patches.enter_context(patch.object(training, "train_step", train_step))
         patches.enter_context(patch.object(schedules, "backward_step", backward_step))
-        code = capture_target_native.main()
+        code = capture_target_native.main() if fit_window is None else capture_target_native.main(fit_window=fit_window)
 
     if code == 0 and "--prepare-only" not in remaining:
         if not step_modes or any(not modes or any(mode is not options.deterministic_backward for mode in modes)

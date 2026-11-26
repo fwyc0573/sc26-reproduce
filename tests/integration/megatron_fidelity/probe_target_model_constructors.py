@@ -48,6 +48,31 @@ def expected_control(case):
             "global_batch_size": case.global_batch, "train_iters": number("--train-iters")}
 
 
+def fit_argument_readback(case, args):
+    """Read scalar frozen options from the pinned parser, never from an argv echo."""
+    from target_timing_cases import training_arguments
+    argv = training_arguments(case, None)
+    observed = {}
+    i = 0
+    while i < len(argv):
+        flag = argv[i]
+        key = flag.removeprefix("--").replace("-", "_")
+        if not flag.startswith("--") or flag in observed or not hasattr(args, key):
+            raise ValueError(f"{case.name}: cannot read back frozen argument {flag}")
+        actual = getattr(args, key)
+        i += 1
+        raw = argv[i] if i < len(argv) and not argv[i].startswith("--") else None
+        if raw is None:
+            matches = actual is True
+        else:
+            matches = type(actual) in (str, float, int) and type(actual)(raw) == actual
+            i += 1
+        if not matches:
+            raise ValueError(f"{case.name}: resolved {flag}={actual!r} differs from frozen {raw!r}")
+        observed[flag] = actual
+    return observed
+
+
 def te_stage_matches(stage, case, rank, arguments):
     layers = int(arguments[arguments.index("--num-layers") + 1])
     pp_rank = rank // (case.world // case.pp)
@@ -111,6 +136,8 @@ def probe_te_control(options, ready, case):
         args = entry.parse_and_validate_args()
         model_cfg = gpt_config_from_args(args, vocab_size_from_tokenizer=False)
         resolved = resolved_control(args, model_cfg.transformer)
+        if options.fit_readback:
+            readback = fit_argument_readback(case, args)
         if resolved != expected_control(case):
             raise ValueError(f"Pinned constructor resolved a different configuration: {resolved}")
         overrides = dict(use_cpu_initialization=True, init_model_with_meta_device=True, perform_initialization=False)
@@ -145,6 +172,8 @@ def probe_te_control(options, ready, case):
               "constructor_overrides": overrides, "scope": "Real GPT/TE module tree, meta storage; Gloo singleton, "
               "logical groups, SM90 properties and CUDA availability metadata only. No forward, backward or CUDA kernels.",
               "source_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(sources)}}
+    if options.fit_readback:
+        report["resolved_fit_arguments"] = readback
     if case.cp > 1:
         report["cp_stream_fixture"] = "opaque constructor-only stream; no execution"
     with options.output.open("x") as stream:
@@ -157,6 +186,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target-source", type=Path, required=True)
     parser.add_argument("--ready-report", type=Path, required=True)
+    parser.add_argument("--fit-readback", action="store_true", help="Check every scalar frozen option on the pinned parser")
     parser.add_argument("--world-size", type=int, required=True)
     parser.add_argument("--temporary-directory", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

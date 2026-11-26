@@ -254,11 +254,16 @@ def qualify(case, business, audits, directory, business_sha, submitted=()):
 
 
 def require_release(case, owner, qualification_sha, rank):
-    need(owner.get('case') == case.name and owner.get('pilot_steps') == case.pilot_steps
-         and owner.get('freeze_released') and owner.get('owner_exit_code') == 0
-         and owner.get('terminal', {}).get('phase') == 'Succeeded'
-         and owner.get('qualification_sha256') == qualification_sha, rank, 'manifest binding',
-         'qualification is not the released CPU wire report')
+    released = (owner.get('case') == case.name and owner.get('pilot_steps') == case.pilot_steps
+                and owner.get('freeze_released') and owner.get('owner_exit_code') == 0
+                and owner.get('terminal', {}).get('phase') == 'Succeeded'
+                and owner.get('qualification_sha256') == qualification_sha)
+    if released:
+        return
+    if case.context_operands:
+        need(False, rank, 'manifest binding', 'qualification is not the released CPU wire report')
+    else:
+        raise ValueError(f'{case.name} rank {rank}: qualification is not the released CPU operand report')
 
 
 def inspect_te_stage(model, pp_rank, config, case):
