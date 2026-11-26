@@ -8107,3 +8107,32 @@ asks for; the review is asked to name anything missing.
 State at 21:45Z: four full-window strict replays running (iteration 5 of 15 at 21:40Z); CP1 control
 at 8 of 12 timed commands on both ranks; assignments `00f29975` and `f07f30a6` still queued behind
 another project's request.
+
+### 2026-11-26 08:08 HKT: elapsed-time observer v2 accepted on CPU (`61e9aea`)
+
+- Accepted codex-implement `80144513`, seven modified and three new files, report
+  `task_memory/.../codex-implement-80144513-a7c5-4343-96cf-0d4cf2ca0381/implementation.md`.
+  Background: the first elapsed-time instrument was refused because its own markers cost 22% to 60%
+  of the interval it measured. Review `fc0d9140` then fixed the method: method A only, a device
+  start distinguished from marker submission, replay-only handle work kept out of the prices, and a
+  matched marker-free control with a gate declared in advance — per rank and phase, the median
+  absolute paired relative difference at most 2% and every pair at most 5%, counterbalanced order,
+  control-against-control repeats, and the verdict `inconclusive` when the controls themselves fail
+  the noise budget.
+- Implemented as protocol `cp-attention-elapsed-v2`: new `attention_elapsed_rules.json`,
+  `attention_elapsed_plan.py` and `attention_dispatch_sites.py`; `context_attention_landmarks.py`
+  replaced its v1 rows with compact reusable events separated by purpose (installed, host,
+  selective, placement); `context_operand_runtime.py` now checks the qualified layout and the
+  native one-Work-per-batch histogram for report-only runs, completes surplus underlying fake Works
+  once during excluded restoration, and returns one logical Work to Transformer Engine.
+  `target_dense_timing_matrix.py:576` already excluded every `attention_replay` purpose from formal
+  timing, so no edit was needed there.
+- Lead verification reproduced the report's CPU checks. Prices come from full-window ordinals 5 to 9
+  pooled; ordinals 10 to 14 are held out.
+- Pending: the two-rank pilot (ranks 0 and 3, 29 launches per rank and 58 in total: 12 bare, 2
+  installed, 2 host-only, 4 selective, 9 sparse; about 108 minutes with two concurrent workers;
+  destination `.../target_dense_te_cp2_elapsed_v2_pilot_20261126`). The reader exits zero only for
+  `admitted`, and **even an admitted pilot leaves `freeze=false`**: the full window needs
+  `--window full`, a real full-diagnostic ledger receipt and 116 launches.
+- Known conflict to resolve by hand at consolidation: this line and the simulator line both changed
+  `context_operand_runtime.py`'s `begin` and Work handling.
