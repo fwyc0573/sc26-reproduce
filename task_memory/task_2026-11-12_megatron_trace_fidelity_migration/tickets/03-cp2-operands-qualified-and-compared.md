@@ -127,7 +127,16 @@ forward issuer can submit dependent work relative to the first drain return and 
 because without it the predicted step is only bounded, not priced. The third needs that same
 measurement plus a new registered case.
 
-Also open: refusal cases against the formal manifest (criterion 2); the native late-peer diagnostic
+Criterion 2 closed 2026-11-26 (`test_report_2026-11-26_cp2_operand_refusals.md`). A wrong peer, a
+swapped round and a missing final key/value-gradient exchange already refused; an operand restored
+into its destination but never waited on did not, because replay retired the receive from the pending
+inventory when the exchange was posted rather than when a consumer waited. The receive is now retired
+by the shared copy completion, so an unwaited one survives to the exhaustion check and refuses. All
+four are pinned against the released manifest and against a small four-rank qualification built from
+real BF16 blocks. The negative control against the unmodified implementation fails only the
+unconsumed case, which is the intended shape.
+
+Also open: the native late-peer diagnostic
 (review `bf6c98bb`), whose pairing and device identity are now repaired — all four ranks resolve with
 twelve drain and twelve join pairs — but whose policy selection is still withheld because the
 captured timestamp uncertainty spans the inequality the rule must decide; and the matched numerical
@@ -137,7 +146,7 @@ comparison.
       replay consumes them in order. Replay copies the qualified payload into the original
       destination tensor or view, preserving its storage, offset, shape, dtype and aliases, and
       orders the copy before the first consuming stream reads it.
-- [ ] A wrong peer, a swapped round, a missing final gradient exchange or an unconsumed operand fails
+- [x] A wrong peer, a swapped round, a missing final gradient exchange or an unconsumed operand fails
       before any timing is admitted, naming the rank and the exchange.
 - [x] Loss, gradients and optimizer state after replay match the native run for this case, so the
       compute being timed is the compute the native run did. The loss returned by each last-stage

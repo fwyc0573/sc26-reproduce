@@ -8974,3 +8974,46 @@ large files with `du` or `stat -c %b`, not with `find -size` or `ls -l`, before 
   final key/value-gradient exchange and an unconsumed operand must each fail on the real admission
   path before timing is admitted, naming the rank and the exchange. CPU-only, no GPU, chosen because
   it is independent of the pricing question and closes a criterion outright.
+
+## 2026-11-26, later still: ticket 03's criterion 2 is closed
+
+- completed (codex-implement `71dbd21f-8935-42e2-8766-1720893e87ec`, outcome `implemented`, report
+  `test_report_2026-11-26_cp2_operand_refusals.md`): three of the four named faults already refused.
+  A wrong peer, a swapped round and a missing final key/value-gradient exchange each fail at the
+  endpoint or wire-byte check with the rank and the exchange in the message. The fourth did not. An
+  operand restored into its destination tensor but never waited on was admitted, because
+  `ContextOperands` retired the qualified receive from the pending inventory when the exchange was
+  posted. The end-of-step exhaustion check therefore could not see it, and the step's timing would
+  have covered work the native run did not do.
+
+  The repair is one change of ownership, not a new checker: the receive is retired by the shared
+  `CopyCompletion`, when the library waits on the exchange and orders its consuming stream. An
+  unwaited receive survives to the existing `unused record` check and refuses. A failed wait now also
+  refuses rather than returning False into the caller.
+
+- Lead review: the diff is 28 lines in `context_operand_runtime.py` plus the new test file, its 32 KB
+  fixture, and a five-line portability change to `test_released_cp2_strict_content_only` that binds
+  the case configuration to the canonical simulator checkout explicitly rather than depending on
+  being run from there. No production admission rule, manifest format, protocol, budget or refusal
+  severity moved, and the foreign-identity refusal tests are untouched.
+
+  Independent rerun in the lead's own scratch: `test_context_operand_refusals.py` **8 passed**; the
+  replay and work-audit group (`test_replay_costs`, `test_work_audit_optimizer`,
+  `test_work_audit_moe_snapshot`, `test_work_audit_tensor_identity`, `test_context_attention_landmarks`)
+  **49 passed**; the matrix group (`test_target_dense_timing_matrix`, `test_target_overlap_operands`,
+  `test_target_timing_cases`) **406 passed**, which includes the released strict content test. That is
+  463 of the report's 478. The remaining 15, `test_context_exchanges.py`, spawn Gloo subprocesses and
+  cannot run from the lead's network namespace: the transport fails with
+  `gloo/transport/tcp/device.cc:186 rv != -1 … Operation not permitted`. The executor ran them on the
+  host; this is the same namespace limit recorded on 2026-11-19, not a defect.
+
+  The negative control was reproduced rather than taken on trust. Running the new test file against
+  the unmodified implementation in the simulator checkout gives **1 failed, 4 passed, 3 deselected**,
+  with only `test_timed_completion_requires_consumer[unconsumed]` failing on `DID NOT RAISE`. The
+  change therefore adds exactly the one missing refusal.
+
+- One limit worth stating plainly, from the report and not contested: consumption here means the
+  library waited on the exchange and ordered its consuming stream. Neither the manifest nor the Work
+  record can prove a later kernel actually read a particular address after a successful wait, and
+  identical bytes at an otherwise correct endpoint cannot reveal their provenance. The controls
+  distinguish endpoint identity, file identity and consumer ordering, and claim nothing beyond that.
