@@ -49,10 +49,30 @@ This is a loud failure rather than a silent wrong number, which is the better of
 blocks the numerical phase: this transfer is the biggest single cost in the step and it appears only
 when context parallelism is above 1.
 
-**Still to confirm.** That the control case at context parallelism 1 has no such all-reduce, which is
-what the reasoning above predicts, by reading the control recorder's rank samples. Until that is
-checked, the claim "exists only because context parallelism is enabled" is an inference from
-Megatron's grouping rule, not an observation.
+**Confirmed against the control case, 2026-11-26.** The control case's CPU qualification report
+(`target_dense_te_cp1_s4096_pp4_operands_20261126cp1s4096pp4operands_pilot2.json`) lists every
+reduction it captured, so this needed no further GPU time. At context parallelism 1 the same gradient
+bucket reduction is issued, but on a **single-member group**, and the element counts are identical to
+the context-parallel-2 case stage for stage:
+
+| Pipeline stage | Control, context parallelism 1 | Experiment, context parallelism 2 | Elements |
+|---|---|---|---:|
+| 0 | members `[0]` | members `[0, 1]` | 1,837,531,136 |
+| 1 | members `[1]` | members `[2, 3]` | 1,611,038,720 |
+| 2 | members `[2]` | members `[4, 5]` | 1,611,038,720 |
+| 3 | members `[3]` | members `[6, 7]` | 1,820,762,112 |
+
+This is the observation the claim needed, and it is stronger than the original prediction. The group is
+not absent at context parallelism 1; it is a group of one, which makes the reduction a no-op and
+carries no traffic. The per-stage element counts are equal across the two cases, which is what
+Megatron's grouping rule requires: context parallelism changes the *membership* of the gradient
+reduction group without changing what each stage owns. So the traffic exists only because context
+parallelism is above 1, while the collective itself is present either way.
+
+The same report also shows the tied word-embedding reduction of I002 at context parallelism 1, with
+shape `[51200, 4096]` on members `[0, 3]` — the first and last pipeline stage, matching `[0, 6]` and
+`[1, 7]` in the experiment case. This confirms I002's scope note: that defect needs only a pipeline
+degree above 1, not context parallelism.
 
 ## I003: every strict single-GPU replay child fails at four pipeline stages
 
