@@ -8230,3 +8230,55 @@ remedy; it is to be measured before the CP2 matrix is planned.
   `exp-1126-051630-512691`: rank 3 100.4 s and 73.9 s, rank 0 137.8 s and 95.3 s per step.
   The result decides whether a four-mode repetition of `dense_te_cp2` fits the 105-minute unit
   limit.
+- **Correction (see the next entry): the premise of this change was wrong.** Operand block reads are
+  not what makes a replay step slow, so the expectation stated above — a shorter step from reading
+  concurrently — was not met. The change is kept because it is harmless and its per-block checks are
+  unchanged, but it delivers no established gain and it is not a remedy for the unit limit.
+
+### 2026-11-26 07:55 HKT: concurrent reads give no established gain; the replay's wall time is the audit
+
+- Measurement: the same two-step marker-free timed replay of the released pilot operands, before and
+  after `b66f22a`, one H800 per rank. Rank 3: 100.4 s / 106.6 s then 73.9 s / 71.9 s. Rank 0:
+  137.8 s / 129.3 s then 95.3 s / 85.8 s. Jobs `exp-1126-051630-512691` (before) and
+  `exp-1126-072533-964862` (after, node `gpu-h800-0178`). Different nodes, single runs per cell, and
+  the cloud-volume cache state was not controlled, so the lead reads this as **no established
+  gain**, not as a regression. Both ranks' business reports have `passed=true`. Executor label
+  `cp2-reads-gpu-1126`, evidence `/data/ycfeng/tmp/cp2-reads-20261126/`.
+- Diagnosis: a `cProfile` run of the same replay (rank 0, two steps, one H800,
+  `/data/ycfeng/tmp/cp2-reads-20261126/rank0_profile.txt`; steps 96.9 s and 63.3 s, process 226.8 s
+  including about 65 s of startup) locates the cost in the verification machinery, not in storage:
+  `_hashlib.HASH.update` 32.5 s self over 16,870 calls, `torch.Tensor.cpu` 18.4 s over 443 calls,
+  `torch.serialization.load_tensor` 17.4 s over 511 calls, `torch.serialization._load` 15.0 s,
+  `audit_old_dense_work.py:45 _cpu_identity` 4.6 s self and 12.2 s cumulative. The real attention
+  compute, `transformer_engine_torch.fused_attn_fwd`, is 2.3 s over 512 calls. So each step pays for
+  copying tensors to the host, hashing them, and loading the reference tensors that
+  `target_dense_replay.py:94` compares against.
+- Consequence: project rule keeps this hashing outside every measured interval, so no timing sample
+  is corrupted; the cost is wall time only, which is exactly what the unit limit counts. The
+  decision on how to make the `dense_te_cp2` matrix executable therefore went to codex-review
+  `4b948c85-08cc-4dd6-af01-1cf250646d1f` with this evidence
+  (`task_memory/.../codex/review_request_cp2_unit_duration_1126.md`, written in the timing-units
+  checkout).
+- Lesson recorded: the lead implemented a remedy before measuring the cause. Measure first.
+
+### 2026-11-26 08:10 HKT: two forward peer-dependency edges and a provenance-gated selector accepted (`e7aa5a2`)
+
+- Accepted codex-implement `f07f30a6-22be-4e59-9118-7510e65ee89f`, eight files as assigned, report
+  `task_memory/.../codex-implement-f07f30a6-22be-4e59-9118-7510e65ee89f/implementation.md`.
+- What it adds: `megatron-sim-engine/src/core/context_attention.py` now carries
+  `PeerHolds(partial_start, drain_return)` separately from the three `ForwardLanes` values, so the
+  simulator can represent "the local partial start is held from the peer's post" and "the host issue
+  is held until the first drain returns" without moving the post. `context_budget.py` versions the
+  frozen artifact to `qualified-cp-role-medians-v5` carrying `lane_regime.peer_holds`, and
+  `delayed_release_policy(control, rank_row)` is the single per-rank selection point; it refuses the
+  three counterexamples of review `bf6c98bb` and refuses v1 controls without native provenance.
+  `simulate_trace_step.py:183` binds the conditions before the graphs are built, and
+  `context_budget_analysis.py:384` takes both forward start landmarks from first device activity
+  instead of host launch.
+- Lead verification, independent of the report: 60 focused tests passed; structural anchor
+  **411.97 ms** with 768 transfers and 1,610,612,736 bytes; budget probe exit 0; both real pilot
+  reports exit 0 with rank 0 `forward_overlap['stage=0/position=0']['verdict_counts'] ==
+  {'serial-in-issue-order': 64}` and rank 3 present; `git diff --check` clean; no path outside the
+  eight authorized files.
+- Consequence: existing v4 artifacts must be regenerated from their inputs. No hold is established
+  yet — only representable. Establishing one needs the native four-rank late-peer diagnostic.
