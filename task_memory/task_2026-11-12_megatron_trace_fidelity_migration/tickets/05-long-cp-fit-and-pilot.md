@@ -100,10 +100,18 @@ the measurement genuinely decides.
 to change the parallel configuration permits a four-stage pipeline, which cuts the dominant state
 term roughly in half and is estimated to leave about 30 GiB of headroom at the **full 32-layer**
 depth. That geometry, recorded in `requirements.md` as option B, is the proposed shape for this
-screen's first rung; the 32-to-28 depth ladder registered here is retained as the named fallback
-behind a bounded qualification attempt, because the strict replay route does not support four
-pipeline stages today. Where depth is reduced, it is reduced symmetrically on both stages in both
-cases, under new names, and nothing else about the workload changes.
+screen's first rung; the 32-to-28 depth ladder registered here is retained as the named fallback.
+Where depth is reduced, it is reduced symmetrically on both stages in both cases, under new names,
+and nothing else about the workload changes.
+
+**The four-stage route was qualified on CPU the same day** (`effb6aa`,
+`test_report_2026-11-26_pp4_qualification.md`), so the fallback is not needed. Both four-stage cases
+are registered and all four stations accept them on fixtures. The two four-stage names still refuse
+as memory fit rungs, which is correct: this screen's ladder is a pair protocol and admitting them is
+a separate decision taken once the first rung's shape is settled. The screen's own expectation
+changes accordingly — at four stages the estimated reserved peak is about 50,704 MiB against 81,920,
+so the first rung is expected to **fit** at full depth rather than to fail, and the screen's job
+becomes confirming that rather than walking down the ladder.
 
 The decision thresholds are declared here, before the data exists, and may not be revised after
 seeing it:

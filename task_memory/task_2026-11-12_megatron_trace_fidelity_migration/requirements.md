@@ -692,3 +692,20 @@ therefore retained, not retired, and re-sequenced behind a bounded four-stage at
 The user's authorization permits this geometry change and a larger submission. It does not waive the
 fit screen or the price gates, and the arithmetic above remains arithmetic.
 
+**The admission check passed on the same day (2026-11-26, commit `effb6aa`).** All four stations
+accept the four-stage geometry on CPU fixtures at both context-parallel degrees, so the fallback is
+not needed and the depth ladder stays a fallback rather than becoming the plan. The six blockers were
+real and all six were widened onto the pipeline degree the registry already carries, not onto a case
+name. Two results are worth keeping because they were derived independently of my own arithmetic and
+agree with it: the per-step receipt count is 24 at one context-parallel rank and 48 at two, where the
+superseded rule expected 32; and the reconciled context-parallel traffic is 96 transfers of 32 MiB
+per rank-step, which is the 3 GiB preload figure the unit correction arrived at separately. One
+latent defect surfaced on the way: at four stages an interior stage owns neither copy of the tied
+embedding weight, and the previous capture would have taken the identity of nothing.
+
+What is still closed: there is no four-stage recording, no measured fit, no measured transport price
+and no predicted-versus-observed error. The first experiment that can supply the missing evidence is
+this case's own structural capture — one node, eight H800, fifteen iterations with only the last
+traced — followed by the wire gate on a network-capable host. The two-step operand recording after it
+would store about 48 GiB of context-parallel sends alone.
+
