@@ -136,6 +136,19 @@ four are pinned against the released manifest and against a small four-rank qual
 real BF16 blocks. The negative control against the unmodified implementation fails only the
 unconsumed case, which is the intended shape.
 
+Criterion 4 is measured but not closed (`test_report_2026-11-26_cp2_io_outside_timed.md`,
+2026-11-26). Coverage, non-vacuity and a failing control all pass, and no exclusion was missing: only
+the in-place restore needs an active range, because qualified file loads and staging finish before
+the captured step starts and native recording runs in a timing-off audit. Containment passes
+everywhere it can currently be observed — all 7,680 copies in the four-rank CPU schedule fall between
+their exclusion clock reads and the retained segments reproduce all 320 reported CMD durations, and
+all 1,536 bounded copies in the archived H800 pilot slots fall inside their cuts. What is missing is
+containment on the **formal** H800 runs: those runs recorded operands and checked strict replay but
+did not retain timed CMD event pairs for ranks 0-3 at steps 5-14, and neither a strict replay nor a
+summed CMD duration can recover those endpoints. The retention needed is each parent's start and
+stop, its ordered cuts, and the copy bounds within each cut, bound to the formal manifest. It costs
+no separate allocation and should ride along with the next formal capture.
+
 Also open: the native late-peer diagnostic
 (review `bf6c98bb`), whose pairing and device identity are now repaired — all four ranks resolve with
 twelve drain and twelve join pairs — but whose policy selection is still withheld because the

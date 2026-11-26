@@ -9027,3 +9027,42 @@ large files with `du` or `stat -c %b`, not with `find -size` or `ls -l`, before 
   `replay_io_range`; what is missing is evidence that the exclusion covers every path, that the
   excluded ranges and the timed interval are disjoint for every step, rank and exchange, that the
   exclusion removes non-zero work, and that the containment check can fail. CPU-only, no GPU.
+
+## 2026-11-26, last: the excluded ranges are now shown, and one gap is named
+
+- completed (codex-implement `b5cd4b8f-e939-426c-858b-0b265f62b94f`, outcome `partial`, report
+  `test_report_2026-11-26_cp2_io_outside_timed.md`): the interval evidence for ticket 03's criterion
+  4. Three of the four things the criterion needs are established. Coverage: four ranks x 15 steps x
+  192 exchanges, 11,520 qualified BF16 reads, stages and destination restores, in native, strict and
+  timed modes and in both endpoint orders. Non-vacuity: the restored bytes are checked, the formal
+  native receipt accounts for 24,159,191,040 context-parallel bytes and 169.102 summed rank-seconds
+  writing them, and an archived diagnostic identifies 384 actual 2 MiB device-to-device transfers. A
+  failing control: moving the final rank-3 gradient copy past the range exit preserves the
+  destination digest but is detected, and the regression
+  `test_copy_after_range_is_detected` expects that refusal.
+
+  Containment passes everywhere it can currently be observed. All 7,680 copies across the 40 measured
+  CPU rank-steps fall between their exclusion clock reads, and the retained segments reproduce all
+  320 reported CMD durations. In the eight archived H800 pilot slots all 1,536 bounded copies fall
+  inside their cuts. One pilot parent, as an example: rank 0's first forward CMD keeps
+  `[0, 3.808864)` ms, excludes `[3.808864, 4.006048)` ms and resumes to `9.236448` ms, with
+  independent producer-stream markers bounding the copy at `[3.895392, 3.989312]` ms inside that cut.
+
+  The structural finding is that only the in-place restore needs an active range at all: qualified
+  file loads and staging finish before the captured step starts, and native recording runs in a
+  separate timing-off audit. No exclusion was missing.
+
+- Decision: criterion 4 stays open, and the reason is named rather than left as a judgement call.
+  Containment on the **formal** H800 runs cannot be shown from what those runs retained: they
+  recorded operands and checked strict replay but kept no timed CMD event pairs for ranks 0-3 at
+  steps 5-14, and neither a strict replay nor a summed CMD duration can recover the endpoints. The
+  retention required is each parent's start and stop, its ordered cuts, and the copy bounds within
+  each cut, bound to the formal manifest. That is a capture-side change costing no separate
+  allocation, so it should ride along with the next formal capture rather than justify its own run.
+
+- Lead review: no production file changed this time. The diff is two new files and an eight-line
+  fixture refactor that exposes the existing four-rank qualification for all ranks while preserving
+  the rank-zero fixture and its eight cases. Independent rerun: the new `test_context_io_intervals.py`
+  **13 passed**, `test_context_operand_refusals.py` **8 passed**, and the matrix and replay groups
+  together **455 passed** (406 + 49), unchanged. `test_context_exchanges.py` again could not run here
+  for the Gloo namespace reason recorded above.
