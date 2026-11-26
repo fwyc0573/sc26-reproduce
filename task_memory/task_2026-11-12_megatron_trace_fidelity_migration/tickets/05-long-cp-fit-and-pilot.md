@@ -37,11 +37,13 @@ things that must be true before the store is written.
 
 **Blocked by:** None (can start immediately; the registration and contract work is CPU-only).
 
-**Status:** in-progress — both long cases registered and CPU-verified 2026-11-26 (commit `3501e48`,
-454 tests locally plus the 15 Gloo exchange tests on the host). The first criterion passes. The second
-passes for every path that can resolve today; three interfaces are deliberately left refusing until
-the measurement they need exists, named under the criterion. The remaining criteria need a GPU
-allocation, which the fit route below is what makes safe to ask for.
+**Status:** in-progress — waiting on a GPU allocation. Everything that can be done on CPU is done as
+of 2026-11-26 (commits `3501e48`, `d86f4ce`, `321e3d8`; 531 tests verified by the lead plus the 15
+Gloo exchange tests on the host). The first criterion passes. The second passes for every path that
+can resolve today. The price basis for the third is chosen. The fit screen route for the fourth is
+built and its artifacts are demonstrably refused by every formal consumer, but **no rung has been
+measured**, so there is no fit verdict. The first rung needs about 19 GPU workers at a peak of four
+H800 cards and roughly 4.2 GPU-hours.
 
 **The lead's pre-measurement estimate of the fit, 2026-11-26.** This is arithmetic on the observed
 short-case figures, not a measurement, and the screen below is what decides. It is recorded here
