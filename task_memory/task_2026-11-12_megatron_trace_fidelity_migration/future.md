@@ -81,3 +81,21 @@ for the final merge: after the trace-fidelity branches are consolidated, release
 refused from the merged checkout although no byte changed. Likely remedy, not started: the readers
 compare sources relative to the repository root recorded in the evidence, so that no re-recording
 is needed; the change touches files that running jobs bind, so it waits until no job binds them.
+
+### The fit screen spends a full case on a decision already made (2026-11-26, deferred)
+
+`submit_fit_screen.walk` runs both members of a depth rung before reading the rung's verdict. When
+the first member returns a measured non-fit, the rung is already decided, so the second member's
+recorder, qualification and eight measurement workers buy nothing. Roughly one recorder of about
+1,429 s plus eight short workers.
+
+Deliberately not changed. The pair order puts the one-rank control first, which de-risks the route
+itself on the cheaper case before the two-rank case commits a four-GPU structural capture, and that
+protection is worth more than the saving. The saving would only materialize in the branch where the
+one-rank control is the member that fails, which the staging arithmetic makes unlikely — it has no
+context-parallel staging at all. Acting on it would also reshape just-verified control flow and the
+published-receipt count its tests assert.
+
+Revisit only if a measurement shows the one-rank control failing at a rung, or if the screen is ever
+run over more than two rungs, where the wasted fraction grows.
+
