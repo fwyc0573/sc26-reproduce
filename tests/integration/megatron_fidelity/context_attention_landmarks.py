@@ -21,6 +21,39 @@ PROTOCOL = 'cp-attention-elapsed-v1'
 TE_SOURCE = '4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5'
 
 
+def pinned_attention(te):
+    if sha256(Path(te.__file__).read_bytes()).hexdigest() != TE_SOURCE:
+        raise ValueError('Unregistered Transformer Engine attention landmark sites')
+    return te.AttnFuncWithCPAndKVP2P
+
+
+@contextmanager
+def forward_sites(cuda, fwd, active, scope, joined):
+    """Both instruments bracket TE's actual stream contexts and the final wait_stream."""
+    select, join = cuda.stream, cuda.Stream.wait_stream
+
+    def lane(stream):
+        ctx = select(stream)
+        frame = sys._getframe(1)
+        if not active() or frame.f_code is not fwd:
+            return ctx
+        sweep = frame.f_locals['i']
+        slot = frame.f_locals['flash_attn_streams'].index(stream)
+        @contextmanager
+        def selected():
+            with ctx, scope(sweep, slot):
+                yield
+        return selected()
+
+    def finish(stream, other):
+        if not active() or sys._getframe(1).f_code is not fwd:
+            return join(stream, other)
+        return joined(stream, other)
+
+    with patch.object(cuda, 'stream', lane), patch.object(cuda.Stream, 'wait_stream', finish):
+        yield
+
+
 def source_policies(case, target, packages):
     return budget_source_paths(case, target, packages) | {
         Path(__file__): 'instrument', Path(__file__).with_name('report_attention_landmarks.py'): 'reported'}
@@ -178,14 +211,12 @@ class AttentionLandmarks:
     def causal_pair(self, operands, te, runtime, dist):
         from report_attention_landmarks import check_exchange
 
-        if sha256(Path(te.__file__).read_bytes()).hexdigest() != TE_SOURCE:
-            raise ValueError('Unregistered Transformer Engine attention landmark sites')
         cuda, cp, capture = self.cuda, self.cp, self.capture
-        function = te.AttnFuncWithCPAndKVP2P
+        function = pinned_attention(te)
         fwd, bwd = function.forward.__code__, function.backward.__code__
         begin, end, operation = cp.begin, cp.end, capture.operation
         te_post, batch, exchange = te.flash_attn_p2p_communicate, dist.batch_isend_irecv, cp.exchange
-        select, join = cuda.stream, cuda.Stream.wait_stream
+        join = cuda.Stream.wait_stream
         record, wait_event, drain = cuda.Stream.record_event, cuda.Stream.wait_event, runtime.CopyCompletion.wait
 
         @wraps(te_post)
@@ -269,25 +300,14 @@ class AttentionLandmarks:
                 self.draining.reset(active)
                 self.block.reset(block)
 
-        def lane(stream):
-            ctx = select(stream)
-            frame = sys._getframe(1)
-            if self.inv.get() is None or frame.f_code is not fwd:
-                return ctx
-            i = frame.f_locals['i']
-            slot = frame.f_locals['flash_attn_streams'].index(stream)
+        @contextmanager
+        def lane(i, slot):
             role = 'partial' if slot == i else 'correction'
-            @contextmanager
-            def selected():
-                with ctx:
-                    self.mark(role + '.start', block=slot, lane=slot)
-                    yield
-                    self.mark(role + '.end', block=slot, lane=slot)
-            return selected()
+            self.mark(role + '.start', block=slot, lane=slot)
+            yield
+            self.mark(role + '.end', block=slot, lane=slot)
 
         def joined(stream, other):
-            if self.inv.get() is None or sys._getframe(1).f_code is not fwd:
-                return join(stream, other)
             self.mark('join.start', stream=stream, source_stream=other.cuda_stream)
             token = self.joining.set(True)
             try:
@@ -336,10 +356,11 @@ class AttentionLandmarks:
             for obj, attr, fn in ((cp, 'begin', lambda group: self.begin(begin, group)), (cp, 'end', lambda: self.end(end)),
                     (capture, 'operation', lambda *a, **kw: self.operation(operation, *a, **kw)),
                     (cp, 'exchange', qualified), (te, 'flash_attn_p2p_communicate', post),
-                    (dist, 'batch_isend_irecv', transport), (cuda, 'stream', lane),
+                    (dist, 'batch_isend_irecv', transport),
                     (cuda.Stream, 'record_event', record_ready), (cuda.Stream, 'wait_event', wait),
-                    (cuda.Stream, 'wait_stream', joined), (runtime.CopyCompletion, 'wait', work_wait)):
+                    (runtime.CopyCompletion, 'wait', work_wait)):
                 stack.enter_context(patch.object(obj, attr, fn))
+            stack.enter_context(forward_sites(cuda, fwd, lambda: self.inv.get() is not None, lane, joined))
             for phase in ('forward', 'backward'):
                 stack.enter_context(patch.object(function, phase, self.invocation(getattr(function, phase), phase)))
             yield

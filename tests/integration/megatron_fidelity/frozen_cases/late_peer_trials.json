@@ -1,0 +1,15 @@
+{
+  "case": "dense_te_cp2",
+  "conditions": ["undisturbed", "late-peer", "sham"],
+  "microbatch": 0,
+  "invocations": [1, 5, 9, 13],
+  "delay_ns": 10000000,
+  "signal_timeout_ns": 30000000000,
+  "clock_error_ns": 1000,
+  "control_tolerance_ns": 750000,
+  "environment": {"CUDA_DEVICE_MAX_CONNECTIONS": "1", "TORCH_NCCL_BLOCKING_WAIT": null, "NCCL_BLOCKING_WAIT": null},
+  "device": "H800",
+  "te_version": "2.20.2",
+  "excluded_runs": [],
+  "excluded_sha256": []
+}

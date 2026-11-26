@@ -46,13 +46,23 @@ def main():
     parser.add_argument("--case")
     parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--record-overlap-events", action="store_true")
+    parser.add_argument("--late-peer-plan", type=Path)
     options, training_args = parser.parse_known_args()
+    peer_plan = None
+    if options.late_peer_plan is not None:
+        from late_peer_plan import verify_design
+        peer_plan = json.loads(options.late_peer_plan.read_bytes())
+        peer_case = verify_design(peer_plan)
+        if (options.case != peer_case.name or options.warmup_steps != peer_plan['warmup_steps']
+                or options.timing_mode != "nvtx" or options.audit_work or options.prepare_only
+                or options.record_overlap_events or training_args != peer_plan['arguments']):
+            parser.error("Late peer plan needs its registered case, arguments and separate native NVTX window")
     if options.pilot_steps is not None and not (options.case and options.audit_work):
         parser.error("Pilot window requires a named untimed native operand audit")
     if options.record_overlap_events and not any(
             argument == "--overlap-grad-reduce" for argument in training_args):
         parser.error("Overlap event observation requires --overlap-grad-reduce")
-    if options.case and not (options.prepare_only or options.audit_work or options.timing_mode == "on"):
+    if options.case and not (options.prepare_only or options.audit_work or options.timing_mode == "on" or peer_plan):
         parser.error("A timing case is only valid for CPU preparation, operand audit or a structural trace")
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
         parser.error("Work audit requires timing-mode off and actual native execution")
@@ -69,7 +79,7 @@ def main():
         case = get_case(options.case).operand_window(options.pilot_steps)
         if not (options.prepare_only or options.audit_work or case.dense_te and case.cp > 1):
             parser.error("A named structural trace requires a dense context-parallel TE case")
-        if case.configuration is None or training_args != training_arguments(case, None):
+        if case.configuration is None or (not peer_plan and training_args != training_arguments(case, None)):
             parser.error("Native operand training arguments differ from the registered case")
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
     import torch
@@ -199,6 +209,10 @@ def main():
                 identity_paths.extend(source_paths(case, target, Path(torch.__file__).resolve().parents[1]))
                 cp = ContextOperands(case, capture.directory / "context", "native")
                 stack.enter_context(cp.installed(audit=capture))
+            if peer_plan is not None:
+                import late_peer_native
+                report['late_peer'] = {}
+                stack.enter_context(late_peer_native.installed(peer_plan, args.rank, capture, torch, report['late_peer']))
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                 entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
         report["execution_completed"] = True
