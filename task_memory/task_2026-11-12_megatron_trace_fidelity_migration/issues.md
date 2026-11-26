@@ -56,8 +56,8 @@ Megatron's grouping rule, not an observation.
 
 ## I003: every strict single-GPU replay child fails at four pipeline stages
 
-**Status:** open, found 2026-11-26, cause not yet established. The deciding evidence is the child's own
-log on the cloud volume, which the lead's namespace cannot read; it has been requested.
+**Status:** open, found 2026-11-26. The two failing exceptions are now read from the children's own
+logs and recorded below; the remaining unknown is which single defect produces both.
 
 **What was observed.** The memory screen runs three measurement modes. The two distributed modes pass
 and the strict mode fails, in all eight of its children:
@@ -99,13 +99,38 @@ assumed:
 | Non-sum scalar reductions without a schedule | integer sums and min/max scalars are order-independent and bypass the schedule by `exact_scalar_reduction` |
 | Unpublished gradient bucket layout | `ddp_bucket` is only recorded when the recorder was given a bucket binding, which only an overlap case does, so the bucket branch is not reached |
 
-**Leading explanation, not yet evidence.** This is the first geometry in the task with more than two
-pipeline stages, and the strict replay reconstructs a four-stage schedule on one GPU. The collective
-order and count of a four-stage schedule with four in-flight microbatches is exactly what the strict
-comparison checks hardest, and `target_dense_fake_work.py:257` routes the qualification into the
-replay only when the pipeline degree exceeds two, so that branch has never run before. The remaining
-candidate raises are all inside the run itself: a collective count or order mismatch, a local operand
-mismatch, or a non-exact final comparison.
+**The actual failure, read from the children's own logs.** The eight children do not fail in one way.
+They fail in exactly two ways, and the split follows the role of the pipeline stage:
+
+| Ranks | Pipeline stage | Exception | Raised at |
+|---|---|---|---|
+| 1, 2 | interior | `Fake pipeline schedule did not consume all native steps` | `target_dense_replay.py:156` |
+| 0, 3 | first and last | `Fake local collective input differs from native; replay refused` | `dense_reduction_replay.py:248` |
+
+Both repetitions produce the same message on the same rank, so each symptom is reproducible and tied
+to the stage's position rather than to a node or a run.
+
+**What each symptom means.** The interior ranks reach the end of training with fewer completed
+training steps than the native capture recorded: `ordinal` counts completed `train_step` calls and the
+guard fires when it does not reach the two-step window. The first and last ranks get further — far
+enough to perform reductions — and are refused because a tensor they computed locally does not match
+the native operand bit for bit. The first and last stages are the two that own the embedding and loss
+reductions, so they are the only ranks that reach a reduction at all; the interior ranks have nothing
+to compare.
+
+**Why one cause can produce both.** A wrong pipeline boundary would make interior stages run a
+different number of forward and backward passes, and would make the boundary stages compute gradients
+from the wrong activations, which then fail the bitwise operand check. The two symptoms are therefore
+consistent with a single defect in how the replay models a four-stage schedule, but that is an
+inference: it needs the full traceback and the completed-step count from one rank of each kind to
+become an observation, and those have been requested.
+
+**Why this geometry is the first to show it.** Four stages is the first pipeline degree above two in
+this task. Interior stages exist only when the degree exceeds two, so until now every rank was a
+boundary stage, and a four-stage one-forward-one-backward schedule has warmup, steady and cooldown
+phases whose per-stage shape has never been replayed before. `target_dense_fake_work.py:257` also
+routes the qualification into the replay only when the pipeline degree exceeds two, so that branch
+has never executed either.
 
 **Consequence for the plan.** This is an accuracy-path defect, not a memory result, so it does not
 change the fit conclusion or the geometry. It does block the strict mode's contribution to the rung,
