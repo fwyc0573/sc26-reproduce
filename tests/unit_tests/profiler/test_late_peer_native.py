@@ -45,11 +45,14 @@ def recording(path,plan,rank,scenario):
         create table CUPTI_ACTIVITY_KIND_KERNEL(start,end,streamId,globalPid,correlationId,shortName,deviceId,contextId);
         create table CUPTI_ACTIVITY_KIND_CUDA_EVENT(deviceId,contextId,eventId,streamId,globalPid,correlationId,deviceTimestamp);
         create table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION(deviceId,contextId,eventId,streamId,globalPid,correlationId);
+        create table TARGET_INFO_CUDA_CONTEXT_INFO(processId,contextId,deviceId);
         create table TARGET_INFO_CUDA_STREAM(processId,contextId,streamId,priority);''')
     names = ['cudaLaunchKernel','cudaEventRecord','cudaStreamWaitEvent','ncclDevKernel_SendRecv','attention', 'cudaEventSynchronize','cudaEventQuery','cudaEventRecordWithFlags']
     conn.executemany('insert into StringIds values(?,?)',enumerate(names))
     state = settings(plan,rank)
     if scenario=='poll':state.update(blocking_wait=True,environment=dict(state['environment'],TORCH_NCCL_BLOCKING_WAIT='1'))
+    # The export populates kernel and context devices; synchronization rows stay at zero on every rank.
+    conn.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(?,?,?)',(state['pid'],1,rank))
     conn.executemany('insert into TARGET_INFO_CUDA_STREAM values(?,?,?,?)',[(state['pid'],1,s,0) for s in (7,13,22)])
     clock = {}; pid=state['pid']<<24; tid=pid+state['pid']
     for t in rank_trials(plan,rank):
@@ -72,7 +75,7 @@ def recording(path,plan,rank,scenario):
             ident=next(seq);conn.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,?)',(time(a),time(b),thread,ident,names.index(name),0));return ident
         def kernel(a,b,start,end,stream,kind='attention',thread=tid):
             corr=api(a,b,'cudaLaunchKernel',thread);conn.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,?,?,?,?,?,?)',
-                (time(start),time(end),stream,pid,corr,names.index(kind),0,1))
+                (time(start),time(end),stream,pid,corr,names.index(kind),rank,1))
         scope(-4,450,'dense_native_sample',rank=rank,sample=t['step'])
         scope(-3,449,'cmd_trace',rank=rank,op='forward_step',state='steady',stage=t['stage'],batch=t['mb'],iter=t['step'],cmd_uid=uid)
         mark(0,420,'invocation',run=plan['run'],rank=rank,trial=seal(t),slot=slot,settings=seal(state),uid=uid,sample=t['step'])
@@ -118,7 +121,7 @@ def recording(path,plan,rank,scenario):
         # NCCL also records an internal event after launch. It has an activity
         # row; neither flagged PyTorch record does. The wait IDs repeat across trials.
         internal=api(14.5,15,'cudaEventRecord')
-        conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(?,?,?,?,?,?,?)',(0,1,3,22,pid,internal,None))
+        conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(?,?,?,?,?,?,?)',(rank,1,3,22,pid,internal,None))
         if variant not in ('uncertain','legacy queue','poll'):
             # Work release precedes this next device use on the same NCCL stream.
             kernel(20.1,20.2,rel,rel+1,22,'ncclDevKernel_SendRecv',thread=tid+1)
@@ -157,12 +160,15 @@ def test_four_profiles(tmp_path,scenario,selection,reason):
     ('group_end','cudaEventRecordWithFlags','other TID','ambiguous completion: no unique grouped Work event'),
     ('drain','cudaStreamWaitEvent','duplicate','ambiguous completion: no unique grouped Work event'),
     ('drain','cudaStreamWaitEvent','wrong device','drain wait and grouped Work have different CUDA device IDs'),
+    ('drain','cudaStreamWaitEvent','missing context table','missing CUDA context table'),
+    ('drain','cudaStreamWaitEvent','ambiguous device','CUDA context 1 does not resolve to exactly one device for process 100'),
     ('drain','cudaStreamWaitEvent','wrong destination','drain does not wait on consuming stream'),
     ('join','cudaEventRecordWithFlags','duplicate','join must contain one event record'),
     ('join','cudaEventRecordWithFlags','wrong source','wrong join streams'),
     ('join','cudaStreamWaitEvent','outside','join must contain one stream wait'),
     ('join','cudaStreamWaitEvent','early','reversed join'),
     ('join','cudaStreamWaitEvent','wrong destination','wrong join streams'),
+    ('join','cudaStreamWaitEvent','unmapped context','CUDA context 2 does not resolve to exactly one device for process 100'),
 ])
 def test_pair_requires_containment_and_stream_evidence(tmp_path,scope,api,change,reason):
     path = tmp_path/'rank0.sqlite'
@@ -183,7 +189,16 @@ def test_pair_requires_containment_and_stream_evidence(tmp_path,scope,api,change
         elif change=='wrong source':
             conn.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(0,1,99,7,?,?,null)', (tid&~0xffffff,corr))
         elif change=='wrong device':
-            conn.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set deviceId=1 where correlationId=?', (corr,))
+            conn.execute('update TARGET_INFO_CUDA_CONTEXT_INFO set deviceId=1')
+        elif change=='missing context table':
+            conn.execute('drop table TARGET_INFO_CUDA_CONTEXT_INFO')
+        elif change=='ambiguous device':
+            conn.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO select processId,contextId,deviceId+1 '
+                         'from TARGET_INFO_CUDA_CONTEXT_INFO')
+        elif change=='unmapped context':
+            conn.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set contextId=2 where correlationId=?', (corr,))
+            # Another process's mapping is not evidence for this wait.
+            conn.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(?,2,0)', (native['settings']['pid']+1,))
         else:
             conn.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set streamId=22 where correlationId=?', (corr,))
     assert profile(path,plan,0,native)[0]['unresolved']==reason

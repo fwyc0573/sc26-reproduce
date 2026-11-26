@@ -67,10 +67,26 @@ def calls(conn, inv):
     return sorted(apis,key=lambda x:x['start'])
 
 
-def wait_activity(conn, pid, call, reason):
-    ctx,dev,event,stream = one(conn.execute(
-        'select contextId,deviceId,eventId,streamId from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION '
-        'where globalPid=? and correlationId=?', (pid,call['corr'])), reason)
+def context_device(conn, process_id, ctx):
+    # Synchronization records name their context but the exporter leaves their device ID at zero.
+    table = 'TARGET_INFO_CUDA_CONTEXT_INFO'
+    need(columns(conn,table), 'missing CUDA context table')
+    reason = f'CUDA context {ctx} does not resolve to exactly one device for process {process_id}'
+    dev, = one(conn.execute(f'select distinct deviceId from {table} where processId=? and contextId=?',
+                            (process_id,ctx)), reason)
+    need(dev is not None, reason)
+    return dev
+
+
+def sync_activities(conn, process_id, call):
+    global_pid = breakdown.derive_global_pid(call['tid'])
+    for ctx,event,stream in conn.execute('select contextId,eventId,streamId from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION '
+            'where globalPid=? and correlationId=?', (global_pid,call['corr'])):
+        yield ctx,context_device(conn,process_id,ctx),event,stream
+
+
+def wait_activity(conn, process_id, call, reason):
+    ctx,dev,event,stream = one(sync_activities(conn,process_id,call), reason)
     return dict(call=call,context=ctx,device=dev,event=event,stream=stream)
 
 
@@ -84,10 +100,9 @@ def check_record_stream(conn, pid, call, ctx, dev, stream, reason):
         need(not observed or observed == [(ctx,dev,stream)], reason)
 
 
-def event_chain(conn, group, drain, kernels, apis, remote, blocking):
+def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id):
     pid = breakdown.derive_global_pid(group['tid'])
-    syncs = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
-    need(columns(conn,syncs), 'missing Work wait activity')
+    need(columns(conn,'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'), 'missing Work wait activity')
     ctx,dev,stream = one({(k['context'],k['device'],k['stream']) for k in kernels}, 'ambiguous NCCL stream')
     reason = 'ambiguous completion: no unique grouped Work event'
     # The pinned PyTorch Work uses the flagged record. NCCL's internal plain
@@ -97,7 +112,7 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking):
     draining = [a for a in apis if contained(a,drain) and a['result']==0]
     need(not any('EventRecord' in a['name'] for a in draining), reason)
     call = one((a for a in draining if 'StreamWaitEvent' in a['name']), reason)
-    wait = wait_activity(conn,pid,call,'ambiguous drain wait activity')
+    wait = wait_activity(conn,process_id,call,'ambiguous drain wait activity')
     need(wait['context']==ctx, 'drain wait and grouped Work have different CUDA contexts')
     need(wait['device']==dev, 'drain wait and grouped Work have different CUDA device IDs')
     need(wait['stream'] == one({r['stream'] for r in remote},'ambiguous remote stream') != stream,
@@ -128,9 +143,8 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking):
         if not contained(a,drain) or a['result']!=0 or 'Synchronize' not in a['name']:
             continue
         # CUDA_EVENT, stream and context syncs have different proof obligations.
-        for ctx,dev,ev,s in conn.execute(f'select contextId,deviceId,eventId,streamId from {syncs} '
-                'where globalPid=? and correlationId=?',(pid,a['corr'])):
-            if (ctx,dev)==(record['context'],record['device']) and (
+        for sync_ctx,sync_dev,ev,s in sync_activities(conn,process_id,a):
+            if (sync_ctx,sync_dev)==(record['context'],record['device']) and (
                     ('EventSynchronize' in a['name'] and ev==wait['event'] and ev is not None and ev>=0) or
                     ('StreamSynchronize' in a['name'] and s in (stream,wait['stream']) and
                      a['start']>=wait['call']['end']) or 'DeviceSynchronize' in a['name'] or 'CtxSynchronize' in a['name']):
@@ -149,14 +163,14 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking):
     return dict(record=record,wait=wait,poll=poll,successor=successor,lower=lo,upper=hi)
 
 
-def join_event(conn, row, drain_wait):
+def join_event(conn, row, drain_wait, process_id):
     """wait_stream records on the correction stream and waits on the original stream."""
     pid = breakdown.derive_global_pid(row['join']['tid'])
     apis = row['join_apis']  # extract() has applied same-TID, full-range containment.
     rec = one((a for a in apis if 'EventRecord' in a['name'] and a['result']==0), 'join must contain one event record')
     wait = one((a for a in apis if 'StreamWaitEvent' in a['name'] and a['result']==0), 'join must contain one stream wait')
     need(rec['end']<=wait['start'],'reversed join')
-    activity = wait_activity(conn,pid,wait,'ambiguous join wait')
+    activity = wait_activity(conn,process_id,wait,'ambiguous join wait')
     ctx,dev,dst = activity['context'],activity['device'],activity['stream']
     # The pinned forward calls lane0.wait_stream(lane1). The drain wait and
     # partial.1 independently anchor lane 1; the join wait exposes lane 0.
@@ -268,10 +282,10 @@ def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, or
         priorities = {str(s):one({p for (p,) in conn.execute('select priority from TARGET_INFO_CUDA_STREAM '
             'where processId=? and contextId=? and streamId=?',(pid,ctx,s))},'unknown stream priority') for s in streams}
         row['priorities'] = priorities
-        row['completion'] = event_chain(conn,group,drain,kernels,apis,roles['partial.1'],settings['blocking_wait'])
+        row['completion'] = event_chain(conn,group,drain,kernels,apis,roles['partial.1'],settings['blocking_wait'],pid)
         rec = row['completion']['record']
         need(all((k['device'],k['context'])==(rec['device'],rec['context']) for k in kernels+work), 'ambiguous CUDA context')
-        row['join_event'] = join_event(conn,row,row['completion']['wait'])
+        row['join_event'] = join_event(conn,row,row['completion']['wait'],pid)
         # Any additional wait on the local lane must be explained before calling correction.0 runnable.
         row['other_dependencies'] = [a for a in apis if post['end'] <= a['start'] < roles['correction.0'][0]['launch_ns']
             and not contained(a,drain) and ('WaitEvent' in a['name'] or 'Synchronize' in a['name'])]
