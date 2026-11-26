@@ -1,0 +1,166 @@
+{
+  "case": "dense_te_cp2",
+  "strategy": "p2p_causal_bf16_cp2",
+  "pilot_steps": 2,
+  "pilot_ranks": [
+    0,
+    3
+  ],
+  "hardware": "NVIDIA H800",
+  "cp_comm_type": "p2p",
+  "layout": {
+    "backend": "1",
+    "format": "sbhd"
+  },
+  "connections": "1",
+  "transformer_engine": "2.20.2",
+  "median_absolute_relative": 0.02,
+  "maximum_absolute_relative": 0.05,
+  "maximum_dispatch_bracket_ms": 0.025,
+  "maximum_placement_difference_ms": 0.025,
+  "control_pairs": 2,
+  "pairs_each_order": {
+    "installed": 1,
+    "host": 1,
+    "selective": 2
+  },
+  "placements": [
+    "post",
+    "dependency",
+    "readiness",
+    "first-use",
+    "partial.0",
+    "partial.1",
+    "correction.0",
+    "correction.1",
+    "join"
+  ],
+  "pilot_ledgers": {
+    "0": [
+      "cp2_pilot_launches_20261126_rank0.jsonl.gz",
+      "87184af2b70e7afcb69310957349bf8b392924c25f2fecaf5e2b6054b252de52"
+    ],
+    "3": [
+      "cp2_pilot_launches_20261126_rank3.jsonl.gz",
+      "f782e72b75e44f4ed5decb44524d8dd8378af9bce626bc1053e9a76ad4ea6d0b"
+    ]
+  },
+  "maximum_step_sensitivity": 0.02,
+  "activities": {
+    "0": {
+      "forward": {
+        "setup": [
+          "kernel"
+        ],
+        "partial.0": [
+          "kernel",
+          "memset",
+          "kernel"
+        ],
+        "partial.1": [
+          "kernel",
+          "memset",
+          "kernel"
+        ],
+        "correction.0": [
+          "memcpy",
+          "memcpy"
+        ],
+        "correction.1": [
+          "memcpy",
+          "kernel",
+          "kernel",
+          "kernel",
+          "kernel"
+        ]
+      },
+      "backward": {
+        "setup": [
+          "kernel",
+          "memcpy"
+        ],
+        "partial.0": [
+          "memset",
+          "kernel",
+          "kernel",
+          "kernel",
+          "memcpy"
+        ],
+        "partial.1": [
+          "memset",
+          "kernel",
+          "kernel",
+          "kernel",
+          "memcpy",
+          "kernel"
+        ],
+        "correction.0": [
+          "memcpy",
+          "memcpy"
+        ],
+        "correction.1": [
+          "kernel",
+          "memcpy",
+          "kernel",
+          "memcpy"
+        ]
+      }
+    },
+    "1": {
+      "forward": {
+        "setup": [
+          "kernel"
+        ],
+        "partial.0": [
+          "kernel",
+          "memset",
+          "kernel"
+        ],
+        "partial.1": [
+          "kernel",
+          "memset",
+          "kernel"
+        ],
+        "correction.0": [
+          "memcpy",
+          "memcpy"
+        ],
+        "correction.1": [
+          "memcpy",
+          "kernel",
+          "kernel",
+          "kernel"
+        ]
+      },
+      "backward": {
+        "setup": [
+          "memcpy"
+        ],
+        "partial.0": [
+          "memset",
+          "kernel",
+          "kernel",
+          "kernel",
+          "memcpy"
+        ],
+        "partial.1": [
+          "memset",
+          "kernel",
+          "kernel",
+          "kernel",
+          "kernel"
+        ],
+        "correction.0": [
+          "memcpy",
+          "memcpy"
+        ],
+        "correction.1": [
+          "kernel",
+          "kernel"
+        ]
+      }
+    }
+  },
+  "event_resolution_ms": 0.0005,
+  "cpu_threads": "8"
+}

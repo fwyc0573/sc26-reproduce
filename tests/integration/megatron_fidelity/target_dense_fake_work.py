@@ -130,9 +130,13 @@ def main():
     parser.add_argument("--pilot-steps", type=int)
     purpose = parser.add_mutually_exclusive_group()
     purpose.add_argument("--attention-budget-diagnostic", action="store_true")
-    purpose.add_argument("--attention-replay", choices=("landmarks", "marker-free"),
-                         help="Unprofiled elapsed landmarks, or their ordinary two-step on control")
+    from attention_elapsed_plan import PURPOSES
+    purpose.add_argument("--attention-replay", choices=PURPOSES, help="Predeclared report-only attention replay")
+    parser.add_argument("--attention-plan", type=Path)
+    parser.add_argument("--attention-slot")
     options = parser.parse_args()
+    if not (bool(options.attention_replay) == bool(options.attention_plan) == bool(options.attention_slot)):
+        parser.error('attention replay needs a predeclared plan and launch slot')
     case = get_case(options.case).operand_window(options.pilot_steps)
     if options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
         from context_budget_protocol import validate_replay_mode
@@ -272,8 +276,10 @@ def main():
     if options.attention_replay:
         from context_attention_landmarks import replay_identity, AttentionLandmarks
         report['attention_replay'] = replay_identity(case, options.rank, options.attention_replay,
-            cp.manifest, report['qualification_sha256'], target, torch)
-        if options.attention_replay == 'landmarks':
+            cp.manifest, report['qualification_sha256'], target, torch, options.attention_plan, options.attention_slot)
+        import time
+        report['launch_start_ns'] = time.monotonic_ns()
+        if options.attention_replay and options.attention_replay != 'marker-free':
             landmarks = AttentionLandmarks(cp, capture, torch.cuda, report['attention_replay'])
             replay_range = landmarks.replay_io(replay_range)
             cp.io_range = replay_range
@@ -323,8 +329,10 @@ def main():
                     raise ValueError("Fake timing work counts or iteration differ from the native audit")
             report.update(pipeline_receives=len(received), reductions=reductions,
                           recorded_steps=len(capture.samples))
-        if options.attention_replay == 'landmarks':
+        if options.attention_replay and options.attention_replay != 'marker-free':
             report['landmarks_sha256'] = landmarks.write(options.output_directory / 'attention-landmarks.json')
+        if options.attention_replay:
+            report['launch_stop_ns'] = time.monotonic_ns()
         report.update(execution_completed=True, passed=True)
     except Exception as error:
         report.update(passed=False, error_type=type(error).__name__, error=str(error))

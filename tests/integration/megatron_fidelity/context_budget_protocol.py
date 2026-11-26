@@ -46,11 +46,11 @@ def budget_windows(case):
 
 def validate_replay_mode(case, mode, warmup, diagnostic, attention=None):
     if attention is not None:
-        if (diagnostic or case.name != 'dense_te_cp2' or not case.context_operands or mode != 'on'
-                or attention not in ('landmarks', 'marker-free')
-                or case.pilot_steps not in (None, 2)
-                or (attention == 'marker-free' and case.pilot_steps != 2)):
-            raise ValueError('Attention landmarks require qualified CP on replay; marker-free control requires the two-step pilot')
+        from attention_elapsed_plan import PURPOSES, rules
+        registration = rules()
+        if (diagnostic or case.name != registration['case'] or case.context_operands != registration['strategy']
+                or mode != 'on' or attention not in PURPOSES or case.pilot_steps not in (None, registration['pilot_steps'])):
+            raise ValueError('Attention observer requires the registered qualified CP on replay window')
         if warmup != measured_window(case).start:
             raise ValueError(f'{case.name}: attention replay requires --warmup-steps {measured_window(case).start}')
     elif diagnostic:
