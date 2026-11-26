@@ -9257,3 +9257,45 @@ Also noted for the next GPU step: the generic readiness writer exits at its read
 its destination has a non-traversable private ancestor, so the long cases' argument receipts need a
 worker-readable location. Operational prerequisite, not a defect.
 
+### The price basis is settled, and it was neither candidate — review `d2896233`
+
+Asked `codex-review` the one question ticket 05's third criterion could not answer: what quantity
+should price a context-parallel exchange, given that the producer emits GPU-active unions and its own
+reader refuses that format. Verdict `changes_required`; recommendation accepted and recorded in
+`requirements.md`.
+
+The answer is that both candidates were wrong, which is why no wiring could have reconciled them. A
+GPU-active union omits the host time between launches. An inclusive elapsed span of the exchange
+already contains the wait the simulator exists to predict. What gets frozen instead is each rank's
+**local readiness for a named action**, plus a separately measured transport service time; the
+exposed delay at a wait falls out of the graph as an output. Elapsed is the right clock, but the
+elapsed span of an exchange is the wrong unit.
+
+**I verified the load-bearing argument myself** rather than accepting it. The review's
+non-identifiability witness is reachable in the existing CPU placement fixture and an existing test
+already asserts it: the same 6 ms of local work placed before the first post or after attention gives
+rank 0 a 16 ms completion and a 16 ms pair maximum either way when the peer is early, and 19 against
+25 ms with a 22 against 25 ms pair maximum when the peer arrives at 12 ms. Read the fixture and the
+assertion directly. So the placement is invisible to either scalar and visible to a successor, which
+is exactly the failure a frozen scalar would hide.
+
+**Two things the review corrected in my own framing, both now fixed in `requirements.md`.** The
+0.032 ms device figure and the 1.77 ms host figure are two separate medians over the same 64
+invocations on one rank, not a matched pair from a single invocation, so they bound typical sparsity
+and do not license dividing one by the other. And the zero lane overlap was observed in singleton
+replay against qualified restored data; the counterparty that performs no local work belongs to the
+later CPU placement study. I had conflated those two. Neither result measures native all-rank
+overlap, so whether a rank's two attention lanes compose serially stays open.
+
+**One sequencing error of mine it caught.** I had written the criterion so that the producer and
+reader had to be exercised into formal acceptance, which would have required a genuine long-case
+receipt before the long case's own inputs could be collected — another circular dependency. The
+criterion now says plainly that this is a CPU contract exercise with independently sourced inputs,
+with ticket 07 supplying the operand release and ticket 08 the formal price window.
+
+The review also independently re-derived the registered geometry (192 sends and 192 receives per
+rank-step, 6.000 GiB received against 0.375 GiB) and independently confirmed the extrapolated 32 MiB
+link price: the analytical two-rank intra-node table ends at 10 MiB and the nearby 32 MiB row belongs
+to the all-reduce table, so the graph can return a narrow placement spread around an unbounded common
+error of unknown sign. It used no extrapolated value in its recommendation.
+

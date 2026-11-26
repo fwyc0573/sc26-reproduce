@@ -120,6 +120,36 @@ seeing it:
       split. Exercised end to end into the formal simulator with independent inputs. A GPU-active
       union artifact, a relabelled header, a pilot artifact, foreign operands, missing held-out
       evidence and any price derived from acceptance data all still refuse.
+
+      **The basis was chosen on 2026-11-26** and is recorded in `requirements.md` under "the price
+      basis is chosen": each rank's local readiness for a named action, measured as elapsed
+      increments between qualified local boundaries in wait-free replay, plus a separately measured
+      transport service time, with the exposed delay at a wait left as an output of the graph rather
+      than frozen as a price. Both earlier candidates were rejected: a GPU-active union loses the
+      host time between launches, and an inclusive elapsed span already contains the wait the
+      simulator must predict. The existing placement fixture witnesses the non-identifiability — the
+      same 6 ms of local work placed before the first post or after attention is indistinguishable
+      under an early peer (16 ms either way) and moves the pair maximum from 22 to 25 ms under a peer
+      arriving at 12 ms.
+
+      Six things must be bound, per the review: the workload, environment and transport, down to the
+      depth rung, the resolved Transformer Engine backend, the transport primitive, group membership
+      and direction; the operands and matched work, including proof that restore preceded use and
+      that preload, validation and recording did not become local work; run identity and purpose,
+      keeping the native operand release while excluding native acceptance timing from selection,
+      fitting and validation; what the clock measures, naming each endpoint as host enqueue, device
+      eligibility, completion, consumer first use or join, and preserving the difference between
+      readiness before a wait and a timestamp already censored by it; composition, including which
+      host or stream a wait holds and the rule that a matched directed transfer is priced once rather
+      than once per endpoint; and the estimation and refusal rule, with pooling on ordinals 5 to 9,
+      held-out 10 to 14, and held-out evidence used to reject a selection rather than retune it.
+      Redundant representations are dropped: a path, a case nickname or a raw stream number is not
+      independent proof once the input bytes and the stream's role in that run are bound.
+
+      This criterion is exercised **on CPU with independently sourced inputs**, which is a contract
+      exercise and not a long-case admission. Demanding a genuine long-case receipt before collecting
+      that case's own inputs would be another circular dependency; ticket 07 supplies the operand
+      release and strict evidence, and ticket 08 supplies the formal price window.
 - [ ] The fit screen above is measured and published for both cases. On failure the model is
       reduced symmetrically on both pipeline stages, in both cases, under new names, preserving the
       token floor, the width, head and feed-forward geometry, dtype, mask, transport, optimizer and

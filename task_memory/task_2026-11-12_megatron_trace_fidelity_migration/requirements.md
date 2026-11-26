@@ -394,11 +394,17 @@ Not a user decision. Taken by the lead under the standing instruction that key d
 `codex-review` (request `0cc4bf8d`, verdict `changes_required`), and reported to the user for
 confirmation. Evidence: `test_report_2026-11-25_dense_te_cp2_pilot_h800.md`.
 
-- Observed, **corrected 2026-11-26**: device execution is sparse inside the *profiled replay's*
-  attention windows — about 0.032 ms of owned device work in a 1.77 ms host window per forward
-  invocation, 0 of 64 invocations overlapping on each of ranks 0 and 3. Counting every recorded
-  kernel, memcpy and memset in the same windows raises the device total only to 0.034 ms, which
-  rules out a large role-classification omission for those replay traces.
+- Observed, **corrected 2026-11-26 and again after review `d2896233`**: device execution is sparse
+  inside the *profiled replay's* attention windows. On rank 0, across the same 64 forward
+  invocations, the median owned device union is 0.031680 ms and the median host span is
+  1.767654 ms; rank 3 gives 0.030128 and 1.764640 ms. Those are **two separate medians over a set of
+  invocations, not a matched pair from one invocation**, so they bound typical sparsity and do not
+  license dividing one by the other for any single invocation. Counting every recorded kernel,
+  memcpy and memset in the same windows raises the device total only to 0.034 ms, which rules out a
+  large role-classification omission for those replay traces. The zero lane overlap was observed in
+  **singleton replay against qualified restored data**; the counterparty that performs no local work
+  belongs to the later CPU placement study, not to this observation, and neither result measures
+  native all-rank overlap.
 - **Retracted:** the earlier statement that "the GPU is busy for about 7% of a native forward
   command (3.7 ms of 51 to 57 ms)". That quotient divided a one-GPU diagnostic replay's forward
   parent compute union by a *separate* four-rank native structural capture's forward command span —
@@ -495,4 +501,66 @@ would invalidate the comparison the project exists to make. Depth is reduced sym
 pipeline stages in both the two-rank and one-rank cases, under new names, with sequence length,
 maximum positions, width, head count, feed-forward size, dtype, mask, transport, optimizer, tokenizer
 and schedule unchanged.
+
+### 2026-11-26: the price basis is chosen — local readiness, not either candidate
+
+Lead decision on ticket 05's third criterion, taken on review `d2896233` (verdict
+`changes_required`, recommendation accepted). The review's answer is that **both** candidates were
+wrong, which is why the producer and the reader could never agree:
+
+- The union of GPU-active intervals omits the host time between launches, so a node priced that way
+  makes the simulated step too short. That is why the reader forbids the format.
+- The inclusive elapsed duration of an exchange already contains the wait that the simulator exists
+  to predict. Freezing it replays one observed wait instead of predicting a different one.
+
+**What is frozen instead: each rank's local readiness for a named action** — when it could post, and
+when a consumer could proceed if the required data were already present — measured as elapsed
+increments between qualified local boundaries in wait-free replay, together with a separately
+measured transport service time. The exposed delay at a wait, `max(0, release - local_readiness)`, is
+then an **output of the graph, not a second price to add**. Elapsed is the right clock; the raw
+elapsed span of an exchange is the wrong unit to freeze.
+
+A transfer becomes eligible at the later of its two effective posts; its calibrated transport service
+ends at a usable release; a consumer starts when its own submission, its local stream and resource
+predecessors, and every required release permit it. Where the first drain blocks the issuing host,
+that dependency propagates rather than leaving local readiness fixed. The forward join must include
+both lanes, and backward's local query-gradient work and its dependent key/value-gradient correction
+sit on opposite sides of a wait.
+
+**Why neither scalar can work, verified rather than argued.** The existing placement fixture is a
+reachable witness, and an existing test already asserts it. Placing the same 6 ms of local work
+before the first post or after attention changes nothing when the peer is early: rank 0 finishes at
+16 ms and the pair maximum is 16 ms either way. When the peer arrives at 12 ms the same two
+placements give rank 0 at 19 against 25 ms and the pair maximum at 22 against 25 ms. A scalar that
+cannot say where the work sits cannot distinguish those, so the placement is not identifiable from
+either candidate basis, and the difference reaches a successor. Confirmed by reading the fixture and
+its assertion directly.
+
+**When this decision would be wrong.** If the aligned, same-execution, same-parent owned compute
+union clipped to the elapsed parent is at least 95% for every required rank and phase, separately in
+native and in replay, then device service becomes a candidate shortcut — but only if varying residual
+issue placement, release and lane behaviour on independent controls still leaves the predicted whole
+step inside the declared bounds, because a busy parent can still post its one critical transfer late.
+Below 95%, or with uncertainty straddling it, the readiness basis stands. The cheapest falsifier is
+one matched set of undisturbed, delayed-peer and sham observations at a forward invocation where the
+alternatives predict different behaviour; one verified positive device intersection beyond clock
+uncertainty falsifies a serial sum. One invocation can falsify but cannot qualify, and qualification
+needs both real pairs, matched replay, and both phases.
+
+**What the choice forecloses, named now rather than discovered later.** Local readiness predicts when
+work can proceed. It does not divide an elapsed gap among host execution, descheduling, launch
+overhead and device queueing. It does not recover wire bandwidth or actual peer waiting from a
+singleton copy. A transfer can finish entirely under compute, so zero exposed delay is consistent
+with a nonzero link cost; conversely an exposed delay on one stream need not extend the distributed
+step. Neither overlapping lane durations nor per-transfer exposed delays may be summed to assign
+communication a unique share of the step. Launch-attributed unions are kept for compute, where
+summed activity minus union measures simultaneous activity rather than waiting. If issue and release
+stay unbounded, the publishable result is device service with labelled conditional ranges, not a
+native elapsed point estimate.
+
+**One sequencing correction the review made to my framing.** Requiring a genuine long-case positive
+receipt before collecting that case's own inputs would be another circular dependency. So the
+pre-store exercise of the producer and reader is a **CPU contract exercise with independently sourced
+inputs**, distinct from a real long-case admission: ticket 07 supplies the ordinary operand release
+and strict evidence, and ticket 08 supplies the formal price window.
 
