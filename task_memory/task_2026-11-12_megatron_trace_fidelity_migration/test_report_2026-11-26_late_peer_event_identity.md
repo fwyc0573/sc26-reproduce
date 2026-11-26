@@ -147,3 +147,45 @@ stop diverging, and is therefore sequenced after the timing-units merge lands.
   thread. Device-side execution order is not asserted here.
 - Observed on one capture of one case. The per-API identity behaviour is a tooling property and is
   expected to hold generally; the exact counts are specific to this run.
+
+## Addendum, same date: the next refusal has the same shape
+
+With containment in place (`d03a9aa`) all four ranks resolve 12 drain pairs and 12 join pairs, and
+the `ambiguous completion` refusal is gone. Selection is still withheld, now with the reason
+`drain wait and grouped Work have different CUDA device IDs` on ranks 1 to 3. Measured from the same
+four preserved captures, that reason rests on another field the tracer does not populate.
+
+Each rank's process holds exactly **one** CUDA context and one device:
+
+| capture | context table says context 1 is on device | every kernel row reports device | every synchronization row reports device | synchronization rows |
+| --- | --- | --- | --- | --- |
+| rank 0 | 0 | 0 | 0 | 25,813 |
+| rank 1 | 1 | 1 | **0** | 25,403 |
+| rank 2 | 2 | 2 | **0** | 26,329 |
+| rank 3 | 3 | 3 | **0** | 25,915 |
+
+Both sides carry `contextId` 1, and `TARGET_INFO_CUDA_CONTEXT_INFO` places context 1 on device N for
+rank N. So a synchronization row claiming device 0 while carrying context 1 contradicts the trace's
+own context table on three of four ranks.
+
+The alternative reading — that synchronization rows carry a process-local device ordinal rather than
+the global one — does not survive the data either. The context table shows these processes can
+address devices 1, 2 and 3, so all eight GPUs were visible and a process-local ordinal would also be
+N, not 0. The field is therefore unpopulated for synchronization records, and rank 0 satisfied the
+check only because its device ordinal happens to be 0.
+
+Consequently `late_peer_profile.py:102` and the synchronize classification at `:133` compare a
+populated kernel-table device against an unpopulated synchronization-table device. The check at
+`:101`, which compares the `contextId` of the same two rows, is both valid and already passing on all
+four ranks.
+
+The repair follows the same principle as the containment change: resolve a synchronization row's
+device through the context the trace declares for it, instead of trusting a field the trace leaves
+empty. Because each capture holds exactly one context on exactly one device, that is at least as
+strong as the current comparison — the context table maps context to device uniquely — while no
+longer asking for something absent. This is not a relaxation of the same-device requirement; it is
+the same requirement evaluated against evidence that exists.
+
+Unchanged limits: observed on one capture of one case; "every row" above means every row in these
+four exports, and the per-field population behaviour is a property of the tracing tooling rather
+than of this workload.

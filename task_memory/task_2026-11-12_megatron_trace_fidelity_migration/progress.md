@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Observer v2 pilot `refused` on real hardware, with the decisive finding that the uninstrumented baseline itself fails the declared gate, so no instrument could have met it; further GPU capture to reduce marker cost cancelled and the pricing basis sent to independent review. Late-peer containment pairing landed (`d03a9aa`), exposing a second unpopulated trace field: the synchronization table's device ID, which the repair now resolves through the context table. CP1 readiness refresh launched. |
 | 2026-11-26 | All four parallel branches consolidated onto the CP2 simulator line (`c2f0548`), which the released operand manifest's absolute-path binding requires; 534, 117 and 80 tests verified independently and the structural anchor reproduced exactly. The late-peer completion blocker decided by diagnosis rather than another four-GPU capture: the record API in use emits no CUPTI event identity at all and the identities that exist are recycled, while the instrument's own NVTX ranges already pair each wait uniquely. New prerequisite: CP1 CPU readiness must be refreshed against the consolidated constructor. |
 | 2026-11-26 | Ticket 03: tensor hashing made 2.4 to 2.8 times cheaper with identical values (`0434e9d`, merged `701b0ee`), confirmed exact on H800; first real diagnostic profile shows the case is bound by the host, not the GPU (forward parent 3.7 ms GPU-active against 51 to 57 ms native), so the pricing basis of the attention budget is under review; readiness refreshed (`606cfcd`) and the fifteen-step recording submitted. |
 | 2026-11-26 | Replay matrices of `dense_te_cp1` and `dense_overlap` interrupted by the platform's idle-GPU policy (root cause: two-hour strict state replay with an idle GPU; exemption decision pending with the user). `dense_te_cp2` two-step pilot recorded and qualified. Attention-budget path corrected twice after independent review (`19a3f8f`, `c912037` on `trace-fidelity-cp2-budgets`). |
@@ -8729,3 +8730,60 @@ to decide; the inventory is `/data/ycfeng/tmp/ds4_runs/cleanup-1126/root_owned.t
 an earlier proposal: the removed codex CLI download cache held version 0.170.0 while 0.169.0 is
 installed, so it was a pending upgrade rather than a stale copy and will be re-downloaded on
 upgrade.
+
+## 2026-11-26 — the attention observer pilot is refused, and the late-peer device check is invalid
+
+### Observer v2 pilot: `refused`, and the reason is the baseline, not the instrument
+
+Two single-H800 jobs on separate nodes, 29 launches per rank on ranks 0 and 3, both `Succeeded` with
+no preemption and zero Kubernetes events, 58 of 58 receipts self-consistent. Verdict `refused`,
+`freeze=false`. The decisive finding is that the **uninstrumented baseline fails the declared gate**:
+in seven of eight strata where neither side carries instrumentation, run-to-run variability of the
+same interval already exceeds median 2% / per-pair 5%. Instrument overhead is separately large
+(13.7% to 43.6%, always positive, varying threefold by rank, phase and placement, so not a
+correction candidate), and the two structural sub-gates miss by one to two orders of magnitude
+(placement repeatability gate 0.025 ms against a median absolute difference of 1.474 ms). Each
+stratum holds only four cells, so averaging does not recover the gate.
+
+The explanation the lead finds best supported is that the priced interval is about 93% host time: an
+earlier diagnostic measured the forward parent at 3.7 ms GPU-active against 51 to 57 ms native wall
+time, and host scheduling jitter on a shared node is the same millisecond order as the observed
+spread. That is an inference, not a measurement from this pilot.
+
+Decisions on this evidence: **no further GPU capture to localize the marker cost**, because reducing
+the instrument's overhead cannot admit a measurement whose baseline is already outside the gate; the
+two 0600 diagnostic ledgers stay as they are, since the container never opens them and widening
+permissions would guard an unreachable state; and the **pricing basis goes to independent review**
+(`738ae214-ddda-47fc-bbaa-a678efb6e079`) rather than being chosen unilaterally, together with the
+prior question of whether sequence length 256 can calibrate attention pricing at all. Full record:
+`test_report_2026-11-26_cp_attention_elapsed_v2_pilot.md`. Consequence for the elapsed-bound work:
+registering a `dense_te_cp2` per-rank bound is now gated on the pricing-basis decision rather than on
+the pilot.
+
+### Late peer: containment pairing landed, then a second invalid field found
+
+`d03a9aa` replaced the event-identity pairing with NVTX containment. All four ranks now resolve twelve
+drain pairs and twelve join pairs, 90 tests pass (up from 80), and the sealed witness replays
+byte-identically. Selection is still withheld, now because the drain wait and the grouped kernels
+report different CUDA device IDs on ranks 1 to 3.
+
+That refusal has the same shape as the first. One query across the four captures shows each process
+holds exactly one CUDA context (`contextId` 1), the trace's own context table places that context on
+device N for rank N, every kernel row agrees, and all roughly 25,000 synchronization rows per rank
+report device **0**. Since the context table proves these processes address devices 1 to 3, a
+process-local ordinal would also be N — so the synchronization table's `deviceId` is unpopulated, and
+rank 0 passed only coincidentally. The `contextId` comparison one line above already passes on every
+rank, which makes the device comparison both invalid and redundant where it stands.
+
+Repair assigned (`d1f2a413-9f05-4bc7-8dda-74fd5547739f`): resolve a synchronization row's device
+through its context and `TARGET_INFO_CUDA_CONTEXT_INFO`, fail closed when that mapping is absent or
+not unique, and stop reading the unpopulated column anywhere. This keeps the same-device obligation
+and is strictly stronger than the current check. Evidence is the addendum to
+`test_report_2026-11-26_late_peer_event_identity.md`.
+
+### CP1 readiness refresh launched
+
+Pi label `cp1-readiness-1126`, CPU only, re-records the `dense_te_cp1` readiness receipts at marker
+`20261126cp1formal3` against the consolidated constructor probe. The two write scopes were checked
+for overlap before launching in parallel with the late-peer repair: the readiness manifest certifies
+24 files from the harness directory and none of them is touched by that repair.
