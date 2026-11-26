@@ -8282,3 +8282,38 @@ remedy; it is to be measured before the CP2 matrix is planned.
   eight authorized files.
 - Consequence: existing v4 artifacts must be regenerated from their inputs. No hold is established
   yet — only representable. Establishing one needs the native four-rank late-peer diagnostic.
+
+### 2026-11-26 09:30 HKT: correction to the 07:55 profile reading (review `4b948c85`, finding F002)
+
+The review checked the 07:55 entry's claims against the source and the raw evidence and three of them
+are wrong. Recording the corrections next to the claims, because the wrong reading was about to
+direct an optimization.
+
+- **There is no per-step weight audit in the timed path to make cheaper.** `target_dense_replay.py`
+  lines 84 to 101 load `activation|grad_to_rank…_iter…_mb….pt` and authenticate a **pipeline
+  receive**; they do not compare weights. Timed weights are checked once per fresh process at the
+  initial restore. The full per-step state audit is selected only when `timing_mode is None`, and the
+  timed validator expressly rejects `comparison` and `recorded_state_steps`. The pilot business
+  confirms it: mode `on`, two steps with one warmup, eight pipeline receives, seven and six
+  reductions, and neither state-audit field present. So the 07:55 entry's conclusion that the audit
+  dominates a *timed* step does not follow from the code it cited, and deleting that audit from the
+  timed path would save nothing because it is already absent.
+- **The profile's own time base does not support the startup figure.** `cProfile` reported 226.804 s,
+  but the worker bracket (`/data/ycfeng/tmp/cp2-reads-20261126/worker_profile.sh:27-32` and
+  `worker_profile.log:1-5`) spans 191 s and the container 192 s. The two iterations sum to 160.26 s,
+  so the remaining about 31 s covers **all** non-iteration wall time; the claimed 65-second startup
+  does not follow. The aggregate `HASH.update`, `.cpu()` and deserialization rows pool callers across
+  startup, synchronization and steps, so they do not attribute cost to the timed path.
+- **2.273 s of host call time for `fused_attn_fwd` is not total GPU compute**, so "the measured
+  compute is a rounding error" was not established either.
+- The read-change comparison stands only as what it was: +2.4% on rank 3 and −7.7% on rank 0, on
+  different nodes with uncontrolled storage cache. No repeatable read gain, and equally no absence of
+  a storage bottleneck, is established.
+- What the review requires instead: measure wall time and bytes **by caller and by mode** — startup
+  and source and checkpoint verification, CP read/hash/stage, pipeline load/identity/copy, live
+  reduction load/copy/check, profile flush and artifact sealing — with monotonic enclosing wall clocks
+  and joined worker spans, never by summing nested profile rows, and separate strict-only work from
+  timed work. One concrete candidate it names is the two consecutive device-to-host snapshots of the
+  same local input at `dense_reduction_replay.py:313-319`. It also warns that caching the CP receive
+  working sets is not available: at about 15 GB per rank-step, fifteen steps would be about 225 GB
+  against the unit's 128,000 MiB host allocation.
