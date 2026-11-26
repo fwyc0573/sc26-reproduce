@@ -1,0 +1,43 @@
+{
+  "case": "dense_te_cp1_s4096_pp4",
+  "pilot_steps": 2,
+  "mode": "strict",
+  "repetition": 0,
+  "rank": 1,
+  "tag": "20261126cp1s4096pp4inputs_pilot2_fit_strict_rep0_rank1",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_s4096_pp4_20261126cp1s4096pp4inputs_pilot2_fit_strict_rep0_rank1",
+  "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_s4096_pp4_20261126cp1s4096pp4inputs_pilot2_fit_strict_rep0_rank1/samples",
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-B",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+    "--rank",
+    "1",
+    "--case",
+    "dense_te_cp1_s4096_pp4",
+    "--pilot-steps",
+    "2",
+    "--fit-memory",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--native-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_s4096_pp4_native_inputs_20261126cp1s4096pp4inputs_pilot2",
+    "--qualification-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp1_s4096_pp4_operands_20261126cp1s4096pp4operands_pilot2.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_s4096_pp4_20261126cp1s4096pp4inputs_pilot2_fit_strict_rep0_rank1/samples"
+  ],
+  "profile": null,
+  "verdict": "unverified",
+  "returncode": 1,
+  "reason": "Workload failed without a CUDA OOM witness",
+  "sources": {},
+  "observations": [],
+  "node": "gpu-h800-0108.host.platform.shaipower.com",
+  "devices": [
+    "NVIDIA H800, GPU-4869562f-361b-b7bd-55b6-42bdbbc49c38"
+  ],
+  "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_s4096_pp4_20261126cp1s4096pp4inputs_pilot2_fit_strict_rep0_rank1/child.log",
+  "plan_sha256": "e9aa150bf19976505f985f900060fcdf43ff3a1bb41c5543873ff8b5457b4118",
+  "execution_completed": false
+}

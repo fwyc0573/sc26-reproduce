@@ -1,0 +1,28 @@
+{
+  "pilot_steps": 2,
+  "rungs": [
+    {
+      "depth": 32,
+      "cases": [
+        {
+          "case": "dense_te_cp1_s4096_pp4",
+          "verdict": "unverified",
+          "receipt": {
+            "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp1_s4096_pp4_fit_20261126cp1s4096pp4inputs_pilot2.json",
+            "sha256": "e543d7c1fb5e4711324a1819edc2e2d32c4ea3190277e58fe7a94ac4dadd1d32"
+          }
+        },
+        {
+          "case": "dense_te_cp2_s4096_pp4",
+          "verdict": "unverified",
+          "receipt": {
+            "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_fit_20261126cp2s4096pp4inputs_pilot2.json",
+            "sha256": "144c6dcb59e082cc17575778fdfbe7075ae4c9fa4e7d0f8bbe8a7c7768483c74"
+          }
+        }
+      ],
+      "verdict": "unverified"
+    }
+  ],
+  "verdict": "unverified"
+}

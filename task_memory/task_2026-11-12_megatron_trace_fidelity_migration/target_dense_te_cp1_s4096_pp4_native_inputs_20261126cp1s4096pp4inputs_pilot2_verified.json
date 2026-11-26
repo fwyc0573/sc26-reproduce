@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "business_sha256": "57c051a4b4049172847643f2980973ac25bd2976f20e3238e2361eb3aacb93fc",
+  "release_evidence": {
+    "name": "exp-1127-015156-835137",
+    "uid": "1052f64c-8128-4142-b0ed-fa43ca0603c4",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1831,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "pilot_steps": 2
+}

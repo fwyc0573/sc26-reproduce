@@ -4,6 +4,7 @@
 | --- | --- |
 | 2026-11-26 | First record. Two group-vocabulary defects found in the four-stage context-parallel capture: the gradient all-reduce and the embedding all-reduce both carry labels that name a different parallelism than the group they actually run on. |
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
+| 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
 
 ## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the simulator's cost backend does not have
 
@@ -76,8 +77,10 @@ degree above 1, not context parallelism.
 
 ## I003: every strict single-GPU replay child fails at four pipeline stages
 
-**Status:** open, found 2026-11-26. The two failing exceptions are now read from the children's own
-logs and recorded below; the remaining unknown is which single defect produces both.
+**Status:** open, found 2026-11-26, both causes identified the same day. Interior stages: the replay
+never starts training, a harness defect with a known repair. First and last stage: native gradients
+are not repeatable between runs at 4,096 tokens, so the bitwise gradient check cannot pass; the
+repair is a decision that goes to review.
 
 **What was observed.** The memory screen runs three measurement modes. The two distributed modes pass
 and the strict mode fails, in all eight of its children:
@@ -130,27 +133,88 @@ They fail in exactly two ways, and the split follows the role of the pipeline st
 Both repetitions produce the same message on the same rank, so each symptom is reproducible and tied
 to the stage's position rather than to a node or a run.
 
-**What each symptom means.** The interior ranks reach the end of training with fewer completed
-training steps than the native capture recorded: `ordinal` counts completed `train_step` calls and the
-guard fires when it does not reach the two-step window. The first and last ranks get further — far
-enough to perform reductions — and are refused because a tensor they computed locally does not match
-the native operand bit for bit. The first and last stages are the two that own the embedding and loss
-reductions, so they are the only ranks that reach a reduction at all; the interior ranks have nothing
-to compare.
+**The two symptoms have two separate causes.** The earlier reading, that one defect in how the replay
+models a four-stage schedule produces both, was an inference and the full logs disprove it. The logs
+of one interior rank, the first rank and the last rank were read whole on 2026-11-26 (copies in
+`/data/ycfeng/tmp/ds4_runs/cp2-pp4-strictlog-1126b/scratch`).
 
-**Why one cause can produce both.** A wrong pipeline boundary would make interior stages run a
-different number of forward and backward passes, and would make the boundary stages compute gradients
-from the wrong activations, which then fail the bitwise operand check. The two symptoms are therefore
-consistent with a single defect in how the replay models a four-stage schedule, but that is an
-inference: it needs the full traceback and the completed-step count from one rank of each kind to
-become an observation, and those have been requested.
+### Cause A, interior stages: the replay never starts training
 
-**Why this geometry is the first to show it.** Four stages is the first pipeline degree above two in
-this task. Interior stages exist only when the degree exceeds two, so until now every rank was a
-boundary stage, and a four-stage one-forward-one-backward schedule has warmup, steady and cooldown
-phases whose per-stage shape has never been replayed before. `target_dense_fake_work.py:257` also
-routes the qualification into the replay only when the pipeline degree exceeds two, so that branch
-has never executed either.
+**Observed.** The interior rank's log has no training iteration line and goes straight to
+`validation loss at iteration 0 on validation set`. Its only traceback is the check that runs after
+`pretrain` returns. So the interior rank completed **zero** training steps: it did not fail inside
+training, it skipped training.
+
+**Why.** Megatron decides whether to train from a three-value flag tensor
+(`megatron/training/training.py:6116-6128` in the pinned target). A rank sets its own train flag only
+if it built a training data loader, and only the first and last pipeline stage build one
+(`pretrain_gpt.py:404-412`). Every rank then receives rank 0's flags through
+`torch.distributed.broadcast(flags, 0)`. In a real run that broadcast is what tells an interior stage
+to train. The strict replay runs one rank alone on the target's own `--fake-process-group` transport,
+where a broadcast delivers nothing, so the interior rank keeps its own flags — train off, validation
+on — and `pretrain` skips the training loop and returns cleanly.
+
+**Why this geometry is the first to show it.** Interior stages exist only when the pipeline degree
+exceeds two. Every earlier case had two stages, both of which own a data loader.
+
+**Repair.** The replay has to deliver what the native broadcast delivered. This is a defect in the
+replay harness, not in the hijack and not in the simulator.
+
+### Cause B, first and last stage: native gradients are not repeatable at this sequence length
+
+**Observed, three facts.**
+
+1. Both boundary ranks fail inside their first training step, at the gradient bucket reduction
+   (`param_and_grad_buffer.py:791`, reached through `finish_grad_sync`). The shape and dtype
+   pre-check passes, so the tensor has the right layout and different values. Each child's own
+   partial audit confirms it ran all four forward and four backward passes of that step first.
+2. On the last stage, the native record puts twelve forward-phase reductions before the gradient
+   bucket — the per-token `(4096, 1)` loss reductions, three for each of four microbatches. The replay
+   passed all twelve bit for bit and failed on the thirteenth, the bucket. **The forward pass
+   reproduces native exactly; only the gradients differ.**
+3. Five native runs of this same case, with the same seed, exist: the recorder and the four
+   distributed measurement children. Their printed loss agrees digit for digit, and their printed
+   gradient norm does not:
+
+| Native run | Iteration 1 loss | Iteration 1 gradient norm | Iteration 2 loss | Iteration 2 gradient norm |
+|---|---:|---:|---:|---:|
+| recorder | 1.167343E+01 | 15.065 | 1.167694E+01 | 14.263 |
+| timing-off, repetition 0 | 1.167343E+01 | 15.065 | 1.167694E+01 | 14.264 |
+| timing-off, repetition 1 | 1.167343E+01 | 15.065 | 1.167694E+01 | 14.263 |
+| native profiled, repetition 0 | 1.167343E+01 | **15.067** | 1.167694E+01 | 14.264 |
+| native profiled, repetition 1 | 1.167343E+01 | 15.065 | 1.167694E+01 | **14.265** |
+
+The iteration 1 gradient norm is computed before any weight update, so it depends on one forward and
+one backward pass from identical weights and identical data. It still differs between runs.
+
+**What follows.** Native backward at this geometry is not bitwise repeatable from one run to the
+next. A replay that requires its gradient to equal one recorded native gradient bit for bit therefore
+cannot pass, however correct the replay is. This is not a wrong pipeline boundary: fact 2 rules that
+out for the forward pass, and fact 3 shows the native side moving by itself.
+
+**Why the short cases never showed it.** The short Transformer Engine cases use the same model at 256
+tokens, and their strict replays passed bitwise. Only the sequence length differs, so the
+non-repeatable step is something whose behaviour depends on size.
+
+**Leading suspect, not yet observed.** Transformer Engine's attention backward. The installed version
+(2.20.2) chooses between a deterministic and a non-deterministic attention algorithm when the
+attention module is *constructed* (`dot_product_attention.py:949-951`), from the environment variable
+`NVTE_ALLOW_NONDETERMINISTIC_ALGO` or from PyTorch's deterministic flag at that moment. The default
+allows the non-deterministic one. The harness's existing `deterministic_backward` case option turns
+PyTorch's flag on only around the training step, after the model is built, so it would not reach this
+choice even if the case enabled it. A one-card probe that repeats one stage's backward pass with the
+variable set each way, at 256 and at 4,096 tokens, turns this suspicion into an observation.
+
+**A second defect could still be hiding behind this one.** Non-repeatable native gradients are
+sufficient to explain the refusal, which is not the same as showing nothing else is wrong. The
+refusal reports no numbers, so the size of the difference is unknown. The repair therefore includes
+making the refusal say which reduction it refused and how far apart the two tensors are.
+
+**The decision this raises.** Getting a bitwise strict replay at this length needs native and replay
+to run the same deterministic attention algorithm, which means the timing runs would measure that
+algorithm and not the default one. The alternatives are to compare gradients within a tolerance, or
+to stop requiring gradient equality for the memory screen. These lead to materially different
+calibration evidence, so the choice goes to review before any of them is implemented.
 
 **Consequence for the plan.** This is an accuracy-path defect, not a memory result, so it does not
 change the fit conclusion or the geometry. It does block the strict mode's contribution to the rung,
