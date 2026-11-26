@@ -82,7 +82,14 @@ seeing it:
 - **Fit:** two complete optimizer iterations in every mode that will actually be run — native
   timing-off, native profiled, and single-GPU strict replay with real preload and checking — on
   stage 0 and on the last-stage odd rank, reporting allocated, reserved and board memory at the
-  second iteration's peak, with a stated allowance for mode variation.
+  second iteration's peak. **Specified further on 2026-11-26: each mode is run twice and every
+  repetition must fit.** The original wording asked for "a stated allowance for mode variation", and
+  there is no honest source for such a number: an allowance exists only to extrapolate from a
+  measured mode to an unmeasured one, and the screen measures every mode. The real residual concern
+  is run-to-run variation within one mode, from fragmentation and allocator nondeterminism, and
+  replication measures that directly instead of guessing it. Two repetitions of a mode that straddle
+  the card is an indeterminate result for that rung, which advances the ladder; it is not a pass.
+  This is stricter than the original wording, and no measurement existed when it was written.
 - **Regime screen:** per rank and phase, owned compute union clipped to the same parent's elapsed
   duration on an aligned clock, measured separately for native and replay. At or above 95% admits a
   device-service price model as a candidate; below it, the elapsed-boundary price stands. This is a

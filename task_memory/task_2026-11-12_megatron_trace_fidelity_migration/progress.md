@@ -9299,3 +9299,64 @@ link price: the analytical two-rank intra-node table ends at 10 MiB and the near
 to the all-reduce table, so the graph can return a narrow placement spread around an unbounded common
 error of unknown sign. It used no extrapolated value in its recommendation.
 
+### The fit screen's first pass stopped at three boundaries; all three are now decided
+
+`codex-implement` `d5e75765` returned `partial` and stopped exactly where the brief told it to:
+`test_report_2026-11-26_fit_screen_route.md`. The three-mode controller is **not** built, so there
+is still no fit verdict for either depth rung. What it did deliver is the ladder, the frozen
+arguments, the worker-readable publication, and a demonstrated separation between pilot and formal
+evidence: real released short two-rank pilot evidence was refused by the operand manifest,
+qualification, native timing reference, replay matrix, price producer and price reader, and formal
+evidence was refused in pilot slots.
+
+**Derived store and staging per rung**, from the registered shapes rather than from any constant:
+
+| rung and case | staged receives per rank-step | two-step exchange store, all ranks | major operand-store subtotal |
+| --- | --- | --- | --- |
+| 32 layers, two ranks | 6 GiB | 48 GiB | 251,437,744,128 B |
+| 28 layers, two ranks | 5.25 GiB | 42 GiB | 222,440,751,104 B |
+| 32 layers, one rank | 0 | 0 | 100,217,503,744 B |
+| 28 layers, one rank | 0 | 0 | 88,940,232,704 B |
+
+Those subtotals also cover initialization, dense gradient inputs, embedding reduction inputs and
+pipeline operands, and are neither a measured disk extent nor a quota bound. Transformer Engine
+constructed 3,448,569,856 and 3,431,800,832 parameters for the two stages at depth 32, and
+3,045,810,176 and 3,029,041,152 at depth 28. The two-step screen store is roughly a seventh of the
+formal fifteen-step store, which is the point of screening first.
+
+**The two test failures are real and I verified the diagnosis.** Both 28-layer frozen files reuse
+their 32-layer parent's data cache path, and the registered isolation rule asserts that no other case
+uses a given case's cache path. My brief caused this by saying the rungs differ in "depth alone",
+which is true of the workload and false of an operational path. While reproducing it I also made a
+mistake worth recording: running pytest from the checkout root silently shadows the pinned Megatron
+target with the main checkout's copy, which produced a spurious third failure. Rerun from scratch
+there are exactly two, as reported.
+
+**Decision 1 — the 28-layer cases get their own cache paths.** The assertion stays as it is. The
+cache holds tokenized sequence data, which depends on the tokenizer, sequence length and document
+order and not on model depth, so separate paths duplicate preprocessing and change no training input.
+Weakening the rule to allow sharing would let one rung's cache silently serve the other, which is
+precisely the failure that would make two rungs look alike.
+
+**Decision 2 — the pilot identity is extended to the one-rank case and to the native measurement
+children**, with the structure the executor proposed: one controller sequencing a recorder, released
+qualification, ordinary timing-off and profiled native children, and strict singleton children. Three
+constraints. The one-rank case has no wire protocol and must not borrow the two-rank protocol, so the
+unconditional protocol requirement becomes conditional on the case's own registered capability. The
+existing rule pair — native capture permits a pilot only with a work audit, formal native timing
+forbids an audit — already makes a screen's native child ineligible for a formal slot, so that is
+what to lean on; a new guard needs a named reachable promotion path. And the controller sequences
+separate workers, because an in-flight worker cannot issue its own predecessor's terminal release.
+
+**Decision 3 — there is no mode-variation allowance; the screen replicates.** The executor was right
+to refuse to invent that number. An allowance only extrapolates from a measured mode to an unmeasured
+one, and the screen measures all three. The genuine residual is run-to-run variation inside one mode,
+from fragmentation and allocator nondeterminism, so each mode runs twice and every repetition must
+fit. Stricter than the original wording, and no measurement existed when that wording was written.
+Ticket 05's fit threshold is updated accordingly.
+
+Follow-up `fe0d25f3` carries all three decisions plus the outstanding controller, receipt,
+board-memory reading, validator-fault isolation and ladder advancement, and asks for the screen's GPU
+cost as runs times duration so the allocation request can be sized honestly. The working tree is
+deliberately **not** committed while two tests fail.
+
