@@ -8040,3 +8040,26 @@ provenance rule that lets one comparison combine two markers, or defer. Pending 
 **Fifteen-step recording** `exp-1126-014929-746135`: iteration 13 of 15 at 19:19:38Z, about
 170 s per iteration, 856 GB written; terminal receipts and CPU qualification pending (executor
 `cp2-order-pilot-1125` turn 7). CP1 control: rank 0 strict replay exact, both rank jobs running.
+
+### 2026-11-26 08:00 HKT: native late-peer diagnostic accepted on CPU (`2715f0f`) and submitted to an H800 node
+
+- Accepted codex-implement `00f29975`, two modified and ten new files, report
+  `task_memory/.../codex-implement-00f29975-*/implementation.md`. Purpose: review `bf6c98bb` ruled
+  that the two new forward peer dependencies cannot be chosen from the existing replay or pilot
+  evidence, so a separate native four-rank experiment must establish which part of the receiver's
+  forward attention a late peer actually holds up.
+- Design as implemented: three conditions per run (undisturbed, late peer, sham) after five warm-up
+  steps, four trials per rank, only the designated peer's issuing thread waits on an mmapped signal
+  byte and sleeps `delay_ns` before its matching batched post; the receiver is never touched. The
+  release landmark is always the **receiver's** NCCL-stream group end, device activity, event record
+  or matching wait, never the sender's post and never the host wait's return. The frozen spec is
+  `tests/integration/megatron_fidelity/frozen_cases/late_peer_trials.json`.
+- Guard rails verified by the lead: `capture_target_native.py` installs the hook only on the
+  registered native NVTX path and rejects operand-audit and incompatible modes; every result sets
+  `serial_policy_qualified=false`; the reader emits no role price, gap price, link estimate,
+  slowdown, residual or step-time target, so reading its verdict does not expose any timing value
+  before the simulator inputs are frozen.
+- Submitted: marker `20261126latepeer01`, four H800, 1,827 bound source digests, through executor
+  label `cp2-latepeer-1126`; local evidence `/data/ycfeng/tmp/cp2-latepeer-20261126/`, cloud
+  destination `.../target_dense_te_cp2_late_peer_20261126latepeer01`. One dry run and exactly one
+  real submission were authorized; no retry.
