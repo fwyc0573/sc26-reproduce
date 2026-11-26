@@ -1,5 +1,6 @@
 """One registry for target timing protocols, topology, inputs and residual policies."""
 
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,6 +44,19 @@ class TimingCase:
 
     # A replay retry can keep the released native timing and its recording-time readiness.
     released_timing_marker: str | None = None
+
+    context_operands: str | None = None
+    operand_readiness: str | None = None
+    argument_qualification: str | None = None
+    pilot_steps: int | None = None
+
+    @property
+    def steps(self):
+        return 15 if self.pilot_steps is None else self.pilot_steps
+
+    @property
+    def dense_te(self):
+        return self.family == "dense" and self.configuration is not None and not self.overlap_grad_reduce
 
     @property
     def native_timing_marker(self):
@@ -90,10 +104,10 @@ class TimingCase:
                 "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
                 "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
                 "native_verified": Path(task) / f"{self.native_stem}_{self.native_marker}_verified.json",
-                "cpu_qualification": Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json",
+                "cpu_qualification": Path(task) / (self.argument_qualification or f"{self.operand_stem}_cpu_{self.operand_marker}.json"),
                 "qualification_submission": Path(task) / f"{self.operand_stem}_qualification_submission_{self.operand_marker}.json",
                 "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
-                "readiness": Path(task) / f"{self.prefix}_timing_cpu_{self.native_timing_marker}.json",
+                "readiness": Path(task) / (self.operand_readiness or f"{self.prefix}_timing_cpu_{self.native_timing_marker}.json"),
                 "configuration": self.configuration,
             }
         return {
@@ -152,12 +166,25 @@ CASES["dense_te_cp1"] = TimingCase(
     cp=1, timing_stem="target_dense_te_cp1", released_timing_marker="20261125cp1formal")
 
 
+# Operand protocol only: content can be verified before timing admission is possible.
+CP2_OPERANDS = TimingCase(
+    "dense_te_cp2", "dense", 4, 1, 2, 1, 4, 4,
+    "target_dense_te_cp2_native_inputs", "20261125cp2inputs", "target_dense_te_cp2_operand",
+    "20261125cp2operands", "20261125cp2formal", DENSE_PHASES, {"native": None, "fake": None},
+    configuration=Path(__file__).with_name("frozen_cases") / "dense_te_cp2.json",
+    cp=2, timing_stem="target_dense_te_cp2", context_operands="p2p_causal_bf16_cp2",
+    argument_qualification="target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json",
+    operand_readiness="cp2_operand_path_cpu_gates_20261125.json")
+
+
 def get_case(name="dense"):
     if isinstance(name, TimingCase):
         return name
     try:
         return CASES[name]
     except KeyError as failure:
+        if name == CP2_OPERANDS.name:
+            raise ValueError(f"{name}: no registered per-rank/unit elapsed bound") from failure
         raise ValueError("Unregistered target timing case: " + str(name)) from failure
 
 
@@ -236,13 +263,9 @@ def socket_path(temporary):
     return str(Path(temporary) / "pymp-xxxxxxxx/listener-xxxxxxxx")
 
 
-# Operational estimates from 20261126cp1formal2, never from measured samples.
-# Strict: 45.47 min rounded up plus publication margin. Repetition: 4 * 24 + 8
-# min for startup, cold caches, evidence checks and publication (two took 138.86).
-REPLAY_MINUTES = {"dense_te_cp1": {
-    f"rank{rank}/{unit}": minutes for rank in range(2)
-    for unit, minutes in (("strict", 55), ("rep0", 104), ("rep1", 104), ("rep2", 104))}}
-REPLAY_POLICY = {
+# Schema 2 had no version tag. Keep its exact policy and bounds for readback only.
+# Future changes add a version; changing the active version never reinterprets a plan.
+_LEGACY_POLICY = {
     "limit_minutes": 105, "replacement_count": 1, "aggregate_gpu_limit": 8,
     "external_causes": ["controller_stop", "Preempted", "Evicted"],
     "pci_device_id": "0x232410DE",  # GH100 H800; exclude the PCIe and H800L device IDs.
@@ -251,4 +274,33 @@ REPLAY_POLICY = {
                 "python": "3.12.13", "libraries": {"torch": "2.11.0", "transformer-engine": "2.20.2",
                                                    "triton": "3.6.0", "numpy": "2.2.6"},
                 "cpu": 8, "omp_threads": 8, "mkl_threads": 8},
+}
+
+_LEGACY_MINUTES = {"dense_te_cp1": {
+    f"rank{rank}/{unit}": minutes for rank in range(2)
+    for unit, minutes in (("strict", 55), ("rep0", 104), ("rep1", 104), ("rep2", 104))}}
+
+
+def _cp1_bound(unit):
+    # Registered operational allowances, not measured native or replay samples. Do
+    # not charge startup or in-command work again on top of the observed span.
+    if unit == "strict":
+        parts = [(45.47, "Container start through first timed command (rank 0); includes cold strict child and input checks"),
+                 (9.53, "Allowance for remaining allocation startup, rounding and strict worker publication")]
+    else:
+        parts = [(96, "Four cold children at the observed 16–24 minute upper end, including in-command reads/checks and profiling"),
+                 (8, "Allowance for allocation startup, out-of-command checks, remaining Nsight finalization and publication")]
+    return {"upper_elapsed_minutes": sum(minutes for minutes, _ in parts),
+            "source": "20261126cp1formal2 operational elapsed; two repetitions took 138.86 min; conservative registration for both ranks",
+            "components": [{"minutes": minutes, "evidence": evidence} for minutes, evidence in parts]}
+
+
+ACTIVE_POLICY = "allocation-v1"
+ALLOCATION_POLICY = {k: deepcopy(v) for k, v in _LEGACY_POLICY.items() if k != "limit_minutes"}
+ALLOCATION_POLICY.update(version="allocation-v1", preemptible_minutes=120, margin_minutes=15,
+                         window="Allocation startup through worker publication; excludes queue delay and post-terminal host release")
+REPLAY_POLICIES = {
+    "schema-2": (_LEGACY_POLICY, _LEGACY_MINUTES),
+    "allocation-v1": (ALLOCATION_POLICY, {"dense_te_cp1": {
+        f"rank{rank}/{unit}": _cp1_bound(unit) for rank in range(2) for unit in ("strict", "rep0", "rep1", "rep2")}}),
 }

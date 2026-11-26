@@ -1,7 +1,7 @@
 """Audit or time target Dense fake training with qualified original native operands."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -10,10 +10,8 @@ import sys
 from unittest.mock import patch
 
 
-def compare_work(reference, candidate, case="dense"):
-    """Compare all recorded arithmetic and state boundaries without copying results."""
-    from compare_dense_work_audits import identity
-
+def comparison_fields(case):
+    """Arithmetic and state comparisons required for this case in an exact replay receipt."""
     initial_fields = ("parameter_shapes", "optimizer_initial_state", "scheduler_initial_state",
                       "gradient_scaling_factors", "shared_weights", "initial_rng_state")
     step_fields = ("iteration", "forward_count", "backward_count", "finalization_count",
@@ -21,10 +19,19 @@ def compare_work(reference, candidate, case="dense"):
                    "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
                    "model_weights_after_optimizer", "scheduler_before_step", "collective_count",
                    "rng_after_step")
-    from target_timing_cases import get_case
-    case = get_case(case)
+    if case.context_operands:
+        step_fields += ("returned_loss",)
     if not case.overlap_grad_reduce:
         step_fields = step_fields[:8] + ("pre_dp_grads",) + step_fields[8:]
+    return initial_fields, step_fields
+
+
+def compare_work(reference, candidate, case="dense"):
+    """Compare all recorded arithmetic and state boundaries without copying results."""
+    from compare_dense_work_audits import identity
+    from target_timing_cases import get_case
+    case = get_case(case)
+    initial_fields, step_fields = comparison_fields(case)
     initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
     steps = []
     for ordinal, (expected, actual) in enumerate(zip(reference["steps"], candidate["steps"], strict=True)):
@@ -77,6 +84,8 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             return self.replay._report_path(self.replay.rank)
 
     class WorkAudit(audit_module.NativeWorkAudit):
+        cp_mode = "strict"
+
         def initialize(self, optimizer, scheduler):
             rng = restore_initial_state(self.model, optimizer, scheduler,
                                         reference["initial_state"]["path"], reference)
@@ -125,26 +134,44 @@ def main():
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    qualified = json.loads(options.qualification_report.read_text())
     business_path = native / "business.json"
-    business = json.loads(business_path.read_text())
+    if case.cp > 1:
+        from context_operands import admit, need, require_release
+        # The hashes in the certificate identify the bytes this child actually parsed.
+        def bound_json(path):
+            need(path.is_file(), options.rank, 'manifest binding', f'missing {path}')
+            raw = path.read_bytes()
+            return json.loads(raw), hashlib.sha256(raw).hexdigest()
+        qualified, qualification_sha = bound_json(options.qualification_report)
+        business, business_sha = bound_json(business_path)
+        admit(case, business, qualified, business_sha, options.rank)
+        owner_file = case.evidence()['qualification_submission']
+        require_release(case, json.loads(owner_file.read_bytes()), qualification_sha, options.rank)
+    else:
+        qualified = json.loads(options.qualification_report.read_text())
+        business = json.loads(business_path.read_text())
+        business_sha = hashlib.sha256(business_path.read_bytes()).hexdigest()
     if not (qualified["passed"] and qualified["execution_completed"]
             and business["qualified_native_operands"] and business["execution_completed"]
             and qualified["native_directory"] == str(native)
-            and qualified["native_business_sha256"] == hashlib.sha256(business_path.read_bytes()).hexdigest()):
+            and qualified["native_business_sha256"] == business_sha):
         raise ValueError("Complete source-bound native operand qualification is required")
     row = next(item for item in business["ranks"] if item["rank"] == options.rank)
     audit_path = Path(row["report"])
     audit_path.resolve().relative_to(native)
-    if hashlib.sha256(audit_path.read_bytes()).hexdigest() != row["report_sha256"]:
-        raise ValueError("Native rank audit changed after publication")
-    reference = json.loads(audit_path.read_text())
+    if case.context_operands:
+        reference, audit_sha = bound_json(audit_path)
+        need(audit_sha == row['report_sha256'], options.rank, 'manifest binding', 'native rank audit changed')
+    else:
+        if hashlib.sha256(audit_path.read_bytes()).hexdigest() != row['report_sha256']:
+            raise ValueError("Native rank audit changed after publication")
+        reference = json.loads(audit_path.read_text())
     if case.configuration is not None:
         if (business.get("case") != case.name or qualified.get("case") != case.name
                 or native != case.native_directory()):
             raise ValueError("Native operands belong to another registered case")
         if (len(business.get("ranks", [])) != case.world
-                or any(len(item.get("steps", [])) != 15 for item in business["ranks"])):
+                or any(len(item.get("steps", [])) != case.steps for item in business["ranks"])):
             raise ValueError("Native operand capture does not cover every rank and step")
     initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
     initial_path = Path(initial["path"])
@@ -205,6 +232,17 @@ def main():
         capture.cmd_args.fake_current_rank_id = options.rank
         capture.cmd_args.is_scaling_mode = True
         replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
+    observation = nullcontext()
+    if case.cp > 1:
+        from context_operand_runtime import ContextOperands
+        from capture_target_native import load_module
+        if capture is None:
+            cmd = load_module("cp_untimed_cmd", Path(__file__).resolve().parents[3] / "megatron/profiler/cmd.py").CMD
+            replay_range = lambda: cmd.replay_io_range(None)
+        cp = ContextOperands.replay(case, native / "samples/audit/context", business, qualified,
+            business_sha, options.rank, reference, timed=capture is not None,
+            io_range=replay_range, submitted=[Path(__file__).resolve()])
+        observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
               "torch": torch.__version__, "native_nan_check": native_nan_check,
@@ -212,14 +250,26 @@ def main():
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
     if case.configuration is not None:
         report["case"] = case.name
+        if case.context_operands:
+            from probe_target_model_constructors import resolved_control
+            config = model_cfg.transformer
+            report.update(arguments=training_args, resolved_configuration=resolved_control(args, config),
+                context_attention=dict(cp_comm_type=config.cp_comm_type, num_query_groups=config.num_query_groups,
+                                       kv_channels=config.kv_channels),
+                qualification_sha256=qualification_sha)
+            report["pilot_steps"] = case.pilot_steps
+            report["harness_source_drift"] = cp.harness_source_drift
     try:
         if capture is None:
-            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received:
+            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
             candidate = json.loads(candidate_path.read_text())
             verdict = compare_work(reference, candidate, case)
+            if case.context_operands:
+                from context_operands import seal
+                report['context_manifest_sha256'] = seal(cp.manifest)
             report.update(comparison=verdict, pipeline_receives=len(received),
                           recorded_state_steps=len(audit.report["steps"]))
             if not verdict["exact"]:
@@ -230,7 +280,7 @@ def main():
             with capture.installed(entry), replay_dense_steps(native, reference, replay_range,
                     qualification=qualified if case.overlap_grad_reduce else None,
                     case=case, native_business=business) as reductions, \
-                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received:
+                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received, observation:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             for sample, expected in zip(capture.samples, reference["steps"], strict=True):
@@ -239,6 +289,9 @@ def main():
                     raise ValueError("Fake timing work counts or iteration differ from the native audit")
             report.update(pipeline_receives=len(received), reductions=reductions,
                           recorded_steps=len(capture.samples))
+        if case.context_operands and capture is not None:
+            from context_operands import seal
+            report.update(context_manifest_sha256=seal(cp.manifest), context_steps=cp.completed_steps)
         report.update(execution_completed=True, passed=True)
     except Exception as error:
         report.update(passed=False, error_type=type(error).__name__, error=str(error))
@@ -246,8 +299,11 @@ def main():
     finally:
         if capture is not None:
             report["samples"] = capture.samples
+            trace = "\n".join(capture.traces.get(options.rank, [])) + "\n"
             with (options.output_directory / f"rank{options.rank}.txt").open("x") as output:
-                output.write("\n".join(capture.traces.get(options.rank, [])) + "\n")
+                output.write(trace)
+            if case.context_operands:
+                report['trace_sha256'] = hashlib.sha256(trace.encode()).hexdigest()
         paths = (Path(__file__), audit_path, options.qualification_report)
         report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         with (options.output_directory / "business.json").open("x") as output:

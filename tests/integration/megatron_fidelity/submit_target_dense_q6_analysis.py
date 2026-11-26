@@ -70,6 +70,9 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
         "build_active_compute_trace.py", "prepare_old_dense_simulation.py", "compare_old_dense_simulation.py",
         "analyze_old_dense_controls.py", "run_old_dense_native_controls.py", "simulate_trace_step.py",
         "target_dense_timing_matrix.py", "target_timing_release.py", "submit_qwen_parallel_capture.py", "target_timing_cases.py")}
+    if case.context_operands:
+        files.update(timing.task_module_sources([scripts / name for name in (
+            'analyze_target_dense_q6.py', 'simulate_trace_step.py', 'context_budget.py')]))
     files.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
     simulator = ROOT / "megatron-sim-engine"
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):
@@ -117,7 +120,8 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     return sorted(files)
 
 
-def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None, matrix_sha256=None):
+def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None, matrix_sha256=None, *,
+                 attention_budget=None, attention_budget_sha256=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
     task = Path(task).resolve()
@@ -133,9 +137,18 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
             or protocol["trimming"] is not False or protocol["scaling"] is not False):
         raise ValueError("Analysis cannot change the accepted Q6 protocol")
     selection = None
+    budget = {}
+    if case.context_operands:
+        timing.require(kind in ('admission', 'formal'), 'CP numerical analysis requires a released replay and an independent price freeze')
     if kind in ("formal", "admission"):
         timing.require(matrix_sha256, "Replay analysis needs the frozen matrix SHA-256")
-        selection = MatrixRelease(matrix, matrix_sha256).resolve(kind, native_marker)
+        release = MatrixRelease(matrix, matrix_sha256)
+        selection = release.resolve(kind, native_marker)
+        if case.context_operands:
+            from analyze_target_dense_q6 import formal_budget
+            budget['attention_budget'] = formal_budget(case, attention_budget, attention_budget_sha256,
+                release.context_binding(0)['qualification_sha256'],
+                set(release.plan['source_sha256'].values()) | set(selection['artifacts'].values()))
         prerequisites = list(map(Path, selection["chain"]))
     else:
         prerequisites = require_prerequisites(kind, task, matrix_data["marker"], **case_options)
@@ -156,8 +169,10 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
     hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy, **case_options)}
     if selection:
         hashes.update(selection["chain"])
+    if budget:
+        hashes[budget['attention_budget']['path']] = budget['attention_budget']['sha256']
     verify_sources(hashes)
-    return {"matrix_sha256": matrix_sha256, "replay_release": selection,"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
+    return {**budget, "matrix_sha256": matrix_sha256, "replay_release": selection,"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
             "case": case.name, "native_marker": native_marker,
             "kind": kind, "marker": marker, "matrix": str(matrix), "matrix_marker": matrix_data["marker"],
             "task_directory": str(task), "data_root": str(CLOUD_BASE), "output_directory": str(output),
@@ -315,13 +330,16 @@ def main():
     parser.add_argument("--native-marker")
     parser.add_argument("--matrix", type=Path)
     parser.add_argument("--matrix-sha256")
+    parser.add_argument("--attention-budget", type=Path)
+    parser.add_argument("--attention-budget-sha256")
     parser.add_argument("--fake-residual-policy", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case)
     matrix = options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
     timing.require(read_json(matrix).get("case", "dense") == case.name, "Requested case differs from matrix")
-    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker, matrix_sha256=options.matrix_sha256)
+    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker, matrix_sha256=options.matrix_sha256,
+                        attention_budget=options.attention_budget, attention_budget_sha256=options.attention_budget_sha256)
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
     from steptron.utils.stepmind_control import RJobWorkers

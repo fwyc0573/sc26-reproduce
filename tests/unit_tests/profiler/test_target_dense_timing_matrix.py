@@ -936,18 +936,20 @@ def replay(monkeypatch, tmp_path):
                            cloud=cloud, case=case, plan=plan, path=path, timing=timing, launch=launch, seal=seal)
 
 
-@pytest.mark.parametrize("minutes", [None, 106, 105])
+@pytest.mark.parametrize("minutes", [None, -1, 0, 105.01, 105])
 def test_elapsed_admission(modules, monkeypatch, minutes):
     case = modules.cases.get_case("dense_te_cp1")
-    values = modules.timing.REPLAY_MINUTES[case.name]
+    _, registered = modules.timing.registered_policy(modules.cases.ACTIVE_POLICY)
+    values = registered[case.name]
     if minutes is None:
         monkeypatch.delitem(values, "rank1/rep2")
     else:
-        monkeypatch.setitem(values, "rank1/rep2", minutes)
+        monkeypatch.setitem(values, "rank1/rep2", {"upper_elapsed_minutes": minutes, "source": "boundary fixture",
+            "components": [{"minutes": minutes, "evidence": "entire allocation"}]})
     if minutes == 105:
         assert modules.timing.unit_contract(case)["rank1/rep2"]["minutes"] == minutes
     else:
-        with pytest.raises(ValueError, match="estimate"):
+        with pytest.raises(ValueError, match="estimate|bound"):
             modules.timing.prepare_matrix(case, "new")
 
 
@@ -1138,3 +1140,321 @@ def test_unnamed_legacy_owner_requires_evidence_that_no_job_was_created(replay):
     assert not inventory([replay.task])[1]
     replay.timing.write_json(path, dict(owner, reservation=True))
     assert inventory([replay.task])[1]
+
+
+def test_prospective_policy_leaves_frozen_unit_bounds_intact(replay, monkeypatch):
+    import target_timing_cases as registry
+    timing = replay.timing
+    old = replay.plan
+    policy, bounds = copy.deepcopy(timing.registered_policy(registry.ACTIVE_POLICY))
+    policy.update(version='future-test', margin_minutes=17)
+    monkeypatch.setitem(registry.REPLAY_POLICIES, policy['version'], (policy, bounds))
+    monkeypatch.setattr(registry, 'ACTIVE_POLICY', policy['version'])
+    with pytest.raises(ValueError, match='cap 103'):
+        timing.unit_contract(replay.case)
+    timing.validate_matrix(old)
+    for rank, unit in product(range(2), ('strict', 'rep0', 'rep1', 'rep2')):
+        row = replay.launch.preview(replay.opened(), rank, unit, 0, {})
+        assert (row['minutes'], row['limit_minutes'], row['job_created']) == (55 if unit == 'strict' else 104, 105, False)
+    forged = copy.deepcopy(old)
+    forged['units']['rank0/rep2']['elapsed_bound']['source'] = 'unregistered'
+    with pytest.raises(ValueError, match='freeze differs'):
+        timing.validate_matrix(forged)
+    # Pre-versioned plans resolve only against the historical registry.
+    legacy, _ = timing.registered_policy('schema-2')
+    old = dict(old, schema_version=2, policy=legacy, units=timing.unit_contract(replay.case, 'schema-2'))
+    timing.validate_matrix(old)
+    with pytest.raises(ValueError, match='freeze differs'):
+        timing.validate_matrix(dict(old, policy={**legacy, 'limit_minutes': 116}))
+
+
+def test_cp2_has_no_timing_bound(modules):
+    with pytest.raises(ValueError, match='no registered per-rank/unit elapsed bound'):
+        modules.cases.get_case('dense_te_cp2')
+    with pytest.raises(ValueError, match='Missing registered elapsed estimate/bound'):
+        modules.timing.prepare_matrix(modules.cases.CP2_OPERANDS, 'unbound')
+
+
+@pytest.fixture
+def cp_receipts(modules, monkeypatch):
+    from context_operands import protocol, rank_binding, seal
+    from probe_target_model_constructors import expected_control
+    case = modules.cases.CP2_OPERANDS
+    # CPU-only fixture; never add elapsed estimates or create a plan for this case.
+    monkeypatch.setitem(modules.cases.CASES, case.name, case)
+    rank = 0
+    spec = protocol(case)
+    native = dict(rank=rank, report='native/rank0.json', report_sha256=seal('native rank0'),
+                  steps=[{'reductions': 2} for _ in range(15)])
+    manifest = dict(ranks=[dict(rank=rank, audit_sha256=native['report_sha256'], steps=[seal(i) for i in range(15)])])
+    q = dict(context_manifest=manifest, reductions=[dict(step=i, members=[0, 1], peer_ordinals=[j, j], op=op, original_inputs_exact=True, completed_outputs_exact=True) for i in range(15) for j, op in enumerate(('SUM', 'MAX'))])
+    binding = rank_binding(case, rank, q, 'qualification.json', seal(q), native)
+    identity = dict(qualification_sha256=binding['qualification_sha256'], context_manifest_sha256=seal(manifest),
+                    pilot_steps=None, context_attention=binding['context_attention'], arguments=modules.cases.training_arguments(case, None),
+                    resolved_configuration=expected_control(case), source_sha256=binding['sources'].copy())
+    business, audit = strict_reports(modules, 'dense_te_cp1', rank)
+    audit['case'] = case.name
+    for i, row in enumerate(audit['steps']):
+        row.update(iteration=i, returned_loss={}, context_local_sends=[dict(endpoint=ep, raw_sha256='e'*64)
+                   for phase in spec.rounds for mb in range(case.microbatches) for ep in spec.expected(rank, i, phase, mb)
+                   if ep['comm_func'] == 'isend'])
+    business.update(identity, case=case.name, pipeline_receives=60, comparison=modules.fake.compare_work(audit, audit, case))
+    def timed(mode):
+        row = next(r for r in modules.timing.rank_commands('/fixture', rank, case) if r['mode'] == mode)
+        verdict, lines = capture(row)
+        verdict.update(identity, case=case.name, context_steps=copy.deepcopy(binding['context_steps']), trace_sha256='f'*64)
+        for step in verdict['reductions']:
+            first, = step['collectives']
+            step['collectives'] = [dict(first, ordinal=i, op=op, members=[0, 1]) for i, op in enumerate(('SUM', 'MAX'))]
+        return verdict, row, lines
+    return SimpleNamespace(case=case, business=business, audit=audit, binding=binding, timed=timed)
+
+
+def test_strict_requires_each_producer_field_and_the_reviewers_negative(modules, cp_receipts):
+    from target_timing_release import strict_content
+    f = cp_receipts
+    initial, per_step = modules.fake.comparison_fields(f.case)
+    assert len(initial) == 6 and len(per_step) == 18 and 'returned_loss' in per_step
+    strict_content(f.case, 0, f.business, f.binding)
+    for fields, required in ((f.business['comparison']['initial_fields_equal'], initial),
+                             *((s['fields_equal'], per_step) for s in f.business['comparison']['steps'])):
+        for name in required:
+            del fields[name]
+            with pytest.raises(ValueError, match='did not exactly match'):
+                strict_content(f.case, 0, f.business, f.binding)
+            fields[name] = True
+    for key in ('qualification_sha256', 'context_manifest_sha256'):
+        del f.business[key]
+    for step in f.business['comparison']['steps']:
+        del step['fields_equal']['returned_loss']
+    with pytest.raises(ValueError):
+        strict_content(f.case, 0, f.business, f.binding)
+
+
+@pytest.mark.parametrize('field', ['qualification_sha256', 'context_manifest_sha256', 'audit', 'pilot_steps', 'timing_mode', 'pipeline_receives'])
+def test_strict_rejects_foreign_or_incomplete_identity(cp_receipts, field):
+    from target_timing_release import strict_content
+    from context_operands import seal
+    f = cp_receipts
+    if field == 'audit':
+        f.business['source_sha256']['native/rank0.json'] = seal('foreign audit')
+    elif field.endswith('sha256'):
+        # Internally consistent substitute, including its source entry, is still not the selected input.
+        other = seal({'case': f.case.name, 'ranks': [0, 1, 2, 3], 'other_release': True})
+        f.business[field] = other
+        if field == 'qualification_sha256':
+            f.business['source_sha256']['qualification.json'] = other
+    else:
+        f.business[field] = {'pilot_steps': 2, 'timing_mode': 'off', 'pipeline_receives': 59}[field]
+    with pytest.raises(ValueError):
+        strict_content(f.case, 0, f.business, f.binding)
+
+
+@pytest.mark.parametrize('fault', ['wrong peer', 'swapped round', 'missing final gradient', 'unused send'])
+def test_strict_audit_needs_all_defined_sends(cp_receipts, fault):
+    from target_timing_release import strict_verdict
+    f = cp_receipts
+    window = strict_verdict(f.case, 0, f.business, f.audit, f.binding)
+    assert window['local_sends'] == [192] * 15
+    rows = f.audit['steps'][14]['context_local_sends']
+    assert rows[-1]['endpoint']['role'] == 'dkv'
+    if fault == 'wrong peer':
+        rows[-1]['endpoint']['destination_rank'] = 3
+    elif fault == 'swapped round':
+        rows[-2:] = reversed(rows[-2:])
+    elif fault == 'missing final gradient':
+        rows.pop()
+    else:
+        rows.append(rows[-1])
+    with pytest.raises(ValueError, match='CP rank 0 exchange'):
+        strict_verdict(f.case, 0, f.business, f.audit, f.binding)
+
+
+@pytest.mark.parametrize('mode', ('off', 'on', 'nvtx', 'on_nvtx'))
+@pytest.mark.parametrize('fault', ['qualification', 'manifest', 'missing final exchange', 'reduction', 'missing reduction',
+                                   'budget_diagnostic', 'attention_replay', 'pilot_steps', 'synthetic_fixture'])
+def test_timed_capture_cannot_inherit_live_checks(modules, cp_receipts, mode, fault):
+    from target_timing_release import strict_verdict
+    f = cp_receipts
+    strict_verdict(f.case, 0, f.business, f.audit, f.binding)
+    report, row, lines = f.timed(mode)
+    assert modules.timing.validate_capture(report, row, lines, binding=f.binding)['context_completion']['context_steps'] == f.binding['context_steps']
+    if fault == 'qualification':
+        report['qualification_sha256'] = '2' * 64
+    elif fault == 'manifest':
+        report['context_manifest_sha256'] = '2' * 64
+    elif fault == 'missing final exchange':
+        report['context_steps'][-1]['endpoints_consumed'] -= 2
+    elif fault == 'reduction':
+        report['reductions'][-1]['collectives'][0]['output_exact'] = False
+    elif fault == 'missing reduction':
+        report['reductions'][-1]['collectives'].pop()  # Still nonempty; every remaining exactness flag is true.
+    else:
+        report[fault] = 2 if fault == 'pilot_steps' else True
+    with pytest.raises(ValueError):
+        modules.timing.validate_capture(report, row, lines, binding=f.binding)
+
+
+def test_released_cp2_strict_content_only(modules):
+    from context_operands import admit, rank_binding, require_release, seal
+    from target_timing_release import strict_content
+    case = modules.cases.CP2_OPERANDS
+    task = ROOT.parent / 'trace-fidelity-cp2-simulator/task_memory' / modules.timing.TASK.name
+    if not task.is_dir():
+        pytest.skip('Historical read-only CP2 content is available in the simulator checkout')
+    files = case.evidence(task)
+    q = json.loads(files['qualification'].read_bytes()); native = json.loads(files['native_business'].read_bytes())
+    owner = json.loads(files['qualification_submission'].read_bytes())
+    qsha = modules.timing.sha256(files['qualification'])
+    assert qsha == '64c0fda779718b27a4b7642661a3506734cc0cce41b47b8560131d91002b3469'
+    manifest, _ = admit(case, native, q, modules.timing.sha256(files['native_business']), 'all')
+    assert seal(manifest) == '4637b62c10bc31fc5069832a1df3abb45fb84f13bd71771d9239f6977fed7dae'
+    assert modules.timing.prerequisites([], case, task)['cpu_replay_readiness']
+    require_release(case, owner, qsha, 'all')
+    for bad_owner in (dict(owner, qualification_sha256='a'*64), dict(owner, owner_exit_code=1),
+                      dict(owner, terminal={'phase': 'Stopped'}), dict(owner, freeze_released=False)):
+        with pytest.raises(ValueError, match='not the released CPU wire report'):
+            require_release(case, bad_owner, qsha, 'all')
+    for rank in range(4):
+        business = json.loads((task / f'target_dense_te_cp2_strict_replay_business_20261126_rank{rank}.json').read_bytes())
+        binding = rank_binding(case, rank, q, files['qualification'].resolve(), qsha, native['ranks'][rank])
+        strict_content(case, rank, business, binding)
+        assert len(business['comparison']['steps']) == 15 and business['pipeline_receives'] == 60
+        assert all(len(s['fields_equal']) == 18 for s in business['comparison']['steps'])
+        if rank == 0:
+            for field in ('qualification_sha256', 'context_manifest_sha256'):
+                del business[field]
+            for step in business['comparison']['steps']:
+                del step['fields_equal']['returned_loss']
+            with pytest.raises(ValueError):
+                strict_content(case, rank, business, binding)
+
+
+def test_final_backward_endpoint_faults_precede_payload_reads(modules, monkeypatch, tmp_path):
+    from context_operand_runtime import ContextOperands, torch
+    from context_operands import protocol
+    case = modules.cases.CP2_OPERANDS
+    task = ROOT.parent / 'trace-fidelity-cp2-simulator/task_memory' / modules.timing.TASK.name
+    if not task.is_dir():
+        pytest.skip('Requires the read-only full-window CP2 manifest')
+    q = json.loads(case.evidence(task)['qualification'].read_bytes())
+    spec = protocol(case)
+    rank, ordinal = 0, case.steps - 1
+    layout = dict(format='sbhd', k=[2, spec.sequence//2, spec.batch, spec.heads, spec.channels],
+                  mask='causal', fp8=False, a2a_size=1, backend='test', deterministic=False, dropout=0.)
+    layout['v'] = layout['k']
+    # Generate protocol-shaped records. Only the real hash in the released manifest can authorize a read.
+    records = [dict(endpoint=ep, layout=layout, raw_sha256='a'*64) for phase in spec.rounds
+               for mb in range(case.microbatches) for ep in spec.expected(rank, ordinal, phase, mb)]
+    assert len(records) == 384 and records[-2]['endpoint']['role'] == 'dkv'
+    monkeypatch.setattr(torch.distributed, 'get_rank', lambda: rank)
+    monkeypatch.setattr(torch.distributed, 'get_process_group_ranks', lambda _: [0, 1])
+    monkeypatch.setattr(torch.distributed, 'get_backend', lambda _: 'fake')
+    reference = {'steps': [{} for _ in range(case.steps)]}
+    live = ContextOperands(case, tmp_path, 'timed', manifest=q['context_manifest'], reference=reference, device='cpu')
+    live.ordinal = ordinal
+    monkeypatch.setattr(live, 'load', lambda _: pytest.fail('invalid inventory reached payload reader'))
+    for fault, message in [('wrong peer', 'unexpected endpoint'), ('swapped round', 'unexpected endpoint'),
+                           ('missing final gradient', 'missing endpoint'), ('extra operand', 'unexpected endpoint'),
+                           ('valid shape but foreign wire hash', 'rank inventory changed')]:
+        rows = copy.deepcopy(records)
+        if fault == 'wrong peer':
+            rows[-2]['endpoint']['destination_rank'] = 3
+        elif fault == 'swapped round':
+            rows[-4:] = rows[-2:] + rows[-4:-2]
+        elif fault == 'missing final gradient':
+            del rows[-2:]
+        elif fault == 'extra operand':
+            rows.append(rows[-1])
+        reference['steps'][-1]['context_exchanges'] = rows
+        with pytest.raises(ValueError, match='CP rank 0 exchange .*'+message):
+            live.begin(object())
+    live.native = {'last backward receive': records[-1]}
+    live.counts = dict.fromkeys(spec.rounds, case.microbatches)
+    with pytest.raises(ValueError, match='last backward receive: unused record'):
+        live.end()
+    assert live.completed_steps == []
+
+
+def test_cp_reader_binds_selected_attempts_full_trace_and_rebased_ordinal(cp_receipts, modules, tmp_path):
+    import analyze_target_dense_q6 as analysis
+    from context_exchanges import PARENT_BASIS
+    from tests.unit_tests.profiler.test_target_overlap_simulation import trace_line
+    case = cp_receipts.case
+    inputs = analysis.Inputs(tmp_path)
+    rows, selected = [], {}
+    ordinal = 13
+    for rank in range(case.world):
+        report, _, _ = cp_receipts.timed('on')
+        row = next(r for r in modules.timing.rank_commands(tmp_path, rank, case) if r['mode'] == 'on' and r['repetition'] == 2)
+        # The real resolver selects attempt 1 after a loss. Its artifact map contains only the selected pair.
+        directory = tmp_path / f'rank{rank}' / 'rep2' / 'attempt1' / row['tag'] / 'samples'
+        directory.mkdir(parents=True)
+        row.update(trace=str(directory / f'rank{rank}.txt'), rank_business=str(directory / 'business.json'))
+        inputs.context_bindings[rank] = cp_receipts.binding
+        report.update(rank=rank, context_attention=dict(cp_comm_type='p2p', num_query_groups=32, kv_channels=128))
+        lines = []
+        for s in report['samples'][5:]:
+            s['commands'] = []
+            step = []
+            counts, pp = (row['expected'][k] for k in ('coarse_per_measured_step', 'pp_per_measured_step'))
+            for name, width in (counts | pp).items():
+                for batch in range(width):
+                    fields = dict(stage_id=rank//2, batch_id=(s['ordinal']-5)*width + batch, mg_state='fixture',
+                                  duration=1., sub_operations=[], cmd_uid=f'r{rank}-{name}-{s["ordinal"]}-{batch}')
+                    if name in ('forward_step', 'backward_step'):
+                        fields['timing_basis'] = PARENT_BASIS
+                    if name in pp:
+                        fields['group_kind'] = 'pp'
+                    line = trace_line(rank, name, **fields)
+                    step.append(line)
+                    if name not in pp:
+                        s['commands'].append(dict(trace=line, name=name, sub_operations=[], duration_ms=1., timing_basis=fields.get('timing_basis')))
+            lines.extend(step)
+            if s['ordinal'] == ordinal:
+                selected[rank] = step
+        Path(row['trace']).write_text('\n'.join(lines)+'\n')
+        report['trace_sha256'] = analysis.sha256(row['trace'])
+        analysis.write_json(row['rank_business'], report)
+        inputs.expected.update({row[k]: analysis.sha256(row[k]) for k in ('trace', 'rank_business')})
+        rows.append(row)
+    budget = {'qualification_sha256': cp_receipts.binding['qualification_sha256']}
+    traces, _ = analysis.prepare_sample(selected, tmp_path / 'prepared', case)
+    def bind(which=rows):
+        return analysis.bind_context_sample(case, inputs, which, selected, traces, 2, ordinal, budget)
+    result = bind()
+    assert [r['full_trace_sha256'] for r in result['ranks']] == [inputs.expected[r['trace']] for r in rows]
+    assert result['memberships'][0]['cp'] == [0, 1] and result['memberships'][2]['cp'] == [2, 3]
+    assert all(r['trace_sha256'] != r['prepared_sha256'] for r in result['ranks'])
+    for replacement in (dict(rows[0], mode='on_nvtx'), dict(rows[0], repetition=1),
+                        dict(rows[0], trace=rows[0]['trace'].replace('attempt1', 'attempt0'))):
+        with pytest.raises(ValueError, match='released unprofiled'):
+            bind([replacement, *rows[1:]])
+    path = traces / 'rank0.txt'
+    path.write_text(path.read_text().replace('duration=1.0', 'duration=2.0', 1))
+    with pytest.raises(ValueError, match='prepared trace changed'):
+        bind()
+    Path(rows[0]['trace']).write_text('foreign trace\n')
+    with pytest.raises(ValueError, match='producer digest'):
+        bind()
+
+
+@pytest.mark.parametrize('fault', ['missing', 'changed', 'foreign', 'synthetic', 'unqualified', 'active union'])
+def test_cp_numerical_price_gate_precedes_sample_access(modules, tmp_path, fault):
+    import analyze_target_dense_q6 as analysis
+    case = modules.cases.CP2_OPERANDS
+    inputs = analysis.Inputs(tmp_path)
+    qualification = 'a'*64
+    inputs.context_bindings = {rank: {'qualification_sha256': qualification} for rank in range(case.world)}
+    price = dict(case=case.name, qualification_sha256=qualification, format='qualified-cp-role-medians-v5',
+                 synthetic_fixture=fault == 'synthetic', transferable=fault != 'unqualified')
+    if fault == 'foreign':
+        price['qualification_sha256'] = 'b'*64
+    path = tmp_path / 'prices.json'
+    analysis.write_json(path, price)
+    binding = dict(path=str(path), sha256='c'*64 if fault == 'changed' else analysis.sha256(path), qualification_sha256=qualification)
+    if fault == 'missing':
+        binding = None
+    with pytest.raises(ValueError, match='budget|Budget'):
+        analysis.checked_budget(case, binding, inputs)
+    assert not inputs.sources

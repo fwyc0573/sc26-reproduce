@@ -42,28 +42,53 @@ def attempt_rows(plan, rank, unit, attempt):
     return directory, rows
 
 
-def strict_verdict(case, rank, business, audit):
+def strict_content(case, rank, business, binding=None):
+    from target_dense_fake_work import comparison_fields
+    timing.ordinary_capture(business)
+    required_initial, fields = comparison_fields(case)
     comparison = business["comparison"]
     initial = comparison["initial_fields_equal"]
-    fields = {"iteration", "forward_count", "backward_count", "finalization_count", "optimizer_count", "batches",
-              "pipeline", "rng_before_step", "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
-              "model_weights_after_optimizer", "scheduler_before_step", "collective_count", "rng_after_step"}
     if case.overlap_grad_reduce:
         require(comparison.get("excluded_state_fields") == ["pre_dp_grads"] and comparison.get("state_comparison_policy") ==
                 "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions", "Strict overlap policy changed")
     else:
-        fields.add("pre_dp_grads")
         require(not comparison.get("excluded_state_fields"), "Strict replay excluded state fields")
     steps = comparison["steps"]
-    require(business["case"] == case.name and business["rank"] == audit["logical_rank"] == rank
-            and business["recorded_state_steps"] == 15 and audit["execution_completed"] is True
-            and len(audit["steps"]) == 15 and business["passed"] is True and business["execution_completed"] is True
-            and comparison["exact"] is True and set(initial) == {"parameter_shapes", "optimizer_initial_state",
-                "scheduler_initial_state", "gradient_scaling_factors", "shared_weights", "initial_rng_state"}
-            and all(v is True for v in initial.values()) and [s["ordinal"] for s in steps] == list(range(15))
-            and all(s["exact"] is True and fields <= s["fields_equal"].keys()
+    require(business["case"] == case.name and business["rank"] == rank and not business.get("timing_mode")
+            and business["recorded_state_steps"] == 15 and business["passed"] is True and business["execution_completed"] is True
+            and comparison["exact"] is True and set(initial) == set(required_initial) and all(v is True for v in initial.values())
+            and [s["ordinal"] for s in steps] == list(range(15))
+            and all(s["exact"] is True and all(s["fields_equal"].get(k) is True for k in fields)
                     and all(v is True for v in s["fields_equal"].values()) for s in steps),
             "Strict replay did not exactly match native per-step state for this rank")
+    if case.context_operands:
+        from context_operands import report_identity
+        report_identity(case, rank, business, binding)
+        require(business.get("pipeline_receives") == case.steps * case.microbatches, "Incomplete strict pipeline window")
+
+
+def check_audit_window(case, rank, window, binding):
+    require(window["logical_rank"] == rank and window["execution_completed"] is True and len(window["steps"]) == 15,
+            "Incomplete strict rank audit")
+    if case.context_operands:
+        require(window["case"] == case.name and window["steps"] == list(range(case.steps)) and
+                window["local_sends"] == [s['endpoints_consumed'] // 2 for s in binding['context_steps']],
+                "Strict audit window or CP local sends differ from the qualification")
+
+
+def strict_verdict(case, rank, business, audit, binding=None):
+    strict_content(case, rank, business, binding)
+    window = {k: audit[k] for k in ("logical_rank", "execution_completed")}
+    window["steps"] = [step["iteration"] for step in audit["steps"]]
+    if case.context_operands:
+        from context_operands import audit_sends
+        window.update(case=audit['case'], local_sends=[])
+        for i, step in enumerate(audit['steps']):
+            require(isinstance(step.get('returned_loss'), dict) and bool(step['returned_loss']) ==
+                    (rank in case.stage_ranks(case.pp - 1)), f"rank {rank} step {i}: missing direct loss evidence")
+            window['local_sends'].append(audit_sends(case, rank, i, step.get('context_local_sends', [])))
+    check_audit_window(case, rank, window, binding)
+    return window
 
 
 def check_board(strict, timed):
@@ -130,6 +155,14 @@ class MatrixRelease:
             self.artifacts[str(path)] = digest
         require(self.artifacts[str(path)] == digest, "Conflicting artifact digests")
 
+    def artifact_bytes(self, link):
+        raw = self.locate(link['path']).read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == link['sha256'], 'Changed producer artifact: ' + link['path'])
+        return raw
+
+    def artifact_json(self, link):
+        return json.loads(self.artifact_bytes(link))
+
     def inputs(self, rank, initial_sha=None):
         for alias, original in self.plan["source_aliases"].items():
             digest = self.plan["source_sha256"][original]
@@ -148,6 +181,29 @@ class MatrixRelease:
         require(initial_sha and re.fullmatch(r"[0-9a-f]{64}", initial_sha), "Missing strict initial state digest")
         self.artifact({"path": initial["path"], "sha256": initial_sha}, initial["path"])
         return initial_sha
+
+    def context_binding(self, rank):
+        if not self.case.context_operands:
+            return None
+        from context_operands import admit, rank_binding, require_release
+        files = self.case.evidence(timing.TASK)
+        hashes = self.plan['source_sha256']
+        def frozen(key):
+            path = files[key]
+            return self.read(path, hashes[str(path)])
+        native = frozen('native_business')
+        qualified = frozen('qualification')
+        checksum = hashes[str(files['qualification'])]
+        require_release(self.case, frozen('qualification_submission'), checksum, rank)
+        admit(self.case, native, qualified, hashes[str(files['native_business'])], rank, hashes)
+        row = native['ranks'][rank]
+        inputs = self.plan['rank_inputs'][str(rank)]
+        require((inputs['audit'], inputs['audit_sha256']) == (row['report'], row['report_sha256']),
+                'Frozen rank input differs from qualified native audit')
+        binding = rank_binding(self.case, rank, qualified, files['qualification'], checksum, row)
+        producer = str(Path(__file__).with_name('target_dense_fake_work.py').resolve())
+        binding['sources'][producer] = hashes[producer]
+        return binding
 
     def dependency(self, rank, unit):
         if unit == "strict":
@@ -214,6 +270,7 @@ class MatrixRelease:
             check_board(strict["placement"], placement)
         require(release["initial_sha256"] == work["initial_sha256"] and release["placement"] == placement,
                 "Unit certificate differs from worker")
+        binding = self.context_binding(rank)
         selected = []
         for row, result in zip(rows, work["commands"], strict=True):
             require(all(result[k] == v for k, v in row.items()) and result["verdict"] == "PASS" and result["returncode"] == 0
@@ -227,14 +284,24 @@ class MatrixRelease:
             for name in names:
                 self.artifact(result["artifacts"][name], row[name])
             if unit == "strict":
-                strict_verdict(self.case, rank, result["strict_business"], result["audit_window"])
+                strict_content(self.case, rank, result["strict_business"], binding)
+                check_audit_window(self.case, rank, result["audit_window"], binding)
                 if self.accessible(row["audit"]):
-                    strict_verdict(self.case, rank, json.loads(self.locate(row["rank_business"]).read_text()),
-                                   json.loads(self.locate(row["audit"]).read_text()))
+                    business = self.artifact_json(result["artifacts"]["rank_business"])
+                    window = strict_verdict(self.case, rank, business, self.artifact_json(result["artifacts"]["audit"]), binding)
+                    require(window == result["audit_window"] and business == result["strict_business"],
+                            "Sealed strict evidence differs from published artifacts")
             else:
+                if binding:
+                    require(result.get("context_completion") == timing.context_completion(binding),
+                            "Timed worker did not attest the qualified CP inventory")
+                    require(result.get('trace_sha256') == result['artifacts']['trace']['sha256'], 'CP trace did not match sealed sidecar')
                 if self.accessible(row["rank_business"]):
-                    timing.validate_capture(json.loads(self.locate(row["rank_business"]).read_text()), row,
-                                            self.locate(row["trace"]).read_text().splitlines())
+                    business = self.artifact_json(result['artifacts']['rank_business'])
+                    if binding:
+                        require(business.get('trace_sha256') == result['trace_sha256'], 'CP sidecar refers to another trace')
+                    lines = self.artifact_bytes(result['artifacts']['trace']).decode().splitlines()
+                    timing.validate_capture(business, row, lines, binding=binding)
                 selected.append(row)
         return selected
 

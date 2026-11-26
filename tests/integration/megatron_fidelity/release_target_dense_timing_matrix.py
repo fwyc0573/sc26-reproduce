@@ -126,11 +126,15 @@ def decide_loss(client, release, key, evidence, unseen, reader=inspect_job):
             if path.exists():
                 verdict = json.loads(path.read_text())
                 timing.require(verdict.get("passed") is True, "Interrupted child reported a failure")
+                binding = release.context_binding(rank)
                 if unit == "strict":
                     from target_timing_release import strict_verdict
-                    strict_verdict(release.case, rank, verdict, json.loads(Path(row["audit"]).read_text()))
+                    strict_verdict(release.case, rank, verdict, json.loads(Path(row["audit"]).read_text()), binding)
                 else:
-                    timing.validate_capture(verdict, row, Path(row["trace"]).read_text().splitlines())
+                    trace = Path(row['trace'])
+                    if binding:
+                        timing.require(verdict.get('trace_sha256') == timing.sha256(trace), 'Interrupted CP trace differs from its sidecar')
+                    timing.validate_capture(verdict, row, trace.read_text().splitlines(), binding=binding)
     stamp = utc()
     decision = {**release.identity(*key), "decided_at": stamp, "sample_values_unseen": True, "cause": cause,
                 "terminal": {"phase": job["status"]["phase"], "uid": owner["uid"], "replica_uid": replica["uid"],

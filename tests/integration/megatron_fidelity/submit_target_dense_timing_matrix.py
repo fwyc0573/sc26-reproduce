@@ -189,7 +189,7 @@ def preview(release, rank, unit, attempt, audit):
             "resources": release.plan["resources"], "gpu_admission": audit,
             "source_count": len(release.plan["source_sha256"]), "command": worker_command(release, rank, unit, attempt),
             "worker_commands": [row["command"] for row in rows], "minutes": release.plan["units"][key]["minutes"],
-            "limit_minutes": release.plan["policy"]["limit_minutes"], "dependency": release.plan["units"][key]["dependency"]}
+            "limit_minutes": timing.elapsed_limit(release.plan["policy"]), "dependency": release.plan["units"][key]["dependency"]}
 
 
 def reserve(release, key, client, reader, lock, directories, serialize):

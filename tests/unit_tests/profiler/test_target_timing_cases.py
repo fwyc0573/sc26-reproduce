@@ -90,10 +90,12 @@ def test_all_rank_commands_counts_order_and_short_socket(modules, monkeypatch, t
         assert expected["raw_records"] == ((420 if rank < 4 else 500) if timed else 0)
         assert row["command"][row["command"].index("--case") + 1] == case
         assert expected["profile_required"] == (row["mode"] in ("nvtx", "on_nvtx"))
-    monkeypatch.setitem(modules.timing.REPLAY_MINUTES, case, {
-        f"rank{r}/{unit}": 1 for r in range(specification.world) for unit in ("strict", "rep0", "rep1", "rep2")})
+    policy, bounds = modules.timing.registered_policy(modules.cases.ACTIVE_POLICY)
+    measured = {"upper_elapsed_minutes": 1, "source": "CPU fixture", "components": [{"minutes": 1, "evidence": "allocation"}]}
+    monkeypatch.setitem(bounds, case, {
+        f"rank{r}/{unit}": measured for r in range(specification.world) for unit in ("strict", "rep0", "rep1", "rep2")})
     release = SimpleNamespace(case=specification, path=tmp_path / "matrix.json", sha="0" * 64, plan={
-        "policy": modules.timing.REPLAY_POLICY, "cloud_directory": "new", "commands": rows,
+        "policy": policy, "cloud_directory": "new", "commands": rows,
         "units": modules.timing.unit_contract(specification)})
     for unit in ("strict", "rep0", "rep1", "rep2"):
         command = modules.submit.worker_command(release, rank, unit, 0)

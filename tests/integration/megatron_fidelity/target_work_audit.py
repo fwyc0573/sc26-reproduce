@@ -51,6 +51,13 @@ def _named_identities(parameters):
     return [{"name": name, **fields} for (name, _), fields in zip(parameters, identities, strict=True)]
 
 
+def returned_loss(loss, last_stage):
+    if not isinstance(loss, dict) or bool(loss) != last_stage or any(
+            not isinstance(key, str) or not torch.is_tensor(value) or value.ndim != 0 for key, value in loss.items()):
+        raise ValueError(f"Invalid returned loss dictionary for last_stage={last_stage}")
+    return {key: tensor_identity(value) for key, value in loss.items()}
+
+
 def _bucket_sort_key(row):
     return (row["buffer_kind"], row["param_dtype"], row["bucket_id"],
             row["bucket_offset"], tuple(row["parameters"]))
@@ -98,7 +105,10 @@ class NativeWorkAudit:
     must run separately from the coarse timing controls.
     """
 
+    cp_mode = "native"
+
     def __init__(self, entry, directory, overlap_case=None):
+        self.cp_operands = None
         self.entry = entry
         self.directory = Path(directory)
         self.report = {"scope": "Native Dense work/state and original operands; not timing acceptance.",
@@ -159,11 +169,13 @@ class NativeWorkAudit:
         self.report["initial_state"] = {"path": str(destination), "bytes": destination.stat().st_size}
 
     def validate_configuration(self, resolved):
+        cp_ok = resolved.context_parallel_size == 1 or (self.cp_operands is not None and
+            self.cp_operands.admits(self.overlap_case, resolved.rank, self.cp_mode))
         if (resolved.tensor_model_parallel_size != 1 or resolved.pipeline_model_parallel_size != 2
-                or resolved.expert_model_parallel_size != 1 or resolved.context_parallel_size != 1
+                or resolved.expert_model_parallel_size != 1 or not cp_ok
                 or resolved.use_distributed_optimizer
                 or (resolved.overlap_grad_reduce and not self.allow_overlap)):
-            raise ValueError("This native operand audit requires Dense TP1/PP2/CP1 and no distributed optimizer")
+            raise ValueError("This native operand audit requires Dense TP1/PP2 with CP1 or a qualified context replay and no distributed optimizer")
         if resolved.overlap_grad_reduce and (resolved.ddp_bucket_size is None or resolved.ddp_bucket_size <= 0):
             raise ValueError("Overlap operand capture requires an explicit positive DDP bucket size")
         if self.overlap_case is not None:
@@ -261,8 +273,13 @@ class NativeWorkAudit:
                     observed = resolved_control(resolved, chunk.config)
                     if observed != expected_control(self.overlap_case):
                         raise ValueError(f"Native Dense TE configuration differs from the control: {observed}")
+                    if self.overlap_case.context_operands:
+                        from context_operands import inspect_te_stage as inspect_context_stage
+                        stage = inspect_context_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config, self.overlap_case)
+                    else:
+                        stage = inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config)
                     self.report.update(resolved_configuration=observed,
-                        model_stage=inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config))
+                        model_stage=stage)
                 self.initialize(optimizer, scheduler)
             self.ordinal = len(self.report["steps"])
             self.current = {"iteration": bound.arguments["iteration"], "forward_count": 0,
@@ -328,6 +345,9 @@ class NativeWorkAudit:
                                 record_scaler_update(child.grad_scaler.update)))
                     stack.enter_context(self.observe_work())
                     result = original_step(*args, **kwargs)
+                    if self.cp_operands is not None:
+                        self.current["returned_loss"] = returned_loss(result[0], self.rank in
+                            self.overlap_case.stage_ranks(self.overlap_case.pp - 1))
                     manifest = self.reductions.finish()
                     self.current["native_reduction_inputs"] = str(manifest)
                     self.current["collective_count"] = len(self.reductions.records)

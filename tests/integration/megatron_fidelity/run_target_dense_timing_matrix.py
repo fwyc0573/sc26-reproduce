@@ -37,7 +37,7 @@ def same_device(before, after):
                    "Unit changed node, GPU or runtime")
 
 
-def run_commands(rows, report, save, runner=subprocess.run, observe=None):
+def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, binding=None):
     for ordinal, row in enumerate(rows):
         result = report["commands"][ordinal]
         try:
@@ -64,18 +64,18 @@ def run_commands(rows, report, save, runner=subprocess.run, observe=None):
             names = ["log", "rank_business"]
             if strict:
                 audit = json.loads(Path(row["audit"]).read_text())
-                strict_verdict(timing.get_case(report["case"]), report["rank"], business, audit)
+                result["audit_window"] = strict_verdict(timing.get_case(report["case"]), report["rank"], business, audit, binding)
                 result["strict_business"] = business
-                result["audit_window"] = {"logical_rank": audit["logical_rank"], "execution_completed": audit["execution_completed"],
-                                          "steps": [step["iteration"] for step in audit["steps"]]}
                 names.append("audit")
             else:
-                result.update(timing.validate_capture(business, row, Path(row["trace"]).read_text().splitlines()))
+                result.update(timing.validate_capture(business, row, Path(row["trace"]).read_text().splitlines(), binding=binding))
                 names.append("trace")
                 if row["profile"]:
                     timing.require(Path(row["profile"]).stat().st_size > 0, "Empty Nsight profile")
                     names.append("profile")
             result["artifacts"] = {name: ref(row[name]) for name in names}
+            if binding and not strict:
+                timing.require(result['trace_sha256'] == result['artifacts']['trace']['sha256'], 'CP raw trace differs from sidecar')
             if observe:
                 result["finished_placement"] = observe()
                 same_device(report["placement"], result["finished_placement"])
@@ -133,7 +133,7 @@ def main():
             check_board(strict["placement"], report["placement"])
         initial = release.artifacts.get(plan["rank_inputs"][str(args.rank)]["initial"]["path"])
         report["initial_sha256"] = release.inputs(args.rank, initial)
-        return run_commands(rows, report, save, observe=lambda: placement(plan))
+        return run_commands(rows, report, save, observe=lambda: placement(plan), binding=release.context_binding(args.rank))
     except Exception as error:
         report.update(error=str(error), passed=False, execution_completed=False)
         return 1

@@ -14,7 +14,8 @@ from pathlib import Path
 import re
 import stat
 
-from target_timing_cases import CASES, IMAGE, REPLAY_MINUTES, REPLAY_POLICY, get_case, training_arguments
+import target_timing_cases as registry
+from target_timing_cases import CASES, IMAGE, get_case, training_arguments
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -160,11 +161,19 @@ def task_module_sources(entries):
     return found
 
 
+def require_context_evidence(case, files):
+    if case.context_operands:
+        from context_operands import need
+        for key in ('native_business', 'qualification', 'qualification_submission', 'readiness'):
+            need(files[key].is_file(), 'all', 'manifest binding', f'missing {files[key]}')
+
+
 def source_paths(case="dense", task=None):
     case = get_case(case)
     integration = Path(__file__).parent
     if case.configuration is not None:
         evidence = case.evidence(task or TASK)
+        require_context_evidence(case, evidence)
         paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"])
         paths.update(TARGET.rglob("*.py"))
         paths.update(integration / name for name in (
@@ -224,7 +233,7 @@ def verify_hashes(hashes):
     return verdict
 
 
-def target_source_drift(frozen, submitted=()):
+def target_source_drift(frozen, submitted=(), *, immutable=()):
     """Split a frozen set into the immutable target checkout and harness entries that moved.
 
     A released artifact stays valid only while the target source it observed is unchanged, so
@@ -235,7 +244,7 @@ def target_source_drift(frozen, submitted=()):
     """
     verdict = verify_hashes(frozen)
     under_target = {path: passed for path, passed in verdict.items()
-                    if Path(path).is_relative_to(TARGET)}
+                    if Path(path).is_relative_to(TARGET) or path in immutable}
     submitted = {str(path) for path in submitted}
     moved = [path for path, passed in verdict.items() if not passed and path not in under_target]
     drift = {"refrozen": sorted(path for path in moved if path in submitted),
@@ -265,12 +274,20 @@ def prerequisites(paths, case="dense", task=None):
     case = get_case(case)
     if case.configuration is not None:
         files = case.evidence(task or TASK)
+        require_context_evidence(case, files)
         native_owner = json.loads(files["native_submission"].read_text())
         native = json.loads(files["native_business"].read_text())
         native_verified = json.loads(files["native_verified"].read_text())
         qualification_owner = json.loads(files["qualification_submission"].read_text())
         qualified = json.loads(files["qualification"].read_text())
         readiness = json.loads(files["readiness"].read_text())
+        if case.cp > 1:
+            from context_operands import admit, require_release
+            require(case.pilot_steps is None and readiness.get('pilot_steps') is None and
+                    readiness.get('context_operand_gates') == case.context_operands,
+                    'CP rank all exchange readiness: formal CPU gates required')
+            _, context_drift = admit(case, native, qualified, sha256(files['native_business']), 'all', paths)
+            require_release(case, qualification_owner, sha256(files['qualification']), 'all')
         for receipt in (native_owner, qualification_owner):
             require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
                     and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
@@ -322,6 +339,8 @@ def prerequisites(paths, case="dense", task=None):
             "native_business_sha256": sha256(files["native_business"]),
             "harness_source_drift": {"native_submission": native_drift,
                 "qualification": qualified_drift, "cpu_qualification": cpu_drift, "readiness": readiness_drift}}
+        if case.context_operands:
+            evidence["harness_source_drift"]["context_native"] = context_drift
         if not case.overlap_grad_reduce:
             require(any(Path(path).name == files["readiness"].name and digest == sha256(files["readiness"])
                         for path, digest in native_owner["source_sha256"].items()),
@@ -456,6 +475,13 @@ def replay_retry_prerequisites(case, paths):
         **ready["native_cpu_preparation"], "report": str(cpu_path)}), cpu_path)
     paths = set(paths) | {ready_path, cpu_path, *map(Path, ready["source_sha256"])}
 
+    paths, evidence = released_native_reference(case, paths)
+    evidence['replay_readiness'] = str(ready_path)
+    return paths, evidence
+
+
+def released_native_reference(case, paths):
+    paths = set(paths)
     native = {key: TASK / f"{case.prefix}_native_timing_{key}_{case.native_timing_marker}.json"
               for key in ("plan", "submission", "business", "verified")}
     owner = json.loads(native["submission"].read_text())
@@ -473,23 +499,47 @@ def replay_retry_prerequisites(case, paths):
     paths = sorted(paths)
     evidence = prerequisites(paths, case)
     evidence["harness_source_drift"]["native_timing_submission"] = drift
-    evidence["replay_readiness"] = str(ready_path)
     evidence["native_timing_reference"] = {"marker": case.native_timing_marker,
                                            **{key: str(path) for key, path in native.items()}}
     return paths, evidence
 
 
-def unit_contract(case):
-    estimates = REPLAY_MINUTES.get(case.name, {})
+def elapsed_limit(policy):
+    if "version" not in policy:  # Only the exact historic schema-2 policy resolves below.
+        return policy["limit_minutes"]
+    threshold, margin = policy["preemptible_minutes"], policy["margin_minutes"]
+    require(threshold == 120 and type(margin) in (int, float) and 0 < margin < threshold,
+            "Invalid low-utilization threshold or margin")
+    return threshold - margin
+
+
+def registered_policy(version):
+    require(version in registry.REPLAY_POLICIES, f"Unknown replay policy version: {version}")
+    return registry.REPLAY_POLICIES[version]
+
+
+def unit_contract(case, version=None):
+    policy, bounds = registered_policy(registry.ACTIVE_POLICY if version is None else version)
+    limit = elapsed_limit(policy)
     units = {}
     for rank in range(case.world):
         for unit in ("strict", "rep0", "rep1", "rep2"):
             key = f"rank{rank}/{unit}"
-            minutes = estimates.get(key)
-            require(type(minutes) in (float, int) and 0 < minutes <= REPLAY_POLICY["limit_minutes"],
-                    f"Missing or out-of-limit elapsed estimate for {case.name} {key}: {minutes}")
-            units[key] = {"minutes": minutes, "dependency": None if unit == "strict" else f"rank{rank}/strict",
-                "attempts": list(range(REPLAY_POLICY["replacement_count"] + 1)),
+            bound = bounds.get(case.name, {}).get(key)
+            require(bound is not None, f"Missing registered elapsed estimate/bound for {case.name} {key}")
+            if "version" in policy:
+                minutes = bound["upper_elapsed_minutes"]
+                parts = bound["components"]
+                require(bound["source"] and parts and all(part["evidence"] and type(part["minutes"]) in (float, int)
+                        and part["minutes"] >= 0 for part in parts) and minutes == sum(p["minutes"] for p in parts),
+                        f"Incomplete elapsed bound evidence for {case.name} {key}")
+                evidence = {"elapsed_bound": copy.deepcopy(bound)}
+            else:
+                minutes, evidence = bound, {}
+            require(type(minutes) in (float, int) and 0 < minutes <= limit,
+                    f"Out-of-limit elapsed estimate for {case.name} {key}: {minutes} (cap {limit})")
+            units[key] = {**evidence, "minutes": minutes, "dependency": None if unit == "strict" else f"rank{rank}/strict",
+                "attempts": list(range(policy["replacement_count"] + 1)),
                 "directory": key + "/attempt{attempt}", "members": (["strict"] if unit == "strict" else
                     [f"repetition{unit[3:]}_rank{rank}_{mode}" for mode in MODES])}
     return units
@@ -501,20 +551,24 @@ def replay_protocol():
             "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10}
 
 
-def replay_resources():
-    return {"gpu": 1, "cpu": REPLAY_POLICY["runtime"]["cpu"], "memory_mi": 128000, "replicas": 1,
-            "positive_tags": ["H800"], "aggregate_gpu_limit": REPLAY_POLICY["aggregate_gpu_limit"]}
+def replay_resources(policy):
+    return {"gpu": 1, "cpu": policy["runtime"]["cpu"], "memory_mi": 128000, "replicas": 1,
+            "positive_tags": ["H800"], "aggregate_gpu_limit": policy["aggregate_gpu_limit"]}
 
 
 def prepare_matrix(case="dense", marker=None):
     case = get_case(case)
-    units = unit_contract(case)
+    version = registry.ACTIVE_POLICY
+    policy, _ = registered_policy(version)
+    units = unit_contract(case, version)
     require(marker and re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in
             (case.marker, case.native_timing_marker), "Use a fresh replay marker")
     cloud = CLOUD / f"{case.prefix}_timing_{marker}"
     paths = source_paths(case)
     if case.released_timing_marker:
         paths, evidence = replay_retry_prerequisites(case, paths)
+    elif case.context_operands:
+        paths, evidence = released_native_reference(case, paths)
     else:
         evidence = prerequisites(paths, case)
     paths = sorted(set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
@@ -532,11 +586,11 @@ def prepare_matrix(case="dense", marker=None):
         require(initial["model_optimizer_rng_scheduler_exact"] and all(
             initial[field] == row["initial_state"][field] for field in ("path", "bytes")), "Unqualified initial state")
         inputs[str(rank)] = {"audit": row["report"], "audit_sha256": row["report_sha256"], "initial": initial}
-    return {"schema_version": 2, "created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
+    return {"schema_version": 3, "created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
         "status": "prepared_not_submitted", "submitted": False, "marker": marker,
         "cloud_directory": str(cloud), "commands": commands, "prerequisite_evidence": evidence,
-        "units": units, "policy": copy.deepcopy(REPLAY_POLICY), "rank_inputs": inputs,
-        "protocol": replay_protocol(), "resources": replay_resources(),
+        "units": units, "policy": copy.deepcopy(policy), "rank_inputs": inputs,
+        "protocol": replay_protocol(), "resources": replay_resources(policy),
         "source_sha256": hashes,
         "source_aliases": {str(case.native_directory() / "business.json"): str(files["native_business"]),
             str(case.qualification_directory() / "qualification.json"): str(files["qualification"])},
@@ -549,13 +603,16 @@ def prepare_matrix(case="dense", marker=None):
 
 
 def validate_matrix(matrix):
-    require(matrix.get("schema_version") == 2, "Replay requires a released-unit matrix")
+    require(matrix.get("schema_version") in (2, 3), "Replay requires a released-unit matrix")
     case = get_case(matrix["case"])
     marker = matrix["marker"]
     require(re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in (case.marker, case.native_timing_marker)
             and matrix["cloud_directory"] == str(CLOUD / f"{case.prefix}_timing_{marker}"), "Unexpected matrix namespace")
-    require(matrix["units"] == unit_contract(case) and matrix["policy"] == REPLAY_POLICY, "Unit freeze differs from registry")
-    require(matrix["protocol"] == replay_protocol() and matrix["resources"] == replay_resources(),
+    version = "schema-2" if matrix["schema_version"] == 2 else matrix["policy"].get("version")
+    policy, _ = registered_policy(version)
+    require(matrix["schema_version"] == 2 or policy.get("version") == version, "Missing versioned allocation policy")
+    require(matrix["units"] == unit_contract(case, version) and matrix["policy"] == policy, "Unit freeze differs from registry")
+    require(matrix["protocol"] == replay_protocol() and matrix["resources"] == replay_resources(policy),
             "Matrix protocol or resources differ from registry")
     expected = [row for rank in range(case.world) for row in rank_commands(matrix["cloud_directory"], rank, case)]
     require(matrix["commands"] == expected and len({row["directory"] for row in expected}) == len(expected),
@@ -564,7 +621,19 @@ def validate_matrix(matrix):
             "Formal simulator input membership changed")
 
 
-def validate_capture(verdict, row, trace_lines):
+def ordinary_capture(report):
+    require('budget_diagnostic' not in report and 'attention_replay' not in report,
+            'Diagnostic capture is not ordinary timing evidence')
+    require(report.get('pilot_steps') is None, 'Pilot is not full-window timing evidence')
+    require(report.get('synthetic_fixture', False) is False, 'Synthetic capture is not ordinary timing evidence')
+
+
+def context_completion(binding):
+    return {key: binding[key] for key in ('qualification_sha256', 'context_manifest_sha256', 'context_steps')}
+
+
+def validate_capture(verdict, row, trace_lines, *, binding=None):
+    ordinary_capture(verdict)
     case = get_case(row.get("case", "dense"))
     rank, mode, expected = row["rank"], row["mode"], row["expected"]
     require(verdict["rank"] == rank and verdict["passed"] and verdict["execution_completed"], "Fake capture did not complete/pass")
@@ -587,6 +656,15 @@ def validate_capture(verdict, row, trace_lines):
     require(len(reductions) == 15 and [item["ordinal"] for item in reductions] == list(range(15)), "Incomplete strict reduction window")
     require(all(item["collectives"] and all(check["local_input_exact"] is True and check["output_exact"] is True
                 for check in item["collectives"]) for item in reductions), "Non-exact native reduction input/output")
+    context = {}
+    if case.context_operands:
+        from context_operands import report_identity
+        report_identity(case, rank, verdict, binding)
+        witness = {k: verdict.get(k) for k in context_completion(binding)}
+        require(witness == context_completion(binding), "Incomplete or foreign CP step inventory")
+        actual = [[{k: item.get(k) for k in ("ordinal", "op", "members")} for item in step["collectives"]] for step in reductions]
+        require(actual == binding['reductions'], "Timed reduction order, group or operation differs from qualification")
+        context = dict(context_completion=witness, trace_sha256=verdict['trace_sha256'])
     if case.overlap_grad_reduce:
         expected_layout = expected["ddp_bucket_layout"]
         layout_ids = sorted(json.dumps(item, sort_keys=True) for item in expected_layout)
@@ -635,7 +713,7 @@ def validate_capture(verdict, row, trace_lines):
     if case.overlap_grad_reduce:
         wanted["ddp_grad_comm"] = expected["ddp_grad_comm_records"]
     require(actual == wanted, "Raw coarse/PP trace counts changed")
-    return {"recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
+    return {**context, "recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
             "coarse_records": sum(len(sample["commands"]) for sample in samples),
             "pp_records": sum(actual[name] for name in expected["pp_per_measured_step"]),
             "raw_records": sum(actual.values()), "pipeline_receives": verdict["pipeline_receives"],

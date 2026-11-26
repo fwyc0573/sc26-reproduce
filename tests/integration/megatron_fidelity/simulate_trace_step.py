@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter
 from contextlib import contextmanager
+from dataclasses import asdict
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -42,7 +44,7 @@ def measured_profiles(required):
             nccl_comm._comm_time_cache.clear()
 
 
-def operation_record(operation):
+def operation_record(operation, *, attention=False):
     """Retain the actual timeline boundaries and communication metadata."""
     record = {field: getattr(operation, field, None) for field in (
         "name", "op_kind", "batch_id", "mg_state", "cmd_uid", "duration",
@@ -58,17 +60,82 @@ def operation_record(operation):
     metadata = getattr(operation, "trace_metadata", {}) or {}
     if metadata.get("trace_event_type") == "ddp_grad_comm":
         record["trace_metadata"] = dict(metadata)
+    if attention:
+        if hasattr(operation, 'local_calls'):
+            record['local_calls'] = [dict(parent=c.parent, parent_uid=c.parent_uid, ordinal=c.ordinal,
+                                          group=c.fields['group'], comm_func=c.fields['comm_func'])
+                                     for c in operation.local_calls]
+        if hasattr(operation, 'parent_uid'):
+            record.update(parent_name=operation.parent_name, parent_uid=operation.parent_uid)
+            if hasattr(operation, 'attention_phase'):
+                record['phase'] = operation.attention_phase
+            if hasattr(operation, 'child_ordinal'):
+                record['child_ordinal'] = operation.child_ordinal
+        if hasattr(operation, "prediction_bytes"):
+            record.update(prediction_bytes=operation.prediction_bytes, prediction_group=operation.prediction_group)
+        if "bucket_id" in metadata:
+            record["trace_metadata"] = dict(metadata)
+        if hasattr(operation, "transfer_id"):
+            record["transfer_id"] = operation.transfer_id
+        if hasattr(operation, "attention_node_id"):
+            record["attention_node_id"] = operation.attention_node_id
     return record
 
 
+def attention_report(timelines):
+    replay = timelines.attention
+    views = Counter((op.transfer_id, rank, op.name, op.join_time, op.finish_time)
+                    for rank, timeline in timelines.stages_timeline_process_dict.items()
+                    for op in timeline.comm_timeline if op.group_kind == 'cp')
+    completed = [rank for rank, timeline in timelines.stages_timeline_process_dict.items()
+                 if not (timeline.waiting_queue or timeline.attention_pending or timeline.is_comm_blocked)]
+    pending = sorted(replay.pending)
+    if pending or timelines.global_waiting_pool or len(completed) != len(timelines.stages_timeline_process_dict):
+        raise ValueError(f'Incomplete CP replay: completed ranks {completed}, pending joins {pending}, '
+                         f'unmatched communication {list(timelines.global_waiting_pool)}')
+    nodes, transfers, parents = [], [], []
+    for graph in replay.graphs:
+        for rank, op in graph.parents.items():
+            finish = graph.nodes[graph.joins[rank]]['finish_ms']
+            if op.finish_time != finish:
+                raise ValueError(f'CP rank {rank} parent {op.cmd_uid}: join {finish} did not complete the command')
+            duration = op.trace_metadata['duration']
+            parents.append(dict(rank=rank, cmd_uid=op.cmd_uid, phase=op.attention_phase, microbatch=op.batch_id,
+                                reference_ms=[op.end_timestamp - duration, op.end_timestamp],
+                                observed_inclusive_ms=duration, predicted_start_ms=graph.arrivals[rank],
+                                predicted_elapsed_ms=finish - graph.arrivals[rank], join_id=graph.joins[rank]))
+        for key, node in graph.nodes.items():
+            if key in graph.transfers:
+                edge = graph.transfers[key]
+                for endpoint in (edge.send, edge.recv):
+                    view = (key, endpoint.rank, endpoint.name, node['ready_ms'], node['finish_ms'])
+                    if views.pop(view, 0) != 1:
+                        raise ValueError(f'CP rank {endpoint.rank} transfer {key}: missing or duplicate timeline view')
+                transfers.append(dict(**node, endpoints=[asdict(edge.send), asdict(edge.recv)],
+                                      prediction_group=graph.requests[key].comm_group,
+                                      prediction_bytes=graph.requests[key].data_size_bytes,
+                                      timing_provenance='analytical/send_recv', status='completed'))
+            else:
+                nodes.append(node)
+    if views:
+        raise ValueError(f'Unmatched CP timeline endpoints: {views}')
+    return dict(strategy=replay.spec['context_attention']['cp_comm_type'],
+                dependency_provenance=replay.strategy.description,
+                reconciliation=replay.reconcile(timelines.stages_timeline_process_dict),
+                compute_provenance='independently frozen held-out-qualified replay budget',
+                budget_ref=replay.spec['budget_ref'], rank_bindings=replay.spec['ranks'],
+                nodes=nodes, parents=parents, transfers=transfers, completed_ranks=sorted(completed),
+                pending_joins=pending, unmatched_transfers=len(views), no_pending_work=True)
+
+
 def simulate(trace_directory, schedule_directory, *, world_size, local_size,
-             pp_size, tp_size, exp_size, microbatches, case="dense"):
+             pp_size, tp_size, exp_size, microbatches, case="dense", context_sample=None):
     """Execute every rank with the registry's strict overlap assertion."""
     case = get_case(case)
     overlap_mode = "on" if case.overlap_grad_reduce else "off"
     nccl_comm.set_gpus_per_machine(local_size)
     groups = ParallelGroupManager(local_size=local_size, world_size=world_size,
-                                  pp_size=pp_size, tp_size=tp_size, exp_size=exp_size)
+                                  pp_size=pp_size, tp_size=tp_size, exp_size=exp_size, cp_size=case.cp)
     mpu = groups.get_mpu_info()
     ranks = RankManager(mpu, local_size, groups.get_all_groups()).get_rank_zoos()
     engine = SimulatorEngine(
@@ -82,7 +149,35 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
     engine.simulator_config.overlap = OverlapConfig(mode=overlap_mode)
     engine.simulator_config.slowdown = SlowdownConfig(enabled=False)
     engine._set_mpu_info_and_init_key_relationship(mpu)
+    replay = None
+    bound = None
+    if case.cp > 1:
+        from src.core.context_trace import AttentionReplay
+        if (world_size, tp_size, pp_size, exp_size, microbatches) != (case.world, case.tp, case.pp, case.ep, case.microbatches) or context_sample is None:
+            raise ValueError("Structural context replay needs its registered topology and bound sample")
+        spec = json.loads(context_sample.read_text())
+        if spec['case'] != case.name or [r['rank'] for r in spec['ranks']] != list(range(case.world)):
+            raise ValueError("Context sample does not belong to the selected case/ranks")
+        if 'budget_cells' in spec or 'compute_costs' in spec or not spec.get('budget_ref'):
+            raise ValueError('CP simulation requires independently frozen prices; placeholders refused')
+        from context_budget import bound_budget
+        ref = spec['budget_ref']
+        bound = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'], formal=True)
+        spec['budget_cells'] = bound.cells
+        traces = {}
+        for row in spec['ranks']:
+            rank = row['rank']
+            raw = (Path(trace_directory) / f'rank{rank}.txt').read_bytes()
+            if sha256(raw).hexdigest() != row['prepared_sha256']:
+                raise ValueError(f'CP rank {rank}: prepared trace differs from bound structural sample')
+            traces[rank] = raw.decode()
+        replay = AttentionReplay.from_rank_traces(traces, ranks, microbatches, spec)
     engine._init_tmp_stages_dataset_and_timeline_manager(ranks, mpu)
+    if replay is not None:
+        if bound is not None:
+            replay.strategy = bound.bind_strategy(replay.strategy)
+        engine.timeline_manager.attention = replay.bind(op for tl in engine.timeline_manager.stages_timeline_process_dict.values()
+                                                      for op in tl.waiting_queue if hasattr(op, 'attention_phase'))
     engine.validate_global_placement_requirements()
     engine.start_running()
     timelines = engine.timeline_manager.stages_timeline_process_dict
@@ -95,9 +190,9 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
                 or counts["backward_step"] != microbatches
                 or counts["optimizer_step"] != 1 or timeline.waiting_queue):
             raise ValueError(f"Incomplete simulated step for rank {rank}: {counts}")
-        complete = [operation_record(operation) for operation in timeline.final_merge_timeline]
-        compute = [operation_record(operation) for operation in timeline.comp_timeline]
-        communication = [operation_record(operation) for operation in timeline.comm_timeline]
+        complete = [operation_record(operation, attention=case.cp > 1) for operation in timeline.final_merge_timeline]
+        compute = [operation_record(operation, attention=case.cp > 1) for operation in timeline.comp_timeline]
+        communication = [operation_record(operation, attention=case.cp > 1) for operation in timeline.comm_timeline]
         result.append({
             "rank": rank, "counts": dict(counts),
             "start_ms": min(operation["join_time"] for operation in complete),
@@ -107,13 +202,21 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         })
     start = min(rank["start_ms"] for rank in result)
     finish = max(rank["finish_ms"] for rank in result)
-    return {
+    extra = {}
+    if case.cp > 1:
+        extra['attention'] = attention_report(engine.timeline_manager)
+        if bound is not None:
+            extra['attention']['lane_regime'] = bound.lane_regime
+        extra['parallel_groups'] = {name: groups.get_all_groups()[name]
+                                    for name in ('cp_groups', 'dp_groups', 'dp_cp_groups', 'pp_groups')}
+    return {**extra,
         "scope": f"All-rank overlap-{overlap_mode} simulation; accuracy requires a separately matched native reference.",
         "case": case.name, "overlap_mode": overlap_mode, "slowdown_enabled": False,
         "python": sys.version, "backend": "analytical", "ranks": result,
         "trace_directory": str(trace_directory), "schedule_directory": str(schedule_directory),
         "topology": {"world_size": world_size, "local_size": local_size,
-                     "pp_size": pp_size, "tp_size": tp_size, "exp_size": exp_size},
+                     "pp_size": pp_size, "tp_size": tp_size, "exp_size": exp_size,
+                     "cp_size": mpu.cp_size, "dp_size": mpu.dp_size},
         "microbatches": microbatches, "distributed_step_ms": finish - start,
         "execution_completed": True,
     }
@@ -125,6 +228,7 @@ def main():
     parser.add_argument("--trace-directory", type=Path, required=True)
     parser.add_argument("--schedule-directory", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--context-sample", type=Path)
     parser.add_argument("--require-measured-collectives", action="store_true")
     for name in ("world-size", "local-size", "pp-size", "tp-size", "exp-size", "microbatches"):
         parser.add_argument("--" + name, type=int, required=True)
@@ -133,7 +237,7 @@ def main():
         result = simulate(options.trace_directory, options.schedule_directory,
             world_size=options.world_size, local_size=options.local_size,
             pp_size=options.pp_size, tp_size=options.tp_size, exp_size=options.exp_size,
-            microbatches=options.microbatches, case=options.case)
+            microbatches=options.microbatches, case=options.case, context_sample=options.context_sample)
     if options.require_measured_collectives:
         result["require_measured_collectives"] = True
     options.report.parent.mkdir(parents=True, exist_ok=True)
