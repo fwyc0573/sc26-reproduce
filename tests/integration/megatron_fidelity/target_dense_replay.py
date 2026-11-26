@@ -59,6 +59,22 @@ def restore_rng_state(states):
     tensor_parallel.get_cuda_rng_tracker().set_states(tracker)
 
 
+def load_pipeline(path):
+    return torch.load(path, mmap=True, map_location="cpu", weights_only=True)
+
+
+def check_pipeline(native, expected, tensor):
+    if identity(tensor_identity(native)) != identity(expected):
+        raise ValueError("Native pipeline operand differs from its audited receive")
+    if tensor.shape != native.shape or tensor.dtype != native.dtype:
+        raise ValueError("Fake pipeline receive shape or dtype differs from native")
+
+
+def copy_pipeline(tensor, native):
+    with torch.no_grad():
+        tensor.copy_(native.to(device=tensor.device))
+
+
 @contextmanager
 def replay_pipeline_inputs(directory, audit, replay_range=None):
     """Fill native receive buffers while preserving the schedule's autograd objects.
@@ -90,13 +106,9 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
         if tensor is None:
             raise ValueError("Fake pipeline receive is missing at a native boundary")
         path = directory / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
-        native = torch.load(path, mmap=True, map_location="cpu", weights_only=True)
-        if identity(tensor_identity(native)) != identity(expected):
-            raise ValueError("Native pipeline operand differs from its audited receive")
-        if tensor.shape != native.shape or tensor.dtype != native.dtype:
-            raise ValueError("Fake pipeline receive shape or dtype differs from native")
-        with torch.no_grad():
-            tensor.copy_(native.to(device=tensor.device))
+        native = load_pipeline(path)
+        check_pipeline(native, expected, tensor)
+        copy_pipeline(tensor, native)
         results.append({"rank": rank, "step": ordinal, "microbatch": microbatch,
                         "kind": prefix, "original_receive_object_preserved": True})
 
@@ -146,7 +158,7 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
 
 @contextmanager
 def replay_dense_steps(native_directory, audit, replay_range, qualification=None, *,
-                       case=None, native_business=None):
+                       case=None, native_business=None, costs=None):
     """Restore native initialization and replay reductions without the work audit.
 
     The existing strict reduction replay still verifies every local input and
@@ -215,6 +227,8 @@ def replay_dense_steps(native_directory, audit, replay_range, qualification=None
         try:
             result = original_step(*args, **kwargs)
             results.append({"ordinal": ordinal, "collectives": active.finish()})
+            if costs is not None:
+                costs.reductions_finished(ordinal, active.records)
             ordinal += 1
             return result
         finally:

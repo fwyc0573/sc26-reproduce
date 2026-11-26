@@ -128,16 +128,22 @@ class ContextOperands:
                 self.native[block_name(ep), ep['comm_func']] = row
                 if ep['comm_func'] == 'irecv' or self.mode == 'strict':
                     wanted.append(row)
-            # Storage reads dominate a replay step; they finish here, before any timed interval starts.
-            with ThreadPoolExecutor(len(os.sched_getaffinity(0))) as readers:
-                for row, loaded in zip(wanted, readers.map(self.load, wanted)):
-                    ep = row['endpoint']
-                    received = ep['comm_func'] == 'irecv'
-                    self.blocks[block_name(ep), ep['comm_func']] = (
-                        torch.frombuffer(loaded, dtype=self.dtype).to(self.device) if received else loaded)
-            if self.device.type == 'cuda':
-                self.preloaded = torch.cuda.current_stream(self.device).record_event()
+            self.preload(wanted)
         self.active = True
+
+    def preload(self, wanted):
+        # Join every reader and stage the receives before the timed step begins.
+        with ThreadPoolExecutor(len(os.sched_getaffinity(0))) as readers:
+            for row, loaded in zip(wanted, readers.map(self.load, wanted)):
+                ep = row['endpoint']
+                received = ep['comm_func'] == 'irecv'
+                self.blocks[block_name(ep), ep['comm_func']] = (
+                    self.stage(loaded) if received else loaded)
+        if self.device.type == 'cuda':
+            self.preloaded = torch.cuda.current_stream(self.device).record_event()
+
+    def stage(self, wire):
+        return torch.frombuffer(wire, dtype=self.dtype).to(self.device)
 
     @contextmanager
     def training_parent(self, phase):
@@ -186,11 +192,7 @@ class ContextOperands:
                 need(row is not None and row['endpoint'] == ep and row['layout'] == layout,
                      self.rank, ep, 'missing or changed qualified endpoint/layout')
                 if self.mode == 'strict' and ep['comm_func'] == 'isend':
-                    block = cpu_block(tensor)
-                    full = sha256(raw(block)).hexdigest()
-                    need(defined_digest(self.spec, block, ep, layout) == self.blocks.pop(key), self.rank, ep,
-                         f'defined local send differs; observed full digest {full}')
-                    self.records.append({'endpoint': ep, 'raw_sha256': full})
+                    self.check_local_send(tensor, key, ep, layout)
             pending.append((ep, tensor, key))
         works = execute()
         need(bool(works), self.rank, where, 'transport returned no work')
@@ -214,6 +216,13 @@ class ContextOperands:
             return works
         ep, dest, key = next(item for item in pending if item[0]['comm_func'] == 'irecv')
         return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep)
+
+    def check_local_send(self, tensor, key, ep, layout):
+        block = cpu_block(tensor)
+        full = sha256(raw(block)).hexdigest()
+        need(defined_digest(self.spec, block, ep, layout) == self.blocks.pop(key), self.rank, ep,
+             f'defined local send differs; observed full digest {full}')
+        self.records.append({'endpoint': ep, 'raw_sha256': full})
 
     def end(self):
         for phase, count in self.counts.items():

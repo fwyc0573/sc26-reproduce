@@ -165,13 +165,23 @@ def check_step(spec, rank, step, records):
 
 def read_block(directory, row, rank):
     ep = row['endpoint']
+    data = read_payload(directory, ep, rank)
+    check_payload(data, row, rank)
+    return data
+
+
+def read_payload(directory, ep, rank):
     path = directory / block_name(ep)
     need(path.is_file() and path.resolve().is_relative_to(directory.resolve()), rank, ep, f'missing block {path}')
     with path.open('rb') as stream:
         data = bytearray(ep['payload_bytes'])
         need(stream.readinto(data) == len(data) and not stream.read(1), rank, ep, f'wrong file extent: {path}')
-    need(sha256(data).hexdigest() == row['raw_sha256'], rank, ep, f'changed wire bytes: {path}')
     return data
+
+
+def check_payload(data, row, rank):
+    ep = row['endpoint']
+    need(sha256(data).hexdigest() == row['raw_sha256'], rank, ep, f'changed wire bytes: {block_name(ep)}')
 
 
 def binding(case, business, business_sha, rank, submitted=()):

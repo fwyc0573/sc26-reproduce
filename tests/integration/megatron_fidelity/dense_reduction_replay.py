@@ -227,6 +227,27 @@ def peer_collective(reference_records, ordinal, peer_records):
 
 
 
+def load_operand(path):
+    return torch.load(path, map_location="cpu", weights_only=True)
+
+
+def local_snapshot(tensor):
+    return tensor.detach().cpu()
+
+
+# Keep the original two independent calls; the CPU fixture cannot price CUDA D2H.
+reconstruction_snapshot = local_snapshot
+
+
+def to_replay_device(value, device):
+    return value.to(device=device)
+
+
+def check_local(snapshot, reference):
+    if not torch.equal(snapshot, reference):
+        raise ValueError("Fake local collective input differs from native; replay refused")
+
+
 class DenseReductionReplay:
     """Validate local work before adding an actual remote operand; never copy a result."""
 
@@ -310,13 +331,12 @@ class DenseReductionReplay:
                 self.seen_buckets.append(runtime_bucket)
         elif native_is_bucket:
             raise ValueError("Native DDP bucket operands require a published bucket layout")
-        local = torch.load(record["path"], map_location="cpu", weights_only=True)
+        local = load_operand(record["path"])
         if tensor.shape != local["input"].shape or tensor.dtype != local["input"].dtype:
             raise ValueError("Fake local collective shape/dtype differs from native")
-        if not torch.equal(tensor.detach().cpu(), local["input"]):
-            raise ValueError("Fake local collective input differs from native; replay refused")
+        check_local(local_snapshot(tensor), local["input"])
         inputs = {}
-        inputs[self.rank] = tensor.detach().cpu()
+        inputs[self.rank] = reconstruction_snapshot(tensor)
         for remote_rank in members:
             if remote_rank == self.rank:
                 continue
@@ -324,7 +344,7 @@ class DenseReductionReplay:
             if not remote_report.get("completed"):
                 raise ValueError("Native remote collective operands are incomplete")
             remote_record = peer_collective(self.records, self.ordinal, remote_report["records"])
-            remote = torch.load(remote_record["path"], map_location="cpu", weights_only=True)
+            remote = load_operand(remote_record["path"])
             for key in ("step", "op", "members"):
                 if local[key] != remote[key]:
                     raise ValueError("Remote collective identity differs from local")
@@ -336,14 +356,14 @@ class DenseReductionReplay:
         if scalar_tree is not None:
             values = [inputs[rank] for rank in members]
             candidate = scalar_sum(values, scalar_tree)
-            tensor.copy_(candidate.to(device=tensor.device))
+            tensor.copy_(to_replay_device(candidate, tensor.device))
         elif schedule is not None:
-            tensor.copy_(simple_ring_sum([inputs[rank] for rank in members], schedule).to(device=tensor.device))
+            tensor.copy_(to_replay_device(simple_ring_sum([inputs[rank] for rank in members], schedule), tensor.device))
         else:
             for remote_rank in members:
                 if remote_rank == self.rank:
                     continue
-                value = inputs[remote_rank].to(device=tensor.device)
+                value = to_replay_device(inputs[remote_rank], tensor.device)
                 if op == "SUM":
                     tensor.add_(value)
                 else:
