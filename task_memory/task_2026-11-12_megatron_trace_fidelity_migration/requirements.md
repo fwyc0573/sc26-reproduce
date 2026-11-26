@@ -456,3 +456,43 @@ Consequences drawn by the lead, not stated by the user:
   unqualified; they are not deleted and their evidence is not reinterpreted.
 - That a longer sequence makes the step device-bound, and thereby removes the placement ambiguity
   measured at 256, is an expectation until the first long-sequence run measures it.
+
+### 2026-11-26: lead decisions on the depth ladder and the screen's identity
+
+These are the lead's decisions under the user's standing authorization, recorded because they change
+what gets measured. They are not new user requests.
+
+**The screen is separately identified and cannot be promoted.** Formal native timing requires full
+measurement windows and already-qualified operands. The long case has neither, and the point of a
+screen is to spend a few GPU-minutes instead of a full window, so the screen cannot be a shortened
+formal run. Shortening the iteration count would either fail formal validation or pass it and produce
+an artifact indistinguishable from a formal receipt. The screen therefore gets its own identity
+through the pilot mechanism the codebase already has, and every formal consumer must refuse its
+artifacts.
+
+**Two optimizer iterations, not one.** At sequence 256 the second strict iteration reserved
+73,962 MB against the first iteration's 60,190 MB on rank 0. The 13,125 MB difference is
+approximately one fp32 gradient copy for that stage's parameters. A one-iteration screen would
+under-report the peak by about 18% and could authorize a store for a replay that then fails.
+
+**Replay memory is the admission test, not native memory.** Single-GPU strict replay stages every
+receive for a step on device before computing: 6.000 GiB per rank per step at sequence 4096 against
+0.375 GiB at 256, on top of about 74 GiB already reserved. Native memory does not see that staging,
+so a native-only screen tests the wrong thing.
+
+**The depth ladder is 32 layers then 28, declared as registry data.** The lead's estimate puts the
+present 32-layer model about 3 GB over the card in strict replay at 4096 and 28 layers about 7 GB
+under it. That estimate is arithmetic, not a measurement, so the screen runs 32 first and measures
+the failure rather than assuming it; if 32 fits, the stronger shape is kept. 30 layers is skipped
+because its estimated margin of 2,160 MB sits inside the unmodelled error — fragmentation,
+communication buffers, kernel workspace and the profiled modes' extra cost — so it would not be an
+informative rung. A rung that does not fit is a measured result that advances the ladder, not an
+error to suppress.
+
+**Depth is the only thing that moves.** Recomputation, optimizer sharding and sequence parallelism
+are not touched to make a rung fit, because changing any of them defines a different workload and
+would invalidate the comparison the project exists to make. Depth is reduced symmetrically on both
+pipeline stages in both the two-rank and one-rank cases, under new names, with sequence length,
+maximum positions, width, head count, feed-forward size, dtype, mask, transport, optimizer, tokenizer
+and schedule unchanged.
+

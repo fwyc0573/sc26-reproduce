@@ -37,7 +37,11 @@ things that must be true before the store is written.
 
 **Blocked by:** None (can start immediately; the registration and contract work is CPU-only).
 
-**Status:** ready-for-agent
+**Status:** in-progress — both long cases registered and CPU-verified 2026-11-26 (commit `3501e48`,
+454 tests locally plus the 15 Gloo exchange tests on the host). The first criterion passes. The second
+passes for every path that can resolve today; three interfaces are deliberately left refusing until
+the measurement they need exists, named under the criterion. The remaining criteria need a GPU
+allocation, which the fit route below is what makes safe to ask for.
 
 **The lead's pre-measurement estimate of the fit, 2026-11-26.** This is arithmetic on the observed
 short-case figures, not a measurement, and the screen below is what decides. It is recorded here
@@ -89,7 +93,7 @@ seeing it:
   step target; it does not certify that the interval contains the truth. A bound that was not
   measured counts as unknown, not as zero.
 
-- [ ] Both long cases are registered through the existing registry with their own frozen arguments,
+- [x] Both long cases are registered through the existing registry with their own frozen arguments,
       evidence identities and cache paths: `dense_te_cp2_s4096` (world 4, TP1/PP2/CP2) and
       `dense_te_cp1_s4096` (world 2), same model, dtype, mask, transport, optimizer, microbatch
       schedule and four-microbatch global batch as the short cases, with sequence and maximum
@@ -100,6 +104,17 @@ seeing it:
       residual attribution, the input/output interval report, per-command worker cost, and the
       structural readiness probe. Shape-dependent evidence sits behind a registered capability
       rather than a case name, and the short cases keep their current behaviour and evidence.
+
+      Partially satisfied 2026-11-26. Every path that can resolve from the registered case now does:
+      per-command worker cost, the structural readiness probe, residual attribution, the input/output
+      interval report and the matrix prerequisites all read the case's own attributes, and the
+      diagnostic bookkeeping witness sits on its own registry field instead of inside the residual
+      policy mapping. Three interfaces still refuse, correctly, and are listed here so they are not
+      mistaken for defects: the elapsed observer has no measured rules file for a long case and will
+      not borrow the short case's; the public recording report takes no case selector and will gain
+      one when long recordings exist; and the replay matrix has no measured per-rank allocation bound,
+      which the fit route below is what produces. Authoring any of those three before its measurement
+      would be inventing the evidence the refusal exists to demand.
 - [ ] One producer and one reader for the chosen price basis, specified before the data exists and
       bound to case, operands, sources, role and stream policy, and the pooling-versus-held-out
       split. Exercised end to end into the formal simulator with independent inputs. A GPU-active
