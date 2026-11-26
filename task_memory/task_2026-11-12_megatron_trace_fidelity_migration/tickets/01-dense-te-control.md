@@ -25,8 +25,20 @@ ticket 02. The measured report is what ticket 03 needs for attribution.
 **Blocked by:** None (can start immediately).
 
 **Status:** in-progress — registration and CPU qualification done 2026-11-25; native operand capture
-`exp-1125-163445-719031` succeeded on 2 H800 the same day; operand qualification, native timing and the
-fake timing matrix are running.
+`exp-1125-163445-719031` succeeded on 2 H800 the same day; operand qualification and native timing
+are recorded.
+
+The replay matrix is not yet produced. Its prerequisite gate was refusing after the branch
+consolidation generalized the constructor probe, and is now passing again: readiness re-recorded at
+marker `20261126cp1formal4` with 1,707 qualified paths, verified independently of the executor that
+produced it (2026-11-26). The recording order is fixed by the chain itself — the manifest certifies
+the file that names the marker, so the registry edit comes first and the recording certifies that
+content.
+
+The replay matrix itself still needs a GPU allocation, and the earlier attempt was closed by the
+platform's idle-GPU policy during a two-hour strict state replay with an idle card. The registered
+duration bound for this case is 55 minutes strict and 104 minutes per replay repetition, inside the
+105-minute cap that the 120-minute preemptible limit less a 15-minute margin allows.
 
 - [x] The case is registered with its own name, its own evidence paths and a context-parallel
       dimension of one; no existing case's configuration, evidence identity, coarse operation counts

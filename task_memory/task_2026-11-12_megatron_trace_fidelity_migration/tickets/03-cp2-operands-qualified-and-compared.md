@@ -82,7 +82,56 @@ Decisions after the first real diagnostic profile (`codex-review` `0cc4bf8d`, ve
 
 **Blocked by:** 02, and 01's published measurement.
 
-**Status:** in-progress — criteria 1 and 3 have formal H800 evidence: fifteen-step recording, CPU qualification and four full-window strict replays exact for 15 of 15 steps on every rank (`test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`). Open: refusal cases against the formal manifest (criterion 2); the elapsed-time price measurement, whose first instrument was refused for its own cost (`test_report_2026-11-26_dense_te_cp2_elapsed_landmark_pilot.md`, reviews `0cc4bf8d`, `fc0d9140`); the native late-peer diagnostic (review `bf6c98bb`); the matched numerical comparison.
+**Status:** in-progress, and criterion 5 is blocked on a scope decision the user owns. Criteria 1 and
+3 have formal H800 evidence: fifteen-step recording, CPU qualification and four full-window strict
+replays exact for 15 of 15 steps on every rank
+(`test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`).
+
+Criterion 5, the local compute budget, has now had **two** instruments refused by their own
+pre-declared gates: the v1 landmark instrument for its own cost
+(`test_report_2026-11-26_dense_te_cp2_elapsed_landmark_pilot.md`, reviews `0cc4bf8d`, `fc0d9140`) and
+the v2 observer because the comparison's own uninstrumented control fails the gate
+(`test_report_2026-11-26_cp_attention_elapsed_v2_pilot.md`). Review `738ae214` then rejected the
+lead's proposed replacement — price the device and label the host component separately — because two
+placements sharing one parent aggregate predict steps 3 ms apart once the peer is late. Issue
+placement must enter the model. The adopted basis is a per-role device-service price plus a model of
+when a rank can issue work, with the marker-free replay aggregates as constraints; if issue timing
+cannot be bounded tightly enough, the device result is published and elapsed scheduling is left
+explicitly unqualified.
+
+That fallback is the one now in force. The placement-propagation study (`c0ff149b`,
+`test_report_2026-11-26_cp2_placement_propagation.md`) propagated every surviving placement through
+the production graph and engine and found placement decisive: at fixed device service, issue amount,
+peer arrival and policy, the eight-parent chain maximum moves 18.21% on rank 0 and 18.01% on rank 3,
+and across the 21 placements per rank that survive the marker-free aggregates the spread reaches
+54.4% and 51.4%. The device-compute union moves by less than 0.000001 ms throughout, so the
+ambiguity is purely in scheduling. The spread is far outside the 10% native-step target, so **no
+point price for the native step is published for this case.** This ticket's numerical deliverable is
+therefore the role-level device-service characterization plus labelled conditional ranges, with
+native elapsed time explicitly unqualified. No further instrumentation and no new allocation follow
+from this; the discriminating evidence would be when the forward issuer can submit dependent work
+relative to the first drain return and the peer release, on an actual matched pair with the
+protocol's pooling and held-out ordinals. Ranks 0 and 3 are on different pipeline stages and are not
+peers, and only ordinal 1 was ever measured.
+
+**The user's decision is required before criterion 5 can be closed as written:** is the deliverable a
+device-cost characterization at sequence length 256, an elapsed prediction at 256, or a prediction for
+a named training shape? The reviewer holds that 256 is a valid registered target and a legitimate
+short-context control, that nothing in the evidence shows a longer sequence would pass, and that only
+the third option needs a new registered case with its own CP1 control and qualification. The first
+option does not close this ticket as written.
+
+The placement study narrows that question. The first option is reachable now from evidence already on
+disk. The second needs one more measurement on an actual matched context-parallel pair — when the
+forward issuer can submit dependent work relative to the first drain return and the peer release —
+because without it the predicted step is only bounded, not priced. The third needs that same
+measurement plus a new registered case.
+
+Also open: refusal cases against the formal manifest (criterion 2); the native late-peer diagnostic
+(review `bf6c98bb`), whose pairing and device identity are now repaired — all four ranks resolve with
+twelve drain and twelve join pairs — but whose policy selection is still withheld because the
+captured timestamp uncertainty spans the inequality the rule must decide; and the matched numerical
+comparison.
 
 - [x] Native operands for every context-parallel exchange are qualified and bound to this case, and
       replay consumes them in order. Replay copies the qualified payload into the original
