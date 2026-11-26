@@ -346,21 +346,22 @@ def lane_controls(case,directory,pair,refused):
 
 
 def formal_controls(case,directory,budget,refused):
-    from analyze_target_dense_q6 import analyze_admission, capture_samples, Inputs, simulate_sample
+    from analyze_target_dense_q6 import analyze_admission, capture_samples, Inputs
     from target_dense_timing_matrix import validate_capture, expected_counts
     result={}; samples={}; reports={}
     for rank in range(case.world):
         path=directory/f'window-rank{rank}/business.json'; reports[rank]=path
         sidecar,grouped=capture_samples(Inputs(path.parent),path.name,f'rank{rank}.txt',rank,'on',case,allow_fixture=True)
         samples[rank]=grouped[measured_window(case)[-1]]
-    nvtx=json.loads(reports[0].read_bytes()); nvtx.pop('synthetic_fixture'); nvtx['timing_mode']='nvtx'
+    nvtx=json.loads(reports[0].read_bytes()); nvtx['timing_mode']='nvtx'
     for s in nvtx['samples']: s['commands']=[]
     row=dict(case=case.name,rank=0,mode='nvtx',expected=expected_counts(0,'nvtx',case))
-    validate_capture(nvtx,row,[])  # ordinary positive control
+    validate_capture(nvtx,row,[],allow_fixture=True)  # positive control for the fixture reader
+    result['fixture_as_formal']=refused(lambda:validate_capture(nvtx,row,[]),'synthetic fixture is not formal evidence')
     diagnostic=json.loads((directory/'rank0.json').read_bytes())['budget_diagnostic']
     result['full_diagnostic_as_nvtx']=refused(lambda:validate_capture(nvtx|dict(budget_diagnostic=diagnostic),row,[]),'budget diagnostic')
     short=nvtx|dict(samples=nvtx['samples'][:case.operand_window(2).steps]);short.pop('pilot_steps',None)
-    result['stripped_pilot_as_full']=refused(lambda:validate_capture(short,row,[]),'incomplete full sample coverage')
+    result['stripped_pilot_as_full']=refused(lambda:validate_capture(short,row,[],allow_fixture=True),'incomplete full sample coverage')
     result['pilot_as_full']=refused(lambda:validate_capture(short|dict(pilot_steps=2),row,[]),'pilot is not full')
     result['generic_admission']=refused(lambda:analyze_admission(None,{'case':case.name},directory),'use simulate_sample')
     # Exercise the actual non-fixture budget validator, with *only* the location of a test
@@ -382,6 +383,8 @@ def formal_controls(case,directory,budget,refused):
                         manifest=seal(manifest),qualification_sha256=sha,inputs=inputs),separators=(',',':')))
         binding=dict(path=str(path),sha256=digest(path),qualification_sha256=sha)
         with patch.object(type(case),'evidence',return_value=dict(qualification=cert,qualification_submission=receipt)):
-            result['synthetic_on_sidecars']=refused(lambda:simulate_sample('event_on',0,measured_window(case)[-1],samples,1.,tmp,
-                case=case,context_reports=reports,attention_budget=binding),'synthetic fixture is not formal evidence')
+            from context_budget import bound_budget
+            assert bound_budget(case,path,binding['sha256'],qualification=sha,formal=True).cells
+            result['synthetic_on_sidecars']=refused(lambda:capture_samples(Inputs(reports[0].parent),reports[0].name,
+                'rank0.txt',0,'on',case),'synthetic fixture is not formal evidence')
     return result

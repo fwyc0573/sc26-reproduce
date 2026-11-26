@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "request_id": "4b948c85-08cc-4dd6-af01-1cf250646d1f",
+  "model": "gpt-6.2-astra-azure-sys-bg",
+  "effort": "xhigh",
+  "stepcode_version": "1.3.3",
+  "codex_version": "0.169.0",
+  "cwd": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-timing-units",
+  "write_paths": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-timing-units"
+  ],
+  "lark_write_paths": [
+    "/data/ycfeng/stepcode-codex-home/.stepcode/codex/lark-cli",
+    "/home/brainpp/.local/share/lark-cli"
+  ],
+  "started_at": 1795669833.9443505,
+  "host_network_namespace": "net:[4026531992]",
+  "caller_network_namespace": "net:[4026532340]",
+  "stdout_path": "/data/ycfeng/tmp/codex-review/4b948c85-08cc-4dd6-af01-1cf250646d1f/stdout.jsonl",
+  "stderr_path": "/data/ycfeng/tmp/codex-review/4b948c85-08cc-4dd6-af01-1cf250646d1f/stderr.log",
+  "result_path": "/home/brainpp/.local/state/codex-review/requests/4b948c85-08cc-4dd6-af01-1cf250646d1f/result.json",
+  "verdict": "changes_required",
+  "summary": "changes_required — P0: 0, P1: 2, P2: 2, P3: 0.\nA timed command may inherit full state exactness from its rank’s strict release; it must still validate the inputs, reductions and exchanges it actually consumes. The timed path already omits the per-step weight audit.\nKeep the effective 105-minute limit. Optimize measured timed work, fix the CP2 release predicate, and split by command only if one physical GPU and node can be reserved for all four modes.\nThe existing CPU identity and Q6 tests passed. No candidate H800 digest implementation, conservative four-mode CP2 elapsed bound, or cross-job board reservation was verified.",
+  "report_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-timing-units/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex-review-4b948c85-08cc-4dd6-af01-1cf250646d1f/review.md",
+  "finished_at": 1795670468.837027
+}

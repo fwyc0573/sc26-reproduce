@@ -57,7 +57,7 @@ def te_stage_matches(stage, case, rank, arguments):
             "megatron.core.extensions.transformer_engine.TEDotProductAttention")
 
 
-def inspect_te_stage(model, pp_rank, config, case):
+def inspect_te_stage(model, pp_rank, config):
     from megatron.core.extensions.transformer_engine import TEDotProductAttention
     from transformer_engine.pytorch import DotProductAttention
 
@@ -65,7 +65,7 @@ def inspect_te_stage(model, pp_rank, config, case):
     if not (len(attention) == config.num_layers // config.pipeline_model_parallel_size
             and all(isinstance(core, TEDotProductAttention) and isinstance(core, DotProductAttention)
                     and core.attn_mask_type == "causal" and not core.config.sequence_parallel
-                    and core.config.context_parallel_size == case.cp for core in attention)
+                    and core.config.context_parallel_size == 1 for core in attention)
             and model.pre_process == (pp_rank == 0)
             and model.post_process == (pp_rank == config.pipeline_model_parallel_size - 1)):
         raise ValueError("Constructed GPT stage differs from the registered dense causal TE control")
@@ -128,7 +128,11 @@ def probe_te_control(options, ready, case):
                         stream = patch.object(TEDotProductAttention, "cp_stream", object()) if case.cp > 1 else nullcontext()
                         with stream, FakeTensorMode(), torch.device("meta"), patch.object(torch.cuda, "is_available", return_value=True):
                             model = GPTModelBuilder(model_cfg).build_model(groups)
-                            stage = inspect_te_stage(model, groups.pp.rank(), config, case)
+                            if case.context_operands:
+                                from context_operands import inspect_te_stage as inspect_context_stage
+                                stage = inspect_context_stage(model, groups.pp.rank(), config, case)
+                            else:
+                                stage = inspect_te_stage(model, groups.pp.rank(), config)
                             if any(p.untyped_storage().device.type != "meta" for p in model.parameters()):
                                 raise ValueError("The CPU constructor probe allocated parameter storage")
                             stages.append(dict(stage, rank=rank, parameters=sum(p.numel() for p in model.parameters())))

@@ -1,0 +1,585 @@
+{
+  "case": "dense_te_cp1",
+  "execution_completed": true,
+  "qualified_native_operands": true,
+  "configuration_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-context-parallel/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp1_operand_cpu_20261125cp1operands.json",
+  "configuration_report_sha256": "1a5a1af53f02c74146948a1ed1a7e09fc89cea5fc9ae48e8d58970669a14fe78",
+  "configuration_sha256": "a5fb48f55ebb9b8b9f99d397ca5248fdd4df6313ab9770052f9477427e21235e",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "deterministic_backward": false,
+  "worker_node": "gpu-h800-0510.host.platform.shaipower.com",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-0f94ead3-8320-93b1-f343-6010dc6c94d7)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-a39cf456-4f16-9ca0-2a9d-40ba29629d2d)"
+  ],
+  "commands": [
+    {
+      "case": "dense_te_cp1",
+      "world_size": 2,
+      "steps": 15,
+      "microbatches": 4,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs",
+      "training_arguments": [
+        "--num-layers",
+        "32",
+        "--hidden-size",
+        "4096",
+        "--ffn-hidden-size",
+        "16384",
+        "--num-attention-heads",
+        "32",
+        "--seq-length",
+        "256",
+        "--max-position-embeddings",
+        "2048",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "4",
+        "--train-iters",
+        "15",
+        "--lr",
+        "0.00015",
+        "--min-lr",
+        "0.00001",
+        "--lr-decay-iters",
+        "320000",
+        "--lr-decay-style",
+        "cosine",
+        "--weight-decay",
+        "0.01",
+        "--lr-warmup-fraction",
+        "0.01",
+        "--clip-grad",
+        "1.0",
+        "--bf16",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "51200",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--log-interval",
+        "1",
+        "--eval-iters",
+        "1",
+        "--eval-interval",
+        "100000",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--transformer-impl",
+        "transformer_engine",
+        "--data-cache-path",
+        "/data/ycfeng/tmp/megatron-core020-dense-te-cp1-cache",
+        "--expert-model-parallel-size",
+        "1",
+        "--context-parallel-size",
+        "1"
+      ],
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "2",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-context-parallel/tests/integration/megatron_fidelity/capture_target_native.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples",
+        "--warmup-steps",
+        "5",
+        "--timing-mode",
+        "off",
+        "--audit-work",
+        "--case",
+        "dense_te_cp1",
+        "--num-layers",
+        "32",
+        "--hidden-size",
+        "4096",
+        "--ffn-hidden-size",
+        "16384",
+        "--num-attention-heads",
+        "32",
+        "--seq-length",
+        "256",
+        "--max-position-embeddings",
+        "2048",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "4",
+        "--train-iters",
+        "15",
+        "--lr",
+        "0.00015",
+        "--min-lr",
+        "0.00001",
+        "--lr-decay-iters",
+        "320000",
+        "--lr-decay-style",
+        "cosine",
+        "--weight-decay",
+        "0.01",
+        "--lr-warmup-fraction",
+        "0.01",
+        "--clip-grad",
+        "1.0",
+        "--bf16",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "51200",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--log-interval",
+        "1",
+        "--eval-iters",
+        "1",
+        "--eval-interval",
+        "100000",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "2",
+        "--transformer-impl",
+        "transformer_engine",
+        "--data-cache-path",
+        "/data/ycfeng/tmp/megatron-core020-dense-te-cp1-cache",
+        "--expert-model-parallel-size",
+        "1",
+        "--context-parallel-size",
+        "1"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/rank0.json",
+          "report_sha256": "bb08cca21648f02e0e0353902470dd5a9314b2d1e928ecc995d20882d6dc42ad",
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/initial/rank0.pt",
+            "bytes": 20641281221
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 7,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 1,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 2,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 3,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 4,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 5,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 6,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 7,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 8,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 9,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 10,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 11,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 12,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 13,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 14,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/rank1.json",
+          "report_sha256": "8e4d81941e3ccbcc592d1aaf7e64d1d75d48498af49cdbf4b9efa1d0e0496e39",
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/initial/rank1.pt",
+            "bytes": 20590999407
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 20,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 1,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 2,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 3,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 4,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 5,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 6,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 7,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 8,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 9,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 10,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 11,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 12,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 13,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            },
+            {
+              "ordinal": 14,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Diagnostic native Dense TE initialization, work/state, PP and reduction operands; no timing.",
+  "ranks": [
+    {
+      "rank": 0,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/rank0.json",
+      "report_sha256": "bb08cca21648f02e0e0353902470dd5a9314b2d1e928ecc995d20882d6dc42ad",
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/initial/rank0.pt",
+        "bytes": 20641281221
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 7,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 1,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 2,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 3,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 4,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 5,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 6,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 7,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 8,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 9,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 10,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 11,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 12,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 13,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 14,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/rank1.json",
+      "report_sha256": "8e4d81941e3ccbcc592d1aaf7e64d1d75d48498af49cdbf4b9efa1d0e0496e39",
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs/samples/audit/initial/rank1.pt",
+        "bytes": 20590999407
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 20,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 1,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 2,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 3,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 4,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 5,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 6,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 7,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 8,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 9,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 10,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 11,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 12,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 13,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        },
+        {
+          "ordinal": 14,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4
+        }
+      ]
+    }
+  ],
+  "total_rank_steps": 30,
+  "source_hashes_unchanged": true
+}

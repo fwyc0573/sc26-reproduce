@@ -1,17 +1,19 @@
-"""Prepare or submit one isolated, source-frozen H800 Dense timing rank job."""
+"""Prepare or submit one isolated, source-frozen H800 Dense timing unit."""
 
 import argparse
 from contextlib import contextmanager
-from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import shlex
 import socket
 import subprocess
+import time
 
 import target_dense_timing_matrix as timing
-from target_timing_cases import CASES, IMAGE, get_case, socket_path, worker_recipe
+from target_timing_admission import admission_lock, audit_jobs, repository
+from target_timing_release import MatrixRelease, attempt_rows, utc
+from target_timing_cases import socket_path, worker_recipe
 
 
 def inspect_job(client, name, replicas=False):
@@ -22,9 +24,14 @@ def inspect_job(client, name, replicas=False):
                    "Timing requires the approved personal job owner")
     rows = []
     if replicas:
-        from submit_qwen_parallel_capture import inspect
-
-        job, rows = inspect(client, name)
+        for group in client.get_rjob_infos(name).values():
+            for member in group:
+                replica = client.api.get_namespaced_custom_object(group=client.group, version=client.version,
+                    namespace=client.namespace, plural="replicas", name=member["name"], _request_timeout=15)
+                meta = replica["metadata"]
+                timing.require(any(owner["uid"] == job["metadata"]["uid"] and owner["name"] == name
+                                   for owner in meta["ownerReferences"]), "Replica belongs to another owner")
+                rows.append({"name": meta["name"], "uid": meta["uid"], "status": replica["status"]})
     return job, rows
 
 
@@ -116,35 +123,19 @@ def require_admission(audit):
     timing.require(not audit["blockers"], "; ".join(audit["blockers"]))
 
 
-def worker_command(matrix_path, matrix, rank):
-    case = get_case(matrix.get("case", "dense"))
-    if case.family != "dense":
-        prior = json.loads(case.evidence(timing.TASK)["native_submission"].read_text())
-        temporary = f"/tmp/q6-{case.tp}-r{rank}"
-        timing.require(len(socket_path(temporary + "/00").encode()) <= 107, "Worker AF_UNIX socket path too long")
-        recipe = worker_recipe(prior, temporary, Path(matrix["cloud_directory"]) / f"rank{rank}")
-        recipe += "exec " + shlex.join([timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
-            "--matrix", str(matrix_path), "--rank", str(rank)])
-        timing.require(prior["image"] == IMAGE, "Timing image is not the accepted digest")
-        return prior, ["/bin/bash", "-c", recipe]
-    if case.configuration is not None:
-        prior = json.loads(case.evidence(timing.TASK)["native_submission"].read_text())
-        temporary = f"/tmp/b3-dense-overlap-r{rank}"
-        timing.require(len(socket_path(temporary + "/00").encode()) <= 107,
-                       "Worker AF_UNIX socket path too long")
-        recipe = worker_recipe(prior, temporary, Path(matrix["cloud_directory"]) / f"rank{rank}")
-        recipe += "export OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\n"
-        recipe += "exec " + shlex.join([timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
-            "--matrix", str(matrix_path), "--rank", str(rank)])
-        timing.require(prior["image"] == IMAGE, "Timing image is not the accepted digest")
-        return prior, ["/bin/bash", "-c", recipe]
-    prior = json.loads((timing.ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
-    recipe = prior["command"][2].split("exec ", 1)[0].replace(
-        "target_dense_operands_1115fk", f"target_dense_timing_{matrix['marker']}_rank{rank}")
-    recipe += "export OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\n"
-    recipe += "exec " + shlex.join([timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
-                                     "--matrix", str(matrix_path), "--rank", str(rank)])
-    return prior, ["/bin/bash", "-c", recipe]
+def worker_command(release, rank, unit, attempt):
+    plan = release.plan
+    directory, rows = attempt_rows(plan, rank, unit, attempt)
+    prior = json.loads(release.case.evidence(timing.TASK)["native_submission"].read_text())
+    runtime = plan["policy"]["runtime"]
+    timing.require(prior["image"] == runtime["image"], "Unqualified image")
+    temporary = f"/workspace/tmp/r{release.sha[:10]}-{rank}-{unit}-{attempt}"
+    timing.require(len(socket_path(temporary + "/00").encode()) <= 107, "Worker AF_UNIX socket path too long")
+    recipe = worker_recipe(prior, temporary, directory, cpu=runtime["cpu"])
+    recipe += f"export REPLAY_IMAGE={shlex.quote(runtime['image'])}\n"
+    recipe += "exec " + shlex.join([runtime["interpreter"], "-B", "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
+        "--matrix", str(release.path), "--matrix-sha256", release.sha, "--rank", str(rank), "--unit", unit, "--attempt", str(attempt)])
+    return ["/bin/bash", "-c", recipe]
 
 
 def container_evidence(replicas):
@@ -194,22 +185,86 @@ def exclusions_serialized(affinity, excluded_nodes):
         for fields in names)
 
 
+def serialized_checks(payload, plan, excluded, blockers):
+    affinity = payload['template']['spec'].get('affinity', {})
+    check = {'mechanism': 'metadata.name NotIn per excluded node in every required nodeSelectorTerm',
+             'excluded_nodes_enforced': exclusions_serialized(affinity, excluded),
+             'h800_required': 'H800' in (payload.get('positiveTags') or [])}
+    if not check['excluded_nodes_enforced']:
+        blockers.append('Actual serialized job does not enforce every excluded task node')
+    if not check['h800_required']:
+        blockers.append('Actual serialized job does not require the H800 positive tag')
+    try:
+        verify_task(payload, plan, excluded)
+    except ValueError as error:
+        blockers.append(str(error))
+    return {'affinity': affinity, 'node_exclusion_check': check, 'serialized_task': payload,
+            'serialized_resources': payload['template']['spec']['containers'][0]['resources'],
+            'positive_tags': payload.get('positiveTags'), 'replicas': payload['replicas']}
+
+
+def verify_task(payload, plan, excluded):
+    resources = plan["resources"]
+    container, = payload["template"]["spec"]["containers"]
+    limits = container["resources"]["limits"]
+    timing.require(payload["replicas"] == resources["replicas"] and int(limits["cpu"]) == resources["cpu"]
+                   and int(limits["nvidia.com/gpu"]) == resources["gpu"] and limits["memory"] == f"{resources['memory_mi']}Mi"
+                   and container["image"] == plan["policy"]["runtime"]["image"], "Serialized unit allocation differs")
+    timing.require(exclusions_serialized(payload["template"]["spec"].get("affinity", {}), excluded)
+                   and payload.get("positiveTags") == resources["positive_tags"], "Missing serialized node exclusions or H800 tag")
+
+
+def preview(release, rank, unit, attempt, audit):
+    key = f"rank{rank}/{unit}"
+    _, rows = attempt_rows(release.plan, rank, unit, attempt)
+    return {**release.identity(rank, unit, attempt), "job_created": False,
+            "resources": release.plan["resources"], "gpu_admission": audit,
+            "source_count": len(release.plan["source_sha256"]), "command": worker_command(release, rank, unit, attempt),
+            "worker_commands": [row["command"] for row in rows], "minutes": release.plan["units"][key]["minutes"],
+            "limit_minutes": timing.elapsed_limit(release.plan["policy"]), "dependency": release.plan["units"][key]["dependency"]}
+
+
+def reserve(release, key, client, reader, lock, directories, serialize):
+    path = release.file("submission", *key)
+    with admission_lock(lock):
+        timing.require(not path.exists() and not release.file("unit", *key[:2]).exists(), "Unit or attempt already claimed")
+        loss = release.attempt(*key)
+        dependency = release.dependency(*key[:2])
+        audit = audit_jobs(client, directories, release.plan["policy"]["aggregate_gpu_limit"], reader)
+        require_admission(audit)
+        command = worker_command(release, *key)
+        payload = serialize(command, audit['excluded_nodes'])
+        checks = serialized_checks(payload, release.plan, audit['excluded_nodes'], audit['blockers'])
+        require_admission(audit)
+        report = {**release.identity(*key), "created_at": utc(), "gpu": 1, "reservation": True,
+                  "matrix": str(release.path), "source_sha256": release.plan["source_sha256"],
+                  "loss": loss, "dependency": dependency, "image": release.plan["policy"]["runtime"]["image"],
+                  "gpu_admission": audit, "excluded_nodes": audit["excluded_nodes"], "command": command, **checks,
+                  "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng"}
+        timing.write_json(path, report, exclusive=True)
+    return path, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=CASES, default="dense")
-    parser.add_argument("--marker")
-    parser.add_argument("--matrix", type=Path)
-    parser.add_argument("--rank", type=int, choices=range(8), required=True)
-    parser.add_argument("--dry-run", action="store_true")
-    options = parser.parse_args()
-    case = get_case(options.case)
-    matrix_path = (options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{options.marker or case.marker}.json").resolve()
-    matrix = json.loads(matrix_path.read_text())
-    timing.validate_matrix(matrix)
-    case = get_case(matrix.get("case", "dense"))
-    timing.require(options.rank in range(case.world), "Rank outside timing case")
-    timing.require(all(timing.verify_hashes(matrix["source_sha256"]).values()), "Prepared matrix source hashes changed; refresh before submission")
-    timing.verify_readable([matrix_path, *matrix["source_sha256"]])
+    parser.add_argument("--matrix", type=Path, required=True)
+    parser.add_argument("--matrix-sha256", required=True)
+    parser.add_argument("--rank", type=int, required=True)
+    parser.add_argument("--unit", choices=("strict", "rep0", "rep1", "rep2"), required=True)
+    parser.add_argument("--attempt", type=int, default=0)
+    parser.add_argument("--dry-run", action="store_true", help="Show the audited serialized job on RJob; otherwise project the plan offline")
+    args = parser.parse_args()
+    release = MatrixRelease(args.matrix, args.matrix_sha256)
+    plan = release.plan
+    key = (args.rank, args.unit, args.attempt)
+    timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Prepared matrix sources changed")
+    if args.dry_run and os.environ.get("STEPMIND_BACKEND") != "rjob":
+        audit = {"basis": "offline empty inventory; live admission required", "excluded_nodes": [], "aggregate_task_gpu": 1}
+        print(json.dumps(preview(release, *key, audit), indent=2))
+        return 0
+    timing.require(args.dry_run or release.path == timing.TASK / f"{release.case.prefix}_timing_plan_{release.marker}.json",
+                   "Live submissions require canonical task plan")
+    timing.verify_readable([release.path, *plan["source_sha256"]])
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use the real StepMind RJob environment")
     from brainpp.rjob.struct import Task
     from steptron.exp.base_exp import ResourceConfig
@@ -217,85 +272,70 @@ def main():
     from steptron.utils.stepmind_control import RJobWorkers
 
     client = get_rjob_client()
-    audit = account_gpus(client, timing.TASK)
-    prior, command = worker_command(matrix_path, matrix, options.rank)
-    config = ResourceConfig(cpu=8, gpu=1, mem_gb=128, replica=1, image=prior["image"], positive_tags=["H800"],
-                            extra_requirements=[], custom_resources=[],
-                            mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"], envs={},
-                            command="{COMMAND}", pull_code=False, preemptible=False,
-                            task_specs={"default": {"is_critical": True}})
-    with excluded_node_templates(Task, audit["excluded_nodes"]):
-        serialized = serialize_job(RJob, config, command)
-    payload = serialized["spec"]["taskSpecs"]["default"]
-    affinity = payload["template"]["spec"].get("affinity", {})
-    exclusion_check = {"mechanism": "Task.to_k8s_template single-value matchFields metadata.name NotIn per excluded node in every required nodeSelectorTerm",
-                       "excluded_nodes_enforced": exclusions_serialized(affinity, audit["excluded_nodes"]),
-                       "h800_required": "H800" in (payload.get("positiveTags") or [])}
-    if not exclusion_check["excluded_nodes_enforced"]:
-        audit["blockers"].append("Actual serialized job does not enforce every excluded task node")
-    if not exclusion_check["h800_required"]:
-        audit["blockers"].append("Actual serialized job does not require the H800 positive tag")
-    commands = [row for row in matrix["commands"] if row["rank"] == options.rank]
-    if options.dry_run:
-        print(json.dumps({"dry_run": True, "job_created": False, "rank": options.rank,
-                          "resources": payload["template"]["spec"]["containers"][0]["resources"],
-                          "replicas": payload["replicas"], "positive_tags": payload.get("positiveTags"),
-                          "excluded_nodes": audit["excluded_nodes"], "absent_jobs": audit["absent_jobs"],
-                          "affinity": affinity, "node_exclusion_check": exclusion_check,
-                          "command": command, "worker_commands": [shlex.join(row["command"]) for row in commands],
-                          "source_count": len(matrix["source_sha256"]),
-                          "gpu_admission": {**{key: value for key, value in audit.items() if key != "resource_jobs"},
-                                            "queried_job_count": len(audit["resource_jobs"]),
-                                            "unresolved_job_count": sum("query_error" in entry for entry in audit["resource_jobs"].values())}},
-                         indent=2), flush=True)
-        return 2 if audit["blockers"] else 0
-    require_admission(audit)
-    receipt_path = timing.TASK / f"{case.prefix}_timing_submission_{matrix['marker']}_rank{options.rank}.json"
-    report = {"created_at": datetime.now(timezone.utc).isoformat(), "rank": options.rank, "gpu": 1,
-              "workers": 1, "cpu_per_worker": 8, "mem_gb_per_worker": 128,
-              "image": prior["image"], "charged_group": "codesign", "command": command,
-              "worker_commands": commands, "matrix": str(matrix_path), "matrix_sha256": timing.sha256(matrix_path),
-              "cloud_directory": matrix["cloud_directory"], "gpu_admission": audit,
-              "aggregate_committed_gpus_including_this": audit["aggregate_task_gpu"],
-              "excluded_nodes": audit["excluded_nodes"], "absent_jobs": audit["absent_jobs"],
-              "node_exclusion_check": exclusion_check,
-              "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
-              "source_sha256": matrix["source_sha256"], "freeze_released": False}
-    if case.family != "dense" or case.dense_te:
-        report["case"] = case.name
-    timing.write_json(receipt_path, report, exclusive=True)
+    resources = plan["resources"]
+    config = ResourceConfig(cpu=resources["cpu"], gpu=resources["gpu"], mem_gb=resources["memory_mi"]//1000,
+        replica=resources["replicas"], image=plan["policy"]["runtime"]["image"], positive_tags=resources["positive_tags"],
+        extra_requirements=[], custom_resources=[], mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"],
+        envs={}, command="{COMMAND}", pull_code=False, preemptible=False, task_specs={"default": {"is_critical": True}})
+
+    def serialize(command, excluded):
+        with excluded_node_templates(Task, excluded):
+            payload = serialize_job(RJob, config, command)["spec"]["taskSpecs"]["default"]
+        return payload
+
+    lock, directories = repository()
+    if args.dry_run:
+        with admission_lock(lock):
+            audit = audit_jobs(client, directories, plan['policy']['aggregate_gpu_limit'], inspect_job)
+            projection = preview(release, *key, audit)
+            payload = serialize(projection['command'], audit['excluded_nodes'])
+            checks = serialized_checks(payload, plan, audit['excluded_nodes'], audit['blockers'])
+        print(json.dumps({**projection, **checks, 'dry_run': True, 'excluded_nodes': audit['excluded_nodes'],
+                          'absent_jobs': audit['absent_jobs'], 'gpu_admission': audit}, indent=2), flush=True)
+        return 2 if audit['blockers'] else 0
+    path, report = reserve(release, key, client, inspect_job, lock, directories, serialize)
     previous_wait = RJobWorkers.wait
 
-    def record(workers):
+    def wait(workers):
         report["name"] = workers.rjob.meta.name
-        timing.write_json(receipt_path, report)
-        print("TARGET_DENSE_TIMING_MATRIX_SUBMITTED", options.rank, report["name"], flush=True)
+        job, _ = inspect_job(client, report["name"])
+        report["uid"] = job["metadata"]["uid"]
+        timing.write_json(path, report)
+        while True:
+            job, replicas = inspect_job(client, report["name"], replicas=True)
+            timing.require(job["metadata"]["uid"] == report["uid"], "Owner UID changed")
+            if replicas:
+                replica, = replicas
+                report.update(replica=replica["name"], replica_uid=replica["uid"])
+                timing.write_json(path, report)
+                break
+            timing.require(job["status"]["phase"] in timing.LIVE_PHASES, "Owner terminated without replica")
+            time.sleep(2)
+        print("TIMING_UNIT_SUBMITTED", key, report["name"], flush=True)
         return previous_wait(workers)
 
-    RJobWorkers.wait = record
+    RJobWorkers.wait = wait
     os.chdir("/data/ycfeng")
     os.environ["EXP_ID"] = "megatron-target-dense-timing-matrix"
+    code = 1
     try:
-        with excluded_node_templates(Task, audit["excluded_nodes"]):
-            spawn_tasks(config, command=shlex.join(command), charged_group="codesign", use_image=True, code_mount_point="/data/ycfeng")
+        with excluded_node_templates(Task, report["excluded_nodes"]):
+            result = spawn_tasks(config, command=shlex.join(report["command"]), charged_group="codesign", use_image=True,
+                                 code_mount_point="/data/ycfeng")
+        code = result if type(result) is int else 0
     finally:
         RJobWorkers.wait = previous_wait
-        verdict = timing.verify_hashes(report["source_sha256"])
-        report.update(source_hash_verdict=verdict, source_hashes_unchanged=all(verdict.values()),
-                      matrix_hash_unchanged=timing.sha256(matrix_path) == report["matrix_sha256"])
         if "name" in report:
-            try:
-                job, replicas = inspect_job(client, report["name"], replicas=True)
-                phase = job["status"]["phase"]
-                report["last_observed_phase"] = phase
-                if phase in timing.TERMINAL_PHASES:
-                    report["terminal"] = {"phase": phase, "replicas": replicas, **container_evidence(replicas)}
-                report["terminal_observed"] = phase in timing.TERMINAL_PHASES
-            except Exception as error:
-                report["terminal_query_error"] = {"type": type(error).__name__, "status": getattr(error, "status", None)}
-        timing.write_json(receipt_path, report)
-    timing.require(report.get("terminal_observed") and report["terminal"]["phase"] == "Succeeded", "Timing rank did not finish Succeeded")
-    timing.require(report["source_hashes_unchanged"] and report["matrix_hash_unchanged"], "Timing sources changed while job active")
+            job, replicas = inspect_job(client, report["name"], replicas=True)
+            timing.require(job["metadata"]["uid"] == report["uid"] and len(replicas) == 1, "Owner/replica unresolved")
+            timing.require(replicas[0]["uid"] == report["replica_uid"], "Replica UID changed")
+            phase = job["status"]["phase"]
+            report.update(replica=replicas[0]["name"], replica_uid=replicas[0]["uid"],
+                          terminal={"phase": phase, **container_evidence(replicas)}, owner_exit_code=code,
+                          source_hashes_unchanged=all(timing.verify_hashes(plan["source_sha256"]).values())
+                          and timing.sha256(release.path) == release.sha)
+            timing.write_json(path, report)
+    timing.require(report["terminal"]["phase"] == "Succeeded" and code == 0, "Unit owner did not succeed")
     return 0
 
 

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "business_sha256": "6b400e6ed6d8d9ecdb4a522897223733a3f73177e83b65985514aae07f2dd899",
+  "release_evidence": {
+    "name": "exp-1125-200409-105833",
+    "uid": "c2c54dfa-7c61-47b1-9d73-94f8a1f13b53",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1696,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "step_rule": "maximum corresponding rank completion"
+}

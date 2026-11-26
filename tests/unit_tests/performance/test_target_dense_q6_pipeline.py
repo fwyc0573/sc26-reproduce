@@ -66,3 +66,47 @@ def test_all_rank_sample_pairing_modes_and_failure_preservation(analysis, monkey
         assert len(result["steps"]["rows"]) == 8
         assert result["steps"]["passed"] is (failure_mode != "event_on")
         assert any("simulator unchanged" in item for item in result["limitations"])
+
+
+# Reuse the producer/terminal fixture, so comparison reads the same release the launcher admitted.
+from tests.unit_tests.profiler.test_target_dense_timing_matrix import replay
+
+
+def test_complete_released_attempts_feed_formal_comparison(analysis, replay, tmp_path, monkeypatch):
+    r = replay.complete()
+    native_marker = replay.case.native_timing_marker
+    launcher = importlib.import_module("submit_target_dense_q6_analysis")
+    monkeypatch.setattr(launcher, "verify_sources", lambda hashes: all(launcher.sha256(p) == h for p, h in hashes.items()))
+    plan = launcher.prepare_plan("formal", "result", replay.path, replay.task, native_marker=native_marker, matrix_sha256=r.sha)
+    selected = plan["replay_release"]
+    assert selected == r.resolve("formal", native_marker)
+    assert all(plan["source_sha256"][p] == h for p, h in selected["chain"].items())
+    assert len(selected["placements"]) == 6 and len(selected["commands"]) == 24
+    for rank in range(2):
+        assert [(row["repetition"], row["mode"]) for row in selected["commands"] if row["rank"] == rank] == [
+            (rep, mode) for rep in range(3) for mode in replay.timing.MODES]
+    assert all("/attempt1/" in row["trace"] for row in selected["commands"] if (row["rank"], row["repetition"]) == (0, 1))
+    inputs = analysis.Inputs(replay.cloud)
+    inputs.expected = selected["artifacts"]
+    native = reference()
+    for row in native["repetitions"]:
+        row["ranks"] = row["ranks"][:2]
+
+    def observed(inputs, profile, database, destination):
+        inputs.bind(profile)  # producer digest at the consumer
+        rank = int(next(p for p in Path(profile).parts if p in ("rank0", "rank1"))[-1])
+        return {"steps": [{"label": f"dense_native_sample|rank={rank}|sample={i}", "rank": rank} for i in range(15)]}
+
+    def summarize(profile, *args, **kwargs):
+        return {"ranks": [native["repetitions"][0]["ranks"][profile["steps"][0]["rank"]]], "orphan_correlation_count": 0}
+
+    monkeypatch.setattr(analysis, "observed_profile", observed)
+    monkeypatch.setattr(analysis, "summarize_steps", summarize)
+    monkeypatch.setattr(analysis, "convert_trace", lambda lines, step: (lines, {}))
+    monkeypatch.setattr(analysis, "simulate_sample", lambda mode, rep, i, ranks, value, output, **kw: {
+        "mode": mode, "repetition": rep, "ordinal": i, "actual_ms": value, "predicted_ms": value})
+    actual = {(rep, i): 100 + i + rep for rep in range(3) for i in range(5, 15)}
+    result = analysis.analyze_formal(inputs, {**replay.plan, "commands": selected["commands"]}, native, actual, tmp_path)
+    assert len(result["compute"]["rows"]) == 24 and len(result["simulation_samples"]) == 90
+    assert result["compute"]["passed"] and result["steps"]["passed"]
+    assert all(row["relative_error"] == 0 for row in result["compute"]["rows"])

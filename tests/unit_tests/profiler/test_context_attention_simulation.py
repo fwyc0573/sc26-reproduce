@@ -122,7 +122,7 @@ def native_sample(directory, mutation=None):
 def formal(arm, ranks, reports, costs=COSTS):
     from analyze_target_dense_q6 import simulate_sample
     report = simulate_sample('event_on', 0, 14, ranks, None, arm, python=sys.executable, case='dense_te_cp2',
-                             context_reports=reports, attention_costs=costs)
+                             context_mode="structural", context_reports=reports, attention_costs=costs)
     return json.loads(Path(report['simulation']).read_text())
 
 
@@ -403,7 +403,7 @@ def test_child_intake_precedes_topology_and_command_filters(monkeypatch):
 def test_completed_views_and_local_owners(monkeypatch, tmp_path):
     from dataclasses import replace
     monkeypatch.syspath_prepend(str(INTEGRATION))
-    from analyze_target_dense_q6 import prepare_sample, bind_context_sample
+    from analyze_target_dense_q6 import prepare_sample, bind_structural_sample
     from target_timing_cases import get_case
     import simulate_trace_step as runner
 
@@ -411,7 +411,7 @@ def test_completed_views_and_local_owners(monkeypatch, tmp_path):
     ranks, reports = native_sample(tmp_path / 'native', 'split')
     traces, schedule = prepare_sample(ranks, tmp_path / 'run', case)
     binding = traces.parent / 'context_attention.json'
-    binding.write_text(json.dumps(bind_context_sample(case, ranks, reports, traces, 0, 14, COSTS)))
+    binding.write_text(json.dumps(bind_structural_sample(case, ranks, reports, traces, 0, 14, COSTS)))
     report = runner.attention_report
 
     def inspect(timelines):
@@ -452,7 +452,7 @@ def test_completed_views_and_local_owners(monkeypatch, tmp_path):
 
 def test_prepared_pipeline_must_match_raw_capture(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(INTEGRATION))
-    from analyze_target_dense_q6 import prepare_sample, bind_context_sample
+    from analyze_target_dense_q6 import prepare_sample, bind_structural_sample
     from target_timing_cases import get_case
 
     case = get_case('dense_te_cp2')
@@ -465,7 +465,7 @@ def test_prepared_pipeline_must_match_raw_capture(tmp_path, monkeypatch):
         lines[index] = lines[index].replace('[128, 1, 4096]', '[64, 1, 4096]')
         path.write_text('\n'.join(lines) + '\n')
     with pytest.raises(ValueError, match=r'Rank 1 parent send_forward batch 0 command ordinal .*input__shape'):
-        bind_context_sample(case, ranks, reports, traces, 0, 14, COSTS)
+        bind_structural_sample(case, ranks, reports, traces, 0, 14, COSTS)
 
 
 # (local partial start, local correction start, join), in milliseconds since parent arrival.
@@ -562,7 +562,7 @@ def test_forward_peer_holds_leave_backward_graph_and_prices_unchanged(monkeypatc
 def test_numerical_entry_applies_and_reports_the_bound_execution(tmp_path, monkeypatch, lanes, held, early_join, late_joins):
     monkeypatch.syspath_prepend(str(INTEGRATION))
     import context_budget
-    from analyze_target_dense_q6 import bind_context_sample, prepare_sample
+    from analyze_target_dense_q6 import bind_structural_sample, prepare_sample
     from simulate_trace_step import simulate
     from src.core.cc_backend.analytical_backend import AnalyticalCCBackend
 
@@ -571,7 +571,7 @@ def test_numerical_entry_applies_and_reports_the_bound_execution(tmp_path, monke
     traces, schedule = prepare_sample(ranks, tmp_path / 'run', case)
     ref = dict(path='fixture', sha256='1'*64, qualification_sha256='2'*64)
     sample = tmp_path / 'context.json'
-    sample.write_text(json.dumps(bind_context_sample(case, ranks, reports, traces, 0, 14, None, ref)))
+    sample.write_text(json.dumps(bind_structural_sample(case, ranks, reports, traces, 0, 14, None, ref, context_mode="budget_diagnostic")))
 
     # Use known prices and two link latencies so the join times distinguish all three policies.
     prices = {'setup': 2., 'partial.0': 4., 'partial.1': 3., 'correction.0': 2., 'correction.1': 1.}
@@ -605,3 +605,35 @@ def test_numerical_entry_applies_and_reports_the_bound_execution(tmp_path, monke
             partial_start = (3. if inv == 0 else 12.) if held == 'partial_start' else 2.
             assert nodes[prefix+'/block0/partial_attention']['ready_ms'] - start == pytest.approx(partial_start)
             assert nodes[prefix+'/join']['finish_ms'] - start == pytest.approx(expected)
+
+
+def test_context_price_provenance_is_declared(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    import context_budget
+    from simulate_trace_step import context_prices
+
+    case = context_budget.get_case('dense_te_cp2')
+    prices = {'compute_costs': {'forward': 1., 'backward': 2.}}
+    path = tmp_path / 'frozen.json'
+    header = dict(case=case.name, synthetic_fixture=False, transferable=True, qualification_sha256='a'*64)
+    path.write_text(json.dumps(header | {'format': context_budget.FORMAT}))
+    ref = {'budget_ref': dict(path=str(path), sha256=context_budget.digest(path), qualification_sha256='a'*64)}
+    assert context_prices(case, prices | {'context_mode': 'structural'}) is None
+    for ambiguous in (prices, ref, prices | ref):
+        with pytest.raises(ValueError, match='Declare CP context_mode'):
+            context_prices(case, ambiguous)
+    for mode in ('structural', 'formal', 'budget_diagnostic'):
+        with pytest.raises(ValueError, match='Inline CP budget'):
+            context_prices(case, ref | {'context_mode': mode, 'budget_cells': {}})
+        with pytest.raises(ValueError):
+            context_prices(case, prices | ref | {'context_mode': mode})
+    with pytest.raises(ValueError, match='placeholders refused'):
+        context_prices(case, prices | {'context_mode': 'formal'})
+    with pytest.raises(ValueError, match='GPU-active union'):
+        context_prices(case, ref | {'context_mode': 'formal'})
+    # Exercise resolution, not an invented elapsed budget: the reader is the test double here.
+    path.write_text(json.dumps(header | {'format': 'elapsed-reader-test-double'}))
+    ref['budget_ref']['sha256'] = context_budget.digest(path)
+    monkeypatch.setattr(context_budget, 'bound_budget', lambda *a, **kw: kw['formal'])
+    assert context_prices(case, ref | {'context_mode': 'formal'}) is True
+    assert context_prices(case, ref | {'context_mode': 'budget_diagnostic'}) is False

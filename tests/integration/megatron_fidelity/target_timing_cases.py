@@ -1,5 +1,6 @@
 """One registry for target timing protocols, topology, inputs and residual policies."""
 
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -42,6 +43,8 @@ class TimingCase:
     timing_stem: str | None = None
 
     transformer_impl: str = "local"
+    # A replay retry can keep the released native timing and its recording-time readiness.
+    released_timing_marker: str | None = None
 
     context_operands: str | None = None
     operand_readiness: str | None = None
@@ -50,7 +53,7 @@ class TimingCase:
 
     @property
     def steps(self):
-        return self.pilot_steps or 15
+        return 15 if self.pilot_steps is None else self.pilot_steps
 
     def operand_window(self, steps=None):
         if steps is None:
@@ -64,6 +67,10 @@ class TimingCase:
     @property
     def dense_te(self):
         return self.family == "dense" and self.transformer_impl == "transformer_engine"
+
+    @property
+    def native_timing_marker(self):
+        return self.released_timing_marker or self.marker
 
     def bucket_layout(self, rank, native_business=None):
         """Read only hash-bound native reports; capture itself never calls this."""
@@ -110,7 +117,7 @@ class TimingCase:
                 "cpu_qualification": Path(task) / (self.argument_qualification or f"{self.operand_stem}_cpu_{self.operand_marker}.json"),
                 "qualification_submission": Path(task) / f"{self.operand_stem}_qualification_submission_{self.operand_marker}.json",
                 "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
-                "readiness": Path(task) / (self.operand_readiness or f"{self.prefix}_timing_cpu_{self.marker}.json"),
+                "readiness": Path(task) / (self.operand_readiness or f"{self.prefix}_timing_cpu_{self.native_timing_marker}.json"),
                 "configuration": self.configuration,
             }
         return {
@@ -169,12 +176,15 @@ def dense_te_case(name, world, cp, marker):
         cp=cp, timing_stem=stem, transformer_impl="transformer_engine")
 
 
-for case in (dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
+for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
+                     marker="20261126cp1formal2", released_timing_marker="20261125cp1formal"),
              replace(dense_te_case("dense_te_cp2", 4, 2, "20261125cp2"),
                      context_operands="p2p_causal_bf16_cp2",
                      argument_qualification="target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json",
                      operand_readiness="cp2_operand_path_cpu_gates_20261125.json")):
     CASES[case.name] = case
+
+CP2_OPERANDS = CASES["dense_te_cp2"]
 
 
 def get_case(name="dense"):
@@ -263,3 +273,46 @@ def worker_recipe(prior, temporary, cloud, cpu=8):
 
 def socket_path(temporary):
     return str(Path(temporary) / "pymp-xxxxxxxx/listener-xxxxxxxx")
+
+
+# Schema 2 had no version tag. Keep its exact policy and bounds for readback only.
+# Future changes add a version; changing the active version never reinterprets a plan.
+_LEGACY_POLICY = {
+    "limit_minutes": 105, "replacement_count": 1, "aggregate_gpu_limit": 8,
+    "external_causes": ["controller_stop", "Preempted", "Evicted"],
+    "pci_device_id": "0x232410DE",  # GH100 H800; exclude the PCIe and H800L device IDs.
+    "runtime": {"model": "NVIDIA H800", "driver": "570.124.06", "image": IMAGE,
+                "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+                "python": "3.12.13", "libraries": {"torch": "2.11.0", "transformer-engine": "2.20.2",
+                                                   "triton": "3.6.0", "numpy": "2.2.6"},
+                "cpu": 8, "omp_threads": 8, "mkl_threads": 8},
+}
+
+_LEGACY_MINUTES = {"dense_te_cp1": {
+    f"rank{rank}/{unit}": minutes for rank in range(2)
+    for unit, minutes in (("strict", 55), ("rep0", 104), ("rep1", 104), ("rep2", 104))}}
+
+
+def _cp1_bound(unit):
+    # Registered operational allowances, not measured native or replay samples. Do
+    # not charge startup or in-command work again on top of the observed span.
+    if unit == "strict":
+        parts = [(45.47, "Container start through first timed command (rank 0); includes cold strict child and input checks"),
+                 (9.53, "Allowance for remaining allocation startup, rounding and strict worker publication")]
+    else:
+        parts = [(96, "Four cold children at the observed 16–24 minute upper end, including in-command reads/checks and profiling"),
+                 (8, "Allowance for allocation startup, out-of-command checks, remaining Nsight finalization and publication")]
+    return {"upper_elapsed_minutes": sum(minutes for minutes, _ in parts),
+            "source": "20261126cp1formal2 operational elapsed; two repetitions took 138.86 min; conservative registration for both ranks",
+            "components": [{"minutes": minutes, "evidence": evidence} for minutes, evidence in parts]}
+
+
+ACTIVE_POLICY = "allocation-v1"
+ALLOCATION_POLICY = {k: deepcopy(v) for k, v in _LEGACY_POLICY.items() if k != "limit_minutes"}
+ALLOCATION_POLICY.update(version="allocation-v1", preemptible_minutes=120, margin_minutes=15,
+                         window="Allocation startup through worker publication; excludes queue delay and post-terminal host release")
+REPLAY_POLICIES = {
+    "schema-2": (_LEGACY_POLICY, _LEGACY_MINUTES),
+    "allocation-v1": (ALLOCATION_POLICY, {"dense_te_cp1": {
+        f"rank{rank}/{unit}": _cp1_bound(unit) for rank in range(2) for unit in ("strict", "rep0", "rep1", "rep2")}}),
+}

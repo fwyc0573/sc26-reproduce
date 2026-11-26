@@ -123,12 +123,36 @@ def attention_report(timelines):
     return dict(strategy=replay.spec['context_attention']['cp_comm_type'],
                 dependency_provenance=replay.strategy.description,
                 reconciliation=replay.reconcile(timelines.stages_timeline_process_dict),
-                **(dict(compute_provenance='frozen diagnostic replay role unions', budget_ref=replay.spec['budget_ref'],
-                        budget_cells=replay.spec['budget_cells']) if 'budget_ref' in replay.spec else dict(
-                        compute_provenance="explicit structural assumptions, milliseconds per parent remainder, block partial and correction",
-                        compute_costs=replay.spec['compute_costs'])), rank_bindings=replay.spec['ranks'],
+                context_mode=replay.spec['context_mode'],
+                **(dict(compute_provenance="explicit structural assumptions, no timing claim",
+                        compute_costs=replay.spec['compute_costs']) if replay.spec['context_mode'] == 'structural' else dict(
+                        compute_provenance=('independently frozen held-out-qualified replay budget' if replay.spec['context_mode'] == 'formal'
+                                            else 'frozen diagnostic replay role unions, no timing claim'),
+                        budget_ref=replay.spec['budget_ref'], budget_cells=replay.spec['budget_cells'])),
+                rank_bindings=replay.spec['ranks'],
                 nodes=nodes, parents=parents, transfers=transfers, completed_ranks=sorted(completed),
                 pending_joins=pending, unmatched_transfers=len(views), no_pending_work=True)
+
+
+def context_prices(case, spec):
+    """Only the declared purpose determines whether placeholders or diagnostic prices may run."""
+    if 'budget_cells' in spec:
+        raise ValueError('Inline CP budget cells are not a frozen budget file')
+    mode = spec.get('context_mode')
+    if mode == 'structural':
+        if 'budget_ref' in spec or not spec.get('compute_costs'):
+            raise ValueError('Structural CP replay requires explicit compute_costs only')
+        return None
+    if mode not in ('formal', 'budget_diagnostic'):
+        raise ValueError('Declare CP context_mode: structural, formal or budget_diagnostic')
+    ref = spec.get('budget_ref')
+    if 'compute_costs' in spec or not isinstance(ref, dict) or set(ref) != {'path', 'sha256', 'qualification_sha256'}:
+        raise ValueError('CP budget replay requires independently frozen prices; placeholders refused')
+    if mode == 'formal':
+        from analyze_target_dense_q6 import read_formal_budget
+        return read_formal_budget(case, ref['path'], ref['sha256'], ref['qualification_sha256'])
+    from context_budget import bound_budget
+    return bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'], formal=False)
 
 
 def simulate(trace_directory, schedule_directory, *, world_size, local_size,
@@ -160,14 +184,8 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         spec = json.loads(context_sample.read_text())
         if spec['case'] != case.name or [r['rank'] for r in spec['ranks']] != list(range(case.world)):
             raise ValueError("Context sample does not belong to the selected case/ranks")
-        if 'budget_cells' in spec:
-            raise ValueError('Inline CP budget cells are not a frozen budget file')
-        if 'budget_ref' in spec:
-            from context_budget import bound_budget
-            if 'compute_costs' in spec:
-                raise ValueError('Cannot mix placeholder costs and bound budgets')
-            ref = spec['budget_ref']
-            bound = bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'])
+        bound = context_prices(case, spec)
+        if bound is not None:
             spec['budget_cells'] = bound.cells
         traces = {}
         for row in spec['ranks']:

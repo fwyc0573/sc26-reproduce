@@ -556,10 +556,9 @@ def test_dense_overlap_cpu_source_freeze_uses_own_native_timing_and_parser(modul
         # Private pytest scratch is not a worker mount; check traversal for repo sources.
         verify_sources({filename: expected for filename, expected in hashes.items() if Path(filename).is_relative_to(ROOT)})
     monkeypatch.setattr(launcher, "verify_sources", verify_fixture)
-    plan = launcher.prepare_plan("formal", "synthetic", matrix, tmp_path)
-    assert plan["case"] == case.name and plan["native_marker"] == case.marker
-    assert plan["gpu"] == 0 and len(plan["prerequisites"]) == 5
-    assert not Path(plan["plan_path"]).exists()
+    with pytest.raises(ValueError, match="released-unit matrix"):
+        launcher.prepare_plan("formal", "synthetic", matrix, tmp_path, matrix_sha256=launcher.sha256(matrix))
+    assert not (tmp_path / f"{case.prefix}_q6_plan_synthetic.json").exists()
 
 
 def test_attribute_native_collects_all_overlap_ranks_samples_and_uses_strict_residuals(modules, monkeypatch, tmp_path):

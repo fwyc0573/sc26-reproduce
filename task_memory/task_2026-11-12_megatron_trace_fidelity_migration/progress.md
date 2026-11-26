@@ -5,9 +5,12 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-26 | Ticket 03: tensor hashing made 2.4 to 2.8 times cheaper with identical values (`0434e9d`, merged `701b0ee`), confirmed exact on H800; first real diagnostic profile shows the case is bound by the host, not the GPU (forward parent 3.7 ms GPU-active against 51 to 57 ms native), so the pricing basis of the attention budget is under review; readiness refreshed (`606cfcd`) and the fifteen-step recording submitted. |
+| 2026-11-26 | Replay matrices of `dense_te_cp1` and `dense_overlap` interrupted by the platform's idle-GPU policy (root cause: two-hour strict state replay with an idle GPU; exemption decision pending with the user). `dense_te_cp2` two-step pilot recorded and qualified. Attention-budget path corrected twice after independent review (`19a3f8f`, `c912037` on `trace-fidelity-cp2-budgets`). |
 | 2026-11-25 | Ticket 03, first half accepted on CPU (`28140d1`): the native run records every value exchanged between context-parallel ranks, CPU qualification checks sender against receiver, replay copies the recorded value into the library's buffer and orders each consuming stream after it. Three lead-review corrections landed first (admission gates on target and library sources only; no extra allocator call; timed replay reads only what it consumes). Cloud volume has 24.72 TiB free. GPU sequence next. |
+| 2026-11-25 | `dense_te_cp1` operands qualified (30 rank-steps) and native timing measured (uninstrumented step about 355 ms); receipts in `6a209ba`. Replay matrix rank 0 trial submitted. |
 | 2026-11-25 | Ticket 02 closed: the correction after review `4c3ac0ba` (`3091de4`) was accepted by the lead with the reviewer's own probes; every input the review got accepted is now refused, valid results unchanged. Ticket 03's operand-qualification design reviewed (`465b591b`, sound with changes) and adopted into the ticket and the design document. |
 | 2026-11-25 | Second review `4c3ac0ba` of the ticket 02 simulator half: `changes_required` (2 P1, 5 P2, 1 P3). The valid native replay is confirmed; inputs with false group membership or contradictory participants are still certified. Criteria 3 and 4 ticked, 5 to 7 held; correction assigned (`codex/assignment_cp2_simulator_fix2_1125.md`). |
+| 2026-11-25 | `dense_te_cp1` native operand capture succeeded (`exp-1125-163445-719031`, 2 H800, 30 rank-steps); Transformer Engine attention, sequence parallelism off and one context-parallel rank read back from the run. Qualification, native timing and fake matrix delegated. |
 | 2026-11-25 | Simulator half of ticket 02 corrected after review `d5510b05` and accepted by the lead (`10f1431`): the completed schedule is reconciled against the source trace; the native `dense_te_cp2` sample replays with 1,620 of 1,620 source children accounted for and 768 transfers priced once. Second review `4c3ac0ba` in progress. |
 | 2026-11-25 | Native four-H800 capture of `dense_te_cp2` succeeded on the first attempt (`exp-1125-180940-019259`): 768 matched context-parallel transfers, 1,610,612,736 bytes, as predicted; ticket 02's two capture criteria are met. |
 | 2026-11-25 | Accepted the ticket 02 capture half (context-parallel launch records, `dense_te_cp2` registration, raw-trace check) after one review and one correction round; GPU capture and simulator half pending. |
@@ -7693,6 +7696,41 @@ compute-budget decisions) into this branch, which is now the working branch for 
 Next: (1) act on review `4c3ac0ba`; (2) tick ticket 02's simulator criteria and set its status;
 (3) ticket 03 starts with operand qualification of the context-parallel exchanges.
 
+## 2026-11-25: `dense_te_cp1` native operand capture succeeded (completed); the rest of ticket 01's chain is running
+
+Status: ticket 01 in-progress.
+
+Result. Job `exp-1125-163445-719031` (2 H800 on `gpu-h800-0510`, creator `i-fengyicheng`, submitted
+by Pi `cp1-native-operands-1125` from commit `eac8af8`) waited 30 minutes for quota, ran 09:04:44 to
+11:07:58 UTC and ended `Succeeded`: `owner_exit_code 0`, `freeze_released true`,
+`total_rank_steps 30` (15 steps on each of ranks 0 and 1), verified `passed true`, business SHA-256
+`b410d945af4aa82f65fbc881e385ec2dddfcf6cf92c077a019064c9122519c1b`. Receipts committed in `d0d9b75`.
+
+Configuration read back from the run (lead check on both rank audits copied to
+`/data/ycfeng/tmp/cp1-gpu-20261125/`): `transformer_impl transformer_engine`,
+`sequence_parallel False`, `cp 1`, `world_size 2`, `tp 1`, `pp 2`; attention class
+`megatron.core.extensions.transformer_engine.TEDotProductAttention`, causal mask. Ticket 01's second
+criterion is met.
+
+Observations.
+
+- The run wrote 447 GB to
+  `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp1_native_inputs_20261125cp1inputs`
+  (408 GB of it gradient reduction operands) and took 474 to 484 s per step. That is operand
+  recording; it is not a timing and says nothing about the case's step time.
+- The launcher logged one HTTP 500 and one HTTP 403 from the platform's status list call and
+  recovered both times.
+
+Running now (Pi `cp1-native-operands-1125` turn 2, prompt
+`/data/ycfeng/tmp/ds4_runs/prompts/cp1-native-operands-1125-turn2.md`, logs
+`/data/ycfeng/tmp/cp1-gpu-20261125b/`): operand qualification as a CPU job, then native timing at
+marker `20261125cp1formal` on 2 H800 and the fake timing matrix on 2 × 1 H800, rank 0 first as a
+trial. GPU jobs of the two active worktrees are made visible to each other through
+`sibling_gpu_job_<name>.json` ledger files; the total stays within 8 H800.
+
+Next: (1) verify and commit the qualification, native timing and matrix receipts; (2) formal
+simulation and the per-rank report, including GPU activity minus the union of active intervals.
+
 ### 2026-11-25 19:40 HKT — Second review of the ticket 02 simulator half: valid replay confirmed, eight findings to correct
 
 Review `codex-review` `4c3ac0ba` (report
@@ -7784,6 +7822,35 @@ gates (brief `codex/assignment_cp2_operands_1125.md`). (2) Budget attribution by
 second assignment. (3) GPU steps only after the CPU gates; the full operand run also waits for
 ticket 01's published measurement and a cloud-capacity check.
 
+## 2026-11-25 20:20 HKT: `dense_te_cp1` operands qualified and native timing measured (completed); replay matrix rank 0 trial running
+
+Status: ticket 01 in-progress.
+
+Result. Both receipts were checked by the lead and committed in `6a209ba`.
+
+- Operand qualification (CPU job `exp-1125-191724-266827`): passed for 2 ranks and 15 steps, that
+  is 30 rank-steps, 120 pipeline operands and 301 reductions that have a single participant.
+- Native timing (job `exp-1125-200409-105833`, 2 H800 on `gpu-h800-0510`, marker
+  `20261125cp1formal`): `Succeeded`, six commands (three uninstrumented, three with NVTX), each with
+  5 warmup and 10 measured steps, all returned 0; bound source hashes unchanged; the business file's
+  SHA-256 `6b400e6e…` equals the verified receipt.
+
+Observed native step time, median over the measured steps of each repetition:
+
+| Mode | Repetition 1 | Repetition 2 | Repetition 3 |
+| --- | --- | --- | --- |
+| Uninstrumented | 355.40 ms | 354.66 ms | 374.74 ms |
+| NVTX | 532.98 ms | 493.63 ms | 535.30 ms |
+
+One NVTX sample was 1149.36 ms; samples are kept untrimmed.
+
+Running now (Pi `cp1-native-operands-1125` turn 2): the one-GPU replay matrix. Rank 0 was submitted
+first as a trial (`exp-1125-201359-442542`); rank 1 follows only after rank 0's strict state replay
+is exact and its first timed command passes.
+
+Next: (1) verify the rank trials and commit the timing plan, the per-rank receipts and the ledger
+file; (2) formal simulation and the per-rank report.
+
 ## 2026-11-25 22:05 HKT: ticket 03 first half accepted on CPU (`28140d1`) (completed); GPU sequence pending
 
 **What was accepted.** Recording, wire qualification, stream-ordered replay, strict comparison of
@@ -7822,6 +7889,89 @@ bound.
 qualification and strict replay of one even and one odd rank; fifteen-step recording (after ticket
 01's measurement is published); four strict replays starting with rank 3; diagnostic replay and
 budget freeze; formal comparison.
+
+## 2026-11-26 00:05 HKT: replay matrices interrupted by the platform's idle-GPU policy; `dense_te_cp2` pilot recorded and qualified; attention-budget path corrected twice
+
+Status: ticket 01 in-progress (replay matrix interrupted), ticket 03 in-progress.
+
+### Replay matrices: two rank jobs lost, root cause established
+
+Observed (platform historical events of `exp-1125-201359-442542`, kept in
+`/data/ycfeng/tmp/cp1-gpu-20261125b/rca-rank0-stop/rjob-historical-events.json`):
+
+| Time (UTC) | Event |
+| --- | --- |
+| 12:18:09 | container running |
+| 14:13:32 | `CleanPolicyTriggered`, policy "GPU浪费1小时提醒", metric GPU utilization, action notify user |
+| 14:32:51 | `CleanPolicyTriggered`, policy "GPU浪费2小时可抢占", action marked as preemptible |
+| 14:34:24 | first timed command starts (strict state replay had taken 2 h 16 min, exact for 15 steps) |
+| 14:57:59 | `repetition0_rank0_off` PASS (23 min 35 s) |
+| 15:04:30 | `Preempted by a pod on node gpu-h800-0428` |
+
+The sibling `dense_overlap` matrix (marker `20261121b3formal6`, worktree
+`trace-fidelity-target-reductions`) lost rank 0 (`exp-1125-185114-665106`) the same way after two
+passed commands; its ranks 1 to 3 were still running at 16:00 UTC with 3, 4 and 4 commands done.
+
+Cause. A rank job starts with the untimed strict state replay. It takes 1 h 42 min to 2 h 16 min
+and leaves the GPU idle: per step it reads about 14.6 GB of recorded reductions from the cloud
+volume and hashes the full model, gradient and optimizer state on one CPU thread (525 to 560 s per
+step in `strict.log`, against 0.36 s of GPU work). The policy marks a non-preemptible job
+preemptible after about two hours below 13% GPU utilization; the job is then removed as soon as
+another pod wants the node. The matrix runner cannot resume: it creates the rank directory
+exclusively (`run_target_dense_timing_matrix.py:132`), so a lost job costs the whole rank.
+
+Not the cause: the timed commands alone. The released `dense` matrix of 2026-11-19 (`formal2`, no
+strict state replay at job start) ran twelve such commands for 3 h 25 min to 3 h 30 min per rank and
+succeeded. Whether timed commands keep a job above the threshold or only delay the mark is being
+read from the events of the three running sibling jobs.
+
+Sizes read from the cloud volume (Pi `replay-io-facts-1125`): one recorded rank-step is 14.61 GB
+for `dense_te_cp1` and 15.01 GB for `dense_te_cp2` (14.6 GB reductions, 0.4 GB context operands).
+The fifteen-step `dense_te_cp1` recording ran 2 h 03 min at 474 to 597 s per step without any
+policy event; the `dense_te_cp2` pilot took 793 s and 595 s for its two steps.
+
+Decision pending with the user: the handbook's exemption
+(`ResourceConfig.i_know_i_am_wasting_resource=True`, limit 8 GPUs per person, 0 in use now) needs
+the user's explicit request. Nothing was resubmitted. Rank 1 of `dense_te_cp1` was never submitted.
+
+### `dense_te_cp2` two-step pilot (ticket 03)
+
+- Recording `exp-1125-223003-764624` (4 H800): Succeeded, 8 rank-steps, 1,536 context operand files
+  of 2,097,152 bytes, 202.39 GB in total. Receipts committed in `trace-fidelity-cp2-simulator`
+  (`8c77a9e`).
+- CPU qualification `exp-1125-233025-663298`: Succeeded, `passed true`, freeze released,
+  qualification SHA-256 `f62bcb48…`, 85.7 GB read in 1,009 s.
+- One-H800 job `exp-1125-235613-933044` submitted 15:56 UTC: the revised two-stream probe
+  (`/data/ycfeng/tmp/cp2-pilot-20261125/stream_overlap_probe.py`) under both connection settings,
+  then the strict replay of ranks 3 and 0 with GPU utilization sampling. Result pending.
+
+### Attention budgets (ticket 03, second half), branch `trace-fidelity-cp2-budgets`
+
+- `19a3f8f`: first correction round (source-drift admission limited to nine immutable files, step
+  windows from the timing protocol, report-only pilot diagnostic, readiness limit scaled to the
+  parent's active time).
+- Independent review `41d461b8` of the earlier snapshot: `changes_required`, eleven findings. Lead
+  decisions are in `codex/assignment_cp2_budgets_fix2_1125.md` (`68c6864`). One point was not
+  adopted as a gate: the per-segment signed-median criterion is reported only, because the
+  acceptance limits are 5% of a rank's compute and 10% of the step.
+- `c912037`: second correction round (implementer `c26c02b5`), accepted after lead review of every
+  hunk. Lead reruns: `probe_context_budget.py` exit 0 with the 44 named controls (log
+  `/data/ycfeng/tmp/cp2-budgets-accept-1125/run1600-probe.log`), structural anchor 411.97 ms,
+  40 focused tests passed, `git diff --check` clean. The two full suites were compared by
+  identifier by the implementer only (855/21/1 and 187/9/3, identical to the recorded baseline).
+  Budget format is now `qualified-cp-role-medians-v3`; a freeze needs each rank's full-window
+  strict replay report.
+- Open by design until measured on H800: whether the two forward attention lanes overlap on the
+  device. The graph keeps its present lane composition until the pilot diagnostic reports it.
+
+Disclosure: during an earlier lead rerun, the reviewer's scratch file
+`/data/ycfeng/tmp/codex-review/4c3ac0ba-…/tmp/native.log` was overwritten by a traceback of the
+lead's command. No other reviewer file changed.
+
+Next: (1) read the pilot replay job's result and the sibling jobs' events; (2) user decision on the
+idle-policy exemption; (3) merge `trace-fidelity-cp2-budgets` into `trace-fidelity-cp2-simulator`
+when no job binds its sources, regenerate the readiness evidence, then the one-rank pilot
+diagnostic; (4) only after the lane-overlap result: the fifteen-step recording.
 
 ## 2026-11-26 01:50 HKT: hashing fix confirmed on H800; first real diagnostic profile; fifteen-step recording submitted
 
@@ -8284,6 +8434,38 @@ remedy; it is to be measured before the CP2 matrix is planned.
   destination `.../target_dense_te_cp2_late_peer_20261126latepeer01`. One dry run and exactly one
   real submission were authorized; no retry.
 
+### 2026-11-26 08:05 HKT: the replay timing matrix is now one job per unit (`29bcbd1`); CP2 does not fit and the decision is in review
+
+- Accepted codex-implement `3134c606`, twelve modified and two new files, report
+  `task_memory/.../codex-implement-3134c606-7250-4826-8a46-7a6794c58db5/implementation.md`. This
+  implements review `a52ba106`: a case's replay timing runs as **one strict job plus three
+  repetition jobs per logical rank**, each repetition on one node and one physical GPU, bound by
+  digest, with a registered duration limit that refuses a unit whose predicted elapsed time exceeds
+  it. Reason: the platform turns a GPU job averaging below 13% utilization preemptible after two
+  hours and closes it after three; these replays run at about 4%, and three of the last four
+  whole-rank attempts lost a rank that way.
+- New files: `target_timing_admission.py` serializes admission across the task's worktrees through a
+  reservation lock and reconciles allocations and node exclusions; `target_timing_release.py` holds
+  the unit to rank to matrix release chain and the attempt-path resolution shared by both Q6 entry
+  points. Attempt paths are `rank<R>/<unit>/attempt<A>`. Nothing is adopted from a stopped job, and
+  at most one replacement per lost unit is allowed, for a documented external interruption decided
+  before any sample value is exposed.
+- Lead verification: 439 tests passed on CPU; the dry-run projection of both `dense_te_cp1` ranks
+  and all four units reports `job_created=False`, no blockers, strict `minutes=55` with one worker
+  command and no dependency, and each repetition `minutes=104` with four worker commands,
+  `dependency='rank0/strict'`, `source_count=1730` and `resources.gpu=1`.
+- Open: `dense_te_cp1` fits at 104 against the registered 105-minute limit, which is razor thin.
+  `dense_te_cp2` does **not** fit: a timed command is about 27 minutes, so a four-mode repetition is
+  about 116 minutes. The measured cause is not the operand reads the lead assumed but the
+  verification machinery (host-side tensor hashing, device-to-host copies, loading reference
+  tensors); see the simulator checkout's 07:55 entry. The decision went to codex-review
+  `4b948c85-08cc-4dd6-af01-1cf250646d1f` as `codex/review_request_cp2_unit_duration_1126.md`, with
+  four options: make the audit cheaper without weakening it, raise the registered limit, one job per
+  timed command for CP2 only, or return to the user for the platform exemption flag. The lead
+  recommends the first with the third as fallback. The highest-value question asked is what
+  verification each *timed* command must still perform per step given a released strict certificate
+  for the same rank, matrix, initial state and qualified operands.
+
 ### 2026-11-26 08:08 HKT: elapsed-time observer v2 accepted on CPU (`61e9aea`)
 
 - Accepted codex-implement `80144513`, seven modified and three new files, report
@@ -8369,6 +8551,43 @@ direct an optimization.
   same local input at `dense_reduction_replay.py:313-319`. It also warns that caching the CP receive
   working sets is not available: at about 15 GB per rank-step, fifteen steps would be about 225 GB
   against the unit's 128,000 MiB host allocation.
+
+### 2026-11-26 09:35 HKT: review `4b948c85` decided the unit question; two findings must close before CP2 is registered
+
+- Verdict `changes_required`, two P1 and two P2 findings, report
+  `task_memory/.../codex-review-4b948c85-08cc-4dd6-af01-1cf250646d1f/review.md`, committed as
+  `7def7ca`.
+- **The unit design is kept.** One strict job plus three repetition jobs per rank stays, and the
+  effective 105-minute limit stays. The highest-value question is answered: a timed command may
+  inherit full state exactness from its rank's released strict certificate and does **not** need its
+  own per-step state or weight proof, but it must still prove it ran the registered work on the
+  qualified inputs — the live pipeline, reduction and context-parallel checks it performs today. None
+  of them may be dropped.
+- **F001, P1, must close first.** `target_timing_release.py:45-66` accepts a strict report on a
+  generic set of 17 non-overlap step fields and does not require `returned_loss`,
+  `qualification_sha256` or `context_manifest_sha256`. The reviewer removed all three from a genuine
+  rank-0 CP2 strict report in memory and `strict_verdict` accepted it. Registering CP2 on this
+  predicate would let all twelve timed commands of a rank inherit a certificate weaker than ticket 03
+  requires. The fix is to take the required field set from the CP2 producer's
+  `comparison_fields(case)` and to bind qualification, manifest, audit and owner, in every mode.
+- **F003, P2.** Express the limit as `0 < upper_elapsed <= 120 - margin` with a frozen policy version
+  carrying a bound per rank and per unit and the evidence for its components; a missing bound refuses.
+  Keep margin 15, which reproduces today's 105. Never edit an active freeze in place: changing the
+  global scalar to 116 made the valid CP1 plan fail with `Unit freeze differs from registry`.
+- **F002, P1** corrected the lead's diagnosis of where a replay step spends its time; see the
+  simulator checkout's 09:30 entry. Option A survives only as "measure by caller and by mode first,
+  then make the smallest justified change", with a two-part equivalence gate on any digest-producing
+  change.
+- **F004, P2.** The fallback of one job per timed command is **unavailable** as things stand:
+  `submit_target_dense_timing_matrix.py:141-183,195-209` serializes a resource and node *exclusions*,
+  not a positive reservation of one physical board, and matching UUIDs after the fact or resubmitting
+  until they agree would invalidate the pairing and replacement policy. Splitting would also mean
+  4 strict plus 48 timed jobs with the recovery allowance still held at the logical repetition.
+- Consequence for `dense_te_cp2`: no bound may be registered yet, so `get_case('dense_te_cp2')` keeps
+  refusing. Assignment `14f0a911-f85a-4f13-b431-ac75daf4c838` closes F001 and F003
+  (`codex/assignment_cp2_strict_predicate_and_duration_policy_1126.md`); the F002 measurement is a
+  separate assignment in the simulator checkout. Returning to the user for the platform exemption
+  flag stays the last resort and is the user's decision alone.
 
 ### 2026-11-26 15:50 HKT: the late-peer run succeeded, and its refusal is now correctly diagnosed as missing profiler evidence
 

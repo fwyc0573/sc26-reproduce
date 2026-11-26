@@ -273,8 +273,13 @@ class NativeWorkAudit:
                     observed = resolved_control(resolved, chunk.config)
                     if observed != expected_control(self.case):
                         raise ValueError(f"Native Dense TE configuration differs from the control: {observed}")
+                    if self.case.context_operands:
+                        from context_operands import inspect_te_stage as inspect_context_stage
+                        stage = inspect_context_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config, self.case)
+                    else:
+                        stage = inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config)
                     self.report.update(resolved_configuration=observed,
-                        model_stage=inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config, self.case))
+                        model_stage=stage)
                 self.initialize(optimizer, scheduler)
             self.ordinal = len(self.report["steps"])
             self.current = {"iteration": bound.arguments["iteration"], "forward_count": 0,

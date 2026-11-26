@@ -2,6 +2,9 @@
 
 import argparse
 import ast
+import copy
+import os
+from tempfile import NamedTemporaryFile
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
@@ -11,6 +14,7 @@ from pathlib import Path
 import re
 import stat
 
+import target_timing_cases as registry
 from target_timing_cases import CASES, IMAGE, get_case, training_arguments
 
 
@@ -35,14 +39,29 @@ def require(condition, message):
 
 
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    with Path(path).open("rb") as source:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+        return digest.hexdigest()
 
 
 def write_json(path, value, exclusive=False):
-    with Path(path).open("x" if exclusive else "w") as output:
-        output.write(json.dumps(value, indent=2) + "\n")
-    if exclusive:
-        Path(path).chmod(0o644)
+    # Readers (including sibling submitters) see either complete revision.
+    path = Path(path)
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            json.dump(value, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            os.fchmod(stream.fileno(), 0o644)
+            if exclusive:
+                os.link(temporary, path)
+            else:
+                os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def expected_counts(rank, mode, case="dense", native_business=None):
@@ -224,13 +243,13 @@ def target_source_drift(frozen, submitted=(), *, immutable=()):
     by the submission being prepared; ``unobserved`` entries moved without any receipt noting it.
     """
     verdict = verify_hashes(frozen)
-    gated = {path: passed for path, passed in verdict.items()
-             if Path(path).is_relative_to(TARGET) or path in immutable}
+    under_target = {path: passed for path, passed in verdict.items()
+                    if Path(path).is_relative_to(TARGET) or path in immutable}
     submitted = {str(path) for path in submitted}
-    moved = [path for path, passed in verdict.items() if not passed and path not in gated]
+    moved = [path for path, passed in verdict.items() if not passed and path not in under_target]
     drift = {"refrozen": sorted(path for path in moved if path in submitted),
              "unobserved": sorted(path for path in moved if path not in submitted)}
-    return gated, drift
+    return under_target, drift
 
 
 def readiness_source_drift(receipt, submitted):
@@ -262,7 +281,7 @@ def prerequisites(paths, case="dense", task=None):
         qualification_owner = json.loads(files["qualification_submission"].read_text())
         qualified = json.loads(files["qualification"].read_text())
         readiness = json.loads(files["readiness"].read_text())
-        if case.cp > 1:
+        if case.context_operands:
             from context_operands import admit, require_release
             require(case.pilot_steps is None and readiness.get('pilot_steps') is None and
                     readiness.get('context_operand_gates') == case.context_operands,
@@ -320,10 +339,11 @@ def prerequisites(paths, case="dense", task=None):
             "native_business_sha256": sha256(files["native_business"]),
             "harness_source_drift": {"native_submission": native_drift,
                 "qualification": qualified_drift, "cpu_qualification": cpu_drift, "readiness": readiness_drift}}
-        if case.cp > 1:
+        if case.context_operands:
             evidence["harness_source_drift"]["context_native"] = context_drift
-        if case.dense_te:
-            require(native_owner["source_sha256"].get(str(files["readiness"])) == sha256(files["readiness"]),
+        if not case.overlap_grad_reduce:
+            require(any(Path(path).name == files["readiness"].name and digest == sha256(files["readiness"])
+                        for path, digest in native_owner["source_sha256"].items()),
                     "Native TE submission did not bind this readiness receipt")
             return evidence
         for rank in range(case.world):
@@ -434,148 +454,188 @@ def prerequisites(paths, case="dense", task=None):
             "harness_source_drift": {"readiness": readiness_drift, "get_batch_fit": fit_drift}}
 
 
+def replay_retry_prerequisites(case, paths):
+    """Keep the recording's original readiness and also qualify the current replay sources."""
+    from submit_target_overlap_operands import validate_control_readiness
+
+    ready_path = TASK / f"{case.prefix}_timing_cpu_{case.marker}.json"
+    ready = json.loads(ready_path.read_text())
+    cpu_path = TASK / f"{case.operand_stem}_cpu_{case.marker}.json"
+    # Recording-time receipts contain absolute paths from the producing checkout.
+    # Keep their bytes bound; validate byte-identical local prerequisite copies.
+    recorded = Path(ready["native_cpu_preparation"]["report"])
+    require(recorded.name == cpu_path.name and sha256(recorded) == sha256(cpu_path),
+            "Readiness qualification differs between checkouts")
+    qualified = dict(ready["source_sha256"])
+    for path in (cpu_path, case.configuration, Path(__file__).with_name("probe_target_model_constructors.py")):
+        original = recorded.parents[2] / path.relative_to(ROOT)
+        require(qualified.get(str(original)) == sha256(path), "Readiness prerequisite copy changed")
+        qualified[str(path)] = qualified[str(original)]
+    validate_control_readiness(case, dict(ready, source_sha256=qualified, native_cpu_preparation={
+        **ready["native_cpu_preparation"], "report": str(cpu_path)}), cpu_path)
+    paths = set(paths) | {ready_path, cpu_path, *map(Path, ready["source_sha256"])}
+
+    paths, evidence = released_native_reference(case, paths)
+    evidence['replay_readiness'] = str(ready_path)
+    return paths, evidence
+
+
+def released_native_reference(case, paths):
+    paths = set(paths)
+    native = {key: TASK / f"{case.prefix}_native_timing_{key}_{case.native_timing_marker}.json"
+              for key in ("plan", "submission", "business", "verified")}
+    owner = json.loads(native["submission"].read_text())
+    verified = json.loads(native["verified"].read_text())
+    require(owner["case"] == case.name and owner["marker"] == case.native_timing_marker
+            and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
+            and owner["freeze_released"] and owner["source_hashes_unchanged"] and owner["image"] == IMAGE
+            and owner["matrix_sha256"] == sha256(native["plan"]) and verified["passed"]
+            and verified["release_evidence"] == owner["source_release_evidence"]
+            and verified["business_sha256"] == sha256(native["business"]),
+            "Replay retry requires the released native timing reference")
+    paths.update(native.values())
+    target, drift = target_source_drift(owner["source_sha256"], paths)
+    require(target and all(target.values()), "Native timing reference target source changed")
+    paths = sorted(paths)
+    evidence = prerequisites(paths, case)
+    evidence["harness_source_drift"]["native_timing_submission"] = drift
+    evidence["native_timing_reference"] = {"marker": case.native_timing_marker,
+                                           **{key: str(path) for key, path in native.items()}}
+    return paths, evidence
+
+
+def elapsed_limit(policy):
+    if "version" not in policy:  # Only the exact historic schema-2 policy resolves below.
+        return policy["limit_minutes"]
+    threshold, margin = policy["preemptible_minutes"], policy["margin_minutes"]
+    require(threshold == 120 and type(margin) in (int, float) and 0 < margin < threshold,
+            "Invalid low-utilization threshold or margin")
+    return threshold - margin
+
+
+def registered_policy(version):
+    require(version in registry.REPLAY_POLICIES, f"Unknown replay policy version: {version}")
+    return registry.REPLAY_POLICIES[version]
+
+
+def unit_contract(case, version=None):
+    policy, bounds = registered_policy(registry.ACTIVE_POLICY if version is None else version)
+    limit = elapsed_limit(policy)
+    units = {}
+    for rank in range(case.world):
+        for unit in ("strict", "rep0", "rep1", "rep2"):
+            key = f"rank{rank}/{unit}"
+            bound = bounds.get(case.name, {}).get(key)
+            require(bound is not None, f"{case.name} {key}: no registered per-rank/unit elapsed bound (missing elapsed estimate)")
+            if "version" in policy:
+                minutes = bound["upper_elapsed_minutes"]
+                parts = bound["components"]
+                require(bound["source"] and parts and all(part["evidence"] and type(part["minutes"]) in (float, int)
+                        and part["minutes"] >= 0 for part in parts) and minutes == sum(p["minutes"] for p in parts),
+                        f"Incomplete elapsed bound evidence for {case.name} {key}")
+                evidence = {"elapsed_bound": copy.deepcopy(bound)}
+            else:
+                minutes, evidence = bound, {}
+            require(type(minutes) in (float, int) and 0 < minutes <= limit,
+                    f"Out-of-limit elapsed estimate for {case.name} {key}: {minutes} (cap {limit})")
+            units[key] = {**evidence, "minutes": minutes, "dependency": None if unit == "strict" else f"rank{rank}/strict",
+                "attempts": list(range(policy["replacement_count"] + 1)),
+                "directory": key + "/attempt{attempt}", "members": (["strict"] if unit == "strict" else
+                    [f"repetition{unit[3:]}_rank{rank}_{mode}" for mode in MODES])}
+    return units
+
+
+def replay_protocol():
+    return {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3, "modes": list(MODES),
+            "preserve_all_samples": True, "trimming": False, "scaling": False,
+            "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10}
+
+
+def replay_resources(policy):
+    return {"gpu": 1, "cpu": policy["runtime"]["cpu"], "memory_mi": 128000, "replicas": 1,
+            "positive_tags": ["H800"], "aggregate_gpu_limit": policy["aggregate_gpu_limit"]}
+
+
 def prepare_matrix(case="dense", marker=None):
     case = get_case(case)
-    if case.configuration is not None:
-        marker = marker or case.marker
-        require(marker == case.marker, "Dense overlap uses its registry formal marker")
-        cloud = CLOUD / f"{case.prefix}_timing_{marker}"
-        paths = source_paths(case)
+    version = registry.ACTIVE_POLICY
+    policy, _ = registered_policy(version)
+    units = unit_contract(case, version)
+    require(marker and re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in
+            (case.marker, case.native_timing_marker), "Use a fresh replay marker")
+    cloud = CLOUD / f"{case.prefix}_timing_{marker}"
+    paths = source_paths(case)
+    if case.released_timing_marker:
+        paths, evidence = replay_retry_prerequisites(case, paths)
+    elif case.context_operands:
+        paths, evidence = released_native_reference(case, paths)
+    else:
         evidence = prerequisites(paths, case)
-        business = json.loads(case.evidence(TASK)["native_business"].read_text())
-        verify_readable(paths)
-        commands = [row for rank in range(case.world)
-                    for row in rank_commands(cloud, rank, case, business)]
-        return {"created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
-            "status": "prepared_not_submitted", "submitted": False, "marker": marker,
-            "cloud_directory": str(cloud), "commands": commands, "prerequisite_evidence": evidence,
-            "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
-                "modes": list(MODES), "preserve_all_samples": True, "trimming": False, "scaling": False,
-                "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10},
-            "resources": {"gpu": 1, "cpu": 8, "memory_mi": 128000, "replicas": 1,
-                "positive_tags": ["H800"], "aggregate_gpu_limit": 8},
-            "source_sha256": {str(path): sha256(path) for path in paths},
-            "source_aliases": {str(case.native_directory() / "business.json"): str(case.evidence(TASK)["native_business"]),
-                str(case.qualification_directory() / "qualification.json"): str(case.evidence(TASK)["qualification"])},
-            "formal_simulator_inputs": [row["trace"] for row in commands if row["mode"] == "on"],
-            "verification": {"unique_outputs": len(commands), "planned_rank_steps": len(commands) * 15,
-                "planned_strict_state_replays": case.world,
-                "planned_strict_state_rank_steps": case.world * 15,
-                "planned_coarse_records": sum(row["expected"]["coarse_records"] for row in commands),
-                "planned_pp_records": sum(row["expected"]["pp_records"] for row in commands),
-                **({"planned_ddp_grad_comm_records": sum(row["expected"]["ddp_grad_comm_records"] for row in commands)}
-                   if case.overlap_grad_reduce else {}),
-                "gpu_run_completed": False, "formal_accuracy_passed": False}}
-    if case.family != "dense":
-        marker = marker or case.marker
-        require(re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid timing marker")
-        cloud = CLOUD / f"{case.prefix}_timing_{marker}"
-        paths = source_paths(case)
-        evidence = prerequisites(paths, case)
-        verify_readable(paths)
-        commands = [row for rank in range(case.world) for row in rank_commands(cloud, rank, case)]
-        return {"created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
-            "status": "prepared_not_submitted", "submitted": False, "marker": marker,
-            "cloud_directory": str(cloud), "commands": commands, "prerequisite_evidence": evidence,
-            "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
-                "preserve_all_samples": True, "trimming": False, "scaling": False,
-                "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10},
-            "resources": {"gpu": 1, "cpu": 8, "memory_mi": 128000, "replicas": 1,
-                "positive_tags": ["H800"], "aggregate_gpu_limit": 8},
-            "source_sha256": {str(path): sha256(path) for path in paths},
-            "source_aliases": {str(case.native_directory() / "business.json"): str(case.evidence(TASK)["native_business"]),
-                str(case.qualification_directory() / "qualification.json"): str(case.evidence(TASK)["qualification"])},
-            "formal_simulator_inputs": [row["trace"] for row in commands if row["mode"] == "on"],
-            "verification": {"unique_outputs": len(commands), "planned_rank_steps": len(commands) * 15,
-                "planned_coarse_records": sum(row["expected"]["coarse_records"] for row in commands),
-                "planned_pp_records": sum(row["expected"]["pp_records"] for row in commands),
-                "gpu_run_completed": False, "formal_accuracy_passed": False}}
-    require(marker is None or marker == MARKER, "Dense retains its accepted formal matrix marker")
-    cloud = CLOUD / f"target_dense_timing_{MARKER}"
-    paths = source_paths()
-    evidence = prerequisites(paths)
+    paths = sorted(set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
+        ("submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py")]))
+    files = case.evidence(TASK)
+    native = json.loads(files["native_business"].read_text())
+    qualification = json.loads(files["qualification"].read_text())
     verify_readable(paths)
-    commands = [row for rank in range(4) for row in rank_commands(cloud, rank)]
-    return {"created_at": datetime.now(timezone.utc).isoformat(), "status": "prepared_not_submitted",
-            "submitted": False, "marker": MARKER, "cloud_directory": str(cloud),
-            "supersedes": str(TASK / "target_dense_timing_plan_20261119formal.json"),
-            "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
-                         "preserve_all_samples": True, "trimming": False, "scaling": False,
-                         "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10},
-            "resources": {"gpu": 1, "cpu": 8, "memory_mi": 128000, "replicas": 1,
-                          "positive_tags": ["H800"], "aggregate_gpu_limit": 8},
-            "submission_rules": [
-                "One job per logical rank, 12 fresh sequential processes on the same H800; repetition 0..2 x off/on/nvtx/on_nvtx.",
-                "Submit through the operator one rank at a time; refuse any unresolved or unbound non-terminal task GPU job.",
-                "Discover name/gpu receipts without a terminal phase in the task directory; query live phases; deduplicate job names; aggregate including the new rank <=8.",
-                "An HTTP 404 means the RJob is absent: count zero GPUs, exclude no node, and list its name under absent_jobs in admission and submission receipts; all other query errors refuse submission. Historical receipts stay unchanged.",
-                "Exclude every occupied task GPU node by temporarily wrapping Task.to_k8s_template to append one single-value metadata.name NotIn matchFields requirement per excluded node to every existing required nodeSelectorTerm (Kubernetes accepts one value per node field requirement; requirements within a term are ANDed), preserving the H800 positive tag and existing expressions. Verify serialized exclusions and H800, restore the original method afterwards, and leave templates unchanged when no nodes are excluded.",
-                "Give each command a short worker-local TMPDIR (<rank TMPDIR>/<two-digit ordinal>) so multiprocessing AF_UNIX socket paths stay within the 107-byte limit.",
-                "Stop the rank job after the first failed command, retaining its return code/log and marking remaining commands NOT_RUN.",
-                "Freeze source hashes before submission and verify them at worker start and job termination; release only after live terminal/container verification."],
-            "submission_commands": [["/data/ycfeng/tmp/stepmind-env/bin/python", "-B",
-                str(Path(__file__).with_name("submit_target_dense_timing_matrix.py")),
-                "--matrix", str(DEFAULT_MATRIX), "--rank", str(rank)] for rank in range(4)],
-            "submission_environment": {"cwd": "/data/ycfeng", "STEPMIND_BACKEND": "rjob",
-                "KUBEBRAIN_WORKSPACE_NAME": "ws-7fb014dfb4e3d7fe", "KUBEBRAIN_NAMESPACE": "shai-core",
-                "KUBEBRAIN_CLUSTER_ENTRY": "https://platform.shaipower.com",
-                "setup_script": "/data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math_disagg/rjob_env.sh"},
-            "formal_simulator_inputs": [row["trace"] for row in commands if row["mode"] == "on"],
-            "mode_roles": {"off": "uninstrumented fake overhead control", "on": "formal CUDA-event timing/simulator input, no Nsight",
-                           "nvtx": "Nsight GPU activity attribution only", "on_nvtx": "Nsight attribution only; observed host stalls, no trimming"},
-            "expectation_provenance": ["CoarseCapture.cmd_args.do_trace and CMD._is_timing_enabled/no_trace_update gate both coarse and PP records to on/on_nvtx.",
-                "zzdj released fits and do admission: get_batch/forward/backward=4 each, DP/optimizer=1 each, loss_func=4 only on ranks 2/3; 80 PP records per timed window.",
-                "Every mode replays 15 strict original reduction steps and 60 original pipeline receives; off/nvtx write zero measured trace records."],
-            "prerequisite_evidence": evidence, "commands": commands,
-            "source_sha256": {str(path): sha256(path) for path in paths},
-            "source_aliases": {str(NATIVE / "business.json"): str(ORIGINAL / "target_dense_operand_business_1115fk.json"),
-                               str(QUALIFICATION): str(ORIGINAL / "target_dense_operand_qualification_1115fo.json")},
-            "verification": {"unique_outputs": len({row["output_directory"] for row in commands}),
-                             "planned_rank_steps": 720,
-                             "planned_coarse_records": sum(row["expected"]["coarse_records"] for row in commands),
-                             "planned_pp_records": sum(row["expected"]["pp_records"] for row in commands),
-                             "gpu_run_completed": False, "formal_accuracy_passed": False}}
+    commands = [row for rank in range(case.world) for row in rank_commands(cloud, rank, case, native)]
+    hashes = {str(path): sha256(path) for path in paths}
+    inputs = {}
+    for rank in range(case.world):
+        row, = (row for row in native["ranks"] if row["rank"] == rank)
+        initial, = (row for row in qualification["initial_states"] if row["rank"] == rank)
+        require(initial["model_optimizer_rng_scheduler_exact"] and all(
+            initial[field] == row["initial_state"][field] for field in ("path", "bytes")), "Unqualified initial state")
+        inputs[str(rank)] = {"audit": row["report"], "audit_sha256": row["report_sha256"], "initial": initial}
+    return {"schema_version": 3, "created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
+        "status": "prepared_not_submitted", "submitted": False, "marker": marker,
+        "cloud_directory": str(cloud), "commands": commands, "prerequisite_evidence": evidence,
+        "units": units, "policy": copy.deepcopy(policy), "rank_inputs": inputs,
+        "protocol": replay_protocol(), "resources": replay_resources(policy),
+        "source_sha256": hashes,
+        "source_aliases": {str(case.native_directory() / "business.json"): str(files["native_business"]),
+            str(case.qualification_directory() / "qualification.json"): str(files["qualification"])},
+        "formal_simulator_inputs": [row["trace"] for row in commands if row["mode"] == "on"],
+        "verification": {"unique_outputs": len(commands), "planned_rank_steps": len(commands)*15,
+            "planned_strict_state_replays": case.world, "planned_strict_state_rank_steps": case.world*15,
+            **{"planned_" + name: sum(row["expected"].get(name, 0) for row in commands)
+               for name in ("coarse_records", "pp_records", "ddp_grad_comm_records")},
+            "gpu_run_completed": False, "formal_accuracy_passed": False}}
 
 
 def validate_matrix(matrix):
-    case = get_case(matrix.get("case", "dense"))
-    if case.configuration is not None:
-        require(matrix["marker"] == case.marker and matrix["status"] == "prepared_not_submitted"
-                and matrix["submitted"] is False, "Dense overlap formal matrix marker/status changed")
-        require(matrix["cloud_directory"] == str(CLOUD / f"{case.prefix}_timing_{case.marker}"),
-                "Unexpected Dense overlap matrix directory")
-        business = json.loads(case.evidence(TASK)["native_business"].read_text())
-        expected = [row for rank in range(case.world)
-                    for row in rank_commands(matrix["cloud_directory"], rank, case, business)]
-        require(matrix["commands"] == expected, "Dense overlap matrix commands/counts/order differ from protocol")
-        require(matrix["protocol"]["warmup_steps"] == 5 and matrix["protocol"]["measured_steps"] == 10
-                and matrix["protocol"]["repetitions"] == 3 and matrix["protocol"]["modes"] == list(MODES),
-                "Dense overlap timing protocol changed")
-        return
-    if case.family != "dense":
-        require(matrix["status"] == "prepared_not_submitted" and matrix["submitted"] is False,
-                "Not a prepared formal case matrix")
-        require(re.fullmatch(r"[A-Za-z0-9_-]+", matrix["marker"]), "Invalid timing marker")
-        require(matrix["cloud_directory"] == str(CLOUD / f"{case.prefix}_timing_{matrix['marker']}"), "Unexpected case cloud directory")
-        require(matrix["commands"] == [row for rank in range(case.world)
-                for row in rank_commands(matrix["cloud_directory"], rank, case)], "Case commands/counts/order differ from protocol")
-        require(matrix["protocol"] == {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3,
-                "preserve_all_samples": True, "trimming": False, "scaling": False,
-                "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10}, "Case protocol changed")
-        return
-    require(matrix["marker"] == MARKER and matrix["status"] == "prepared_not_submitted"
-            and matrix["submitted"] is False, "Not the prepared formal matrix")
-    require(matrix["cloud_directory"] == str(CLOUD / f"target_dense_timing_{MARKER}"), "Unexpected matrix cloud directory")
-    expected = [row for rank in range(4) for row in rank_commands(matrix["cloud_directory"], rank)]
-    require(matrix["commands"] == expected, "Matrix commands/counts/order differ from the fixed protocol")
+    require(matrix.get("schema_version") in (2, 3), "Replay requires a released-unit matrix")
+    case = get_case(matrix["case"])
+    marker = matrix["marker"]
+    require(re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in (case.marker, case.native_timing_marker)
+            and matrix["cloud_directory"] == str(CLOUD / f"{case.prefix}_timing_{marker}"), "Unexpected matrix namespace")
+    version = "schema-2" if matrix["schema_version"] == 2 else matrix["policy"].get("version")
+    policy, _ = registered_policy(version)
+    require(matrix["schema_version"] == 2 or policy.get("version") == version, "Missing versioned allocation policy")
+    require(matrix["units"] == unit_contract(case, version) and matrix["policy"] == policy, "Unit freeze differs from registry")
+    require(matrix["protocol"] == replay_protocol() and matrix["resources"] == replay_resources(policy),
+            "Matrix protocol or resources differ from registry")
+    expected = [row for rank in range(case.world) for row in rank_commands(matrix["cloud_directory"], rank, case)]
+    require(matrix["commands"] == expected and len({row["directory"] for row in expected}) == len(expected),
+            "Matrix commands/counts/order differ from protocol")
+    require(matrix["formal_simulator_inputs"] == [row["trace"] for row in expected if row["mode"] == "on"],
+            "Formal simulator input membership changed")
 
 
-def validate_capture(verdict, row, trace_lines, allow_fixture=False):
-    where = f"rank {verdict.get('rank')} {verdict.get('timing_mode')} capture"
-    require('budget_diagnostic' not in verdict, where+': budget diagnostic is not ordinary timing evidence')
-    require('attention_replay' not in verdict, where+': report-only attention replay is not ordinary timing evidence')
-    require(verdict.get('pilot_steps') is None, where+': pilot is not full timing evidence')
-    require(allow_fixture or not verdict.get('synthetic_fixture'), where+': synthetic fixture is not formal evidence')
+def ordinary_capture(report, *, allow_fixture=False):
+    where = f"rank {report.get('rank')} {report.get('timing_mode')} capture"
+    require('budget_diagnostic' not in report, where+': budget diagnostic is not ordinary timing evidence')
+    require('attention_replay' not in report, where+': report-only attention replay is not ordinary timing evidence')
+    require(report.get('pilot_steps') is None, where+': pilot is not full-window timing evidence')
+    require(allow_fixture or report.get('synthetic_fixture', False) is False, where+': synthetic fixture is not formal evidence')
+
+
+def context_completion(binding):
+    return {key: binding[key] for key in ('qualification_sha256', 'context_manifest_sha256', 'context_steps')}
+
+
+def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=False):
+    ordinary_capture(verdict, allow_fixture=allow_fixture)
+    where = f"rank {row['rank']} {row['mode']} capture"
     case = get_case(row.get("case", "dense"))
     rank, mode, expected = row["rank"], row["mode"], row["expected"]
     require(verdict["rank"] == rank and verdict["passed"] and verdict["execution_completed"], "Fake capture did not complete/pass")
@@ -600,6 +660,15 @@ def validate_capture(verdict, row, trace_lines, allow_fixture=False):
     require(len(reductions) == 15 and [item["ordinal"] for item in reductions] == list(range(15)), "Incomplete strict reduction window")
     require(all(item["collectives"] and all(check["local_input_exact"] is True and check["output_exact"] is True
                 for check in item["collectives"]) for item in reductions), "Non-exact native reduction input/output")
+    context = {}
+    if case.context_operands and not (allow_fixture and verdict.get('synthetic_fixture') is True and binding is None):
+        from context_operands import report_identity
+        report_identity(case, rank, verdict, binding)
+        witness = {k: verdict.get(k) for k in context_completion(binding)}
+        require(witness == context_completion(binding), "Incomplete or foreign CP step inventory")
+        actual = [[{k: item.get(k) for k in ("ordinal", "op", "members")} for item in step["collectives"]] for step in reductions]
+        require(actual == binding['reductions'], "Timed reduction order, group or operation differs from qualification")
+        context = dict(context_completion=witness, trace_sha256=verdict['trace_sha256'])
     if case.overlap_grad_reduce:
         expected_layout = expected["ddp_bucket_layout"]
         layout_ids = sorted(json.dumps(item, sort_keys=True) for item in expected_layout)
@@ -646,7 +715,7 @@ def validate_capture(verdict, row, trace_lines, allow_fixture=False):
     if case.overlap_grad_reduce:
         wanted["ddp_grad_comm"] = expected["ddp_grad_comm_records"]
     require(actual == wanted, "Raw coarse/PP trace counts changed")
-    return {"recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
+    return {**context, "recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
             "coarse_records": sum(len(sample["commands"]) for sample in samples),
             "pp_records": sum(actual[name] for name in expected["pp_per_measured_step"]),
             "raw_records": sum(actual.values()), "pipeline_receives": verdict["pipeline_receives"],
@@ -661,9 +730,18 @@ def main():
     options = parser.parse_args()
     case = get_case(options.case)
     options.output = options.output or TASK / f"{case.prefix}_timing_plan_{options.marker or case.marker}.json"
-    require(options.output.resolve().parent == TASK, "Write the new matrix only in the task directory")
+
     matrix = prepare_matrix(options.case, options.marker)
-    write_json(options.output, matrix, exclusive=True)
+    validate_matrix(matrix)
+    from target_timing_admission import admission_lock, repository
+    lock, directories = repository()
+    prefix = f"{case.prefix}_timing_"
+    marker = matrix["marker"]
+    with admission_lock(lock):
+        for directory in directories:
+            require(not any(directory.glob(f"{prefix}*_{marker}.json")) and
+                    not any(directory.glob(f"{prefix}*_{marker}_rank*.json")), "Marker already has replay evidence")
+        write_json(options.output, matrix, exclusive=True)
     print(json.dumps({"matrix": str(options.output), "commands": len(matrix["commands"]), "source_count": len(matrix["source_sha256"]),
                       "status": matrix["status"]}, indent=2))
 

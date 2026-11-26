@@ -259,3 +259,79 @@ def require_release(case, owner, qualification_sha, rank):
          and owner.get('terminal', {}).get('phase') == 'Succeeded'
          and owner.get('qualification_sha256') == qualification_sha, rank, 'manifest binding',
          'qualification is not the released CPU wire report')
+
+
+def inspect_te_stage(model, pp_rank, config, case):
+    from megatron.core.extensions.transformer_engine import TEDotProductAttention
+    from transformer_engine.pytorch import DotProductAttention
+
+    attention = [layer.self_attention.core_attention for layer in model.decoder.layers]
+    if not (len(attention) == config.num_layers // config.pipeline_model_parallel_size
+            and all(isinstance(core, TEDotProductAttention) and isinstance(core, DotProductAttention)
+                    and core.attn_mask_type == "causal" and not core.config.sequence_parallel
+                    and core.config.context_parallel_size == case.cp for core in attention)
+            and model.pre_process == (pp_rank == 0)
+            and model.post_process == (pp_rank == config.pipeline_model_parallel_size - 1)):
+        raise ValueError("Constructed GPT stage differs from the registered dense causal TE control")
+    return {"pp_rank": pp_rank, "layers": len(attention), "core_attention": type(attention[0]).__module__
+            + "." + type(attention[0]).__name__, "mask": attention[0].attn_mask_type,
+            "pre_process": model.pre_process, "post_process": model.post_process}
+
+
+def rank_binding(case, rank, qualified, qualification_path, qualification_sha, native_rank):
+    """Only call with the digest-bound qualification and the associated native rank."""
+    manifest = qualified['context_manifest']
+    inventory = manifest['ranks'][rank]
+    need(inventory['rank'] == native_rank['rank'] == rank and inventory['audit_sha256'] == native_rank['report_sha256']
+         and len(inventory['steps']) == case.steps and case.pilot_steps is None, rank, 'manifest', 'wrong native audit/window')
+    spec = protocol(case)
+    endpoints = case.microbatches * 2 * spec.invocations * sum(map(len, spec.rounds.values()))
+    steps = [dict(ordinal=i, inventory_sha256=digest, endpoints_consumed=endpoints)
+             for i, digest in enumerate(inventory['steps'])]
+    reductions = [[] for _ in steps]
+    for row in qualified['reductions']:
+        if rank in row['members']:
+            need(row.get('original_inputs_exact') is True and row.get('completed_outputs_exact') is True
+                 and len(row['peer_ordinals']) == len(row['members']) and row['step'] in range(case.steps),
+                 rank, row.get('step'), 'reduction lacks qualified inputs, output or peer ordinals')
+            ordinal = row['peer_ordinals'][row['members'].index(rank)]
+            reductions[row['step']].append(dict(ordinal=ordinal, op=row['op'], members=row['members']))
+    for i, items in enumerate(reductions):
+        items.sort(key=lambda item: item['ordinal'])
+        need([item['ordinal'] for item in items] == list(range(native_rank['steps'][i]['reductions'])),
+             rank, i, 'qualified reduction inventory differs from native')
+    return dict(qualification_sha256=qualification_sha, context_manifest_sha256=seal(manifest),
+                sources={str(qualification_path): qualification_sha, native_rank['report']: inventory['audit_sha256']},
+                context_steps=steps, reductions=reductions,
+                context_attention=dict(cp_comm_type='p2p', num_query_groups=spec.heads, kv_channels=spec.channels))
+
+
+def report_identity(case, rank, report, binding):
+    from probe_target_model_constructors import expected_control
+    where = 'ordinary report binding'
+    need(binding and case.pilot_steps is None and 'pilot_steps' in report and report['pilot_steps'] is None,
+         rank, where, 'missing full-window operand identity')
+    for key in ('qualification_sha256', 'context_manifest_sha256'):
+        need(report.get(key) == binding[key], rank, where, 'wrong '+key)
+    need(all(report.get('source_sha256', {}).get(path) == digest for path, digest in binding['sources'].items()),
+         rank, where, 'wrong native audit or qualification source')
+    need(report.get('context_attention') == binding['context_attention'], rank, where, 'wrong attention topology')
+    need(report.get('arguments') == training_arguments(case, None) and report.get('resolved_configuration') == expected_control(case),
+         rank, where, 'wrong resolved configuration or training window')
+
+
+def audit_sends(case, rank, ordinal, records):
+    """Check every strict local-send fingerprint, including the final gradient round."""
+    import re
+    spec = protocol(case)
+    parents = {(phase, mb): iter(ep for ep in spec.expected(rank, ordinal, phase, mb) if ep['comm_func'] == 'isend')
+               for phase in spec.rounds for mb in range(case.microbatches)}
+    for row in records:
+        ep = row['endpoint']
+        expected = next(parents.get((ep.get('pass'), ep.get('microbatch')), iter(())), None)
+        need(ep == expected and re.fullmatch('[0-9a-f]{64}', row.get('raw_sha256', '')), rank, ep,
+             'wrong strict local send, order or raw fingerprint')
+    for rows in parents.values():
+        missing = next(rows, None)
+        need(missing is None, rank, missing, 'missing strict local send')
+    return len(records)

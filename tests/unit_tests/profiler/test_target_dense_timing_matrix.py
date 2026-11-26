@@ -171,30 +171,12 @@ def overlap_capture(modules, row):
 
 
 def test_overlap_matrix_uses_published_layout_and_formal_protocol(modules, monkeypatch, tmp_path):
-    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    source = tmp_path / "source.py"
-    source.write_text("source-bound")
-    monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [source])
-    monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
     case = modules.cases.get_case("dense_overlap")
-    evidence = case.evidence(tmp_path)
     business = overlap_business(case)
-    evidence["native_business"].write_text(json.dumps(business))
-    monkeypatch.setattr(modules.timing, "prerequisites", lambda paths, case: {
-        "native_operands_released": True, "bucket_layouts": {
-            str(rank): case.bucket_layout(rank, business) for rank in range(case.world)}})
-
-    matrix = modules.timing.prepare_matrix(case.name)
-    modules.timing.validate_matrix(matrix)
-    assert matrix["marker"] == case.marker
-    assert matrix["protocol"]["warmup_steps"] == 5
-    assert matrix["protocol"]["measured_steps"] == 10
-    assert matrix["protocol"]["repetitions"] == 3
-    assert matrix["protocol"]["modes"] == list(modules.timing.MODES)
-    assert len(matrix["commands"]) == 48
-    assert matrix["verification"]["planned_strict_state_replays"] == 4
-    assert matrix["verification"]["planned_strict_state_rank_steps"] == 60
-    assert matrix["verification"]["planned_ddp_grad_comm_records"] == 240
+    matrix = {"commands": [row for rank in range(case.world) for row in
+                           modules.timing.rank_commands("/matrix", rank, case, business)]}
+    with pytest.raises(ValueError, match="estimate"):
+        modules.timing.prepare_matrix(case, "new")
     for rank in range(4):
         rows = [row for row in matrix["commands"] if row["rank"] == rank]
         assert [(row["repetition"], row["mode"]) for row in rows] == [
@@ -250,41 +232,13 @@ def test_state_comparison_excludes_reduced_pre_dp_observation_only_for_overlap(m
 
 @pytest.mark.parametrize("valid", (True, False))
 def test_overlap_worker_requires_exact_strict_state_preflight(modules, tmp_path, monkeypatch, valid):
-    temporary = tmp_path / "tmp"
-    temporary.mkdir()
-    monkeypatch.setenv("TMPDIR", str(temporary))
-    monkeypatch.setattr(modules.worker, "socket_path", lambda path: "short-socket")
-    row = {"command": [modules.timing.PYTHON, "target_dense_fake_work.py",
-        "--output-directory", str(tmp_path / "unused"), "--rank", "0",
-        "--timing-mode", "off", "--warmup-steps", "5"]}
-    matrix = {"case": "dense_overlap", "cloud_directory": str(tmp_path / "cloud")}
-    report = {"commands": []}
-
-    def runner(command, **kwargs):
-        output = Path(command[command.index("--output-directory") + 1])
-        output.mkdir(parents=True)
-        comparison = {"exact": valid,
-            "steps": [{"exact": True} for _ in range(15)],
-            "state_comparison_policy": "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions",
-            "excluded_state_fields": ["pre_dp_grads"]}
-        (output / "business.json").write_text(json.dumps({"case": "dense_overlap",
-            "passed": valid, "execution_completed": True, "comparison": comparison}))
-        audit = output / "audit"
-        audit.mkdir()
-        (audit / "rank0.json").write_text("{}")
-        return SimpleNamespace(returncode=0)
-
-    save_calls = []
-    def save():
-        save_calls.append(True)
-
+    business, audit = strict_reports(modules, "dense_overlap", 0)
+    business["comparison"]["steps"][4]["exact"] = valid
     if valid:
-        result = modules.worker.run_strict_state_replay(matrix, 0, [row], report, save, runner)
-        assert result["comparison"]["exact"]
-        assert len(save_calls) == 1 and report["strict_state_replay"]["passed"]
+        modules.worker.strict_verdict(modules.cases.get_case("dense_overlap"), 0, business, audit)
     else:
-        with pytest.raises(ValueError, match="did not exactly match native per-step state"):
-            modules.worker.run_strict_state_replay(matrix, 0, [row], report, save, runner)
+        with pytest.raises(ValueError, match="did not exactly match"):
+            modules.worker.strict_verdict(modules.cases.get_case("dense_overlap"), 0, business, audit)
 
 
 def receipt(directory, filename, name, gpu, terminal=None):
@@ -485,18 +439,6 @@ def test_worker_fresh_processes_and_failure_receipts(modules, tmp_path, monkeypa
     assert all(Path(row["log"]).is_file() for row in report["commands"] if row["verdict"] != "NOT_RUN")
 
 
-@pytest.mark.parametrize("rank", range(4))
-def test_worker_socket_paths_fit_unix_limit(modules, rank):
-    # multiprocessing listeners live at $TMPDIR/pymp-XXXXXXXX/listener-XXXXXXXX; sun_path holds 107 bytes plus NUL.
-    matrix = {"marker": modules.timing.MARKER}
-    unused, command = modules.launcher.worker_command(Path("matrix.json"), matrix, rank)
-    exports = dict(line.removeprefix("export ").split("=", 1) for line in command[2].splitlines() if line.startswith("export "))
-    last = len(modules.timing.rank_commands(modules.timing.CLOUD, rank)) - 1
-    socket = f"{exports['TMPDIR']}/{last:02d}/pymp-{'X' * 8}/listener-{'X' * 8}"
-    assert exports["TMPDIR"].endswith(f"target_dense_timing_{modules.timing.MARKER}_rank{rank}")
-    assert len(socket) <= 107
-
-
 def test_recursive_task_module_freeze(modules, tmp_path):
     found = modules.timing.task_module_sources([INTEGRATION / "target_dense_fake_work.py"])
     assert {"target_dense_fake_work.py", "target_dense_replay.py", "capture_target_native.py",
@@ -536,109 +478,6 @@ def test_release_verifies_live_container_and_source_freeze(modules, tmp_path):
     source.write_text("changed")
     with pytest.raises(ValueError, match="freeze changed"):
         modules.release.verify_release(None, receipt_value, 0, read)
-
-
-@pytest.mark.parametrize("h800_required", (True, False))
-def test_launcher_wraps_templates_preserves_h800_and_records_absent_jobs(modules, tmp_path, monkeypatch, capsys, h800_required):
-    matrix = {"marker": modules.timing.MARKER, "cloud_directory": str(modules.timing.CLOUD / f"target_dense_timing_{modules.timing.MARKER}"),
-              "status": "prepared_not_submitted", "submitted": False, "source_sha256": {}}
-    matrix["commands"] = [row for rank in range(4) for row in modules.timing.rank_commands(matrix["cloud_directory"], rank)]
-    path = tmp_path / "matrix.json"
-    path.write_text(json.dumps(matrix))
-    monkeypatch.setattr(modules.timing, "TASK", tmp_path)
-    monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
-    monkeypatch.setattr(modules.launcher, "worker_command", lambda *args: ({"image": "image"}, ["worker"]))
-    read, unused = platform({"active": "Running"}, {"active": ["node-a"]})
-    receipt(tmp_path, "active.json", "active", 4)
-    receipt(tmp_path, "deleted.json", "deleted", 2)
-
-    class NotFoundException(Exception):
-        status = 404
-
-    def reader(client, name, replicas=False):
-        if name == "deleted":
-            raise NotFoundException()
-        return read(client, name, replicas=replicas)
-
-    account = modules.launcher.account_gpus
-    monkeypatch.setattr(modules.launcher, "account_gpus", lambda client, task: account(client, task, reader=reader))
-    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
-    monkeypatch.setattr(sys, "argv", ["launcher", "--matrix", str(path), "--rank", "1", "--dry-run"])
-    configs = []
-
-    class Config:
-        def __init__(self, **kwargs):
-            self.__dict__.update(kwargs)
-            configs.append(self)
-
-    class Task:
-        def to_k8s_template(self, **kwargs):
-            return {"replicas": 1, "positiveTags": configs[-1].positive_tags if h800_required else [],
-                    "template": {"spec": {
-                        "containers": [{"resources": {"limits": {"cpu": 8, "memory": "128000Mi", "nvidia.com/gpu": 1}}}],
-                        "affinity": {"nodeAffinity": {"requiredDuringSchedulingIgnoredDuringExecution": {
-                            "nodeSelectorTerms": [{"matchExpressions": [{"key": "gpu", "operator": "In", "values": ["H800"]}]}]}}}}}}
-
-    original_template = Task.to_k8s_template
-
-    class Job:
-        def __init__(self, *args, **kwargs):
-            self.job = self
-
-        def add(self, *args, **kwargs):
-            pass
-
-        def to_k8s_template(self, **kwargs):
-            return {"spec": {"taskSpecs": {"default": Task().to_k8s_template()}}}
-
-    def forbidden(*args, **kwargs):
-        pytest.fail("Dry-run must not submit or wait")
-
-    for name, attributes in {
-        "brainpp.rjob.struct": {"Task": Task},
-        "steptron.exp.base_exp": {"ResourceConfig": Config},
-        "steptron.utils.stepmind": {"RJob": Job, "get_rjob_client": lambda: None, "spawn_tasks": forbidden},
-        "steptron.utils.stepmind_control": {"RJobWorkers": SimpleNamespace(wait=forbidden)},
-    }.items():
-        module = ModuleType(name)
-        module.__dict__.update(attributes)
-        monkeypatch.setitem(sys.modules, name, module)
-    assert modules.launcher.main() == (0 if h800_required else 2)
-    output = json.loads(capsys.readouterr().out)
-    assert output["job_created"] is False and len(output["worker_commands"]) == 12
-    assert output["gpu_admission"]["aggregate_task_gpu"] == 5
-    assert output["absent_jobs"] == output["gpu_admission"]["absent_jobs"] == ["deleted"]
-    assert output["gpu_admission"]["unresolved_job_count"] == 0
-    assert output["node_exclusion_check"]["excluded_nodes_enforced"]
-    assert output["node_exclusion_check"]["h800_required"] is h800_required
-    assert bool(output["gpu_admission"]["blockers"]) is not h800_required
-    assert modules.launcher.exclusions_serialized(output["affinity"], ["node-a"])
-    assert Task.to_k8s_template is original_template
-    assert configs[0].gpu == 1 and configs[0].cpu == 8 and configs[0].mem_gb == 128
-    assert configs[0].positive_tags == ["H800"] and not hasattr(configs[0], "node_selectors")
-    assert sorted(path.name for path in tmp_path.iterdir()) == ["active.json", "deleted.json", "matrix.json"]
-
-    if h800_required:
-        control = sys.modules["steptron.utils.stepmind_control"]
-        monkeypatch.setattr(control.RJobWorkers, "wait", lambda workers: None)
-        monkeypatch.chdir(ROOT)
-        monkeypatch.setenv("EXP_ID", "test")
-        monkeypatch.setattr(sys, "argv", ["launcher", "--matrix", str(path), "--rank", "1"])
-
-        def spawn(*args, **kwargs):
-            assert Task.to_k8s_template is not original_template
-            payload = Task().to_k8s_template()
-            assert modules.launcher.exclusions_serialized(payload["template"]["spec"]["affinity"], ["node-a"])
-            control.RJobWorkers.wait(SimpleNamespace(rjob=SimpleNamespace(meta=SimpleNamespace(name="submitted"))))
-
-        monkeypatch.setattr(sys.modules["steptron.utils.stepmind"], "spawn_tasks", spawn)
-        monkeypatch.setattr(modules.launcher, "inspect_job", lambda *args, **kwargs: ({"status": {"phase": "Succeeded"}}, []))
-        assert modules.launcher.main() == 0
-        submitted = json.loads((tmp_path / f"target_dense_timing_submission_{modules.timing.MARKER}_rank1.json").read_text())
-        assert submitted["absent_jobs"] == submitted["gpu_admission"]["absent_jobs"] == ["deleted"]
-        assert submitted["excluded_nodes"] == ["node-a"]
-        assert submitted["aggregate_committed_gpus_including_this"] == 5
-        assert Task.to_k8s_template is original_template
 
 
 def test_template_exclusions_preserve_every_term_and_restore_original(modules):
@@ -752,13 +591,9 @@ def test_prepare_qwen_overlap_matrix_uses_shared_complete_prerequisites(modules,
     case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [files["native_business"]])
     monkeypatch.setattr(modules.timing, "verify_readable", lambda paths: None)
-    matrix = modules.timing.prepare_matrix(case.name)
-    modules.timing.validate_matrix(matrix)
-    assert len(matrix["commands"]) == 96
-    assert matrix["verification"]["planned_strict_state_replays"] == 8
-    assert matrix["verification"]["planned_strict_state_rank_steps"] == 120
-    assert matrix["verification"]["planned_ddp_grad_comm_records"] == 1200
-    evidence = matrix["prerequisite_evidence"]
+    evidence = modules.timing.prerequisites([files["native_business"]], case)
+    with pytest.raises(ValueError, match="estimate"):
+        modules.timing.prepare_matrix(case.name, "new")
     assert evidence["native_release_verified"]
     assert evidence["native_bucket_layouts"] == {str(rank): 3 if rank < 4 else 2 for rank in range(8)}
     assert all(len(evidence["bucket_collective_orders"][str(rank)]) == 15 for rank in range(8))
@@ -926,7 +761,7 @@ def test_readiness_preserves_child_digests_and_rejects_drift(modules, monkeypatc
 
 
 @pytest.mark.parametrize("case_name", ["dense", "dense_overlap"])
-def test_dense_plans_byte_identical_to_released_baseline_with_real_bucket_layouts(modules, monkeypatch, case_name):
+def test_logical_rows_match_released_baseline_with_real_bucket_layouts(modules, monkeypatch, case_name):
     import hashlib
     import subprocess
     from datetime import datetime, timezone
@@ -952,12 +787,720 @@ def test_dense_plans_byte_identical_to_released_baseline_with_real_bucket_layout
     expected_path = modules.cases.get_case("dense_overlap").evidence(modules.timing.TASK)["native_business"]
     monkeypatch.setattr(Path, "read_text", lambda path, *args, **kwargs:
         json.dumps(business) if path == expected_path else read_text(path, *args, **kwargs))
-    plans = []
-    for module in (baseline, modules.timing):
-        monkeypatch.setattr(module, "datetime", FixedDatetime)
-        monkeypatch.setattr(module, "source_paths", lambda *args: [INTEGRATION / "target_timing_cases.py"])
-        monkeypatch.setattr(module, "prerequisites", lambda *args: {"stubbed": True})
-        monkeypatch.setattr(module, "verify_readable", lambda paths: None)
-        plans.append(json.dumps(module.prepare_matrix(case_name), indent=2).encode() + b"\n")
-    assert plans[0] == plans[1]
-    print("BASELINE_PLAN", case_name, "sha256", hashlib.sha256(plans[1]).hexdigest(), "bytes", len(plans[1]))
+    case = modules.cases.get_case(case_name)
+    for rank in range(case.world):
+        assert baseline.rank_commands("/matrix", rank, case, business) == modules.timing.rank_commands("/matrix", rank, case, business)
+    with pytest.raises(ValueError, match="estimate"):
+        modules.timing.prepare_matrix(case, "new")
+
+
+def strict_reports(modules, case, rank):
+    # Use the workload's actual field comparison; the fixture has no GPU tensors.
+    fields = ("iteration", "forward_count", "backward_count", "finalization_count", "optimizer_count", "batches",
+              "pipeline", "rng_before_step", "pre_dp_grads", "post_dp_grads", "grads_before_optimizer", "optimizer",
+              "optimizer_state", "model_weights_after_optimizer", "scheduler_before_step", "collective_count", "rng_after_step")
+    audit = dict.fromkeys(("parameter_shapes", "optimizer_initial_state", "scheduler_initial_state", "gradient_scaling_factors",
+                           "shared_weights", "initial_rng_state"), [])
+    audit.update(logical_rank=rank, execution_completed=True,
+                 steps=[dict(dict.fromkeys(fields, []), iteration=i+1) for i in range(15)])
+    return {"case": case, "rank": rank, "execution_completed": True, "passed": True, "recorded_state_steps": 15,
+            "comparison": modules.fake.compare_work(audit, audit, case)}, audit
+
+
+def serialized_unit(command, excluded):
+    from target_timing_cases import IMAGE
+    return {"replicas": 1, "positiveTags": ["H800"], "template": {"spec": {
+        "containers": [{"image": IMAGE, "resources": {"limits": {"cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}],
+        "affinity": {"nodeAffinity": {"requiredDuringSchedulingIgnoredDuringExecution": {"nodeSelectorTerms": [
+            {"matchFields": [dict(key="metadata.name", operator="NotIn", values=[node]) for node in excluded]}]}}}}}}
+
+
+@pytest.fixture
+def replay(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    timing = importlib.import_module("target_dense_timing_matrix")
+    cases = importlib.import_module("target_timing_cases")
+    launch = importlib.import_module("submit_target_dense_timing_matrix")
+    worker = importlib.import_module("run_target_dense_timing_matrix")
+    seal = importlib.import_module("release_target_dense_timing_matrix")
+    protocol = importlib.import_module("target_timing_release")
+    fake = importlib.import_module("target_dense_fake_work")
+    cloud, task = tmp_path / "cloud", tmp_path / "owners"
+    task.mkdir()
+    monkeypatch.setattr(timing, "TASK", task)
+    monkeypatch.setattr(timing, "CLOUD", cloud)
+    monkeypatch.setattr(cases, "CLOUD", cloud)
+    case = cases.get_case("dense_te_cp1")
+    files = case.evidence(task)
+    native = {k: task / f"{case.prefix}_native_timing_{k}_{case.native_timing_marker}.json"
+              for k in ("submission", "plan", "business", "verified")}
+    for path in native.values():
+        timing.write_json(path, {"image": cases.IMAGE, "source_sha256": {}})
+    timing.write_json(files["native_submission"], {"image": cases.IMAGE, "command": ["bash", "-c", "exec recorded"]})
+    states, ranks = [], []
+    for rank in range(case.world):
+        audit = cloud / f"original{rank}.json"
+        audit.parent.mkdir(exist_ok=True)
+        audit.write_text(str(rank))
+        init = cloud / f"init{rank}"
+        init.write_bytes(bytes([rank]))
+        state = {"path": str(init), "bytes": 1}
+        states.append(dict(state, rank=rank, mtime_ns=init.stat().st_mtime_ns, model_optimizer_rng_scheduler_exact=True))
+        ranks.append({"initial_state": state, "rank": rank, "report": str(audit), "report_sha256": timing.sha256(audit)})
+    timing.write_json(files["native_business"], {"ranks": ranks})
+    timing.write_json(files["qualification"], {"initial_states": states})
+    for path, source in ((case.native_directory() / "business.json", files["native_business"]),
+                         (case.qualification_directory() / "qualification.json", files["qualification"])):
+        path.parent.mkdir(parents=True)
+        path.write_bytes(source.read_bytes())
+    sources = [*native.values(), files["native_submission"], files["native_business"], files["qualification"]]
+    monkeypatch.setattr(timing, "source_paths", lambda *_: sources)
+    monkeypatch.setattr(timing, "task_module_sources", lambda *_: set())
+    monkeypatch.setattr(timing, "replay_retry_prerequisites", lambda *_: (sources, {"native_timing_reference": {
+        "marker": case.native_timing_marker, **{k: str(p) for k, p in native.items()}}}))
+    monkeypatch.setattr(timing, "verify_readable", lambda *_: None)
+    monkeypatch.setattr(worker, "socket_path", lambda p: "socket")
+    plan = timing.prepare_matrix(case, "fresh")
+    path = task / f"{case.prefix}_timing_plan_fresh.json"
+    timing.write_json(path, plan)
+    def opened():
+        return protocol.MatrixRelease(path, timing.sha256(path), cloud=True)
+
+    jobs = {}
+    def reader(client, name, replicas=True):
+        return jobs[name]
+
+    def run(rank, unit, attempt=0, stop=False, reduction=False):
+        release = opened()
+        key = (rank, unit, attempt)
+        name = f"job-{rank}-{unit}-{attempt}"
+        node = "gpu-" + name
+        directory, rows = protocol.attempt_rows(plan, *key)
+        sub, owner = launch.reserve(release, key, None, reader, task, [task], serialized_unit)
+        owner.update(name=name, uid=name + "-uid", replica=name + "-replica", replica_uid=name + "-replica-uid")
+        window = {"startedAt": "2026-01-01T01:00:00Z", "finishedAt": "2026-01-01T01:10:00Z", "exitCode": int(stop)}
+        phase = "Stopped" if stop else "Succeeded"
+        spec = {"replicas": 1, "positiveTags": ["H800"], "template": {"spec": {"containers": [
+                {"image": cases.IMAGE, "resources": {"limits": {"cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}]}}}
+        job = {"metadata": {"name": name, "uid": owner["uid"], "creationTimestamp": window["startedAt"]},
+               "status": {"phase": phase, "finishTime": window["finishedAt"]}, "spec": {
+                   "taskSpecs": {"default": spec}, "mounts": [owner["expected_nfs"], "/mnt/codesign-exp"]}}
+        replicas = [{"uid": owner["replica_uid"], "name": owner["replica"], "status": {"nodeName": node,
+            "startTime": window["startedAt"], "containerStatuses": [{"imageID": cases.IMAGE, "restartCount": 0,
+                "state": {"terminated": window}}]}}]
+        jobs[name] = job, replicas
+        timing.write_json(sub, owner)
+        place = {"node": node, "runtime": plan["policy"]["runtime"], "uuid": "GPU-00000000-0000-0000-0000-" +
+                 f"{len(jobs):012x}", "pci_device_id": plan["policy"]["pci_device_id"], "memory": "80 GiB", "sm_clock": "test", "power_limit": "test"}
+        directory.mkdir(parents=True)
+        temporary = tmp_path / name
+        temporary.mkdir()
+        monkeypatch.setenv("TMPDIR", str(temporary))
+        business = release.file("business", *key)
+        work = {**release.identity(*key), **{k: owner[k] for k in ("uid", "replica_uid", "name", "replica", "loss", "dependency")},
+                "placement": place, "initial_sha256": release.inputs(rank), "passed": False, "execution_completed": False,
+                "commands": [dict(row, verdict="NOT_RUN", returncode=None) for row in rows]}
+        def save():
+            timing.write_json(business, work)
+        sequence = iter(rows)
+        def runner(argv, **kwargs):
+            row = next(sequence)
+            assert argv == row["command"]
+            target = Path(row["rank_business"])
+            target.parent.mkdir()
+            if unit == "strict":
+                verdict, audit = strict_reports(SimpleNamespace(fake=fake), case.name, rank)
+                Path(row["audit"]).parent.mkdir()
+                timing.write_json(row["audit"], audit)
+            else:
+                verdict, _ = capture(row)
+                verdict["case"] = case.name
+                if reduction:
+                    verdict["reductions"][6]["collectives"][0]["output_exact"] = False
+                lines = []
+                for ordinal, sample in enumerate(verdict["samples"][5:]):
+                    counts = Counter()
+                    for cmd in sample["commands"]:
+                        op = cmd["name"]
+                        width = row["expected"]["coarse_per_measured_step"][op]
+                        cmd["trace"] = f"rank:{rank}:{op}(batch_id={ordinal*width+counts[op]},duration=1.0)"
+                        counts[op] += 1
+                        lines.append(cmd["trace"])
+                    for op, width in row["expected"]["pp_per_measured_step"].items():
+                        lines.extend(f"rank:{rank}:{op}(batch_id={ordinal*width+i},duration=1.0)" for i in range(width))
+                Path(row["trace"]).write_text("\n".join(lines))
+                if row["profile"]:
+                    Path(row["profile"]).write_bytes(b"profile")
+            timing.write_json(target, verdict)
+            return SimpleNamespace(returncode=0)
+        if stop:
+            work["commands"][0]["verdict"] = "RUNNING"
+            log = Path(rows[0]["log"])
+            log.parent.mkdir(exist_ok=True)
+            log.write_text("interrupted")
+            save()
+        else:
+            code = worker.run_commands(rows, work, save, runner, lambda: place)
+            assert bool(code) == reduction, work.get("error", work["commands"][0].get("error"))
+        owner.update(source_hashes_unchanged=True, owner_exit_code=int(stop or reduction), terminal={"phase": phase})
+        timing.write_json(sub, owner)
+        if not stop and not reduction:
+            seal.seal_unit(None, opened(), key, [task], reader)
+        return key
+
+    def decide(key, cause="controller_stop", unseen=True):
+        release = opened()
+        owner = release.read(release.file("submission", *key))
+        evidence = {"job": owner["name"], "replica": owner["replica"], "rjob_uid": owner["uid"],
+                    "replica_uid": owner["replica_uid"], "cause": cause, "event": {"resource_name": owner["replica"],
+                    "operation": "stop", "result": "succeeded", "timestamp": 1767229800, "receipt": "audit-id",
+                    "subject": {"subject_id": "system:serviceaccount:kubebrain:cleanpolicy"}}}
+        seal.decide_loss(None, release, key, evidence, unseen, reader)
+
+    def complete():
+        for rank in range(case.world):
+            run(rank, "strict")
+            for unit in ("rep0", "rep1", "rep2"):
+                lost = rank == 0 and unit == "rep1"
+                if lost:
+                    decide(run(rank, unit, stop=True))
+                run(rank, unit, int(lost))
+            release = opened()
+            timing.write_json(release.file("rank", rank), release.rank(rank), exclusive=True)
+        release = opened()
+        timing.write_json(release.file("matrix"), release.matrix(), exclusive=True)
+        return opened()
+    return SimpleNamespace(run=run, opened=opened, decide=decide, complete=complete, jobs=jobs, reader=reader, task=task,
+                           cloud=cloud, case=case, plan=plan, path=path, timing=timing, launch=launch, seal=seal)
+
+
+@pytest.mark.parametrize("minutes", [None, -1, 0, 105.01, 105])
+def test_elapsed_admission(modules, monkeypatch, minutes):
+    case = modules.cases.get_case("dense_te_cp1")
+    _, registered = modules.timing.registered_policy(modules.cases.ACTIVE_POLICY)
+    values = registered[case.name]
+    if minutes is None:
+        monkeypatch.delitem(values, "rank1/rep2")
+    else:
+        monkeypatch.setitem(values, "rank1/rep2", {"upper_elapsed_minutes": minutes, "source": "boundary fixture",
+            "components": [{"minutes": minutes, "evidence": "entire allocation"}]})
+    if minutes == 105:
+        assert modules.timing.unit_contract(case)["rank1/rep2"]["minutes"] == minutes
+    else:
+        with pytest.raises(ValueError, match="estimate|bound"):
+            modules.timing.prepare_matrix(case, "new")
+
+
+@pytest.mark.parametrize("fault", ["missing", "rank", "matrix", "runtime", "alias", "audit", "stopped"])
+def test_strict_dependency_before_reservation(replay, fault):
+    r = replay.opened()
+    if fault != "missing":
+        replay.run(0, "strict")
+        path = r.file("unit", 0, "strict")
+        cert = json.loads(path.read_text())
+        if fault == "rank":
+            cert["rank"] = 1
+        elif fault == "matrix":
+            cert["matrix_sha256"] = "f" * 64
+        elif fault == "runtime":
+            cert["placement"]["runtime"]["driver"] = "different"
+        elif fault == "alias":
+            Path(next(iter(replay.plan["source_aliases"]))).write_text("altered")
+        elif fault == "audit":
+            Path(json.loads(Path(cert["business"]["path"]).read_text())["commands"][0]["audit"]).write_text("{}")
+        else:
+            cert["terminal"]["live_phase"] = "Stopped"
+        replay.timing.write_json(path, cert)
+    with pytest.raises((ValueError, FileNotFoundError)):
+        replay.launch.reserve(replay.opened(), (0, "rep0", 0), None, replay.reader, replay.task, [replay.task],
+                              lambda *_: pytest.fail("Invalid certificate reached job serialization"))
+    assert not r.file("submission", 0, "rep0", 0).exists()
+
+
+@pytest.mark.parametrize("fault", ["command", "strict", "unknown", "running", "exposed", "second", "stale"])
+def test_loss_refusals(replay, fault):
+    key = replay.run(0, "strict", stop=True)
+    r = replay.opened()
+    path = r.file("business", *key)
+    work = json.loads(path.read_text())
+    job, replicas = replay.jobs[work["name"]]
+    if fault == "command":
+        work["commands"][0].update(verdict="FAIL", returncode=1)
+        replay.timing.write_json(path, work)
+    elif fault == "strict":
+        target = Path(work["commands"][0]["rank_business"])
+        target.parent.mkdir()
+        target.write_text('{"passed":false,"comparison":{"exact":false}}')
+    elif fault == "running":
+        job["status"]["phase"] = "Running"
+    elif fault == "second":
+        replay.decide(key)
+        key = replay.run(0, "strict", 1, stop=True)
+    elif fault == "stale":
+        replicas[0]["status"]["containerStatuses"][0]["state"] = {"running": {}}
+    with pytest.raises((ValueError, KeyError)):
+        replay.decide(key, cause="unknown" if fault == "unknown" else "controller_stop", unseen=fault != "exposed")
+    assert not r.file("loss", *key).exists()
+
+
+def test_timed_reduction_failure_after_strict(replay):
+    replay.run(0, "strict")
+    key = replay.run(0, "rep0", reduction=True)
+    r = replay.opened()
+    rows = r.read(r.file("business", *key))["commands"]
+    assert [row["verdict"] for row in rows] == ["FAIL", "NOT_RUN", "NOT_RUN", "NOT_RUN"]
+    with pytest.raises(ValueError):
+        replay.seal.seal_unit(None, r, key, [replay.task], replay.reader)
+    assert not r.file("unit", *key[:2]).exists()
+
+
+def allocation_fixture(name, gpu, node=None):
+    return {"metadata": {"uid": name, "creationTimestamp": "2026-01-01T00:00:00Z"},
+            "status": {"phase": "Running" if node else "Pending"}, "spec": {"taskSpecs": {"default": {"replicas": 1,
+                "template": {"spec": {"containers": [{"resources": {"limits": {"nvidia.com/gpu": gpu}}}]}}}}}}, (
+                [{"status": {"nodeName": node}}] if node else [])
+
+
+def test_sibling_placement_and_pending_job(replay, tmp_path):
+    from target_timing_admission import audit_jobs, isolation
+    sibling = tmp_path / "sibling"
+    sibling.mkdir()
+    dirs = [replay.task, sibling]
+    cp1, overlap = "exp-1126-020727-516044", "exp-1125-211214-774277"
+    node = "gpu-h800-0157"
+    for name, directory in ((cp1, replay.task), (overlap, sibling)):
+        receipt(directory, "owner.json", name, 1)
+        replay.jobs[name] = allocation_fixture(name, 1, node)
+    audit = audit_jobs(None, dirs, 8, replay.reader)
+    assert audit["aggregate_task_gpu"] == 3 and audit["excluded_nodes"] == [node]
+    with pytest.raises(ValueError, match=node):
+        isolation(None, {"name": cp1, "gpu_admission": audit}, dirs, replay.reader, node,
+                  "2026-01-01T00:00:00Z", "2026-01-01T01:00:00Z")
+    receipt(sibling, "pending.json", "four", 4)
+    replay.jobs["four"] = allocation_fixture("four", 4)
+    with pytest.raises(ValueError, match="unbound"):
+        replay.launch.reserve(replay.opened(), (0, "strict", 0), None, replay.reader, replay.task, dirs, lambda *_: None)
+
+
+def test_concurrent_submitters_cannot_take_same_slot(replay, tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    sibling = tmp_path / "sibling"
+    sibling.mkdir()
+    receipt(sibling, "busy.json", "busy", 7)
+    replay.jobs["busy"] = allocation_fixture("busy", 7, "occupied")
+    gate = Barrier(2)
+    def submit(rank):
+        gate.wait()
+        try:
+            _, owner = replay.launch.reserve(replay.opened(), (rank, "strict", 0), None, replay.reader, replay.task,
+                                             [sibling, replay.task], serialized_unit)
+        except ValueError as error:
+            assert "reservation" in str(error)
+            return 0
+        assert owner["excluded_nodes"] == ["occupied"] and owner["gpu_admission"]["aggregate_task_gpu"] == 8
+        return 1
+    with ThreadPoolExecutor(2) as callers:
+        assert sum(callers.map(submit, (0, 1))) == 1
+
+
+@pytest.mark.parametrize("fault", ["foreign", "duplicate", "competing", "off", "profile", "trace", "rank", "stopped"])
+def test_matrix_release_refuses_before_analysis(replay, fault):
+    r = replay.complete()
+    unit = r.file("unit", 0, "rep0")
+    cert = r.read(unit)
+    path = Path(cert["business"]["path"])
+    work = r.read(path)
+    if fault == "rank":
+        r.file("rank", 1).unlink()
+    elif fault in ("profile", "trace"):
+        target = Path(work["commands"][2 if fault == "profile" else 1][fault])
+        target.write_bytes(b"X" * target.stat().st_size)
+    elif fault == "competing":
+        replay.timing.write_json(r.file("submission", 0, "rep0", 1), cert)
+    elif fault == "duplicate":
+        path = r.file("rank", 0)
+        manifest = r.read(path)
+        manifest["units"].append(cert["business"])
+        replay.timing.write_json(path, manifest)
+    elif fault == "off":
+        work["commands"].pop(0)
+        replay.timing.write_json(path, work)
+        cert["business"]["sha256"] = replay.timing.sha256(path)
+        replay.timing.write_json(unit, cert)
+    else:
+        owner_path = Path(cert["submission"]["path"])
+        owner = r.read(owner_path)
+        if fault == "foreign":
+            owner["matrix_sha256"] = "f" * 64
+        else:
+            owner["terminal"]["phase"] = "Stopped"
+        replay.timing.write_json(owner_path, owner)
+        cert["submission"]["sha256"] = replay.timing.sha256(owner_path)
+        replay.timing.write_json(unit, cert)
+    with pytest.raises((ValueError, FileNotFoundError)):
+        replay.opened().resolve("formal", replay.case.native_timing_marker)
+
+
+@pytest.mark.parametrize("fault", ["model", "memory", "cpu", "gpu", "image", "exclusion", None])
+def test_serialized_unit_matches_plan(replay, fault):
+    replay.run(0, "strict")
+    job, _ = replay.jobs["job-0-strict-0"]
+    spec = job["spec"]["taskSpecs"]["default"]
+    container, = spec["template"]["spec"]["containers"]
+    excluded = []
+    if fault == "model":
+        spec["positiveTags"] = []
+    elif fault in ("memory", "cpu", "gpu"):
+        container["resources"]["limits"]["nvidia.com/gpu" if fault == "gpu" else fault] = "0"
+    elif fault == "image":
+        container["image"] = "tag"
+    elif fault == "exclusion":
+        excluded = ["gpu-h800-0157"]
+    blockers = []
+    checks = replay.launch.serialized_checks(spec, replay.plan, excluded, blockers)
+    assert checks['serialized_task'] == spec and bool(blockers) is bool(fault)
+    if fault == 'model':
+        assert not checks['node_exclusion_check']['h800_required'] and any('H800 positive tag' in b for b in blockers)
+    if fault == 'exclusion':
+        assert not checks['node_exclusion_check']['excluded_nodes_enforced'] and any('excluded task node' in b for b in blockers)
+    if fault:
+        with pytest.raises(ValueError):
+            replay.launch.verify_task(spec, replay.plan, excluded)
+    else:
+        replay.launch.verify_task(spec, replay.plan, excluded)
+
+
+def test_unnamed_legacy_owner_requires_evidence_that_no_job_was_created(replay):
+    from target_timing_admission import inventory
+    path = replay.task / "qwen_submission_held.json"
+    evidence = replay.task / "ended.json"
+    owner = {"gpu": 1, "expected_nfs": "mount", "freeze_released": True, "freeze_release_evidence": str(evidence)}
+    replay.timing.write_json(path, owner)
+    assert inventory([replay.task])[1]
+    row = {"receipt": str(path), "source_freeze_released": True, "jobs": ["unknown"], "owner_exit_code": 1, "hash_mismatches": []}
+    replay.timing.write_json(evidence, {"owners": [row]})
+    assert inventory([replay.task])[1]
+    replay.timing.write_json(evidence, {"owners": [dict(row, jobs=[])]})
+    assert not inventory([replay.task])[1]
+    replay.timing.write_json(path, dict(owner, reservation=True))
+    assert inventory([replay.task])[1]
+
+
+def test_prospective_policy_leaves_frozen_unit_bounds_intact(replay, monkeypatch):
+    import target_timing_cases as registry
+    timing = replay.timing
+    old = replay.plan
+    policy, bounds = copy.deepcopy(timing.registered_policy(registry.ACTIVE_POLICY))
+    policy.update(version='future-test', margin_minutes=17)
+    monkeypatch.setitem(registry.REPLAY_POLICIES, policy['version'], (policy, bounds))
+    monkeypatch.setattr(registry, 'ACTIVE_POLICY', policy['version'])
+    with pytest.raises(ValueError, match='cap 103'):
+        timing.unit_contract(replay.case)
+    timing.validate_matrix(old)
+    for rank, unit in product(range(2), ('strict', 'rep0', 'rep1', 'rep2')):
+        row = replay.launch.preview(replay.opened(), rank, unit, 0, {})
+        assert (row['minutes'], row['limit_minutes'], row['job_created']) == (55 if unit == 'strict' else 104, 105, False)
+    forged = copy.deepcopy(old)
+    forged['units']['rank0/rep2']['elapsed_bound']['source'] = 'unregistered'
+    with pytest.raises(ValueError, match='freeze differs'):
+        timing.validate_matrix(forged)
+    # Pre-versioned plans resolve only against the historical registry.
+    legacy, _ = timing.registered_policy('schema-2')
+    old = dict(old, schema_version=2, policy=legacy, units=timing.unit_contract(replay.case, 'schema-2'))
+    timing.validate_matrix(old)
+    with pytest.raises(ValueError, match='freeze differs'):
+        timing.validate_matrix(dict(old, policy={**legacy, 'limit_minutes': 116}))
+
+
+def test_cp2_has_no_timing_bound(modules):
+    assert modules.cases.get_case('dense_te_cp2') == modules.cases.CP2_OPERANDS
+    for case in ('dense_te_cp2', modules.cases.CP2_OPERANDS):
+        with pytest.raises(ValueError, match='no registered per-rank/unit elapsed bound'):
+            modules.timing.prepare_matrix(case, 'unbound')
+
+
+@pytest.fixture
+def cp_receipts(modules, monkeypatch):
+    from context_operands import protocol, rank_binding, seal
+    from probe_target_model_constructors import expected_control
+    case = modules.cases.CP2_OPERANDS
+    # CPU-only fixture; never add elapsed estimates or create a plan for this case.
+    monkeypatch.setitem(modules.cases.CASES, case.name, case)
+    rank = 0
+    spec = protocol(case)
+    native = dict(rank=rank, report='native/rank0.json', report_sha256=seal('native rank0'),
+                  steps=[{'reductions': 2} for _ in range(15)])
+    manifest = dict(ranks=[dict(rank=rank, audit_sha256=native['report_sha256'], steps=[seal(i) for i in range(15)])])
+    q = dict(context_manifest=manifest, reductions=[dict(step=i, members=[0, 1], peer_ordinals=[j, j], op=op, original_inputs_exact=True, completed_outputs_exact=True) for i in range(15) for j, op in enumerate(('SUM', 'MAX'))])
+    binding = rank_binding(case, rank, q, 'qualification.json', seal(q), native)
+    identity = dict(qualification_sha256=binding['qualification_sha256'], context_manifest_sha256=seal(manifest),
+                    pilot_steps=None, context_attention=binding['context_attention'], arguments=modules.cases.training_arguments(case, None),
+                    resolved_configuration=expected_control(case), source_sha256=binding['sources'].copy())
+    business, audit = strict_reports(modules, 'dense_te_cp1', rank)
+    audit['case'] = case.name
+    for i, row in enumerate(audit['steps']):
+        row.update(iteration=i, returned_loss={}, context_local_sends=[dict(endpoint=ep, raw_sha256='e'*64)
+                   for phase in spec.rounds for mb in range(case.microbatches) for ep in spec.expected(rank, i, phase, mb)
+                   if ep['comm_func'] == 'isend'])
+    business.update(identity, case=case.name, pipeline_receives=60, comparison=modules.fake.compare_work(audit, audit, case))
+    def timed(mode):
+        row = next(r for r in modules.timing.rank_commands('/fixture', rank, case) if r['mode'] == mode)
+        verdict, lines = capture(row)
+        verdict.update(identity, case=case.name, context_steps=copy.deepcopy(binding['context_steps']), trace_sha256='f'*64)
+        for step in verdict['reductions']:
+            first, = step['collectives']
+            step['collectives'] = [dict(first, ordinal=i, op=op, members=[0, 1]) for i, op in enumerate(('SUM', 'MAX'))]
+        return verdict, row, lines
+    return SimpleNamespace(case=case, business=business, audit=audit, binding=binding, timed=timed)
+
+
+def test_strict_requires_each_producer_field_and_the_reviewers_negative(modules, cp_receipts):
+    from target_timing_release import strict_content
+    f = cp_receipts
+    initial, per_step = modules.fake.comparison_fields(f.case)
+    assert len(initial) == 6 and len(per_step) == 18 and 'returned_loss' in per_step
+    strict_content(f.case, 0, f.business, f.binding)
+    for fields, required in ((f.business['comparison']['initial_fields_equal'], initial),
+                             *((s['fields_equal'], per_step) for s in f.business['comparison']['steps'])):
+        for name in required:
+            del fields[name]
+            with pytest.raises(ValueError, match='did not exactly match'):
+                strict_content(f.case, 0, f.business, f.binding)
+            fields[name] = True
+    for key in ('qualification_sha256', 'context_manifest_sha256'):
+        del f.business[key]
+    for step in f.business['comparison']['steps']:
+        del step['fields_equal']['returned_loss']
+    with pytest.raises(ValueError):
+        strict_content(f.case, 0, f.business, f.binding)
+
+
+@pytest.mark.parametrize('field', ['qualification_sha256', 'context_manifest_sha256', 'audit', 'pilot_steps', 'timing_mode', 'pipeline_receives'])
+def test_strict_rejects_foreign_or_incomplete_identity(cp_receipts, field):
+    from target_timing_release import strict_content
+    from context_operands import seal
+    f = cp_receipts
+    if field == 'audit':
+        f.business['source_sha256']['native/rank0.json'] = seal('foreign audit')
+    elif field.endswith('sha256'):
+        # Internally consistent substitute, including its source entry, is still not the selected input.
+        other = seal({'case': f.case.name, 'ranks': [0, 1, 2, 3], 'other_release': True})
+        f.business[field] = other
+        if field == 'qualification_sha256':
+            f.business['source_sha256']['qualification.json'] = other
+    else:
+        f.business[field] = {'pilot_steps': 2, 'timing_mode': 'off', 'pipeline_receives': 59}[field]
+    with pytest.raises(ValueError):
+        strict_content(f.case, 0, f.business, f.binding)
+
+
+@pytest.mark.parametrize('fault', ['wrong peer', 'swapped round', 'missing final gradient', 'unused send'])
+def test_strict_audit_needs_all_defined_sends(cp_receipts, fault):
+    from target_timing_release import strict_verdict
+    f = cp_receipts
+    window = strict_verdict(f.case, 0, f.business, f.audit, f.binding)
+    assert window['local_sends'] == [192] * 15
+    rows = f.audit['steps'][14]['context_local_sends']
+    assert rows[-1]['endpoint']['role'] == 'dkv'
+    if fault == 'wrong peer':
+        rows[-1]['endpoint']['destination_rank'] = 3
+    elif fault == 'swapped round':
+        rows[-2:] = reversed(rows[-2:])
+    elif fault == 'missing final gradient':
+        rows.pop()
+    else:
+        rows.append(rows[-1])
+    with pytest.raises(ValueError, match='CP rank 0 exchange'):
+        strict_verdict(f.case, 0, f.business, f.audit, f.binding)
+
+
+@pytest.mark.parametrize('mode', ('off', 'on', 'nvtx', 'on_nvtx'))
+@pytest.mark.parametrize('fault', ['qualification', 'manifest', 'missing final exchange', 'reduction', 'missing reduction',
+                                   'budget_diagnostic', 'attention_replay', 'pilot_steps', 'synthetic_fixture'])
+def test_timed_capture_cannot_inherit_live_checks(modules, cp_receipts, mode, fault):
+    from target_timing_release import strict_verdict
+    f = cp_receipts
+    strict_verdict(f.case, 0, f.business, f.audit, f.binding)
+    report, row, lines = f.timed(mode)
+    assert modules.timing.validate_capture(report, row, lines, binding=f.binding)['context_completion']['context_steps'] == f.binding['context_steps']
+    if fault == 'qualification':
+        report['qualification_sha256'] = '2' * 64
+    elif fault == 'manifest':
+        report['context_manifest_sha256'] = '2' * 64
+    elif fault == 'missing final exchange':
+        report['context_steps'][-1]['endpoints_consumed'] -= 2
+    elif fault == 'reduction':
+        report['reductions'][-1]['collectives'][0]['output_exact'] = False
+    elif fault == 'missing reduction':
+        report['reductions'][-1]['collectives'].pop()  # Still nonempty; every remaining exactness flag is true.
+    else:
+        report[fault] = 2 if fault == 'pilot_steps' else True
+    with pytest.raises(ValueError):
+        modules.timing.validate_capture(report, row, lines, binding=f.binding)
+
+
+def test_released_cp2_strict_content_only(modules):
+    from context_operands import admit, rank_binding, require_release, seal
+    from target_timing_release import strict_content
+    case = modules.cases.CP2_OPERANDS
+    task = ROOT.parent / 'trace-fidelity-cp2-simulator/task_memory' / modules.timing.TASK.name
+    if not task.is_dir():
+        pytest.skip('Historical read-only CP2 content is available in the simulator checkout')
+    files = case.evidence(task)
+    q = json.loads(files['qualification'].read_bytes()); native = json.loads(files['native_business'].read_bytes())
+    owner = json.loads(files['qualification_submission'].read_bytes())
+    qsha = modules.timing.sha256(files['qualification'])
+    assert qsha == '64c0fda779718b27a4b7642661a3506734cc0cce41b47b8560131d91002b3469'
+    manifest, _ = admit(case, native, q, modules.timing.sha256(files['native_business']), 'all')
+    assert seal(manifest) == '4637b62c10bc31fc5069832a1df3abb45fb84f13bd71771d9239f6977fed7dae'
+    assert modules.timing.prerequisites([], case, task)['cpu_replay_readiness']
+    require_release(case, owner, qsha, 'all')
+    for bad_owner in (dict(owner, qualification_sha256='a'*64), dict(owner, owner_exit_code=1),
+                      dict(owner, terminal={'phase': 'Stopped'}), dict(owner, freeze_released=False)):
+        with pytest.raises(ValueError, match='not the released CPU wire report'):
+            require_release(case, bad_owner, qsha, 'all')
+    for rank in range(4):
+        business = json.loads((task / f'target_dense_te_cp2_strict_replay_business_20261126_rank{rank}.json').read_bytes())
+        binding = rank_binding(case, rank, q, files['qualification'].resolve(), qsha, native['ranks'][rank])
+        strict_content(case, rank, business, binding)
+        assert len(business['comparison']['steps']) == 15 and business['pipeline_receives'] == 60
+        assert all(len(s['fields_equal']) == 18 for s in business['comparison']['steps'])
+        if rank == 0:
+            for field in ('qualification_sha256', 'context_manifest_sha256'):
+                del business[field]
+            for step in business['comparison']['steps']:
+                del step['fields_equal']['returned_loss']
+            with pytest.raises(ValueError):
+                strict_content(case, rank, business, binding)
+
+
+def test_final_backward_endpoint_faults_precede_payload_reads(modules, monkeypatch, tmp_path):
+    from context_operand_runtime import torch
+    from context_replay_completion import ReplayOperands
+    from context_operands import protocol
+    case = modules.cases.CP2_OPERANDS
+    task = ROOT.parent / 'trace-fidelity-cp2-simulator/task_memory' / modules.timing.TASK.name
+    if not task.is_dir():
+        pytest.skip('Requires the read-only full-window CP2 manifest')
+    q = json.loads(case.evidence(task)['qualification'].read_bytes())
+    spec = protocol(case)
+    rank, ordinal = 0, case.steps - 1
+    layout = dict(format='sbhd', k=[2, spec.sequence//2, spec.batch, spec.heads, spec.channels],
+                  mask='causal', fp8=False, a2a_size=1, backend='test', deterministic=False, dropout=0.)
+    layout['v'] = layout['k']
+    # Generate protocol-shaped records. Only the real hash in the released manifest can authorize a read.
+    records = [dict(endpoint=ep, layout=layout, raw_sha256='a'*64) for phase in spec.rounds
+               for mb in range(case.microbatches) for ep in spec.expected(rank, ordinal, phase, mb)]
+    assert len(records) == 384 and records[-2]['endpoint']['role'] == 'dkv'
+    monkeypatch.setattr(torch.distributed, 'get_rank', lambda: rank)
+    monkeypatch.setattr(torch.distributed, 'get_process_group_ranks', lambda _: [0, 1])
+    monkeypatch.setattr(torch.distributed, 'get_backend', lambda _: 'fake')
+    reference = {'steps': [{} for _ in range(case.steps)]}
+    live = ReplayOperands(case, tmp_path, 'timed', manifest=q['context_manifest'], reference=reference, device='cpu')
+    live.ordinal = ordinal
+    monkeypatch.setattr(live, 'load', lambda _: pytest.fail('invalid inventory reached payload reader'))
+    for fault, message in [('wrong peer', 'unexpected endpoint'), ('swapped round', 'unexpected endpoint'),
+                           ('missing final gradient', 'missing endpoint'), ('extra operand', 'unexpected endpoint'),
+                           ('valid shape but foreign wire hash', 'rank inventory changed')]:
+        rows = copy.deepcopy(records)
+        if fault == 'wrong peer':
+            rows[-2]['endpoint']['destination_rank'] = 3
+        elif fault == 'swapped round':
+            rows[-4:] = rows[-2:] + rows[-4:-2]
+        elif fault == 'missing final gradient':
+            del rows[-2:]
+        elif fault == 'extra operand':
+            rows.append(rows[-1])
+        reference['steps'][-1]['context_exchanges'] = rows
+        with pytest.raises(ValueError, match='CP rank 0 exchange .*'+message):
+            live.begin(object())
+    live.native = {'last backward receive': records[-1]}
+    live.counts = dict.fromkeys(spec.rounds, case.microbatches)
+    with pytest.raises(ValueError, match='last backward receive: unused record'):
+        live.end()
+    assert live.completed_steps == []
+
+
+def test_cp_reader_binds_selected_attempts_full_trace_and_rebased_ordinal(cp_receipts, modules, tmp_path):
+    import analyze_target_dense_q6 as analysis
+    from context_exchanges import PARENT_BASIS
+    from tests.unit_tests.profiler.test_target_overlap_simulation import trace_line
+    case = cp_receipts.case
+    inputs = analysis.Inputs(tmp_path)
+    rows, selected = [], {}
+    ordinal = 13
+    for rank in range(case.world):
+        report, _, _ = cp_receipts.timed('on')
+        row = next(r for r in modules.timing.rank_commands(tmp_path, rank, case) if r['mode'] == 'on' and r['repetition'] == 2)
+        # The real resolver selects attempt 1 after a loss. Its artifact map contains only the selected pair.
+        directory = tmp_path / f'rank{rank}' / 'rep2' / 'attempt1' / row['tag'] / 'samples'
+        directory.mkdir(parents=True)
+        row.update(trace=str(directory / f'rank{rank}.txt'), rank_business=str(directory / 'business.json'))
+        inputs.context_bindings[rank] = cp_receipts.binding
+        report.update(rank=rank, context_attention=dict(cp_comm_type='p2p', num_query_groups=32, kv_channels=128))
+        lines = []
+        for s in report['samples'][5:]:
+            s['commands'] = []
+            step = []
+            counts, pp = (row['expected'][k] for k in ('coarse_per_measured_step', 'pp_per_measured_step'))
+            for name, width in (counts | pp).items():
+                for batch in range(width):
+                    fields = dict(stage_id=rank//2, batch_id=(s['ordinal']-5)*width + batch, mg_state='fixture',
+                                  duration=1., sub_operations=[], cmd_uid=f'r{rank}-{name}-{s["ordinal"]}-{batch}')
+                    if name in ('forward_step', 'backward_step'):
+                        fields['timing_basis'] = PARENT_BASIS
+                    if name in pp:
+                        fields['group_kind'] = 'pp'
+                    line = trace_line(rank, name, **fields)
+                    step.append(line)
+                    if name not in pp:
+                        s['commands'].append(dict(trace=line, name=name, sub_operations=[], duration_ms=1., timing_basis=fields.get('timing_basis')))
+            lines.extend(step)
+            if s['ordinal'] == ordinal:
+                selected[rank] = step
+        Path(row['trace']).write_text('\n'.join(lines)+'\n')
+        report['trace_sha256'] = analysis.sha256(row['trace'])
+        analysis.write_json(row['rank_business'], report)
+        inputs.expected.update({row[k]: analysis.sha256(row[k]) for k in ('trace', 'rank_business')})
+        rows.append(row)
+    budget = {'qualification_sha256': cp_receipts.binding['qualification_sha256']}
+    traces, _ = analysis.prepare_sample(selected, tmp_path / 'prepared', case)
+    def bind(which=rows):
+        return analysis.bind_context_sample(case, inputs, which, selected, traces, 2, ordinal, budget)
+    result = bind()
+    assert [r['full_trace_sha256'] for r in result['ranks']] == [inputs.expected[r['trace']] for r in rows]
+    assert result['memberships'][0]['cp'] == [0, 1] and result['memberships'][2]['cp'] == [2, 3]
+    assert all(r['trace_sha256'] != r['prepared_sha256'] for r in result['ranks'])
+    for replacement in (dict(rows[0], mode='on_nvtx'), dict(rows[0], repetition=1),
+                        dict(rows[0], trace=rows[0]['trace'].replace('attempt1', 'attempt0'))):
+        with pytest.raises(ValueError, match='released unprofiled'):
+            bind([replacement, *rows[1:]])
+    path = traces / 'rank0.txt'
+    path.write_text(path.read_text().replace('duration=1.0', 'duration=2.0', 1))
+    with pytest.raises(ValueError, match='prepared trace changed'):
+        bind()
+    Path(rows[0]['trace']).write_text('foreign trace\n')
+    with pytest.raises(ValueError, match='producer digest'):
+        bind()
+
+
+@pytest.mark.parametrize('fault', ['missing', 'changed', 'foreign', 'synthetic', 'unqualified', 'active union'])
+def test_cp_numerical_price_gate_precedes_sample_access(modules, tmp_path, fault):
+    import analyze_target_dense_q6 as analysis
+    case = modules.cases.CP2_OPERANDS
+    inputs = analysis.Inputs(tmp_path)
+    qualification = 'a'*64
+    inputs.context_bindings = {rank: {'qualification_sha256': qualification} for rank in range(case.world)}
+    price = dict(case=case.name, qualification_sha256=qualification, format='qualified-cp-role-medians-v5',
+                 synthetic_fixture=fault == 'synthetic', transferable=fault != 'unqualified')
+    if fault == 'foreign':
+        price['qualification_sha256'] = 'b'*64
+    path = tmp_path / 'prices.json'
+    analysis.write_json(path, price)
+    binding = dict(path=str(path), sha256='c'*64 if fault == 'changed' else analysis.sha256(path), qualification_sha256=qualification)
+    if fault == 'missing':
+        binding = None
+    with pytest.raises(ValueError, match='budget|Budget'):
+        analysis.checked_budget(case, binding, inputs)
+    assert not inputs.sources

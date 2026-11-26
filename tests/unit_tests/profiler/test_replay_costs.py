@@ -180,8 +180,8 @@ def test_cp_worker_publishes_join_or_fails(tmp_path, monkeypatch, child_mode):
     monkeypatch.setenv('TMPDIR', str(tmp_path))
     monkeypatch.setattr(worker, 'socket_path', lambda _: 'cpu-fixture')
     # This is a worker accounting fixture. Capture validation has its own full-window tests.
-    monkeypatch.setattr(worker.timing, 'validate_capture', lambda *args: {})
-    report = {'commands': [dict(row)]}
+    monkeypatch.setattr(worker.timing, 'validate_capture', lambda *args, **kwargs: {})
+    report = {'rank': 0, 'case': 'dense_te_cp2', 'commands': [dict(row)]}
     output = tmp_path / 'worker.json'
 
     def save():

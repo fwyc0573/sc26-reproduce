@@ -258,7 +258,7 @@ def simulated_window(case, directory, structural, binding, bound):
         _, grouped = capture_samples(Inputs(sub), 'business.json', txt.name, rank, 'on', case, allow_fixture=True)
         ranks[rank] = grouped[window[-1]]
     run = simulate_sample('event_on', 0, window[-1], ranks, None, directory/'simulation', python=sys.executable,
-                          case=case, context_reports=reports, attention_budget=binding)
+                          case=case, context_mode="budget_diagnostic", context_reports=reports, attention_budget=binding)
     attn = json.loads(Path(run['simulation']).read_bytes())['attention']
     prices = bound.cells
     assert attn['budget_ref'] == binding and attn['budget_cells'] == prices and attn['no_pending_work']
@@ -437,14 +437,18 @@ def gate(directory, structural):
     errors['case'] = refused(lambda: bound_budget(get_case('dense_te_cp1'), path, checksum), 'wrong case')
     errors['digest'] = refused(lambda: bound_budget(case, path, '0'*64), 'frozen budget changed')
     errors['native_overlap'] = refused(lambda: bound_budget(case, path, checksum, forbidden={digest(profiles[0][1])}), 'native acceptance')
-    errors['no_budget'] = refused(lambda: analyze_formal(Inputs(directory), {'case': case.name}, None, None, directory), 'frozen diagnostic budget')
+    errors['no_budget'] = refused(lambda: analyze_formal(Inputs(directory), {'case': case.name}, None, None, directory), 'frozen budget file and digest')
     errors['placeholder'] = refused(lambda: simulate_sample('event_on', 0, 5, {}, 1., directory, case=case, attention_costs={}), 'placeholder')
     binding = dict(path=str(path), sha256=checksum, qualification_sha256=b['qualification_sha256'])
     native_inputs = Inputs(directory); native_inputs.bind(profiles[0][1])
-    errors['native_in_formal'] = refused(lambda: analyze_formal(native_inputs, {'case': case.name}, None, None,
-        directory, attention_budget=binding), 'native acceptance sample among budget inputs')
-    errors['synthetic_formal'] = refused(lambda: analyze_formal(Inputs(directory), {'case': case.name}, None, None,
-        directory, attention_budget=binding), 'synthetic fixture')
+    errors['native_in_formal'] = refused(lambda: bound_budget(case, path, checksum, formal=True,
+        forbidden=set(native_inputs.sources.values())), 'native acceptance sample among budget inputs')
+    errors['synthetic_formal'] = refused(lambda: bound_budget(case, path, checksum, formal=True), 'synthetic fixture')
+    errors['unbound_formal'] = refused(lambda: analyze_formal(native_inputs, {'case': case.name}, None, None,
+        directory, attention_budget=binding), 'all four selected operand releases')
+    native_inputs.context_bindings = {r: {'qualification_sha256': b['qualification_sha256']} for r in range(case.world)}
+    errors['fixture_as_ordinary'] = refused(lambda: analyze_formal(native_inputs, {'case': case.name}, None, None,
+        directory, attention_budget=binding), 'not held-out-qualified ordinary evidence')
     errors['qualification'] = refused(lambda: bound_budget(case, path, checksum, qualification='0'*64), 'qualification mismatch')
     altered = deepcopy(b); key = cell_key(1, 0, 'backward', 'partial.1'); del altered['cells'][key]
     wrong = directory/'missing-key.json'; wrong.write_text(json.dumps(altered))
@@ -481,7 +485,7 @@ def gate(directory, structural):
     errors['different_window'] = refused(lambda: measured_window(SimpleNamespace(name='short_formal',
         pilot_steps=None, steps=case.steps-1)), 'short_formal: case.steps=')
     errors['missing_steps'] = refused(lambda: measured_window(SimpleNamespace(name='unset')), 'case.steps')
-    with patch('analyze_target_dense_q6.check_formal_budget', return_value=bound):
+    with patch('analyze_target_dense_q6.checked_budget', return_value=bound):
         # Exercise report assembly alone, without purporting to qualify a synthetic price for formal use.
         stub = {'case': case.name, 'prerequisite_evidence': {'harness_source_drift': {'context_native': {}}}}
         formal = analyze_formal(Inputs(directory), stub, {}, {}, directory, repetitions=(), attention_budget=binding)

@@ -19,6 +19,7 @@ from build_active_compute_trace import convert_trace, trace_utils
 from prepare_old_dense_simulation import rebase_step_trace
 from target_dense_q6 import PHASES, compare_compute, compare_steps, compare_overlap, error, render_markdown, spread
 import target_dense_timing_matrix as timing
+from target_timing_release import MatrixRelease
 from target_timing_cases import CASES, get_case
 
 
@@ -56,6 +57,8 @@ class Inputs:
     def __init__(self, root):
         self.root = Path(root).resolve()
         self.sources = {}
+        self.expected = {}
+        self.context_bindings = {}
 
     def resolve(self, filename):
         path = Path(filename)
@@ -68,14 +71,24 @@ class Inputs:
 
     def bind(self, filename, expected=None):
         path = self.resolve(filename)
-        actual = sha256(path)
+        self.verify(path, sha256(path), expected)
+        return path
+
+    def verify(self, path, actual, expected):
+        if str(path) in self.expected and actual != self.expected[str(path)]:
+            raise ValueError("Input differs from the producer digest: " + str(path))
         if expected is not None and actual != expected:
             raise ValueError("Input hash differs from its retained evidence: " + str(path))
         self.sources[str(path)] = actual
-        return path
 
     def json(self, filename, expected=None):
-        return read_json(self.bind(filename, expected))
+        return json.loads(self.bytes(filename, expected))
+
+    def bytes(self, filename, expected=None):
+        path = self.resolve(filename)
+        raw = path.read_bytes()
+        self.verify(path, hashlib.sha256(raw).hexdigest(), expected)
+        return raw
 
     def verify_manifest(self):
         path = self.root / "MANIFEST.json"
@@ -294,10 +307,13 @@ def attribute_native(inputs, directory, output, case="dense"):
 def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense", *, allow_fixture=False):
     case = get_case(case)
     business = inputs.json(business_path)
-    trace = inputs.bind(trace_path)
-    lines = trace.read_text().splitlines()
     row = {"rank": rank, "mode": mode, "expected": timing.expected_counts(rank, mode, case), "case": case.name}
-    timing.validate_capture(business, row, lines, allow_fixture)
+    if case.context_operands:
+        lines = inputs.bytes(trace_path, business['trace_sha256']).decode().splitlines()
+        timing.validate_capture(business, row, lines, binding=inputs.context_bindings.get(rank), allow_fixture=allow_fixture)
+    else:
+        lines = inputs.bind(trace_path).read_text().splitlines()
+        timing.validate_capture(business, row, lines)
     grouped = defaultdict(list)
     if mode in ("on", "on_nvtx"):
         from context_budget_protocol import measured_window
@@ -373,14 +389,44 @@ def prepare_sample(lines_by_rank, directory, case="dense"):
     return traces, schedule
 
 
-def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordinal, costs, budget=None, *, allow_fixture=False):
+def check_prepared(case, rank, raw, sample, prepared, source_offsets, *, timed_replay):
+    from context_exchanges import parse_megatron_cmd, rank_commands
+    commands = list(rank_commands(case, rank, raw, sample["commands"], offsets=source_offsets))
+    offsets = {}
+    for name, fields in commands:
+        batch = fields['batch_id']
+        if batch is not None:
+            offsets[name] = min(batch, offsets.get(name, batch))
+    for index, ((name, fields), line) in enumerate(zip(commands, prepared, strict=True)):
+        prefix, owner, cmd = line.split(':', 2)
+        command, row = parse_megatron_cmd(cmd, rank)
+        expected_row = fields.copy()
+        if fields['batch_id'] is not None:
+            expected_row['batch_id'] -= offsets[name]
+        if (prefix, owner, command, row) != ('rank', str(rank), name, expected_row):
+            changed = sorted(k for k in row.keys() | expected_row.keys()
+                             if k not in row or k not in expected_row or row[k] != expected_row[k])
+            raise ValueError(f'Rank {rank} parent {name} batch {fields["batch_id"]} command ordinal {index}: '
+                             f'prepared trace changed source command or fields {changed}')
+        if name in ("forward_step", "backward_step") and not (
+                type(fields["batch_id"]) is int and (fields["batch_id"] - (offsets[name] if timed_replay else 0)) in range(case.microbatches) and fields.get("cmd_uid")):
+            raise ValueError(f"Rank {rank}: invalid structural parent {name} batch {fields['batch_id']}")
+
+
+def bind_structural_sample(case, lines_by_rank, reports, traces, repetition, ordinal, costs, budget=None, *, context_mode="structural"):
     """Bind the structural sample's resolved settings to the original and rebased rank files."""
-    from context_exchanges import context_spec, parse_megatron_cmd, rank_commands
+    from context_exchanges import context_spec
     from probe_target_model_constructors import expected_control
     from target_timing_cases import training_arguments
 
     if reports is None or set(reports) != set(range(case.world)) or (costs is None) == (budget is None):
         raise ValueError("CP replay requires every rank sidecar and explicit attention compute costs")
+    if context_mode == 'structural':
+        timing.require(costs is not None and budget is None, 'Structural CP samples need explicit placeholder costs only')
+    elif context_mode == 'budget_diagnostic':
+        timing.require(budget and costs is None, 'Budget diagnostic needs its frozen diagnostic budget')
+    else:
+        raise ValueError('Structural sidecars cannot serve as released numerical inputs')
     expected = expected_control(case)
     arguments = training_arguments(case, None)
     ranks = []
@@ -389,7 +435,7 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
         report = json.loads(sidecar)
         raw = "\n".join(lines_by_rank[rank]) + "\n"
         digest = hashlib.sha256(raw.encode()).hexdigest()
-        timed_replay = budget is not None and 'recorded_steps' in report
+        timed_replay = context_mode == 'budget_diagnostic' and 'recorded_steps' in report
         if timed_replay:
             from context_budget_protocol import measured_window
             require = timing.require
@@ -398,7 +444,7 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
                     f'Rank {rank}: recorded_steps/warmup_steps differ from the {case.name} protocol')
             full_trace = path.with_name(f'rank{rank}.txt')
             require(report['trace_sha256'] == sha256(full_trace), f'Rank {rank}: replay trace changed')
-            _, grouped = capture_samples(Inputs(path.parent), path.name, full_trace.name, rank, 'on', case.name, allow_fixture=allow_fixture)
+            _, grouped = capture_samples(Inputs(path.parent), path.name, full_trace.name, rank, 'on', case.name, allow_fixture=True)
             require(grouped.get(ordinal) == lines_by_rank[rank], f'Rank {rank}: selected replay step changed')
             require(report['qualification_sha256'] == budget['qualification_sha256'], 'Budget and replay operands differ')
         if (report["rank"] != rank or report["case"] != case.name or not report["execution_completed"]
@@ -418,45 +464,103 @@ def bind_context_sample(case, lines_by_rank, reports, traces, repetition, ordina
         prepared = (traces / f'rank{rank}.txt').read_text().splitlines()
         # Rebase per-command counters only after validating the original all-step capture.
         source_offsets = {name: (ordinal-measured.start)*case.microbatches for name in timing.expected_counts(rank, 'on', case)['pp_per_measured_step']} if timed_replay else {}
-        commands = list(rank_commands(case, rank, raw, sample["commands"], offsets=source_offsets))
-        offsets = {}
-        for name, fields in commands:
-            batch = fields['batch_id']
-            if batch is not None:
-                offsets[name] = min(batch, offsets.get(name, batch))
-        for index, ((name, fields), line) in enumerate(zip(commands, prepared, strict=True)):
-            prefix, owner, cmd = line.split(':', 2)
-            command, row = parse_megatron_cmd(cmd, rank)
-            expected_row = fields.copy()
-            if fields['batch_id'] is not None:
-                expected_row['batch_id'] -= offsets[name]
-            if (prefix, owner, command, row) != ('rank', str(rank), name, expected_row):
-                changed = sorted(k for k in row.keys() | expected_row.keys()
-                                 if k not in row or k not in expected_row or row[k] != expected_row[k])
-                raise ValueError(f'Rank {rank} parent {name} batch {fields["batch_id"]} command ordinal {index}: '
-                                 f'prepared trace changed source command or fields {changed}')
-            if name in ("forward_step", "backward_step") and not (
-                    type(fields["batch_id"]) is int and (fields["batch_id"] - (offsets[name] if timed_replay else 0)) in range(case.microbatches) and fields.get("cmd_uid")):
-                raise ValueError(f"Rank {rank}: invalid structural parent {name} batch {fields['batch_id']}")
+        check_prepared(case, rank, raw, sample, prepared, source_offsets, timed_replay=timed_replay)
         ranks.append({"rank": rank, "context_attention": report["context_attention"],
                       "sidecar_sha256": hashlib.sha256(sidecar).hexdigest(), "trace_sha256": digest,
                       "prepared_sha256": sha256(traces / f"rank{rank}.txt")})
     spec = ranks[0]["context_attention"]
     if any(row["context_attention"] != spec for row in ranks):
         raise ValueError("Ranks disagree about the resolved context attention configuration")
-    return {"case": case.name, "repetition": repetition, "ordinal": ordinal, "ranks": ranks,
-            **({"budget_ref": budget} if budget else {"compute_costs": costs}), **context_spec(case, spec, expected, arguments)}
+    return {"context_mode": context_mode, "case": case.name, "repetition": repetition, "ordinal": ordinal, "ranks": ranks,
+            **({"budget_ref": budget} if context_mode == "budget_diagnostic" else {"compute_costs": costs}), **context_spec(case, spec, expected, arguments)}
+
+
+def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, ordinal, budget):
+    """Join only selected attempts, in their original ordinal, before rebasing counters."""
+    from probe_target_model_constructors import expected_control
+    from target_timing_cases import training_arguments
+    expected = expected_control(case)
+    arguments = training_arguments(case, None)
+    measured = range(timing.replay_protocol()['warmup_steps'], case.steps)
+    timing.require(ordinal in measured and sorted(r['rank'] for r in rows) == list(range(case.world)),
+                   'CP numerical simulation requires all ranks of one measured ordinal')
+    timing.require(all(row['mode'] == 'on' and row['repetition'] == repetition and all(
+        str(inputs.resolve(row[k])) in inputs.expected for k in ('rank_business', 'trace')) for row in rows),
+        'CP simulation needs the released unprofiled on sidecars and traces')
+    from context_exchanges import context_spec
+    ranks = []
+    for selected in sorted(rows, key=lambda r: r['rank']):
+        rank = selected['rank']
+        report, grouped = capture_samples(inputs, selected['rank_business'], selected['trace'], rank, 'on', case)
+        timing.require(report['qualification_sha256'] == budget['qualification_sha256'] and
+                       grouped.get(ordinal) == lines_by_rank[rank], 'CP budget qualification or selected ordinal differs')
+        sample = report['samples'][ordinal]
+        timing.require('capture_error' not in sample, 'CP capture failed')
+        raw = '\n'.join(grouped[ordinal]) + '\n'
+        prepared_bytes = (traces / f'rank{rank}.txt').read_bytes()
+        prepared = prepared_bytes.decode().splitlines()
+        # Rebase per-command counters only after validating the original all-step capture.
+        source_offsets = {name: (ordinal-measured.start)*case.microbatches for name in timing.expected_counts(rank, 'on', case)['pp_per_measured_step']}
+        check_prepared(case, rank, raw, sample, prepared, source_offsets, timed_replay=True)
+        ranks.append({"rank": rank, "context_attention": report["context_attention"],
+                      "sidecar_sha256": inputs.sources[str(inputs.resolve(selected['rank_business']))],
+                      "full_trace_sha256": report['trace_sha256'], "trace_sha256": hashlib.sha256(raw.encode()).hexdigest(),
+                      "prepared_sha256": hashlib.sha256(prepared_bytes).hexdigest()})
+    spec = ranks[0]["context_attention"]
+    if any(row["context_attention"] != spec for row in ranks):
+        raise ValueError("Ranks disagree about the resolved context attention configuration")
+    return {"context_mode": "formal", "case": case.name, "repetition": repetition, "ordinal": ordinal, "ranks": ranks,
+            "budget_ref": budget, **context_spec(case, spec, expected, arguments)}
+
+
+def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=()):
+    timing.require(path and checksum and qualification, 'CP analysis requires a separately frozen attention budget and SHA-256')
+    timing.require(checksum not in forbidden, 'Acceptance input cannot serve as a CP budget')
+    raw = Path(path).read_bytes()
+    timing.require(hashlib.sha256(raw).hexdigest() == checksum, 'CP attention budget changed')
+    budget = json.loads(raw)
+    timing.require(budget.get('case') == case.name and budget.get('qualification_sha256') == qualification and
+                   budget.get('synthetic_fixture') is False and budget.get('transferable') is True,
+                   'Budget is not held-out-qualified ordinary evidence for the selected operand release')
+    # Ticket 03 superseded pricing from GPU-active interval unions. Do not open
+    # native samples with this historical diagnostic format, even if transferable.
+    timing.require(budget.get('format') != 'qualified-cp-role-medians-v5', 'GPU-active union budgets cannot price elapsed CP work')
+    try:
+        from context_budget import bound_budget
+    except ImportError as error:
+        raise ValueError('CP numerical analysis requires the qualified attention budget reader and simulator') from error
+    return bound_budget(case, path, checksum, qualification=qualification, forbidden=set(forbidden), formal=True, submitted=submitted)
+
+
+def formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=()):
+    read_formal_budget(case, path, checksum, qualification, forbidden, submitted=submitted)
+    return dict(path=str(Path(path).resolve()), sha256=checksum, qualification_sha256=qualification)
+
+
+def checked_budget(case, binding, inputs, *, submitted=()):
+    timing.require(isinstance(binding, dict) and set(binding) == {'path', 'sha256', 'qualification_sha256'},
+                   'CP analysis needs a frozen budget file and digest; placeholders refused')
+    timing.require(set(inputs.context_bindings) == set(range(case.world)) and all(
+        row['qualification_sha256'] == binding['qualification_sha256'] for row in inputs.context_bindings.values()),
+        'Budget is not for all four selected operand releases')
+    return read_formal_budget(case, binding['path'], binding['sha256'], binding['qualification_sha256'],
+                              set(inputs.expected.values()) | set(inputs.sources.values()), submitted=submitted)
 
 
 def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense",
-                    *, context_reports=None, attention_costs=None, attention_budget=None):
+                    *, context_mode=None, context_reports=None, attention_costs=None, attention_budget=None,
+                    selected_inputs=None, selected_rows=None):
     case = get_case(case)
-    if case.cp > 1 and actual_ms is not None and (not attention_budget or attention_costs is not None):
-        raise ValueError("Numerical CP comparison requires a bound diagnostic budget; placeholder costs refused")
-    if case.cp > 1 and actual_ms is not None:
-        check_formal_budget(case, attention_budget)
-        if not context_reports or any(read_json(path).get('recorded_steps') != case.steps for path in context_reports.values()):
-            raise ValueError('Formal CP comparison needs the full qualified low-intrusion replay window')
+    if case.context_operands:
+        if context_mode == 'formal':
+            timing.require(mode == 'event_on' and selected_inputs and selected_rows and attention_budget
+                           and attention_costs is None and context_reports is None,
+                           'CP numerical simulation requires released on traces and a frozen budget; placeholders refused')
+            checked_budget(case, attention_budget, selected_inputs)
+        else:
+            timing.require(context_mode in ('structural', 'budget_diagnostic') and actual_ms is None
+                           and selected_inputs is None and selected_rows is None,
+                           'Declare structural or budget_diagnostic CP replay without a native timing comparison; placeholders refused')
     directory = output / mode / f"repetition{repetition}_sample{ordinal}"
     traces, schedule = prepare_sample(lines_by_rank, directory, case)
     destination = directory / "simulation.json"
@@ -464,13 +568,15 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
                "--trace-directory", str(traces), "--schedule-directory", str(schedule), "--report", str(destination),
                "--case", case.name, "--world-size", str(case.world), "--local-size", str(case.world), "--pp-size", str(case.pp),
                "--tp-size", str(case.tp), "--exp-size", str(case.ep), "--microbatches", str(case.microbatches)]
-    if case.cp > 1:
-        binding = directory / "context_attention.json"
-        if attention_budget and attention_costs is not None:
-            raise ValueError('Cannot mix structural placeholders and measured budgets')
-        write_json(binding, bind_context_sample(case, lines_by_rank, context_reports, traces,
-                                                repetition, ordinal, attention_costs, attention_budget, allow_fixture=actual_ms is None))
-        command.extend(["--context-sample", str(binding)])
+    if case.context_operands:
+        path = directory / 'context_attention.json'
+        if context_mode == 'formal':
+            spec = bind_context_sample(case, selected_inputs, selected_rows, lines_by_rank, traces, repetition, ordinal, attention_budget)
+        else:
+            spec = bind_structural_sample(case, lines_by_rank, context_reports, traces, repetition, ordinal,
+                                          attention_costs, attention_budget, context_mode=context_mode)
+        write_json(path, spec)
+        command.extend(['--context-sample', str(path)])
     if case.family != "dense":
         command.append("--require-measured-collectives")
     env = dict(os.environ, SIMULATOR_HARDWARE_TYPE="H800_SXM", CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1")
@@ -494,23 +600,15 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
             "simulation": str(destination), "simulation_sha256": sha256(destination)}
 
 
-def check_formal_budget(case, binding, forbidden=(), *, submitted=()):
-    from context_budget import bound_budget
-    if not isinstance(binding, dict) or set(binding) != {'path', 'sha256', 'qualification_sha256'}:
-        raise ValueError('Formal CP analysis requires a separately frozen diagnostic budget and digest; placeholders refused')
-    return bound_budget(case, binding['path'], binding['sha256'], forbidden=set(forbidden),
-                        qualification=binding['qualification_sha256'], formal=True, submitted=submitted)
-
-
 def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2), *, attention_budget=None, submitted=()):
     case = get_case(matrix.get("case", "dense"))
     case_options = {} if case.name == "dense" else {"case": case.name}
-    if case.cp > 1:
-        bound = check_formal_budget(case, attention_budget, inputs.sources.values(), submitted=submitted)
+    if case.context_operands:
+        bound = checked_budget(case, attention_budget, inputs, submitted=submitted)
     by_mode = {mode: {"repetitions": []} for mode in ("nvtx", "on_nvtx")}
     traces, active_traces, events = {}, {}, {}
     limitations = []
-    skipped_modes = ('event_on_nvtx', 'active_on_nvtx') if case.cp > 1 else ()
+    skipped_modes = ('event_on_nvtx', 'active_on_nvtx') if case.context_operands else ()
     for mode in skipped_modes:
         limitations.append(f"{mode} simulation NOT_RUN: CP scheduling requires the qualified, unprofiled event_on trace")
     for repetition in repetitions:
@@ -582,12 +680,12 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
         if set(ranks) != set(range(case.world)):
             limitations.append(f"{mode} rep{repetition} sample{ordinal} NOT_RUN: not every rank has qualified active conversion")
             continue
-        run_options = case_options.copy()
-        if case.cp > 1:
-            run_options.update(attention_budget=attention_budget, context_reports={row['rank']: inputs.resolve(row['rank_business'])
-                for row in matrix['commands'] if row['mode'] == 'on' and row['repetition'] == repetition})
+        options = dict(case_options)
+        if case.context_operands:
+            options.update(context_mode='formal', attention_budget=attention_budget, selected_inputs=inputs, selected_rows=[row for row in matrix['commands']
+                           if row['mode'] == 'on' and row['repetition'] == repetition])
         try:
-            simulations.append(simulate_sample(mode, repetition, ordinal, ranks, actual_steps[repetition, ordinal], output / "simulations", **run_options))
+            simulations.append(simulate_sample(mode, repetition, ordinal, ranks, actual_steps[repetition, ordinal], output / "simulations", **options))
         except (ValueError, RuntimeError) as failure:
             failures.append({"mode": mode, "repetition": repetition, "ordinal": ordinal,
                 "actual_ms": actual_steps[repetition, ordinal], "error": str(failure)})
@@ -620,7 +718,7 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
             "compute": compute, "explanatory_compute": explanatory,
             "steps": compare_steps(completed, repetitions, **case_options), "simulation_samples": simulations,
             "simulation_failures": failures, "limitations": limitations}
-    if case.cp > 1:
+    if case.context_operands:
         result['harness_source_drift'] = {**matrix['prerequisite_evidence']['harness_source_drift'],
                                           'attention_budget': bound.source_drift}
     if overlap is not None:
@@ -628,21 +726,19 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
     return result
 
 
-def require_admission_mode(case):
-    if case.cp > 1:
-        raise ValueError(f'{case.name}: generic admission does not bind CP sidecars or prices; '
-                         'use simulate_sample with context_reports and explicit structural costs, '
-                         'or --kind formal with a frozen attention budget')
-
-
-def analyze_admission(inputs, matrix, output):
+def analyze_admission(inputs, matrix, output, *, attention_budget=None):
     case = get_case(matrix.get("case", "dense"))
-    require_admission_mode(case)
-    timing.validate_matrix(matrix)
+    if case.context_operands and (inputs is None or not inputs.context_bindings or attention_budget is None):
+        raise ValueError('Generic admission does not bind CP sidecars or prices; use simulate_sample for structural replay')
+    # A release resolver has already validated the plan before selecting attempt paths.
     options = {} if case.name == "dense" else {"case": case.name}
+    simulation_options = options.copy()
     selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
     if sorted(row["rank"] for row in selected) != list(range(case.world)):
         raise ValueError("Admission requires repetition-0 on from every case rank")
+    if case.context_operands:
+        checked_budget(case, attention_budget, inputs)
+        simulation_options.update(context_mode='formal', attention_budget=attention_budget, selected_inputs=inputs, selected_rows=selected)
     samples = defaultdict(dict)
     for row in selected:
         _, traces = capture_samples(inputs, row["rank_business"], row["trace"], row["rank"], "on", **options)
@@ -653,7 +749,7 @@ def analyze_admission(inputs, matrix, output):
     simulations, failures = [], []
     for ordinal, ranks in sorted(samples.items()):
         try:
-            simulations.append(simulate_sample("event_on", 0, ordinal, ranks, None, output / "simulations", **options))
+            simulations.append(simulate_sample("event_on", 0, ordinal, ranks, None, output / "simulations", **simulation_options))
         except (ValueError, RuntimeError) as failure:
             failures.append({"repetition": 0, "ordinal": ordinal, "error": str(failure)})
     return {"simulation_samples": simulations, "simulation_failures": failures,
@@ -691,19 +787,17 @@ def main():
     parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--native-marker")
     parser.add_argument("--matrix", type=Path)
+    parser.add_argument("--matrix-sha256")
+    parser.add_argument("--attention-budget", type=Path)
+    parser.add_argument("--attention-budget-sha256")
     parser.add_argument("--data-root", type=Path, default=Path("/data/ycfeng/tmp/sc26-dense-compare-inputs-20261119"))
     parser.add_argument("--output-directory", type=Path)
     parser.add_argument("--fake-residual-policy", type=Path)
-    parser.add_argument("--attention-budget", type=Path)
-    parser.add_argument("--attention-budget-sha256")
-    parser.add_argument("--partial-formal", action="store_true")
     options = parser.parse_args()
     if options.job_plan and (not options.plan_sha256 or sha256(options.job_plan) != options.plan_sha256):
         raise ValueError("CPU analysis requires the exact source-bound job plan")
     plan = read_json(options.job_plan) if options.job_plan else None
     case = get_case(plan.get("case", "dense") if plan else options.case)
-    if (plan['kind'] if plan else options.kind) == 'admission':
-        require_admission_mode(case)
     native_marker = (plan.get("native_marker") if plan else options.native_marker) or (case.marker if case.overlap_grad_reduce else None)
     case_options = {} if case.name == "dense" else {"case": case.name}
     prerequisite_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
@@ -711,21 +805,15 @@ def main():
         from submit_target_dense_q6_analysis import require_prerequisites, verify_sources
 
         verify_sources(plan["source_sha256"])
-        require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], **prerequisite_options)
+        if plan["kind"] == "native":
+            require_prerequisites("native", Path(plan["task_directory"]), plan["matrix_marker"], **prerequisite_options)
         options.kind = plan["kind"]
         options.data_root = Path(plan["data_root"])
         options.output_directory = Path(plan["output_directory"])
         options.fake_residual_policy = Path(plan["fake_residual_policy"]) if plan.get("fake_residual_policy") else None
-    budget = None
-    if case.cp > 1 and options.kind == 'formal':
-        budget = plan.get('attention_budget') if plan else None
-        if not plan and options.attention_budget and options.attention_budget_sha256:
-            budget = dict(path=str(options.attention_budget.resolve()), sha256=options.attention_budget_sha256,
-                          qualification_sha256=read_json(options.attention_budget).get('qualification_sha256'))
-        check_formal_budget(case, budget)  # Before opening any native reference/cell.
     if options.output_directory is None:
         parser.error("--output-directory or --job-plan is required")
-    if not plan and options.kind in ("native", "formal", "admission"):
+    if not plan and options.kind == "native":
         from submit_target_dense_q6_analysis import require_prerequisites
 
         matrix_path = options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
@@ -735,14 +823,41 @@ def main():
     output = options.output_directory.resolve()
     if plan:
         output.relative_to(CLOUD_BASE)
-    output.mkdir(parents=True, exist_ok=False)
     inputs = Inputs(options.data_root)
+    selection = None
+    budget = None
+    if case.context_operands:
+        timing.require(options.kind in ('admission', 'formal'), 'CP numerical analysis requires a released replay and an independent price freeze')
+    if options.kind in ("formal", "admission"):
+        expected = plan["matrix_sha256"] if plan else options.matrix_sha256
+        timing.require(expected, "Replay analysis needs the frozen matrix SHA-256")
+        release = MatrixRelease(plan["matrix"] if plan else options.matrix, expected, cloud=True, locate=inputs.resolve)
+        timing.require(case == release.case, "Foreign matrix case")
+        selection = release.resolve(options.kind, native_marker)
+        timing.require(not plan or selection == plan["replay_release"], "Selected replay release changed since CPU submission")
+        if case.context_operands:
+            binding = (plan.get('attention_budget') or {}) if plan else dict(path=options.attention_budget, sha256=options.attention_budget_sha256)
+            inputs.context_bindings = {r: release.context_binding(r) for r in range(case.world)}
+            budget = formal_budget(case, binding.get('path'), binding.get('sha256'), inputs.context_bindings[0]['qualification_sha256'],
+                                   set(release.plan['source_sha256'].values()) | set(selection['artifacts'].values()),
+                                   submitted=plan['source_sha256'] if plan else ())
+            timing.require(not plan or budget == binding, 'Submitted budget differs from the released qualification')
+        inputs.expected.update({str(inputs.resolve(k)): v for k, v in selection["artifacts"].items()})
+        matrix = {**release.plan, "commands": selection["commands"]}
+        if options.kind == "formal":
+            native = release.plan["prerequisite_evidence"]["native_timing_reference"]
+            alias = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}" / "native_controls.json"
+            inputs.expected[str(inputs.resolve(alias))] = release.plan["source_sha256"][native["business"]]
+    output.mkdir(parents=True, exist_ok=False)
     report = {"schema_version": 1, "kind": options.kind, "python": sys.version,
               "case": case.name,
               "created_at": datetime.now(timezone.utc).isoformat(), "phase_mapping": {phase: sorted(names) for phase, names in case.phases.items()},
               "scope": f"Target {case.name} formal Q6 comparison; final acceptance remains with the lead.",
               "compute_total_scope": "Existing CMD-owned compute union over the complete step, formed independently of phases; residuals remain a separate audited quantity. The residual rule changes qualification, not attribution.",
               "q6_complete": False, "q6_passed": False, "limitations": []}
+    if selection:
+        report["repetition_placements"] = selection["placements"]
+        report["release_sha256"] = selection["chain"]
     try:
         if options.kind == "preview":
             report["scope"] = "DIAGNOSTIC ONLY: zzdj on_nvtx is Nsight-perturbed, not a formal event_on input. dl compute is not residual-qualified."
@@ -766,16 +881,8 @@ def main():
             report["attribution"] = {"native_dw" if case.name == "dense" else "native_reference": native}
             report["native_compute_qualified"] = native["qualified_compute"]
         if options.kind == "admission":
-            matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
-            if matrix.get("case", "dense") != case.name:
-                raise ValueError("Admission case differs from timing matrix")
-            report.update(analyze_admission(inputs, matrix, output))
+            report.update(analyze_admission(inputs, matrix, output, **({"attention_budget": budget} if budget else {})))
         elif options.kind == "formal":
-            matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
-            if matrix.get("case", "dense") != case.name:
-                raise ValueError("Analysis case differs from timing matrix")
-            if sorted(row["trace"] for row in matrix["commands"] if row["mode"] == "on") != sorted(matrix["formal_simulator_inputs"]):
-                raise ValueError("Formal simulator inputs differ from the settled on-only matrix")
             policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
             if budget:
                 report['attention_budget'] = budget
@@ -793,20 +900,6 @@ def main():
             report["attribution"] = {"native_dl_diagnostic_unqualified": native_compute}
             report.update(preview(inputs, actual, native_compute, output))
             report["limitations"].append("No staged Nsight profiles: fake GPU-active compute and active_on_nvtx conversion are NOT_RUN.")
-            if options.partial_formal:
-                matrix = inputs.json(timing.DEFAULT_MATRIX)
-                selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
-                if not all(inputs.resolve(row["rank_business"]).is_file() and inputs.resolve(row["trace"]).is_file() for row in selected):
-                    report["limitations"].append("Partial formal repetition-0 event_on preview NOT_RUN: all four on directories are not staged.")
-                else:
-                    ranks_by_sample = defaultdict(dict)
-                    for row in selected:
-                        _, lines = capture_samples(inputs, row["rank_business"], row["trace"], row["rank"], "on")
-                        for ordinal, values in lines.items():
-                            ranks_by_sample[ordinal][row["rank"]] = values
-                    simulations = [simulate_sample("event_on", 0, ordinal, ranks, actual[0, ordinal], output / "partial_formal")
-                                   for ordinal, ranks in sorted(ranks_by_sample.items())]
-                    report["partial_formal_preview"] = compare_steps(simulations, (0,))
         if case.family != "dense":
             report["residual_policy_status"] = {"native": case.residual_policies["native"] is not None,
                 "fake": case.residual_policies["fake"] is not None or options.fake_residual_policy is not None}

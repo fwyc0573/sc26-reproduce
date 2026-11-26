@@ -87,33 +87,14 @@ def test_cpu_dry_run_serializes_resources_mounts_and_hashes_without_queries(laun
     assert plan["output_directory"].startswith(str(launcher.CLOUD_BASE) + "/target_dense_q6_")
 
 
-@pytest.mark.parametrize("rank", range(4))
-@pytest.mark.parametrize("phase,released", [("Running", False), ("Succeeded", False), ("Running", True)])
-def test_formal_refuses_until_every_rank_is_terminal_and_released(launcher, tmp_path, rank, phase, released):
+def test_review_foreign_matrix_under_expected_receipt_names_refuses(launcher, tmp_path):
     matrix = setup_task(launcher, tmp_path)
-    path = tmp_path / f"target_dense_timing_submission_20261119formal_rank{rank}.json"
-    data = json.loads(path.read_text())
-    data.update(terminal={"phase": phase}, freeze_released=released)
-    path.write_text(json.dumps(data))
-    with pytest.raises(ValueError, match="terminal and released"):
-        launcher.prepare_plan("formal", "refuse", matrix, tmp_path)
-
-
-def test_formal_missing_rank_receipt_refuses(launcher, tmp_path):
-    matrix = setup_task(launcher, tmp_path)
-    (tmp_path / "target_dense_timing_submission_20261119formal_rank3.json").rename(tmp_path / "hidden.json")
-    with pytest.raises(FileNotFoundError):
-        launcher.prepare_plan("formal", "missing", matrix, tmp_path)
-
-
-def test_released_failed_capture_still_refuses_formal_accuracy(launcher, tmp_path):
-    matrix = setup_task(launcher, tmp_path)
-    path = tmp_path / "target_dense_timing_submission_20261119formal_rank1.json"
-    data = json.loads(path.read_text())
-    data.update(terminal={"phase": "Failed"}, owner_exit_code=1)
-    path.write_text(json.dumps(data))
-    with pytest.raises(ValueError, match="successfully completed"):
-        launcher.prepare_plan("formal", "failed", matrix, tmp_path)
+    for path in tmp_path.glob("*timing_submission*rank*.json"):
+        receipt = json.loads(path.read_text())
+        path.write_text(json.dumps(dict(receipt, matrix_sha256="f" * 64)))
+    with pytest.raises(ValueError, match="released-unit matrix"):
+        launcher.require_prerequisites("formal", tmp_path, "20261119formal", matrix=matrix,
+                                       matrix_sha256=launcher.sha256(matrix))
 
 
 def test_image_and_q6_changes_refuse(launcher, tmp_path):
@@ -258,6 +239,6 @@ def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_
     monkeypatch.setattr(module, "verify_sources", lambda hashes: None)
     monkeypatch.setattr(module, "require_prerequisites", lambda *args, **kwargs: [])
     # Verify prepare_plan preserves absolute paths in source_sha256 even when given relative Paths.
-    plan = module.prepare_plan("formal", "rel", Path("matrix.json"), Path("."), fake_rel)
+    plan = module.prepare_plan("native", "rel", Path("matrix.json"), Path("."), fake_rel)
     assert all(Path(key).is_absolute() for key in plan["source_sha256"])
     assert str(policy.resolve()) in plan["source_sha256"]

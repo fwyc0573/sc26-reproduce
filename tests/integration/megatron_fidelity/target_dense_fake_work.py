@@ -160,7 +160,7 @@ def main():
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business_path = native / "business.json"
-    if case.cp > 1:
+    if case.context_operands:
         from context_operands import need
         for path in (options.qualification_report, business_path):
             need(path.is_file(), options.rank, 'manifest binding', f'missing {path}')
@@ -169,28 +169,31 @@ def main():
              if case.context_operands and not (options.attention_replay or options.attention_budget_diagnostic) else None)
     read = costs.read if costs is not None else Path.read_bytes
     with costs.sources() if costs is not None else nullcontext():
-        qualified = json.loads(read(options.qualification_report))
-        business = json.loads(read(business_path))
-        if case.cp > 1:
+        def bound_json(path):
+            raw = read(path)
+            return json.loads(raw), hashlib.sha256(raw).hexdigest()
+
+        qualified, qualification_sha = bound_json(options.qualification_report)
+        business, business_sha = bound_json(business_path)
+        if case.context_operands:
             from context_operands import admit, require_release
-            business_sha = hashlib.sha256(read(business_path)).hexdigest()
             admit(case, business, qualified, business_sha, options.rank)
             owner_file = case.evidence()['qualification_submission']
             owner = json.loads(read(owner_file)) if owner_file.is_file() else {}
-            require_release(case, owner, hashlib.sha256(read(options.qualification_report)).hexdigest(), options.rank)
+            require_release(case, owner, qualification_sha, options.rank)
         if not (qualified["passed"] and qualified["execution_completed"]
                 and business["qualified_native_operands"] and business["execution_completed"]
                 and qualified["native_directory"] == str(native)
-                and qualified["native_business_sha256"] == hashlib.sha256(read(business_path)).hexdigest()):
+                and qualified["native_business_sha256"] == business_sha):
             raise ValueError("Complete source-bound native operand qualification is required")
         row = next(item for item in business["ranks"] if item["rank"] == options.rank)
         audit_path = Path(row["report"])
         audit_path.resolve().relative_to(native)
-        if hashlib.sha256(read(audit_path)).hexdigest() != row["report_sha256"]:
-            if case.cp > 1:
+        reference, audit_sha = bound_json(audit_path)
+        if audit_sha != row["report_sha256"]:
+            if case.context_operands:
                 need(False, options.rank, 'manifest binding', 'native rank audit changed after publication')
             raise ValueError("Native rank audit changed after publication")
-        reference = json.loads(read(audit_path))
         if case.configuration is not None:
             if (business.get("case") != case.name or qualified.get("case") != case.name
                     or native != case.native_directory()):
@@ -258,14 +261,17 @@ def main():
         capture.cmd_args.is_scaling_mode = True
         replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
     observation = nullcontext()
-    if case.cp > 1:
-        from context_operand_runtime import ContextOperands
+    if case.context_operands:
+        if costs is None or capture is None:  # Only ordinary timed replays publish a completion witness.
+            from context_operand_runtime import ContextOperands as runtime
+        else:
+            from context_replay_completion import ReplayOperands as runtime
         from capture_target_native import load_module
         if capture is None:
             cmd = load_module("cp_untimed_cmd", Path(__file__).resolve().parents[3] / "megatron/profiler/cmd.py").CMD
             replay_range = lambda: cmd.replay_io_range(None)
         with costs.sources() if costs is not None else nullcontext():
-            cp = ContextOperands.replay(case, native / "samples/audit/context", business, qualified,
+            cp = runtime.replay(case, native / "samples/audit/context", business, qualified,
                 business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
                 attention_capture=capture if options.attention_replay else None, attention=options.attention_replay,
                 io_range=replay_range, submitted=[Path(__file__).resolve()])
@@ -280,12 +286,10 @@ def main():
         if case.context_operands:
             from probe_target_model_constructors import resolved_control
             config = model_cfg.transformer
-            with costs.phase('source.verify') if costs else nullcontext():
-                qualification_digest = hashlib.sha256(read(options.qualification_report)).hexdigest()
             report.update(arguments=training_args, resolved_configuration=resolved_control(args, config),
                 context_attention=dict(cp_comm_type=config.cp_comm_type, num_query_groups=config.num_query_groups,
                                        kv_channels=config.kv_channels),
-                qualification_sha256=qualification_digest)
+                qualification_sha256=qualification_sha)
             report["pilot_steps"] = case.pilot_steps
             report["harness_source_drift"] = cp.harness_source_drift
     if options.attention_replay:
@@ -305,7 +309,7 @@ def main():
         from context_operands import seal
         run = uuid4().hex
         report['budget_diagnostic'] = dict(protocol=PROTOCOL, run=run, manifest=seal(cp.manifest),
-            qualification_sha256=hashlib.sha256(options.qualification_report.read_bytes()).hexdigest(),
+            qualification_sha256=qualification_sha,
             CUDA_DEVICE_MAX_CONNECTIONS=os.environ.get('CUDA_DEVICE_MAX_CONNECTIONS'),
             sources=source_hashes(case, target, Path(torch.__file__).resolve().parents[1]))
 
@@ -352,6 +356,9 @@ def main():
             report['landmarks_sha256'] = landmarks.write(options.output_directory / 'attention-landmarks.json')
         if options.attention_replay:
             report['launch_stop_ns'] = time.monotonic_ns()
+        if costs is not None and capture is not None:
+            from context_operands import seal
+            report.update(context_manifest_sha256=seal(cp.manifest), context_steps=cp.completed_steps)
         report.update(execution_completed=True, passed=True)
     except Exception as error:
         report.update(passed=False, error_type=type(error).__name__, error=str(error))
