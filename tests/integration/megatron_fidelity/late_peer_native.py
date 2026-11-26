@@ -3,6 +3,7 @@ from collections import Counter
 from contextlib import contextmanager, ExitStack
 from contextvars import ContextVar
 from functools import wraps
+from hashlib import sha256
 from importlib.metadata import version
 import mmap
 import os
@@ -11,8 +12,42 @@ import sys
 import time
 from unittest.mock import patch
 
-from context_attention_landmarks import forward_sites, pinned_attention
 from late_peer_plan import ENV, PURPOSE, digest, protocol, rank_trials, require, seal, verify_design
+
+TE_SOURCE = '4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5'
+
+
+def pinned_attention(te):
+    if sha256(Path(te.__file__).read_bytes()).hexdigest() != TE_SOURCE:
+        raise ValueError('Unregistered Transformer Engine attention landmark sites')
+    return te.AttnFuncWithCPAndKVP2P
+
+
+@contextmanager
+def forward_sites(cuda, fwd, active, scope, joined):
+    """Bracket TE's own stream contexts and its closing wait_stream inside the forward code object."""
+    select, join = cuda.stream, cuda.Stream.wait_stream
+
+    def lane(stream):
+        ctx = select(stream)
+        frame = sys._getframe(1)
+        if not active() or frame.f_code is not fwd:
+            return ctx
+        sweep = frame.f_locals['i']
+        slot = frame.f_locals['flash_attn_streams'].index(stream)
+        @contextmanager
+        def selected():
+            with ctx, scope(sweep, slot):
+                yield
+        return selected()
+
+    def finish(stream, other):
+        if not active() or sys._getframe(1).f_code is not fwd:
+            return join(stream, other)
+        return joined(stream, other)
+
+    with patch.object(cuda, 'stream', lane), patch.object(cuda.Stream, 'wait_stream', finish):
+        yield
 
 
 def signal_post(trial, rank, flags, spec, region, *, sleep=time.sleep, clock=time.monotonic_ns):

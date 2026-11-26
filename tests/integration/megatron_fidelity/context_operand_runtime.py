@@ -56,14 +56,20 @@ class OrderedWork:
         return getattr(self.work, name)
 
 
-def ordered_copy(destination, block, works, io_range, preloaded, exchange=None):
+def ordered_copy(destination, block, works, io_range, preloaded, exchange=None, *, native_batch=False, release=None):
     with torch.no_grad(), io_range():
         if destination.is_cuda:
             producer = torch.cuda.current_stream(destination.device)
             producer.wait_event(preloaded)
             block.record_stream(producer)
         destination.copy_(block)
-        ready = torch.cuda.current_stream(destination.device).record_event() if destination.is_cuda else None
+        ready = (release(producer) if release else producer.record_event()) if destination.is_cuda else None
+    if native_batch:
+        # The qualified native batch has one logical Work. Complete surplus fake Works
+        # during restoration, once, before TE can iterate or revisit the returned list.
+        for work in works[1:]:
+            need(work.wait() is not False, exchange['destination_rank'], exchange, 'surplus fake Work failed')
+        works = works[:1]
     completion = CopyCompletion(destination.device, ready, exchange)
     return [OrderedWork(work, completion) for work in works]
 
@@ -76,6 +82,8 @@ class ContextOperands:
         self.manifest, self.reference = manifest, reference
         self.io_range, self.device = io_range, torch.device(device)
         self.capture = load_module('cp_boundary', Path(__file__).resolve().parents[3] / 'megatron/profiler/core020_capture.py')
+        self.native_batch = False
+        self.copy_release = self.preload_release = None
         self.ordinal, self.active, self.parent = 0, False, None
 
     @classmethod
@@ -90,6 +98,16 @@ class ContextOperands:
         need(reference.get('logical_rank') == rank and reference.get('case') == case.name and
              len(reference['steps']) == case.steps, rank, 'manifest binding', 'wrong rank audit')
         replay = cls(case, directory, 'timed' if timed else 'strict', manifest=manifest, reference=reference, **kwargs)
+        if attention is not None:
+            from attention_elapsed_plan import rules
+            layout = rules()['layout']
+            for sample in reference['steps']:
+                need(all(all(row['layout'].get(k) == v for k, v in layout.items()) for row in sample['context_exchanges']),
+                     rank, 'dispatch registration', 'no TE dispatch sites for this qualified layout/backend')
+                counts = sample['context_writer']['batch_handle_counts']
+                batches = len(sample['context_exchanges']) // 2  # one send and one receive
+                need(counts == {'1': batches}, rank, 'native Work inventory', f'expected one Work per batch: {counts}')
+            replay.native_batch = True
         replay.harness_source_drift = {'context_native': drift}
         return replay
 
@@ -140,7 +158,8 @@ class ContextOperands:
                 self.blocks[block_name(ep), ep['comm_func']] = (
                     self.stage(loaded) if received else loaded)
         if self.device.type == 'cuda':
-            self.preloaded = torch.cuda.current_stream(self.device).record_event()
+            producer = torch.cuda.current_stream(self.device)
+            self.preloaded = self.preload_release(producer) if self.preload_release else producer.record_event()
 
     def stage(self, wire):
         return torch.frombuffer(wire, dtype=self.dtype).to(self.device)
@@ -215,7 +234,8 @@ class ContextOperands:
                 del data, block
             return works
         ep, dest, key = next(item for item in pending if item[0]['comm_func'] == 'irecv')
-        return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep)
+        return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep,
+                            native_batch=self.native_batch, release=self.copy_release)
 
     def check_local_send(self, tensor, key, ep, layout):
         block = cpu_block(tensor)
