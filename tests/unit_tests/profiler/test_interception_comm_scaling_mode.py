@@ -21,8 +21,11 @@ def _load_cmd_module():
 
 
 def _load_interception_module(cmd_module):
-    # Inject lightweight package stubs so interception_comm.py can import CMD
-    megatron_pkg = sys.modules.setdefault("megatron", types.ModuleType("megatron"))
+    # Inject lightweight package stubs so interception_comm.py can import CMD.
+    # The real package must stay in sys.modules: a plain module has no __path__, so a
+    # stub under this name makes every later "megatron.core" import in the same
+    # interpreter fail with "megatron is not a package".
+    import megatron as megatron_pkg
     profiler_pkg = sys.modules.setdefault("megatron.profiler", types.ModuleType("megatron.profiler"))
     setattr(profiler_pkg, "cmd", cmd_module)
     setattr(megatron_pkg, "profiler", profiler_pkg)
