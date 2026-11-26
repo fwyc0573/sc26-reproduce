@@ -49,8 +49,9 @@ price basis for the third is **chosen but its producer and reader are not built*
 positive path into the numerical simulator and is pure CPU work; and the fit screen route for the
 fifth is built and demonstrably refused by every formal consumer, but no rung has been measured, so
 there is no fit verdict. The per-rank elapsed allocation bound the replay matrix needs also has no
-owner and no evidence, and the fit route cannot supply it. The first fit rung needs about 19 GPU
-workers at a peak of four H800 cards and roughly 4.2 GPU-hours.
+owner and no evidence, and the fit route cannot supply it. The first fit rung needs about 27 GPU
+workers and 84 GPU allocations at a peak of eight H800 cards and roughly 8.5 GPU-hours, resized on
+2026-11-26 when the ladder moved onto four pipeline stages.
 
 **The lead's pre-measurement estimate of the fit, 2026-11-26.** This is arithmetic on the observed
 short-case figures, not a measurement, and the screen below is what decides. It is recorded here

@@ -9423,18 +9423,32 @@ distinguished from a crash, and a failed screen observer leaves its own child un
 controller collects the other slots, so an auxiliary fault cannot cancel healthy work or finance the
 next rung.
 
-**The GPU ask, which is what I need from the user.** One rung is 3 modes times 2 repetitions times
-2 cases, so 12 logical measurements. Because each native measurement is distributed and each strict
-repetition needs its own singleton worker, that is 16 measurement workers, plus 2 recorders and —
-given today's missing wire evidence — one four-GPU structural capture: **19 GPU workers and 42
-individual GPU allocations per rung, at a peak concurrency of four H800 cards**, well inside the
-aggregate ceiling of eight. Both rungs double that to 38 workers and 84 allocations. The duration
-proxy, built from non-acceptance short two-rank history rather than from any long measurement, is
-about **4.2 GPU-hours for the first rung** and 8.48 for both, plus roughly an hour of CPU
-qualification, host gates and queueing. The inputs are 72 s per structural or ordinary native worker,
-1,429 s per pilot recorder, 1,009 s per CPU qualifier and 585 s per singleton. Longer sequences,
-profiling, cold starts and operand traffic can all raise it, so this sizes a request and is not an
-upper bound.
+**The GPU ask. Resized 2026-11-26 when the ladder moved onto four pipeline stages.** The figures
+below replace the two-stage ones this paragraph carried earlier; those were 19 workers, 42
+allocations, a peak of four cards and 4.2 GPU-hours per rung, and they described a geometry we have
+decided against. A strict replay is a singleton worker per pipeline stage, so four stages quadruple
+that part of the count rather than leaving it at two.
+
+One case schedules **12 measurement children**: timing-off and native-profiled are distributed jobs
+at two repetitions each, which is 4 children, and strict replay is one singleton per stage at two
+repetitions, which is 8. A paired rung is therefore **24 measurement children, plus 2 recorders and
+one eight-GPU structural capture — 27 GPU workers and 84 individual GPU allocations**. The
+allocations divide as 24 for the control case at world 4, 40 for the experiment case at world 8, 12
+for the two recorders and 8 for the capture. **Peak concurrency is eight H800 cards**, which is the
+aggregate ceiling, reached by the experiment case's distributed jobs; the launcher submits in
+sequence and never exceeds it. Only the experiment case needs wire evidence, because
+`prepare_wire` requires a context-parallel degree above one, so there is one capture per rung and
+not two.
+
+The duration proxy keeps the same per-worker inputs as before — 72 s per structural or ordinary
+native worker, 1,429 s per pilot recorder, 1,009 s per CPU qualifier and 585 s per singleton — and
+rises only because the counts and world sizes did: **30,540 GPU-seconds, about 8.5 GPU-hours per
+rung** and 17 for both, plus roughly an hour of CPU qualification, host gates and queueing. As a
+check on the arithmetic, the retired two-stage figure recomputes to 4.24 GPU-hours from the same
+inputs, so one four-stage rung costs what both two-stage rungs would have. Wall-clock elapsed is
+longer than any single worker and depends on platform queueing, which this proxy does not model.
+The inputs come from non-acceptance short two-rank history, not from any long measurement, so this
+sizes a request and is not an upper bound.
 
 Everything about actual device execution remains NOT_RUN: the memory peaks, allocator variability,
 the long wire qualification, store throughput and the spending decision. No authorization to spend
@@ -9562,3 +9576,47 @@ The two-stage cases stay registered and keep their receipts; the two `screen-v3`
 two-stage full-depth pair are now unused rather than wrong, and stay on disk as the record of a route
 not taken. Readiness for the four names the new ladder uses is published as `screen-v4`, again 1,703
 sources per manifest with no disagreements, with `screen-v3` and earlier slots unchanged.
+
+
+### The first four-stage rung is on the machine, 2026-11-26
+
+The fit screen's first real-machine measurement is running. This is the evidence the user authorized
+when they allowed the parallel configuration to be changed so the hijacked Megatron runs without
+running out of memory, and allowed a larger submission for the full-topology test.
+
+**Route.** One authorized launcher, `tests/integration/megatron_fidelity/submit_fit_screen.py
+--execute --validator-seconds 1800 --prepare-missing-wire`, started detached on the host through the
+`ds4-exec` executor under label `cp2-pp4-fit-1126a`, because platform submission and Gloo process
+groups both fail in the lead's network namespace. The launcher submits the rung's jobs in sequence
+itself and never exceeds eight cards. `--validator-seconds` is an administrative deadline for the
+post-run reader only; nothing in this run can cancel healthy training on a validator verdict.
+
+**The dry run, which created nothing.** `submit_target_overlap_operands.py --case
+dense_te_cp2_s4096_pp4 --capture-exchanges --dry-run` reported `job_created` false, 8 GPU, 64 CPU,
+256 GB, `capture_exchanges` true, 1,833 sources bound by hash, the `codesign-exp` cloud mount, and
+one command at world size 8, 15 steps, 4 microbatches. Its training arguments carry `--num-layers 32`,
+`--seq-length 4096`, `--context-parallel-size 2`, `--pipeline-model-parallel-size 4`,
+`--transformer-impl transformer_engine`, micro-batch 1, global batch 4, 15 train iterations. The GPU
+admission audit counted 39 known jobs with **none active**, requested 8 against a limit of 8, and
+returned `blockers []` with no excluded nodes. A directory listing taken before and after the dry run
+was byte-identical, so no plan, receipt, business or verified file was created by it.
+
+**The submission.** Job `exp-1127-014331-902793`, created `2026-11-26T17:43:31Z`, one worker, 8 GPU.
+Its receipt records the pinned target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268` from
+`/data/ycfeng/tmp/megatron-target-685fb8b`, the expected NFS source `100.96.128.195:/data/ycfeng`,
+which is this host, and a cloud output directory under `/mnt/codesign-exp/ycfeng`. Its
+`configuration_sha256` begins `51510be7b360d0bd`, which is the sha256 of the frozen four-stage
+context-parallel-2 32-layer configuration, so the geometry on the machine is the one the ladder
+intends and not an older case. Scope recorded on the receipt: one native training run with the final
+step traced, context-parallel launch endpoints and dense bucket membership, and **no operand
+qualification or timing claim**.
+
+**What this job decides.** It is simultaneously the wire evidence the measurement children require
+and the out-of-memory test. The prediction to check it against is a peak near **50,704 MiB against
+81,920 MiB** per card. The units matter: the target's reporter divides by 1024 squared while
+labelling its output "memory (MB)", so every logged figure is MiB and the card is 81,920, not 85,899.
+If the capture fails, `walk` raises before any measurement child is submitted and publishes an
+incomplete receipt, so a failure costs one eight-GPU job rather than a rung.
+
+Everything downstream remains NOT_RUN: the memory peaks, allocator variability between repetitions,
+the host wire gate, store throughput and the spending decision.
