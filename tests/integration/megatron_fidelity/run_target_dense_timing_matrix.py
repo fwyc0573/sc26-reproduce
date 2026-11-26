@@ -1,116 +1,91 @@
-"""Run one formal Dense rank's twelve fresh processes and retain strict verdicts."""
+"""Execute a single frozen attempt. All placement and file checks are outside training."""
 
 import argparse
-from collections import Counter
-from datetime import datetime, timezone
+from importlib.metadata import version
 import json
 import os
 from pathlib import Path
-import re
+import platform
 import subprocess
 import sys
+import time
 
 import target_dense_timing_matrix as timing
-from target_timing_cases import get_case, socket_path
+from target_timing_cases import socket_path
+from target_timing_release import MatrixRelease, attempt_rows, check_board, check_placement, ref, strict_verdict, utc
 
 
-def run_strict_state_replay(matrix, rank, rows, report, save, runner=subprocess.run):
-    """Require one untimed exact state replay before overlap timing windows."""
-    case = get_case(matrix["case"])
-    timing.require(case.configuration is not None, "Strict state preflight requires case-bound operands")
-    first = rows[0]
-    command = list(first["command"])
-    timing.require(command[0] == timing.PYTHON and "--timing-mode" in command,
-                   "Overlap strict replay must derive from the registered fake worker command")
-    del command[command.index("--timing-mode"):command.index("--timing-mode") + 2]
-    strict_directory = Path(matrix["cloud_directory"]) / f"rank{rank}" / "strict_state_replay"
-    output_directory = strict_directory / "samples"
-    command[command.index("--output-directory") + 1] = str(output_directory)
-    strict_directory.mkdir(parents=True, exist_ok=False)
-    temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / "strict-state"
-    timing.require(len(socket_path(temporary).encode()) <= 107, "Strict replay AF_UNIX socket path too long")
-    temporary.mkdir(parents=True, exist_ok=False)
-    env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
-               TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")
-    log = strict_directory / "strict.log"
-    with log.open("x") as stream:
-        completed = runner(command, cwd=timing.TARGET, env=env, stdout=stream, stderr=subprocess.STDOUT)
-    timing.require(completed.returncode == 0, f"Overlap strict state replay failed; log={log}")
-    business_path = output_directory / "business.json"
-    audit_path = output_directory / "audit" / f"rank{rank}.json"
-    timing.require(business_path.is_file() and audit_path.is_file(),
-                   "Overlap strict state replay did not publish its business and audit reports")
-    verdict = json.loads(business_path.read_text())
-    comparison = verdict.get("comparison", {})
-    steps = comparison.get("steps", [])
-    if case.overlap_grad_reduce:
-        policy_matches = (comparison.get("state_comparison_policy") ==
-            "pre_dp_grads_observational_native_capture_waits_for_bucket_reductions"
-            and comparison.get("excluded_state_fields") == ["pre_dp_grads"])
-    else:
-        policy_matches = not comparison.get("excluded_state_fields") and all(
-            step.get("fields_equal", {}).get("pre_dp_grads") is True for step in steps)
-    timing.require(verdict.get("case") == case.name and verdict.get("passed")
-                   and verdict.get("execution_completed") and comparison.get("exact")
-                   and len(steps) == 15 and all(step.get("exact") for step in steps) and policy_matches,
-                   "Strict replay did not exactly match native per-step state under the registered policy")
-    result = {"passed": True, "execution_completed": True, "case": case.name, "rank": rank,
-        "comparison": comparison, "business": str(business_path), "audit": str(audit_path),
-        "business_sha256": timing.sha256(business_path), "audit_sha256": timing.sha256(audit_path),
-        "command": command, "returncode": completed.returncode}
-    report["strict_state_replay"] = result
-    save()
-    return result
+def placement(plan):
+    fields = ["name", "uuid", "driver_version", "clocks.current.sm", "power.limit", "pci.device_id", "memory.total"]
+    line = subprocess.check_output(["nvidia-smi", "--query-gpu=" + ",".join(fields), "--format=csv,noheader"], text=True).strip()
+    timing.require(len(line.splitlines()) == 1, "Worker needs one physical GPU")
+    model, uuid, driver, clock, power, pci, memory = line.split(", ")
+    policy = plan["policy"]["runtime"]
+    # CPU quota and the image digest are independently checked on the live task spec.
+    runtime = {"model": model, "driver": driver, "image": os.environ["REPLAY_IMAGE"], "interpreter": sys.executable,
+               "python": platform.python_version(), "libraries": {k: version(k) for k in policy["libraries"]},
+               "cpu": int(os.environ["POD_CPU_LIMIT"]), "omp_threads": int(os.environ["OMP_NUM_THREADS"]),
+               "mkl_threads": int(os.environ["MKL_NUM_THREADS"])}
+    observed = {"node": os.environ["KUBEBRAIN_NODE_NAME"], "uuid": uuid, "runtime": runtime,
+                "pci_device_id": pci, "memory": memory, "sm_clock": clock, "power_limit": power}
+    check_placement(observed, plan)
+    return observed
 
 
-def run_commands(rows, report, save, runner=subprocess.run):
+def same_device(before, after):
+    timing.require(all(before[k] == after[k] for k in ("node", "uuid", "runtime", "pci_device_id", "memory")),
+                   "Unit changed node, GPU or runtime")
+
+
+def run_commands(rows, report, save, runner=subprocess.run, observe=None):
     for ordinal, row in enumerate(rows):
         result = report["commands"][ordinal]
-        directory = Path(row["directory"])
         try:
-            directory.mkdir(parents=True, exist_ok=False)
-            temporary = Path(os.environ.get("TMPDIR", "/workspace/tmp")) / f"{ordinal:02d}"
-            if row.get("case"):
+            strict = row["tag"] == "strict"
+            directory = Path(row["log"]).parent
+            if not strict:
+                directory.mkdir(parents=True, exist_ok=False)
+            temporary = Path(os.environ["TMPDIR"]) / f"{ordinal:02d}"
+            if row.get("case") or strict:
                 timing.require(len(socket_path(temporary).encode()) <= 107, "Worker AF_UNIX socket path too long")
             temporary.mkdir(parents=True, exist_ok=False)
             env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
                        TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")
-            result["started_at"] = datetime.now(timezone.utc).isoformat()
+            if observe:
+                result["placement"] = observe()
+                same_device(report["placement"], result["placement"])
+            result.update(verdict="RUNNING", started_at=utc())
+            save()
             with Path(row["log"]).open("x") as output:
-                completed = runner(row["command"], cwd=timing.TARGET, env=env,
-                                   stdout=output, stderr=subprocess.STDOUT)
-            result["returncode"] = completed.returncode
-            result["execution_completed"] = completed.returncode == 0
-            profile = Path(row["profile"]) if row["profile"] else None
-            result["profile_bytes"] = profile.stat().st_size if profile and profile.exists() else 0
-            business = Path(row["rank_business"])
-            trace = Path(row["trace"])
-            if business.exists():
-                verdict = json.loads(business.read_text())
-                samples = verdict.get("samples", [])
-                result.update(recorded_steps=verdict.get("recorded_steps"),
-                              measured_steps=sum(bool(sample.get("measured")) for sample in samples),
-                              coarse_records=sum(len(sample.get("commands", [])) for sample in samples),
-                              pipeline_receives=verdict.get("pipeline_receives"),
-                              strict_reductions=len(verdict.get("reductions", [])))
-                result["rank_business_sha256"] = timing.sha256(business)
-            if trace.exists():
-                names = Counter(match.group(1) for line in trace.read_text().splitlines()
-                                if (match := re.match(r"rank:\d+:([a-z_]+)\(", line)))
-                result.update(raw_records=sum(names.values()), pp_records=sum(
-                    names[name] for name in ("send_forward", "recv_forward", "send_backward", "recv_backward")))
-            timing.require(completed.returncode == 0, f"Fake command exited {completed.returncode}; log={row['log']}")
-            timing.require(business.is_file() and trace.is_file(), "Fake command did not publish business/trace outputs")
-            result.update(timing.validate_capture(verdict, row, trace.read_text().splitlines()))
-            timing.require(not row["expected"]["profile_required"] or result["profile_bytes"] > 0, "Missing/empty Nsight profile")
+                result["returncode"] = runner(row["command"], cwd=timing.TARGET, env=env,
+                                            stdout=output, stderr=subprocess.STDOUT).returncode
+            timing.require(result["returncode"] == 0, f"Replay failed; log={row['log']}")
+            business = json.loads(Path(row["rank_business"]).read_text())
+            names = ["log", "rank_business"]
+            if strict:
+                audit = json.loads(Path(row["audit"]).read_text())
+                strict_verdict(timing.get_case(report["case"]), report["rank"], business, audit)
+                result["strict_business"] = business
+                result["audit_window"] = {"logical_rank": audit["logical_rank"], "execution_completed": audit["execution_completed"],
+                                          "steps": [step["iteration"] for step in audit["steps"]]}
+                names.append("audit")
+            else:
+                result.update(timing.validate_capture(business, row, Path(row["trace"]).read_text().splitlines()))
+                names.append("trace")
+                if row["profile"]:
+                    timing.require(Path(row["profile"]).stat().st_size > 0, "Empty Nsight profile")
+                    names.append("profile")
+            result["artifacts"] = {name: ref(row[name]) for name in names}
+            if observe:
+                result["finished_placement"] = observe()
+                same_device(report["placement"], result["finished_placement"])
             result.update(verdict="PASS", passed=True)
         except Exception as error:
-            result.update(verdict="FAIL", passed=False, error_type=type(error).__name__, error=str(error))
+            result.update(verdict="FAIL", passed=False, error=str(error))
             report.update(passed=False, execution_completed=False, failed_command=row["tag"])
-            save()
             return result.get("returncode") or 1
         finally:
-            result["finished_at"] = datetime.now(timezone.utc).isoformat()
+            result["finished_at"] = utc()
             save()
     report.update(passed=True, execution_completed=True)
     save()
@@ -119,59 +94,52 @@ def run_commands(rows, report, save, runner=subprocess.run):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--matrix", type=Path, default=timing.DEFAULT_MATRIX)
-    parser.add_argument("--rank", type=int, choices=range(8), required=True)
-    options = parser.parse_args()
-    matrix_path = options.matrix.resolve()
-    matrix = json.loads(matrix_path.read_text())
-    timing.validate_matrix(matrix)
-    case = get_case(matrix.get("case", "dense"))
-    rank = options.rank
-    timing.require(rank in range(case.world), "Rank outside case")
-    directory = Path(matrix["cloud_directory"]) / f"rank{rank}"
+    parser.add_argument("--matrix", type=Path, required=True)
+    parser.add_argument("--matrix-sha256", required=True)
+    parser.add_argument("--rank", type=int, required=True)
+    parser.add_argument("--unit", required=True)
+    parser.add_argument("--attempt", type=int, required=True)
+    args = parser.parse_args()
+    release = MatrixRelease(args.matrix, args.matrix_sha256, cloud=True)
+    plan = release.plan
+    key = (args.rank, args.unit, args.attempt)
+    directory, rows = attempt_rows(plan, *key)
+    owner = release.read(release.file("submission", *key))
+    deadline = time.monotonic() + 120
+    while not owner.get("replica_uid") and time.monotonic() < deadline:
+        time.sleep(1)
+        owner = json.loads(release.file("submission", *key).read_text())
+    release.identified(owner, *key)
     directory.mkdir(parents=True, exist_ok=False)
-    business_path = timing.TASK / f"{case.prefix}_timing_business_{matrix['marker']}_rank{rank}.json"
-    receipt_path = timing.TASK / f"{case.prefix}_timing_submission_{matrix['marker']}_rank{rank}.json"
-    rows = [row for row in matrix["commands"] if row["rank"] == rank]
-    report = {"rank": rank, "python": sys.version, "matrix": str(matrix_path), "receipt": str(receipt_path),
-              "worker_node": os.environ.get("KUBEBRAIN_NODE_NAME"), "passed": False, "execution_completed": False,
-              "scope": "Formal fake timing inputs and attribution controls; not a Q6 accuracy verdict.",
-              "commands": [dict(row, verdict="NOT_RUN", passed=False, returncode=None, profile_bytes=0,
-                                recorded_steps=None, measured_steps=None, coarse_records=None,
-                                pp_records=None, raw_records=None, pipeline_receives=None, strict_reductions=None)
-                           for row in rows]}
-    timing.write_json(business_path, report, exclusive=True)
+    path = release.file("business", *key)
+    report = {**release.identity(*key), "started_at": utc(), "passed": False, "execution_completed": False,
+              "name": os.environ["KUBEBRAIN_RJOB_NAME"], "replica": os.environ["KUBEBRAIN_REPLICA_NAME"],
+              "uid": owner["uid"], "replica_uid": owner["replica_uid"], "dependency": owner["dependency"], "loss": owner["loss"],
+              "commands": [dict(row, verdict="NOT_RUN", returncode=None) for row in rows]}
+    timing.write_json(path, report, exclusive=True)
 
     def save():
-        timing.write_json(directory / "business.json", report)
-        timing.write_json(business_path, report)
+        timing.write_json(path, report)
 
     try:
-        receipt = json.loads(receipt_path.read_text())
-        timing.require(receipt["matrix_sha256"] == timing.sha256(matrix_path)
-                       and receipt["source_sha256"] == matrix["source_sha256"], "Worker matrix/receipt mismatch")
-        report["source_hash_verdict"] = timing.verify_hashes(receipt["source_sha256"])
-        timing.require(all(report["source_hash_verdict"].values()), "Worker start source hashes changed")
-        for alias, original in matrix["source_aliases"].items():
-            timing.require(timing.sha256(alias) == receipt["source_sha256"][original], f"Published operand/qualification changed: {alias}")
-        timing.require(report["worker_node"], "Missing KUBEBRAIN_NODE_NAME")
-        timing.require(report["worker_node"] not in receipt["excluded_nodes"], "Worker scheduled on an excluded task node")
-        gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,uuid,driver_version", "--format=csv,noheader"],
-                             capture_output=True, text=True, check=True).stdout.strip()
-        report["gpu"] = gpu
-        timing.require(len(gpu.splitlines()) == 1 and "H800" in gpu, "Worker requires exactly one H800")
-        save()
-        if case.configuration is not None:
-            run_strict_state_replay(matrix, rank, rows, report, save)
-        code = run_commands(rows, report, save)
+        timing.require(owner["name"] == report["name"] and owner["replica"] == report["replica"] and owner["source_sha256"] == plan["source_sha256"] and
+                       all(timing.verify_hashes(plan["source_sha256"]).values()), "Worker owner or source freeze changed")
+        report["placement"] = placement(plan)
+        timing.require(report["placement"]["node"] not in owner["excluded_nodes"], "Excluded task node")
+        timing.require(owner["loss"] == release.attempt(*key) and owner["dependency"] == release.dependency(*key[:2]),
+                       "Worker strict certificate or replacement decision changed")
+        if owner["dependency"]:
+            strict = release.linked(owner["dependency"], release.file("unit", args.rank, "strict"))
+            check_board(strict["placement"], report["placement"])
+        initial = release.artifacts.get(plan["rank_inputs"][str(args.rank)]["initial"]["path"])
+        report["initial_sha256"] = release.inputs(args.rank, initial)
+        return run_commands(rows, report, save, observe=lambda: placement(plan))
     except Exception as error:
-        report.update(passed=False, execution_completed=False, error_type=type(error).__name__, error=str(error))
-        code = 1
+        report.update(error=str(error), passed=False, execution_completed=False)
+        return 1
     finally:
+        report["finished_at"] = utc()
         save()
-    if code == 0:
-        print("TARGET_DENSE_TIMING_MATRIX_WORKER_PASS", rank, 12, flush=True)
-    return code
 
 
 if __name__ == "__main__":

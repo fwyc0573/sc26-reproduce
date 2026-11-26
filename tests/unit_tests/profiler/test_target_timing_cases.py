@@ -90,10 +90,17 @@ def test_all_rank_commands_counts_order_and_short_socket(modules, monkeypatch, t
         assert expected["raw_records"] == ((420 if rank < 4 else 500) if timed else 0)
         assert row["command"][row["command"].index("--case") + 1] == case
         assert expected["profile_required"] == (row["mode"] in ("nvtx", "on_nvtx"))
-    _, command = modules.submit.worker_command(tmp_path / "matrix.json", {"case": case, "marker": "fresh", "cloud_directory": "new"}, rank)
-    temporary = f"/tmp/q6-{specification.tp}-r{rank}"
-    assert f"export TMPDIR={temporary}\n" in command[2]
-    assert all(len(modules.cases.socket_path(temporary + f"/{index:02d}").encode()) <= 107 for index in range(12))
+    monkeypatch.setitem(modules.timing.REPLAY_MINUTES, case, {
+        f"rank{r}/{unit}": 1 for r in range(specification.world) for unit in ("strict", "rep0", "rep1", "rep2")})
+    release = SimpleNamespace(case=specification, path=tmp_path / "matrix.json", sha="0" * 64, plan={
+        "policy": modules.timing.REPLAY_POLICY, "cloud_directory": "new", "commands": rows,
+        "units": modules.timing.unit_contract(specification)})
+    for unit in ("strict", "rep0", "rep1", "rep2"):
+        command = modules.submit.worker_command(release, rank, unit, 0)
+        temporary = f"/workspace/tmp/r{release.sha[:10]}-{rank}-{unit}-0"
+        assert f"export TMPDIR={temporary}\n" in command[2]
+        assert f"--rank {rank} --unit {unit} --attempt 0" in command[2]
+        assert all(len(modules.cases.socket_path(temporary + f"/{index:02d}").encode()) <= 107 for index in range(4))
 
 
 def test_dense_registry_preserves_default_protocol_and_command_order(modules):
@@ -112,12 +119,10 @@ def test_registry_matrix_preparation_with_qualified_fixtures(modules, monkeypatc
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
     native_fixture(modules, case, tmp_path, monkeypatch)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])
-    plan = modules.timing.prepare_matrix(case)
-    modules.timing.validate_matrix(plan)
-    assert len(plan["commands"]) == 96 and len(plan["formal_simulator_inputs"]) == 24
-    assert plan["resources"]["gpu"] == 1 and plan["resources"]["aggregate_gpu_limit"] == 8
-    assert plan["prerequisite_evidence"]["timing_deterministic_backward"] is True
-    assert plan["prerequisite_evidence"]["audit_deterministic_backward"] is True
+    evidence = modules.timing.prerequisites([tmp_path / "configuration.json"], case)
+    assert evidence["timing_deterministic_backward"] and evidence["audit_deterministic_backward"]
+    with pytest.raises(ValueError, match="estimate"):
+        modules.timing.prepare_matrix(case, "fresh")
 
 
 class Resources(SimpleNamespace):
@@ -351,9 +356,14 @@ def test_qwen_cpu_launcher_prepares_case_bound_zero_gpu_dry_run(modules, monkeyp
         "simulated_step_error_limit": .1, "trimming": False, "scaling": False}}))
     source = modules.timing.ROOT / "tests/integration/megatron_fidelity/target_timing_cases.py"
     monkeypatch.setattr(modules.cpu, "source_files", lambda *args, **kwargs: [source])
+    if kind in ("formal", "admission"):
+        with pytest.raises(ValueError, match="released-unit matrix"):
+            modules.cpu.prepare_plan(kind, "cpu", matrix, tmp_path, native_marker="native", matrix_sha256=modules.timing.sha256(matrix))
+        assert not (tmp_path / f"{specification.prefix}_q6_plan_cpu.json").exists()
+        return
     plan = modules.cpu.prepare_plan(kind, "cpu", matrix, tmp_path, native_marker="native")
     assert plan["case"] == case and plan["native_marker"] == "native" and plan["gpu"] == 0
-    assert len(plan["prerequisites"]) == {"native": 1, "formal": 9, "admission": 0}[kind]
+    assert len(plan["prerequisites"]) == 1
     forbidden = lambda *args, **kwargs: pytest.fail("CPU dry-run cannot query or submit")
     result = modules.cpu.execute(plan, True, Resources, Job, forbidden, Workers, forbidden)
     assert result["dry_run"] and not result["job_created"]

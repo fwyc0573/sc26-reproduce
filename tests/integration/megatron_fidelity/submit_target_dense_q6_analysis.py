@@ -13,6 +13,7 @@ import stat
 
 from analyze_target_dense_q6 import CLOUD_BASE, PYTHON, ROOT, TASK, read_json, sha256, write_json
 import target_dense_timing_matrix as timing
+from target_timing_release import MatrixRelease
 from target_timing_cases import CASES, get_case
 
 
@@ -30,19 +31,22 @@ def verify_sources(hashes):
             raise ValueError("CPU worker source is not world-readable/traversable: " + filename)
 
 
-def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="dense", native_marker=None):
+def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="dense", native_marker=None,
+                          matrix=None, matrix_sha256=None):
     case = get_case(case)
     native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
-    if kind == "admission":
-        return []
+    if kind in ("formal", "admission"):
+        timing.require(matrix_sha256, "Replay analysis needs the frozen matrix SHA-256")
+        path = matrix or Path(task) / f"{case.prefix}_timing_plan_{matrix_marker}.json"
+        release = MatrixRelease(path, matrix_sha256)
+        timing.require(release.case == case and release.marker == matrix_marker, "Foreign matrix identity")
+        return list(map(Path, release.resolve(kind, native_marker)["chain"]))
     filenames = [task / "target_dense_native_nvtx_submission_20261119dw.json"]
     if case.name != "dense":
         if not native_marker:
             raise ValueError("Case analysis needs the native timing marker")
         filenames = [task / f"{case.prefix}_native_timing_submission_{native_marker}.json"]
-    if kind == "formal":
-        filenames.extend(task / f"{case.prefix}_timing_submission_{matrix_marker}_rank{rank}.json" for rank in range(case.world))
-    elif kind != "native":
+    if kind != "native":
         raise ValueError("CPU job kind must be native or formal")
     for filename in filenames:
         receipt = read_json(filename)
@@ -50,10 +54,6 @@ def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="de
             raise ValueError("Capture reader is not terminal and released: " + str(filename))
         if receipt["terminal"]["phase"] != "Succeeded" or receipt.get("owner_exit_code") != 0:
             raise ValueError("Analysis requires successfully completed capture inputs: " + str(filename))
-        if filename.name.startswith(case.prefix + "_timing_submission_"):
-            rank = int(filename.stem.rsplit("rank", 1)[1])
-            if receipt.get("rank") != rank or receipt.get("source_hashes_unchanged") is not True:
-                raise ValueError("Formal capture rank/released source evidence is inconsistent: " + str(filename))
     return filenames
 
 
@@ -69,14 +69,15 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
         "target_dense_residuals.py", "analyze_nsys_launches.py", "analyze_old_dense_native_controls.py",
         "build_active_compute_trace.py", "prepare_old_dense_simulation.py", "compare_old_dense_simulation.py",
         "analyze_old_dense_controls.py", "run_old_dense_native_controls.py", "simulate_trace_step.py",
-        "target_dense_timing_matrix.py", "submit_qwen_parallel_capture.py", "target_timing_cases.py")}
+        "target_dense_timing_matrix.py", "target_timing_release.py", "submit_qwen_parallel_capture.py", "target_timing_cases.py")}
     files.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
     simulator = ROOT / "megatron-sim-engine"
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):
         files.update(path for path in simulator.rglob(suffix) if not any(
             part in ("__pycache__", ".pytest_cache", ".git", "tests", "examples") for part in path.relative_to(simulator).parts))
     case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
-    files.update(require_prerequisites(kind, task, read_json(matrix)["marker"], **case_options))
+    if kind == "native":
+        files.update(require_prerequisites(kind, task, read_json(matrix)["marker"], **case_options))
     files.add(matrix)
     if kind == "admission":
         files.update(Path(filename) for filename in read_json(matrix)["source_sha256"])
@@ -116,7 +117,7 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     return sorted(files)
 
 
-def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None):
+def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None, matrix_sha256=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
     task = Path(task).resolve()
@@ -131,7 +132,13 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
             or protocol["compute_error_limit"] != 0.05 or protocol["simulated_step_error_limit"] != 0.10
             or protocol["trimming"] is not False or protocol["scaling"] is not False):
         raise ValueError("Analysis cannot change the accepted Q6 protocol")
-    prerequisites = require_prerequisites(kind, task, matrix_data["marker"], **case_options)
+    selection = None
+    if kind in ("formal", "admission"):
+        timing.require(matrix_sha256, "Replay analysis needs the frozen matrix SHA-256")
+        selection = MatrixRelease(matrix, matrix_sha256).resolve(kind, native_marker)
+        prerequisites = list(map(Path, selection["chain"]))
+    else:
+        prerequisites = require_prerequisites(kind, task, matrix_data["marker"], **case_options)
     prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.name == "dense"
                   else task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
     if kind == "admission" and case.name != "dense":
@@ -147,8 +154,10 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
         if path.exists():
             raise ValueError("Analysis marker already has local evidence; use a new marker: " + str(path))
     hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy, **case_options)}
+    if selection:
+        hashes.update(selection["chain"])
     verify_sources(hashes)
-    return {"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
+    return {"matrix_sha256": matrix_sha256, "replay_release": selection,"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
             "case": case.name, "native_marker": native_marker,
             "kind": kind, "marker": marker, "matrix": str(matrix), "matrix_marker": matrix_data["marker"],
             "task_directory": str(task), "data_root": str(CLOUD_BASE), "output_directory": str(output),
@@ -245,7 +254,8 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
     verify_sources(plan["source_sha256"])
     case = get_case(plan.get("case", "dense"))
     case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": plan["native_marker"]}
-    require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], **case_options)
+    require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], matrix=plan["matrix"],
+                          matrix_sha256=plan["matrix_sha256"], **case_options)
     write_json(plan["plan_path"], plan)
     receipt = {**plan, "plan_sha256": plan_hash, "command": command,
                "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
@@ -304,12 +314,14 @@ def main():
     parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--native-marker")
     parser.add_argument("--matrix", type=Path)
+    parser.add_argument("--matrix-sha256")
     parser.add_argument("--fake-residual-policy", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case)
     matrix = options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
-    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker)
+    timing.require(read_json(matrix).get("case", "dense") == case.name, "Requested case differs from matrix")
+    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker, matrix_sha256=options.matrix_sha256)
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
     from steptron.utils.stepmind_control import RJobWorkers

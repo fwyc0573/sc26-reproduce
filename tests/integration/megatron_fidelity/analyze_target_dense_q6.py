@@ -19,6 +19,7 @@ from build_active_compute_trace import convert_trace, trace_utils
 from prepare_old_dense_simulation import rebase_step_trace
 from target_dense_q6 import PHASES, compare_compute, compare_steps, compare_overlap, error, render_markdown, spread
 import target_dense_timing_matrix as timing
+from target_timing_release import MatrixRelease
 from target_timing_cases import CASES, get_case
 
 
@@ -56,6 +57,7 @@ class Inputs:
     def __init__(self, root):
         self.root = Path(root).resolve()
         self.sources = {}
+        self.expected = {}
 
     def resolve(self, filename):
         path = Path(filename)
@@ -69,6 +71,8 @@ class Inputs:
     def bind(self, filename, expected=None):
         path = self.resolve(filename)
         actual = sha256(path)
+        if str(path) in self.expected and actual != self.expected[str(path)]:
+            raise ValueError("Input differs from the producer digest: " + str(path))
         if expected is not None and actual != expected:
             raise ValueError("Input hash differs from its retained evidence: " + str(path))
         self.sources[str(path)] = actual
@@ -516,7 +520,6 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
 
 
 def analyze_admission(inputs, matrix, output):
-    timing.validate_matrix(matrix)
     case = get_case(matrix.get("case", "dense"))
     options = {} if case.name == "dense" else {"case": case.name}
     selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
@@ -570,10 +573,10 @@ def main():
     parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--native-marker")
     parser.add_argument("--matrix", type=Path)
+    parser.add_argument("--matrix-sha256")
     parser.add_argument("--data-root", type=Path, default=Path("/data/ycfeng/tmp/sc26-dense-compare-inputs-20261119"))
     parser.add_argument("--output-directory", type=Path)
     parser.add_argument("--fake-residual-policy", type=Path)
-    parser.add_argument("--partial-formal", action="store_true")
     options = parser.parse_args()
     if options.job_plan and (not options.plan_sha256 or sha256(options.job_plan) != options.plan_sha256):
         raise ValueError("CPU analysis requires the exact source-bound job plan")
@@ -586,14 +589,15 @@ def main():
         from submit_target_dense_q6_analysis import require_prerequisites, verify_sources
 
         verify_sources(plan["source_sha256"])
-        require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], **prerequisite_options)
+        if plan["kind"] == "native":
+            require_prerequisites("native", Path(plan["task_directory"]), plan["matrix_marker"], **prerequisite_options)
         options.kind = plan["kind"]
         options.data_root = Path(plan["data_root"])
         options.output_directory = Path(plan["output_directory"])
         options.fake_residual_policy = Path(plan["fake_residual_policy"]) if plan.get("fake_residual_policy") else None
     if options.output_directory is None:
         parser.error("--output-directory or --job-plan is required")
-    if not plan and options.kind in ("native", "formal", "admission"):
+    if not plan and options.kind == "native":
         from submit_target_dense_q6_analysis import require_prerequisites
 
         matrix_path = options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
@@ -603,14 +607,31 @@ def main():
     output = options.output_directory.resolve()
     if plan:
         output.relative_to(CLOUD_BASE)
-    output.mkdir(parents=True, exist_ok=False)
     inputs = Inputs(options.data_root)
+    selection = None
+    if options.kind in ("formal", "admission"):
+        expected = plan["matrix_sha256"] if plan else options.matrix_sha256
+        timing.require(expected, "Replay analysis needs the frozen matrix SHA-256")
+        release = MatrixRelease(plan["matrix"] if plan else options.matrix, expected, cloud=True, locate=inputs.resolve)
+        timing.require(case == release.case, "Foreign matrix case")
+        selection = release.resolve(options.kind, native_marker)
+        timing.require(not plan or selection == plan["replay_release"], "Selected replay release changed since CPU submission")
+        inputs.expected.update({str(inputs.resolve(k)): v for k, v in selection["artifacts"].items()})
+        matrix = {**release.plan, "commands": selection["commands"]}
+        if options.kind == "formal":
+            native = release.plan["prerequisite_evidence"]["native_timing_reference"]
+            alias = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}" / "native_controls.json"
+            inputs.expected[str(inputs.resolve(alias))] = release.plan["source_sha256"][native["business"]]
+    output.mkdir(parents=True, exist_ok=False)
     report = {"schema_version": 1, "kind": options.kind, "python": sys.version,
               "case": case.name,
               "created_at": datetime.now(timezone.utc).isoformat(), "phase_mapping": {phase: sorted(names) for phase, names in case.phases.items()},
               "scope": f"Target {case.name} formal Q6 comparison; final acceptance remains with the lead.",
               "compute_total_scope": "Existing CMD-owned compute union over the complete step, formed independently of phases; residuals remain a separate audited quantity. The residual rule changes qualification, not attribution.",
               "q6_complete": False, "q6_passed": False, "limitations": []}
+    if selection:
+        report["repetition_placements"] = selection["placements"]
+        report["release_sha256"] = selection["chain"]
     try:
         if options.kind == "preview":
             report["scope"] = "DIAGNOSTIC ONLY: zzdj on_nvtx is Nsight-perturbed, not a formal event_on input. dl compute is not residual-qualified."
@@ -634,16 +655,8 @@ def main():
             report["attribution"] = {"native_dw" if case.name == "dense" else "native_reference": native}
             report["native_compute_qualified"] = native["qualified_compute"]
         if options.kind == "admission":
-            matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
-            if matrix.get("case", "dense") != case.name:
-                raise ValueError("Admission case differs from timing matrix")
             report.update(analyze_admission(inputs, matrix, output))
         elif options.kind == "formal":
-            matrix = inputs.json(Path(plan["matrix"]) if plan else (options.matrix or TASK / f"{case.prefix}_timing_plan_{case.marker}.json"))
-            if matrix.get("case", "dense") != case.name:
-                raise ValueError("Analysis case differs from timing matrix")
-            if sorted(row["trace"] for row in matrix["commands"] if row["mode"] == "on") != sorted(matrix["formal_simulator_inputs"]):
-                raise ValueError("Formal simulator inputs differ from the settled on-only matrix")
             policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
             report.update(analyze_formal(inputs, matrix, native, actual, output, policy))
             report["q6_complete"] = report["compute"]["complete"] and report["steps"]["complete"]
@@ -659,20 +672,6 @@ def main():
             report["attribution"] = {"native_dl_diagnostic_unqualified": native_compute}
             report.update(preview(inputs, actual, native_compute, output))
             report["limitations"].append("No staged Nsight profiles: fake GPU-active compute and active_on_nvtx conversion are NOT_RUN.")
-            if options.partial_formal:
-                matrix = inputs.json(timing.DEFAULT_MATRIX)
-                selected = [row for row in matrix["commands"] if row["repetition"] == 0 and row["mode"] == "on"]
-                if not all(inputs.resolve(row["rank_business"]).is_file() and inputs.resolve(row["trace"]).is_file() for row in selected):
-                    report["limitations"].append("Partial formal repetition-0 event_on preview NOT_RUN: all four on directories are not staged.")
-                else:
-                    ranks_by_sample = defaultdict(dict)
-                    for row in selected:
-                        _, lines = capture_samples(inputs, row["rank_business"], row["trace"], row["rank"], "on")
-                        for ordinal, values in lines.items():
-                            ranks_by_sample[ordinal][row["rank"]] = values
-                    simulations = [simulate_sample("event_on", 0, ordinal, ranks, actual[0, ordinal], output / "partial_formal")
-                                   for ordinal, ranks in sorted(ranks_by_sample.items())]
-                    report["partial_formal_preview"] = compare_steps(simulations, (0,))
         if case.family != "dense":
             report["residual_policy_status"] = {"native": case.residual_policies["native"] is not None,
                 "fake": case.residual_policies["fake"] is not None or options.fake_residual_policy is not None}

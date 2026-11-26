@@ -234,3 +234,21 @@ def worker_recipe(prior, temporary, cloud, cpu=8):
 
 def socket_path(temporary):
     return str(Path(temporary) / "pymp-xxxxxxxx/listener-xxxxxxxx")
+
+
+# Operational estimates from 20261126cp1formal2, never from measured samples.
+# Strict: 45.47 min rounded up plus publication margin. Repetition: 4 * 24 + 8
+# min for startup, cold caches, evidence checks and publication (two took 138.86).
+REPLAY_MINUTES = {"dense_te_cp1": {
+    f"rank{rank}/{unit}": minutes for rank in range(2)
+    for unit, minutes in (("strict", 55), ("rep0", 104), ("rep1", 104), ("rep2", 104))}}
+REPLAY_POLICY = {
+    "limit_minutes": 105, "replacement_count": 1, "aggregate_gpu_limit": 8,
+    "external_causes": ["controller_stop", "Preempted", "Evicted"],
+    "pci_device_id": "0x232410DE",  # GH100 H800; exclude the PCIe and H800L device IDs.
+    "runtime": {"model": "NVIDIA H800", "driver": "570.124.06", "image": IMAGE,
+                "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+                "python": "3.12.13", "libraries": {"torch": "2.11.0", "transformer-engine": "2.20.2",
+                                                   "triton": "3.6.0", "numpy": "2.2.6"},
+                "cpu": 8, "omp_threads": 8, "mkl_threads": 8},
+}
