@@ -79,7 +79,7 @@ def test_released_exchange_refuses_before_preload(released_step, fault):
 
 
 @pytest.fixture(scope='module')
-def small_qualification(tmp_path_factory):
+def small_world_qualification(tmp_path_factory):
     """Six endpoints per rank-step, real BF16 files; qualify all four ranks and 15 steps."""
     root = tmp_path_factory.mktemp('cp_operands')
     base = get_case('dense_te_cp2')
@@ -124,7 +124,13 @@ def small_qualification(tmp_path_factory):
     cert, _ = wire.qualify(case, business, audits, blocks, digest)
     qualified = dict(passed=True, execution_completed=True, case=case.name, pilot_steps=None,
                      native_business_sha256=digest, context_manifest=cert)
-    return case, blocks, business, qualified, digest, 0, audits[0]
+    return case, blocks, business, qualified, digest, audits
+
+
+@pytest.fixture(scope='module')
+def small_qualification(small_world_qualification):
+    *qualification, audits = small_world_qualification
+    return *qualification, 0, audits[0]
 
 
 def block_value(step, source, phase, turn):

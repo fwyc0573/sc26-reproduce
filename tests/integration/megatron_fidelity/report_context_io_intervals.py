@@ -1,0 +1,125 @@
+"""Print the existing selective pilot's CMD cuts and same-stream copy bounds, in ms.
+
+Run as a module with the pilot's bound readers first on PYTHONPATH. No capture,
+new receipt, native acceptance input, or budget computation.
+"""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+
+from attention_elapsed_plan import read_plan, require
+from context_operands import admit, protocol, require_release
+from report_attention_landmarks import decoded, read_business, read_sidecar
+from target_timing_cases import get_case
+
+
+def parent_intervals(parent, expected, duration):
+    rows = decoded(parent)
+    raw = rows[-1]['offset_ms']
+    require(parent['exchanges'] == [[ep['invocation'], ep['round'], ep, 1] for ep in expected],
+            'different qualified receives or native Work count')
+    entries = [r for r in rows if r['boundary'] == 'io.entry']
+    exits = [r for r in rows if r['boundary'] == 'io.exit']
+    copies = defaultdict(dict)
+    for r in rows:
+        if r['boundary'] in ('preload.return', 'copy.ready'):
+            markers = copies[r['invocation'], r['block']]
+            require(r['boundary'] not in markers, 'duplicate copy boundary')
+            markers[r['boundary']] = r
+    cuts = []
+    prev = 0.
+    kept = 0.
+    labels = []
+    for enter, leave, pair in zip(entries, exits, parent['command_io'], strict=True):
+        a, b = pair
+        key = enter['invocation'], enter['block']
+        require(key == (leave['invocation'], leave['block']) and enter['site'] and leave['site']
+                and enter['stream'] == leave['stream']
+                and pair == [enter['offset_ms'], leave['offset_ms']] and prev <= a < b <= raw,
+                'range differs from ordered CMD event pair')
+        kept += a - prev
+        prev = b
+        if key[0] is None:
+            cuts.append(f'other:{a:.6f}/{b:.6f}')
+            continue
+        labels.append(key)
+        marks = copies.pop(key)
+        lo, hi = (marks[name] for name in ('preload.return', 'copy.ready'))
+        require(enter['stream'] == lo['stream'] == hi['stream'] and a <= lo['offset_ms'] < hi['offset_ms'] <= b,
+                f'{key}: copy on wrong stream or outside CMD exclusion')
+        cuts.append('/'.join(f'{v:.6f}' for v in (a, lo['offset_ms'], hi['offset_ms'], b)))
+    require(not copies and labels == [(ep['invocation'], ep['round']) for ep in expected],
+            'missing, duplicate or foreign copy')
+    require(abs(kept + raw - prev - duration) <= 0.00501, 'timed complement differs from published CMD duration')
+    return raw, cuts
+
+
+def report_recording():
+    from target_dense_timing_matrix import sha256
+
+    case = get_case('dense_te_cp2')
+    files = case.evidence()
+    business = json.loads(files['native_business'].read_bytes())
+    qualified = json.loads(files['qualification'].read_bytes())
+    owner = json.loads(files['qualification_submission'].read_bytes())
+    spec = protocol(case)
+    command, = [c['command'] for c in business['commands'] if c['case'] == case.name]
+    require(command[command.index('--timing-mode')+1] == 'off' and '--audit-work' in command,
+            'operand recorder did not run in the separate timing-off audit')
+    for rank in range(case.world):
+        require_release(case, owner, sha256(files['qualification']), rank)
+        admit(case, business, qualified, sha256(files['native_business']), rank)
+        for step in business['ranks'][rank]['steps']:
+            i = step['ordinal']
+            sends = [ep for phase in spec.rounds for mb in range(case.microbatches)
+                     for ep in spec.expected(rank, i, phase, mb) if ep['comm_func'] == 'isend']
+            writer = step['context_writer']
+            require(writer['batch_handle_counts'] == {'1': len(sends)} and
+                    sum(ep['payload_bytes'] for ep in sends) == writer['bytes'] == step['operand_file_bytes']['cp']
+                    and 0 < writer['write_seconds'] <= writer['step_seconds'], 'wrong native writer inventory')
+            print(rank, i, f"{writer['step_seconds']:.6f}", f"{writer['write_seconds']:.6f}", writer['bytes'])
+
+
+def report(directory):
+    plan, digest = read_plan(directory / 'plan.json')
+    spec = protocol(get_case(plan['case']).operand_window(plan['pilot_steps']))
+    for slot in plan['launches']:
+        if slot['purpose'] != 'selective':
+            continue
+        rank = slot['rank']
+        path = directory / 'receipts' / f'rank{rank}' / slot['slot']
+        _, _, cells, business = read_business(path / 'business.json', plan, digest, slot)
+        side = read_sidecar(path / 'attention-landmarks.json', business)
+        require([s['step'] for s in side['steps']] == plan['measured'], 'incomplete measured window')
+        for s in side['steps']:
+            begin, end = s['preload_ns']
+            require(begin <= s['preload_source'][2] <= end, 'preload ready outside step-entry bracket')
+            print(f"rank {rank}, slot {slot['slot']}, step {s['step']}; preload host ns [{begin},{end})")
+            parents = [(p['rows'][0][5], p['rows'][-1][5]) for p in s['parents']]
+            for _, _, a, b, ms in s['outside_io']:
+                require(end <= a <= b and all(b <= x or a >= y for x, y in parents) and ms >= 0,
+                        'outside-parent I/O overlaps an attention parent on the host')
+            print('outside (ns from preload entry; stream ms):', ' '.join(
+                f'{a-begin}/{b-begin}/{ms:.6f}' for _, _, a, b, ms in s['outside_io']))
+            for p in s['parents']:
+                phase, mb = p['phase'], p['microbatch']
+                require(end <= p['rows'][0][5] and p['preload_ms'] <= 0, 'preload crosses CMD entry')
+                duration = cells.pop((s['step'], phase, mb))
+                expected = [ep for ep in spec.expected(rank, s['step'], phase, mb) if ep['comm_func'] == 'irecv']
+                raw, cuts = parent_intervals(p, expected, duration)
+                print(f"{phase} {mb} host {p['rows'][0][5]-begin}/{p['rows'][-1][5]-begin} "
+                      f"raw {raw:.6f} CMD {duration:.2f} ready {p['preload_ms']:.6f}: {' '.join(cuts)}")
+        require(not cells, 'missing parent')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--recording', action='store_true', help='read the formal released native writer receipt')
+    mode.add_argument('--pilot', type=Path, help='read every selective launch in this v2 pilot')
+    args = parser.parse_args()
+    if args.recording:
+        report_recording()
+    else:
+        report(args.pilot)
