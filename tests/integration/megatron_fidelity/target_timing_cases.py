@@ -177,7 +177,7 @@ def dense_te_case(name, world, cp, marker):
 
 
 for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
-                     marker="20261126cp1formal2", released_timing_marker="20261125cp1formal"),
+                     marker="20261126cp1formal4", released_timing_marker="20261125cp1formal"),
              replace(dense_te_case("dense_te_cp2", 4, 2, "20261125cp2"),
                      context_operands="p2p_causal_bf16_cp2",
                      argument_qualification="target_dense_te_cp2_exchange_cpu_20261125cp2inputs.json",
