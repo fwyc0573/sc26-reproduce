@@ -3,6 +3,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-11-26 | First record. Two group-vocabulary defects found in the four-stage context-parallel capture: the gradient all-reduce and the embedding all-reduce both carry labels that name a different parallelism than the group they actually run on. |
+| 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
 
 ## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the simulator's cost backend does not have
 
@@ -52,6 +53,63 @@ when context parallelism is above 1.
 what the reasoning above predicts, by reading the control recorder's rank samples. Until that is
 checked, the claim "exists only because context parallelism is enabled" is an inference from
 Megatron's grouping rule, not an observation.
+
+## I003: every strict single-GPU replay child fails at four pipeline stages
+
+**Status:** open, found 2026-11-26, cause not yet established. The deciding evidence is the child's own
+log on the cloud volume, which the lead's namespace cannot read; it has been requested.
+
+**What was observed.** The memory screen runs three measurement modes. The two distributed modes pass
+and the strict mode fails, in all eight of its children:
+
+| Mode | Children | Verdict | Return code | Peak reported |
+|---|---:|---|---:|---|
+| timing-off | 2 | `fit` | 0 | board peak 54,169 MiB |
+| native profiled | 2 | `fit` | 0 | board peak 54,197 MiB |
+| strict replay | 8 | `unverified` | 1 | none |
+
+Every strict child reports `reason` `Workload failed without a CUDA OOM witness`,
+`execution_completed` false, no collected sources and no memory observation. The eight children are
+four pipeline ranks times two repetitions, they ran on different nodes, and they fail identically, so
+this is systematic rather than a bad card. For comparison, a passing child reports
+`completed_steps` 2 with an empty error list.
+
+**The screen's handling is correct.** A harness fault must not be read as a memory verdict. The screen
+marks only its own child `unverified`, which does not advance the fit ladder, and healthy work
+continues; it did not cancel the run or report `non-fit`. That is the soft-gate behaviour the
+large-run rule requires, and it held on first contact with a real failure.
+
+**What this does and does not cost.** The fit question itself is already answered by the structural
+capture and the four distributed children, which measured the real peaks. What the rung cannot say
+while this is open is the stronger sentence "every repetition of every mode fits", because the strict
+mode produced no memory evidence at all.
+
+**Ruled out from local evidence.** Each of these was checked against the receipts and the source, not
+assumed:
+
+| Candidate | Why it is not the cause |
+|---|---|
+| Malformed child command | 17 well-formed arguments; paths consistent with the recorder and the screen |
+| Missing or truncated qualification report | 36,292 bytes, `passed` true, `execution_completed` true |
+| Qualification bound to another pilot window | report `case`, `native_directory` and `pilot_steps` equal the child's arguments exactly |
+| Qualification changed after its release | recorded `qualification_sha256` `f87d8863…` equals the file's actual digest |
+| Wrong fit window | `FIT_STEPS` is 2, the case's `pilot_steps` is 2, and the case is on the registered ladder |
+| Any argument-validation failure | every such path calls `parser.error`, which exits 2; the children exit 1 |
+| Missing ring schedule for a four-member sum | the only four-member reductions in this capture are scalars, which take the scalar-schedule path, and that schedule is present and covers both steps |
+| Non-sum scalar reductions without a schedule | integer sums and min/max scalars are order-independent and bypass the schedule by `exact_scalar_reduction` |
+| Unpublished gradient bucket layout | `ddp_bucket` is only recorded when the recorder was given a bucket binding, which only an overlap case does, so the bucket branch is not reached |
+
+**Leading explanation, not yet evidence.** This is the first geometry in the task with more than two
+pipeline stages, and the strict replay reconstructs a four-stage schedule on one GPU. The collective
+order and count of a four-stage schedule with four in-flight microbatches is exactly what the strict
+comparison checks hardest, and `target_dense_fake_work.py:257` routes the qualification into the
+replay only when the pipeline degree exceeds two, so that branch has never run before. The remaining
+candidate raises are all inside the run itself: a collective count or order mismatch, a local operand
+mismatch, or a non-exact final comparison.
+
+**Consequence for the plan.** This is an accuracy-path defect, not a memory result, so it does not
+change the fit conclusion or the geometry. It does block the strict mode's contribution to the rung,
+and it must be fixed before the numerical phase relies on strict replay at four stages.
 
 ## I002: the embedding gradient all-reduce is labelled as expert-parallel
 
