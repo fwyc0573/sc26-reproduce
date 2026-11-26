@@ -2,6 +2,7 @@
 
 from collections import Counter
 import copy
+from dataclasses import replace
 import importlib
 from itertools import product
 import json
@@ -1344,9 +1345,11 @@ def test_released_cp2_strict_content_only(modules):
     from context_operands import admit, rank_binding, require_release, seal
     from target_timing_release import strict_content
     case = modules.cases.CP2_OPERANDS
-    task = ROOT.parent / 'trace-fidelity-cp2-simulator/task_memory' / modules.timing.TASK.name
+    canonical = ROOT.parent / 'trace-fidelity-cp2-simulator'
+    task = canonical / 'task_memory' / modules.timing.TASK.name
     if not task.is_dir():
         pytest.skip('Historical read-only CP2 content is available in the simulator checkout')
+    case = replace(case, configuration=canonical / case.configuration.relative_to(ROOT))
     files = case.evidence(task)
     q = json.loads(files['qualification'].read_bytes()); native = json.loads(files['native_business'].read_bytes())
     owner = json.loads(files['qualification_submission'].read_bytes())

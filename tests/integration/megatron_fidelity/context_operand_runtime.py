@@ -2,7 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager, nullcontext
-from functools import wraps
+from functools import partial, wraps
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -34,14 +34,20 @@ def defined_digest(spec, block, ep, layout):
 class CopyCompletion:
     """One batch/round, possibly many native Works and many consuming streams."""
 
-    def __init__(self, device, ready, exchange):
+    def __init__(self, device, ready, exchange, on_consume=None):
         self.device, self.ready, self.exchange = device, ready, exchange
+        self.on_consume = on_consume
 
     def wait(self, work, args, kwargs):
         result = work.wait(*args, **kwargs)
+        if result is False and self.exchange is not None:
+            need(False, self.exchange['destination_rank'], self.exchange, 'consumer wait failed')
         if self.ready is not None:
             consumer = torch.cuda.current_stream(self.device)
             consumer.wait_event(self.ready)
+        if self.on_consume is not None:
+            self.on_consume()
+            self.on_consume = None
         return result
 
 
@@ -56,7 +62,8 @@ class OrderedWork:
         return getattr(self.work, name)
 
 
-def ordered_copy(destination, block, works, io_range, preloaded, exchange=None, *, native_batch=False, release=None):
+def ordered_copy(destination, block, works, io_range, preloaded, exchange=None, *, native_batch=False, release=None,
+                 on_consume=None):
     with torch.no_grad(), io_range():
         if destination.is_cuda:
             producer = torch.cuda.current_stream(destination.device)
@@ -70,7 +77,7 @@ def ordered_copy(destination, block, works, io_range, preloaded, exchange=None, 
         for work in works[1:]:
             need(work.wait() is not False, exchange['destination_rank'], exchange, 'surplus fake Work failed')
         works = works[:1]
-    completion = CopyCompletion(destination.device, ready, exchange)
+    completion = CopyCompletion(destination.device, ready, exchange, on_consume)
     return [OrderedWork(work, completion) for work in works]
 
 
@@ -207,11 +214,13 @@ class ContextOperands:
             self.spec.check_layout(self.rank, ep, layout)
             key = block_name(ep), ep['comm_func']
             if self.mode != 'native':
-                row = self.native.pop(key, None)
+                row = self.native.get(key)
                 need(row is not None and row['endpoint'] == ep and row['layout'] == layout,
                      self.rank, ep, 'missing or changed qualified endpoint/layout')
-                if self.mode == 'strict' and ep['comm_func'] == 'isend':
-                    self.check_local_send(tensor, key, ep, layout)
+                if ep['comm_func'] == 'isend':
+                    if self.mode == 'strict':
+                        self.check_local_send(tensor, key, ep, layout)
+                    self.native.pop(key)
             pending.append((ep, tensor, key))
         works = execute()
         need(bool(works), self.rank, where, 'transport returned no work')
@@ -234,8 +243,11 @@ class ContextOperands:
                 del data, block
             return works
         ep, dest, key = next(item for item in pending if item[0]['comm_func'] == 'irecv')
+        # Posting restores the bytes. Retire the receive only when TE orders its first
+        # consumer after the copy. All Works and repeated waits share that completion.
         return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep,
-                            native_batch=self.native_batch, release=self.copy_release)
+                            native_batch=self.native_batch, release=self.copy_release,
+                            on_consume=partial(self.native.pop, key))
 
     def check_local_send(self, tensor, key, ep, layout):
         block = cpu_block(tensor)
