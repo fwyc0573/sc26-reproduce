@@ -9017,3 +9017,13 @@ large files with `du` or `stat -c %b`, not with `find -size` or `ls -l`, before 
   record can prove a later kernel actually read a particular address after a successful wait, and
   identical bytes at an otherwise correct endpoint cannot reveal their provenance. The controls
   distinguish endpoint identity, file identity and consumer ordering, and claim nothing beyond that.
+
+### Next assigned: show the excluded ranges (ticket 03, criterion 4)
+
+- in-progress: codex-implement `b5cd4b8f-e939-426c-858b-0b265f62b94f`
+  (`gpt-6.2-astra-azure-sys-bg`/`high`), brief
+  `/data/ycfeng/tmp/cp2-lead-1126/assignment_io_outside_timed_1126.md`, same write scope plus one
+  report file. Replay already wraps its qualified-block load and in-place copy in the CMD's
+  `replay_io_range`; what is missing is evidence that the exclusion covers every path, that the
+  excluded ranges and the timed interval are disjoint for every step, rank and exchange, that the
+  exclusion removes non-zero work, and that the containment check can fail. CPU-only, no GPU.
