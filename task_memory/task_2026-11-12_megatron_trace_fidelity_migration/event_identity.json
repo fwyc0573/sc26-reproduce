@@ -1,0 +1,1326 @@
+{
+  "rank0": {
+    "api_identity": {
+      "cudaEventQuery_v3020": {
+        "calls": 15515,
+        "event_rows": 0,
+        "sync_rows": 14662
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "calls": 13106,
+        "event_rows": 0,
+        "sync_rows": 0
+      },
+      "cudaEventRecord_v3020": {
+        "calls": 7531,
+        "event_rows": 7531,
+        "sync_rows": 0
+      },
+      "cudaStreamSynchronize_v3020": {
+        "calls": 418,
+        "event_rows": 0,
+        "sync_rows": 418
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "calls": 10733,
+        "event_rows": 0,
+        "sync_rows": 10733
+      }
+    },
+    "capture": "/data/ycfeng/tmp/cp2-latepeer-20261126/profiles/rank0.sqlite",
+    "drain": [
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 901083,
+            "event": 6104,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 904391,
+            "event": 6218,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 907699,
+            "event": 6197,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 911007,
+            "event": 2967,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1032557,
+            "event": 5947,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1036151,
+            "event": 6,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1039459,
+            "event": 5953,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1043189,
+            "event": 6494,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1164610,
+            "event": 5950,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1167918,
+            "event": 2955,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1171226,
+            "event": 6215,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1174550,
+            "event": 6101,
+            "stream": 23
+          }
+        ]
+      }
+    ],
+    "drain_unique_pairing": true,
+    "drain_wait_events_distinct": true,
+    "events": {
+      "recorded": 263,
+      "waited": 7704,
+      "waited_never_recorded": 7670
+    },
+    "join": [
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          901313
+        ],
+        "waits": [
+          {
+            "correlation": 901319,
+            "event": 6764,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          904621
+        ],
+        "waits": [
+          {
+            "correlation": 904627,
+            "event": 6772,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          907929
+        ],
+        "waits": [
+          {
+            "correlation": 907935,
+            "event": 6780,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          911237
+        ],
+        "waits": [
+          {
+            "correlation": 911243,
+            "event": 6788,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1032787
+        ],
+        "waits": [
+          {
+            "correlation": 1032793,
+            "event": 6914,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1036381
+        ],
+        "waits": [
+          {
+            "correlation": 1036387,
+            "event": 6922,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1039689
+        ],
+        "waits": [
+          {
+            "correlation": 1039695,
+            "event": 6930,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1043419
+        ],
+        "waits": [
+          {
+            "correlation": 1043425,
+            "event": 6938,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1164840
+        ],
+        "waits": [
+          {
+            "correlation": 1164846,
+            "event": 7064,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1168148
+        ],
+        "waits": [
+          {
+            "correlation": 1168154,
+            "event": 7072,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1171456
+        ],
+        "waits": [
+          {
+            "correlation": 1171462,
+            "event": 7080,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1174780
+        ],
+        "waits": [
+          {
+            "correlation": 1174786,
+            "event": 7088,
+            "stream": 7
+          }
+        ]
+      }
+    ],
+    "join_unique_pairing": true,
+    "join_wait_events_distinct": true
+  },
+  "rank1": {
+    "api_identity": {
+      "cudaEventQuery_v3020": {
+        "calls": 35822,
+        "event_rows": 0,
+        "sync_rows": 14252
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "calls": 12696,
+        "event_rows": 0,
+        "sync_rows": 0
+      },
+      "cudaEventRecord_v3020": {
+        "calls": 7531,
+        "event_rows": 7531,
+        "sync_rows": 0
+      },
+      "cudaStreamSynchronize_v3020": {
+        "calls": 418,
+        "event_rows": 0,
+        "sync_rows": 418
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "calls": 10733,
+        "event_rows": 0,
+        "sync_rows": 10733
+      }
+    },
+    "capture": "/data/ycfeng/tmp/cp2-latepeer-20261126/profiles/rank1.sqlite",
+    "drain": [
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 887397,
+            "event": 5559,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 890673,
+            "event": 5821,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 893949,
+            "event": 5803,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 897225,
+            "event": 5815,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1018110,
+            "event": 5976,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1021386,
+            "event": 2953,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1024940,
+            "event": 5543,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1028258,
+            "event": 6097,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1147871,
+            "event": 5539,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1151147,
+            "event": 5568,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1154423,
+            "event": 5812,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1157713,
+            "event": 5809,
+            "stream": 23
+          }
+        ]
+      }
+    ],
+    "drain_unique_pairing": true,
+    "drain_wait_events_distinct": true,
+    "events": {
+      "recorded": 264,
+      "waited": 7294,
+      "waited_never_recorded": 7259
+    },
+    "join": [
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          887619
+        ],
+        "waits": [
+          {
+            "correlation": 887625,
+            "event": 6366,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          890895
+        ],
+        "waits": [
+          {
+            "correlation": 890901,
+            "event": 6374,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          894171
+        ],
+        "waits": [
+          {
+            "correlation": 894177,
+            "event": 6382,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          897447
+        ],
+        "waits": [
+          {
+            "correlation": 897453,
+            "event": 6390,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1018332
+        ],
+        "waits": [
+          {
+            "correlation": 1018338,
+            "event": 6516,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1021608
+        ],
+        "waits": [
+          {
+            "correlation": 1021614,
+            "event": 6524,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1025162
+        ],
+        "waits": [
+          {
+            "correlation": 1025168,
+            "event": 6532,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1028480
+        ],
+        "waits": [
+          {
+            "correlation": 1028486,
+            "event": 6540,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1148093
+        ],
+        "waits": [
+          {
+            "correlation": 1148099,
+            "event": 6666,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1151369
+        ],
+        "waits": [
+          {
+            "correlation": 1151375,
+            "event": 6674,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1154645
+        ],
+        "waits": [
+          {
+            "correlation": 1154651,
+            "event": 6682,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1157935
+        ],
+        "waits": [
+          {
+            "correlation": 1157941,
+            "event": 6690,
+            "stream": 7
+          }
+        ]
+      }
+    ],
+    "join_unique_pairing": true,
+    "join_wait_events_distinct": true
+  },
+  "rank2": {
+    "api_identity": {
+      "cudaEventQuery_v3020": {
+        "calls": 17296,
+        "event_rows": 0,
+        "sync_rows": 15057
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "calls": 13242,
+        "event_rows": 0,
+        "sync_rows": 0
+      },
+      "cudaEventRecord_v3020": {
+        "calls": 7681,
+        "event_rows": 7681,
+        "sync_rows": 0
+      },
+      "cudaStreamSynchronize_v3020": {
+        "calls": 519,
+        "event_rows": 0,
+        "sync_rows": 519
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "calls": 10753,
+        "event_rows": 0,
+        "sync_rows": 10753
+      }
+    },
+    "capture": "/data/ycfeng/tmp/cp2-latepeer-20261126/profiles/rank2.sqlite",
+    "drain": [
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 918046,
+            "event": 6118,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 921354,
+            "event": 6053,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 924662,
+            "event": 6059,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 927998,
+            "event": 6121,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1052208,
+            "event": 6056,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1055786,
+            "event": 6050,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1059094,
+            "event": 2955,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1062700,
+            "event": 2953,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1186872,
+            "event": 6073,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1190180,
+            "event": 6066,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1193544,
+            "event": 6,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1197007,
+            "event": 6115,
+            "stream": 23
+          }
+        ]
+      }
+    ],
+    "drain_unique_pairing": true,
+    "drain_wait_events_distinct": true,
+    "events": {
+      "recorded": 380,
+      "waited": 7695,
+      "waited_never_recorded": 7674
+    },
+    "join": [
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          918276
+        ],
+        "waits": [
+          {
+            "correlation": 918282,
+            "event": 6876,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          921584
+        ],
+        "waits": [
+          {
+            "correlation": 921590,
+            "event": 6884,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          924892
+        ],
+        "waits": [
+          {
+            "correlation": 924898,
+            "event": 6892,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          928228
+        ],
+        "waits": [
+          {
+            "correlation": 928234,
+            "event": 6900,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1052438
+        ],
+        "waits": [
+          {
+            "correlation": 1052444,
+            "event": 7039,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1056016
+        ],
+        "waits": [
+          {
+            "correlation": 1056022,
+            "event": 7047,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1059324
+        ],
+        "waits": [
+          {
+            "correlation": 1059330,
+            "event": 7055,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1062930
+        ],
+        "waits": [
+          {
+            "correlation": 1062936,
+            "event": 7063,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1187102
+        ],
+        "waits": [
+          {
+            "correlation": 1187108,
+            "event": 7202,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1190410
+        ],
+        "waits": [
+          {
+            "correlation": 1190416,
+            "event": 7210,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1193774
+        ],
+        "waits": [
+          {
+            "correlation": 1193780,
+            "event": 7218,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1197237
+        ],
+        "waits": [
+          {
+            "correlation": 1197243,
+            "event": 7226,
+            "stream": 7
+          }
+        ]
+      }
+    ],
+    "join_unique_pairing": true,
+    "join_wait_events_distinct": true
+  },
+  "rank3": {
+    "api_identity": {
+      "cudaEventQuery_v3020": {
+        "calls": 30793,
+        "event_rows": 0,
+        "sync_rows": 14643
+      },
+      "cudaEventRecordWithFlags_v11010": {
+        "calls": 12828,
+        "event_rows": 0,
+        "sync_rows": 0
+      },
+      "cudaEventRecord_v3020": {
+        "calls": 7681,
+        "event_rows": 7681,
+        "sync_rows": 0
+      },
+      "cudaStreamSynchronize_v3020": {
+        "calls": 519,
+        "event_rows": 0,
+        "sync_rows": 519
+      },
+      "cudaStreamWaitEvent_v3020": {
+        "calls": 10753,
+        "event_rows": 0,
+        "sync_rows": 10753
+      }
+    },
+    "capture": "/data/ycfeng/tmp/cp2-latepeer-20261126/profiles/rank3.sqlite",
+    "drain": [
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 889114,
+            "event": 5550,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 892411,
+            "event": 5562,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 895687,
+            "event": 2969,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 898970,
+            "event": 5566,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1021001,
+            "event": 5701,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1024277,
+            "event": 5712,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1027817,
+            "event": 5714,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1031093,
+            "event": 5542,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1154319,
+            "event": 5538,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1157595,
+            "event": 5550,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1160878,
+            "event": 2953,
+            "stream": 23
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=drain|block=0",
+        "records": [],
+        "waits": [
+          {
+            "correlation": 1164266,
+            "event": 5562,
+            "stream": 23
+          }
+        ]
+      }
+    ],
+    "drain_unique_pairing": true,
+    "drain_wait_events_distinct": false,
+    "events": {
+      "recorded": 380,
+      "waited": 7284,
+      "waited_never_recorded": 7263
+    },
+    "join": [
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          889336
+        ],
+        "waits": [
+          {
+            "correlation": 889342,
+            "event": 6462,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          892633
+        ],
+        "waits": [
+          {
+            "correlation": 892639,
+            "event": 6470,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          895909
+        ],
+        "waits": [
+          {
+            "correlation": 895915,
+            "event": 6478,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          899192
+        ],
+        "waits": [
+          {
+            "correlation": 899198,
+            "event": 6486,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1021223
+        ],
+        "waits": [
+          {
+            "correlation": 1021229,
+            "event": 6625,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1024499
+        ],
+        "waits": [
+          {
+            "correlation": 1024505,
+            "event": 6633,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1028039
+        ],
+        "waits": [
+          {
+            "correlation": 1028045,
+            "event": 6641,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1031315
+        ],
+        "waits": [
+          {
+            "correlation": 1031321,
+            "event": 6649,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1154541
+        ],
+        "waits": [
+          {
+            "correlation": 1154547,
+            "event": 6788,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1157817
+        ],
+        "waits": [
+          {
+            "correlation": 1157823,
+            "event": 6796,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1161100
+        ],
+        "waits": [
+          {
+            "correlation": 1161106,
+            "event": 6804,
+            "stream": 7
+          }
+        ]
+      },
+      {
+        "label": "native-late-peer-order|event=join",
+        "records": [
+          1164488
+        ],
+        "waits": [
+          {
+            "correlation": 1164494,
+            "event": 6812,
+            "stream": 7
+          }
+        ]
+      }
+    ],
+    "join_unique_pairing": true,
+    "join_wait_events_distinct": true
+  }
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | All four parallel branches consolidated onto the CP2 simulator line (`c2f0548`), which the released operand manifest's absolute-path binding requires; 534, 117 and 80 tests verified independently and the structural anchor reproduced exactly. The late-peer completion blocker decided by diagnosis rather than another four-GPU capture: the record API in use emits no CUPTI event identity at all and the identities that exist are recycled, while the instrument's own NVTX ranges already pair each wait uniquely. New prerequisite: CP1 CPU readiness must be refreshed against the consolidated constructor. |
 | 2026-11-26 | Ticket 03: tensor hashing made 2.4 to 2.8 times cheaper with identical values (`0434e9d`, merged `701b0ee`), confirmed exact on H800; first real diagnostic profile shows the case is bound by the host, not the GPU (forward parent 3.7 ms GPU-active against 51 to 57 ms native), so the pricing basis of the attention budget is under review; readiness refreshed (`606cfcd`) and the fifteen-step recording submitted. |
 | 2026-11-26 | Replay matrices of `dense_te_cp1` and `dense_overlap` interrupted by the platform's idle-GPU policy (root cause: two-hour strict state replay with an idle GPU; exemption decision pending with the user). `dense_te_cp2` two-step pilot recorded and qualified. Attention-budget path corrected twice after independent review (`19a3f8f`, `c912037` on `trace-fidelity-cp2-budgets`). |
 | 2026-11-25 | Ticket 03, first half accepted on CPU (`28140d1`): the native run records every value exchanged between context-parallel ranks, CPU qualification checks sender against receiver, replay copies the recorded value into the library's buffer and orders each consuming stream after it. Three lead-review corrections landed first (admission gates on target and library sources only; no extra allocator call; timed replay reads only what it consumes). Cloud volume has 24.72 TiB free. GPU sequence next. |
@@ -8619,3 +8620,112 @@ direct an optimization.
   export of the preserved `.nsys-rep` files (kept at `/data/ycfeng/tmp/cp2-latepeer-20261126/profiles`,
   227 MB) to see whether the flagged record's correlation, event identifier and source stream can be
   recovered offline. Whether any exporter can do so is unverified.
+
+## 2026-11-26 18:05 HKT: four branches consolidated (`c2f0548`, completed); the late-peer blocker decided by diagnosis instead of another capture
+
+Status: completed for the merge and the late-peer diagnosis; the observer v2 pilot is in-progress.
+
+### The operand path-identity constraint, which fixed the branch topology
+
+The released CP2 operand manifest pins its 24 gating sources **by absolute path**, and
+`context_operands.source_paths()` derives those paths from its own module location. A GPU job that
+consumes the released operands therefore only admits when it runs from the simulator checkout; an
+identical copy at another path is refused with
+`manifest binding: missing or changed recorded source`. That refusal blocked one GPU pilot, and it
+is why the four parallel branches had to converge **onto the simulator checkout** rather than
+anywhere else. Confirmed empirically: Pi's operand admission probe from the merged checkout returns
+exit 0, `passed: true`, 60 rank-steps in each of the four modes, 11,520 blocks and 40 expected
+refusals. The same constraint is why `test_released_cp2_strict_content_only` still refuses in a
+staging worktree; it is re-run after the canonical checkout advances.
+
+### Method used before resolving any one-sided conflict
+
+A naive comparison of function names suggested both sides of the four add/add conflicts had unique
+symbols, which would have made taking either side lossy. Blob-level provenance
+(`git log --all --find-object`, per-commit blob comparison) plus reading the imports showed the
+simulator branch had **split** the `context_*` monoliths into `context_budget_analysis.py`,
+`context_budget_diagnostic.py`, `context_budget_protocol.py` and the simulator engine's
+`src/core/context_{attention,trace}.py` and `src/core/megatron_trace.py`. The apparently missing
+symbols had moved, not vanished. Only four symbols were genuinely new on the timing-units side and
+needed forward-porting: `rank_binding`, `report_identity`, `audit_sends` and the four-argument
+`inspect_te_stage`. Lesson recorded: establish blob provenance and import structure before taking
+either side of an add/add conflict.
+
+### The three hunks where the two sides asserted opposite rules
+
+- **CP budget provenance** (`simulate_trace_step.py`). Decided: keep both paths and select on an
+  explicit `context_mode` in the spec, never by inferring intent from which key happens to be
+  present — inferring from key presence is what produced the contradiction. `structural` accepts only
+  placeholder `compute_costs` and claims nothing about timing; `formal` requires an independently
+  frozen `budget_ref`; `budget_diagnostic` resolves a frozen budget for report-only use. All three
+  refuse inline `budget_cells`; an absent mode is an error. Both paths are mandatory because the
+  accepted structural anchor (411.97 ms, 768 transfers, 1,610,612,736 bytes) came through the
+  placeholder path, while numerical calibration must not run on unfrozen prices.
+- **The timing-matrix submitter.** Decided: keep both designs. Resource quantities, replicas, tags
+  and image come from the frozen plan, which is what makes the matrix self-describing; the aggregate
+  GPU admission audit, the per-selector node exclusion serialization and the serialized-resource
+  check all stay, because a review finding rests on the submitter serializing exclusions and dropping
+  the admission gate would let a submission bypass the aggregate GPU ceiling.
+- **Predicates and capture validation** (`target_dense_timing_matrix.py`). Decided: take the
+  capability predicates `case.context_operands` and `not case.overlap_grad_reduce` in place of the
+  `cp > 1` and `dense_te` proxies, so the next case needs no new branch; keep the simulator side's
+  per-condition refusal messages, which carry rank and timing mode. `allow_fixture` stays — three
+  callers pass it (`analyze_target_dense_q6.capture_samples`, `probe_context_budget.simulated_window`,
+  `probe_context_budget_controls.formal_controls`).
+
+### Lead verification of the merge, independent of the implementer
+
+From a scratch working directory with the pinned interpreter: **534** timing-unit tests, **117**
+simulator tests and **80** observer and late-peer tests pass, against branch baselines of 499, 80
+and 58. `git ls-files -u` empty, `git diff --cached --check` clean, both merge parents recorded
+(`033893b`, `65459fd`). `test_context_exchanges.py` and `probe_context_operands.py` NOT RUN: they
+start a process group and this namespace refuses the loopback bind.
+
+### New prerequisite surfaced by the merge
+
+A real CP1 plan generation fails closed at `replay_retry_prerequisites` with
+`Readiness prerequisite copy changed`: the historical record holds constructor digest
+`971049542c7fe5d87b7304a27faca0d0bed31ec8b910e185b80eed91fd8938fa`, the consolidated CP2-capable
+constructor hashes to `9548dbe6242373fa3571a6f19626f50a2a85761e66a06e696917a292ef412225`. The
+constructor genuinely changed, so unlike the CP2 path exception this cannot be satisfied by
+relocating bytes. CP1 CPU readiness must be refreshed against the consolidated constructor before a
+new operational matrix is frozen. The duration registrations themselves passed.
+
+### The late-peer blocker: answered without spending another four-GPU capture
+
+The open question was whether a different export of the preserved `.nsys-rep` files, or a new
+four-GPU capture, could expose the event identity the completion rule demands. Both are ruled out,
+and neither is needed. Measured from the four preserved captures with
+`inspect_event_identity.py` (kept beside its report in this directory):
+
+1. `cudaEventRecordWithFlags_v11010` — the API PyTorch's CUDA event wrapper issues — produces **no**
+   `CUPTI_ACTIVITY_KIND_CUDA_EVENT` row at all, across roughly 51,900 calls on all four ranks.
+   `cudaEventRecord_v3020` produces exactly one per call. The earlier "flagged record has no event
+   row" observation was the API difference, not a dropped record. No `nsys` export option can add a
+   row CUPTI never emitted.
+2. The identities that do appear are recycled: on rank 3 the twelve drain waits consume only ten
+   distinct identifiers. The rule was asking for a key that is not unique.
+3. The instrument's own NVTX ranges already give a unique attribution. Each `event=drain` range holds
+   exactly one `cudaStreamWaitEvent` and no record; each `event=join` range holds exactly one
+   `cudaEventRecordWithFlags` followed by exactly one `cudaStreamWaitEvent`. Twelve of each per rank
+   on all four ranks, matching the twelve trials.
+4. The repair is local. `late_peer_profile.py` already brackets by NVTX (`contained(call, group)`),
+   and the downstream bounds already tolerate an absent device timestamp through the
+   successor-based upper bound. Containment is a different and **stronger** key than identity, so
+   this is a replacement of an unsatisfiable rule, not a tolerance or a fallback.
+
+Decision: **do not re-export and do not spend another four-GPU capture.** Full record in
+`test_report_2026-11-26_late_peer_event_identity.md`, machine-readable output in
+`event_identity.json`. The code change is assigned separately against `c2f0548`.
+
+### Housekeeping
+
+Disk on `/data/ycfeng` went from about 925 GB used to 905 GB used (119 GB available, 89%): Pi
+reclaimed 18,363 MB of redundant per-request codex plugin bundles and two temporary directories
+against 18,373 MB measured, with the canonical bundle verified intact by digest
+`d08b48a7ba8a9ac49a693997bc1a3d5282f76d11c5d26759d2eb2d3c439b26f4`, and the lead removed 236 MB of
+superseded pytest scratch. 2,757 root-owned directories (2,793 MB) were left in place for the user
+to decide; the inventory is `/data/ycfeng/tmp/ds4_runs/cleanup-1126/root_owned.txt`. Correction to
+an earlier proposal: the removed codex CLI download cache held version 0.170.0 while 0.169.0 is
+installed, so it was a pending upgrade rather than a stale copy and will be re-downloaded on
+upgrade.
