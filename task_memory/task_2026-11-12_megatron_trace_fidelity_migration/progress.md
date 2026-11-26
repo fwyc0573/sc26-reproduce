@@ -7673,3 +7673,35 @@ Next: (1) read the pilot replay job's result and the sibling jobs' events; (2) u
 idle-policy exemption; (3) merge `trace-fidelity-cp2-budgets` into `trace-fidelity-cp2-simulator`
 when no job binds its sources, regenerate the readiness evidence, then the one-rank pilot
 diagnostic; (4) only after the lane-overlap result: the fifteen-step recording.
+
+### 2026-11-26 08:05 HKT: the replay timing matrix is now one job per unit (`29bcbd1`); CP2 does not fit and the decision is in review
+
+- Accepted codex-implement `3134c606`, twelve modified and two new files, report
+  `task_memory/.../codex-implement-3134c606-7250-4826-8a46-7a6794c58db5/implementation.md`. This
+  implements review `a52ba106`: a case's replay timing runs as **one strict job plus three
+  repetition jobs per logical rank**, each repetition on one node and one physical GPU, bound by
+  digest, with a registered duration limit that refuses a unit whose predicted elapsed time exceeds
+  it. Reason: the platform turns a GPU job averaging below 13% utilization preemptible after two
+  hours and closes it after three; these replays run at about 4%, and three of the last four
+  whole-rank attempts lost a rank that way.
+- New files: `target_timing_admission.py` serializes admission across the task's worktrees through a
+  reservation lock and reconciles allocations and node exclusions; `target_timing_release.py` holds
+  the unit to rank to matrix release chain and the attempt-path resolution shared by both Q6 entry
+  points. Attempt paths are `rank<R>/<unit>/attempt<A>`. Nothing is adopted from a stopped job, and
+  at most one replacement per lost unit is allowed, for a documented external interruption decided
+  before any sample value is exposed.
+- Lead verification: 439 tests passed on CPU; the dry-run projection of both `dense_te_cp1` ranks
+  and all four units reports `job_created=False`, no blockers, strict `minutes=55` with one worker
+  command and no dependency, and each repetition `minutes=104` with four worker commands,
+  `dependency='rank0/strict'`, `source_count=1730` and `resources.gpu=1`.
+- Open: `dense_te_cp1` fits at 104 against the registered 105-minute limit, which is razor thin.
+  `dense_te_cp2` does **not** fit: a timed command is about 27 minutes, so a four-mode repetition is
+  about 116 minutes. The measured cause is not the operand reads the lead assumed but the
+  verification machinery (host-side tensor hashing, device-to-host copies, loading reference
+  tensors); see the simulator checkout's 07:55 entry. The decision went to codex-review
+  `4b948c85-08cc-4dd6-af01-1cf250646d1f` as `codex/review_request_cp2_unit_duration_1126.md`, with
+  four options: make the audit cheaper without weakening it, raise the registered limit, one job per
+  timed command for CP2 only, or return to the user for the platform exemption flag. The lead
+  recommends the first with the third as fallback. The highest-value question asked is what
+  verification each *timed* command must still perform per step given a released strict certificate
+  for the same rank, matrix, initial state and qualified operands.
