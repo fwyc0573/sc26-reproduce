@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Second entry: review of the basis for pricing context-parallel attention (request `738ae214`). `changes_required`; the lead's device-only recommendation was rejected, and issue placement must enter the model rather than being carried as a labelled host term. |
 | 2026-11-24 | First entry: review of the Qwen overlap corrections F1-F7 (Codex request `f9ee9500`). |
 
 ## Component and scope
@@ -178,3 +179,100 @@ Accepted with the two corrections above applied by the reviewer. Committed on
 win that file. `tests/unit_tests/profiler/test_target_dense_timing_matrix.py::test_overlap_matrix_uses_published_layout_and_formal_protocol` also still
 asserts the literal `"20261121b3formal"`; the merge takes this branch's version of the file and
 reapplies the `case.marker` form from `99a4e80`.
+
+---
+
+# Review record: the basis for pricing context-parallel attention
+
+## Component and scope
+
+Component: ticket 03's attention budget for case `dense_te_cp2`, specifically **what observable
+should price it** after two successive host-elapsed instruments were refused by their own
+pre-declared gates. Request `738ae214-ddda-47fc-bbaa-a678efb6e079`, reviewer
+`gpt-6.2-astra-azure-sys-bg` at effort `xhigh`, 2026-11-26. Design and evidence review, not a code
+review. Full report:
+`codex-review-738ae214-ddda-47fc-bbaa-a678efb6e079/review.md`.
+
+Inspected: the sealed pilot plan, verdict and all 58 receipts; the v1 and v2 pilot reports; the
+budget and budget-analysis modules; the simulator's context-attention graph and engine scheduling;
+the formal admission rule and its v5 artifact guard; tickets 01 to 04; `requirements.md` and
+`plan.md`. The reviewer reproduced the archived verdict byte for byte and recomputed the pilot's
+statistics from the sealed files.
+
+The lead's question offered four options: (a) price from device-side activity, (b) price from a
+coarser aggregate, (c) keep host elapsed with a redesigned experiment, (d) something else. The lead
+recommended (a) with the host component carried as a separate labelled term, and asked the reviewer
+to attack it.
+
+## Outcome
+
+**`changes_required`. The lead's recommendation was rejected as stated.** The adopted answer is (d):
+price each role's **device service** from its owned kernel and local memory-operation intervals, and
+model **when a rank can issue work** as a distinct thing from how long its device executes that work.
+Marker-free replay aggregates become independent constraints on that model rather than a price in
+their own right. If the issue timing cannot be identified or bounded tightly enough, publish the
+device results and leave elapsed scheduling explicitly unqualified. Option (c) as proposed — more
+repetitions of the same instrument — is not to be repeated with an allocation.
+
+## Findings and the lead's disposition
+
+**F001, P1 — a separately labelled host term cannot set the exchange post or the consumer's start.
+Accepted; this is the finding that defeats the lead's recommendation.** The reviewer ran the
+production context-attention graph with identical device roles and the same 6 ms of local time placed
+either before the first exchange post or after attention. With both ranks ready, rank 0 finished at
+16 ms either way. With the peer arriving at 12 ms, rank 0 finished at 19 ms versus 25 ms, and the
+two-rank maximum at 22 ms versus 25 ms. Both placements match the parent aggregate exactly. So a
+parent total — however repeatable, and however exactly the kernel price is measured — does not
+identify where inside the parent the host issued its work, and the graph's scheduling result depends
+on exactly that. Carrying the host component as a labelled annotation beside a device price therefore
+cannot predict the step; the placement has to enter the model. This also explains why the formal
+admission rule already refuses the historical `qualified-cp-role-medians-v5` artifact even when it is
+marked transferable, and that guard stays.
+
+**F002, P1 — the "93% host time" reading mixes two executions and prices the wrong unit. Accepted.**
+The lead divided a one-GPU diagnostic's forward parent compute union by a separate four-rank native
+structural capture's CMD span. The reviewer's recomputation shows the 3.7 ms covers a whole forward
+parent across 16 invocations including non-attention work, that the per-invocation owned device
+duration is about 0.032 ms against a 1.77 ms host window, and that the backward parent is about
+18.4 ms, so no forward-derived fraction transfers across phases. Counting every recorded device
+operation in the same windows regardless of owner raises 0.032 to only 0.034 ms, which rules out a
+large role-classification omission for those replay traces. What survives is that device execution is
+sparse **in the profiled replay**; the native host fraction is not identified, and "scheduler jitter"
+was never measured, since the diagnostic had CPU sampling and context-switch tracing disabled. The
+pilot report has been corrected accordingly.
+
+**F003, P2 — the control failure was generalized too far, and no device repeatability test was run.
+Accepted.** "Marker-free" means without the attention observer, not with tracing off, and the
+compared quantity is a whole forward or backward CMD inclusive of exchanges and waits. The eight
+designated control/control strata come from four launches per rank, and a stratum's four cells are
+four microbatches of one step, so they measure within-launch spread. The 1.474 ms placement figure is
+the spread of landmark coordinates relative to the parent origin across reused runs, not single-kernel
+noise. Also `price_freeze`'s refusal is the initial state for a sensitivity that was never
+established, not an observed sensitivity above 2%. The refusal and the decision against another
+unchanged pilot stand; the claims around them are now narrowed.
+
+**F004, P3 — four numbers in the pilot report were wrong. Accepted and corrected.** 40 strata not 20,
+5,114 dispatch refusals not 5,626, 512 correction-release refusals not 1,280, and a marker-free cell
+range of 40.84 to 78.33 ms not 41 to 62 ms. The lead re-verified each directly against
+`verdict.json` rather than taking them on trust, and recorded the before-and-after in the pilot
+report's own corrections table.
+
+## Remediation and verification
+
+Done in this change: the pilot report
+`test_report_2026-11-26_cp_attention_elapsed_v2_pilot.md` was rewritten with the four corrected
+numbers, the two narrowed claims and an explicit corrections table; the reviewer's recomputed medians
+are attributed to the review and marked as not independently re-derived by the lead.
+
+Next, and in this order: propagate the plausible issue placements and peer-release policies through
+the actual graph using the data already held, to find out which missing measurement could change the
+answer. Only a boundary that the propagation shows to be decisive justifies further instrumentation,
+and only after the deliverable's target shape is settled.
+
+Open for the user, because it changes ticket 03's scope: the reviewer holds that sequence length 256
+is a valid registered target and a legitimate short-context control, that nothing in the evidence
+shows a longer sequence would pass, and that the representativeness question is answered by naming
+the intended deliverable rather than by the idle fraction. The three candidate deliverables are a
+device-cost characterization at 256, an elapsed prediction at 256, or a prediction for a named
+training shape; only the last requires a new registered case, its own CP1 control and its own
+qualification, and the first does not close ticket 03 as written.

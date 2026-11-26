@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Attention pricing basis reviewed: `changes_required`, and the lead's device-price-plus-labelled-host-term proposal was rejected with a counterexample showing two placements that share a parent total but differ by 3 ms in the two-rank step. Issue placement must enter the model; a placement-propagation study on existing data was assigned before any new instrumentation. Four numbers in the pilot report corrected and two claims withdrawn. Late-peer device identity repaired (`b03b92f`), CP1 readiness current at `…formal4` with the gate passing, and the canonical simulator path verified green at 742 tests. |
 | 2026-11-26 | Observer v2 pilot `refused` on real hardware, with the decisive finding that the uninstrumented baseline itself fails the declared gate, so no instrument could have met it; further GPU capture to reduce marker cost cancelled and the pricing basis sent to independent review. Late-peer containment pairing landed (`d03a9aa`), exposing a second unpopulated trace field: the synchronization table's device ID, which the repair now resolves through the context table. CP1 readiness refresh launched. |
 | 2026-11-26 | All four parallel branches consolidated onto the CP2 simulator line (`c2f0548`), which the released operand manifest's absolute-path binding requires; 534, 117 and 80 tests verified independently and the structural anchor reproduced exactly. The late-peer completion blocker decided by diagnosis rather than another four-GPU capture: the record API in use emits no CUPTI event identity at all and the identities that exist are recycled, while the instrument's own NVTX ranges already pair each wait uniquely. New prerequisite: CP1 CPU readiness must be refreshed against the consolidated constructor. |
 | 2026-11-26 | Ticket 03: tensor hashing made 2.4 to 2.8 times cheaper with identical values (`0434e9d`, merged `701b0ee`), confirmed exact on H800; first real diagnostic profile shows the case is bound by the host, not the GPU (forward parent 3.7 ms GPU-active against 51 to 57 ms native), so the pricing basis of the attention budget is under review; readiness refreshed (`606cfcd`) and the fifteen-step recording submitted. |
@@ -8787,3 +8788,92 @@ Pi label `cp1-readiness-1126`, CPU only, re-records the `dense_te_cp1` readiness
 `20261126cp1formal3` against the consolidated constructor probe. The two write scopes were checked
 for overlap before launching in parallel with the late-peer repair: the readiness manifest certifies
 24 files from the harness directory and none of them is touched by that repair.
+
+## 2026-11-26 (later) — the pricing basis is decided against the lead's proposal, and CP1 readiness is current
+
+### The attention pricing review returned `changes_required`
+
+Request `738ae214` rejected the lead's recommendation of pricing from device-side activity with the
+host component carried as a separate labelled term. The decisive counterexample: with identical
+device roles and the same 6 ms of rank-local work placed either before the first exchange post or
+after attention, rank 0 finishes at 16 ms either way when both ranks are ready, but at 19 ms versus
+25 ms when the peer arrives late, with the two-rank maximum at 22 versus 25. Both placements
+reproduce the same parent aggregate exactly, so a parent total cannot identify where the host issued
+its work — and the graph's result depends on exactly that. A labelled annotation beside a device
+price therefore cannot predict the step.
+
+Adopted answer: price each role's device service from its owned kernel and local memory-operation
+intervals, and model when a rank can issue work as a distinct thing from how long its device
+executes it. Marker-free replay aggregates become constraints on that model, not prices. If issue
+timing cannot be bounded tightly enough, publish the device result and leave elapsed scheduling
+explicitly unqualified. No further repetition of the refused instrument.
+
+Two of the lead's claims were also withdrawn. The "93% host time" reading divided a one-GPU
+diagnostic's parent compute union by a separate four-rank native capture's CMD span, which is two
+clocks over two executions; what survives is that device execution is sparse in the profiled replay
+(per-invocation owned device duration about 0.032 ms against a 1.77 ms host window, and only 0.034 ms
+when every recorded device operation in the window is counted), while the native host fraction is not
+identified and scheduler jitter was never measured. And the control failure does not establish an
+intrinsic per-call noise floor, because the compared quantity is a whole phase inclusive of exchanges
+and waits.
+
+Four numbers in the pilot report were wrong and are corrected: 40 strata not 20, 5,114 dispatch
+refusals not 5,626, 512 correction-release refusals not 1,280, and a marker-free cell range of 40.84
+to 78.33 ms not 41 to 62 ms. The lead re-verified each directly against `verdict.json` rather than
+taking them on trust, and the report now carries a corrections table. Review record: second entry of
+`review.md`.
+
+Next step assigned (`c0ff149b`), CPU only and before any new instrumentation: propagate the plausible
+issue placements and peer-release policies through the actual graph using data already held, and
+report whether the predicted per-rank completion and two-rank maximum are distinguishable at the
+available resolution. A large spread is a legitimate result — it means publishing a bound rather than
+a point price.
+
+**Open for the user, because it changes ticket 03's scope.** The reviewer holds that sequence length
+256 is a valid registered target and a legitimate short-context control, that nothing in the evidence
+shows a longer sequence would pass, and that the representativeness question is settled by naming the
+intended deliverable rather than by the idle fraction. The three candidates are a device-cost
+characterization at 256, an elapsed prediction at 256, or a prediction for a named training shape.
+Only the last needs a new registered case with its own CP1 control and qualification; the first does
+not close ticket 03 as written.
+
+### Late peer: the device comparison now decides on evidence the trace carries
+
+`b03b92f` resolves a synchronization row's device through the context it names and the trace's
+context table, requiring exactly one non-null device per process and context. A missing table, a
+context on two devices, and a context mapped only in another process each refuse, so the same-device
+obligation is strictly stronger than before rather than relaxed. All four ranks now resolve, each to
+the device equal to its rank, keeping twelve drain and twelve join pairs with the same correlation
+IDs; 93 tests pass, up from 90; the original sealed witness still replays byte-identically. Selection
+remains withheld everywhere for new and substantive reasons — the timestamp uncertainty window spans
+the inequality the rule must decide, and on rank 2 two trials disagree — which are limits of the
+captured evidence, not of device identity.
+
+### CP1 readiness is current, and the recording order was wrong
+
+The gate that was failing is now passing: `PREREQUISITES OK`, 1,707 qualified paths, readiness
+`…formal4`. Verified independently by the lead as well as by the executor.
+
+The first attempt exposed a sequencing error that is worth recording. The readiness manifest
+certifies `target_timing_cases.py`, which is the file that names the case's marker. So bumping the
+marker changes a file the new recording already certified, and the gate then refuses with `CPU
+readiness sources missing or changed` — exactly one mismatch out of 1,702 entries, that file. The
+registry edit must therefore come **before** the recording, not after. Re-recorded at
+`20261126cp1formal4` with the registry already pointing at it; the control comparison against the
+superseded `…formal3` differs only in the receipt names, the chained paths and that one digest, and
+`…formal3` has been removed.
+
+### The canonical path now carries the consolidated line
+
+`.worktrees/trace-fidelity-cp2-simulator` was fast-forwarded from `033893b` to the consolidated
+branch, which matters because several frozen inputs bind their sources by absolute path and only
+admit from the checkout they were frozen against. All three suite groups pass there: 117, 535 and 90,
+742 tests with no failures. In particular `test_released_cp2_strict_content_only` now passes, where
+it necessarily failed at the staging checkout's path.
+
+One correction to the lead's own verification wrapper rather than to the project: its "units" group
+omitted the pinned Megatron target from `PYTHONPATH`, so `test_final_backward_endpoint_faults_precede_payload_reads`
+resolved `megatron.core` to the repository's vendored copy and failed on a circular import. That test
+belongs to the "simulator" group, which includes the target and passes it; it is now deselected from
+"units". The earlier "one expected failure" in that group was this flavour artifact, not a project
+defect.
