@@ -240,6 +240,16 @@ seeing it:
       token floor, the width, head and feed-forward geometry, dtype, mask, transport, optimizer and
       schedule. Recomputation, optimizer sharding and sequence parallelism are not touched, because
       changing them defines a different workload.
+
+      In progress 2026-11-26, and the reduction branch now looks unnecessary. The rung's structural
+      capture ran the four-stage context-parallel-2 case on eight H800 and reached `Succeeded` with
+      exit code 0, all 15 iterations completed and **a binding peak of 41,618 MiB against 81,920,
+      which is 50.8% of the card**, with no out-of-memory error anywhere in the worker log. Four
+      fewer layers would not change a margin that size, so the shallow rung is not expected to be
+      reached. This criterion stays open because the screen's own measurement children are what
+      publish the verdict: strict replay preloads operands and the profiled mode adds
+      instrumentation, and neither mode has been measured at this geometry.
+      Evidence: `test_report_2026-11-26_pp4_structural_fit.md`.
 - [ ] The per-rank, per-unit elapsed allocation bound the formal planner requires is produced by a
       named owner with its own evidence, separate from the memory screen. It covers every rank and
       every unit the long case will actually schedule, including the cold profiled replay and the
