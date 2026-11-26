@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Recorded the user's decision that sequence length 256 is too short to represent real training: calibrate context parallelism at no less than 2048 tokens per rank. |
 | 2026-11-26 | Recorded the revised price source of the context-parallel attention budget (elapsed landmarks in an unprofiled replay) adopted on review `0cc4bf8d`, pending the user's confirmation at the next report. |
 | 2026-11-21 | Recorded that platform operations stay on ds4-exec; the user will restore its model access after the HTTP 403. |
 | 2026-11-21 | Recorded the resume request and the B.4 GPT-175B decision: add full uniform activation recompute (one layer per checkpoint) to the GPT-175B profile only. |
@@ -393,11 +394,24 @@ Not a user decision. Taken by the lead under the standing instruction that key d
 `codex-review` (request `0cc4bf8d`, verdict `changes_required`), and reported to the user for
 confirmation. Evidence: `test_report_2026-11-25_dense_te_cp2_pilot_h800.md`.
 
-- Observed: in `dense_te_cp2` the GPU is busy for about 7% of a native forward command (3.7 ms of
-  51 to 57 ms); one attention invocation is about 0.03 ms of GPU work and 1.8 ms of host time.
+- Observed, **corrected 2026-11-26**: device execution is sparse inside the *profiled replay's*
+  attention windows — about 0.032 ms of owned device work in a 1.77 ms host window per forward
+  invocation, 0 of 64 invocations overlapping on each of ranks 0 and 3. Counting every recorded
+  kernel, memcpy and memset in the same windows raises the device total only to 0.034 ms, which
+  rules out a large role-classification omission for those replay traces.
+- **Retracted:** the earlier statement that "the GPU is busy for about 7% of a native forward
+  command (3.7 ms of 51 to 57 ms)". That quotient divided a one-GPU diagnostic replay's forward
+  parent compute union by a *separate* four-rank native structural capture's forward command span —
+  two clocks, two executions, two scopes — so it is not a native duty cycle and no native host
+  fraction is identified. Retracted in `test_report_2026-11-26_cp_attention_elapsed_v2_pilot.md`,
+  finding 4, and carried into this record on review `d682dd8d` finding F006. The 3.7 ms also covers
+  a whole forward parent over 16 invocations including non-attention work, and the backward parent
+  is about 18.4 ms, five times the forward, so no single forward-derived fraction applies across
+  phases.
 - Consequence: a graph node priced with the union of GPU-active intervals loses the host time
   between launches, so the simulated step would be too short. The 5% per-rank compute comparison
   is unaffected (it compares GPU-active unions on both sides); the 10% step comparison is affected.
+  This consequence rests on the replay-window sparsity above, not on the retracted ratio.
 - Adopted: the scheduling price of a node is the elapsed time between observed boundaries on the
   path the work really takes, measured in a dedicated operand-qualified replay without the
   profiler. The profiled diagnostic replay keeps its present purpose: which launch belongs to
@@ -405,10 +419,40 @@ confirmation. Evidence: `test_report_2026-11-25_dense_te_cp2_pilot_h800.md`.
   in the report as a separate observable.
 - Adopted: one rank's forward attention work is composed serially in the order it is issued when
   the bound evidence of the run shows no overlap; the rule belongs to the measured regime (device,
-  software, connection setting, case), not to the attention strategy in general.
+  software, connection setting, case), not to the attention strategy in general. The evidence for
+  it is **64 profiled replay invocations on each of ranks 0 and 3 at pilot ordinal 1** — not an
+  all-rank native observation, and not the "0 of 128 invocations" phrasing used earlier, which
+  summed two ranks of the same replay. A single verified overlap between a rank's two owned
+  attention lanes falsifies the serial sum.
 - Unchanged: budgets are frozen independently of the native acceptance cells; no factor is fitted
   to native durations; the native parent interval is never reduced by modelled communication;
   roles are attributed by GPU launch; the 5% / 10% protocol.
 - Rejected: adding host intervals to GPU-active time (double counts when the device is busy while
   the host issues); dividing a timed parent by GPU-active shares (assigns host time in proportion
   to kernel time and can match the parent by construction).
+
+### 2026-11-26: the user enlarges the calibration sequence length
+
+[Original Request] "我依旧没有理解你探讨的第一点，是什么导致了该误差？为什么无法修复矫正？下一步的任务是什么？"
+
+[Original Request] "我认为你使用的seq length太短了，不符合实际场景；至少在单rank 2048以上，考虑到还有cp，我建议放大sequence length进行矫准优化。
+继续"
+
+Explicit decision by the user, answering the scope question ticket 03 left open:
+
+- Sequence length 256 does not represent a real training shape. The calibration target for
+  context parallelism is a sequence of at least 2048 tokens **per rank**; with two context-parallel
+  ranks that is a total sequence of at least 4096, with four ranks at least 8192.
+- The deliverable is therefore a prediction for a named long-sequence training shape (the third
+  option of ticket 03's scope question), not a device-cost characterization at 256.
+
+Consequences drawn by the lead, not stated by the user:
+
+- A long-sequence case is a new registered case with its own frozen arguments, its own
+  Transformer Engine control at one context-parallel rank, and its own qualification. No evidence
+  recorded at 256 transfers to it; the mechanisms (capture, operand qualification, strict replay,
+  simulator strategy, refusals, excluded ranges) do.
+- The 256 cases stay registered as a short-context control. Their elapsed step stays explicitly
+  unqualified; they are not deleted and their evidence is not reinterpreted.
+- That a longer sequence makes the step device-bound, and thereby removes the placement ambiguity
+  measured at 256, is an expectation until the first long-sequence run measures it.

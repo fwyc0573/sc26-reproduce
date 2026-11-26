@@ -68,24 +68,32 @@ verdict sound with changes; adopted 2026-11-25; details in `design_context_paral
 Decisions after the first real diagnostic profile (`codex-review` `0cc4bf8d`, verdict
 `changes_required`; adopted by the lead 2026-11-26, recorded in `requirements.md`):
 
-- The case is bound by the host: the GPU is busy for about 7% of a native forward command. A node
-  priced with the union of GPU-active intervals loses the host time between launches. The price a
-  node contributes to the schedule is therefore the elapsed time between observed boundaries on the
-  path the work takes, measured in a dedicated operand-qualified replay without the profiler. The
-  profiled diagnostic replay still supplies the role of every launch, the issue order, the streams
-  and the overlap evidence; GPU-active unions remain a separate reported observable.
+- Device execution is sparse inside the profiled replay's attention windows: about 0.032 ms of
+  owned device work in a 1.77 ms host window per forward invocation. A node priced with the union
+  of GPU-active intervals therefore loses the host time between launches. The price a node
+  contributes to the schedule is the elapsed time between observed boundaries on the path the work
+  takes, measured in a dedicated operand-qualified replay without the profiler. The profiled
+  diagnostic replay still supplies the role of every launch, the issue order, the streams and the
+  overlap evidence; GPU-active unions remain a separate reported observable.
+  **The earlier "GPU busy for about 7% of a native forward command" is retracted** — it divided a
+  one-GPU replay's parent union by a different four-rank native capture's command span, so no
+  native host fraction is identified (`test_report_2026-11-26_cp_attention_elapsed_v2_pilot.md`
+  finding 4; review `d682dd8d` F006).
 - One rank's forward attention work is composed serially in issue order when the run's bound
-  evidence shows no overlap between the two lanes (0 of 128 invocations overlapped in the pilot).
-  The rule belongs to the measured regime, and a late peer release must be tested before it is
-  relied on.
+  evidence shows no overlap between the two lanes. The evidence is 64 profiled replay invocations
+  on each of ranks 0 and 3 at pilot ordinal 1, none overlapping; it is not an all-rank native
+  observation. The rule belongs to the measured regime, a late peer release must be tested before
+  it is relied on, and one verified lane overlap falsifies the serial sum.
 - No budget is frozen from GPU-active unions. No factor is fitted to native durations.
 
 **Blocked by:** 02, and 01's published measurement.
 
-**Status:** in-progress, and criterion 5 is blocked on a scope decision the user owns. Criteria 1 and
-3 have formal H800 evidence: fifteen-step recording, CPU qualification and four full-window strict
-replays exact for 15 of 15 steps on every rank
-(`test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`).
+**Status:** narrowed to the short-context record on 2026-11-26. Criteria 1, 2 and 3 are closed with
+formal H800 evidence: fifteen-step recording, CPU qualification and four full-window strict replays
+exact for 15 of 15 steps on every rank
+(`test_report_2026-11-26_dense_te_cp2_full_window_replay_h800.md`). Criterion 4 stays open.
+Criteria 5 to 8 are superseded by tickets 06 to 08 at the long-sequence shape and are **not**
+claimed at this shape. This ticket no longer gates ticket 04; ticket 08 does.
 
 Criterion 5, the local compute budget, has now had **two** instruments refused by their own
 pre-declared gates: the v1 landmark instrument for its own cost
@@ -114,18 +122,29 @@ relative to the first drain return and the peer release, on an actual matched pa
 protocol's pooling and held-out ordinals. Ranks 0 and 3 are on different pipeline stages and are not
 peers, and only ordinal 1 was ever measured.
 
-**The user's decision is required before criterion 5 can be closed as written:** is the deliverable a
-device-cost characterization at sequence length 256, an elapsed prediction at 256, or a prediction for
-a named training shape? The reviewer holds that 256 is a valid registered target and a legitimate
-short-context control, that nothing in the evidence shows a longer sequence would pass, and that only
-the third option needs a new registered case with its own CP1 control and qualification. The first
-option does not close this ticket as written.
+**That scope question is now answered, and this ticket is narrowed accordingly (2026-11-26).** The
+user decided that sequence length 256 does not represent a real training shape and that context
+parallelism is to be calibrated at no less than 2048 tokens per context-parallel rank
+(`requirements.md`, section "2026-11-26: the user enlarges the calibration sequence length"). The
+numerical deliverable therefore moves to a new long-sequence case; **this ticket is the short-context
+record only.**
 
-The placement study narrows that question. The first option is reachable now from evidence already on
-disk. The second needs one more measurement on an actual matched context-parallel pair — when the
-forward issuer can submit dependent work relative to the first drain return and the peer release —
-because without it the predicted step is only bounded, not priced. The third needs that same
-measurement plus a new registered case.
+What that means for the criteria below:
+
+- Criteria 1, 2 and 3 keep their formal evidence at sequence length 256 and stay checked.
+- Criterion 4 keeps its CPU and archived-pilot evidence and stays **open**: formal H800 containment
+  was never established, and it will now be established on the long-sequence capture instead of by
+  re-running this shape.
+- Criteria 5 to 8 are **superseded at this shape, not satisfied.** No native-step price, no matched
+  numerical report, no activity-versus-union comparison and no failure attribution is published for
+  `dense_te_cp2` at 256. They are not checked, and nothing here may be read as a passing result.
+  The obligations themselves move to tickets 06 to 08 at the long shape.
+- The two refused instruments and the placement-propagation verdict remain valid findings about
+  this shape and the reason the deliverable moved.
+
+The short-context cases stay registered. They are the control for the Transformer Engine baseline
+and the only place where the host-bound regime has been characterized at all; their elapsed step
+stays explicitly unqualified.
 
 Criterion 2 closed 2026-11-26 (`test_report_2026-11-26_cp2_operand_refusals.md`). A wrong peer, a
 swapped round and a missing final key/value-gradient exchange already refused; an operand restored
@@ -167,6 +186,9 @@ comparison.
       at the exchange where it is sent.
 - [ ] Operand recording and replay input/output are demonstrably outside the timed interval, with the
       evidence shown rather than asserted.
+Criteria 5 to 8 below are superseded at this shape (see Status). They stay unchecked and are
+restated at the long shape in tickets 07 and 08.
+
 - [ ] The attention strategy's local compute budgets are measured on the operand-qualified replay,
       attributed by pass and block role, placed at their real boundaries, and frozen before the
       acceptance comparison; the report states their source and that no native parent interval or

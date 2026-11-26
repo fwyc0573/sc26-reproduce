@@ -498,16 +498,47 @@ initial design assumptions; three P1 and two P2 findings).
 Tickets own the behaviour, acceptance criteria and status. This section keeps only scope, the
 dependency graph and the verification strategy.
 
-Dependency graph, revised 2026-11-25 with the user's agreement:
-`01 registration -> 02`, `{01 measurement, 02} -> 03 -> 04`. Ticket 01's native measurement and
-ticket 02's development run in parallel. The first graph was strictly linear, which made all CP
-development wait on a two-H800 window while H800 quota was zero and a four-H800 job had been queued
-for over an hour; ticket 02 needs the registered case and its harness, not the measured numbers.
+Dependency graph, revised **2026-11-26** after the user set the calibration sequence length to at
+least 2048 tokens per context-parallel rank (`requirements.md`, section "2026-11-26: the user
+enlarges the calibration sequence length") and on review `d682dd8d`:
 
-- `tickets/01-dense-te-control.md` — dense Transformer Engine case at CP1.
-- `tickets/02-cp2-exchanges-captured-and-predicted.md` — CP2 structural path.
-- `tickets/03-cp2-operands-qualified-and-compared.md` — CP2 numerical result.
-- `tickets/04-cp4-ring-distinct-peers.md` — CP4 ring and the timing-model choice.
+`05 -> 06 -> 07 -> 08 -> 04`, with `05` able to start immediately and its registration, harness and
+price-contract work being CPU-only. Tickets 01, 02 and 03 keep the short-context record at sequence
+length 256 and no longer gate the numerical line: `01 -> 02 -> 03` stands as history, ticket 01's
+outstanding replay matrix is a short-context regression only, and ticket 03 is narrowed to the
+evidence it actually has. Ticket 04 now hangs off 08, not 03.
+
+The earlier graph was `01 registration -> 02`, `{01 measurement, 02} -> 03 -> 04`.
+
+- `tickets/01-dense-te-control.md` — dense Transformer Engine case at CP1, sequence 256. Short-context
+  control; its pending replay matrix is off the long critical path and is scheduled only when a named
+  short-context consumer needs it.
+- `tickets/02-cp2-exchanges-captured-and-predicted.md` — CP2 structural path at 256. Complete; useful
+  structural regression evidence.
+- `tickets/03-cp2-operands-qualified-and-compared.md` — CP2 at 256, **narrowed** to the short-context
+  record: operand qualification, refusals and exact strict replay are closed; the native-step price
+  and the matched numerical result are explicitly unqualified and superseded by 07 and 08.
+- `tickets/05-long-cp-fit-and-pilot.md` — long-sequence registration, harness capability work, price
+  producer/reader contract, memory fit screen, measured 32 MiB link cost, regime and lane screen, and
+  the spending decision for the terabyte-scale store.
+- `tickets/06-long-te-control.md` — the same long job with context parallelism removed, world 2,
+  measured end to end; the attribution control for the long shape.
+- `tickets/07-long-cp2-qualification.md` — long-sequence CP2 structure, one formal operand store,
+  CPU qualification, refusals, exact strict replay on four ranks, formal containment evidence, and
+  the sealed native timing reference.
+- `tickets/08-long-cp2-prediction.md` — frozen prices, then the matched per-rank and step comparison
+  at 5% and 10%, the activity-versus-union quantity, and failure attribution.
+- `tickets/04-cp4-ring-distinct-peers.md` — CP4 ring at total sequence 8192, world 8, and the
+  timing-model choice; blocked on 08.
+
+Why the long line starts with a screen rather than a capture: the long two-rank operand store is
+estimated at about 1.35 TB against 0.98 TB at 256, and three things that a short native run cannot
+establish must be true before it is written — that single-GPU replay of the shape fits in device
+memory (it stages about 6 GiB of receives per step against 0.375 GiB at 256, on top of roughly
+74 GiB already reserved at the second strict iteration at 256), that a price can be both produced
+and consumed by formal acceptance (today's producer emits the format its own reader refuses), and
+that the predicted step is insensitive enough to what remains unknown. Ticket 05's thresholds are
+declared before its data exists.
 
 Decisions taken before the tickets were written, both by the user:
 

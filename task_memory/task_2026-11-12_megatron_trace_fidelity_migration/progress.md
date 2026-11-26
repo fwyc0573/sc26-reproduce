@@ -9066,3 +9066,75 @@ large files with `du` or `stat -c %b`, not with `find -size` or `ls -l`, before 
   **13 passed**, `test_context_operand_refusals.py` **8 passed**, and the matrix and replay groups
   together **455 passed** (406 + 49), unchanged. `test_context_exchanges.py` again could not run here
   for the Gloo namespace reason recorded above.
+
+## 2026-11-26 — the calibration shape moves to 2048 tokens per context-parallel rank
+
+The user rejected sequence length 256 as unrepresentative of real training and set the floor at 2048
+tokens per context-parallel rank, so the first long target is total sequence 4096 at two
+context-parallel ranks and 8192 at four. Recorded verbatim in `requirements.md`. The deliverable is
+now a prediction for a named long-sequence shape; the 256 cases become the short-context control.
+
+Consulted `codex-review` `d682dd8d` on how to get there
+(`codex-review-d682dd8d-a098-4242-92f2-8597fc9b1191/review.md`, verdict `changes_required`, 7
+findings: 3 P1, 3 P2, 1 P3). It keeps 4096 as the first target and changes what earns the
+allocation. Two findings correct this project's own records and were verified by the lead before
+acting:
+
+- **F006, verified.** `requirements.md` and ticket 03 still stated "the GPU is busy for about 7% of
+  a native forward command", a figure my own
+  `test_report_2026-11-26_cp_attention_elapsed_v2_pilot.md` finding 4 had already retracted: it
+  divided a one-GPU diagnostic replay's forward parent union (3.7 ms) by a *different* four-rank
+  native capture's forward command span (51-57 ms) — two clocks, two executions, two scopes. No
+  native host fraction is identified. The surviving observation is that device execution is sparse
+  inside the profiled replay's windows (0.032 ms owned device work in a 1.77 ms host window;
+  0.034 ms counting every recorded kernel, memcpy and memset), which is what the price revision
+  actually rests on. Also corrected the "0 of 128 invocations" phrasing: it is 64 invocations on
+  each of ranks 0 and 3 in the same replay, at pilot ordinal 1. Both corrected in place. This
+  figure had been reported to the user as fact and is now withdrawn.
+- **F004, verified.** The analytical point-to-point table for two ranks on one node
+  (`megatron-sim-engine/src/core/comm_sim/nccl_comm.py`) holds 2048 B and 10,485,760 B for
+  `send_recv`; the 33,554,432 B row nearby belongs to `allreduce_ring`. A 32 MiB peer transfer at
+  total sequence 4096 is past the last point, so the 0.39 ms the model returns is an extrapolation.
+  It must be measured on the real topology before any step-width gate is believed.
+
+The other findings, taken as given from the review and not independently verified: single-GPU replay
+stages every receive for a step on device before compute, so 4096 means about 6 GiB per rank against
+0.375 GiB at 256, while the second strict iteration at 256 had already reserved about 74 GiB of an
+80 GiB H800 — native memory is the wrong admission test for replay (F003); the budget producer emits
+GPU-active unions and its own reader refuses that format, so no producible price can currently reach
+formal acceptance (F002); the placement study binds the old case, ordinal 1 and a synthetic
+zero-work counterparty, so it cannot be fed native pilot data and its 18.21%/54.39% spreads are
+conditional eight-parent results, not native-step error bounds (F001); several harness paths bind
+the old case name — allocation bounds, marker-free observer, residual attribution, interval report,
+per-command worker cost, structural probe — so registration alone does not make a new case runnable
+(F005); and the ticket graph still asked for a decision already made while labelling blocked CP4
+work ready (F007).
+
+Ticket and plan changes made (documentation only, no code yet):
+
+- `tickets/03-...md` narrowed to the short-context record. Criteria 1-3 closed, 4 open, **5-8
+  explicitly superseded rather than satisfied** — no native-step price, matched report,
+  activity-versus-union comparison or attribution is claimed at 256. It no longer gates ticket 04.
+- `tickets/05-long-cp-fit-and-pilot.md` (new) — registration, harness capability work, one price
+  producer/reader contract, the memory fit screen, the measured 32 MiB link cost, the regime and
+  lane screen, the short qualified pilot, and the spending decision. Thresholds declared up front:
+  two complete optimizer iterations in every mode actually run; a 95% clipped-union screen to admit
+  a device-service price model; a 5% conservative step-width gate, with an unmeasured bound counted
+  as unknown rather than zero.
+- `tickets/06-long-te-control.md` (new) — the same long job without context parallelism, world 2,
+  end to end. Required as the same-global-job control; the equal-local-token variant at 2048 is
+  diagnostic only and may not be substituted.
+- `tickets/07-long-cp2-qualification.md` (new) — long CP2 structure, one formal 15-step store, CPU
+  qualification, refusals, exact strict replay on four ranks, the formal containment evidence that
+  closes ticket 03's criterion 4, and the sealed native timing reference.
+- `tickets/08-long-cp2-prediction.md` (new) — frozen prices, then the 5%/10% matched comparison, the
+  activity-versus-union quantity, and attribution against ticket 06.
+- `tickets/04-...md` retargeted to total sequence 8192 at four ranks, rebound to 08, status blocked,
+  with a CPU readiness criterion added: the operand protocol accepts only the two-rank batched pair
+  and the dense qualifier refuses a four-member non-scalar reduction, neither of which passed by
+  virtue of CP2. Noted that 4096/CP2 to 8192/CP4 changes two variables at once.
+- `tickets/01-...md` marked a short-context control; its pending replay matrix is off the long
+  critical path.
+- `plan.md` dependency graph replaced: `05 -> 06 -> 07 -> 08 -> 04`, with `01 -> 02 -> 03` kept as
+  the short-context record. Includes why the long line starts with a screen rather than a capture.
+

@@ -40,6 +40,14 @@ platform's idle-GPU policy during a two-hour strict state replay with an idle ca
 duration bound for this case is 55 minutes strict and 104 minutes per replay repetition, inside the
 105-minute cap that the 120-minute preemptible limit less a 15-minute margin allows.
 
+**Scope note, 2026-11-26.** The user set the calibration sequence length to at least 2048 tokens per
+context-parallel rank, so this case at sequence 256 is a short-context control and no longer the
+attribution control for the numerical line. The long shape's control is
+`tickets/06-long-te-control.md`, which is a separate case and cannot be satisfied by this one. The
+remaining replay matrix here is a short-context Transformer Engine regression and historical
+attribution result; it is off the long critical path and is scheduled only when a named short-context
+consumer needs it.
+
 - [x] The case is registered with its own name, its own evidence paths and a context-parallel
       dimension of one; no existing case's configuration, evidence identity, coarse operation counts
       or published results change.
