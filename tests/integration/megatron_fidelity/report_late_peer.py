@@ -8,11 +8,26 @@ from late_peer_plan import ENV, PURPOSE, digest, require, seal, verify_design
 from late_peer_profile import profile
 from late_peer_rule import RULE, verdicts
 
-READER = 'native-work-nsys-v1'
+READER = 'native-work-nsys-v2'
+# The first capture froze these two offline modules along with the worker.
+# Accept that reader revision as a pair, never a mixed or unknown source manifest.
+V1_READER = {
+    'report_late_peer.py': 'cf04750e8c969fc501eeb7c98cef040a7f49d6a60a2dca6dd04710c1706d678c',
+    'late_peer_profile.py': '4eb71cf725f0d0df9c19262cda349e63326485ba77a3977e4d04b92e3db875db',
+}
 
 
 def load(path):
     return json.loads(Path(path).read_bytes())
+
+
+def reader_sources(source):
+    names = (*V1_READER, 'late_peer_rule.py', 'late_peer_plan.py', 'context_budget_analysis.py', 'analyze_nsys_launches.py')
+    paths = [Path(__file__).with_name(name) for name in names]
+    frozen = {p.name:source.get(str(p)) for p in paths}
+    current = {p.name:digest(p) for p in paths}
+    require(frozen in (current, current | V1_READER), 'changed reader source: unsupported source manifest')
+    return current
 
 
 def inspect_profiles(plan_path, directory=None, exclusions=None):
@@ -35,11 +50,8 @@ def inspect_profiles(plan_path, directory=None, exclusions=None):
     directory = Path(directory or plan['cloud_directory'])
     require(set(inventory['ranks'])=={str(r) for r in range(case.world)}, 'missing rank')
     source = plan['source_sha256']
-    for name in ('report_late_peer.py','late_peer_rule.py','late_peer_profile.py','late_peer_plan.py',
-                 'context_budget_analysis.py','analyze_nsys_launches.py'):
-        path = Path(__file__).with_name(name)
-        require(digest(path)==source[str(path)],'changed reader source: '+name)
-    result = dict(reader=READER,rule=RULE,plan=plan,plan_sha256=digest(plan_path),profiles_sha256=digest(inventory_path),
+    result = dict(reader=READER,reader_source_sha256=reader_sources(source),rule=RULE,plan=plan,
+                  plan_sha256=digest(plan_path),profiles_sha256=digest(inventory_path),
                   receipt_sha256=digest(receipt_path), job=receipt['name'],node=inventory['node'],topology=inventory['topology'],
                   nsys=inventory['nsys'],profile_command=inventory['command'],cards=inventory['cards'],ranks={},excluded=sorted(denied))
     seen = set(); regimes = set(); uuids = set()
@@ -82,7 +94,7 @@ def inspect_profiles(plan_path, directory=None, exclusions=None):
 
 
 def replay(witness):
-    require(witness['reader']==READER and witness['rule']==RULE and witness['witness_sha256']==seal({k:v for k,v in
+    require(witness['reader'] in (READER,'native-work-nsys-v1') and witness['rule']==RULE and witness['witness_sha256']==seal({k:v for k,v in
             witness.items() if k not in ('verdicts','witness_sha256')}), 'witness hash or rule changed')
     decisions = verdicts(witness)
     require(decisions==witness['verdicts'],'stored verdict differs from witness')

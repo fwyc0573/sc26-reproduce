@@ -33,6 +33,10 @@ def contained(row, outer):
     return outer['start'] <= row['start'] <= row['end'] <= outer['end'] and row['tid'] == outer['tid']
 
 
+def overlaps(row, outer):
+    return row['start'] < outer['end'] and outer['start'] < row['end'] and row['tid'] == outer['tid']
+
+
 def ranges(conn):
     cols = columns(conn, 'NVTX_EVENTS')
     text = 'coalesce(n.text,s.value)' if 'textId' in cols else 'n.text'
@@ -40,9 +44,12 @@ def ranges(conn):
     # The analyzer already reads all profiler ranges; retain only the few independent identity checks here.
     for a,b,tid,label in conn.execute(f'select start,end,globalTid,{text} from NVTX_EVENTS n {join} '
             f'where end>start and ({text} like ? or {text} like ? or {text} like ?) order by start',
-            (PURPOSE+'|%', 'dense_native_sample|%', 'cmd_trace|%op=forward_step|%')):
+            (PURPOSE+'|%', 'dense_native_sample|%', 'cmd_trace|%')):
         name, *fields = label.split('|')
-        yield name, dict(start=a,end=b,tid=tid,fields=dict(s.split('=',1) for s in fields))
+        fields = dict(s.split('=',1) for s in fields)
+        # Phases classify launches; only an entered command identifies their issuer.
+        if name != 'cmd_trace' or ('phase' not in fields and 'autograd_node' not in fields):
+            yield name, dict(start=a,end=b,tid=tid,fields=fields)
 
 
 def columns(conn, table):
@@ -154,7 +161,7 @@ def join_event(conn, apis, row):
     return dict(context=ctx,device=dev,event=ev,source=src,destination=dst,record=rec['corr'],wait=wait['corr'])
 
 
-def extract(conn, sample, trial, rank, inv, marks, settings, clock, orphans):
+def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, orphans):
     f = inv['fields']
     children = [r for r in marks if r is not inv and contained(r,inv)]
     by = defaultdict(list)
@@ -181,14 +188,38 @@ def extract(conn, sample, trial, rank, inv, marks, settings, clock, orphans):
                group_end=group,drain=drain,join=join,signals={k:by[k] for k in ('signal','delay','await_signal')})
     try:
         need(not orphans, orphans)
+        need(sample is not None and sample['global_tid']==inv['tid'] and sample['end_ns']==inv['end'],
+             'missing or ambiguous invocation launch sample')
+        # profile() has verified the entered forward command enclosing the invocation.
+        # A different command entered inside it owns its own API calls. Never drop
+        # a competing owner where it could change the Work or join evidence.
+        nested = [c for c in commands if overlaps(c,inv) and not contained(inv,c)]
+        need(all(contained(c,inv) for c in nested), 'entered command crosses invocation boundary')
+        for c in nested:
+            for scope in (group,drain,join):
+                need(not overlaps(c,scope), 'foreign command overlaps '+scope['fields']['event'].replace('_','-'))
+        # Keep even a nested command's waits in the dependency check below.
         apis = calls(conn,inv)
         row['wait_apis'] = [a for a in apis if contained(a,drain)]
         row['join_apis'] = [a for a in apis if contained(a,join)]
         strategy = CausalPairInvocation('forward', [r for r in children if r['fields']['event'] in ('post','lane','drain')],f['uid'])
         kernels, work = [], []
+        concurrent_streams = set()
         for a in sample['activities']:
-            need(a['launch_tid'] == inv['tid'] and a['cmd_uid'] == f['uid'] and a['op']=='forward_step', 'unowned or foreign launch')
+            # analyze() samples API starts process-wide. Its op/UID describe the
+            # selected phase (e.g. nccl:coalesced has no UID), not the entered CMD.
+            if a['launch_tid'] != inv['tid']:
+                if group['start'] <= a['launch_ns'] < group['end']:
+                    table = ACTIVITY_TABLES[a['activity']]
+                    concurrent_streams.add(conn.execute(f'select deviceId,contextId,streamId from {table} where rowid=?',
+                                                        (a['activity_id'],)).fetchone())
+                continue
             api = one((k for k in apis if k['corr']==a['correlation_id'] and k['start']==a['launch_ns']), 'missing CUDA API')
+            need(contained(api,inv), 'CUDA launch crosses invocation boundary')
+            owners = [c for c in nested if overlaps(api,c)]
+            need(all(contained(api,c) for c in owners), 'CUDA launch crosses entered command boundary')
+            if owners:
+                continue
             k = {key:a[key] for key in ('activity','activity_id','stream','launch_tid','correlation_id','launch_ns','start_ns','end_ns')}
             k.update(api_name=api['name'],api_end=api['end'])
             need(api['result']==0 and k['launch_ns'] <= k['start_ns'] < k['end_ns'], 'ambiguous launch/device correlation')
@@ -207,6 +238,8 @@ def extract(conn, sample, trial, rank, inv, marks, settings, clock, orphans):
                 work.append(k)
         row['nccl'] = kernels
         need(kernels, 'unobserved group-end NCCL kernel')
+        need(concurrent_streams.isdisjoint((k['device'],k['context'],k['stream']) for k in kernels),
+             'another thread issued activity on the group-end stream during group-end')
         roles = {r:[] for r in ROLES}
         for k in work:
             role = strategy.role(k)
@@ -246,6 +279,7 @@ def profile(path, plan, rank, native):
     with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1', uri=True)) as conn:
         scopes = list(ranges(conn))
         marks = [r for name,r in scopes if name==PURPOSE]
+        commands = [r for name,r in scopes if name=='cmd_trace']
         invs = [r for r in marks if r['fields']['event']=='invocation']
         require(len(invs)==len(trials) and {int(r['fields']['slot']) for r in invs}==trials.keys(), 'missing/extra trial identity')
         require(all(sum(contained(r,i) for i in invs)==1 for r in marks), 'unowned or overlapping diagnostic scope')
@@ -275,9 +309,11 @@ def profile(path, plan, rank, native):
                     f['settings']==seal(settings) and f['sample']==str(t['step']), 'wrong condition, rank, run or settings')
             require(any(name=='dense_native_sample' and r['fields']=={'rank':str(rank),'sample':str(t['step'])}
                         and contained(inv,r) for name,r in scopes), 'wrong native step')
-            require(any(name=='cmd_trace' and contained(inv,r) and all(r['fields'].get(k)==v for k,v in
-                    dict(cmd_uid=f['uid'],op='forward_step',rank=str(rank),stage=str(t['stage']),iter=str(t['step'])).items())
-                    for name,r in scopes), 'wrong native parent')
-            output.append(extract(conn,samples.get(inv['start']),t,rank,inv,marks,settings,native['clock'][str(t['slot'])],
+            parents = [c for c in commands if contained(inv,c)]
+            owners = [c for c in parents if all(contained(c,p) for p in parents)]
+            require(len(owners)==1 and all(owners[0]['fields'].get(k)==v for k,v in
+                    dict(cmd_uid=f['uid'],op='forward_step',rank=str(rank),stage=str(t['stage']),iter=str(t['step'])).items()),
+                    'wrong or ambiguous native parent')
+            output.append(extract(conn,samples.get(inv['start']),t,rank,inv,marks,commands,settings,native['clock'][str(t['slot'])],
                                   problem))
         return output

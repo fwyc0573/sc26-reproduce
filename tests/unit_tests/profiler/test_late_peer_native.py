@@ -149,6 +149,49 @@ def test_four_profiles(tmp_path,scenario,selection,reason):
         assert not any(t.get('constraints') for v in result.values() for t in v['trials'])
 
 
+def test_coalesced_phase_uses_entered_command(tmp_path):
+    path = tmp_path/'rank0.sqlite'
+    plan = schedule(); n = recording(path,plan,0,'queue')
+    with sqlite3.connect(path) as conn:
+        # The analyzer synthesizes a UID-less comm phase for a native coalesced range.
+        conn.execute("insert into NVTX_EVENTS select start,end,globalTid,'nccl:coalesced, op_id = 1' "
+                     "from NVTX_EVENTS where text=?", (PURPOSE+'|event=group_end',))
+    rows = profile(path,plan,0,n)
+    assert any(row['nccl'][0]['end_ns']>row['group_end']['end'] for row in rows)
+    for row in rows:
+        assert 'unresolved' not in row
+        kernel, = row['nccl']
+        assert kernel['kernel']=='ncclDevKernel_SendRecv' and kernel['stream']==row['completion']['record']['stream']
+
+
+@pytest.mark.parametrize('other_thread,in_group,context,refusal',[
+    (True,False,1,None), (False,False,1,None),
+    (False,True,1,'foreign command overlaps group-end'), (True,True,2,None),
+    (True,True,1,'another thread issued activity on the group-end stream during group-end'),
+])
+def test_foreign_launch(tmp_path,other_thread,in_group,context,refusal):
+    path = tmp_path/'rank0.sqlite'
+    plan = schedule(); n = recording(path,plan,0,'queue')
+    with sqlite3.connect(path) as conn:
+        start,tid = conn.execute("select start,globalTid from NVTX_EVENTS where text like ? order by start limit 1",
+                                 (PURPOSE+'|event=invocation|%',)).fetchone()
+        when = start+(15 if in_group else 28)*UNIT
+        other = tid+1 if other_thread else tid
+        conn.execute('insert into NVTX_EVENTS values(?,?,?,?)',(when-1,when+3,other,
+            'cmd_trace|rank=0|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=foreign'))
+        corr = 1000000
+        conn.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,0,0)',(when,when+1,other,corr))
+        conn.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,?,?,?,?,0,?)',
+                     (when+2,when+3,22 if in_group else 7,100<<24,corr,3 if in_group else 4,context))
+    first = profile(path,plan,0,n)[0]
+    if refusal:
+        assert first['unresolved']==refusal
+    else:
+        assert 'unresolved' not in first
+        assert [k['correlation_id'] for k in first['roles']['partial.0']]==[3]
+        assert [k['correlation_id'] for k in first['nccl']]==[1]
+
+
 @pytest.mark.parametrize('scenario,error',[('bad peer','wrong peer'),('bad condition','wrong condition')])
 def test_falsified_scope(tmp_path,scenario,error):
     with pytest.raises(ValueError,match=error):run_profiles(tmp_path,scenario)
@@ -173,10 +216,24 @@ def inventory(root):
 
 def test_sealed_witness(tmp_path):
     path=inventory(tmp_path); w=reader.inspect_profiles(path);assert all(v['selection']=='queue-held' for v in reader.replay(json.loads(json.dumps(w))).values())
+    assert w['reader_source_sha256']['late_peer_profile.py']==digest(H/'late_peer_profile.py')
     w['verdicts']['0']['selection']='ready-stream'
     with pytest.raises(ValueError,match='stored verdict'):reader.replay(w)
     with pytest.raises(ValueError,match='reused acceptance'):reader.inspect_profiles(path,exclusions=dict(excluded_runs=[w['plan']['run']],excluded_sha256=[]))
     with pytest.raises(ValueError,match='reused acceptance'):reader.inspect_profiles(path,exclusions=dict(excluded_runs=[],excluded_sha256=[digest(tmp_path/'rank2.sqlite')]))
+
+
+def test_reader_revision_preserves_frozen_inputs(tmp_path):
+    source = reader.load(inventory(tmp_path))['source_sha256']
+    current = reader.reader_sources(source)
+    for name,checksum in reader.V1_READER.items():
+        source[str(H/name)] = checksum
+    assert reader.reader_sources(source)==current
+    for name in (*reader.V1_READER, 'late_peer_rule.py'):
+        changed = dict(source)
+        changed[str(H/name)] = current[name] if name in reader.V1_READER else 'f'*64
+        with pytest.raises(ValueError,match='changed reader source'):
+            reader.reader_sources(changed)
 
 
 @pytest.mark.parametrize('change,error',[('remove','missing rank'),('raw','changed raw profile'),('setting','settings')])
