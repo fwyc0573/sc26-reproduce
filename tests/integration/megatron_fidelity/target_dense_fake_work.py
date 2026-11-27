@@ -23,7 +23,7 @@ def comparison_fields(case):
                    "post_dp_grads", "grads_before_optimizer", "optimizer", "optimizer_state",
                    "model_weights_after_optimizer", "scheduler_before_step", "collective_count",
                    "rng_after_step")
-    if case.context_operands:
+    if case.context_operands or case.memory_marker:
         step_fields += ("returned_loss",)
     if not case.overlap_grad_reduce:
         step_fields = step_fields[:8] + ("pre_dp_grads",) + step_fields[8:]
@@ -51,13 +51,13 @@ def compare_work(reference, candidate, case="dense"):
     return result
 
 
-def replay_audit(entry, directory, reference, native_directory, case, native_business, qualification, costs=None):
+def replay_audit(entry, directory, reference, native_directory, case, native_business, qualification, costs=None, memory_pilot=None):
     """Reuse native work observers and retain identities without duplicate tensor dumps."""
     import torch
     import target_work_audit as audit_module
     from audit_old_dense_work import tensor_identity
     from compare_dense_work_audits import identity
-    from dense_reduction_replay import DenseReductionReplay
+    from dense_reduction_replay import DenseReductionReplay, MemoryReductionReplay
     from target_dense_replay import restore_rng_state
 
     class OperandReplay:
@@ -66,7 +66,12 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             schedules = {} if qualification is None else {
                 "ring_schedule": qualification.get("ring_schedule"),
                 "scalar_schedule": qualification.get("scalar_schedule")}
-            self.replay = DenseReductionReplay(native_directory / "samples/audit/reductions", rank, step,
+            replay_class = DenseReductionReplay
+            if memory_pilot is not None:
+                replay_class = MemoryReductionReplay
+                schedules['pilot'] = memory_pilot
+                schedules['manifest_hashes'] = qualification['reduction_manifest_sha256']
+            self.replay = replay_class(native_directory / "samples/audit/reductions", rank, step,
                 bucket_layout=bucket_layout, **schedules)
             self.records = []
             self.ddp_bucket_by_tensor = None
@@ -76,6 +81,13 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
                 raise ValueError("Strict fake operands require the native fake transport backend")
             ordinal = self.replay.ordinal
             self.replay.bucket_by_tensor = self.ddp_bucket_by_tensor or {}
+            if memory_pilot is not None:
+                from memory_pilot import reduction_role, reduction_lanes
+                role = reduction_role(
+                    audit.current, tensor, op, members, case, self.replay.rank, audit.report['resolved_configuration'])
+                if role != self.replay.records[ordinal]['role']:
+                    raise ValueError('Reduction at a different work boundary')
+                self.replay.observed_lanes = reduction_lanes(role, memory_pilot.changed_weights)
             self.replay.all_reduce(tensor, op, members)
             # Native fake transport preserves work handles and coalescing metadata.
             result = original()
@@ -83,7 +95,14 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             return result
 
         def finish(self):
-            self.replay.finish()
+            results = self.replay.finish()
+            if memory_pilot is not None:
+                # Coalesced calls acquire their final identity when the real context exits.
+                for row, completed in zip(results, self.records, strict=True):
+                    if row.get('output_sha256') != completed['output_identity']['sha256']:
+                        row['live_result_matches'] = False
+                audit.current['memory_reductions'] = results
+                memory_pilot.note_update(reference['steps'][self.replay.step], audit.current)
             if costs is not None:
                 costs.reductions_finished(self.replay.step, self.replay.records)
             return self.replay._report_path(self.replay.rank)
@@ -106,6 +125,31 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
             if identity(self.report["initial_rng_state"]) != identity(reference["initial_rng_state"]):
                 raise ValueError("Restored fake initial RNG differs from native")
 
+        @contextmanager
+        def observe_optimizer(self, optimizer):
+            if memory_pilot is None:
+                yield
+                return
+            from memory_pilot_work import optimizer_dispatch
+            from contextlib import ExitStack
+            completed = self.current.setdefault('updated_parameters', [])
+            with ExitStack() as stack:
+                memory_pilot.diagnose(lambda: stack.enter_context(optimizer_dispatch(optimizer, self.parameters(),
+                                                                                     completed, memory_pilot.diagnose)))
+                yield
+
+        def send_identity(self, field, mb, tensor):
+            if memory_pilot is None:
+                return super().send_identity(field, mb, tensor)
+            peer = case.pipeline_neighbors(self.rank)[int(field == 'output')]
+            if peer is None:
+                return super().send_identity(field, mb, tensor)
+            expected = reference['steps'][self.ordinal]['pipeline'][mb][field]
+            def inspect(cpu, actual):
+                memory_pilot.diagnose(lambda: memory_pilot.pipeline_snapshot(native_directory / 'samples/audit/pipeline',
+                    peer, self.ordinal, mb, field, expected, cpu, actual))
+            return tensor_identity(tensor, inspect_cpu=inspect)
+
         def save_tensor(self, name, tensor):
             # The inherited observer retains the actual tensor identity. Original
             # native receives are already retained; a second tensor dump is unused.
@@ -113,10 +157,12 @@ def replay_audit(entry, directory, reference, native_directory, case, native_bus
 
         @contextmanager
         def installed(self):
-            with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed():
+            with patch.object(audit_module, "DenseReductionCapture", OperandReplay), super().installed(), \
+                    (memory_pilot.audit_observers(self, case) if memory_pilot is not None else nullcontext()):
                 yield self
 
-    return WorkAudit(entry, directory, case=case if case.configuration is not None else None)
+    audit = WorkAudit(entry, directory, case=case if case.configuration is not None else None)
+    return audit
 
 
 def main():
@@ -133,6 +179,7 @@ def main():
     parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--fit-memory", action="store_true")
     purpose = parser.add_mutually_exclusive_group()
+    purpose.add_argument("--memory-pilot", metavar="MARKER", help="Default-kernel memory evidence only")
     purpose.add_argument("--attention-budget-diagnostic", action="store_true")
     from attention_elapsed_plan import PURPOSES
     purpose.add_argument("--attention-replay", choices=PURPOSES, help="Predeclared report-only attention replay")
@@ -141,8 +188,11 @@ def main():
     options = parser.parse_args()
     if not (bool(options.attention_replay) == bool(options.attention_plan) == bool(options.attention_slot)):
         parser.error('attention replay needs a predeclared plan and launch slot')
-    case = get_case(options.case).operand_window(options.pilot_steps)
-    if options.fit_memory:
+    case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_pilot)
+    from memory_pilot import MODE, MemoryPilot, header, compare_memory
+    memory_pilot = MemoryPilot() if options.memory_pilot else None
+    measure_memory = options.fit_memory or memory_pilot is not None
+    if measure_memory:
         from fit_screen_memory import require_window, observe_step
         require_window(case)
         if options.timing_mode or options.attention_replay or options.attention_budget_diagnostic:
@@ -177,6 +227,9 @@ def main():
 
         qualified, qualification_sha = bound_json(options.qualification_report)
         business, business_sha = bound_json(business_path)
+        if case.pilot_steps is not None:
+            from memory_pilot import check_operand_identity
+            check_operand_identity(case, qualified, business)
         if case.context_operands:
             from context_operands import admit, require_release
             admit(case, business, qualified, business_sha, options.rank)
@@ -225,6 +278,9 @@ def main():
         raise ValueError("Fake target source differs from the native capture source")
     sys.path.insert(0, str(target))
     import torch
+    if memory_pilot:
+        from memory_pilot import check_attention, attention_setting
+        check_attention(case, attention_setting(), modules=False)
     import pretrain_gpt as entry
     from megatron.core.enums import ModelType
     from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
@@ -256,7 +312,7 @@ def main():
     capture = None
     if options.timing_mode is None:
         audit = replay_audit(entry, options.output_directory / "audit", reference, native,
-                             case, business, qualified if case.overlap_grad_reduce or case.pp > 2 else None, costs)
+                             case, business, qualified if case.overlap_grad_reduce or case.pp > 2 else None, costs, memory_pilot)
     else:
         from capture_target_native import load_module
         root = Path(__file__).resolve().parents[3]
@@ -283,6 +339,7 @@ def main():
                 business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
                 attention_capture=capture if options.attention_replay else None, attention=options.attention_replay,
                 io_range=replay_range, submitted=[Path(__file__).resolve()])
+        cp.memory_pilot = memory_pilot
         observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
     report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
@@ -302,6 +359,8 @@ def main():
                 qualification_sha256=qualification_sha)
             report["pilot_steps"] = case.pilot_steps
             report["harness_source_drift"] = cp.harness_source_drift
+    if memory_pilot:
+        report.update(**header(case), scope="Default-kernel strict replay memory only; no matched-work or timing claim.")
     if options.attention_replay:
         from context_attention_landmarks import replay_identity, AttentionLandmarks
         report['attention_replay'] = replay_identity(case, options.rank, options.attention_replay,
@@ -331,23 +390,28 @@ def main():
     accounting = costs.installed(cp, audit) if costs is not None else nullcontext()
     try:
         if capture is None:
-            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, setup_flags, observation, accounting, \
+            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference, memory_pilot=memory_pilot, case=case) as received, setup_flags, observation, accounting, \
                     (observe_step(case, options.rank, args, model_cfg.transformer, report, options.output_directory)
-                     if options.fit_memory else nullcontext()):
+                     if measure_memory else nullcontext()):
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             candidate_path = options.output_directory / "audit" / f"rank{options.rank}.json"
             with costs.phase('strict.audit.compare') if costs is not None else nullcontext():
                 candidate = json.loads(candidate_path.read_text())
-                verdict = compare_work(reference, candidate, case)
+                if memory_pilot:
+                    verdict = memory_pilot.diagnose(lambda: compare_memory(reference, candidate, case))
+                    report['fit_memory']['errors'].extend(memory_pilot.observer['errors'])
+                else:
+                    verdict = compare_work(reference, candidate, case)
                 if costs is not None:
                     costs.bytes['strict.audit.compare']['file_extent'] += candidate_path.stat().st_size
             if case.context_operands:
                 from context_operands import seal
                 report['context_manifest_sha256'] = seal(cp.manifest)
-            report.update(comparison=verdict, pipeline_receives=len(received),
+            report["memory_comparison" if memory_pilot else "comparison"] = verdict
+            report.update(pipeline_receives=len(received),
                           recorded_state_steps=len(audit.report["steps"]))
-            if not verdict["exact"]:
+            if not memory_pilot and not verdict["exact"]:
                 raise ValueError("Target fake work or recorded state differs from native")
         else:
             report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
@@ -372,7 +436,7 @@ def main():
         if costs is not None and capture is not None:
             from context_operands import seal
             report.update(context_manifest_sha256=seal(cp.manifest), context_steps=cp.completed_steps)
-        report.update(execution_completed=True, passed=True)
+        report.update(execution_completed=True, passed=not (memory_pilot and report["fit_memory"]["errors"]))
     except Exception as error:
         report.update(passed=False, error_type=type(error).__name__, error=str(error))
         raise
@@ -398,8 +462,13 @@ def main():
                     costs.bytes['artifact.seal']['written'] += len(trace.encode())
         if costs is not None and report.get('passed'):
             costs.inventory(reference)
-            write_cost(options.output_directory / CHILD, costs.receipt(capture.samples if capture else ()))
-    if capture is None:
+            cost_report = costs.receipt(capture.samples if capture else ())
+            if memory_pilot:
+                cost_report.update(schema='strict-replay-memory-cost-v1', mode=MODE, **header(case))
+            write_cost(options.output_directory / CHILD, cost_report)
+    if memory_pilot:
+        print("TARGET_MEMORY_PILOT_COMPLETED", options.rank, flush=True)
+    elif capture is None:
         print("TARGET_DENSE_STRICT_FAKE_PASS", options.rank, len(audit.report["steps"]), flush=True)
     else:
         print("TARGET_DENSE_TIMING_CAPTURED", options.rank, options.timing_mode, len(capture.samples), flush=True)

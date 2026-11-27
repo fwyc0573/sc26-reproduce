@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from uuid import UUID
 
 from fit_screen_memory import require_window
+from memory_pilot import MODE, header, require_header, read_memory
 from probe_target_model_constructors import expected_control, fit_argument_readback
 from submit_target_native_timing import native_command
 import target_dense_timing_matrix as timing
@@ -19,9 +20,9 @@ def selected(case):
 
 
 def slots(case):
-    for mode in ('off', 'nvtx', 'strict'):
+    for mode in ('off', 'nvtx', MODE if case.memory_marker else 'strict'):
         for repetition in range(FIT_REPETITIONS):
-            for rank in selected(case) if mode == 'strict' else (None,):
+            for rank in selected(case) if mode in ('strict', MODE) else (None,):
                 yield mode, repetition, rank
 
 
@@ -31,24 +32,34 @@ def child(case, mode, repetition, rank):
     tag = f'{case.native_marker}_fit_{mode}_rep{repetition}' + ('' if rank is None else f'_rank{rank}')
     cloud = timing.CLOUD / f'{case.prefix}_{tag}'
     pilot = ['--case', case.name, '--pilot-steps', str(case.steps)]
-    if mode == 'strict':
+    if mode in ('strict', MODE):
+        if mode == MODE:
+            pilot += ['--memory-pilot', case.memory_marker]
         samples = cloud / 'samples'
         command = [timing.PYTHON, '-B', str(Path(__file__).with_name('target_dense_fake_work.py')),
-                   '--rank', str(rank), *pilot, '--fit-memory', '--target-source', str(timing.TARGET),
+                   '--rank', str(rank), *pilot, *(['--fit-memory'] if mode == 'strict' else []), '--target-source', str(timing.TARGET),
                    '--native-directory', str(case.native_directory()), '--qualification-report',
                    str(case.evidence()['qualification']), '--output-directory', str(samples)]
         profile = None
     else:
+        if case.memory_marker:
+            pilot += ['--memory-marker', case.memory_marker]
         row = native_command(case, training_arguments(case, None), cloud, mode, repetition,
                              entry=Path(__file__).with_name('capture_fit_native.py'), extra=pilot, warmup=case.steps - 1)
         samples, command, profile = Path(row['directory']), row['command'], row['profile']
     return dict(case=case.name, pilot_steps=case.pilot_steps, mode=mode, repetition=repetition, rank=rank,
-                tag=tag, cloud_directory=str(cloud), directory=str(samples), command=command, profile=profile)
+                tag=tag, **(header(case) if case.memory_marker else {}), cloud_directory=str(cloud), directory=str(samples), command=command, profile=profile)
 
 
 def check_device(case, rank, memory, devices):
     timing.require(memory.get('case') == case.name and memory.get('rank') == rank
                    and memory.get('pilot_steps') == case.pilot_steps, 'Foreign rank or pilot observation')
+    if case.memory_marker:
+        require_header(case, memory)
+        from memory_pilot import check_attention
+        check_attention(case, memory['attention_setting'], modules=False)
+    else:
+        timing.require('purpose' not in memory and 'receipt_version' not in memory, 'Foreign memory observation')
     uuid = 'GPU-' + str(UUID(memory['device_uuid'].removeprefix('GPU-')))
     timing.require(uuid in devices and 'H800' in memory['device_name'], 'Memory observed on a foreign device')
     timing.require(memory['configuration'] == expected_control(case), 'Runtime configuration differs from pilot')
@@ -57,8 +68,13 @@ def check_device(case, rank, memory, devices):
 
 def validate_child(case, row, code, devices):
     """Interpret only outputs of this cold child in its exclusive directory."""
+    if case.memory_marker:
+        require_header(case, row)
+    else:
+        timing.require('purpose' not in row and 'receipt_version' not in row, 'Foreign fit protocol')
+    timing.require((row['mode'], row['repetition'], row['rank']) in slots(case), 'Foreign fit slot')
     directory = Path(row['directory'])
-    ranks = [row['rank']] if row['mode'] == 'strict' else range(case.world)
+    ranks = [row['rank']] if row['mode'] in ('strict', MODE) else range(case.world)
     result = dict(returncode=code, observations=[], sources={})
 
     def read(path):
@@ -85,11 +101,47 @@ def validate_child(case, row, code, devices):
     uuids = set()
     native_ranks = []
     for rank in ranks:
-        strict = row['mode'] == 'strict'
+        strict = row['mode'] in ('strict', MODE)
         artifact = read(directory / ('business.json' if strict else f'rank{rank}.json'))
         timing.require(artifact.get('execution_completed') and artifact.get('pilot_steps') == case.steps
                        and artifact.get('case') == case.name and artifact.get('rank') == rank, 'Incomplete or foreign pilot child')
-        if strict:
+        if case.memory_marker:
+            require_header(case, artifact)
+        else:
+            timing.require('purpose' not in artifact and 'receipt_version' not in artifact and
+                           'memory_comparison' not in artifact, 'Foreign strict fit protocol')
+        if row['mode'] == MODE:
+            evidence = case.evidence()
+            native = read(evidence['native_business'])
+            source, = (s for s in native['ranks'] if s['rank'] == rank)
+            path = Path(source['report'])
+            path.resolve().relative_to(case.native_directory())
+            reference = read(path)
+            from context_operands import require_release
+            qualification = read(evidence['qualification'])
+            qualification_sha = result['sources'][str(evidence['qualification'])]
+            owner = read(evidence['qualification_submission'])
+            require_release(case, owner, qualification_sha, rank)
+            from memory_pilot import check_native_release, check_operand_identity
+            check_operand_identity(case, qualification)
+            check_native_release(case, evidence, native, read(evidence['native_submission']), read(evidence['native_verified']), owner)
+            timing.require(qualification['passed'] and qualification['execution_completed'] and
+                           qualification['case'] == case.name and qualification['pilot_steps'] == case.steps and
+                           qualification['native_directory'] == str(case.native_directory()) and
+                           qualification['native_business_sha256'] == result['sources'][str(evidence['native_business'])],
+                           'Foreign memory pilot qualification or native run')
+            timing.require(timing.sha256(path) == source['report_sha256'] == artifact['source_sha256'][str(path)] and
+                           native['case'] == case.name and native['pilot_steps'] == case.steps and
+                           reference['logical_rank'] == rank and reference['case'] == case.name and
+                           artifact['source_sha256'][str(evidence['qualification'])] == qualification_sha,
+                           'Changed memory pilot sources')
+            audit = read(directory / 'audit' / f'rank{rank}.json')
+            if audit.get('observer_errors') or artifact['fit_memory']['errors']:
+                errors = audit.get('observer_errors') or artifact['fit_memory']['errors']
+                return dict(result, verdict='unverified', reason=f'Rank {rank} observer failed: {errors}')
+            read_memory(case, rank, artifact, audit, reference, qualification, qualification_sha)
+            steps = audit['steps']
+        elif strict:
             timing.require(artifact['passed'] and artifact['case'] == case.name and artifact['comparison']['exact']
                            and artifact['recorded_state_steps'] == case.steps
                            and artifact['qualification_sha256'] == timing.sha256(case.evidence()['qualification']),
@@ -159,18 +211,18 @@ def main():
     plan = json.loads(options.plan.read_bytes())
     if options.validate_returncode is not None:
         base, _ = fit_case(plan['case'])
-        case = base.operand_window(plan['pilot_steps'])
+        case = base.operand_window(plan['pilot_steps'], memory_marker=plan.get('memory_marker'))
         print(json.dumps(observe_child(case, plan['child'], options.validate_returncode, set(options.devices))))
         return
     owner = json.loads(Path(plan['receipt_path']).read_bytes())
     timing.require(timing.sha256(options.plan) == owner['matrix_sha256'] and all(timing.verify_hashes(plan['source_sha256']).values()),
                    'Fit plan or sources changed')
     base, _ = fit_case(plan['case'])
-    case = base.operand_window(plan['pilot_steps'])
+    case = base.operand_window(plan['pilot_steps'], memory_marker=plan.get('memory_marker'))
     row = child(case, plan['mode'], plan['repetition'], plan['rank'])
     timing.require(row == plan['child'], 'Fit child command or identity changed')
     devices = subprocess.check_output(['nvidia-smi', '--query-gpu=name,uuid', '--format=csv,noheader'], text=True).splitlines()
-    timing.require(len(devices) == (1 if row['mode'] == 'strict' else case.world) and all('H800' in d for d in devices),
+    timing.require(len(devices) == (1 if row['mode'] in ('strict', MODE) else case.world) and all('H800' in d for d in devices),
                    'Incorrect memory screen H800 allocation')
     node = os.environ.get('KUBEBRAIN_NODE_NAME')
     timing.require(node and node not in owner['excluded_nodes'], 'Fit worker node missing/excluded')

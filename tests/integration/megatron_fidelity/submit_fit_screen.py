@@ -9,6 +9,7 @@ from context_operands import require_release
 from release_target_dense_timing_matrix import verify_release
 from report_fit_screen_inputs import check_pilot_operands, read_shape
 from run_fit_screen_child import child, slots
+from memory_pilot import MODE, header, require_header
 from submit_target_dense_overlap_qualification import prepare_plan as qualify_plan, execute as qualify
 from submit_target_dense_timing_matrix import inspect_job
 from submit_target_native_timing import execute
@@ -17,14 +18,15 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import FIT_LADDER, FIT_STEPS, fit_case, worker_recipe
 
 
-def window(name):
+def window(name, memory_marker=None):
     case, _ = fit_case(name)
-    return case.operand_window(FIT_STEPS)
+    return case.operand_window(FIT_STEPS, memory_marker=memory_marker)
 
 
 def descriptor(case, slot):
     mode, rep, rank = slot
-    return dict(case=case.name, pilot_steps=case.steps, mode=mode, repetition=rep, rank=rank)
+    return dict(case=case.name, pilot_steps=case.steps, mode=mode, repetition=rep, rank=rank,
+                **(header(case) if case.memory_marker else {}))
 
 
 def case_receipt(case, rows, dependencies):
@@ -32,6 +34,10 @@ def case_receipt(case, rows, dependencies):
     modes = {}
     for slot, row in zip(slots(case), rows, strict=True):
         timing.require(all(row.get(k) == v for k, v in descriptor(case, slot).items()), 'Foreign or reordered fit child')
+        if case.memory_marker:
+            require_header(case, row)
+        else:
+            timing.require('purpose' not in row and 'receipt_version' not in row, 'Foreign fit protocol')
         verdict = row['verdict']
         timing.require(verdict in ('fit', 'nonfit', 'unverified'), 'Unknown fit child verdict')
         modes.setdefault((row['mode'], row['rank']), []).append(verdict)
@@ -39,7 +45,9 @@ def case_receipt(case, rows, dependencies):
     straddles = [dict(mode=mode, rank=rank) for (mode, rank), values in modes.items() if {'fit', 'nonfit'} <= set(values)]
     verdict = ('indeterminate' if straddles else 'nonfit' if 'nonfit' in verdicts else
                'fit' if verdicts == {'fit'} else 'unverified')
-    return dict(case=case.name, pilot_steps=case.steps, scope='Memory fit screen only', verdict=verdict,
+    if case.memory_marker and straddles:
+        verdict = 'unverified'
+    return dict(case=case.name, pilot_steps=case.steps, **(header(case) if case.memory_marker else {}), scope='Memory fit screen only', verdict=verdict,
                 execution_completed=all(row.get('execution_completed') for row in rows), qualified_native_operands=False,
                 dependencies=dependencies, straddles=straddles, children=rows)
 
@@ -52,21 +60,22 @@ def publish_incomplete(case, rows, dependencies, error, publish):
     publish(case, dict(receipt, lifecycle_error=reason))
 
 
-def walk(runner, publish):
+def walk(runner, publish, *, ladder=FIT_LADDER, memory_marker=None):
     rungs = []
-    for depth, pair in FIT_LADDER:
+    for depth, pair in ladder:
         # Admit the pair before committing GPU time to its first member.
         preparations = {}
         for name in pair:
-            case = window(name)
+            case = window(name, memory_marker)
             try:
                 preparations[name] = runner.prepare(case)
             except Exception as error:
                 publish_incomplete(case, [], {}, error, publish)
                 raise
         results = []
+        straddled = False
         for name in pair:
-            case = window(name)
+            case = window(name, memory_marker)
             rows, dependencies = [], {}
             try:
                 dependencies = runner.record_and_release(case, preparations[name])
@@ -76,14 +85,19 @@ def walk(runner, publish):
                 publish_incomplete(case, rows, dependencies, error, publish)
                 raise  # never submit past an unknown platform state or an unreleased prerequisite
             receipt = case_receipt(case, rows, dependencies)
+            straddled |= bool(receipt['straddles'])
             results.append(dict(case=name, verdict=receipt['verdict'], receipt=publish(case, receipt)))
         decisions = {r['verdict'] for r in results}
         verdict = ('indeterminate' if 'indeterminate' in decisions else 'nonfit' if 'nonfit' in decisions else
                    'fit' if decisions == {'fit'} else 'unverified')
+        if memory_marker and len(pair) == 1:
+            return dict(pilot_steps=FIT_STEPS, **header(case), scope='Single case memory fit screen', **results[0])
+        if memory_marker and straddled:
+            verdict = 'unverified'
         rungs.append(dict(depth=depth, cases=results, verdict=verdict))
         if verdict in ('fit', 'unverified'):
             break
-    return dict(pilot_steps=FIT_STEPS, rungs=rungs, verdict=rungs[-1]['verdict'])
+    return dict(pilot_steps=FIT_STEPS, rungs=rungs, verdict=rungs[-1]['verdict'], **(header(case) if memory_marker else {}))
 
 
 def ref(path):
@@ -109,22 +123,22 @@ class Workers:
         self.wire_scratch = wire_scratch
 
     def prepare(self, case):
-        shape = read_shape(case.name)
+        shape = read_shape(case.name, memory_marker=case.memory_marker)
         base, _ = fit_case(case.name)
         arguments = Path(shape['cpu_arguments_path'])
         if case.context_operands and not case.evidence()['readiness'].exists() and self.wire_scratch is not None:
             from fit_wire_preparation import prepare_wire
-            prepare_wire(base, shape, self.platform, self.wire_scratch)
-        plan = record_plan(base, arguments, pilot_steps=case.steps)
+            prepare_wire(base, shape, self.platform, self.wire_scratch, window=case)
+        plan = record_plan(base, arguments, pilot_steps=case.steps, memory_marker=case.memory_marker)
         return plan, shape
 
     def record_and_release(self, case, preparation):
         plan, shape = preparation
         execute(plan, False, *self.platform, worker_entry='run_target_overlap_operands.py', release=release_operands)
-        qualification = qualify_plan(case.name, pilot_steps=case.steps)
+        qualification = qualify_plan(case.name, pilot_steps=case.steps, memory_marker=case.memory_marker)
         timing.write_json(qualification['plan_path'], qualification, exclusive=True)
         qualify(qualification, False, *self.platform)
-        check_pilot_operands(case.name)
+        check_pilot_operands(case.name, memory_marker=case.memory_marker)
         e = case.evidence()
         return {k: ref(e[k]) for k in ('native_submission', 'native_verified', 'native_business', 'qualification',
                                       'qualification_submission')} | {'cpu_arguments': ref(shape['cpu_arguments_path']),
@@ -143,12 +157,14 @@ class Workers:
         sources = source_manifest(paths, [prior])
         sources.update({v['path']: v['sha256'] for v in dependencies.values()})
         stem = f"{case.prefix}_{row['tag']}"
-        gpu = 1 if row['mode'] == 'strict' else case.world
+        gpu = 1 if row['mode'] in ('strict', MODE) else case.world
         plan = dict(**descriptor(case, slot), child=row, validator_seconds=self.validator_seconds, image=prior['image'], gpu=gpu, cpu=8 * gpu,
                     memory_gb=prior['memory_gb'], mounts=prior['mounts'], cloud_directory=row['cloud_directory'],
                     recipe=worker_recipe(prior, '/tmp/fit', row['cloud_directory']), source_sha256=sources,
                     plan_path=str(timing.TASK / f'{stem}_plan.json'), receipt_path=str(timing.TASK / f'{stem}_submission.json'),
                     local_report=str(timing.TASK / f'{stem}_measurement.json'))
+        if case.memory_marker:
+            plan['recipe'] += f'export NVTE_ALLOW_NONDETERMINISTIC_ALGO={case.attention_environment}\n'
         execute(plan, False, *self.platform, worker_entry='run_fit_screen_child.py', release=release_measurement)
         owner = json.loads(Path(plan['receipt_path']).read_bytes())
         timing.require(owner['freeze_released'] and owner['terminal']['phase'] == 'Succeeded' and
@@ -164,12 +180,17 @@ def publish(case, report, task=None):
     return ref(path)
 
 
-def describe():
+def describe(ladder=FIT_LADDER, memory_marker=None):
     result = []
-    for depth, pair in FIT_LADDER:
+    for depth, pair in ladder:
         for name in pair:
-            case = window(name)
-            shape = read_shape(name)
+            case = window(name, memory_marker)
+            if memory_marker:
+                from target_timing_cases import fit_cpu_paths
+                args, _ = fit_cpu_paths(name, memory_marker=memory_marker)
+                shape = dict(cpu_arguments_path=str(args), selected_ranks=list(case.strict_sample_ranks()))
+            else:
+                shape = read_shape(name)
             result.append(dict(depth=depth, case=name, cpu_arguments=shape['cpu_arguments_path'],
                                wire_readiness=str(case.evidence()['readiness']) if case.context_operands else None,
                                selected_ranks=shape['selected_ranks'], recorder=str(case.native_directory()),
@@ -179,13 +200,24 @@ def describe():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--execute', action='store_true', help='Run the authorized ladder through terminal releases')
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('--plan-only', action='store_true', help='Print children without a platform client')
+    parser.add_argument('--memory-pilot', metavar='MARKER', help='Fresh default-kernel memory protocol for the full-depth rung')
+    parser.add_argument('--case', choices=FIT_LADDER[0][1], help='Measure one member of the memory-pilot rung')
+    action.add_argument('--execute', action='store_true', help='Run the authorized ladder through terminal releases')
     parser.add_argument('--prepare-missing-wire', type=Path, metavar='HOST_SCRATCH',
-                        help='Include each missing upstream 15-step CP2 structural worker and host BF16/Gloo gate')
+                        help='Prepare the CP2 wire gate; the memory pilot reuses the released full structural mirror')
     parser.add_argument('--validator-seconds', type=float, help='Administrative deadline for the post-run reader only')
     args = parser.parse_args()
+    if args.case and not args.memory_pilot:
+        parser.error('--case requires --memory-pilot')
+    depth, pair = FIT_LADDER[0]
+    ladder = FIT_LADDER if args.memory_pilot is None else [(depth, (args.case,) if args.case else pair)]
+    for _, names in ladder:
+        for name in names:
+            window(name, args.memory_pilot)
     if not args.execute:
-        print(json.dumps(describe(), indent=2))
+        print(json.dumps(describe(ladder, args.memory_pilot), indent=2))
         return 0
     if args.validator_seconds is None:
         parser.error('--execute requires --validator-seconds; no deadline is imposed on training')
@@ -194,8 +226,9 @@ def main():
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
     from steptron.utils.stepmind_control import RJobWorkers
     runner = Workers((ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks, get_rjob_client()), args.validator_seconds, args.prepare_missing_wire)
-    report = walk(runner, publish)
-    timing.write_json(timing.TASK / f'long_fit_pilot{FIT_STEPS}.json', report, exclusive=True)
+    report = walk(runner, publish, ladder=ladder, memory_marker=args.memory_pilot)
+    suffix = (f"_memory_{args.memory_pilot}_{args.case or 'rung'}" if args.memory_pilot else '')
+    timing.write_json(timing.TASK / f'long_fit_pilot{FIT_STEPS}{suffix}.json', report, exclusive=True)
     print(json.dumps(report, indent=2))
     return 0 if report['verdict'] == 'fit' else 1
 

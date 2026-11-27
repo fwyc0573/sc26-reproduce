@@ -63,8 +63,9 @@ def load_pipeline(path):
     return torch.load(path, mmap=True, map_location="cpu", weights_only=True)
 
 
-def check_pipeline(native, expected, tensor):
-    if identity(tensor_identity(native)) != identity(expected):
+def check_pipeline(native, expected, tensor, *, whole_wire=False):
+    observed = tensor_identity(native)
+    if (observed != expected if whole_wire else identity(observed) != identity(expected)):
         raise ValueError("Native pipeline operand differs from its audited receive")
     if tensor.shape != native.shape or tensor.dtype != native.dtype:
         raise ValueError("Fake pipeline receive shape or dtype differs from native")
@@ -76,7 +77,7 @@ def copy_pipeline(tensor, native):
 
 
 @contextmanager
-def replay_pipeline_inputs(directory, audit, replay_range=None):
+def replay_pipeline_inputs(directory, audit, replay_range=None, *, memory_pilot=None, case=None):
     """Fill native receive buffers while preserving the schedule's autograd objects.
 
     Copies are diagnostic replay work. A timing caller must exclude them through
@@ -96,6 +97,7 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
     ordinal = 0
     counters = None
     results = []
+    posts = None
 
     def copy_receive(value, expected, prefix, microbatch):
         tensor = value[0] if isinstance(value, list) else value
@@ -105,9 +107,11 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
             return
         if tensor is None:
             raise ValueError("Fake pipeline receive is missing at a native boundary")
+        if posts:
+            posts.schedule('input' if prefix == 'activation' else 'output_gradient', tensor, microbatch)
         path = directory / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
         native = load_pipeline(path)
-        check_pipeline(native, expected, tensor)
+        check_pipeline(native, expected, tensor, whole_wire=memory_pilot is not None)
         copy_pipeline(tensor, native)
         results.append({"rank": rank, "step": ordinal, "microbatch": microbatch,
                         "kind": prefix, "original_receive_object_preserved": True})
@@ -120,27 +124,42 @@ def replay_pipeline_inputs(directory, audit, replay_range=None):
     def forward(*args, **kwargs):
         if current is not None:
             microbatch = counters["forward"]
-            receive(forward_signature.bind(*args, **kwargs).arguments["input_tensor"],
+            operand = forward_signature.bind(*args, **kwargs).arguments["input_tensor"]
+            receive(operand,
                     current["pipeline"][microbatch]["input"], "activation", microbatch)
             counters["forward"] += 1
+            if posts:
+                result = original_forward(*args, **kwargs)
+                posts.schedule('output', result[0], microbatch)
+                return result
         return original_forward(*args, **kwargs)
 
     @wraps(original_backward)
     def backward(*args, **kwargs):
         if current is not None:
             microbatch = counters["backward"]
-            receive(backward_signature.bind(*args, **kwargs).arguments["output_tensor_grad"],
+            operand = backward_signature.bind(*args, **kwargs).arguments["output_tensor_grad"]
+            receive(operand,
                     current["pipeline"][microbatch]["output_gradient"], "grad", microbatch)
             counters["backward"] += 1
+            if posts:
+                result = original_backward(*args, **kwargs)
+                posts.schedule('input_gradient', result, microbatch)
+                return result
         return original_backward(*args, **kwargs)
 
     @wraps(original_step)
     def step(*args, **kwargs):
-        nonlocal current, counters, ordinal
+        nonlocal current, counters, ordinal, posts
         current = audit["steps"][ordinal]
         counters = {"forward": 0, "backward": 0}
         try:
-            result = original_step(*args, **kwargs)
+            if memory_pilot is not None:
+                from memory_pilot_work import PipelinePosts
+                posts = PipelinePosts(case, rank)
+                memory_pilot.posts = posts.records
+            with posts.installed() if posts else nullcontext():
+                result = original_step(*args, **kwargs)
             if (counters["forward"] != current["forward_count"]
                     or counters["backward"] != current["backward_count"]):
                 raise ValueError("Fake pipeline schedule did not consume all native boundaries")

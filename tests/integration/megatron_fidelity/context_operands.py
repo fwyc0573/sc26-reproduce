@@ -241,7 +241,13 @@ def qualify(case, business, audits, directory, business_sha, submitted=()):
             for row in records:
                 ep = row['endpoint']
                 if ep['comm_func'] == 'isend':
-                    read_block(directory, row, rank)
+                    wire = read_block(directory, row, rank)
+                    if case.memory_marker:
+                        import torch
+                        from context_operand_runtime import defined_digest
+                        block = torch.frombuffer(wire, dtype=getattr(torch, spec.dtype))
+                        need(row.get('defined_sha256') == defined_digest(spec, block, ep, row['layout']),
+                             rank, ep, 'incorrect defined send digest')
                     files.add(block_name(ep))
                 wires[wire_key(ep)][ep['comm_func']] = (row['raw_sha256'], row['layout'])
         for key, sides in wires.items():
@@ -259,6 +265,8 @@ def require_release(case, owner, qualification_sha, rank):
                 and owner.get('terminal', {}).get('phase') == 'Succeeded'
                 and owner.get('qualification_sha256') == qualification_sha)
     if released:
+        from memory_pilot import check_operand_identity
+        check_operand_identity(case, owner)
         return
     if case.context_operands:
         need(False, rank, 'manifest binding', 'qualification is not the released CPU wire report')
@@ -283,6 +291,26 @@ def inspect_te_stage(model, pp_rank, config, case):
             "pre_process": model.pre_process, "post_process": model.post_process}
 
 
+def qualified_reductions(case, rank, qualified, counts):
+    """Project the qualified group inventory onto this rank's native call order."""
+    reductions = [[] for _ in counts]
+    for row in qualified['reductions']:
+        if rank in row['members']:
+            need(row.get('original_inputs_exact') is True and row.get('completed_outputs_exact') is True
+                 and len(row['peer_ordinals']) == len(row['members']) and row['step'] in range(case.steps),
+                 rank, row.get('step'), 'reduction lacks qualified inputs, output or peer ordinals')
+            ordinal = row['peer_ordinals'][row['members'].index(rank)]
+            item = dict(ordinal=ordinal, op=row['op'], members=row['members'])
+            if case.memory_marker:
+                item.update(dtype=row['dtype'], shape=row['shape'], **row['participants'][row['members'].index(rank)])
+            reductions[row['step']].append(item)
+    for i, items in enumerate(reductions):
+        items.sort(key=lambda item: item['ordinal'])
+        need([item['ordinal'] for item in items] == list(range(counts[i])),
+             rank, i, 'qualified reduction inventory differs from native')
+    return reductions
+
+
 def rank_binding(case, rank, qualified, qualification_path, qualification_sha, native_rank):
     """Only call with the digest-bound qualification and the associated native rank."""
     manifest = qualified['context_manifest']
@@ -293,18 +321,7 @@ def rank_binding(case, rank, qualified, qualification_path, qualification_sha, n
     endpoints = case.microbatches * 2 * spec.invocations * sum(map(len, spec.rounds.values()))
     steps = [dict(ordinal=i, inventory_sha256=digest, endpoints_consumed=endpoints)
              for i, digest in enumerate(inventory['steps'])]
-    reductions = [[] for _ in steps]
-    for row in qualified['reductions']:
-        if rank in row['members']:
-            need(row.get('original_inputs_exact') is True and row.get('completed_outputs_exact') is True
-                 and len(row['peer_ordinals']) == len(row['members']) and row['step'] in range(case.steps),
-                 rank, row.get('step'), 'reduction lacks qualified inputs, output or peer ordinals')
-            ordinal = row['peer_ordinals'][row['members'].index(rank)]
-            reductions[row['step']].append(dict(ordinal=ordinal, op=row['op'], members=row['members']))
-    for i, items in enumerate(reductions):
-        items.sort(key=lambda item: item['ordinal'])
-        need([item['ordinal'] for item in items] == list(range(native_rank['steps'][i]['reductions'])),
-             rank, i, 'qualified reduction inventory differs from native')
+    reductions = qualified_reductions(case, rank, qualified, [s['reductions'] for s in native_rank['steps']])
     return dict(qualification_sha256=qualification_sha, context_manifest_sha256=seal(manifest),
                 sources={str(qualification_path): qualification_sha, native_rank['report']: inventory['audit_sha256']},
                 context_steps=steps, reductions=reductions,

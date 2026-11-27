@@ -45,9 +45,9 @@ def state_identities(value):
     return checkpoint
 
 
-def _named_identities(parameters):
+def _named_identities(parameters, inspect_cpu=None):
     parameters = list(parameters)
-    identities = tensor_identities(tensor for _, tensor in parameters)
+    identities = tensor_identities((tensor for _, tensor in parameters), inspect_cpu=inspect_cpu)
     return [{"name": name, **fields} for (name, _), fields in zip(parameters, identities, strict=True)]
 
 
@@ -121,6 +121,7 @@ class NativeWorkAudit:
     """
 
     cp_mode = "native"
+    inspect_parameter_cpu = None
 
     def __init__(self, entry, directory, case=None):
         self.entry = entry
@@ -140,16 +141,23 @@ class NativeWorkAudit:
                 for name, param in chunk.named_parameters()]
 
     def gradients(self):
-        return _named_identities((name, param.main_grad) for name, param in self.parameters() if hasattr(param, "main_grad"))
+        return _named_identities(((name, param.main_grad) for name, param in self.parameters() if hasattr(param, "main_grad")),
+                                 self.inspect_parameter_cpu)
 
     def weights(self):
-        return _named_identities(self.parameters())
+        return _named_identities(self.parameters(), self.inspect_parameter_cpu)
 
     def rng_state(self):
         return get_rng_state("torch", parallel_state.get_tensor_model_parallel_group(),
             parallel_state.get_pipeline_model_parallel_group(),
             dp_cp_group=parallel_state.get_data_parallel_group(with_context_parallel=True),
             dp_group=parallel_state.get_data_parallel_group())
+
+    def send_identity(self, field, mb, tensor):
+        return tensor_identity(tensor)
+
+    def observe_optimizer(self, optimizer):
+        return nullcontext()
 
     def save_tensor(self, name, tensor):
         if tensor is None:
@@ -239,7 +247,7 @@ class NativeWorkAudit:
             output_tensor, num_tokens = result
             output_tensor = output_tensor[0] if isinstance(output_tensor, list) else output_tensor
             self.current["pipeline"].append({"microbatch": microbatch,
-                "input": tensor_identity(input_tensor), "output": tensor_identity(output_tensor),
+                "input": tensor_identity(input_tensor), "output": self.send_identity("output", microbatch, output_tensor),
                 "num_tokens": state_identities(num_tokens)})
             self.save_tensor(f"activation_to_rank{self.rank}_iter{self.ordinal}_mb{microbatch}.pt", input_tensor)
             return result
@@ -257,7 +265,7 @@ class NativeWorkAudit:
             self.save_tensor(f"grad_to_rank{self.rank}_iter{self.ordinal}_mb{microbatch}.pt", gradient)
             result = original_backward(*args, **kwargs)
             input_gradient = result[0] if isinstance(result, list) else result
-            self.current["pipeline"][microbatch]["input_gradient"] = tensor_identity(input_gradient)
+            self.current["pipeline"][microbatch]["input_gradient"] = self.send_identity("input_gradient", microbatch, input_gradient)
             return result
 
         @wraps(original_step)
@@ -290,6 +298,9 @@ class NativeWorkAudit:
                         stage = inspect_context_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config, self.case)
                     else:
                         stage = inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config)
+                    if self.case.memory_marker:
+                        from memory_pilot import attention_setting
+                        self.report["attention_setting"] = attention_setting(chunk)
                     self.report.update(resolved_configuration=observed,
                         model_stage=stage)
                 self.initialize(optimizer, scheduler)
@@ -299,6 +310,10 @@ class NativeWorkAudit:
                 "batches": [], "pipeline": [], "rng_before_step": state_identities(self.rng_state())}
             self.report["steps"].append(self.current)
             self.reductions = DenseReductionCapture(self.directory / "reductions", self.rank, self.ordinal)
+            if self.case and self.case.memory_marker and self.cp_mode == 'native':
+                from memory_pilot import reduction_role
+                self.reductions.role = lambda tensor, op, members: reduction_role(
+                    self.current, tensor, op, members, self.case, self.rank, self.report['resolved_configuration'])
             if bucket_by_tensor is not None:
                 self.reductions.ddp_bucket_by_tensor = bucket_by_tensor
             original_finalize = config.finalize_model_grads_func
@@ -316,7 +331,8 @@ class NativeWorkAudit:
             def optimizer_step(*opt_args, **opt_kwargs):
                 self.current["optimizer_count"] += 1
                 self.current["grads_before_optimizer"] = self.gradients()
-                result = original_optimizer(*opt_args, **opt_kwargs)
+                with self.observe_optimizer(optimizer):
+                    result = original_optimizer(*opt_args, **opt_kwargs)
                 successful, norm, zeros = result
                 value = None if norm is None else float(norm)
                 self.current["optimizer"] = {"update_successful": bool(successful),
@@ -357,7 +373,7 @@ class NativeWorkAudit:
                                 record_scaler_update(child.grad_scaler.update)))
                     stack.enter_context(self.observe_work())
                     result = original_step(*args, **kwargs)
-                    if self.cp_operands is not None:
+                    if self.cp_operands is not None or (self.case and self.case.memory_marker):
                         self.current["returned_loss"] = returned_loss(result[0], self.rank in self.case.stage_ranks(self.case.pp - 1))
                     manifest = self.reductions.finish()
                     self.current["native_reduction_inputs"] = str(manifest)

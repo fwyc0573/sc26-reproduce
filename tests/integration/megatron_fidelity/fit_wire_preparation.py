@@ -44,7 +44,7 @@ def stage():
             timing.require(timing.sha256(dst) == rank[field + '_sha256'], 'Staged structural evidence changed')
 
 
-def run_gate(case, directory, scratch):
+def run_gate(case, directory, scratch, business):
     probe = Path(__file__).with_name('probe_context_operands.py')
     # Keep all fixture copies and caches off the cloud and out of the checkout.
     with TemporaryDirectory(dir=scratch, prefix='wire-') as tmp:
@@ -52,7 +52,7 @@ def run_gate(case, directory, scratch):
                    CUDA_DEVICE_MAX_CONNECTIONS='1', TMPDIR=tmp, OMP_NUM_THREADS='1', MASTER_ADDR='127.0.0.1',
                    PYTHONPATH=os.pathsep.join(map(str, (timing.TARGET, timing.ROOT / 'megatron-sim-engine'))))
         completed = subprocess.run([timing.PYTHON, '-B', str(probe), '--directory', str(Path(tmp) / 'blocks'),
-                                    '--structural-directory', str(directory)], cwd=tmp, env=env, check=True,
+                                    '--structural-directory', str(directory), '--structural-business', str(business)], cwd=tmp, env=env, check=True,
                                    stdout=subprocess.PIPE, text=True)
         # Gloo and the negative controls can write progress on stdout before the final JSON.
         start = completed.stdout.rfind('\n{\n')
@@ -63,34 +63,85 @@ def run_gate(case, directory, scratch):
     return gate
 
 
-def prepare_wire(case, shape, platform, scratch):
+def released_structural_plan(case):
+    """Use the released 15-step observation at its producer's host mirror, never a pilot store."""
+    from submit_target_dense_timing_matrix import receipt_roots
+    from submit_target_overlap_operands import TARGET_COMMIT
+    local = timing.TASK / f'{case.prefix}_exchanges_{case.native_marker}_plan.json'
+    plan = json.loads(local.read_bytes())
+    producer = Path(plan['plan_path'])
+    timing.require(producer.parent in receipt_roots(timing.TASK) and producer.name == local.name and
+                   timing.sha256(producer) == timing.sha256(local) and plan['case'] == case.name and
+                   plan['capture_exchanges'] and not plan.get('pilot_steps') and plan['marker'] == case.native_marker and
+                   plan['configuration_sha256'] == timing.sha256(case.configuration) and
+                   plan['target_source'] == str(timing.TARGET) and plan['target_commit'] == TARGET_COMMIT and
+                   all(Path(plan[k]).parent == producer.parent for k in ('receipt_path', 'verified_path', 'local_report')),
+                   'Missing or foreign full structural plan')
+    return plan
+
+
+def checked_structural_release(plan):
+    owner = json.loads(Path(plan['receipt_path']).read_bytes())
+    verified = json.loads(Path(plan['verified_path']).read_bytes())
+    timing.require(owner['matrix_sha256'] == timing.sha256(plan['plan_path']) and owner['freeze_released'] and
+                   owner['terminal']['phase'] == 'Succeeded' and owner['owner_exit_code'] == 0 and
+                   verified['passed'] and verified['business_sha256'] == timing.sha256(plan['local_report']),
+                   'Missing released structural capture')
+
+
+def check_wire_proof(case, readiness):
+    plan = released_structural_plan(case)
+    checked_structural_release(plan)
+    release = {k: plan[k] for k in ('plan_path', 'receipt_path', 'verified_path', 'local_report')}
+    gate = readiness['wire_gate']
+    business = json.loads(Path(plan['local_report']).read_bytes())
+    structural = dict(business['exchanges'], ranks=case.world, endpoint_rows=2 * business['exchanges']['matched_transfers'])
+    hashes = readiness['source_sha256']
+    timing.require(readiness.get('structural_release') == release and gate['passed'] is True and
+                   gate['structural'] == structural and all(gate[k] == case.steps * case.world for k in
+                   ('native_steps', 'strict_steps', 'timed_steps', 'timing_off_steps')) and
+                   all(hashes.get(path) == timing.sha256(path) for path in release.values()) and
+                   all(hashes.get(str(mirror_path(plan) / 'samples' / Path(row[field]).name)) == row[field + '_sha256']
+                       for row in business['ranks'] for field in ('report', 'trace')), 'Foreign full structural/wire proof')
+
+
+def prepare_wire(case, shape, platform, scratch, *, window=None):
     timing.require(case.context_operands and case.pilot_steps is None, 'Wire gates require the full registered CP case')
     scratch = Path(scratch).resolve()
     scratch.relative_to('/data/ycfeng/tmp')
     scratch.mkdir(parents=True, exist_ok=True)
     arg = Path(shape['cpu_arguments_path'])
     generic = Path(shape['cpu_readiness_path'])
-    plan = prepare_plan(case, arg, exchanges=True)
-    directory = mirror_path(plan)
-    timing.require(not directory.exists(), f'Structural staging slot already occupied: {directory}')
     scripts = timing.task_module_sources([Path(__file__), Path(__file__).with_name('probe_context_operands.py'),
                                           Path(__file__).with_name('probe_context_copy.py')])
-    paths = scripts | set(source_paths(case, timing.TARGET, Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'))
-    previous = dict(plan['source_sha256'])
-    plan['source_sha256'] = source_manifest(paths | {generic}, [{'source_sha256': previous}])
-    execute(plan, False, *platform, worker_entry=Path(__file__).name, release=release_operands)
-    owner = json.loads(Path(plan['receipt_path']).read_bytes())
-    verified = json.loads(Path(plan['verified_path']).read_bytes())
-    timing.require(owner['freeze_released'] and owner['terminal']['phase'] == 'Succeeded' and owner['owner_exit_code'] == 0
-                   and verified['passed'] and verified['business_sha256'] == timing.sha256(plan['local_report']),
-                   'Missing released structural capture')
-    gate = run_gate(case, directory, scratch)
+    packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
+    paths = scripts | set(source_paths(case, timing.TARGET, packages)) | {generic}
+    if window and window.memory_marker:
+        plan = released_structural_plan(case)
+        # Freeze the historical evidence bytes, the pinned target/runtime that produced
+        # them, and the current gate code. Re-run the gate; do not relabel old readiness.
+        historical = {p: d for p, d in plan['source_sha256'].items()
+                      if Path(p).is_relative_to(timing.TARGET) or Path(p).is_relative_to(packages)}
+        inputs = source_manifest(paths, [dict(source_sha256=historical)])
+    else:
+        plan = prepare_plan(case, arg, exchanges=True)
+        directory = mirror_path(plan)
+        timing.require(not directory.exists(), f'Structural staging slot already occupied: {directory}')
+        plan['source_sha256'] = source_manifest(paths, [plan])
+        execute(plan, False, *platform, worker_entry=Path(__file__).name, release=release_operands)
+        inputs = plan['source_sha256']
+    directory = mirror_path(plan)
+    checked_structural_release(plan)
     readiness = json.loads(generic.read_bytes())
     paths = [Path(plan[k]) for k in ('plan_path', 'receipt_path', 'verified_path', 'local_report')]
-    readiness.update(context_operand_gates=case.context_operands, pilot_steps=None, wire_gate=gate,
-                     source_sha256=source_manifest(paths + list((directory / 'samples').iterdir()), [readiness, plan]))
-    validate_control_readiness(case, readiness, arg)
-    timing.write_json(case.evidence()['readiness'], readiness, exclusive=True)
+    inputs = source_manifest(paths + list((directory / 'samples').iterdir()), [readiness, dict(source_sha256=inputs)])
+    gate = run_gate(case, directory, scratch, plan['local_report'])
+    readiness.update(context_operand_gates=case.context_operands, pilot_steps=window.steps if window and window.memory_marker else None, wire_gate=gate,
+                     source_sha256=inputs)
+    if window and window.memory_marker:
+        readiness['structural_release'] = {k: plan[k] for k in ('plan_path','receipt_path','verified_path','local_report')}
+    validate_control_readiness(case, readiness, arg, window=window if window and window.memory_marker else None)
+    timing.write_json((window or case).evidence()['readiness'], readiness, exclusive=True)
 
 
 if __name__ == '__main__':

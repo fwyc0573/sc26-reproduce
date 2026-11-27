@@ -317,3 +317,59 @@ def test_cp1_fit_refuses_actual_formal_operands(tmp_path):
         pilot[k].symlink_to(actual[k])
     with pytest.raises(ValueError, match='foreign pilot operand qualification'):
         check_pilot_operands(case.name,tmp_path)
+
+
+def test_memory_protocol_plans_only_registered_children(monkeypatch, capsys):
+    from memory_pilot import MODE, require_header
+    monkeypatch.setattr(sys, 'argv', ['submit_fit_screen', '--plan-only', '--memory-pilot', 'fresh-cpu'])
+    monkeypatch.setattr(route, 'Workers', lambda *a: pytest.fail('offline plan contacted platform'))
+    assert route.main() == 0
+    plans = json.loads(capsys.readouterr().out)
+    assert [p['case'] for p in plans] == list(FIT_LADDER[0][1])
+    for p in plans:
+        case = route.window(p['case'], 'fresh-cpu')
+        assert p['depth'] == 32 and p['selected_ranks'] == list(case.strict_sample_ranks())
+        assert p['recorder'] == str(case.native_directory()) and 'fresh-cpu' in p['recorder']
+        assert not case.context_operands or 'fresh-cpu' in p['wire_readiness']
+        rows = p['children']
+        assert [(r['mode'], r['repetition'], r['rank']) for r in rows] == list(worker.slots(case))
+        assert Counter(r['mode'] for r in rows) == {'off':2, 'nvtx':2, MODE:8}
+        assert len({r['directory'] for r in rows}) == len(rows)
+        for r in rows:
+            require_header(case, r)
+            assert r['pilot_steps'] == 2 and r['command'][r['command'].index('--pilot-steps')+1] == '2'
+            assert 'fresh-cpu' in r['command'] and 'fresh-cpu' in r['directory']
+    with pytest.raises(ValueError, match='fresh marker'):
+        route.window(plans[0]['case'], '../foreign')
+    with pytest.raises(ValueError, match='full-depth'):
+        route.window(FIT_LADDER[1][1][0], 'fresh-cpu')
+
+
+@pytest.mark.parametrize('pair,expected', [(('fit','fit'), 'fit'), (('nonfit','nonfit'), 'nonfit'),
+        (('fit','unverified'), 'unverified'), (('fit','nonfit'), 'unverified')])
+def test_memory_protocol_replicated_verdict(pair, expected):
+    from memory_pilot import MODE, require_header
+    case = route.window(FIT_LADDER[0][1][0], 'verdict-fixture')
+    rows = [dict(**route.descriptor(case, slot), verdict=(pair[slot[1]] if slot[0] == MODE else 'fit'),
+                 execution_completed=True) for slot in worker.slots(case)]
+    receipt = route.case_receipt(case, rows, {})
+    require_header(case, receipt)
+    assert receipt['verdict'] == expected
+    rows[0]['receipt_version'] = 2
+    with pytest.raises(ValueError, match='Foreign'):
+        route.case_receipt(case, rows, {})
+
+
+def test_memory_case_alone_cannot_publish_rung_fit():
+    class Fixture:
+        def prepare(self, case): pass
+        def record_and_release(self, case, prep): return {}
+        def measure(self, case, slot, dependencies):
+            return dict(**route.descriptor(case, slot), verdict='fit', execution_completed=True)
+    depth, pair = FIT_LADDER[0]
+    run = lambda cases: route.walk(Fixture(), lambda case, receipt: case.name,
+                                   ladder=[(depth, cases)], memory_marker='separate')
+    single = run(pair[:1])
+    assert single['verdict'] == 'fit' and single['case'] == pair[0] and 'rungs' not in single
+    rung, = run(pair)['rungs']
+    assert rung['verdict'] == 'fit' and [c['case'] for c in rung['cases']] == list(pair)

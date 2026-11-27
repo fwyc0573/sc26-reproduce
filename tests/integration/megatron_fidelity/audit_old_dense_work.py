@@ -30,7 +30,7 @@ def deterministic_backward(enabled):
             torch.use_deterministic_algorithms(previous)
 
 
-def tensor_identity(tensor, scale=None):
+def tensor_identity(tensor, scale=None, *, inspect_cpu=None):
     """Compare finite values while preserving the original storage fingerprint."""
     if tensor is None:
         return None
@@ -39,7 +39,10 @@ def tensor_identity(tensor, scale=None):
     cpu = tensor.detach().contiguous().cpu()
     if scale is not None:
         cpu = cpu * scale
-    return _cpu_identity(cpu)
+    result = _cpu_identity(cpu)
+    if inspect_cpu is not None:
+        inspect_cpu(cpu, result)
+    return result
 
 
 def _cpu_identity(cpu):
@@ -111,8 +114,14 @@ def _identity_workers():
     return max(1, cpus // int(os.environ.get('LOCAL_WORLD_SIZE', 1)))
 
 
-def tensor_identities(tensors):
+def tensor_identities(tensors, *, inspect_cpu=None):
     """Hash a snapshot in order, staging device reads on the calling thread."""
+    def hash_snapshot(cpu):
+        result = _cpu_identity(cpu)
+        if inspect_cpu is not None:
+            inspect_cpu(cpu, result)
+        return result
+
     identities, pending = [], deque()
     outstanding = largest = 0
     pool = None
@@ -120,7 +129,7 @@ def tensor_identities(tensors):
         for tensor in tensors:
             size = tensor.numel() * tensor.element_size()
             if size < 1 << 20:
-                identities.append(tensor_identity(tensor))
+                identities.append(tensor_identity(tensor) if inspect_cpu is None else tensor_identity(tensor, inspect_cpu=inspect_cpu))
                 continue
             if pool is None:
                 workers = _identity_workers()
@@ -132,7 +141,7 @@ def tensor_identities(tensors):
                 future.result()
                 outstanding -= extent
             cpu = tensor.detach().contiguous().cpu()
-            future = pool.submit(_cpu_identity, cpu)
+            future = pool.submit(hash_snapshot, cpu)
             del cpu
             identities.append(future)
             pending.append((future, size))

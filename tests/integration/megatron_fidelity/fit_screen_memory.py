@@ -40,6 +40,12 @@ def observe_step(case, rank, args, config, report, directory):
     import torch
     data = report['fit_memory'] = dict(case=case.name, pilot_steps=case.pilot_steps, rank=rank,
                                      completed_steps=0, errors=[])
+    if case.memory_marker:
+        from memory_pilot import header, attention_setting, check_attention
+        data['attention_setting'] = attention_setting()
+        check_attention(case, data['attention_setting'], modules=False)
+        data.update(header(case))
+        report.update(header(case))
     guarded(data, lambda: data.update(arguments=fit_argument_readback(case, args),
                                       configuration=resolved_control(args, config)))
     original = training.train_step

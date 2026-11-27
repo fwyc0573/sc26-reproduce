@@ -11,11 +11,13 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import FIT_LADDER, FIT_STEPS, fit_case, fit_cpu_paths, training_arguments
 
 
-def read_shape(name):
+def read_shape(name, *, memory_marker=None):
     case, depth = fit_case(name)
-    _, readiness = fit_cpu_paths(name)
+    _, readiness = fit_cpu_paths(name, memory_marker=memory_marker)
     timing.require(readiness.is_file(), f'{name}: missing worker-readable CPU preparation: {readiness}')
     report = json.loads(readiness.read_bytes())
+    from memory_pilot import check_operand_identity
+    check_operand_identity(case.operand_window(FIT_STEPS, memory_marker=memory_marker), report)
     source = report.get('source_sha256', {})
     child = report.get('native_cpu_preparation', {})
     # An exclusive publication may have retried its argument producer under a
@@ -73,16 +75,22 @@ def read_shape(name):
                 two_step_cp_store_bytes=FIT_STEPS * cp_sends, cp_receive_bytes_per_rank_step=cp_receives)
 
 
-def check_pilot_operands(name, task=timing.TASK):
+def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None):
     """Check the same local release that strict replay requires, without opening its cloud blocks."""
     from context_operands import admit, require_release
     case, _ = fit_case(name)
-    window = case.operand_window(FIT_STEPS)
+    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker)
     evidence = window.evidence(task)
     for key in ('native_business', 'qualification', 'qualification_submission'):
         timing.require(evidence[key].is_file(), f'{name}: missing {key} for pilot{FIT_STEPS}: {evidence[key]}')
     business, qualification, owner = (evidence[key].read_bytes() for key in
                                         ('native_business', 'qualification', 'qualification_submission'))
+    from memory_pilot import check_operand_identity, check_native_release
+    recorded, qualified, released = map(json.loads, (business, qualification, owner))
+    check_operand_identity(window, recorded, qualified, released)
+    if memory_marker:
+        check_native_release(window, evidence, recorded, json.loads(evidence['native_submission'].read_bytes()),
+                             json.loads(evidence['native_verified'].read_bytes()), released)
     digest = sha256(business).hexdigest()
     if window.context_operands:
         admit(window, json.loads(business), json.loads(qualification), digest, 'all')

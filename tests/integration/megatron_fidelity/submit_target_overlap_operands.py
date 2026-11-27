@@ -19,12 +19,17 @@ TARGET_COMMIT = "685fb8bd970185e9ac3283fe32a5d6667bf4b268"
 RECIPE_RECEIPT = timing.ORIGINAL / "target_dense_operand_submission_1115fk.json"
 
 
-def validate_control_readiness(case, readiness, qualification_path):
+def validate_control_readiness(case, readiness, qualification_path, *, window=None):
+    from memory_pilot import check_operand_identity
+    check_operand_identity(window or case, readiness)
     from probe_target_model_constructors import expected_control, te_stage_matches
     if case.context_operands:
         timing.require(readiness.get('context_operand_gates') == case.context_operands and
-                       readiness.get('pilot_steps') is None, f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
+                       readiness.get('pilot_steps') == (window.steps if window and window.memory_marker else None), f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
                        '(case-bound structural capture and BF16 wire qualification/replay checks)')
+    if case.context_operands and window and window.memory_marker:
+        from fit_wire_preparation import check_wire_proof
+        check_wire_proof(case, readiness)
     arguments = training_arguments(case, None)
     constructors = readiness["constructors"]
     stages = constructors["stages"]
@@ -81,12 +86,12 @@ def validate_cpu_manifest(case, qualified, pinned):
                        f'CPU rank {rank} source manifest disagrees with aggregate')
 
 
-def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_steps=None):
+def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_steps=None, memory_marker=None):
     case = get_case(case)
     timing.require(case.configuration is not None, "Native operands require a frozen configuration")
     if pilot_steps is not None and exchanges:
         raise ValueError("A structural trace cannot record pilot operands")
-    window = case.operand_window(pilot_steps)
+    window = case.operand_window(pilot_steps, memory_marker=memory_marker)
     if exchanges:
         timing.require(case.dense_te and case.cp > 1 and case.world == case.cp * case.pp
             and case.tp == case.ep == 1 and not case.overlap_grad_reduce,
@@ -143,13 +148,13 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
             "torch/distributed/distributed_c10d.py"))
         paths.add(Path(__file__).with_name("capture_target_native.py"))
     elif case.dense_te:
-        readiness_path = case.evidence(task)["readiness"]
+        readiness_path = window.evidence(task)["readiness"]
         if pilot_steps is not None and not case.context_operands:
             from target_timing_cases import fit_cpu_paths
-            _, readiness_path = fit_cpu_paths(case.name)
+            _, readiness_path = fit_cpu_paths(case.name, memory_marker=memory_marker)
         timing.require(readiness_path.is_file(), f"{case.name}: missing case-bound CPU operand readiness: {readiness_path}")
         readiness = json.loads(readiness_path.read_text())
-        validate_control_readiness(case, readiness, qualification_path)
+        validate_control_readiness(case, readiness, qualification_path, window=window if memory_marker else None)
         paths.update([readiness_path, *(Path(name) for name in readiness["source_sha256"])])
     cp_sources = None
     if case.cp > 1 and not exchanges:
@@ -195,6 +200,9 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
                     scope="Diagnostic native Dense TE initialization, work/state, PP and reduction operands; no timing.")
     if case.pilot_steps is not None:
         plan["pilot_steps"] = case.pilot_steps
+    if case.memory_marker:
+        from memory_pilot import operand_identity
+        plan.update(operand_identity(case), attention_environment=case.attention_environment)
     if cp_sources is not None:
         plan.update(pilot_steps=case.pilot_steps, context_registration=protocol(case).registration,
                     context_source_sha256=cp_sources,
@@ -216,7 +224,7 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
     timing.require("/mnt/codesign-exp" in json.dumps(job["spec"]), "Native operand cloud mount absent")
     if owner_exit_code == 0:
         business = json.loads(Path(receipt["local_report"]).read_text())
-        case = get_case(receipt["case"]).operand_window(receipt.get("pilot_steps"))
+        case = get_case(receipt["case"]).operand_window(receipt.get("pilot_steps"), memory_marker=receipt.get("memory_marker"))
         if receipt.get("capture_exchanges"):
             timing.require(not business["qualified_native_operands"] and business["exchanges"]["matched_transfers"] > 0,
                            "Native CP trace lacks matched transfers")
@@ -234,6 +242,10 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
         if case.pilot_steps is not None:
             timing.require(business.get("pilot_steps") == case.pilot_steps, "Native operand pilot window changed")
             verified["pilot_steps"] = case.pilot_steps
+        if case.memory_marker:
+            from memory_pilot import check_operand_identity, operand_identity
+            check_operand_identity(case, receipt, business)
+            verified.update(operand_identity(case))
         if case.context_operands and not receipt.get('capture_exchanges'):
             from context_operands import binding, need
             binding(case, business, verified['business_sha256'], 'all')

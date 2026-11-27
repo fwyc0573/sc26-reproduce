@@ -64,6 +64,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--memory-marker")
     parser.add_argument("--submission-plan", type=Path, help="Sources refrozen by the submitting CP qualifier")
     options = parser.parse_args()
     if options.chunk_elements <= 0:
@@ -72,7 +73,10 @@ def main():
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business = json.loads((native / "business.json").read_text())
-    case = get_case(options.case).operand_window(options.pilot_steps)
+    case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker)
+    if case.pilot_steps is not None:
+        from memory_pilot import check_operand_identity
+        check_operand_identity(case, business)
     if case.cp > 1:
         from context_operands import binding
         binding(case, business, hashlib.sha256((native / 'business.json').read_bytes()).hexdigest(), 'all')
@@ -130,6 +134,15 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
         "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
         "dataloader_flags_sent": qualify_dataloader_flags(audits),
         "initial_states": [], "reductions": [], "pipeline": []}
+    if case.memory_marker:
+        from memory_pilot import check_attention, header, require_header
+        require_header(case, business)
+        if business.get('native_directory') != str(native):
+            raise ValueError('Foreign marked recorder directory')
+        check_attention(case, business['attention_setting'], modules=False)
+        report.update(header(case))
+        for audit in audits.values():
+            check_attention(case, audit['attention_setting'])
     if case.cp > 1:
         from context_operands import qualify
         report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',
@@ -177,7 +190,10 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
                 raise ValueError("Target native step does not contain all required work")
             manifest = Path(step["native_reduction_inputs"])
             manifest.resolve().relative_to(native)
-            records = json.loads(manifest.read_text())
+            raw = manifest.read_bytes()
+            if case.memory_marker:
+                report.setdefault('reduction_manifest_sha256', {})[str(manifest)] = hashlib.sha256(raw).hexdigest()
+            records = json.loads(raw)
             if not records["completed"] or (records["rank"], records["step"]) != (rank, ordinal):
                 raise ValueError("Target native reduction manifest is incomplete or mismatched")
             if case.overlap_grad_reduce:
@@ -266,6 +282,9 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
                     "op": row["op"], "peer_ordinals": [peer["ordinal"] for peer in peers],
                     "shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype),
                     "original_inputs_exact": True, "completed_outputs_exact": True}
+                if case.memory_marker:
+                    reduction_result['participants'] = [dict(role=r['role'], input_sha256=r['input_identity']['sha256'],
+                                                            output_sha256=r['output_identity']['sha256']) for r in peers]
                 if case.overlap_grad_reduce:
                     reduction_result.update(rank=rank,
                         ddp_bucket_metadata=row.get("ddp_bucket_metadata"))
@@ -287,8 +306,11 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
                     peer_boundary = audits[peer]["steps"][ordinal]["pipeline"][microbatch]
                     path = native / "samples" / "audit" / "pipeline" / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
                     tensor = torch.load(path, mmap=True, map_location="cpu", weights_only=True)
-                    observed = identity(tensor_identity(tensor))
-                    if observed != identity(value) or observed != identity(peer_boundary[peer_field]):
+                    # The memory protocol binds the entire recorded send to the receiver,
+                    # including signed-zero bits. Keep the legacy numerical comparison intact.
+                    normalize = (lambda x: x) if case.memory_marker else identity
+                    observed = normalize(tensor_identity(tensor))
+                    if observed != normalize(value) or observed != normalize(peer_boundary[peer_field]):
                         raise ValueError(f"Rank {rank} step {ordinal} mb {microbatch}: native pipeline receive differs "
                                          f"from its {field} boundary or peer {peer} send")
                     report["pipeline"].append({"rank": rank, "peer": peer, "step": ordinal,

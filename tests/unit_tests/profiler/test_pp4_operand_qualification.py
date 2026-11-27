@@ -6,6 +6,7 @@ import json
 import random
 from pathlib import Path
 import sys
+from tempfile import mkdtemp
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 
@@ -70,7 +71,7 @@ def resolved(case, rank):
               overlap_grad_reduce=False, ddp_bucket_size=None, use_distributed_optimizer=False)
 
 
-def exercise_rank(case, root, rank, reference=None, qualification=None):
+def exercise_rank(case, root, rank, reference=None, qualification=None, *, memory_pilot=None, fault=None, costs=None):
     """Run the real audit and strict observers around a scalar CPU training/transport fixture."""
     from context_operand_runtime import ContextOperands
     from megatron.core import parallel_state
@@ -97,6 +98,7 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
     weight = model.weight
     model.config = NS(**vars(args), params_dtype=torch.bfloat16, transformer_impl=case.transformer_impl,
                       sequence_parallel=False, finalize_model_grads_func=lambda: finalize(), grad_scale_func=None)
+    model.decoder = NS(layers=[NS(self_attention=NS(core_attention=NS(deterministic=False))) for _ in range(8)])
     model.pre_process, model.post_process = first, last
     model.share_embeddings_and_output_weights = True
     model.shared_embedding_or_output_weight = lambda: weight if first or last else None
@@ -108,15 +110,20 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
 
         def step(self, closure=None):
             norm = weight.grad.norm().item()
-            super().step(closure)
+            if fault != "skip-inner" or ordinal == 0:
+                super().step(closure)
+            if fault == 'inf-weight':
+                with torch.no_grad():
+                    weight.fill_(float('inf'))
             return True, norm, None
 
-    optimizer = Optimizer(model.parameters(), lr=0.0, momentum=0.9)
+    optimizer = Optimizer(model.parameters(), lr=0.125 if case.memory_marker else 0.0, momentum=0.9)
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1)
     if strict:
         scheduler.last_epoch = -7
     entry = NS(BATCH_KEYS=('tokens',), get_batch=lambda: (activation if first or last else None,))
-    audit = (replay_audit(entry, root / 'strict' / str(rank), reference, root, case, {}, qualification)
+    audit = (replay_audit(entry, Path(mkdtemp(prefix=f'replay-r{rank}-', dir=root)), reference, root, case, {}, qualification,
+                          memory_pilot=memory_pilot, costs=costs)
              if strict else observer.NativeWorkAudit(entry, directory, case))
     # Use actual CPU RNGs; the CUDA slot is a CPU tensor, as in the pinned restoration probe.
     audit.rng_state = lambda: [dict(random_rng_state=random.getstate(), np_rng_state=np.random.get_state(),
@@ -133,16 +140,22 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
         cp = (ContextOperands.replay(case, directory / 'context', business, qualification,
               timing.sha256(root/'business.json'), rank, reference, device='cpu', timed=False)
               if strict else ContextOperands(case, directory / 'context', 'native', device='cpu'))
+    if cp:
+        cp.memory_pilot = memory_pilot
     dist = torch.distributed
 
     def finalize():
+        if case.memory_marker:
+            # Native fixture's local gradient is zero at the starting weight. A small
+            # replay perturbation now travels through an actual group sum and SGD update.
+            dist.all_reduce(weight.grad, group=group)
         for pg, local in ((world, torch.tensor([rank], dtype=torch.int32)), (pp, scalars[stage:stage+1].clone())):
             dist.all_reduce(local, group=pg)
             assert local.item() == sums[pg]
 
     def reduce(tensor, op, group, async_op):
         if not strict:
-            tensor.fill_(sums[group])
+            tensor.fill_(sums.get(group, 0))
 
     def wire_value(src, phase, inv, turn):
         # Encode the source, parent and layer in distinct BF16 elements (no rounded counters).
@@ -150,11 +163,19 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
         block[:6] = torch.tensor([src, ordinal, mb, inv, turn, phase == 'forward'])
         return block
 
-    def communicate(phase, i, inv):
+    def communicate(phase, i, inv, saved=None):
         peer = rank ^ 1
-        sent = wire_value(rank, phase, inv, i)
-        expected = wire_value(peer, phase, inv, i)
-        dest = torch.full_like(sent, -1)
+        saved_round = phase == 'backward' and i == 0
+        sent = saved.clone() if saved_round else wire_value(rank, phase, inv, i)
+        if fault == 'second-saved-kv' and ordinal == 1 and saved_round:
+            sent.view(torch.int16)[0] ^= 1
+        if fault == 'kv' and phase == 'backward' and i == 0:
+            sent[0] += 1
+        if (phase == 'backward' and i == 1 and fault in ('gradient', 'second-saved-kv')) or (memory_pilot and memory_pilot.changed_weights and not saved_round):
+            sent[0] += 1
+        expected = wire_value(rank, 'forward', inv, 0) if saved_round else wire_value(peer, phase, inv, i)
+        storage = torch.full((sent.numel()+2,), -1, dtype=sent.dtype)
+        dest = storage[1:-1]
         def transport(ops):
             if not strict:
                 dest.copy_(expected)
@@ -163,9 +184,17 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
                ((dist.isend,sent), (dist.irecv,dest))][::1 if rank % 2 == 0 else -1]
         # Install the fixture transport *below* the registered interceptor.
         transports.append(transport)
+        if fault == 'peer':
+            ops[0].peer = rank
+        if fault == 'shape':
+            ops[0].tensor = ops[0].tensor.view(2, -1)
+        if fault == 'dtype':
+            ops[0].tensor = ops[0].tensor.float()
         for work in dist.batch_isend_irecv(ops):
-            assert work.wait()
-        assert torch.equal(dest, expected)
+            if fault != 'no-wait':
+                assert work.wait()
+        assert torch.equal(storage[1:-1], expected) and storage[0] == storage[-1] == -1
+        return dest
 
     class FixtureLayer(torch.autograd.Function):
         @staticmethod
@@ -181,14 +210,14 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
             use_fused_attention = ctx.use_fused_attention = True
             fused_attn_backend = 'cpu'
             i = 0
-            communicate('forward', i, layer)
+            ctx.save_for_backward(communicate('forward', i, layer))
             return value.clone()
 
         @staticmethod
         def backward(ctx, grad):
             fused_attn_backend = 'cpu'
-            for i in range(2):
-                communicate('backward', i, ctx.layer)
+            for i in ((1, 0) if fault == 'round' else range(2)):
+                communicate('backward', i, ctx.layer, ctx.saved_tensors[0])
             return grad, None
 
     def forward(input_tensor):
@@ -196,38 +225,82 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
         if cp:
             for layer in range(cp.spec.invocations):
                 output = FixtureLayer.apply(output, layer)
-        return output, torch.tensor(1)
+        return output + 1 if fault == 'forward-value' else output, torch.tensor(1)
 
     def backward(output_tensor_grad, output, incoming):
         output.backward(output_tensor_grad if output_tensor_grad is not None else gradient)
         return None if incoming is None else incoming.grad
 
+    # Post on the same c10d interface as the target communicator. Interior receives
+    # deliberately use same-layout views into larger allocations.
+    def post(field, tensor, neighbor):
+        if memory_pilot is None or tensor is None:
+            return
+        if field == 'input' and fault == 'missing-pp-post':
+            return
+        if field in ('input', 'output_gradient'):
+            peer = (case.pipeline_neighbors(rank)[1] if field == 'input' else case.pipeline_neighbors(rank)[0]) if fault == 'swap-pp' else neighbor
+            work = dist.irecv(tensor.clone() if fault == 'pp-buffer' else tensor, src=peer, group=pp)
+        else:
+            work = dist.isend(tensor, dst=neighbor, group=pp)
+        assert work is pp_work and work.wait()
+
     def step(model, optimizer, config, opt_param_scheduler, iteration):
         nonlocal mb, activation, gradient
         optimizer.zero_grad()
-        for mb in range(case.microbatches):
+        for mb in range(case.microbatches - int(fault == "missing-forward")):
             activation = torch.tensor([float(1 + ordinal + mb + rank % case.cp)]) * 2**stage
             gradient = torch.tensor([float(19 + mb + ordinal + rank % case.cp)]) * 2**(case.pp-stage-1)
             incoming = None if first else (torch.zeros_like(activation) if strict else activation.clone()).requires_grad_()
             grad = None if last else torch.zeros_like(gradient) if strict else gradient.clone()
+            if strict and incoming is not None:
+                backing = torch.zeros(3)
+                incoming = backing[1:2].requires_grad_()
+            post('input', incoming, case.pipeline_neighbors(rank)[0])
             entry.get_batch()
             output, _ = schedules.forward_step(input_tensor=incoming)
-            assert torch.equal(output, 2 * activation)
+            if not last:
+                post('output', output, case.pipeline_neighbors(rank)[1])
+            if incoming is not None and strict:
+                assert backing.data_ptr() == incoming.untyped_storage().data_ptr() and incoming.storage_offset() == 1
+                assert backing[0] == backing[-1] == 0
+            if not memory_pilot:
+                assert torch.equal(output, 2 * activation)
+            if fault == "missing-backward" and mb == case.microbatches-1:
+                continue
+            post('output_gradient', grad, case.pipeline_neighbors(rank)[1])
             outgoing = schedules.backward_step(output_tensor_grad=grad, output=output, incoming=incoming)
+            post('input_gradient', outgoing, case.pipeline_neighbors(rank)[0])
             if not first:
-                assert torch.equal(incoming, activation) and torch.equal(outgoing, 2 * gradient)
+                assert torch.equal(incoming, activation) and (memory_pilot or torch.equal(outgoing, 2 * gradient))
             if not last:
                 assert torch.equal(grad, gradient)
+        if case.memory_marker:
+            nominal = sum((1+ordinal+j+rank%case.cp)*(19+j+ordinal+rank%case.cp)*2**(case.pp-1)
+                          for j in range(case.microbatches))
+            weight.grad.sub_(nominal)
+            if case.cp == 2:
+                # Opposite, nonzero native peer inputs sum to zero. Perturbing only
+                # the live operand makes both copying the native sum and skipping the peer visible.
+                weight.grad.add_(-0.125 if rank % 2 else 0.125)
+            if fault in ('gradient', 'second-saved-kv', 'skip-inner'):
+                weight.grad.add_(0.015625)
+            if fault == 'nan-grad':
+                weight.grad.fill_(float('nan'))
         weight.main_grad = weight.grad
         config.finalize_model_grads_func()
-        optimizer.step()
+        if fault != 'skip-update' or iteration == 0:
+            optimizer.step()
         opt_param_scheduler.step()
         torch.rand(1)  # exercise the saved and restored RNG on every step
-        return ({'loss': output.detach().sum()} if last else {},)
+        return ({'loss': output.detach().sum() if fault != 'nan-loss' else torch.tensor(float('nan'))} if last else {},)
 
     def batch_isend_irecv(ops):
         return transports.pop()(ops)
 
+    pp_work = NS(wait=lambda: True)
+    def isend(tensor, dst, group): return pp_work
+    def irecv(tensor, src, group): return pp_work
     transports = []
     mb = activation = gradient = None
     with ExitStack() as stack:
@@ -243,13 +316,27 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
         inspector = wire if cp else sys.modules['probe_target_model_constructors']
         stack.enter_context(patch.object(inspector, 'inspect_te_stage', lambda *_: dict(
             fixture='CPU scalar autograd', pre_process=first, post_process=last, pp_rank=stage)))
+        if memory_pilot:
+            stack.enter_context(patch.object(parallel_state, 'get_pipeline_model_parallel_group', lambda: pp))
+            for module in (dist, dist.distributed_c10d):
+                stack.enter_context(patch.object(module, 'isend', isend))
+                stack.enter_context(patch.object(module, 'irecv', irecv))
         stack.enter_context(audit.installed())
         if strict:
-            receives = stack.enter_context(replay_pipeline_inputs(directory/'pipeline', reference))
+            receives = stack.enter_context(replay_pipeline_inputs(directory/'pipeline', reference, memory_pilot=memory_pilot, case=case))
         if cp:
-            stack.enter_context(patch.object(parallel_state,'get_context_parallel_group',lambda: group))
+            if fault == 'early-consume':
+                from context_operand_runtime import CopyCompletion
+                complete = CopyCompletion.__init__
+                def missing_event(completion, device, ready, exchange, on_consume):
+                    # Model an asynchronous copy whose completion has not been recorded.
+                    complete(completion, 'cuda', None, exchange, on_consume)
+                stack.enter_context(patch.object(CopyCompletion, '__init__', missing_event))
+            stack.enter_context(patch.object(parallel_state,'get_context_parallel_group',lambda: world if fault == 'group' else group))
             stack.enter_context(patch.object(dist,'batch_isend_irecv',batch_isend_irecv))
             stack.enter_context(cp.installed(audit=audit))
+            if costs is not None:
+                stack.enter_context(costs.installed(cp, audit))
         # Run the pinned loader setup before deciding whether to train. Every
         # stage calls it, but only the two boundaries own train and test data.
         args.iteration = args.consumed_train_samples = args.consumed_valid_samples = 0
@@ -277,9 +364,12 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
                             else capture_dataloader_flags(rank, audit.report, device='cpu'))
         training.build_train_valid_test_data_loaders(datasets)
         if args.do_train and args.train_iters > 0:
-            for ordinal in range(args.train_iters):
+            for ordinal in range(args.train_iters - int(fault == "missing-step")):
                 training.train_step([model], optimizer, model.config, scheduler, ordinal)
     report = json.loads((audit.directory / f'rank{rank}.json').read_bytes())
+    if memory_pilot:
+        from memory_pilot import compare_memory
+        return report, compare_memory(reference, report, case)
     assert report['execution_completed'] and report['optimizer_norms_finite'] and len(report['steps']) == case.steps
     assert all((s['forward_count'], s['backward_count']) == (4, 4) for s in report['steps'])
     if not strict:
@@ -289,7 +379,7 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
         assert len(receives) == case.steps * case.pipeline_receives_per_step(rank)
         comparison = compare_work(reference, report, case)
         assert comparison['exact']
-        if cp:
+        if cp and case.pilot_steps is None:
             path = root / 'qualification.json'
             binding = wire.rank_binding(case, rank, qualification, path, timing.sha256(path), business['ranks'][rank])
             for i, step in enumerate(report['steps']):
@@ -306,8 +396,11 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
 
 @pytest.fixture(scope='module', params=((1, None), (2, None), (1, 2)), ids=('cp1', 'cp2', 'cp1-pilot2'))
 def captured(request, tmp_path_factory):
-    cp, steps = request.param
-    case = get_case(f'dense_te_cp{cp}_s4096_pp4').operand_window(steps)
+    return capture_case(tmp_path_factory, *request.param)
+
+
+def capture_case(tmp_path_factory, cp, steps, memory_marker=None):
+    case = get_case(f'dense_te_cp{cp}_s4096_pp4').operand_window(steps, memory_marker=memory_marker)
     root = tmp_path_factory.mktemp(case.name)
     config = json.loads(case.configuration.read_bytes())
     config['case'] = 'fixture_' + case.name
@@ -317,6 +410,9 @@ def captured(request, tmp_path_factory):
     case.configuration.write_text(json.dumps(config))
     business = dict(case=case.name, execution_completed=True, qualified_native_operands=True, pilot_steps=case.pilot_steps,
                     total_rank_steps=case.world*case.steps, source_hashes_unchanged=True, ranks=[])
+    if memory_marker:
+        from memory_pilot import header, attention_setting
+        business.update(header(case), native_directory=str(root), attention_setting=attention_setting())
     if case.cp > 1:
         packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
         business.update(context_registration=wire.protocol(case).registration,
@@ -420,3 +516,206 @@ def test_unmatched_extra_interior_reduction_refused(captured):
             qualify_capture(case, root, business, 32, ())
     finally:
         path.write_bytes(original)
+
+
+@pytest.fixture(scope='module', params=(1, 2))
+def memory_case(request, tmp_path_factory):
+    case, root, business, audits = capture_case(tmp_path_factory, request.param, 2, 'cpu-test')
+    return case, root, audits, qualify_capture(case, root, business, 32, ())
+
+
+def test_memory_pilot_live_gradient_and_step_two(memory_case, tmp_path, monkeypatch):
+    from memory_pilot import MemoryPilot, header, read_memory
+    from target_timing_release import strict_content
+    case, root, audits, qualified = memory_case
+    rank = case.world-1
+    with pytest.raises(ValueError, match='local collective input differs|defined local send differs'):
+        exercise_rank(case, root, rank, audits[rank], qualified, fault='gradient')
+    audit, comparison = exercise_rank(case, root, rank, audits[rank], qualified, memory_pilot=MemoryPilot(), fault='gradient')
+    first, second = comparison['steps']
+    assert comparison['completed_iterations'] == 2 and comparison['finite']
+    assert not first['changed_input_weights'] and second['changed_input_weights']
+    assert any(d['path'][0] == 'model_weights_after_optimizer' for d in first['state_differences'])
+    assert any(d['path'][:3] == ['pipeline', 0, 'output'] for d in second['state_differences'])
+    for step in (first, second):
+        check = step['reductions'][0]
+        for key in ('input_difference', 'output_difference'):
+            assert check[key]['differing_elements'] == 1 and check[key]['example']['index'] == [0]
+            assert check[key]['max_abs'] == 0.015625
+            assert check[key]['max_rel'] == (0.125 if case.cp == 2 and key == 'input_difference' else 'inf')
+    assert len(second['pipeline_sends']) == case.microbatches and all(
+        s['differing_elements'] == 1 and s['max_abs'] > 0 for s in second['pipeline_sends'])
+    if case.cp == 2:
+        assert {s['endpoint']['role'] for s in first['context_sends'] if 'defined_difference' in s} == {'dkv'}
+        assert all(('defined_difference' in s) == (s['endpoint']['pass'] == 'forward' or s['endpoint']['round'] == 1)
+                   for s in second['context_sends'])
+    receipt = dict(**header(case), case=case.name, rank=rank, pilot_steps=2, passed=True, execution_completed=True,
+                   qualification_sha256='qualified', pipeline_receives=case.steps*case.pipeline_receives_per_step(rank),
+                   memory_comparison=comparison, recorded_state_steps=2)
+    if case.context_operands:
+        receipt['context_manifest_sha256'] = wire.seal(qualified['context_manifest'])
+    read_memory(case, rank, receipt, audit, audits[rank], qualified, 'qualified')
+    for change in ({'purpose':'strict'}, {'receipt_version':2}, {'memory_marker':'old'}):
+        with pytest.raises(ValueError, match='purpose, version or marker'):
+            read_memory(case, rank, receipt | change, audit, audits[rank], qualified, 'qualified')
+    for formal in (lambda: strict_content(case, rank, receipt), lambda: timing.validate_capture(receipt, {}, [])):
+        with pytest.raises(ValueError, match='memory pilot is not formal evidence'):
+            formal()
+
+    # Drive the actual fit reader through the measured-child boundary using these real
+    # fixture audits. Only the device observation and platform release are synthetic.
+    from run_fit_screen_child import validate_child
+    from probe_target_model_constructors import expected_control
+    from target_timing_cases import TimingCase
+    from uuid import uuid4
+    monkeypatch.setattr(TimingCase, 'native_directory', lambda self: root)
+    q = tmp_path / 'qualified.json'
+    timing.write_json(q, qualified)
+    q_sha = timing.sha256(q)
+    owner = tmp_path / 'owner.json'
+    from memory_pilot import operand_identity
+    binding = operand_identity(case)
+    e = dict(native_business=root/'business.json', native_submission=tmp_path/'recorder.json',
+             native_verified=tmp_path/'verified.json', qualification=q, qualification_submission=owner)
+    released = dict(freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded'))
+    timing.write_json(e['native_submission'], dict(**binding, **released, marker=case.native_marker,
+        cloud_directory=str(root), local_report=str(e['native_business']), verified_path=str(e['native_verified'])))
+    timing.write_json(e['native_verified'], dict(**binding, passed=True, business_sha256=timing.sha256(e['native_business'])))
+    producer = {k:str(e[k]) for k in ('native_submission','native_verified','native_business')}
+    timing.write_json(owner, dict(**binding, **released, qualification_sha256=q_sha, marker=case.operand_marker,
+                                 **producer, source_sha256={p:timing.sha256(p) for p in producer.values()}))
+    monkeypatch.setattr(TimingCase, 'evidence', lambda self: e)
+    source = root / 'samples/audit' / f'rank{rank}.json'
+    receipt.update(qualification_sha256=q_sha, source_sha256={str(source):timing.sha256(source), str(q):q_sha})
+    (tmp_path/'audit').mkdir()
+    timing.write_json(tmp_path/'audit'/f'rank{rank}.json', audit)
+    argv = iter(training_arguments(case, None))
+    resolved = {}
+    flag = next(argv, None)
+    while flag:
+        value = next(argv, None)
+        if value is None or value.startswith('--'):
+            resolved[flag], flag = True, value
+        else:
+            resolved[flag], flag = value, next(argv, None)
+    device = 'GPU-' + str(uuid4())
+    receipt['fit_memory'] = dict(**header(case), case=case.name, rank=rank, pilot_steps=2, device_uuid=device,
+            device_name='fixture H800', attention_setting=dict(environment='1', torch_deterministic=False), configuration=expected_control(case), arguments=resolved, errors=[],
+            completed_steps=2, ordinal=1, board_samples=1, start_ns=1, first_sample_ns=2, last_sample_ns=2,
+            end_ns=3, allocated_peak_bytes=1, reserved_peak_bytes=2, board_peak_bytes=3, capacity_bytes=3)
+    timing.write_json(tmp_path/'business.json', receipt)
+    row = dict(**header(case), mode='memory-pilot', repetition=0, rank=rank, directory=str(tmp_path), profile=None)
+    assert validate_child(case, row, 0, {device})['verdict'] == 'fit'
+    receipt['fit_memory']['capacity_bytes'] = 2
+    timing.write_json(tmp_path/'business.json', receipt)
+    assert validate_child(case, row, 0, {device})['verdict'] == 'nonfit'
+    old = replace(case, memory_marker=None)
+    old_row = dict(mode='strict', repetition=0, rank=rank, directory=str(tmp_path), profile=None)
+    with pytest.raises(ValueError, match='Foreign strict fit protocol'):
+        validate_child(old, old_row, 0, {device})
+    timing.write_json(tmp_path/'business.json', {k:v for k,v in receipt.items() if k != 'receipt_version'})
+    with pytest.raises(ValueError, match='purpose, version or marker'):
+        validate_child(case, row, 0, {device})
+    timing.write_json(tmp_path/'business.json', receipt)
+    timing.write_json(owner, {})
+    with pytest.raises(ValueError, match='not the released CPU'):
+        validate_child(case, row, 0, {device})
+
+
+@pytest.mark.parametrize('fault,reason', [('missing-step','all native steps|incomplete run'),
+        ('missing-forward','all native boundaries|missing training parent'), ('missing-backward','all native boundaries|missing training parent'),
+        ('skip-update','model_weights_after_optimizer|incomplete work'), ('skip-inner','incomplete optimizer dispatch'), ('nan-grad','Non-finite'),
+        ('nan-loss','Non-finite'), ('inf-weight','Non-finite'), ('forward-value','required memory-pilot boundary')])
+def test_memory_pilot_refuses_incomplete_or_nonfinite(memory_case, fault, reason):
+    from memory_pilot import MemoryPilot
+    case, root, audits, qualified = memory_case
+    rank = case.world-1
+    with pytest.raises(ValueError, match=reason):
+        exercise_rank(case, root, rank, audits[rank], qualified, memory_pilot=MemoryPilot(), fault=fault)
+
+
+@pytest.mark.parametrize('fault,reason', [('group','unexpected group'), ('round','expected'), ('peer','peer|expected'),
+        ('dtype','expected'), ('shape','expected'), ('kv','defined local send differs'), ('second-saved-kv','defined local send differs'), ('no-wait','unused record'),
+        ('early-consume','consumer has no copy completion event')])
+def test_memory_context_refusals(fault, reason, pp4_memory_cp2):
+    from memory_pilot import MemoryPilot
+    case, root, audits, qualified = pp4_memory_cp2
+    rank = case.world-1
+    with pytest.raises(ValueError, match=reason):
+        exercise_rank(case, root, rank, audits[rank], qualified, memory_pilot=MemoryPilot(), fault=fault)
+
+
+@pytest.fixture(scope='module')
+def pp4_memory_cp2(tmp_path_factory):
+    case, root, business, audits = capture_case(tmp_path_factory, 2, 2, 'cpu-wires')
+    return case, root, audits, qualify_capture(case, root, business, 32, ())
+
+
+def test_memory_receiver_checks_even_undefined_wire_bytes(pp4_memory_cp2):
+    from memory_pilot import MemoryPilot
+    case, root, audits, qualified = pp4_memory_cp2
+    rank = 0
+    row = next(r for r in audits[rank]['steps'][0]['context_exchanges'] if r['endpoint']['role'] == 'dkv'
+               and r['endpoint']['comm_func'] == 'irecv')
+    path = root/'samples/audit/context'/wire.block_name(row['endpoint'])
+    data = path.read_bytes()
+    corrupted = bytearray(data)
+    # One bit in the odd sender's undefined K-gradient half; local-send diagnostics
+    # intentionally ignore it, but the receiver must consume the original wire.
+    torch.frombuffer(corrupted, dtype=torch.int16).view(2, *row['layout']['k'])[0,1,0,0,0,0] ^= 1
+    try:
+        path.write_bytes(corrupted)
+        with pytest.raises(ValueError, match='changed wire bytes'):
+            exercise_rank(case, root, rank, audits[rank], qualified, memory_pilot=MemoryPilot())
+    finally:
+        path.write_bytes(data)
+
+
+def test_memory_pilot_preserves_strict_staging_and_device_copy_work(pp4_memory_cp2, monkeypatch):
+    import context_operand_runtime as runtime
+    import dense_reduction_replay as reductions
+    import target_dense_replay as pipeline
+    from functools import wraps
+    from memory_pilot import MemoryPilot
+    from replay_costs import ReplayCosts
+    case, root, audits, qualified = pp4_memory_cp2
+    rank = case.world - 1
+    observed = []
+    def watch(module, name, index):
+        original = getattr(module, name)
+        @wraps(original)
+        def count(*args, **kw):
+            value = args[index]
+            extent = value.nbytes if torch.is_tensor(value) else len(value)
+            observed.append((name, extent))
+            return original(*args, **kw)
+        monkeypatch.setattr(module, name, count)
+    for module, name, idx in ((runtime.ContextOperands, 'stage', 1), (runtime, 'ordered_copy', 0),
+                              (runtime, 'cpu_block', 0), (pipeline, 'copy_pipeline', 0),
+                              (reductions, 'local_snapshot', 0), (reductions, 'reconstruction_snapshot', 0),
+                              (reductions, 'to_replay_device', 0)):
+        watch(module, name, idx)
+    # Same strict-cost hooks are installed on both; use the production CP/PP restore path.
+    # The fixture's post-run formal inspector is inapplicable to two-step evidence.
+    exercise_rank(case, root, rank, audits[rank], qualified, costs=ReplayCosts(rank, None, None))
+    expected, observed[:] = observed.copy(), []
+    exercise_rank(case, root, rank, audits[rank], qualified, memory_pilot=MemoryPilot(), fault='gradient',
+                  costs=ReplayCosts(rank, None, None))
+    assert observed == expected and len({name for name, size in observed}) == 7
+
+
+def test_memory_reduction_vouches_for_recorded_peer_bytes(pp4_memory_cp2):
+    from memory_pilot import MemoryPilot
+    case, root, audits, qualified = pp4_memory_cp2
+    rank = case.world - 1
+    peer = rank ^ 1
+    path = root/f'samples/audit/reductions/rank{peer}/step0/collective0.pt'
+    data = path.read_bytes()
+    operand = torch.load(path, weights_only=True)
+    operand['input'].add_(1)
+    try:
+        torch.save(operand, path)
+        with pytest.raises(ValueError, match='Changed qualified reduction operand'):
+            exercise_rank(case, root, rank, audits[rank], qualified, memory_pilot=MemoryPilot(), fault='gradient')
+    finally:
+        path.write_bytes(data)

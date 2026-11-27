@@ -488,14 +488,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--structural-directory', type=Path, required=True)
+    parser.add_argument('--structural-business', type=Path, help='Released business receipt of the structural worker')
     options = parser.parse_args()
     directory = options.directory.resolve()
     rank_zero = options.structural_directory / 'samples/rank0.json'
     timing.require(rank_zero.is_file(), f'Missing measured structural capture: {rank_zero}')
     original = get_case(json.loads(rank_zero.read_bytes())['case'])
     structural = match_structural_rows(options.structural_directory, original)
-    structural_receipt = timing.TASK / f'{original.prefix}_exchanges_business_{original.native_marker}.json'
+    structural_receipt = options.structural_business or timing.TASK / f'{original.prefix}_exchanges_business_{original.native_marker}.json'
     timing.require(structural_receipt.is_file(), f'{original.name}: missing native structural receipt {structural_receipt}')
+    if options.structural_business is not None:
+        from fit_wire_preparation import released_structural_plan, checked_structural_release, mirror_path
+        plan = released_structural_plan(original)
+        timing.require(structural_receipt.resolve() == Path(plan['local_report']).resolve() and
+                       options.structural_directory.resolve() == mirror_path(plan).resolve(), 'Foreign structural producer')
+        checked_structural_release(plan)
     recorded = json.loads(structural_receipt.read_bytes())
     timing.require(recorded['case'] == original.name and recorded['execution_completed']
                    and recorded['exchanges'] == {k: structural[k] for k in ('matched_transfers', 'sent_bytes')},

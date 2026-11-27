@@ -57,7 +57,7 @@ def source_manifest(paths, children):
     return hashes
 
 
-def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False):
+def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False, memory_marker=None):
     case = get_case(case_name)
     timing.require(case.configuration is not None, "CPU readiness requires frozen training arguments")
     target = Path(target_source).resolve()
@@ -179,6 +179,10 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
             "passed": True, "report": str(cpu_report), "report_sha256": timing.sha256(cpu_report), "ranks": case.world},
         "probes": probes, "python": sys.version, **probe_reports,
         "source_sha256": source_manifest(paths, children)}
+    if memory_marker is not None:
+        from memory_pilot import operand_identity
+        from target_timing_cases import FIT_STEPS
+        report.update(operand_identity(case.operand_window(FIT_STEPS, memory_marker=memory_marker)))
     timing.write_json(output_path, report, exclusive=True)
     print("TARGET_OVERLAP_TIMING_CPU_READY", case.name, output_path, flush=True)
     return report
@@ -191,17 +195,20 @@ def main():
     parser.add_argument("--temporary-directory", type=Path, required=True)
     parser.add_argument("--fit-preparation", action="store_true",
                         help="Publish only generic CPU readiness at this fit case's worker-readable paths")
+    parser.add_argument("--memory-pilot", metavar="MARKER", help="Prepare this checkout for the memory protocol")
     parser.add_argument("--native-cpu-output", type=Path)
     parser.add_argument("--output", type=Path)
     options = parser.parse_args()
+    if options.memory_pilot and not options.fit_preparation:
+        parser.error("--memory-pilot requires --fit-preparation")
     if options.fit_preparation:
         if options.native_cpu_output or options.output:
             parser.error("--fit-preparation uses the registered argument and aggregate destinations")
-        options.native_cpu_output, options.output = fit_cpu_paths(options.case)
+        options.native_cpu_output, options.output = fit_cpu_paths(options.case, memory_marker=options.memory_pilot)
     elif not (options.native_cpu_output and options.output):
         parser.error("provide --native-cpu-output and --output, or use --fit-preparation")
     prepare(options.case, options.target_source, options.temporary_directory,
-            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation)
+            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation, memory_marker=options.memory_pilot)
     return 0
 
 

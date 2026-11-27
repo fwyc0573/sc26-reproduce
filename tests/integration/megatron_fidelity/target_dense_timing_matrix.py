@@ -660,6 +660,9 @@ def validate_matrix(matrix):
 
 def ordinary_capture(report, *, allow_fixture=False):
     where = f"rank {report.get('rank')} {report.get('timing_mode')} capture"
+    from memory_pilot import PURPOSE
+    require('memory_comparison' not in report and report.get('purpose') != PURPOSE,
+            where+': memory pilot is not formal evidence')
     require('budget_diagnostic' not in report, where+': budget diagnostic is not ordinary timing evidence')
     require('attention_replay' not in report, where+': report-only attention replay is not ordinary timing evidence')
     require(report.get('pilot_steps') is None, where+': pilot is not full-window timing evidence')

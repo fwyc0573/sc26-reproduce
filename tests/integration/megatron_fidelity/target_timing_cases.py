@@ -56,21 +56,34 @@ class TimingCase:
     # the diagnostic reader refuses rather than attributing another case's witness.
     diagnostic_bookkeeping: str | None = None
 
+    memory_marker: str | None = None
+    attention_deterministic: bool = False
+
+    @property
+    def attention_environment(self):
+        return '0' if self.attention_deterministic else '1'
+
     @property
     def steps(self):
         return 15 if self.pilot_steps is None else self.pilot_steps
 
-    def operand_window(self, steps=None):
+    def operand_window(self, steps=None, *, memory_marker=None):
+        if memory_marker is not None:
+            import re
+            if self.name not in FIT_LADDER[0][1] or steps != FIT_STEPS or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", memory_marker):
+                raise ValueError("Memory pilot requires a fresh marker and the full-depth two-step fit case")
         if steps is None:
             return self
         if not self.context_operands and not (self.cp == 1 and any(self.name in pair for _, pair in FIT_LADDER)):
             raise ValueError(f"{self.name}: shortened operand windows require a registered fit case or CP operand protocol")
         if type(steps) is not int or not 0 < steps < 15:
             raise ValueError("An operand pilot needs between 1 and 14 training steps")
-        suffix = f"_pilot{steps}"
-        return replace(self, pilot_steps=steps, native_marker=self.native_marker + suffix,
+        suffix = f"_pilot{steps}" + (f"_memory_{memory_marker}" if memory_marker else "")
+        return replace(self, pilot_steps=steps, memory_marker=memory_marker, native_marker=self.native_marker + suffix,
                        operand_marker=self.operand_marker + suffix,
-                       argument_qualification=self.evidence()["cpu_qualification"].name)
+                       argument_qualification=self.evidence()["cpu_qualification"].name,
+                       operand_readiness=(f"{self.prefix}_wire_memory_{memory_marker}.json"
+                                          if memory_marker and self.context_operands else self.operand_readiness))
 
     @property
     def dense_te(self):
@@ -249,11 +262,14 @@ def fit_case(name):
     raise ValueError(f"{name}: not a registered memory fit rung")
 
 
-def fit_cpu_paths(name):
+def fit_cpu_paths(name, *, memory_marker=None):
     case, _ = fit_case(name)
     # Generic CPU preparation is reusable by a pilot. It is not the additional
     # structural/wire qualification required in a CP2 operand-readiness slot.
-    directory = FIT_CPU_DIRECTORY / case.name / "screen-v4"
+    directory = FIT_CPU_DIRECTORY / case.name / ("screen-memory-v1" if memory_marker else "screen-v4")
+    if memory_marker is not None:
+        case.operand_window(FIT_STEPS, memory_marker=memory_marker)  # validate before using it as a path
+        directory /= memory_marker
     return case.evidence(directory)["cpu_qualification"], directory / "generic_readiness.json"
 
 
