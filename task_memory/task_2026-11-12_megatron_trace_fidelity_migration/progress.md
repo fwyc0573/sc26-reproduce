@@ -9855,3 +9855,35 @@ behaviour, whether the hard checks stay hard, and whether the allocation path eq
    cards), qualification on CPU, one-card replays. This also tests the interior-stage repair on cards.
 3. Build the deterministic qualification case (recording and replay both with the setting `0`).
 4. Ticket 05's criteria that do not depend on a matched replay, then `06 ∥ 07 → 08 → 04`.
+
+### The memory pilot is sent back for corrections after review, 2026-11-27
+
+**Status.** In progress: correction assignment `6ddf4cd8` in worktree `.worktrees/cp2-memory-pilot`.
+Pending: lead acceptance, merge, the rung on cards.
+
+**Review `96643a4c`, verdict `changes_required`.** Report (in the `cp2-memory-pilot` worktree):
+`codex-review-96643a4c-08db-49ac-94a4-9d06b325e71d/review.md`. A first submission, `37f31df6`, failed
+on a provider timeout and produced no report. The reviewer confirmed the test counts (344 passed, the
+same 8 failures and 17 errors as the base tree) and that the 2026-11-26 rung file is byte-identical
+and still `unverified`. Its counterexamples, run on CPU fixtures against the production reader, are
+the reason for the verdict: a run that skipped the second underlying optimizer update, or dropped a
+non-zero peer operand in a reduction, still read `fit`.
+
+| Finding | Lead's decision |
+|---|---|
+| F001 inner optimizer update can be skipped unnoticed | accept |
+| F002 reduction result not shown to be live local plus qualified peer | accept |
+| F003 backward round 0 of the context-parallel exchange relaxed in the second step | accept; it contradicts the assignment |
+| F004 pipeline peer taken from topology, not from the real post | accept if the fake transport already sees the post; otherwise report back |
+| F005 the reader accepts a self-consistent but rule-breaking audit | accept |
+| F006 a diagnostics-only failure aborts healthy training | accept; such a failure makes the evidence `unverified` |
+| F007 preflight accepts another release of the same case for this marker | accept |
+| F008 the recorder does not record the attention setting in effect | accept, built as a case property so the deterministic case reuses it |
+| F009 the ordinary strict reader accepts another manifest encoding | accept; restore the original decoding |
+| State boundaries are digest-only | reviewer agrees with the lead: acceptable for memory evidence only, no recorder change |
+| Reuse of the eight distributed children of 2026-11-26 | not reused; the marked rung runs its own children, no reuse rule is added |
+
+Assignment: `/data/ycfeng/tmp/codex_requests/implement_memory_pilot_corrections.md`. The assignment
+for the deterministic qualification case is written and waits for this one, because both touch the
+same files: `/data/ycfeng/tmp/codex_requests/implement_deterministic_qualification.md`.
+
