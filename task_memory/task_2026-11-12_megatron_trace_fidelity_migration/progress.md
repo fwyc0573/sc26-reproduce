@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-28 | Memory pilot corrections completed across rounds `fbafdb70`, `92dffe72`, and `cfb3310f`, closing all findings from reviews `96643a4c`, `88d7f273`, and `e6d0a737` (F001–F005). Final scoped closure review `81f8cb36` returned `no_findings` (0 P0/P1 blockers). Committed on `cp2-memory-pilot` (`08d80ea`), verified 0 active GPU jobs and 33 TiB free on `/mnt/ws-jfs`, and merged cleanly into `trace-fidelity-cp2-consolidation` (`34f6253`). Post-merge verification matched `444 passed / 8 failed / 17 errors` (all 25 non-passing nodes are pre-existing stale `screen-v4` legacy fixtures), 24-child Py3.12/StepMind Py3.10 plans, wire gate, source freeze, and unchanged `long_fit_pilot2.json`. Starting fresh `mp1128a` CPU preparation and H800 memory-pilot rung. |
 | 2026-11-27 | The one-card probe is terminal and decisive: at 4,096 tokens the default attention backward does not repeat, the deterministic setting does (`c9c923f`). Interior-stage start repaired and committed (`348c552`). The cloud volume was full and failed the first probe; about 2,542 GiB of this task's obsolete stores were removed, 1.5 TiB is available again. The memory pilot is implemented in worktree `cp2-memory-pilot` and under review `37f31df6`. |
 | 2026-11-27 | The judging rule for strict replay is decided and recorded; review `c08c7635` corrections applied (I002 withdrawn, I001 narrowed, tickets 06 and 07 moved to the real eight-rank geometry); the replay refusal now reports numbers; a one-card native backward probe is running as job `exp-1127-135521-500153`. |
 | 2026-11-26 | The full-depth fit rung is terminal on real hardware. Both four-stage cases fit with wide margin (experiment 44,965 MiB, control 54,197 MiB, against 81,559 MiB measured capacity); the screen's formal verdict is `unverified` because all sixteen strict single-GPU replay children stop for two accuracy-path reasons recorded as I003: interior stages never start training, and native gradients do not repeat bitwise at 4,096 tokens. |
@@ -9923,4 +9924,21 @@ and F008. None of it is tested or reported, so it is a snapshot and not a result
 
 A private remote, or a scrub of those identifiers before publishing, would settle reason 2. Nothing
 was pushed, so no decision has been pre-empted.
+
+### Memory pilot corrections verified, reviewed (`no_findings`), and merged, 2026-11-28
+
+**Status.** Completed: memory-pilot corrections (`08d80ea`) merged cleanly into `trace-fidelity-cp2-consolidation` (`34f6253`). In progress: fresh CPU preparation and wire gate for marker `mp1128a` ahead of the 24-child H800 memory-pilot rung. Pending: H800 `mp1128a` rung, deterministic qualification implementation and H800 run, and remaining Ticket 05 screens/spending gate.
+
+**Review & verification closure.** Three delegated correction rounds (`fbafdb70`, `92dffe72`, `cfb3310f`) closed all findings from `96643a4c` (F001–F009), `88d7f273` (R001–R005), and `e6d0a737` (F001–F005). Final closure `codex-review` `81f8cb36` (`codex-review-81f8cb36-09ca-4c10-adb5-0aecd77d6aed/review.md`) returned **`no_findings`** (0 P0/P1 blockers; Go for commit/merge; H800 Go after fresh marked preparation).
+
+Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`) confirmed **0 active GPU jobs** (`TOTAL_CREATOR_ITEMS 205`, `ACTIVE_ITEMS []`), and read-only `ssh shai-ycfeng` confirmed **33 TiB free** on `/mnt/ws-jfs` (`83%` used). Post-merge verification on `34f6253` (`test_report_2026-11-28_memory_pilot_cpu_verification.md`) confirmed:
+- Ten CPU pytest suites: **444 passed, 8 failed, 17 errors** (exact 25-node JUnit parity with pre-merge `verify-mp-1128c` and `e6d0a737/tmp/pin.xml`; all 25 are pre-existing stale `screen-v4` legacy fixtures).
+- Paired and single-case `--plan-only --memory-pilot mp1128a` identical under both Python 3.12 and StepMind Python 3.10 (`24 children: 4 off, 4 nvtx, 16 memory-pilot`).
+- BF16/Gloo structural & wire gate (`structural readback OK 20`, 11,520 `irecv` reads), source closure (`52` marked files, `126` historical site hashes), permissions, and preserved `long_fit_pilot2.json` SHA-256 (`840f5af5fc046ae5cbce260f8f2c916752050eb5f7e071981c06691a12b607f3`).
+- Non-blocking observation from `81f8cb36` recorded: `fit_screen_memory.py` can drop the final in-window `nvidia-smi` sample if preempted right before `stop.is_set()`; treat board peak as sampled alongside exact CUDA memory counters.
+
+**Session operational decision (2026-11-28).** User authorized executing StepMind Python `RJobBackend` and read-only `ssh shai-ycfeng` directly in this session rather than routing through `/ds4-exec` (which refused in headless invocation).
+
+**Doc fix (S5).** Updated `tickets/08-long-cp2-prediction.md` `Blocked by:` to include `06` alongside `07` and `05`.
+
 

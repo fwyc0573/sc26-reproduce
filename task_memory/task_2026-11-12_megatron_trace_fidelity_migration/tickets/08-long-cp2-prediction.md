@@ -31,7 +31,7 @@ control already failed exactly here, with 7.931 ms of native backward overlap ag
 replay and an active-time error above 10%. That is a demonstrated mechanism in a different case, not
 a measurement of this one.
 
-**Blocked by:** 07, and a working formal price admission from 05.
+**Blocked by:** 06, 07, and a working formal price admission from 05.
 
 **Status:** blocked
 

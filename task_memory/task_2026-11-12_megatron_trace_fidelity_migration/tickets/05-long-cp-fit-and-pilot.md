@@ -41,17 +41,19 @@ things that must be true before the store is written.
 
 **Status:** in-progress.
 
-**Current state, 2026-11-27** (this replaces the paragraph below as the thing to schedule from, on
-review `c08c7635` finding F006):
+**Current state, 2026-11-28** (updated from 2026-11-27):
 
 - Done: registration of both long cases; the CPU contract for the price basis, with its producer and
-  reader built and tested end to end on independent inputs. That contract proves a price of this kind
-  can be produced and read. It is **not** an H800 price for the long case, which does not exist yet.
-- Measured: the full-depth rung's native modes. All eight distributed children fit on real hardware.
-- Not measured: a strict replay's memory at this geometry. All sixteen strict children stopped before
-  measuring, so the rung reads `unverified` (issue I003).
-- No evidence yet: the per-rank elapsed allocation bound, the 32 MiB transfer price on the real
-  topology, the regime and lane screen, the store capacity and writer-rate pilot, the spending gate.
+  reader built and tested end to end on independent inputs (not yet an H800 price); memory-pilot
+  implementation and all review corrections merged into `trace-fidelity-cp2-consolidation` (`34f6253`)
+  after closure review `81f8cb36` (`no_findings`) and post-merge CPU verification (`test_report_2026-11-28_memory_pilot_cpu_verification.md`).
+- In progress: fresh CPU preparation and wire gate (`mp1128a`) ahead of the 24-child H800 memory-pilot rung
+  (fresh 2-step recordings for CP1 4-GPU and CP2 8-GPU, CPU qualification, distributed `off`/`nvtx`, and 16 marked single-GPU replays).
+- Measured (historical, untouched): the 2026-11-26 full-depth rung's 8 distributed children fit on real hardware;
+  `long_fit_pilot2.json` stays `unverified` (issue I003) and is not relabelled or reused.
+- No evidence yet: completed H800 memory-pilot single-GPU replays and interior-stage training verification (I003 Cause A),
+  deterministic numerical qualification at 4,096 tokens, the per-rank elapsed allocation bound, the 32 MiB transfer price
+  on the real topology, the regime and lane screen, the store capacity and writer-rate pilot, and the spending gate.
 
 Coverage for the items below follows the real geometry: the context-parallel-2 case has **four**
 context-parallel pairs, `[0, 1] [2, 3] [4, 5] [6, 7]`, one per pipeline stage, and the control has
