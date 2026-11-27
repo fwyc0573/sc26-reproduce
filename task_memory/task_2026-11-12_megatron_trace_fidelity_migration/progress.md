@@ -9887,3 +9887,40 @@ Assignment: `/data/ycfeng/tmp/codex_requests/implement_memory_pilot_corrections.
 for the deterministic qualification case is written and waits for this one, because both touch the
 same files: `/data/ycfeng/tmp/codex_requests/implement_deterministic_qualification.md`.
 
+### Everything is committed; the push to the remote is blocked, 2026-11-27
+
+**Status.** Completed: both branches are committed and clean. Blocked: the push, for two separate
+reasons recorded below. Pending: the memory-pilot corrections, which died unfinished.
+
+**The correction request failed on the provider, not on the work.** Request `6ddf4cd8` (assignment
+`/data/ycfeng/tmp/codex_requests/implement_memory_pilot_corrections.md`) ended `failed` with the same
+transient provider error that had already killed the first review submission: `code 30000`, the
+request body arrived too slowly. No report was written. Its partial edits were kept: `memory_pilot.py`
+grew from 227 to 368 lines, `memory_pilot_work.py` is new, and `capture_target_native.py`,
+`run_target_overlap_operands.py` and `target_work_audit.py` were touched, which matches findings F001
+and F008. None of it is tested or reported, so it is a snapshot and not a result.
+
+**Branch state.**
+
+| Branch | Head | Contents |
+|---|---|---|
+| `trace-fidelity-cp2-consolidation` | `884c7b2` | accepted work and all task records; clean |
+| `cp2-memory-pilot` | `4d80470` | snapshot of implementation `8d951def`, review `96643a4c` and the partial corrections; clean; **must not be merged** until the corrections are finished, retested and reviewed |
+
+**Why the push did not happen.** Two reasons, both to be settled by the user.
+
+1. No credentials. `git push` to `https://github.com/fwyc0573/sc26-reproduce.git` ends with
+   `could not read Username for 'https://github.com'`; this session has no credential helper and
+   cannot authenticate non-interactively.
+2. The remote is public and the content is internal. Anonymous `git ls-remote` succeeds, so the
+   repository is readable by anyone. The remote holds exactly one branch, `sc26-ae-functional` at
+   `f43a051`; none of the 23 trace-fidelity branches was ever pushed. Pushing
+   `trace-fidelity-cp2-consolidation` would publish 519 new commits, and the tree names internal
+   infrastructure in about 700 files: the cluster and object-storage hostnames, the internal image
+   registry, the personal platform principal, a workspace identifier and the platform environment
+   variables. Publishing is not reversible in practice, because a public repository is cached and
+   indexed even after a later deletion.
+
+A private remote, or a scrub of those identifiers before publishing, would settle reason 2. Nothing
+was pushed, so no decision has been pre-empted.
+
