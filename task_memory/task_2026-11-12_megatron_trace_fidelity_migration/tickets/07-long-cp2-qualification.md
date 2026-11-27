@@ -3,7 +3,18 @@
 **What to build:** the structural and arithmetic foundation of the long-sequence two-rank result.
 Every value the native run exchanged across a context-parallel boundary is recorded and bound to the
 long case, single-GPU replay consumes those values in order and reproduces the native run's loss,
-gradients and optimizer state exactly on all four ranks, and the wrong-operand faults refuse.
+gradients and optimizer state exactly on all eight ranks, and the wrong-operand faults refuse.
+
+**Geometry, corrected 2026-11-27 on review `c08c7635` finding F005.** "Two-rank" in this ticket means
+two context-parallel ranks per pipeline stage. The case has four pipeline stages, so the world is
+eight: logical ranks 0 to 7 in four context-parallel pairs, `[0, 1] [2, 3] [4, 5] [6, 7]`. Every
+"all ranks" below means all eight. Ticket 05's memory screen replays only ranks 0, 2, 4 and 7; that
+is a sampling rule for a memory question and does not carry over to this ticket.
+
+**Which kernel, decided 2026-11-27** (issue I003, "The decision"). If the exact replay in this ticket
+is obtained with the deterministic attention setting, it qualifies that configuration only. It does
+not stand in for the default configuration, and ticket 08 may not publish a default-configuration
+pass on the strength of it.
 
 This is ticket 03's work at the shape that matters. The mechanisms are already built and have formal
 evidence at sequence length 256 — interception, directed endpoint identity and matching, group
@@ -52,7 +63,7 @@ submission-time scheduling choice inside the shared quota, not a precondition re
       gradient and the peer's stored one. A hash in place of remote data, or injecting the saved
       reduced output, does not establish matched work.
 - [ ] One exact strict replay per logical rank reproduces loss, gradients and optimizer state for
-      all fifteen steps on all four ranks, preserving copy-before-consume, inventory exhaustion,
+      all fifteen steps on all eight ranks, preserving copy-before-consume, inventory exhaustion,
       defined local-send equality, whole-wire peer equality and exact post-step state.
 - [ ] A wrong peer, a swapped round, a missing final gradient exchange and an unconsumed operand
       refuse at this shape, naming the rank and the exchange, before any timing is admitted.

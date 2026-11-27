@@ -5,11 +5,26 @@
 | 2026-11-26 | First record. Two group-vocabulary defects found in the four-stage context-parallel capture: the gradient all-reduce and the embedding all-reduce both carry labels that name a different parallelism than the group they actually run on. |
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
 | 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
+| 2026-11-27 | Corrections from review `c08c7635`, each checked against the source by the lead. I001 is narrowed to an optional backend the registered path does not use. I002 is withdrawn: it misread the simulator's `ep` label, which means the embedding group. The shared repair proposal is withdrawn. I003 gains the decided repair for cause A, the decided judging rule for cause B, a corrected description of where the context-parallel-2 case is refused, and a clearer line between what was observed and what was inferred. |
 
-## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the simulator's cost backend does not have
+## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the optional placement-aware cost backend does not have
 
-**Status:** open, found 2026-11-26, not yet fixed. Sources must not be edited while the fit rung is in
-flight, because the running jobs bind source hashes and check `source_hashes_unchanged`.
+**Status:** open but **not on the registered path**, narrowed 2026-11-27 on review `c08c7635` finding
+F003. It does not block the numerical phase.
+
+**Correction, 2026-11-27.** The text below describes a real incompatibility, but it is in a backend
+this task's registered route does not select. The route that prices a captured step
+(`tests/integration/megatron_fidelity/simulate_trace_step.py:176`) uses the `analytical` backend,
+which prices a collective from its actual participants and bytes. The trace reader already resolves
+the capture's `dp` label for a gradient bucket to the data-parallel-with-context-parallel groups
+(`megatron-sim-engine/src/core/context_trace.py:162-166`, whose comment says so). The reviewer
+replayed one captured step of the eight real traces through the registered entry: all 8 ranks
+complete, 768 directed transfers and 1,628 of 1,628 children are accounted for, and rank 0's gradient
+reduction on `[0, 1]` with 7,350,124,544 bytes enters the prediction. The failure described under
+"Expected consequence" was reproduced only by calling the placement-aware `collective_sim` backend's
+alignment guard directly. So this issue becomes a blocker only if that backend is selected. The
+earlier statement that it "blocks the numerical phase" was wrong and is withdrawn. A structural pass
+of the registered route is not evidence that its prices are accurate; that is ticket 08's question.
 
 **What was observed.** In the real four-stage context-parallel-2 capture
 (`exp-1127-014331-902793`, evidence in `test_report_2026-11-26_pp4_structural_fit.md`), every rank
@@ -77,10 +92,12 @@ degree above 1, not context parallelism.
 
 ## I003: every strict single-GPU replay child fails at four pipeline stages
 
-**Status:** open, found 2026-11-26, both causes identified the same day. Interior stages: the replay
-never starts training, a harness defect with a known repair. First and last stage: native gradients
-are not repeatable between runs at 4,096 tokens, so the bitwise gradient check cannot pass; the
-repair is a decision that goes to review.
+**Status:** open, found 2026-11-26. Interior stages: the replay never starts training, a harness
+defect whose repair was decided on 2026-11-27 (see cause A). First and last stage: the replay's
+gradient differs from the recorded native one while native gradient norms themselves vary between
+runs; the judging rule was decided on 2026-11-27 (see "The decision" under cause B), and a one-card
+probe is measuring whether the suspected kernel is in fact the source. This is the one issue that
+must be handled before the strict children are run again.
 
 **What was observed.** The memory screen runs three measurement modes. The two distributed modes pass
 and the strict mode fails, in all eight of its children:
@@ -160,6 +177,22 @@ exceeds two. Every earlier case had two stages, both of which own a data loader.
 **Repair.** The replay has to deliver what the native broadcast delivered. This is a defect in the
 replay harness, not in the hijack and not in the simulator.
 
+**Repair decided 2026-11-27, on review `c08c7635` finding F002.** The native recorder records the
+three flag values rank 0 sent, and the replay delivers them at that one broadcast call, into the
+tensor the target passed, so that the target's own code computes `args.do_train`, `args.do_valid`,
+`args.do_test` and its training state. Rank 0 recomputes and compares instead of being overwritten.
+A missing, repeated, wrong-source or unconsumed record is refused.
+
+The simpler repair the lead had in mind, setting the three arguments before the target starts, is
+rejected. The target computes each as `getattr(args, name, False) or flag`, so a pre-set value can
+only turn a flag on. If rank 0 sent train on, validation off, test on, and the interior rank's own
+flags were train off, validation on, test off, the real broadcast yields on, off, on, while
+pre-setting yields on, **on**, on. Pre-setting would also keep training running if a future target
+stopped broadcasting, which hides the very regression the replay exists to catch.
+
+**Evidence gap.** The existing pilot recordings do not contain the three raw values, so the strict
+children cannot be repaired against the old recording: the recorder has to run again.
+
 ### Cause B, first and last stage: native gradients are not repeatable at this sequence length
 
 **Observed, three facts.**
@@ -170,8 +203,10 @@ replay harness, not in the hijack and not in the simulator.
    partial audit confirms it ran all four forward and four backward passes of that step first.
 2. On the last stage, the native record puts twelve forward-phase reductions before the gradient
    bucket — the per-token `(4096, 1)` loss reductions, three for each of four microbatches. The replay
-   passed all twelve bit for bit and failed on the thirteenth, the bucket. **The forward pass
-   reproduces native exactly; only the gradients differ.**
+   passed all twelve under the existing equality check and failed on the thirteenth, the bucket. So
+   the twelve forward reductions that are checked agree with native. That is narrower than "the whole
+   forward pass is bit-identical": only these reductions were compared, and the check treats positive
+   and negative zero as equal.
 3. Five native runs of this same case, with the same seed, exist: the recorder and the four
    distributed measurement children. Their printed loss agrees digit for digit, and their printed
    gradient norm does not:
@@ -187,14 +222,17 @@ replay harness, not in the hijack and not in the simulator.
 The iteration 1 gradient norm is computed before any weight update, so it depends on one forward and
 one backward pass from identical weights and identical data. It still differs between runs.
 
-**What follows.** Native backward at this geometry is not bitwise repeatable from one run to the
-next. A replay that requires its gradient to equal one recorded native gradient bit for bit therefore
-cannot pass, however correct the replay is. This is not a wrong pipeline boundary: fact 2 rules that
-out for the forward pass, and fact 3 shows the native side moving by itself.
+**What follows, and how far.** The printed native gradient norm varies between runs that share a
+seed, which is enough to doubt that a bitwise gradient check against one recording can be relied on
+to pass. It is **not** yet shown that the gradient tensors themselves differ between native runs, or
+by how much: a printed norm is rounded, and the norm computation could itself contribute. Nor does
+"not repeatable" mean "never equal". These three facts locate the refusal; they are not an
+element-by-element comparison between two native runs.
 
-**Why the short cases never showed it.** The short Transformer Engine cases use the same model at 256
-tokens, and their strict replays passed bitwise. Only the sequence length differs, so the
-non-repeatable step is something whose behaviour depends on size.
+**Why the short cases never showed it — an inference, weaker than first written.** The short
+Transformer Engine cases replay bitwise at 256 tokens. They differ from the long case in more than
+sequence length: two pipeline stages against four, a different world size, and 2,048 against 4,096
+maximum positions. So "something that depends on size" is a hypothesis and not a deduction.
 
 **Leading suspect, not yet observed.** Transformer Engine's attention backward. The installed version
 (2.20.2) chooses between a deterministic and a non-deterministic attention algorithm when the
@@ -210,20 +248,41 @@ sufficient to explain the refusal, which is not the same as showing nothing else
 refusal reports no numbers, so the size of the difference is unknown. The repair therefore includes
 making the refusal say which reduction it refused and how far apart the two tensors are.
 
-**The context-parallel-2 case shows the same two causes under different guards.** Its interior ranks
-2 and 4 stop with `CP rank unknown exchange step 0: incomplete run`, which is the context-parallel
-operand reader noticing that no training step ran. Its boundary ranks 0 and 7 stop on a digest
-mismatch at the first backward key/value send between the context-parallel pair, groups `[0, 1]` and
-`[6, 7]`. That send carries the first value the backward pass produces inside attention, and it is
-checked before the gradient bucket is reached, so in this case the non-repeatable step is caught
-earlier and closer to its source. It narrows the suspect to the loss, the output layer and the top
-layer's attention backward.
+**The context-parallel-2 case fails in a consistent place, read from a summary and not yet from its
+own tensors.** Its interior ranks 2 and 4 stop with `CP rank unknown exchange step 0: incomplete run`,
+which is the context-parallel operand reader noticing that no training step ran: cause A. Its
+boundary ranks 0 and 7 stop on a digest mismatch at the backward **`dkv` send, round 1**, between the
+context-parallel pairs `[0, 1]` and `[6, 7]`. The backward exchange sends two things in order
+(`context_operands.py:38-46`): round 0 carries the *saved* key/value tensor from the forward pass,
+and round 1 carries `dkv`, the first gradient. The refusal is at round 1, so the saved forward value
+passed and the first gradient did not. An earlier wording here said "the first backward key/value
+send", which pointed at the wrong round and is corrected on review finding F004. That this is the
+same cause as the control case's bucket refusal is a reasonable reading and not an observation; the
+evidence is the monitoring executor's log summary.
 
-**The decision this raises.** Getting a bitwise strict replay at this length needs native and replay
-to run the same deterministic attention algorithm, which means the timing runs would measure that
-algorithm and not the default one. The alternatives are to compare gradients within a tolerance, or
-to stop requiring gradient equality for the memory screen. These lead to materially different
-calibration evidence, so the choice goes to review before any of them is implemented.
+**The decision, made 2026-11-27.** The user adopted the lead's recommendation after review
+`c08c7635` examined it (finding F001), with the review's limits attached:
+
+1. **Memory evidence** comes from a separately named memory pilot that runs the default kernel and
+   does the real work — forward, backward, the live local reduction with qualified peer operands,
+   the optimizer update, and the same preloading and copying — and judges completed steps, finite
+   values and the memory peak. It does not require the gradient to equal the recording. It keeps
+   every check that does not depend on gradient values: sender-to-receiver byte equality of what was
+   recorded, group, peer, round, shape, dtype, copy-before-consume and exhaustion. It has its own
+   receipt version, and no formal reader may accept it. The rung measured on 2026-11-26 stays
+   `unverified`; it is not relabelled.
+2. **Numerical qualification** at 4,096 tokens uses the deterministic attention setting on both the
+   native recording and the replay, as its own case, **only if** the one-card probe shows that the
+   setting restores repeatability. If it does not, the search for the non-repeatable step continues
+   and no threshold is loosened.
+3. **Timing** of the default workload keeps the default kernel.
+4. **No substitution between the two.** A deterministic-kernel receipt cannot fill a default-kernel
+   slot or the reverse. Until the default configuration has matched-work evidence of its own, its
+   timing is a characterization and ticket 08 does not publish a default-configuration pass on the
+   strength of the deterministic qualification.
+
+A tolerance on gradients was rejected: five printed norms are not an element-wise error bound, and a
+wrong tensor with the same norm would pass.
 
 **Consequence for the plan.** This is an accuracy-path defect, not a memory result, so it does not
 change the fit conclusion or the geometry. It does block the strict mode's contribution to the rung,
@@ -231,7 +290,23 @@ and it must be fixed before the numerical phase relies on strict replay at four 
 
 ## I002: the embedding gradient all-reduce is labelled as expert-parallel
 
-**Status:** open, found 2026-11-26, not yet fixed.
+**Status:** **withdrawn 2026-11-27** on review `c08c7635` finding F003, confirmed by the lead in the
+source. The text below is kept as the record of the mistake and should not be acted on.
+
+**What was wrong.** This issue read the label `ep` as "expert-parallel". In this simulator's
+vocabulary `ep` is the **embedding** group and `exp` is the expert group:
+`megatron-sim-engine/src/core/static_graphs/parallel_group_manager.py:139-141` assigns
+`ep_groups = groups_info['embedding_global_ranks']` and
+`exp_groups = groups_info['expert_model_parallel_group']`. The hijack's label is therefore correct.
+The reviewer called the placement-aware alignment guard with the real topology: `ep` with members
+`[0, 6]` and `[1, 7]` is accepted, and a deliberately wrong `ep` with `[0, 1]` is refused, so the
+alignment failure predicted below does not happen. In the registered `analytical` route the same
+reduction, 838,860,800 bytes on `[0, 6]`, enters the prediction.
+
+**What remains, as a separate and smaller question.** `op_mapping.py:20-28` maps both `ep` and `exp`
+to the one price domain `EP`. Whether the embedding reduction should share a price domain with expert
+traffic matters only for a backend that prices by domain, and is recorded here for whoever selects
+one. It is not a defect on the registered path.
 
 **What was observed.** Ranks 0 and 6, and ranks 1 and 7, each record one all-reduce of shape
 `[51200, 4096]` float32 — 838,860,800 bytes, 800 MiB, measured at 5.42 ms — labelled `group=ep` with
@@ -259,47 +334,25 @@ membership, as `embedding_global_ranks` in
 `get_embedding_group`. The concept is present in the engine; it is the cost backend's group table
 that lacks it.
 
-## Proposed repair for both, for decision after the rung is terminal
+## Proposed repair for I001 and I002: withdrawn 2026-11-27
 
-**The sequencing question that decides the cost.** The trace records both a label and the real
-membership. If the fix makes the *label* the thing the cost backend trusts, then every trace captured
-before the fix carries the old labels and has to be captured again to be priced, which is GPU time we
-have already spent. If the fix makes *membership* the thing it trusts, traces captured today stay
-usable, because their membership was correct all along.
+The proposal that stood here was to make traced membership the thing the cost backend trusts, and to
+relabel the two reductions in the hijack. It is withdrawn on review `c08c7635` finding F003, for
+three reasons the lead checked:
 
-**Recommended: make membership authoritative in the cost backend, and correct the labels for
-honesty.**
+1. I002 was a misreading, so one of the two relabellings would have made a correct label wrong.
+2. Membership cannot by itself say what a transfer is. In this task's geometry the
+   context-parallel groups and the data-parallel-with-context-parallel groups are the **same sets**,
+   `[0, 1] [2, 3] [4, 5] [6, 7]`, so membership cannot distinguish an attention exchange from a
+   gradient reduction. The trace reader's existing joint check of producer, label, primitive, bucket
+   fields and ordered members (`context_trace.py:151-204`) is the stronger rule and stays.
+3. Relabelling in the hijack would break that reader's frozen table of capture calls and make traces
+   already captured unreadable, which is the cost the proposal claimed to avoid.
 
-1. In the cost backend, classify a traced collective by matching its real membership against the
-   parallelism partitions, instead of looking up a partition by the label and rejecting a mismatch.
-   The partition table at `collective_sim_backend.py:550-565` gains the two missing kinds — the
-   embedding group, whose membership the static-graph layer already computes as
-   `embedding_global_ranks`, and the data-parallel-with-context-parallel group — and becomes the one
-   place where membership is turned into a kind. `_GROUP_KIND_TO_DOMAIN` then states each kind's
-   domain explicitly.
-2. In the hijack, correct the two labels so they name what they are: the embedding reduction stops
-   being called `ep` at `megatron/profiler/core020_capture.py:783-786`, and the gradient bucket
-   reduction says data-parallel-with-context-parallel rather than `dp`. With membership
-   authoritative, this changes no pricing and no trace already captured becomes unusable; it stops
-   the trace from misleading its readers.
+No change to the cost backend's alignment guard is proposed, so the confirmation the lead had asked
+the user for is no longer needed. If the placement-aware backend is ever selected for this task, I001
+is repaired then, with a versioned decoding so that existing traces stay usable.
 
-Each future member of this classification then needs one table entry and no caller changes, which is
-the property the table is supposed to have. Two alternatives are worse: trusting the label would
-force recapture of every trace taken before the fix, and special-casing these two collectives at
-their consumers would add a second way to classify traffic and leave both labels naming the wrong
-thing.
-
-**What needs the user's confirmation.** Turning the alignment check from "look up by label, reject on
-mismatch" into "classify by membership" changes how a key module in the simulator decides what a
-transfer is. That is a deliberate behavioural change to an existing guard, not an added entry, so it
-is worth confirming before it lands. Adding the two partitions by itself is ordinary table work.
-
-**Why this is not being done right now.** Editing either source while the fit rung runs would
-invalidate the hash-bound receipts the in-flight jobs verify. The change also adds two kinds to a
-data format the cost backend consumes, so it is worth the user's confirmation before it lands rather
-than after.
-
-**Scope note.** Neither defect is specific to context parallelism alone: the embedding label is wrong
-at any pipeline degree above 1, and the gradient label is wrong whenever data parallelism and context
-parallelism do not coincide. Both became reachable because the chosen geometry has four pipeline
+**Scope note, superseded.** The earlier note here called both labels wrong. The embedding label is
+correct, and the gradient label is resolved correctly by the registered trace reader. Both became reachable because the chosen geometry has four pipeline
 stages and context parallelism 2, which is the geometry this task exists to support.

@@ -5,6 +5,7 @@
 | 2026-11-26 | First record. The structural capture of the four-stage context-parallel-2 case on real hardware, its memory peaks, and its exchange geometry against prediction. |
 | 2026-11-26 | Added the memory screen's own measurement children for both cases: board peaks, the measured card capacity, the corrected prediction error, and a per-stage decomposition of peak memory. |
 | 2026-11-26 | Added the rung's terminal state: 29 jobs succeeded, 8 of 8 distributed children fit, 16 of 16 strict children unverified, published verdict `unverified`, 28-layer rung not prepared. |
+| 2026-11-27 | Corrected the staged-receive figure in the verification limit from 6 GiB to 3 GiB per rank-step for this geometry. |
 
 ## What this settles and what it does not
 
@@ -263,6 +264,9 @@ depth 32 with verdict `unverified`, and each case receipt lists 2 timing-off `fi
 
 **Verification limit.** Strict single-GPU replay preloads recorded operands onto the card, and that
 mode's memory at this geometry is still unmeasured. The pre-measurement concern was that preloading
-could exceed what native training uses. The distributed peaks leave 27 to 36 GiB free, against about
-6 GiB of staged receives per rank-step estimated in ticket 05, so a strict overflow is not expected,
-but it is an inference until the strict children run.
+could exceed what native training uses. The distributed peaks leave 27 to 36 GiB free. The staged
+context-parallel receives at this four-stage geometry are 96 transfers of 32 MiB, which is 3 GiB per
+rank-step (the 6 GiB in an earlier version of this paragraph was the two-stage figure of 192
+transfers, corrected 2026-11-27 on review `c08c7635` finding F005). That 3 GiB is one component of a
+strict replay's footprint and not its total peak, so a strict overflow is not expected, but it is an
+inference until the strict children run.

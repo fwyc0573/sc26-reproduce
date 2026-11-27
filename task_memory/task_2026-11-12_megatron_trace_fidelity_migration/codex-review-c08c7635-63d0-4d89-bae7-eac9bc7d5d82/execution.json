@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "request_id": "c08c7635-63d0-4d89-bae7-eac9bc7d5d82",
+  "model": "gpt-6.2-astra-azure-sys-bg",
+  "effort": "xhigh",
+  "stepcode_version": "1.3.3",
+  "codex_version": "0.169.0",
+  "cwd": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation",
+  "write_paths": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation"
+  ],
+  "lark_write_paths": [
+    "/data/ycfeng/stepcode-codex-home/.stepcode/codex/lark-cli",
+    "/home/brainpp/.local/share/lark-cli"
+  ],
+  "started_at": 1795757311.2349997,
+  "host_network_namespace": "net:[4026531992]",
+  "caller_network_namespace": "net:[4026532340]",
+  "stdout_path": "/data/ycfeng/tmp/codex-review/c08c7635-63d0-4d89-bae7-eac9bc7d5d82/stdout.jsonl",
+  "stderr_path": "/data/ycfeng/tmp/codex-review/c08c7635-63d0-4d89-bae7-eac9bc7d5d82/stderr.log",
+  "result_path": "/home/brainpp/.local/state/codex-review/requests/c08c7635-63d0-4d89-bae7-eac9bc7d5d82/result.json",
+  "verdict": "changes_required",
+  "summary": "`changes_required`：P0 0，P1 3，P2 2，P3 1。主线完整：真实 PP4/CP2 trace 在注册的 analytical 路径完成八个 rank、768 次 directed transfer 的结构重放。\nQ1：默认 kernel 用独立 memory pilot；小规模验证 deterministic 长序列资格。两者可分开运行，不能用后者的 exact receipt 为默认 timing 背书。\nQ2：重放 rank 0 的控制 broadcast；预设 `args.do_*` 不能传递所有 false 位，也会掩盖漏调 broadcast。\nQ3：下次 strict screen 前先处理 I003，独立的 ticket 05 工作并行。I001 仅在可选 placement 路径复现，I002 所称的 embedding 对齐失败未成立。\n验证边界：16 个 strict children 均无显存观测；未做新 H800 对照，TE 归因、默认配置的 matched work 和正式 5%/10% 校准仍未验证。",
+  "report_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/codex-review-c08c7635-63d0-4d89-bae7-eac9bc7d5d82/review.md",
+  "finished_at": 1795757967.0692744
+}

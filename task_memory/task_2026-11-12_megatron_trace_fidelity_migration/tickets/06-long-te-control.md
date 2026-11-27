@@ -10,8 +10,8 @@ the same ticket at a different number, because nothing measured at 256 transfers
 work grows roughly quadratically with sequence length at fixed context-parallel degree, activation
 memory grows with it, and the kernels Transformer Engine selects may differ.
 
-The control is the **same global job**: total sequence 4096 on world two, one rank per pipeline
-stage, matching the long two-rank case in model, maximum positions, global batch, initialization
+The control is the **same global job**: total sequence 4096 on world four, one rank on each of the
+four pipeline stages (logical ranks 0 to 3), matching the long context-parallel-2 case in model, maximum positions, global batch, initialization
 policy, optimizer and pipeline schedule, with context parallelism absent. That is what answers "can
 this job be predicted at all when the feature is removed".
 
@@ -34,7 +34,8 @@ also consumes remote keys, applies corrections, and waits on a peer.
 - [ ] The long control case is captured, qualified and replayed end to end: fifteen-step native
       operand recording, CPU qualification of every initial state, pipeline boundary, reduction
       operand and returned loss, the native timing reference, one exact strict replay per logical
-      rank, the replay matrix, the formal simulator run and the matched per-rank report.
+      rank (all of ranks 0 to 3; the memory screen's sampled-rank rule does not apply here), the
+      replay matrix, the formal simulator run and the matched per-rank report.
 - [ ] The published report gives per rank, phase and repetition the absolute and relative error
       against the registered thresholds, with every untrimmed sample retained and no averaging
       across cells. A failed cell is reported as failed and diagnosed; it is not required to pass by

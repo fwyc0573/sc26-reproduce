@@ -22,7 +22,9 @@ things that must be true before the store is written.
 **Three facts that make this ticket necessary, each verified on review `d682dd8d`:**
 
 - Single-GPU replay stages every receive for a step on device before compute. At 4096 that is
-  192 transfers of 32 MiB, about 6 GiB per rank, against 0.375 GiB at 256. At 256 the second strict
+  192 transfers of 32 MiB, about 6 GiB per rank, against 0.375 GiB at 256. (Those are the two-stage
+  figures this ticket was written with. At the four-stage geometry chosen later it is 96 transfers
+  and 3 GiB per rank-step.) At 256 the second strict
   iteration had already reserved about 74 GiB on an 80 GiB H800. So native memory is the wrong
   admission test for replay: a short native success can authorize a store for a replay that cannot
   run.
@@ -37,9 +39,28 @@ things that must be true before the store is written.
 
 **Blocked by:** None (can start immediately; the registration and contract work is CPU-only).
 
-**Status:** in-progress. Two of this ticket's criteria are CPU-only and **not finished**, so this
-ticket is not waiting on a GPU allocation; it has independently executable work on the critical path
-to the numerical result.
+**Status:** in-progress.
+
+**Current state, 2026-11-27** (this replaces the paragraph below as the thing to schedule from, on
+review `c08c7635` finding F006):
+
+- Done: registration of both long cases; the CPU contract for the price basis, with its producer and
+  reader built and tested end to end on independent inputs. That contract proves a price of this kind
+  can be produced and read. It is **not** an H800 price for the long case, which does not exist yet.
+- Measured: the full-depth rung's native modes. All eight distributed children fit on real hardware.
+- Not measured: a strict replay's memory at this geometry. All sixteen strict children stopped before
+  measuring, so the rung reads `unverified` (issue I003).
+- No evidence yet: the per-rank elapsed allocation bound, the 32 MiB transfer price on the real
+  topology, the regime and lane screen, the store capacity and writer-rate pilot, the spending gate.
+
+Coverage for the items below follows the real geometry: the context-parallel-2 case has **four**
+context-parallel pairs, `[0, 1] [2, 3] [4, 5] [6, 7]`, one per pipeline stage, and the control has
+logical ranks 0 to 3. Where an item below says "both pairs", read "all four pairs", or name the
+evidence that lets one pair stand for another and the contention that shortcut cannot cover.
+
+*Historical paragraph, written 2026-11-26 before the price contract and the first rung were done:*
+Two of this ticket's criteria were CPU-only and not finished, so this ticket was not waiting on a
+GPU allocation; it had independently executable work on the critical path to the numerical result.
 
 The earlier wording here claimed "everything that can be done on CPU is done", which was wrong and is
 retracted on review `b84469c3` finding F001. What is actually true as of 2026-11-26 (commits
@@ -301,7 +322,7 @@ seeing it:
       so the 0.39 ms it returns has an unknown error in an unknown direction. Checked 2026-11-26 on
       finding F007: no record currently claims that price was measured, and that must stay true.
 - [ ] The regime screen and the lane question are settled on matched non-acceptance profiles for
-      both real context-parallel pairs, with a late-peer and a sham-peer control where the policy is
+      all four real context-parallel pairs, with a late-peer and a sham-peer control where the policy is
       otherwise unresolved. A verified positive intersection between a rank's two owned lane
       intervals is reported as falsifying the serial sum; zero intersection alone does not establish
       serial issue under a late peer.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-27 | Recorded the user's adoption of the judging rule for strict replay (memory pilot on the default kernel without gradient equality; numerical qualification on the deterministic kernel if a probe confirms it; no substitution between the two), and the lead decisions that follow review `c08c7635`. |
 | 2026-11-26 | Recorded the user's decision that sequence length 256 is too short to represent real training: calibrate context parallelism at no less than 2048 tokens per rank. |
 | 2026-11-26 | Recorded the revised price source of the context-parallel attention budget (elapsed landmarks in an unprofiled replay) adopted on review `0cc4bf8d`, pending the user's confirmation at the next report. |
 | 2026-11-21 | Recorded that platform operations stay on ds4-exec; the user will restore its model access after the HTTP 403. |
@@ -745,3 +746,42 @@ the model is badly wrong at the moment we most need to know.
 One consequence for the GPU ask: the first rung's two-rank member is now world size 8 rather than 4,
 so peak concurrency rises from four cards to eight. That is inside the one-node, eight-H800 budget
 the geometry decision already assumed, and inside the aggregate ceiling of eight.
+
+### 2026-11-27: the user adopts the judging rule for strict replay when native gradients do not repeat
+
+[Original Request] After the lead reported the full-depth rung and its recommendation:
+
+> 我倾向于采纳你的推荐，再次check你推荐的方案，如果认同，则继续推进
+
+The recommendation was checked again through review `c08c7635` (report at
+`codex-review-c08c7635-63d0-4d89-bae7-eac9bc7d5d82/review.md`). The review agrees with separating
+the two purposes and adds limits. The lead agrees with those limits and proceeds on this decision:
+
+1. **Memory evidence** for the fit screen comes from a separately named memory pilot on the default
+   kernel. It performs the real forward, backward, reductions with qualified peer operands, optimizer
+   updates, preloading and copying, and judges completed steps, finite values and the memory peak. It
+   does not require gradients to equal the recording, and it keeps every check that does not depend
+   on gradient values. It carries its own receipt version and no formal reader may accept it. The
+   rung measured on 2026-11-26 stays `unverified`.
+2. **Numerical qualification** at 4,096 tokens uses the deterministic attention setting for both the
+   native recording and the replay, as its own case, on the condition that a one-card probe shows the
+   setting restores repeatability. If it does not, the non-repeatable step is located further and no
+   threshold is loosened.
+3. **Timing** of the default workload keeps the default kernel.
+4. Receipts, prices and releases of the two configurations may not substitute for each other. Until
+   the default configuration has matched-work evidence of its own, its timing is a characterization,
+   and ticket 08 does not publish a default-configuration pass from the deterministic qualification.
+
+Three further lead decisions follow from the same review, each checked against the source:
+
+- **Interior-stage start (issue I003 cause A).** The replay delivers rank 0's recorded three flag
+  values at the target's own broadcast call, so the target computes its training decision itself.
+  Pre-setting the parsed arguments is rejected because the target combines them with a logical OR,
+  which cannot turn a flag off. The recorder must run again, because existing recordings do not hold
+  the three values.
+- **Issues I001 and I002.** I002 is withdrawn: `ep` is the simulator's name for the embedding group,
+  so the label was right. I001 is narrowed to an optional backend the registered route does not use.
+  Neither blocks the numerical phase, the repair proposed for them is withdrawn, and the confirmation
+  the lead had asked the user for on the cost backend's alignment guard is no longer needed.
+- **Coverage.** Tickets 06 and 07 are corrected to the real geometry: control ranks 0 to 3, the
+  context-parallel-2 case ranks 0 to 7 in four pairs.

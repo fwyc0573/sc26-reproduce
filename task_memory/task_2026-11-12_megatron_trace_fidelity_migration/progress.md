@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-27 | The judging rule for strict replay is decided and recorded; review `c08c7635` corrections applied (I002 withdrawn, I001 narrowed, tickets 06 and 07 moved to the real eight-rank geometry); the replay refusal now reports numbers; a one-card native backward probe is running as job `exp-1127-135521-500153`. |
 | 2026-11-26 | The full-depth fit rung is terminal on real hardware. Both four-stage cases fit with wide margin (experiment 44,965 MiB, control 54,197 MiB, against 81,559 MiB measured capacity); the screen's formal verdict is `unverified` because all sixteen strict single-GPU replay children stop for two accuracy-path reasons recorded as I003: interior stages never start training, and native gradients do not repeat bitwise at 4,096 tokens. |
 | 2026-11-26 | Four-stage pipeline qualified on CPU (`effb6aa`), which is the admission check for the eight-card experiment the user authorized, so the depth-ladder fallback is not needed. All four stations accept both four-stage cases on fixtures: capture audit, operand qualification with both interior neighbours matched separately, interior strict replay exact over 120 pipeline receives, and simulator intake keyed by physical cut. Receipt counts are derived, 24 at one context-parallel rank and 48 at two against the superseded rule's 32, and the reconciled traffic independently reproduces the corrected 3 GiB preload. A latent capture defect surfaced and was fixed: an interior stage owns neither copy of the tied embedding weight. Verified by the lead: the two new suites pass 8 of 10 locally with the two Gloo-dependent cases blocked by this namespace, and the 23 fit-suite failures reproduce exactly as stale readiness receipts whose bound harness sources changed — republication is deferred until the price contract lands so one publication covers the final sources. |
 | 2026-11-26 | Independent mainline review `b84469c3` returned a drift verdict and a geometry recommendation; eight findings corrected in the records, three of them the lead's own factual errors. Units fixed project-wide (the pinned logger prints MiB under an `MB` label, so an 80 GiB card is 81,920 not 85,899 of its units): the 32-layer long case is estimated about 6 GiB over the card rather than 3, and 30 layers is now also expected to fail. Four-stage staging halved to 3 GiB. Geometry chosen: one-way tensor parallel, four pipeline stages, two context-parallel ranks at full 32-layer depth and sequence 4,096, world 8, with the depth ladder retained as the named fallback behind a CPU four-stage qualification that gates the eight-card submission. Ticket 05's 'CPU work complete' status retracted — its price producer and reader are unbuilt and are the only positive path into the numerical simulator. The elapsed allocation bound given its own criterion, the 06-to-07 dependency relaxed to a scheduling choice, and the withdrawn 7% duty cycle plus the 18% fixture spread labelled wherever they were still live. |
@@ -9694,3 +9695,63 @@ as `38a9899`. Measurements and the per-stage memory decomposition are in
 **Next.** (1) Review decides how a strict replay is to be judged when native gradients do not repeat.
 (2) Repair the interior-stage start and make the refusal report what it refused and by how much.
 (3) Rerun only the strict children, which are one-card jobs, to turn the rung's verdict into `fit`.
+
+### The judging rule is decided, the records are corrected, and a one-card probe is running, 2026-11-27
+
+**Status.** Completed: the refusal now reports what it refused and by how much; a one-card native
+backward probe and its launcher exist; the review's corrections are applied to the records.
+In progress: the probe job on one H800. Pending: the three repairs listed under "Next".
+
+**Review `c08c7635`, verdict `changes_required`, and what the lead did with each finding.** Report:
+`codex-review-c08c7635-63d0-4d89-bae7-eac9bc7d5d82/review.md`. The mainline is judged intact: the
+four-stage geometry keeps 32 layers and 2,048 tokens per context-parallel rank, and the reviewer
+replayed one captured step of the eight real traces through the registered simulator entry with all
+8 ranks, 768 transfers and 1,628 of 1,628 children accounted for.
+
+| Finding | Lead's check | Action |
+|---|---|---|
+| F001, loosening the memory rule or changing the kernel does not release the default timing gate | agreed | decision recorded in `requirements.md` and `issues.md`; implementation pending |
+| F002, pre-setting the train flags is not equivalent to the broadcast | agreed; the target's `getattr(...) or flag` cannot turn a flag off (`training.py:6128-6130`) | repair redesigned to deliver the recorded values at the broadcast; pending |
+| F003, I001 and I002 are not blockers of the registered route | confirmed: `simulate_trace_step.py:176` selects `analytical`; `parallel_group_manager.py:139-141` shows `ep` is the embedding group | I002 withdrawn, I001 narrowed, shared repair withdrawn |
+| F004, inference written as observation; wrong round named for the context-parallel-2 refusal | confirmed against `evidence_summary.md:86-93` and `context_operands.py:38-46` | `issues.md` corrected |
+| F005, tickets 06 and 07 carry two-stage rank counts; 6 GiB should be 3 GiB | confirmed against `requirements.md:597` | tickets 05, 06, 07, `plan.md` and the test report corrected |
+| F006, ticket 05's status paragraph is stale | confirmed | current-state list added, old paragraph marked historical |
+
+**Correction to this file's earlier entry.** The 2026-11-26 section above says the
+context-parallel-2 boundary ranks stop "at the first backward key/value send". The refusal is at the
+backward `dkv` send, round 1; round 0 carries the saved forward key/value tensor and passed.
+
+**Implementation `814c4eae`, accepted, commit `ffb7213`.** Report:
+`codex-implement-814c4eae-1897-4102-a74f-60f539ee7dfc/implementation.md`. Changed
+`dense_reduction_replay.py`; new `tensor_difference.py`, `probe_native_backward.py`,
+`submit_native_backward.py`, `test_native_backward_probe.py`, all under
+`tests/integration/megatron_fidelity/`. The lead read every hunk and reran the checks:
+
+```
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest -q -p no:cacheprovider \
+  tests/integration/megatron_fidelity/test_native_backward_probe.py \
+  tests/unit_tests/profiler/test_dense_reduction_replay.py
+```
+
+Expected all pass; actual **31 passed** (4 new, 27 existing). PASS. `git diff --check` clean. PASS.
+The acceptance rule of `check_local` is unchanged (`torch.equal`); only the message changed. Not
+verified on CPU, by construction: which attention kernel is dispatched on a card, and whether
+gradients repeat. That is what the probe job measures.
+
+**Probe job.** One H800, four cells run in sequence in one job: 256 and 4,096 tokens, each with
+`NVTE_ALLOW_NONDETERMINISTIC_ALGO` unset and set to `0`. Marker `i003probe01`, job
+`exp-1127-135521-500153`, submitted 2026-11-27 13:55 through the StepMind Python `RJobBackend` by
+executor label `i003-backward-probe-1127a` (prompt
+`/data/ycfeng/tmp/ds4_runs/prompts/i003-backward-probe-1127a.md`). Scope limit: one stage, one card,
+the full sequence on that card, no pipeline or context-parallel traffic. A differing gradient shows
+non-repeatability for that pair of passes; an equal pair does not prove determinism in general.
+
+**Next.**
+
+1. Read the probe's four verdicts. If the deterministic setting restores repeatability, the
+   numerical qualification case is worth building; if not, keep locating the step.
+2. Repair the interior-stage start: record the three flag values in the native recorder, deliver
+   them at the broadcast in the replay.
+3. Build the memory pilot's own purpose, comparison fields, reader and receipt version, then record
+   again and rerun the strict children on one card each.
+4. In parallel, ticket 05's criteria that do not depend on a matched replay.

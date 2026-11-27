@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-27 | Corrected the ticket list to the real four-stage geometry: the control is world 4 and the context-parallel-2 case replays on all eight ranks. Issues I001 and I002 no longer gate ticket 08; issue I003 gates the next strict run. |
 | 2026-11-24 | Released the Dense overlap native operands (`20261121b3inputsb`, every pre-registered criterion met); dispatched the qualification/readiness/native-timing chain; opened the Qwen overlap and overlap-simulation slices in their own worktrees. |
 | 2026-11-20 | Refreshed B.3 CPU/runtime verification and made the local `amp_C` fallback explicitly CPU-only; continued independent B.4 entry qualification. |
 | 2026-11-20 | Completed B.3 CPU/runtime preflight for target `--overlap-grad-reduce`; retained GPU overlap and B.4 functional work as the frontier. |
@@ -544,10 +545,10 @@ simulator.
 - `tickets/05-long-cp-fit-and-pilot.md` — long-sequence registration, harness capability work, price
   producer/reader contract, memory fit screen, measured 32 MiB link cost, regime and lane screen, and
   the spending decision for the terabyte-scale store.
-- `tickets/06-long-te-control.md` — the same long job with context parallelism removed, world 2,
-  measured end to end; the attribution control for the long shape.
+- `tickets/06-long-te-control.md` — the same long job with context parallelism removed, world 4
+  (one rank on each of the four pipeline stages), measured end to end; the attribution control for the long shape.
 - `tickets/07-long-cp2-qualification.md` — long-sequence CP2 structure, one formal operand store,
-  CPU qualification, refusals, exact strict replay on four ranks, formal containment evidence, and
+  CPU qualification, refusals, exact strict replay on all eight ranks, formal containment evidence, and
   the sealed native timing reference.
 - `tickets/08-long-cp2-prediction.md` — frozen prices, then the matched per-rank and step comparison
   at 5% and 10%, the activity-versus-union quantity, and failure attribution.
