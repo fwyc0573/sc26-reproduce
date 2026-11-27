@@ -9,6 +9,7 @@ from pathlib import Path
 import resource
 import time
 from unittest.mock import patch
+from weakref import ref
 
 import torch
 
@@ -23,6 +24,18 @@ def cpu_block(tensor):
 
 def raw(tensor):
     return memoryview(tensor.reshape(-1).view(torch.uint8).numpy())
+
+
+def destination_digest(destination):
+    # Called on the consumer stream after its wait. Only own CPU chunks;
+    # TE owns the flat receive view and its storage, including any nonzero offset.
+    tensor = destination()
+    if tensor is None or tensor.ndim != 1 or not tensor.is_contiguous():
+        raise ValueError('Missing contiguous CP destination at consumer wait')
+    digest = sha256()
+    for chunk in tensor.detach().split(1 << 20):
+        digest.update(raw(chunk.cpu()))
+    return digest.hexdigest()
 
 
 def defined_digest(spec, block, ep, layout):
@@ -146,6 +159,8 @@ class ContextOperands:
         self.handle_counts = {}
         self.counts = dict.fromkeys(self.spec.rounds, 0)
         self.records, self.preloaded, self.native, self.blocks = [], None, {}, {}
+        if self.memory_pilot is not None:
+            self.receives = []
         if self.mode != 'native':
             rows = self.reference['steps'][self.ordinal].get('context_exchanges', [])
             digest = check_step(self.spec, self.rank, self.ordinal, rows)
@@ -236,7 +251,7 @@ class ContextOperands:
                 block = cpu_block(tensor)
                 data = raw(block)
                 self.records.append({'endpoint': ep, 'layout': layout, 'raw_sha256': sha256(data).hexdigest()})
-                if self.case.memory_marker and ep['comm_func'] == 'isend':
+                if self.case.is_memory_pilot and ep['comm_func'] == 'isend':
                     self.records[-1]['defined_sha256'] = defined_digest(self.spec, block, ep, layout)
                 if ep['comm_func'] == 'isend':
                     path = self.directory / key[0]
@@ -251,9 +266,17 @@ class ContextOperands:
         ep, dest, key = next(item for item in pending if item[0]['comm_func'] == 'irecv')
         # Posting restores the bytes. Retire the receive only when TE orders its first
         # consumer after the copy. All Works and repeated waits share that completion.
+        consume = (partial(self.consume_destination, key, ref(dest)) if self.memory_pilot is not None
+                   else partial(self.native.pop, key))
         return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep,
                             native_batch=self.native_batch, release=self.copy_release,
-                            on_consume=partial(self.native.pop, key))
+                            on_consume=consume)
+
+    def consume_destination(self, key, destination):
+        native = self.native.pop(key)
+        def observe():
+            self.receives.append(dict(endpoint=native['endpoint'], raw_sha256=destination_digest(destination)))
+        self.memory_pilot.diagnose(observe)
 
     def check_local_send(self, tensor, key, ep, layout):
         block = cpu_block(tensor)
@@ -308,6 +331,8 @@ class ContextOperands:
                     name = 'context_exchanges' if self.mode == 'native' else 'context_local_sends'
                     last = audit.report['steps'][-1]
                     last[name] = self.records
+                    if self.memory_pilot is not None:
+                        last['context_receives'] = self.receives
                     if self.mode == 'native':
                         last['context_writer'] = {'bytes': self.writer_bytes, 'write_seconds': self.write_seconds,
                             'step_seconds': time.monotonic() - self.started, 'batch_handle_counts': self.handle_counts,

@@ -44,7 +44,7 @@ def stage():
             timing.require(timing.sha256(dst) == rank[field + '_sha256'], 'Staged structural evidence changed')
 
 
-def run_gate(case, directory, scratch, business):
+def run_gate(case, directory, scratch, business=None):
     probe = Path(__file__).with_name('probe_context_operands.py')
     # Keep all fixture copies and caches off the cloud and out of the checkout.
     with TemporaryDirectory(dir=scratch, prefix='wire-') as tmp:
@@ -52,7 +52,8 @@ def run_gate(case, directory, scratch, business):
                    CUDA_DEVICE_MAX_CONNECTIONS='1', TMPDIR=tmp, OMP_NUM_THREADS='1', MASTER_ADDR='127.0.0.1',
                    PYTHONPATH=os.pathsep.join(map(str, (timing.TARGET, timing.ROOT / 'megatron-sim-engine'))))
         completed = subprocess.run([timing.PYTHON, '-B', str(probe), '--directory', str(Path(tmp) / 'blocks'),
-                                    '--structural-directory', str(directory), '--structural-business', str(business)], cwd=tmp, env=env, check=True,
+                                    '--structural-directory', str(directory),
+                                    *(['--structural-business', str(business)] if business else [])], cwd=tmp, env=env, check=True,
                                    stdout=subprocess.PIPE, text=True)
         # Gloo and the negative controls can write progress on stdout before the final JSON.
         start = completed.stdout.rfind('\n{\n')
@@ -83,9 +84,12 @@ def released_structural_plan(case):
 def checked_structural_release(plan):
     owner = json.loads(Path(plan['receipt_path']).read_bytes())
     verified = json.loads(Path(plan['verified_path']).read_bytes())
-    timing.require(owner['matrix_sha256'] == timing.sha256(plan['plan_path']) and owner['freeze_released'] and
+    timing.require(all(owner[k] == plan[k] for k in ('case', 'marker', 'plan_path', 'receipt_path', 'local_report',
+                                                     'verified_path', 'cloud_directory', 'configuration_sha256')) and
+                   owner['matrix_sha256'] == timing.sha256(plan['plan_path']) and owner['freeze_released'] is True and
                    owner['terminal']['phase'] == 'Succeeded' and owner['owner_exit_code'] == 0 and
-                   verified['passed'] and verified['business_sha256'] == timing.sha256(plan['local_report']),
+                   verified['passed'] is True and verified['release_evidence'] == owner['source_release_evidence'] and
+                   verified['business_sha256'] == timing.sha256(plan['local_report']),
                    'Missing released structural capture')
 
 
@@ -97,9 +101,14 @@ def check_wire_proof(case, readiness):
     business = json.loads(Path(plan['local_report']).read_bytes())
     structural = dict(business['exchanges'], ranks=case.world, endpoint_rows=2 * business['exchanges']['matched_transfers'])
     hashes = readiness['source_sha256']
+    from target_timing_cases import FIT_STEPS
+    from memory_pilot import digest
     timing.require(readiness.get('structural_release') == release and gate['passed'] is True and
                    gate['structural'] == structural and all(gate[k] == case.steps * case.world for k in
                    ('native_steps', 'strict_steps', 'timed_steps', 'timing_off_steps')) and
+                   all(gate[k] == FIT_STEPS * case.world for k in ('pilot_native_steps', 'pilot_strict_steps')) and
+                   digest(gate['qualification_sha256']) and gate['loss'] == dict(reduced_input_and_output_exact=True,
+                       differentiated_loss_unchanged=True, only_failed_field='returned_loss', non_last_empty=True) and
                    all(hashes.get(path) == timing.sha256(path) for path in release.values()) and
                    all(hashes.get(str(mirror_path(plan) / 'samples' / Path(row[field]).name)) == row[field + '_sha256']
                        for row in business['ranks'] for field in ('report', 'trace')), 'Foreign full structural/wire proof')
@@ -113,10 +122,10 @@ def prepare_wire(case, shape, platform, scratch, *, window=None):
     arg = Path(shape['cpu_arguments_path'])
     generic = Path(shape['cpu_readiness_path'])
     scripts = timing.task_module_sources([Path(__file__), Path(__file__).with_name('probe_context_operands.py'),
-                                          Path(__file__).with_name('probe_context_copy.py')])
+                                          Path(__file__).with_name('probe_context_copy.py')], include_memory=True)
     packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
     paths = scripts | set(source_paths(case, timing.TARGET, packages)) | {generic}
-    if window and window.memory_marker:
+    if window and window.is_memory_pilot:
         plan = released_structural_plan(case)
         # Freeze the historical evidence bytes, the pinned target/runtime that produced
         # them, and the current gate code. Re-run the gate; do not relabel old readiness.
@@ -135,12 +144,12 @@ def prepare_wire(case, shape, platform, scratch, *, window=None):
     readiness = json.loads(generic.read_bytes())
     paths = [Path(plan[k]) for k in ('plan_path', 'receipt_path', 'verified_path', 'local_report')]
     inputs = source_manifest(paths + list((directory / 'samples').iterdir()), [readiness, dict(source_sha256=inputs)])
-    gate = run_gate(case, directory, scratch, plan['local_report'])
-    readiness.update(context_operand_gates=case.context_operands, pilot_steps=window.steps if window and window.memory_marker else None, wire_gate=gate,
+    gate = run_gate(case, directory, scratch, plan['local_report'] if window and window.is_memory_pilot else None)
+    readiness.update(context_operand_gates=case.context_operands, pilot_steps=window.steps if window and window.is_memory_pilot else None, wire_gate=gate,
                      source_sha256=inputs)
-    if window and window.memory_marker:
+    if window and window.is_memory_pilot:
         readiness['structural_release'] = {k: plan[k] for k in ('plan_path','receipt_path','verified_path','local_report')}
-    validate_control_readiness(case, readiness, arg, window=window if window and window.memory_marker else None)
+    validate_control_readiness(case, readiness, arg, window=window if window and window.is_memory_pilot else None)
     timing.write_json((window or case).evidence()['readiness'], readiness, exclusive=True)
 
 

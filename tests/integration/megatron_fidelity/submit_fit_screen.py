@@ -26,7 +26,7 @@ def window(name, memory_marker=None):
 def descriptor(case, slot):
     mode, rep, rank = slot
     return dict(case=case.name, pilot_steps=case.steps, mode=mode, repetition=rep, rank=rank,
-                **(header(case) if case.memory_marker else {}))
+                **(header(case) if case.is_memory_pilot else {}))
 
 
 def case_receipt(case, rows, dependencies):
@@ -34,7 +34,7 @@ def case_receipt(case, rows, dependencies):
     modes = {}
     for slot, row in zip(slots(case), rows, strict=True):
         timing.require(all(row.get(k) == v for k, v in descriptor(case, slot).items()), 'Foreign or reordered fit child')
-        if case.memory_marker:
+        if case.is_memory_pilot:
             require_header(case, row)
         else:
             timing.require('purpose' not in row and 'receipt_version' not in row, 'Foreign fit protocol')
@@ -45,9 +45,9 @@ def case_receipt(case, rows, dependencies):
     straddles = [dict(mode=mode, rank=rank) for (mode, rank), values in modes.items() if {'fit', 'nonfit'} <= set(values)]
     verdict = ('indeterminate' if straddles else 'nonfit' if 'nonfit' in verdicts else
                'fit' if verdicts == {'fit'} else 'unverified')
-    if case.memory_marker and straddles:
+    if case.is_memory_pilot and straddles:
         verdict = 'unverified'
-    return dict(case=case.name, pilot_steps=case.steps, **(header(case) if case.memory_marker else {}), scope='Memory fit screen only', verdict=verdict,
+    return dict(case=case.name, pilot_steps=case.steps, **(header(case) if case.is_memory_pilot else {}), scope='Memory fit screen only', verdict=verdict,
                 execution_completed=all(row.get('execution_completed') for row in rows), qualified_native_operands=False,
                 dependencies=dependencies, straddles=straddles, children=rows)
 
@@ -90,14 +90,14 @@ def walk(runner, publish, *, ladder=FIT_LADDER, memory_marker=None):
         decisions = {r['verdict'] for r in results}
         verdict = ('indeterminate' if 'indeterminate' in decisions else 'nonfit' if 'nonfit' in decisions else
                    'fit' if decisions == {'fit'} else 'unverified')
-        if memory_marker and len(pair) == 1:
+        if case.is_memory_pilot and len(pair) == 1:
             return dict(pilot_steps=FIT_STEPS, **header(case), scope='Single case memory fit screen', **results[0])
-        if memory_marker and straddled:
+        if case.is_memory_pilot and straddled:
             verdict = 'unverified'
         rungs.append(dict(depth=depth, cases=results, verdict=verdict))
         if verdict in ('fit', 'unverified'):
             break
-    return dict(pilot_steps=FIT_STEPS, rungs=rungs, verdict=rungs[-1]['verdict'], **(header(case) if memory_marker else {}))
+    return dict(pilot_steps=FIT_STEPS, rungs=rungs, verdict=rungs[-1]['verdict'], **(header(case) if case.is_memory_pilot else {}))
 
 
 def ref(path):
@@ -152,7 +152,7 @@ class Workers:
                        'Released fit dependencies changed')
         require_release(case, json.loads(e['qualification_submission'].read_bytes()), dependencies['qualification']['sha256'], 'all')
         paths = timing.task_module_sources([Path(__file__), Path(__file__).with_name('capture_fit_native.py'),
-                                            Path(__file__).with_name('target_dense_fake_work.py')])
+                                            Path(__file__).with_name('target_dense_fake_work.py')], include_memory=True)
         from prepare_target_dense_overlap_timing_cpu import source_manifest
         sources = source_manifest(paths, [prior])
         sources.update({v['path']: v['sha256'] for v in dependencies.values()})
@@ -163,7 +163,7 @@ class Workers:
                     recipe=worker_recipe(prior, '/tmp/fit', row['cloud_directory']), source_sha256=sources,
                     plan_path=str(timing.TASK / f'{stem}_plan.json'), receipt_path=str(timing.TASK / f'{stem}_submission.json'),
                     local_report=str(timing.TASK / f'{stem}_measurement.json'))
-        if case.memory_marker:
+        if case.is_memory_pilot:
             plan['recipe'] += f'export NVTE_ALLOW_NONDETERMINISTIC_ALGO={case.attention_environment}\n'
         execute(plan, False, *self.platform, worker_entry='run_fit_screen_child.py', release=release_measurement)
         owner = json.loads(Path(plan['receipt_path']).read_bytes())
@@ -185,7 +185,7 @@ def describe(ladder=FIT_LADDER, memory_marker=None):
     for depth, pair in ladder:
         for name in pair:
             case = window(name, memory_marker)
-            if memory_marker:
+            if case.is_memory_pilot:
                 from target_timing_cases import fit_cpu_paths
                 args, _ = fit_cpu_paths(name, memory_marker=memory_marker)
                 shape = dict(cpu_arguments_path=str(args), selected_ranks=list(case.strict_sample_ranks()))

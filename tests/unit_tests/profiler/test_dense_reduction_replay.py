@@ -320,3 +320,19 @@ def test_peer_order_is_local_to_members_after_singleton_loss_calls(tmp_path):
             replay.all_reduce(value, op, [0, 2])
             assert torch.equal(value, expected[op])
         assert all(row["output_exact"] for row in replay.finish())
+
+
+@pytest.mark.parametrize('encoding', ['utf-8', 'utf-16'])
+def test_strict_manifest_keeps_text_decoding(tmp_path, encoding):
+    from hashlib import sha256
+    from dense_reduction_replay import MemoryReductionReplay
+    native_capture(tmp_path)
+    path = tmp_path/'rank0/step0/collectives.json'
+    path.write_bytes(path.read_text().encode(encoding))
+    for make in (lambda: DenseReductionReplay(tmp_path, 0, 0),
+                 lambda: MemoryReductionReplay(tmp_path, 0, 0, manifest_hashes={str(path): sha256(path.read_bytes()).hexdigest()}, pilot=None)):
+        if encoding == 'utf-16':
+            with pytest.raises(UnicodeDecodeError):
+                make()
+        else:
+            assert len(make().records) == 1

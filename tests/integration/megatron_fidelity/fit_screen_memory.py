@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from functools import wraps
 from pathlib import Path
 import subprocess
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 from time import monotonic_ns
 from unittest.mock import patch
 from uuid import UUID
@@ -35,15 +35,18 @@ def guarded(data, observe):
 
 
 @contextmanager
-def observe_step(case, rank, args, config, report, directory):
+def observe_step(case, rank, args, config, report, directory, *, errors=None):
     import megatron.training.training as training
     import torch
     data = report['fit_memory'] = dict(case=case.name, pilot_steps=case.pilot_steps, rank=rank,
-                                     completed_steps=0, errors=[])
-    if case.memory_marker:
-        from memory_pilot import header, attention_setting, check_attention
-        data['attention_setting'] = attention_setting()
-        check_attention(case, data['attention_setting'], modules=False)
+                                     completed_steps=0, errors=[] if errors is None else errors)
+    if case.is_memory_pilot:
+        from memory_pilot import header
+        from probe_target_model_constructors import attention_setting, check_attention
+        def read_setting():
+            data['attention_setting'] = attention_setting()
+            check_attention(case, data['attention_setting'], modules=False)
+        guarded(data, read_setting)
         data.update(header(case))
         report.update(header(case))
     guarded(data, lambda: data.update(arguments=fit_argument_readback(case, args),
@@ -72,39 +75,73 @@ def observe_step(case, rank, args, config, report, directory):
         ordinal = data['completed_steps']
         measure = ordinal == case.steps - 1
         stop = Event()
+        lock = Lock()
+        sampler = end_ns = None
+        sealed = False
+
+        def sample(uuid):
+            try:
+                while True:
+                    with lock:
+                        if stop.is_set():
+                            return
+                        before = monotonic_ns()
+                    used, capacity = board_read(uuid)
+                    after = monotonic_ns()
+                    with lock:
+                        if stop.is_set() or (end_ns is not None and after > end_ns):
+                            return
+                        require(0 <= used <= capacity and data.get('capacity_bytes', capacity) == capacity,
+                                'Invalid or changing board memory capacity')
+                        data.update(capacity_bytes=capacity, board_samples=data['board_samples'] + 1,
+                                    last_sample_ns=after, board_peak_bytes=max(used, data.get('board_peak_bytes', 0)))
+                        data.setdefault('first_sample_ns', before)
+            except Exception as error:
+                # This poll began in-window, even if the subprocess failed during drain.
+                with lock:
+                    if not sealed:
+                        data['errors'].append(f'{type(error).__name__}: {error}')
+
         def start():
+            nonlocal sampler
             device, uuid = identify_device()
             if not measure:
                 return
             torch.cuda.reset_peak_memory_stats(device)
             data.update(ordinal=ordinal, start_ns=monotonic_ns(), board_samples=0)
-            def sample():
-                while not stop.is_set():
-                    before = monotonic_ns()
-                    used, capacity = board_read(uuid)
-                    after = monotonic_ns()
-                    if stop.is_set():
-                        return
-                    require(0 <= used <= capacity and data.get('capacity_bytes', capacity) == capacity,
-                            'Invalid or changing board memory capacity')
-                    data.update(capacity_bytes=capacity, board_samples=data['board_samples'] + 1,
-                                last_sample_ns=after, board_peak_bytes=max(used, data.get('board_peak_bytes', 0)))
-                    data.setdefault('first_sample_ns', before)
-            Thread(target=lambda: guarded(data, sample), daemon=True).start()
+            thread = Thread(target=sample, args=(uuid,), daemon=True)
+            thread.start()
+            sampler = thread
+
+        def close_window():
+            nonlocal end_ns, sealed
+            with lock:
+                end_ns = guarded(data, monotonic_ns)
+                stop.set()
+            try:
+                if sampler is not None:
+                    sampler.join(timeout=6.0)  # board_read's subprocess timeout is five seconds.
+            finally:
+                with lock:
+                    if sampler is not None and sampler.is_alive():
+                        data['errors'].append('TimeoutError: board sampler did not stop')
+                    sealed = True
 
         guarded(data, start)
         try:
-            result = original(*a, **kw)
+            try:
+                result = original(*a, **kw)
+            finally:
+                if measure:
+                    guarded(data, close_window)
         except torch.cuda.OutOfMemoryError as error:
             # The exception class is also used by other backends. A host OOM, signal, lost
             # worker, validator exception or unrelated traceback must never advance the ladder.
             guarded(data, lambda: oom(error, 'train_step', ordinal))
             raise
-        finally:
-            stop.set()
         if measure:
             def finish():
-                data.update(end_ns=monotonic_ns(), allocated_peak_bytes=torch.cuda.max_memory_allocated(data['cuda_device']),
+                data.update(end_ns=end_ns, allocated_peak_bytes=torch.cuda.max_memory_allocated(data['cuda_device']),
                             reserved_peak_bytes=torch.cuda.max_memory_reserved(data['cuda_device']))
             guarded(data, finish)
         data['completed_steps'] += 1

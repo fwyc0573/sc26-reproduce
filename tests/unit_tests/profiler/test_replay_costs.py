@@ -212,3 +212,49 @@ def test_cp_worker_publishes_join_or_fails(tmp_path, monkeypatch, case_name, chi
     assert code == 0 and result['passed'] and receipt['published_bytes'] > 0
     assert receipt['artifact_file_bytes']['profile'] == 7
     assert receipt['elapsed_ns'] == sum(receipt['exclusive_wall_ns'].values())
+
+
+@pytest.mark.parametrize('fault', ['start', 'end', 'work'])
+def test_optional_stream_events_cannot_skip_or_swallow_work(monkeypatch, fault):
+    from contextlib import ExitStack
+    from types import SimpleNamespace as NS
+    from memory_pilot import MemoryPilot
+    pilot = MemoryPilot()
+    costs = meter.ReplayCosts(0, None, None, diagnose=pilot.diagnose)
+    records, calls = [], []
+    class Event:
+        def record(self, stream):
+            records.append(stream)
+            if fault == 'start' and len(records) == 1 or fault == 'end' and len(records) == 2:
+                raise OSError('event ' + fault)
+    monkeypatch.setattr(torch.cuda, 'current_stream', lambda _: 'consumer')
+    monkeypatch.setattr(torch.cuda, 'Event', lambda **_: Event())
+    def work(x):
+        calls.append(x)
+        if fault == 'work':
+            raise OSError('required work')
+        return x + 1
+    obj = NS(work=work)
+    with ExitStack() as stack:
+        costs.wrap(stack, obj, 'work', 'copy', device_arg=lambda _: torch.device('cuda'))
+        if fault == 'work':
+            with pytest.raises(OSError, match='required work'):
+                obj.work(1)
+            assert not pilot.observer['errors']
+        else:
+            assert obj.work(1) == 2 and pilot.observer['errors'] == ['OSError: event ' + fault]
+    assert calls == [1]
+
+
+@pytest.mark.parametrize('mode', [None, 'on'])
+def test_unmarked_source_hook_remains_required(monkeypatch, mode):
+    from contextlib import contextmanager
+    costs = meter.ReplayCosts(0, mode, None)
+    @contextmanager
+    def fail(*args):
+        raise OSError('ordinary hook setup')
+        yield
+    monkeypatch.setattr(meter.patch, 'object', fail)
+    with pytest.raises(OSError, match='ordinary hook setup'):
+        with costs.bracket(costs.sources):
+            pytest.fail('ordinary source setup must abort before entering the body')

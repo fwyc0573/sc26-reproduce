@@ -16,6 +16,36 @@ import sys
 import tempfile
 
 
+def attention_setting(chunk=None):
+    import os
+    import torch
+    setting = dict(environment=os.environ.get('NVTE_ALLOW_NONDETERMINISTIC_ALGO'),
+                   torch_deterministic=torch.are_deterministic_algorithms_enabled())
+    if chunk is not None:
+        setting['modules'] = [layer.self_attention.core_attention.deterministic for layer in chunk.decoder.layers]
+    return setting
+
+
+def check_attention(case, setting, *, modules=True):
+    from target_dense_timing_matrix import require
+    from target_timing_cases import training_arguments
+    require(setting.get('environment') == case.attention_environment and setting.get('torch_deterministic') is False,
+            'Attention environment differs from the case')
+    if modules:
+        argv = training_arguments(case, None)
+        layers = int(argv[argv.index('--num-layers') + 1]) // case.pp
+        values = setting.get('modules', [])
+        require(len(values) == layers and all(v is case.attention_deterministic for v in values),
+                'Resolved attention modules differ from the case')
+
+
+def check_attention_pair(case, reference, candidate):
+    from target_dense_timing_matrix import require
+    for audit in (reference, candidate):
+        check_attention(case, audit['attention_setting'])
+    require(reference['attention_setting'] == candidate['attention_setting'], 'Attention recorder/replay readback differs')
+
+
 def resolved_control(args, config):
     """Values returned by the target parser and GPT configuration builder."""
     return {"world_size": args.world_size, "tp": config.tensor_model_parallel_size,

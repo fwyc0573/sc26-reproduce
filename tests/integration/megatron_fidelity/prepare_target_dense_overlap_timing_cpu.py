@@ -23,12 +23,12 @@ def run_probe(name, command, root, environment):
             "log": str(log), "log_sha256": timing.sha256(log)}
 
 
-def source_paths(case, target, probe_scripts):
-    paths = timing.task_module_sources([Path(__file__), *probe_scripts])
+def source_paths(case, target, probe_scripts, *, include_memory=False):
+    paths = timing.task_module_sources([Path(__file__), *probe_scripts], include_memory=include_memory)
     # The native preparation probe runs the all-rank capture as a subprocess, so import tracing
     # cannot reach it even though the readiness evidence comes out of it.
     capture = Path(__file__).with_name("capture_target_native.py").resolve()
-    paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture]))
+    paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture], include_memory=include_memory))
     paths.add(timing.ROOT / "megatron-sim-engine/src/core/simu_engine.py")
     paths.update(target.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
@@ -172,7 +172,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
             "timed_parallel_metadata_records": parallel["timed_parallel_metadata_records"]},
             dense_replay={**dense, "report": str(dense_report),
                 "report_sha256": timing.sha256(dense_report)})
-    paths = source_paths(case, target, [Path(command[2]) for command in commands])
+    paths = source_paths(case, target, [Path(command[2]) for command in commands], include_memory=memory_marker is not None)
     report = {"case": case.name, "target_source": str(target),
         "target_commit": json.loads(case.configuration.read_text())["target_commit"],
         "execution_completed": True, "passed": True, "native_cpu_preparation": {

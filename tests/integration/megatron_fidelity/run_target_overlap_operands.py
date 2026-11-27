@@ -25,7 +25,7 @@ def capture_command(case, target, directory, *, exchanges=False):
             extra.append("--deterministic-backward")
     if case.pilot_steps is not None:
         extra.extend(("--pilot-steps", str(case.pilot_steps)))
-    if case.memory_marker:
+    if case.is_memory_pilot:
         extra.extend(('--memory-marker', case.memory_marker))
     argv = training_arguments(case, None)
     steps = int(argv[argv.index("--train-iters") + 1])
@@ -158,12 +158,14 @@ def main():
                       pilot_steps=case.pilot_steps)
 
     environment = os.environ.copy()
-    if case.memory_marker:
+    if case.is_memory_pilot:
         from memory_pilot import operand_identity, check_operand_identity
         check_operand_identity(case, plan)
+        report.update(operand_identity(case))
+    if case.requires_attention_readback:
         timing.require(plan['attention_environment'] == case.attention_environment, 'Foreign recorder attention setting')
         environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'] = case.attention_environment
-        report.update(operand_identity(case), attention_setting=dict(environment=environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'],
+        report.update(attention_setting=dict(environment=environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'],
                                                                     torch_deterministic=torch.are_deterministic_algorithms_enabled()))
 
     def save():

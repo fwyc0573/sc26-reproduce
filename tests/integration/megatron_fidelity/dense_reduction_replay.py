@@ -300,6 +300,10 @@ class DenseReductionReplay:
     def _live_input(self, tensor):
         return reconstruction_snapshot(tensor)
 
+    def _input_snapshots(self, tensor, reference):
+        evidence = self._check_input(local_snapshot(tensor), reference)
+        return evidence, self._live_input(tensor)
+
     def _load(self, record, rank):
         return load_operand(record['path'])
 
@@ -364,12 +368,11 @@ class DenseReductionReplay:
                              f"actual={list(tensor.shape)}/{tensor.dtype} "
                              f"native={list(local['input'].shape)}/{local['input'].dtype}")
         try:
-            evidence = self._check_input(local_snapshot(tensor), local["input"])
+            evidence, live = self._input_snapshots(tensor, local["input"])
         except ValueError as error:
             raise ValueError(f"{error}; rank={self.rank} step={self.step} ordinal={self.ordinal} "
                              f"members={members} op={op}") from None
-        inputs = {}
-        inputs[self.rank] = self._live_input(tensor)
+        inputs = {self.rank: live}
         for remote_rank in members:
             if remote_rank == self.rank:
                 continue
@@ -446,6 +449,19 @@ class MemoryReductionReplay(DenseReductionReplay):
         # On CUDA this is already an independent CPU copy. Preserve that property in CPU fixtures.
         return snapshot.clone() if tensor.device.type == "cpu" else snapshot
 
+    def _input_snapshots(self, tensor, reference):
+        audited = local_snapshot(tensor)
+        if tensor.device.type == 'cpu':  # detach().cpu() aliases the caller in CPU fixtures.
+            audited = audited.clone()
+        evidence = self._check_input(audited, reference)
+        live = self._live_input(tensor)
+
+        def check_snapshot():
+            if not torch.equal(audited, live):
+                raise ValueError('Live reduction input differs from audited snapshot')
+        self.pilot.diagnose(check_snapshot)
+        return evidence, live
+
     def _load(self, record, rank):
         payload = super()._load(record, rank)
         if (record['rank'] != rank or (rank == self.rank and record['ordinal'] != self.ordinal) or
@@ -455,18 +471,24 @@ class MemoryReductionReplay(DenseReductionReplay):
         return payload
 
     def _check_input(self, snapshot, reference):
-        from memory_pilot import finite_cpu
+        from memory_pilot import finite_cpu, protected_tail
         self.pilot.diagnose(lambda: finite_cpu(snapshot))
+        tail = protected_tail(self.records[self.ordinal]['role'])
         if self.observed_lanes is None:
             check_local(snapshot, reference)
-        elif self.observed_lanes.stop == 1:
-            check_local(snapshot[1:], reference[1:])  # The loss denominator is independent of weights.
-        stats = None if torch.equal(snapshot, reference) else self.pilot.diagnose(
-            lambda: tensor_difference(snapshot, reference, bitwise=False))
-        return dict(input_difference=stats, input_sha256=self.pilot.diagnose(lambda: tensor_identity(snapshot)['sha256']))
+        elif tail is not None:
+            check_local(snapshot[tail], reference[tail])
+        stats = self.pilot.diagnose(lambda: None if torch.equal(snapshot, reference) else
+                                    tensor_difference(snapshot, reference, bitwise=False))
+        evidence = dict(input_difference=stats, input_sha256=self.pilot.diagnose(lambda: tensor_identity(snapshot)['sha256']))
+        if tail is not None:
+            evidence['input_protected_sha256'] = self.pilot.diagnose(lambda: tensor_identity(snapshot[tail])['sha256'])
+        if self.records[self.ordinal]['role'] == 'loss' and snapshot.shape == (2,):
+            evidence['input_values'] = snapshot.tolist()
+        return evidence
 
     def _check_output(self, tensor, record, local, inputs, scalar_tree, evidence):
-        from memory_pilot import finite_cpu
+        from memory_pilot import finite_cpu, protected_tail
         from tensor_difference import chunk_difference, _BLOCK
         expected = record['output_identity']
         members = record['members']
@@ -489,6 +511,11 @@ class MemoryReductionReplay(DenseReductionReplay):
                             output_sha256=actual['sha256'], output_difference=None,
                             live_result_matches=all(torch.equal(flat[i:i+_BLOCK], block(i, i+_BLOCK, inputs[self.rank]))
                                                     for i in range(0, flat.numel(), _BLOCK)))
+            tail = protected_tail(record['role'])
+            if tail is not None:
+                evidence['output_protected_sha256'] = tensor_identity(cpu[tail])['sha256']
+            if record['role'] == 'loss' and cpu.shape == (2,):
+                evidence['loss_values'] = cpu.tolist()
             if actual['sha256'] != expected['sha256']:
                 evidence['output_difference'] = chunk_difference(cpu, lambda a,b: block(a,b,local['input']))
         tensor_identity(tensor, inspect_cpu=lambda cpu, actual: self.pilot.diagnose(lambda: observe(cpu, actual)))

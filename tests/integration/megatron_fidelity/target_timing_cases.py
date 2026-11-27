@@ -9,6 +9,21 @@ ROOT = Path(__file__).resolve().parents[3]
 TASK = ROOT / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
 CLOUD = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112")
 IMAGE = "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+MEMORY_PURPOSE = 'strict-replay-memory-pilot'
+
+
+def check_operand_identity(case, *records):
+    if case.is_memory_pilot:
+        from memory_pilot import operand_identity, require_header
+        expected = operand_identity(case)
+        for record in records:
+            require_header(case, record)
+            if any(record.get(k) != v for k, v in expected.items()):
+                raise ValueError('Foreign memory operand window/directory')
+    elif any(any(k in record for k in ('memory_marker', 'purpose', 'receipt_version')) for record in records):
+        raise ValueError('Foreign marked operand evidence')
+
+
 DENSE_PHASES = {
     "forward": {"get_batch", "forward_step", "loss_func"},
     "backward": {"backward_step", "dp_allreduce", "ep_allreduce", "tp_allreduce", "finalize_model_grads"},
@@ -58,6 +73,19 @@ class TimingCase:
 
     memory_marker: str | None = None
     attention_deterministic: bool = False
+    operand_purpose: str | None = None
+
+    def __post_init__(self):
+        if self.operand_purpose not in (None, MEMORY_PURPOSE) or self.is_memory_pilot != (self.memory_marker is not None):
+            raise ValueError('Operand purpose and run marker disagree')
+
+    @property
+    def is_memory_pilot(self):
+        return self.operand_purpose == MEMORY_PURPOSE
+
+    @property
+    def requires_attention_readback(self):
+        return self.is_memory_pilot or self.attention_deterministic
 
     @property
     def attention_environment(self):
@@ -70,7 +98,7 @@ class TimingCase:
     def operand_window(self, steps=None, *, memory_marker=None):
         if memory_marker is not None:
             import re
-            if self.name not in FIT_LADDER[0][1] or steps != FIT_STEPS or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", memory_marker):
+            if self.name not in FIT_LADDER[0][1] or steps != FIT_STEPS or not isinstance(memory_marker, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", memory_marker):
                 raise ValueError("Memory pilot requires a fresh marker and the full-depth two-step fit case")
         if steps is None:
             return self
@@ -78,12 +106,14 @@ class TimingCase:
             raise ValueError(f"{self.name}: shortened operand windows require a registered fit case or CP operand protocol")
         if type(steps) is not int or not 0 < steps < 15:
             raise ValueError("An operand pilot needs between 1 and 14 training steps")
-        suffix = f"_pilot{steps}" + (f"_memory_{memory_marker}" if memory_marker else "")
-        return replace(self, pilot_steps=steps, memory_marker=memory_marker, native_marker=self.native_marker + suffix,
+        purpose = MEMORY_PURPOSE if memory_marker is not None else None
+        suffix = f"_pilot{steps}" + (f"_memory_{memory_marker}" if purpose else "")
+        return replace(self, pilot_steps=steps, operand_purpose=purpose, memory_marker=memory_marker,
+                       native_marker=self.native_marker + suffix,
                        operand_marker=self.operand_marker + suffix,
                        argument_qualification=self.evidence()["cpu_qualification"].name,
                        operand_readiness=(f"{self.prefix}_wire_memory_{memory_marker}.json"
-                                          if memory_marker and self.context_operands else self.operand_readiness))
+                                          if purpose and self.context_operands else self.operand_readiness))
 
     @property
     def dense_te(self):
@@ -266,10 +296,9 @@ def fit_cpu_paths(name, *, memory_marker=None):
     case, _ = fit_case(name)
     # Generic CPU preparation is reusable by a pilot. It is not the additional
     # structural/wire qualification required in a CP2 operand-readiness slot.
-    directory = FIT_CPU_DIRECTORY / case.name / ("screen-memory-v1" if memory_marker else "screen-v4")
-    if memory_marker is not None:
-        case.operand_window(FIT_STEPS, memory_marker=memory_marker)  # validate before using it as a path
-        directory /= memory_marker
+    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker)
+    directory = FIT_CPU_DIRECTORY / case.name
+    directory /= Path("screen-memory-v1") / window.memory_marker if window.is_memory_pilot else "screen-v4"
     return case.evidence(directory)["cpu_qualification"], directory / "generic_readiness.json"
 
 

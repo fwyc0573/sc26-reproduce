@@ -41,8 +41,9 @@ def union_ns(intervals):
 
 
 class ReplayCosts:
-    def __init__(self, rank, mode, warmups, start=None):
+    def __init__(self, rank, mode, warmups, start=None, *, diagnose=None):
         self.rank, self.mode, self.warmups = rank, mode or 'strict', warmups or 0
+        self.diagnose = diagnose
         self.start = monotonic_ns() if start is None else start
         self.wall, self.calls = Counter(), Counter()
         self.bytes = defaultdict(Counter)
@@ -50,16 +51,35 @@ class ReplayCosts:
         self.device_ms = Counter()
         self.finished_reductions = []
 
+    def observe(self, fn):
+        return fn() if self.diagnose is None else self.diagnose(fn)
+
+    def bracket(self, hook, *args):
+        """Only enter/exit are diagnostics. The enclosed operation runs exactly once and can fail."""
+        if self.diagnose is None:
+            return hook(*args)
+        return self._optional_bracket(hook, args)
+
     @contextmanager
-    def phase(self, name):
-        # Only the invoking thread uses this stack; pool tasks use local intervals.
-        self.stack.append([name, 0])
-        a = monotonic_ns()
+    def _optional_bracket(self, hook, args):
+        stack = ExitStack()
+        self.diagnose(lambda: stack.enter_context(hook(*args)))
         try:
             yield
         finally:
+            self.diagnose(stack.close)
+
+    @contextmanager
+    def phase(self, name):
+        # Only the invoking thread uses this stack; pool tasks use local intervals.
+        a = monotonic_ns()
+        self.stack.append([name, 0])
+        try:
+            yield
+        finally:
+            _, children = self.stack.pop()
             elapsed = monotonic_ns() - a
-            self.wall[name] += elapsed - self.stack.pop()[1]
+            self.wall[name] += elapsed - children
             self.calls[name] += 1
             if self.stack:
                 self.stack[-1][1] += elapsed
@@ -71,7 +91,7 @@ class ReplayCosts:
 
     def read(self, path):
         data = Path(path).read_bytes()
-        self.bytes['source.verify']['read'] += len(data)
+        self.observe(lambda: self.bytes['source.verify'].update(read=len(data)))
         return data
 
     @contextmanager
@@ -81,10 +101,10 @@ class ReplayCosts:
 
         def counted(path):
             digest = sha(path)
-            self.bytes['source.verify']['hashed_file_extent'] += Path(path).stat().st_size
+            self.observe(lambda: self.bytes['source.verify'].update(hashed_file_extent=Path(path).stat().st_size))
             return digest
 
-        with self.phase('source.verify'), patch.object(timing, 'sha256', counted):
+        with self.bracket(self.phase, 'source.verify'), patch.object(timing, 'sha256', counted):
             yield
 
     @contextmanager
@@ -108,15 +128,15 @@ class ReplayCosts:
         def call(*args, **kw):
             if name == 'strict.state.identities' and any(s[0] == 'checkpoint.restore_verify' for s in self.stack):
                 return original(*args, **kw)
-            with self.phase(name):
-                device = device_arg(args) if device_arg else None
+            with self.bracket(self.phase, name):
+                device = self.observe(lambda: device_arg(args)) if device_arg else None
                 if device is not None and device.type == 'cuda':
-                    with self.stream_interval(name, device):
+                    with self.bracket(self.stream_interval, name, device):
                         value = original(*args, **kw)
                 else:
                     value = original(*args, **kw)
                 if byte_counts:
-                    self.bytes[name].update(byte_counts(args, value))
+                    self.observe(lambda: self.bytes[name].update(byte_counts(args, value)))
                 return value
 
         stack.enter_context(patch.object(obj, attr, call))
@@ -144,17 +164,30 @@ class ReplayCosts:
             watch(red, 'reconstruction_snapshot', 'reduction.reconstruction_snapshot', size, source_device)
             watch(red, 'to_replay_device', 'reduction.to_device', size, lambda args: args[1])
             watch(red, 'check_local', 'reduction.check_local', size)
-            watch(red, 'tensor_identity', 'reduction.output_identity', size)
+            if self.diagnose is None:
+                watch(red, 'tensor_identity', 'reduction.output_identity', size)
+            else:
+                # Account for the complete pilot output check, without replacing the hash function.
+                watch(red.MemoryReductionReplay, '_check_output', 'reduction.output_check',
+                      lambda args, _: {'tensor_payload': args[1].nbytes})
             if audit is not None:
                 import target_work_audit as state
                 def state_bytes(_, result):
                     return {'identity_payload': identity_payload(result)}
 
-                for attr in ('_named_identities', 'state_identities', 'tensor_identity'):
+                attrs = ('_named_identities', 'state_identities')
+                if self.diagnose is None:
+                    attrs += ('tensor_identity',)
+                for attr in attrs:
                     watch(state, attr, 'state.identities', state_bytes)
             yield
 
     def preload(self, original, cp, wanted):
+        with self.bracket(self.preload_timing, cp):
+            return original(wanted)
+
+    @contextmanager
+    def preload_timing(self, cp):
         """One enclosing bracket includes executor shutdown and all staging submissions."""
         section = self.section(cp.ordinal)
         key = section + '.cp.read_check_stage'
@@ -168,20 +201,21 @@ class ReplayCosts:
 
                     @wraps(fn)
                     def call(*args):
-                        a = monotonic_ns()
+                        a = self.observe(monotonic_ns)
                         try:
                             if name == 'stage' and cp.device.type == 'cuda':
-                                with self.stream_interval(key + '.stage', cp.device):
+                                with self.bracket(self.stream_interval, key + '.stage', cp.device):
                                     return fn(*args)
                             return fn(*args)
                         finally:
-                            intervals[name].append((a, monotonic_ns()))
+                            if a is not None:
+                                self.observe(lambda: intervals[name].append((a, monotonic_ns())))
                     stack.enter_context(patch.object(obj, attr, call))
 
                 observe(wire, 'read_payload', 'read')
                 observe(wire, 'check_payload', 'wire_sha')
                 observe(cp, 'stage', 'stage')
-            original(wanted)
+            yield
         if intervals:
             self.cp_details.append(dict(ordinal=cp.ordinal, section=section,
                 active_union_ns={k: union_ns(v) for k, v in intervals.items()},
@@ -196,14 +230,16 @@ class ReplayCosts:
 
         @wraps(original_step)
         def step(*args, **kwargs):
-            section = self.section(cp.ordinal)
+            section = self.observe(lambda: self.section(cp.ordinal))
             if cp.ordinal == 0:
                 # Pretrain setup ends at entry to the outermost step wrapper.
-                self.wall['startup'] += monotonic_ns() - self.start - sum(self.wall.values())
-                self.calls['startup'] += 1
-            if section == 'measured':
+                def startup():
+                    self.wall['startup'] += monotonic_ns() - self.start - sum(self.wall.values())
+                    self.calls['startup'] += 1
+                self.observe(startup)
+            if section is None or section == 'measured':
                 return original_step(*args, **kwargs)
-            with self.phase(section + '.step_other'), self.live(section, audit):
+            with self.bracket(self.phase, section + '.step_other'), self.bracket(self.live, section, audit):
                 return original_step(*args, **kwargs)
 
         with ExitStack() as stack:

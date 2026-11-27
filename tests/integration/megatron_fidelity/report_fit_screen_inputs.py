@@ -16,14 +16,18 @@ def read_shape(name, *, memory_marker=None):
     _, readiness = fit_cpu_paths(name, memory_marker=memory_marker)
     timing.require(readiness.is_file(), f'{name}: missing worker-readable CPU preparation: {readiness}')
     report = json.loads(readiness.read_bytes())
-    from memory_pilot import check_operand_identity
-    check_operand_identity(case.operand_window(FIT_STEPS, memory_marker=memory_marker), report)
+    from target_timing_cases import check_operand_identity
+    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker)
+    check_operand_identity(window, report)
     source = report.get('source_sha256', {})
     child = report.get('native_cpu_preparation', {})
     # An exclusive publication may have retried its argument producer under a
     # new directory. Follow the aggregate's actual binding in this case's tree.
     arguments = Path(child.get('report', '')).resolve()
-    timing.require(arguments.is_relative_to(readiness.parent.resolve()) and
+    if window.is_memory_pilot:
+        from memory_pilot import check_argument_source
+        check_argument_source(window, report, arguments)
+    timing.require((window.is_memory_pilot or arguments.is_relative_to(readiness.parent.resolve())) and
                    arguments == case.evidence(arguments.parent)['cpu_qualification'] and arguments.is_file(),
                    f'{name}: missing or foreign worker-readable argument receipt: {arguments}')
     timing.verify_readable((arguments, readiness))
@@ -85,12 +89,18 @@ def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None):
         timing.require(evidence[key].is_file(), f'{name}: missing {key} for pilot{FIT_STEPS}: {evidence[key]}')
     business, qualification, owner = (evidence[key].read_bytes() for key in
                                         ('native_business', 'qualification', 'qualification_submission'))
-    from memory_pilot import check_operand_identity, check_native_release
+    from target_timing_cases import check_operand_identity
     recorded, qualified, released = map(json.loads, (business, qualification, owner))
     check_operand_identity(window, recorded, qualified, released)
-    if memory_marker:
+    if window.is_memory_pilot:
+        from memory_pilot import check_native_release
         check_native_release(window, evidence, recorded, json.loads(evidence['native_submission'].read_bytes()),
                              json.loads(evidence['native_verified'].read_bytes()), released)
+        from probe_target_model_constructors import check_attention
+        check_attention(window, recorded['attention_setting'], modules=False)
+        timing.require(len(qualified['attention_settings']) == window.world, 'Missing qualified rank attention setting')
+        for setting in qualified['attention_settings']:
+            check_attention(window, setting)
     digest = sha256(business).hexdigest()
     if window.context_operands:
         admit(window, json.loads(business), json.loads(qualification), digest, 'all')

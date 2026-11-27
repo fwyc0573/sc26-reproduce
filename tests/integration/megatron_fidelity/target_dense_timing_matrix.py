@@ -144,7 +144,10 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
     return rows
 
 
-def task_module_sources(entries):
+def task_module_sources(entries, *, include_memory=False):
+    # These conditional imports run only in the separate fit/marked protocol. Walk
+    # them for its owners; a formal replay must not acquire its proof dependencies.
+    optional = set() if include_memory else {'memory_pilot', 'memory_pilot_work', 'fit_wire_preparation'}
     pending = list(entries)
     found = set()
     while pending:
@@ -160,7 +163,7 @@ def task_module_sources(entries):
                 names = [node.module]
             for name in names:
                 candidate = Path(__file__).parent / (name.split(".")[0] + ".py")
-                if candidate.is_file():
+                if candidate.stem not in optional and candidate.is_file():
                     pending.append(candidate)
     return found
 
@@ -660,7 +663,7 @@ def validate_matrix(matrix):
 
 def ordinary_capture(report, *, allow_fixture=False):
     where = f"rank {report.get('rank')} {report.get('timing_mode')} capture"
-    from memory_pilot import PURPOSE
+    from target_timing_cases import MEMORY_PURPOSE as PURPOSE
     require('memory_comparison' not in report and report.get('purpose') != PURPOSE,
             where+': memory pilot is not formal evidence')
     require('budget_diagnostic' not in report, where+': budget diagnostic is not ordinary timing evidence')

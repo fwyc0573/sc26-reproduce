@@ -75,7 +75,7 @@ def main():
     business = json.loads((native / "business.json").read_text())
     case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker)
     if case.pilot_steps is not None:
-        from memory_pilot import check_operand_identity
+        from target_timing_cases import check_operand_identity
         check_operand_identity(case, business)
     if case.cp > 1:
         from context_operands import binding
@@ -134,15 +134,19 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
         "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
         "dataloader_flags_sent": qualify_dataloader_flags(audits),
         "initial_states": [], "reductions": [], "pipeline": []}
-    if case.memory_marker:
-        from memory_pilot import check_attention, header, require_header
+    if case.is_memory_pilot:
+        from memory_pilot import header, require_header
         require_header(case, business)
         if business.get('native_directory') != str(native):
             raise ValueError('Foreign marked recorder directory')
-        check_attention(case, business['attention_setting'], modules=False)
         report.update(header(case))
-        for audit in audits.values():
-            check_attention(case, audit['attention_setting'])
+    if case.requires_attention_readback:
+        from probe_target_model_constructors import check_attention
+        check_attention(case, business['attention_setting'], modules=False)
+        settings = [audits[rank]['attention_setting'] for rank in range(case.world)]
+        for setting in settings:
+            check_attention(case, setting)
+        report['attention_settings'] = settings
     if case.cp > 1:
         from context_operands import qualify
         report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',
@@ -191,7 +195,7 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
             manifest = Path(step["native_reduction_inputs"])
             manifest.resolve().relative_to(native)
             raw = manifest.read_bytes()
-            if case.memory_marker:
+            if case.is_memory_pilot:
                 report.setdefault('reduction_manifest_sha256', {})[str(manifest)] = hashlib.sha256(raw).hexdigest()
             records = json.loads(raw)
             if not records["completed"] or (records["rank"], records["step"]) != (rank, ordinal):
@@ -282,9 +286,25 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
                     "op": row["op"], "peer_ordinals": [peer["ordinal"] for peer in peers],
                     "shape": list(inputs[0].shape), "dtype": str(inputs[0].dtype),
                     "original_inputs_exact": True, "completed_outputs_exact": True}
-                if case.memory_marker:
-                    reduction_result['participants'] = [dict(role=r['role'], input_sha256=r['input_identity']['sha256'],
-                                                            output_sha256=r['output_identity']['sha256']) for r in peers]
+                if case.is_memory_pilot:
+                    from memory_pilot import protected_tail
+                    participants = reduction_result['participants'] = []
+                    for peer, value in zip(peers, inputs, strict=True):
+                        participant = dict(role=peer['role'], input_sha256=peer['input_identity']['sha256'],
+                                           output_sha256=peer['output_identity']['sha256'])
+                        tail = protected_tail(peer['role'])
+                        if tail is not None:
+                            participant.update(input_protected_sha256=tensor_identity(value[tail])['sha256'],
+                                output_protected_sha256=reduction_identity([v[tail] for v in inputs], row['op'], chunk_elements)['sha256'])
+                        if peer['role'] == 'loss':
+                            if value.shape != (2,) or row['op'] != 'SUM':
+                                raise ValueError('Wrong native loss reduction layout')
+                            # These inputs have already reconstructed every peer's completed output exactly.
+                            loss = inputs[0].clone()
+                            for other in inputs[1:]:
+                                loss.add_(other)
+                            participant.update(input_values=value.tolist(), loss_values=loss.tolist())
+                        participants.append(participant)
                 if case.overlap_grad_reduce:
                     reduction_result.update(rank=rank,
                         ddp_bucket_metadata=row.get("ddp_bucket_metadata"))
@@ -308,7 +328,7 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
                     tensor = torch.load(path, mmap=True, map_location="cpu", weights_only=True)
                     # The memory protocol binds the entire recorded send to the receiver,
                     # including signed-zero bits. Keep the legacy numerical comparison intact.
-                    normalize = (lambda x: x) if case.memory_marker else identity
+                    normalize = (lambda x: x) if case.is_memory_pilot else identity
                     observed = normalize(tensor_identity(tensor))
                     if observed != normalize(value) or observed != normalize(peer_boundary[peer_field]):
                         raise ValueError(f"Rank {rank} step {ordinal} mb {microbatch}: native pipeline receive differs "

@@ -20,7 +20,7 @@ def selected(case):
 
 
 def slots(case):
-    for mode in ('off', 'nvtx', MODE if case.memory_marker else 'strict'):
+    for mode in ('off', 'nvtx', MODE if case.is_memory_pilot else 'strict'):
         for repetition in range(FIT_REPETITIONS):
             for rank in selected(case) if mode in ('strict', MODE) else (None,):
                 yield mode, repetition, rank
@@ -42,21 +42,21 @@ def child(case, mode, repetition, rank):
                    str(case.evidence()['qualification']), '--output-directory', str(samples)]
         profile = None
     else:
-        if case.memory_marker:
+        if case.is_memory_pilot:
             pilot += ['--memory-marker', case.memory_marker]
         row = native_command(case, training_arguments(case, None), cloud, mode, repetition,
                              entry=Path(__file__).with_name('capture_fit_native.py'), extra=pilot, warmup=case.steps - 1)
         samples, command, profile = Path(row['directory']), row['command'], row['profile']
     return dict(case=case.name, pilot_steps=case.pilot_steps, mode=mode, repetition=repetition, rank=rank,
-                tag=tag, **(header(case) if case.memory_marker else {}), cloud_directory=str(cloud), directory=str(samples), command=command, profile=profile)
+                tag=tag, **(header(case) if case.is_memory_pilot else {}), cloud_directory=str(cloud), directory=str(samples), command=command, profile=profile)
 
 
 def check_device(case, rank, memory, devices):
     timing.require(memory.get('case') == case.name and memory.get('rank') == rank
                    and memory.get('pilot_steps') == case.pilot_steps, 'Foreign rank or pilot observation')
-    if case.memory_marker:
+    if case.is_memory_pilot:
         require_header(case, memory)
-        from memory_pilot import check_attention
+        from probe_target_model_constructors import check_attention
         check_attention(case, memory['attention_setting'], modules=False)
     else:
         timing.require('purpose' not in memory and 'receipt_version' not in memory, 'Foreign memory observation')
@@ -68,7 +68,7 @@ def check_device(case, rank, memory, devices):
 
 def validate_child(case, row, code, devices):
     """Interpret only outputs of this cold child in its exclusive directory."""
-    if case.memory_marker:
+    if case.is_memory_pilot:
         require_header(case, row)
     else:
         timing.require('purpose' not in row and 'receipt_version' not in row, 'Foreign fit protocol')
@@ -82,15 +82,31 @@ def validate_child(case, row, code, devices):
         return json.loads(path.read_bytes())
 
     if code:
+        diagnostics = []
+        witnesses = {}
         for rank in ranks:
             path = directory / f'fit-oom-rank{rank}.json'
             if path.is_file():
                 observation = read(path)
-                check_device(case, rank, observation, devices)
-                timing.require((observation.get('boundary') == 'setup' and observation['ordinal'] is None
-                                or observation.get('boundary') == 'train_step' and observation['ordinal'] in range(case.steps))
-                               and 'cuda out of memory' in observation['cuda_oom'].lower(), 'Invalid CUDA OOM witness')
-                result['observations'].append(observation)
+                witnesses[rank] = observation
+                if observation.get('errors'):
+                    diagnostics.append(f"Rank {rank} observer failed: {observation['errors']}")
+            if case.is_memory_pilot:
+                artifact = 'business.json' if row['mode'] == MODE else f'rank{rank}.json'
+                for source in (directory / artifact, directory / 'audit' / f'rank{rank}.json'):
+                    if source.is_file():
+                        report = read(source)
+                        for errors in (report.get('fit_memory', {}).get('errors'), report.get('observer_errors')):
+                            if errors:
+                                diagnostics.append(f'Rank {rank} observer failed: {errors}')
+        result['observations'] = list(witnesses.values())
+        if diagnostics:
+            return dict(result, verdict='unverified', reason='; '.join(dict.fromkeys(diagnostics)))
+        for rank, observation in witnesses.items():
+            check_device(case, rank, observation, devices)
+            timing.require((observation.get('boundary') == 'setup' and observation['ordinal'] is None
+                            or observation.get('boundary') == 'train_step' and observation['ordinal'] in range(case.steps))
+                           and 'cuda out of memory' in observation['cuda_oom'].lower(), 'Invalid CUDA OOM witness')
         return dict(result, verdict='nonfit' if result['observations'] else 'unverified',
                     reason='Witnessed CUDA OOM in training' if result['observations'] else 'Workload failed without a CUDA OOM witness')
 
@@ -105,7 +121,7 @@ def validate_child(case, row, code, devices):
         artifact = read(directory / ('business.json' if strict else f'rank{rank}.json'))
         timing.require(artifact.get('execution_completed') and artifact.get('pilot_steps') == case.steps
                        and artifact.get('case') == case.name and artifact.get('rank') == rank, 'Incomplete or foreign pilot child')
-        if case.memory_marker:
+        if case.is_memory_pilot:
             require_header(case, artifact)
         else:
             timing.require('purpose' not in artifact and 'receipt_version' not in artifact and
@@ -146,7 +162,25 @@ def validate_child(case, row, code, devices):
                            and artifact['recorded_state_steps'] == case.steps
                            and artifact['qualification_sha256'] == timing.sha256(case.evidence()['qualification']),
                            'Strict child did not complete exact replay of the qualified pilot')
-            steps = read(directory / 'audit' / f'rank{rank}.json')['steps']
+            audit = read(directory / 'audit' / f'rank{rank}.json')
+            if case.requires_attention_readback:
+                from probe_target_model_constructors import check_attention_pair
+                evidence = case.evidence()
+                qualified = read(evidence['qualification'])
+                native = read(evidence['native_business'])
+                source, = (s for s in native['ranks'] if s['rank'] == rank)
+                path = Path(source['report'])
+                path.resolve().relative_to(case.native_directory())
+                reference = read(path)
+                timing.require(artifact['qualification_sha256'] == result['sources'][str(evidence['qualification'])] and
+                               qualified['native_business_sha256'] == result['sources'][str(evidence['native_business'])] and
+                               source['report_sha256'] == result['sources'][str(path)] and
+                               reference['case'] == audit['case'] == qualified['case'] == case.name and
+                               reference['logical_rank'] == audit['logical_rank'] == rank and
+                               qualified['attention_settings'][rank] == reference['attention_setting'],
+                               'Wrong qualified attention setting or native rank audit')
+                check_attention_pair(case, reference, audit)
+            steps = audit['steps']
         else:
             timing.require(artifact['timing_mode'] == row['mode'] and artifact['arguments'] == training_arguments(case, None)
                            and artifact['warmup_steps'] == case.steps - 1
