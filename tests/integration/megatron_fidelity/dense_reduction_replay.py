@@ -7,6 +7,7 @@ from pathlib import Path
 import torch
 
 from audit_old_dense_work import tensor_identity
+from tensor_difference import tensor_difference
 
 
 REDUCTIONS = {"SUM": torch.add, "MAX": torch.maximum, "MIN": torch.minimum}
@@ -245,7 +246,9 @@ def to_replay_device(value, device):
 
 def check_local(snapshot, reference):
     if not torch.equal(snapshot, reference):
-        raise ValueError("Fake local collective input differs from native; replay refused")
+        stats = tensor_difference(snapshot, reference, bitwise=False)
+        raise ValueError("Fake local collective input differs from native; replay refused: "
+                         + json.dumps(stats, allow_nan=False))
 
 
 class DenseReductionReplay:
@@ -333,8 +336,15 @@ class DenseReductionReplay:
             raise ValueError("Native DDP bucket operands require a published bucket layout")
         local = load_operand(record["path"])
         if tensor.shape != local["input"].shape or tensor.dtype != local["input"].dtype:
-            raise ValueError("Fake local collective shape/dtype differs from native")
-        check_local(local_snapshot(tensor), local["input"])
+            raise ValueError(f"Fake local collective shape/dtype differs from native: rank={self.rank} "
+                             f"step={self.step} ordinal={self.ordinal} members={members} op={op} "
+                             f"actual={list(tensor.shape)}/{tensor.dtype} "
+                             f"native={list(local['input'].shape)}/{local['input'].dtype}")
+        try:
+            check_local(local_snapshot(tensor), local["input"])
+        except ValueError as error:
+            raise ValueError(f"{error}; rank={self.rank} step={self.step} ordinal={self.ordinal} "
+                             f"members={members} op={op}") from None
         inputs = {}
         inputs[self.rank] = reconstruction_snapshot(tensor)
         for remote_rank in members:
