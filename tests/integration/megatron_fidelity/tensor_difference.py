@@ -25,12 +25,17 @@ def tensor_difference(actual, reference, *, bitwise):
         raise ValueError('Difference statistics require matching shapes and dtypes')
     if actual.device.type != 'cpu' or reference.device.type != 'cpu':
         raise ValueError('Difference statistics require CPU snapshots')
-    a, r = actual.detach().reshape(-1), reference.detach().reshape(-1)
+    r = reference.detach().reshape(-1)
+    return chunk_difference(actual, lambda start, stop: r[start:stop], bitwise=bitwise)
+
+
+def chunk_difference(actual, reference_block, *, bitwise=False):
+    a = actual.detach().reshape(-1)
     word = {1: torch.int8, 2: torch.int16, 4: torch.int32, 8: torch.int64}[a.element_size()]
     count, example = 0, None
     abs_max, rel_max = 0., 0.
     for start in range(0, a.numel(), _BLOCK):
-        x, y = a[start:start + _BLOCK], r[start:start + _BLOCK]
+        x, y = a[start:start + _BLOCK], reference_block(start, start + _BLOCK)
         unequal = x.view(word) != y.view(word) if bitwise else x != y
         n = int(unequal.sum())
         if not n:

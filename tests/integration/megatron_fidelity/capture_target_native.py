@@ -45,6 +45,7 @@ def main(*, fit_window=None):
     parser.add_argument("--audit-work", action="store_true")
     parser.add_argument("--case")
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--memory-marker")
     parser.add_argument("--record-overlap-events", action="store_true")
     parser.add_argument("--late-peer-plan", type=Path)
     options, training_args = parser.parse_known_args()
@@ -76,7 +77,7 @@ def main(*, fit_window=None):
     case = None
     if options.case:
         from target_timing_cases import get_case, training_arguments
-        case = get_case(options.case).operand_window(options.pilot_steps)
+        case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker)
         if not (options.prepare_only or options.audit_work or case.dense_te and case.cp > 1):
             parser.error("A named structural trace requires a dense context-parallel TE case")
         if case.configuration is None or (not peer_plan and training_args != training_arguments(case, None)):

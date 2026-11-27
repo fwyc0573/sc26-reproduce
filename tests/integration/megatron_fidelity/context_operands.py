@@ -110,6 +110,9 @@ class CausalPair:
         fmt = layout.get('format')
         shapes = {'bshd': [self.batch, 2, self.sequence // 2, self.heads, self.channels],
                   'sbhd': [2, self.sequence // 2, self.batch, self.heads, self.channels]}
+        if self.case.requires_attention_readback:
+            need(layout.get('deterministic') is self.case.attention_deterministic, rank, endpoint,
+                 'attention dispatch setting differs from the case')
         need(fmt in shapes and layout.get('k') == layout.get('v') == shapes[fmt]
              and layout.get('mask') == 'causal' and layout.get('fp8') is False
              and layout.get('a2a_size') == 1 and isinstance(layout.get('backend'), str)
@@ -241,7 +244,13 @@ def qualify(case, business, audits, directory, business_sha, submitted=()):
             for row in records:
                 ep = row['endpoint']
                 if ep['comm_func'] == 'isend':
-                    read_block(directory, row, rank)
+                    wire = read_block(directory, row, rank)
+                    if case.is_memory_pilot:
+                        import torch
+                        from context_operand_runtime import defined_digest
+                        block = torch.frombuffer(wire, dtype=getattr(torch, spec.dtype))
+                        need(row.get('defined_sha256') == defined_digest(spec, block, ep, row['layout']),
+                             rank, ep, 'incorrect defined send digest')
                     files.add(block_name(ep))
                 wires[wire_key(ep)][ep['comm_func']] = (row['raw_sha256'], row['layout'])
         for key, sides in wires.items():
@@ -259,6 +268,8 @@ def require_release(case, owner, qualification_sha, rank):
                 and owner.get('terminal', {}).get('phase') == 'Succeeded'
                 and owner.get('qualification_sha256') == qualification_sha)
     if released:
+        from target_timing_cases import check_operand_identity
+        check_operand_identity(case, owner)
         return
     if case.context_operands:
         need(False, rank, 'manifest binding', 'qualification is not the released CPU wire report')
@@ -283,6 +294,32 @@ def inspect_te_stage(model, pp_rank, config, case):
             "pre_process": model.pre_process, "post_process": model.post_process}
 
 
+def qualified_reductions(case, rank, qualified, counts):
+    """Project the qualified group inventory onto this rank's native call order."""
+    reductions = [[] for _ in counts]
+    for row in qualified['reductions']:
+        if rank in row['members']:
+            need(row.get('original_inputs_exact') is True and row.get('completed_outputs_exact') is True
+                 and len(row['peer_ordinals']) == len(row['members']) and row['step'] in range(case.steps),
+                 rank, row.get('step'), 'reduction lacks qualified inputs, output or peer ordinals')
+            ordinal = row['peer_ordinals'][row['members'].index(rank)]
+            item = dict(ordinal=ordinal, op=row['op'], members=row['members'])
+            if case.is_memory_pilot:
+                participants = row['participants']
+                item.update(dtype=row['dtype'], shape=row['shape'], **participants[row['members'].index(rank)])
+                if item['role'] == 'loss':
+                    need(len(participants) == len(row['members']) and all(p['role'] == 'loss' for p in participants),
+                         rank, row['step'], 'incomplete qualified loss participants')
+                    item['member_input_values'] = [p['input_values'] for p in participants]
+                    item['member_input_digests'] = [(p['input_sha256'], p['input_protected_sha256']) for p in participants]
+            reductions[row['step']].append(item)
+    for i, items in enumerate(reductions):
+        items.sort(key=lambda item: item['ordinal'])
+        need([item['ordinal'] for item in items] == list(range(counts[i])),
+             rank, i, 'qualified reduction inventory differs from native')
+    return reductions
+
+
 def rank_binding(case, rank, qualified, qualification_path, qualification_sha, native_rank):
     """Only call with the digest-bound qualification and the associated native rank."""
     manifest = qualified['context_manifest']
@@ -293,18 +330,7 @@ def rank_binding(case, rank, qualified, qualification_path, qualification_sha, n
     endpoints = case.microbatches * 2 * spec.invocations * sum(map(len, spec.rounds.values()))
     steps = [dict(ordinal=i, inventory_sha256=digest, endpoints_consumed=endpoints)
              for i, digest in enumerate(inventory['steps'])]
-    reductions = [[] for _ in steps]
-    for row in qualified['reductions']:
-        if rank in row['members']:
-            need(row.get('original_inputs_exact') is True and row.get('completed_outputs_exact') is True
-                 and len(row['peer_ordinals']) == len(row['members']) and row['step'] in range(case.steps),
-                 rank, row.get('step'), 'reduction lacks qualified inputs, output or peer ordinals')
-            ordinal = row['peer_ordinals'][row['members'].index(rank)]
-            reductions[row['step']].append(dict(ordinal=ordinal, op=row['op'], members=row['members']))
-    for i, items in enumerate(reductions):
-        items.sort(key=lambda item: item['ordinal'])
-        need([item['ordinal'] for item in items] == list(range(native_rank['steps'][i]['reductions'])),
-             rank, i, 'qualified reduction inventory differs from native')
+    reductions = qualified_reductions(case, rank, qualified, [s['reductions'] for s in native_rank['steps']])
     return dict(qualification_sha256=qualification_sha, context_manifest_sha256=seal(manifest),
                 sources={str(qualification_path): qualification_sha, native_rank['report']: inventory['audit_sha256']},
                 context_steps=steps, reductions=reductions,
@@ -323,6 +349,17 @@ def report_identity(case, rank, report, binding):
     need(report.get('context_attention') == binding['context_attention'], rank, where, 'wrong attention topology')
     need(report.get('arguments') == training_arguments(case, None) and report.get('resolved_configuration') == expected_control(case),
          rank, where, 'wrong resolved configuration or training window')
+
+
+def audit_receives(rank, native, received):
+    """Wait order may vary; each qualified receive must have exactly one full-wire witness."""
+    expected = {wire_key(row['endpoint']): row for row in native if row['endpoint']['comm_func'] == 'irecv'}
+    for row in received:
+        ep = row['endpoint']
+        peer = expected.pop(wire_key(ep), None)
+        need(peer and ep == peer['endpoint'] and row['raw_sha256'] == peer['raw_sha256'],
+             rank, ep, 'CP destination differs from native wire or duplicate receive')
+    need(not expected, rank, next(iter(expected), None), 'missing CP destination witness')
 
 
 def audit_sends(case, rank, ordinal, records):

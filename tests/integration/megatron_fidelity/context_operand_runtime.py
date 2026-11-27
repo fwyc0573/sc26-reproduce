@@ -9,6 +9,7 @@ from pathlib import Path
 import resource
 import time
 from unittest.mock import patch
+from weakref import ref
 
 import torch
 
@@ -23,6 +24,18 @@ def cpu_block(tensor):
 
 def raw(tensor):
     return memoryview(tensor.reshape(-1).view(torch.uint8).numpy())
+
+
+def destination_digest(destination):
+    # Called on the consumer stream after its wait. Only own CPU chunks;
+    # TE owns the flat receive view and its storage, including any nonzero offset.
+    tensor = destination()
+    if tensor is None or tensor.ndim != 1 or not tensor.is_contiguous():
+        raise ValueError('Missing contiguous CP destination at consumer wait')
+    digest = sha256()
+    for chunk in tensor.detach().split(1 << 20):
+        digest.update(raw(chunk.cpu()))
+    return digest.hexdigest()
 
 
 def defined_digest(spec, block, ep, layout):
@@ -42,6 +55,9 @@ class CopyCompletion:
         result = work.wait(*args, **kwargs)
         if result is False and self.exchange is not None:
             need(False, self.exchange['destination_rank'], self.exchange, 'consumer wait failed')
+        if self.exchange is not None and torch.device(self.device).type == 'cuda':
+            need(self.ready is not None, self.exchange['destination_rank'], self.exchange,
+                 'consumer has no copy completion event')
         if self.ready is not None:
             consumer = torch.cuda.current_stream(self.device)
             consumer.wait_event(self.ready)
@@ -89,6 +105,7 @@ class ContextOperands:
         self.manifest, self.reference = manifest, reference
         self.io_range, self.device = io_range, torch.device(device)
         self.capture = load_module('cp_boundary', Path(__file__).resolve().parents[3] / 'megatron/profiler/core020_capture.py')
+        self.memory_pilot = None
         self.native_batch = False
         self.copy_release = self.preload_release = None
         self.ordinal, self.active, self.parent = 0, False, None
@@ -142,6 +159,8 @@ class ContextOperands:
         self.handle_counts = {}
         self.counts = dict.fromkeys(self.spec.rounds, 0)
         self.records, self.preloaded, self.native, self.blocks = [], None, {}, {}
+        if self.memory_pilot is not None:
+            self.receives = []
         if self.mode != 'native':
             rows = self.reference['steps'][self.ordinal].get('context_exchanges', [])
             digest = check_step(self.spec, self.rank, self.ordinal, rows)
@@ -232,6 +251,8 @@ class ContextOperands:
                 block = cpu_block(tensor)
                 data = raw(block)
                 self.records.append({'endpoint': ep, 'layout': layout, 'raw_sha256': sha256(data).hexdigest()})
+                if self.case.is_memory_pilot and ep['comm_func'] == 'isend':
+                    self.records[-1]['defined_sha256'] = defined_digest(self.spec, block, ep, layout)
                 if ep['comm_func'] == 'isend':
                     path = self.directory / key[0]
                     path.parent.mkdir(parents=True, exist_ok=True)
@@ -245,16 +266,45 @@ class ContextOperands:
         ep, dest, key = next(item for item in pending if item[0]['comm_func'] == 'irecv')
         # Posting restores the bytes. Retire the receive only when TE orders its first
         # consumer after the copy. All Works and repeated waits share that completion.
+        consume = (partial(self.consume_destination, key, ref(dest)) if self.memory_pilot is not None
+                   else partial(self.native.pop, key))
         return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep,
                             native_batch=self.native_batch, release=self.copy_release,
-                            on_consume=partial(self.native.pop, key))
+                            on_consume=consume)
+
+    def consume_destination(self, key, destination):
+        native = self.native.pop(key)
+        def observe():
+            self.receives.append(dict(endpoint=native['endpoint'], raw_sha256=destination_digest(destination)))
+        self.memory_pilot.diagnose(observe)
 
     def check_local_send(self, tensor, key, ep, layout):
         block = cpu_block(tensor)
         full = sha256(raw(block)).hexdigest()
-        need(defined_digest(self.spec, block, ep, layout) == self.blocks.pop(key), self.rank, ep,
-             f'defined local send differs; observed full digest {full}')
-        self.records.append({'endpoint': ep, 'raw_sha256': full})
+        defined = defined_digest(self.spec, block, ep, layout)
+        matches = defined == self.blocks.pop(key)
+        record = {'endpoint': ep, 'raw_sha256': full}
+        if self.memory_pilot is not None:
+            from memory_pilot import finite_cpu, context_may_differ
+            from tensor_difference import tensor_difference
+            lanes = self.spec.defined(block, ep, layout)
+            self.memory_pilot.diagnose(lambda: finite_cpu(lanes))
+            record['defined_sha256'] = defined
+            if matches and full != self.native[key]['raw_sha256']:
+                record['only_undefined_or_signed_zero'] = True
+            if not matches and context_may_differ(ep, self.memory_pilot.changed_weights):
+                # Strict preload retains only a send digest. Re-read a differing send on CPU;
+                # do not extend a staged block's lifetime or stage another tensor on device.
+                def distance():
+                    wire = read_block(self.directory, self.native[key], self.rank)
+                    native = self.spec.defined(torch.frombuffer(wire, dtype=self.dtype), ep, layout)
+                    record['defined_difference'] = tensor_difference(lanes, native, bitwise=False)
+                self.memory_pilot.diagnose(distance)
+            else:
+                need(matches, self.rank, ep, 'defined local send differs at a required memory boundary')
+        else:
+            need(matches, self.rank, ep, f'defined local send differs; observed full digest {full}')
+        self.records.append(record)
 
     def end(self):
         for phase, count in self.counts.items():
@@ -281,6 +331,8 @@ class ContextOperands:
                     name = 'context_exchanges' if self.mode == 'native' else 'context_local_sends'
                     last = audit.report['steps'][-1]
                     last[name] = self.records
+                    if self.memory_pilot is not None:
+                        last['context_receives'] = self.receives
                     if self.mode == 'native':
                         last['context_writer'] = {'bytes': self.writer_bytes, 'write_seconds': self.write_seconds,
                             'step_seconds': time.monotonic() - self.started, 'batch_handle_counts': self.handle_counts,

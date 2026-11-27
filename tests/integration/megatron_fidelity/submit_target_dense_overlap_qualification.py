@@ -16,9 +16,9 @@ import target_dense_timing_matrix as timing
 from target_timing_cases import IMAGE, get_case, training_arguments, worker_recipe
 
 
-def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None):
+def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None, memory_marker=None):
     base = get_case(case_name)
-    case = base.operand_window(pilot_steps)
+    case = base.operand_window(pilot_steps, memory_marker=memory_marker)
     timing.require(case.configuration is not None, "Operand replay qualification requires frozen arguments")
     qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
     if case.family == "qwen":
@@ -34,6 +34,12 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     native_owner = json.loads(evidence["native_submission"].read_text())
     native = json.loads(evidence["native_business"].read_text())
     native_verified = json.loads(evidence["native_verified"].read_text())
+    if case.pilot_steps is not None:
+        from target_timing_cases import check_operand_identity
+        check_operand_identity(case, native, native_owner, native_verified)
+    if case.is_memory_pilot:
+        from memory_pilot import check_native_release
+        check_native_release(case, evidence, native, native_owner, native_verified)
     if case.pilot_steps is not None and native_owner.get('cpu_qualification'):
         # Follow the very argument receipt that the released recorder used, including retry slots.
         evidence['cpu_qualification'] = Path(native_owner['cpu_qualification'])
@@ -79,6 +85,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         command.extend(("--submission-plan", str(plan_path)))
     if case.pilot_steps is not None:
         command.extend(("--pilot-steps", str(case.pilot_steps)))
+    if case.is_memory_pilot:
+        command.extend(("--memory-marker", case.memory_marker))
     if case.family == "qwen":
         command.extend(("--threads", "16"))
     if ring_schedule is not None:
@@ -87,7 +95,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     paths = timing.task_module_sources([
         Path(__file__), Path(__file__).with_name("run_target_dense_overlap_qualification.py"),
         qualification_program,
-    ])
+    ], include_memory=case.is_memory_pilot)
     paths.update(Path(__file__).with_name(name) for name in (
         "dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
         "audit_old_dense_work.py", "compare_dense_work_audits.py"))
@@ -117,6 +125,9 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         "scope": "CPU-only input identity and local-plus-peer reduction reconstruction; no training or timing evidence."}
     if case.context_operands or case.pilot_steps is not None:
         plan.update(pilot_steps=case.pilot_steps)
+    if case.is_memory_pilot:
+        from memory_pilot import operand_identity
+        plan.update(operand_identity(case))
     for path in (plan_path, receipt, output):
         timing.require(not path.exists(), "Dense overlap qualification marker already exists: " + str(path))
     return plan
@@ -196,9 +207,13 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                         timing.require(report["passed"] and report["execution_completed"]
                             and report["native_business_sha256"] == plan["native_business_sha256"],
                             "CPU qualification report is incomplete or bound to different operands")
+                        if plan.get('pilot_steps') is not None:
+                            from target_timing_cases import check_operand_identity
+                            window = get_case(plan['case']).operand_window(plan['pilot_steps'], memory_marker=plan.get('memory_marker'))
+                            check_operand_identity(window, plan, report)
                         if get_case(plan['case']).context_operands:
                             from context_operands import admit
-                            case = get_case(plan['case']).operand_window(plan.get('pilot_steps'))
+                            case = get_case(plan['case']).operand_window(plan.get('pilot_steps'), memory_marker=plan.get('memory_marker'))
                             business = json.loads(Path(plan['native_business']).read_text())
                             admit(case, business, report, plan['native_business_sha256'], 'all')
                         if get_case(plan['case']).context_operands or plan.get('pilot_steps') is not None:

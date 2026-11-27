@@ -1,0 +1,66 @@
+## 1. 审查范围
+
+**结论：`changes_required`。** 当前 pilot 已把数值差异与 formal `exact` 分开，但还不能用它为 strict replay 的显存作证。最直接的反例是：第二次底层 optimizer update 没有执行，或者两次 reduction 都丢掉了非零 peer operand，真实的 `validate_child` 仍返回 `fit`。这里的 `fit` 来自 CPU fixture 和模拟的 H800 读数，不是硬件测量。
+
+工作根 `R=/data/ycfeng/sc26-reproduce/.worktrees/cp2-memory-pilot`，分支 `cp2-memory-pilot`，`HEAD` 与指定 base 均为 `348c5526b35227122540429be80ff752600642ac`。审查的是相对于该提交的 **22 个已跟踪文件的未暂存修改，加上未跟踪的 `memory_pilot.py`**；没有 staged diff。下文 `H=tests/integration/megatron_fidelity`，`U=tests/unit_tests/profiler`，`D=task_memory/task_2026-11-12_megatron_trace_fidelity_migration`。未跟踪的 `implementation.md` 和 `execution.json` 只作交付证据，不算实现文件。
+
+依据是实现委托、`D/requirements.md:750–781`、`D/plan.md`、ticket 05 第 137–150、275–286 行、I003 及前次 review `c08c7635` 的 F001。检查了调用链、已发布的本地 receipts、固定版本 Megatron 与安装环境内的 Transformer Engine（TE）。未找到适用的 `AGENTS.md` 或 `CLAUDE.md`。审查模型 `gpt-6.2-astra-azure-sys-bg`，effort `xhigh`。未改工作树、Git 状态或任务记录；未提交作业、使用 GPU 或访问云卷。范围不含 deterministic 数值资格、模拟器实现和实测容量。
+
+## 2. 对七个问题的判断
+
+| 问题 | 判断与依据 |
+|---|---|
+| 1. 既有 strict、timed、formal 行为 | **数值语义保留，但不能说行为完全不变。** 普通 reduction 仍执行原 `check_local`，用 shape、dtype、canonical SHA 判断 `output_exact`；普通 PP 仍用原比较；formal `ordinary_capture` 新增的是拒绝条件。实际已发布的四个 CP2 rank、每 rank 15 步的 strict business 通过原内容检查，删去既有绑定仍被拒绝（`U/test_target_dense_timing_matrix.py:1344–1378`）。没有发现旧 `exact` 被赋予容差含义。差别有三处：带 exchange 的 CUDA wait 现在会拒绝缺少 completion event（`H/context_operand_runtime.py:41–50`）；新生成 formal plan 的 source map 增加 `memory_pilot.py`（入口闭包 41→42，`H/target_dense_timing_matrix.py:147–165,610–631`）；普通 reduction manifest 的解析变宽（F009）。此外，独立 structural probe 新接受显式 business 路径，见 F007。已检查的历史证据读法未变；没有重放全部历史 release。 |
+| 2. 硬检查与放宽范围 | **违反。** 原始 CP sender/receiver 整条 wire 校验仍在，odd sender 最后 dKV 的未定义半区只从本地 defined-lane 比较排除；测试连该半区一个 bit 的 wire 污染也会拒绝。CP 在 post 时核对 group、peer、round、shape、dtype，正常路径通过 `wait_event` 排序，并检查 inventory 用尽。PP 也核对归档的两端与接收文件。两步计数、普通漏调用和非有限 gradient/loss/weight 的负例通过。但第二步 saved KV、live PP post、底层 optimizer update、live reduction 结果与 reader 的硬字段均有反例（F001–F005）。early-consume 测试注入的是 *缺 event*，不是在 H800 上测到跨流读写顺序（`U/test_pp4_operand_qualification.py:289–295`）。 |
+| 3. 分配路径 | **正常代码路径有支持，峰值等价未验证。** strict 与 pilot 共用两次 local snapshot、peer staging、tree/in-place arithmetic、PP copy、CP preload 和 ordered copy（`H/dense_reduction_replay.py:354–398`；`H/context_operand_runtime.py:149–176,249–254`）。差异统计使用 CPU snapshot、CPU mmap 或 CPU 分块重建；未发现为统计新增的 device tensor。七个 helper 的调用顺序和字节数在 CPU 测试中一致（`U/test_pp4_operand_qualification.py:623–653`）。但漏做 update、peer 或 PP 工作会低估需求；额外 CPU hash/I/O 与 loss `.item()` 会改变同步、缓冲实际存活时间及板卡采样机会，方向不固定。固定 target 的 `clip_grads.py:183–195` 对标量 norm 还存在按值决定是否执行 scaling 的分支。未证明本案例跨越阈值，也未把这些可能性当作实测峰值差。 |
+| 4. 身份隔离 | **顶层通过，准备链部分违反。** memory business 有独立 `purpose=strict-replay-memory-pilot`、整数版本 `1`、marker 和 `memory_comparison`；strict、timed、旧 fit reader 的拒绝测试通过。新 plan/child/rung 有独立位置，单 case 不会发布成双 case rung。CP2 preflight 却能接收旧协议 release，marked wire readiness 内容也没有自己的用途绑定（F007）。2026-11-26 的 `D/long_fit_pilot2.json` 与 base 逐字节相同，仍为 `unverified`。 |
+| 5. digest-only 状态 | **同意 lead 的决定，仅限 memory。** `H/target_work_audit.py:25–51,142–146,318–331,359–361` 保存的是张量身份；不能从两条 SHA 推出多少元素变了或最大误差。报告字段、参数名、shape、dtype 和两条有效 digest 是诚实的边界，不必为此扩大 recorder。前提是执行、有限性和硬边界另有证据。F001 说明 digest 差异不能证明 optimizer 做过工作，F005 说明 reader 目前甚至不要求变化后的 digest 合法。CP1 native 也没有 CP2 那样的独立 `returned_loss` digest，不应宣称两者覆盖相同。 |
+| 6. 硬件交接 | **暂缓执行。** 新 dataloader flags 是必要输入；两次全 rank 录制分别需 4、8 张 H800，随后须 CPU qualify。缺失的显存证据是每 case 四个选定 rank × 两次冷启动，共 **16 个单卡 replay**。2026-11-26 的八个 distributed off/NVTX children 已全部 `fit`，不是重答单卡问题的必要测量。现行 marked rung 却要求自己的一套 24 个 children；要复用那八个结果，先明确并实现绑定旧 release、配置、采样及重复次数的规则，不能改名混入。否则按现行协议全部重跑。`H/submit_fit_screen.py:66–86` 实际先 prepare 两案，再逐案录制、资格审查和测量，不是先录完两案。CP2 可复用已释放的 full structural mirror 并重跑本地 wire gate，不需要另一次 structural GPU capture。还缺 observer 隔离和 native kernel provenance（F006、F008）。 |
+| 7. 可维护性 | **复用了主要执行机制，判断规则仍重复。** 建议保留共享 reduction body、CP runtime 和 fit observer；把“哪一轮、哪条 lane 可变”变成 producer/reader 共用的一条规则。`MemoryPilot.pipeline_send` 临时 patch 整个模块的 `tensor_identity`，使诊断进入训练控制流；可直接使用已新增的 CPU snapshot 回调。`--fit-memory` 加 `--memory-pilot`、以及 preparation 将布尔值传给名为 `memory_marker` 的参数（`H/target_dense_fake_work.py:145–166`；`H/prepare_target_dense_overlap_timing_cpu.py:192–206`），把“是否观测、哪种协议、哪个 run”混在一起。可由既有 mode 决定观测，由独立 marker 标识 run。优先修复下面的行为缺陷。 |
+
+## 3. Findings（按优先级）
+
+**F001 · P1 · 高置信度 — 第二步底层 optimizer 不更新，仍能得到 `fit`。** `H/memory_pilot.py:122–125,155–160,176–179` 检查外层计数、成功标志和更新后快照存在；`H/target_work_audit.py:315–331` 在进入 wrapper 时就加一。`U/test_pp4_operand_qualification.py:259–263,574–583` 的负例只省略了整个 wrapper 调用。我保持第二次外层 `step()`、norm、scheduler 和所有传输正常，仅让第二次底层 `torch.optim.SGD.step` 不执行；只有一次真实更新，第二步仍报告 `update_successful=True`、`grad_norm=0.015625`，真实 child reader 返回 `fit`。这是 fixture 中实证的漏检，不是说真实 H800 已发生漏更新。固定 TE `optimizers/fused_adam.py:571–589,633–642` 同样先推进 group step，再按参数选择有梯度的工作，因此只多验一个 group counter 也不足。**修正与验收：**在实际更新分派处记录预期参数或 tensor-list 的参与及完成情况，不要求更新后的数值与 native 相等，也不要求零梯度时权重必须变化。保留成功 wrapper 而跳过第二次内层更新，必须不能 `fit`。
+
+**F002 · P1 · 高置信度 — 输入一旦分歧，reduction 不再证明结果确为 live local + qualified peer。** `H/dense_reduction_replay.py:365–398,455–483` 正常会执行正确的算术，但 pilot 的 output checker 比较的是 **native local** 重建出的旧结果；对获准变化的整条 lane，只要 live input 已不同，它就记录距离并返回成功。实测 CP2 rank 7：live local `−0.109375`、已验证 peer `+0.125`，正确结果 `+0.015625`。在身份检查之后让 staging 两次丢掉该 peer，结果成为 `−0.109375`；训练完成，reader 给 `fit`。这与“允许梯度不重复”是两个独立判断。**修正与验收：**用已有的 pre-reduction CPU snapshot 和 qualified peer，按实际树/顺序分块核对 live 输出；另算相对于 native 的诊断，不覆盖 device 结果。用非零 peer 分别测试漏加、加错、正确相加；只有最后一种可通过。
+
+**F003 · P1 · 高置信度 — CP2 第二步 backward round 0 的 saved KV 被错误放宽。** `H/context_operand_runtime.py:256–275` 和 `H/memory_pilot.py:191–195` 只要本 rank 的 weights 已变，就允许任意 local send 改变。实际 TE 的 `attention/dot_product_attention/context_parallel.py:1932–1941,2312,2349–2367` 将 CP2 最后一轮收到的 **peer KV** 保存；`:2463–2475,2624–2628,2721–2728` 恢复它并在 backward round 0 发出。单卡 replay 在 forward 已用归档接收覆盖这个 buffer（`H/context_operand_runtime.py:249–254`），故它不依赖本 rank 本步更新后的权重。现有正例甚至要求第二步所有 send 都变化，包括这份 KV（`U/test_pp4_operand_qualification.py:164–171,506–508`），并走到了 `fit`。**修正与验收：**两端共同规定 backward round 0 两步都 exact；round 1 的 dKV 可记录差异，第二步本地 forward KV 仅在其输入权重已变时可不同。fixture 应保存真实的 restored KV，仅翻转第二步 backward round 0 的一个 defined bit，必须被拒绝；odd sender 的未定义半区规则维持原样。
+
+**F004 · P1 · 高置信度 — PP 的 peer 是由拓扑填写的，没有核对实际 post。** `H/target_dense_replay.py:101–145,150–166` 在 schedule hook 向传入的 tensor 填数据并计数；`H/memory_pilot.py:43–70,196–201` 的 peer 来自 `case.pipeline_neighbors(rank)`，不是实际 `isend/irecv` 的 group、src 或 dst。`H/qualify_target_dense_operands.py:284–303` 证明的是归档两端一致。可达反例已在正例里：`U/test_pp4_operand_qualification.py:230–246` 自行构造接收 tensor，完全没有 PP P2P post；`:550–557` 仍得到 `fit`。因此同 shape 的错误 peer，或省略通信后递交相同 buffer，都可避开检查。**修正与验收：**在固定 target 的 `pipeline_parallel/p2p_communication.py:22–122,355–406` 所用接口记录真实 group、对端、方向和 buffer，与 schedule 消费逐项配对；复用原 tensor 和 Work。在中间 stage 交换两个同形 peer、漏一个 post、交给错误 buffer 均须拒绝，正常接收的 storage/view 不变。
+
+**F005 · P1 · 高置信度 — memory reader 可接受明确违反硬规则的 audit。** `H/memory_pilot.py:140–173,180–201,220–224` 重算 comparison，但对 reduction 主要看 ordinal 和行键；`H/context_operands.py:286–300` 把 qualification 投影成 `(ordinal, op, members)`，丢掉已有 dtype/shape。CPU 反证保留 native、qualification 和 release 不变，使 candidate audit 与其摘要相互一致：把不允许变化的 `int32` 控制 SUM 记为输入和输出各差一个元素，**CP1、CP2 均 `fit`**。改成无关 loss key/数值，或将变化后的 gradient SHA 写成 `not-a-digest`，亦均 `fit`。这证明 reader 没有独立执行这些规则；不是声称正常 producer 会自行写出上述数据。**修正与验收：**从 qualification 保留 dtype/shape 和语义角色，独立验证允许变化的 lane、统计字段及 digest 格式；把 scalar loss 绑定到可用的返回边界或 qualified loss reduction。用上述自洽但违规的 audit 驱动真实 `validate_child`，必须拒绝，不能仅测试顶层摘要被改坏。
+
+**F006 · P1 · 高置信度 — 可选诊断出错会中止健康训练。** `H/memory_pilot.py:53–70,73–98` 在训练栈上重读、hash、计算统计并直接抛异常；`H/target_dense_fake_work.py:354–361,399–402` 将其传播出 `pretrain`。在 CP1 rank 3 的第二步，让**只用于统计 outgoing PP 差异**的 `grad_to_rank2_iter1_mb0.pt` 重读抛 `OSError`；必需的 incoming operand 正常。实测仅完成第 0 步，第二次更新前退出。`H/run_fit_screen_child.py:179–193,223–227` 的 1,800 秒 timeout 确实只管事后 validator，但它无法保护已经被打断的 child。**修正与验收：**将这类纯诊断失败记入 observer errors，或延后到训练后处理；错误必须使证据 `unverified`，不能令 `fit`，也不能取消健康训练。必要 operand 无法恢复等执行失败仍须区分。重做该 I/O 故障注入，应看到两次底层更新、child 正常结束、最终 `unverified`。
+
+**F007 · P2 · 高置信度 — CP2 前置检查把同 case、同长度的另一份 release 当作本 marker 的输入。** `H/report_fit_screen_inputs.py:76–98` 仅 CP1 校验 `native_directory`；CP2 用的 `H/context_operands.py:187–224,256–264` 绑定 case、步数、hash 和 release，不绑定本 marker。把 11 月 26 日三个原始 JSON 以新 marker 的文件名链接到 scratch，保留 producer 的 frozen configuration 路径：CP1 拒绝，CP2 `check_pilot_operands` 接受。后续 `H/run_fit_screen_child.py:119–131` 会核对 native 路径，所以这不是完整的旧 replay 冒充新 `fit`。同一层还有两处用途容易误读：`H/fit_wire_preparation.py:114–121` 给 marked readiness 写 `pilot_steps=None` 并直接交给 formal readiness validator；`H/probe_context_operands.py:491–508` 新增的 standalone business override 只核对调用者提供的 sidecars 与 JSON 相符，release 核验在外层，而不在该入口。**修正与验收：**保留可复用的 full structural/CPU proof；在引用它的 marked preparation/operand release 上校验用途、marker、native directory 和 producer release。交换旧/新及 A/B marker 的原样文件，两个方向都应在启动测量前拒绝；从原 release 明确引用 full proof 应继续通过。
+
+**F008 · P2 · 中高置信度 — CP1 新录制的 native operand 没有 default-kernel 身份凭据。** `H/target_dense_fake_work.py:243–247` 和 `H/fit_screen_memory.py:43–47` 检查的是 replay/测量进程。recorder 的 `H/run_target_overlap_operands.py:16–35,132–153` 记录 case 的 `deterministic_backward`，不是实际 TE attention 设置；CP1 stage inspector `H/probe_target_model_constructors.py:85–101` 也未读 `core.deterministic`。安装的 TE 在 `dot_product_attention.py:949–952` 依环境变量和 Torch 全局状态确定该值。若仅 recorder 环境为 `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`，CP1 qualification 缺少据此拒绝的字段；未观察到历史运行发生过这种环境错配。CP2 另有逐 exchange layout 对照。**修正与验收：**在 marked recorder 的启动配置及其受绑定的 readback 中固定实际 default 设置，资格审查时核对；不需要新增每步模型快照。给 recorder 与 replay 相反设置，必须在测量前拒绝，不能仅靠两者使用同一镜像推定相同。
+
+**F009 · P3 · 高置信度 — 普通 strict reader 顺带扩大了 manifest 格式。** `H/dense_reduction_replay.py:283–284` 将 `json.loads(path.read_text())` 改为 `json.loads(path.read_bytes())`。同一份有效的 UTF-16 `collectives.json`，base 构造 `DenseReductionReplay` 抛 `UnicodeDecodeError`，当前树接受。它没有改变数值 `exact`，也没有损坏现有 UTF-8 receipt，但确是旧路径新接受的输入。**修正与验收：**普通 reader 保留原文本解码；pilot 如需 hash 原始字节，可先 hash 再按原编码解析。用相同 UTF-8、UTF-16 manifest 对照两版结果。
+
+## 4. 验证与覆盖边界
+
+`P=/data/ycfeng/envs/megatron-core020-cu130/bin/python`，`T=/data/ycfeng/tmp/megatron-target-685fb8b`，`S=/data/ycfeng/tmp/codex-review/96643a4c-08db-49ac-94a4-9d06b325e71d/tmp`。测试使用 Python 3.12、`-B`、隐藏 CUDA、pinned target 在 `PYTHONPATH` 第一位。所有临时文件位于 `S`。下列为实际执行的检查；故障注入只作用于私有 fixture 进程或 scratch 副本。
+
+| 检查 | 预期与实得 |
+|---|---|
+| 九套 pytest：`zsh "$S/suite.zsh" "$R" head` | **FAIL（已确认基线失败）**：344 passed、8 failed、17 errors，exit 1。25 个失败/错误的 message 全部指向另一 worktree 的绝对 `screen-v4` receipt。与实现者 `pre.xml` 按 suite、node、状态逐项匹配：334 个原节点无变化，新增 35 个全过；不是把失败当作通过。 |
+| 独立 base：`git archive 348c552` 展开至 `S/base`；`GIT_DIR=$(git rev-parse --absolute-git-dir) GIT_WORK_TREE="$S/base" GIT_OPTIONAL_LOCKS=0 zsh "$S/suite.zsh" "$S/base" base2` | **PASS（确认这 25 项在 base 已存在）**。独立 archive 得 305 passed、12 failed、17 errors，包含相同 25 个节点；额外四个因 archive 不是注册的 capture checkout，报 `CPU aggregate source manifest lacks a unique capture checkout`。原 worktree 的基线 JUnit 为 309/8/17。最初未映射 sibling 的 archive 运行也有环境性失败，未用其评判回归。 |
+| 实际 reader 与运行故障：在 `S` 中执行 `"$P" -B review_update.py`、`review_arithmetic.py`、`review_probes.py`、`review_observer.py`、`review_paths.py` | **FAIL（硬约束）**：漏底层更新、错 peer 数值和违规整数差异应拒绝而 `fit`；诊断故障应保留训练却提前退出；旧 CP2 输入应在新 marker 前置检查被拒绝却获准。对应 F001、F002、F005–F007。F003、F004 还由原正例直接覆盖。读数和设备 UUID 为 fixture；reader 和比较函数为生产实现。 |
+| `"$P" -B "$H/submit_fit_screen.py" --memory-pilot reviewer --plan-only` | **PASS（离线计划）**：CP1 `[0,1,2,3]`，CP2 `[0,2,4,7]`；每案 `off=2, nvtx=2, memory-pilot=8`。plan 成功不代表 prerequisites 或硬件工作负载已验证。 |
+| `git diff --check 348c552`；`sha256sum "$D/long_fit_pilot2.json"` 与 `git show "348c552:$D/long_fit_pilot2.json" \| sha256sum` | **PASS**：diff 检查通过；两边均为 `840f5af5fc046ae5cbce260f8f2c916752050eb5f7e071981c06691a12b607f3`，顶层和两个成员均为 `unverified`。 |
+| 基线/当前各运行 `"$P" -B "$S/manifest_encoding.py"`；比较 `task_module_sources([H/'target_dense_fake_work.py'])` | **FAIL（严格兼容性）**：UTF-16 分别为拒绝/接受；source closure 分别为 41/42，新增文件为 `memory_pilot.py`。 |
+| 真实 H800、CUDA allocator/board peak、真实跨流消费、完整 launcher、云端 artifacts | **NOT_RUN**，属于明确排除范围。未独立重跑实现报告中的完整 BF16/Gloo structural gate，也没有把该报告当成 H800 证据。 |
+
+九套命令的主体为：
+
+```zsh
+PYTHONPATH="$T:$H" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 "$P" -B -m pytest --noconftest --import-mode=importlib -q -p no:cacheprovider --basetemp="$S/head-tmp" "$U"/test_{pp4_operand_qualification,dense_reduction_replay,target_overlap_operands,dataloader_flags,fit_screen_route,fit_screen_inputs,context_operand_refusals,target_dense_timing_matrix}.py "$H/test_native_backward_probe.py" --junitxml="$S/head.xml"
+```
+
+## 5. 未决问题与下一步
+
+1. **先修真实工作与传输边界（F001–F004）。** 验收要同时有两类样本：同样工作但梯度不同可以完成，少做或错做工作必须不能 `fit`。这些检查可基于 CPU snapshot、调用元数据及参与参数，不需要把 native 值写回模型。
+2. **再使判定独立且不干扰训练（F005、F006）。** producer 的观察与 reader 的裁决复用边界定义；训练成功、证据损坏 和真实 CUDA OOM 要产生可区分的结果。
+3. **冻结输入身份与兼容性（F007–F009）。** 决定是否正式允许引用旧 native 测量。未定义复用规则前，保持旧 rung 原样，不能把新旧 children 拼成一个通过的结果。
+4. **最后才做硬件判断。** CPU 不能回答额外同步是否改变板卡峰值、真实 consumer stream 是否按预期等待，或两次 cold repetition 是否跨越容量。修正后由获授权的运行方收集第二步 allocated、reserved、board peak 和 device capacity；这些数据出现之前，两案单卡 strict workload 的显存结论仍是 `unverified`。

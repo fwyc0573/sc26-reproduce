@@ -309,3 +309,57 @@ def test_dense_overlap_qualification_plan_and_dry_run_are_cpu_only(modules, monk
     assert not result["job_created"]
     assert resources["requests"]["nvidia.com/gpu"] == 0
     assert resources["limits"]["nvidia.com/gpu"] == 0
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_marked_recorder_and_child_freeze_runtime(modules, tmp_path, monkeypatch, cp):
+    import context_operands
+    import run_fit_screen_child as worker
+    import submit_fit_screen as route
+    from memory_pilot import operand_identity
+    from probe_target_model_constructors import expected_control
+    base = modules.cases.get_case(f'dense_te_cp{cp}_s4096_pp4')
+    case = base.operand_window(2, memory_marker='source-test')
+    timing = modules.timing
+    pkg = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
+    c10d = pkg / 'torch/distributed/distributed_c10d.py'
+    extension, = (pkg / 'transformer_engine/wheel_lib').glob('transformer_engine_torch*.so')
+    expected = {str(p): timing.sha256(p) for p in (c10d, extension.resolve())}
+    q = qualification(modules, base, tmp_path)
+    prepared = json.loads(q.read_bytes())
+    for row in prepared['prepared_ranks']:
+        row.update(case=base.name, resolved_configuration=expected_control(base))
+    timing.write_json(q, prepared)
+    # Supply private CPU readiness/release fixtures; run both production plan builders and hash checks.
+    e = case.evidence(tmp_path)
+    copy = tmp_path / extension.name
+    copy.write_bytes(extension.read_bytes())
+    sources = list(context_operands.source_paths(base, timing.TARGET, pkg)) if cp == 2 else []
+    timing.write_json(e['readiness'], dict(source_sha256={str(p): timing.sha256(p) for p in [*sources, copy]}))
+    monkeypatch.setattr(modules.cases, 'fit_cpu_paths', lambda *a, **kw: (q, e['readiness']))
+    monkeypatch.setattr(modules.submit, 'validate_control_readiness', lambda *a, **kw: None)
+    recorder = modules.submit.prepare_plan(base, q, tmp_path, pilot_steps=2, memory_marker=case.memory_marker)
+    assert expected.items() <= recorder['source_sha256'].items()
+    timing.write_json(e['native_submission'], dict(recorder, command=['sh', '-c', recorder['recipe']]))
+    timing.write_json(e['qualification_submission'], dict(**operand_identity(case), qualification_sha256=timing.sha256(q),
+                      freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded')))
+    monkeypatch.setattr(type(case), 'evidence', lambda self: e)
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
+    class PlanBuilt(Exception):
+        pass
+    plans = []
+    def intercept(plan, *a, **kw):
+        plans.append(plan)
+        raise PlanBuilt
+    monkeypatch.setattr(route, 'execute', intercept)
+    with pytest.raises(PlanBuilt):
+        route.Workers((), 5).measure(case, ('memory-pilot', 0, 0), {'qualification': route.ref(q)})
+    plan, = plans
+    assert expected.items() <= plan['source_sha256'].items()
+    assert plan['source_sha256'][str(copy)] == expected[str(extension.resolve())]
+    timing.write_json(plan['plan_path'], plan)
+    timing.write_json(plan['receipt_path'], dict(matrix_sha256=timing.sha256(plan['plan_path'])))
+    copy.write_bytes(b'changed after preparation')
+    monkeypatch.setattr(sys, 'argv', ['child', '--plan', plan['plan_path']])
+    with pytest.raises(ValueError, match='Fit plan or sources changed'):
+        worker.main()

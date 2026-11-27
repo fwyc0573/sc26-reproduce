@@ -25,6 +25,8 @@ def capture_command(case, target, directory, *, exchanges=False):
             extra.append("--deterministic-backward")
     if case.pilot_steps is not None:
         extra.extend(("--pilot-steps", str(case.pilot_steps)))
+    if case.is_memory_pilot:
+        extra.extend(('--memory-marker', case.memory_marker))
     argv = training_arguments(case, None)
     steps = int(argv[argv.index("--train-iters") + 1])
     observation = (["--warmup-steps", str(steps - 1), "--timing-mode", "on"] if exchanges else
@@ -129,7 +131,7 @@ def main():
     receipt = json.loads(Path(plan["receipt_path"]).read_text())
     timing.require(timing.sha256(options.plan) == receipt["matrix_sha256"], "Operand plan/receipt binding changed")
     timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native operand source changed")
-    case = get_case(plan["case"]).operand_window(plan.get("pilot_steps"))
+    case = get_case(plan["case"]).operand_window(plan.get("pilot_steps"), memory_marker=plan.get("memory_marker"))
     cloud = Path(plan["cloud_directory"])
     cloud.relative_to(timing.CLOUD)
     import torch
@@ -155,6 +157,17 @@ def main():
         report.update(context_source_sha256=plan['context_source_sha256'], context_registration=plan['context_registration'],
                       pilot_steps=case.pilot_steps)
 
+    environment = os.environ.copy()
+    if case.is_memory_pilot:
+        from memory_pilot import operand_identity, check_operand_identity
+        check_operand_identity(case, plan)
+        report.update(operand_identity(case))
+    if case.requires_attention_readback:
+        timing.require(plan['attention_environment'] == case.attention_environment, 'Foreign recorder attention setting')
+        environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'] = case.attention_environment
+        report.update(attention_setting=dict(environment=environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'],
+                                                                    torch_deterministic=torch.are_deterministic_algorithms_enabled()))
+
     def save():
         for destination in (cloud / "business.json", Path(plan["local_report"])):
             timing.write_json(destination, report)
@@ -162,7 +175,7 @@ def main():
     try:
         save()
         with (cloud / "native.log").open("x") as log:
-            result = subprocess.run(command, cwd=plan["target_source"], stdout=log, stderr=subprocess.STDOUT)
+            result = subprocess.run(command, env=environment, cwd=plan["target_source"], stdout=log, stderr=subprocess.STDOUT)
         report["commands"][0]["returncode"] = result.returncode
         timing.require(result.returncode == 0, "Native operand capture failed; inspect native.log")
         if exchanges:

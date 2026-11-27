@@ -23,12 +23,12 @@ def run_probe(name, command, root, environment):
             "log": str(log), "log_sha256": timing.sha256(log)}
 
 
-def source_paths(case, target, probe_scripts):
-    paths = timing.task_module_sources([Path(__file__), *probe_scripts])
+def source_paths(case, target, probe_scripts, *, include_memory=False):
+    paths = timing.task_module_sources([Path(__file__), *probe_scripts], include_memory=include_memory)
     # The native preparation probe runs the all-rank capture as a subprocess, so import tracing
     # cannot reach it even though the readiness evidence comes out of it.
     capture = Path(__file__).with_name("capture_target_native.py").resolve()
-    paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture]))
+    paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture], include_memory=include_memory))
     paths.add(timing.ROOT / "megatron-sim-engine/src/core/simu_engine.py")
     paths.update(target.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
@@ -57,7 +57,7 @@ def source_manifest(paths, children):
     return hashes
 
 
-def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False):
+def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False, memory_marker=None):
     case = get_case(case_name)
     timing.require(case.configuration is not None, "CPU readiness requires frozen training arguments")
     target = Path(target_source).resolve()
@@ -172,13 +172,17 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
             "timed_parallel_metadata_records": parallel["timed_parallel_metadata_records"]},
             dense_replay={**dense, "report": str(dense_report),
                 "report_sha256": timing.sha256(dense_report)})
-    paths = source_paths(case, target, [Path(command[2]) for command in commands])
+    paths = source_paths(case, target, [Path(command[2]) for command in commands], include_memory=memory_marker is not None)
     report = {"case": case.name, "target_source": str(target),
         "target_commit": json.loads(case.configuration.read_text())["target_commit"],
         "execution_completed": True, "passed": True, "native_cpu_preparation": {
             "passed": True, "report": str(cpu_report), "report_sha256": timing.sha256(cpu_report), "ranks": case.world},
         "probes": probes, "python": sys.version, **probe_reports,
         "source_sha256": source_manifest(paths, children)}
+    if memory_marker is not None:
+        from memory_pilot import operand_identity
+        from target_timing_cases import FIT_STEPS
+        report.update(operand_identity(case.operand_window(FIT_STEPS, memory_marker=memory_marker)))
     timing.write_json(output_path, report, exclusive=True)
     print("TARGET_OVERLAP_TIMING_CPU_READY", case.name, output_path, flush=True)
     return report
@@ -191,17 +195,20 @@ def main():
     parser.add_argument("--temporary-directory", type=Path, required=True)
     parser.add_argument("--fit-preparation", action="store_true",
                         help="Publish only generic CPU readiness at this fit case's worker-readable paths")
+    parser.add_argument("--memory-pilot", metavar="MARKER", help="Prepare this checkout for the memory protocol")
     parser.add_argument("--native-cpu-output", type=Path)
     parser.add_argument("--output", type=Path)
     options = parser.parse_args()
+    if options.memory_pilot and not options.fit_preparation:
+        parser.error("--memory-pilot requires --fit-preparation")
     if options.fit_preparation:
         if options.native_cpu_output or options.output:
             parser.error("--fit-preparation uses the registered argument and aggregate destinations")
-        options.native_cpu_output, options.output = fit_cpu_paths(options.case)
+        options.native_cpu_output, options.output = fit_cpu_paths(options.case, memory_marker=options.memory_pilot)
     elif not (options.native_cpu_output and options.output):
         parser.error("provide --native-cpu-output and --output, or use --fit-preparation")
     prepare(options.case, options.target_source, options.temporary_directory,
-            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation)
+            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation, memory_marker=options.memory_pilot)
     return 0
 
 

@@ -109,20 +109,16 @@ def test_second_outer_step_includes_preload_and_isolates_board_error(monkeypatch
     monkeypatch.setattr(torch.cuda, 'max_memory_allocated', lambda d: len(calls))
     monkeypatch.setattr(torch.cuda, 'max_memory_reserved', lambda d: len(calls))
     monkeypatch.setattr(monitor, 'resolved_control', lambda a,c: expected_control(case))
-    # Signal the training thread only after the observer has published its error or first sample.
-    guard = monitor.guarded
-    def observed_guard(data, action):
-        result = guard(data, action)
-        if action.__name__ == 'sample': reads.set()
-        return result
-    monkeypatch.setattr(monitor, 'guarded', observed_guard)
-    again, finished = [], Event()
+    again = False
     def read_board(identifier):
+        nonlocal again
         assert identifier == 'GPU-' + uuid
-        if reader_fault: raise RuntimeError('board reader failed')
+        if reader_fault:
+            reads.set()
+            raise RuntimeError('board reader failed')
         if again:
-            reads.set(); finished.wait(3)
-        again.append(identifier)
+            reads.set()  # first successful sample has already been counted
+        again = True
         return 2, 3
     monkeypatch.setattr(monitor, 'board_read', read_board)
     def wrapped_step():
@@ -136,7 +132,6 @@ def test_second_outer_step_includes_preload_and_isolates_board_error(monkeypatch
     observed = report['fit_memory']
     assert observed['completed_steps'] == 2 and counters == ['reset'] and observed['ordinal'] == 1
     assert observed['allocated_peak_bytes'] == observed['reserved_peak_bytes'] == 6
-    finished.set()
     if reader_fault:
         assert observed['errors'] == ['RuntimeError: board reader failed']
     else:
@@ -317,3 +312,193 @@ def test_cp1_fit_refuses_actual_formal_operands(tmp_path):
         pilot[k].symlink_to(actual[k])
     with pytest.raises(ValueError, match='foreign pilot operand qualification'):
         check_pilot_operands(case.name,tmp_path)
+
+
+def test_memory_protocol_plans_only_registered_children(monkeypatch, capsys):
+    from memory_pilot import MODE, require_header
+    monkeypatch.setattr(sys, 'argv', ['submit_fit_screen', '--plan-only', '--memory-pilot', 'fresh-cpu'])
+    monkeypatch.setattr(route, 'Workers', lambda *a: pytest.fail('offline plan contacted platform'))
+    assert route.main() == 0
+    plans = json.loads(capsys.readouterr().out)
+    assert [p['case'] for p in plans] == list(FIT_LADDER[0][1])
+    for p in plans:
+        case = route.window(p['case'], 'fresh-cpu')
+        assert p['depth'] == 32 and p['selected_ranks'] == list(case.strict_sample_ranks())
+        assert p['recorder'] == str(case.native_directory()) and 'fresh-cpu' in p['recorder']
+        assert not case.context_operands or 'fresh-cpu' in p['wire_readiness']
+        rows = p['children']
+        assert [(r['mode'], r['repetition'], r['rank']) for r in rows] == list(worker.slots(case))
+        assert Counter(r['mode'] for r in rows) == {'off':2, 'nvtx':2, MODE:8}
+        assert len({r['directory'] for r in rows}) == len(rows)
+        for r in rows:
+            require_header(case, r)
+            assert r['pilot_steps'] == 2 and r['command'][r['command'].index('--pilot-steps')+1] == '2'
+            assert 'fresh-cpu' in r['command'] and 'fresh-cpu' in r['directory']
+    with pytest.raises(ValueError, match='fresh marker'):
+        route.window(plans[0]['case'], '../foreign')
+    with pytest.raises(ValueError, match='full-depth'):
+        route.window(FIT_LADDER[1][1][0], 'fresh-cpu')
+
+
+@pytest.mark.parametrize('pair,expected', [(('fit','fit'), 'fit'), (('nonfit','nonfit'), 'nonfit'),
+        (('fit','unverified'), 'unverified'), (('fit','nonfit'), 'unverified')])
+def test_memory_protocol_replicated_verdict(pair, expected):
+    from memory_pilot import MODE, require_header
+    case = route.window(FIT_LADDER[0][1][0], 'verdict-fixture')
+    rows = [dict(**route.descriptor(case, slot), verdict=(pair[slot[1]] if slot[0] == MODE else 'fit'),
+                 execution_completed=True) for slot in worker.slots(case)]
+    receipt = route.case_receipt(case, rows, {})
+    require_header(case, receipt)
+    assert receipt['verdict'] == expected
+    rows[0]['receipt_version'] = 2
+    with pytest.raises(ValueError, match='Foreign'):
+        route.case_receipt(case, rows, {})
+
+
+def test_memory_case_alone_cannot_publish_rung_fit():
+    class Fixture:
+        def prepare(self, case): pass
+        def record_and_release(self, case, prep): return {}
+        def measure(self, case, slot, dependencies):
+            return dict(**route.descriptor(case, slot), verdict='fit', execution_completed=True)
+    depth, pair = FIT_LADDER[0]
+    run = lambda cases: route.walk(Fixture(), lambda case, receipt: case.name,
+                                   ladder=[(depth, cases)], memory_marker='separate')
+    single = run(pair[:1])
+    assert single['verdict'] == 'fit' and single['case'] == pair[0] and 'rungs' not in single
+    rung, = run(pair)['rungs']
+    assert rung['verdict'] == 'fit' and [c['case'] for c in rung['cases']] == list(pair)
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_marked_operand_release_swaps_before_measurement(cp, tmp_path, monkeypatch):
+    import report_fit_screen_inputs as inputs
+    from memory_pilot import operand_identity
+    name = f'dense_te_cp{cp}_s4096_pp4'
+    base, depth = inputs.fit_case(name)
+    original_root = timing.ROOT.parent / 'trace-fidelity-cp2-consolidation'
+    base = replace(base, configuration=original_root / base.configuration.relative_to(timing.ROOT))
+    monkeypatch.setattr(inputs, 'fit_case', lambda _: (base, depth))
+    old = base.operand_window(2).evidence(original_root / timing.TASK.relative_to(timing.ROOT))
+    keys = ('native_business', 'qualification', 'qualification_submission', 'native_submission', 'native_verified')
+    old_slot = base.operand_window(2).evidence(tmp_path)
+    for k in keys:
+        old_slot[k].write_bytes(old[k].read_bytes())
+    inputs.check_pilot_operands(name, tmp_path)
+
+    def publish(marker):
+        case = base.operand_window(2, memory_marker=marker)
+        e = case.evidence(tmp_path)
+        identity = operand_identity(case)
+        business = json.loads(old['native_business'].read_bytes()) | identity
+        business['attention_setting'] = {'environment': '1', 'torch_deterministic': False}
+        timing.write_json(e['native_business'], business)
+        business_sha = timing.sha256(e['native_business'])
+        released = dict(freeze_released=True, terminal={'phase': 'Succeeded'}, owner_exit_code=0)
+        timing.write_json(e['native_submission'], released | identity | dict(marker=case.native_marker,
+            cloud_directory=str(case.native_directory()), local_report=str(e['native_business']),
+            receipt_path=str(e['native_submission']), verified_path=str(e['native_verified']), source_release_evidence=marker))
+        timing.write_json(e['native_verified'], identity | dict(passed=True, business_sha256=business_sha, release_evidence=marker))
+        q = json.loads(old['qualification'].read_bytes()) | identity | dict(native_business_sha256=business_sha,
+            attention_settings=[business['attention_setting'] | {'modules': [False]*8} for _ in range(case.world)])
+        if case.context_operands:
+            q['context_manifest']['native_business_sha256'] = business_sha
+        timing.write_json(e['qualification'], q)
+        producer = {k: str(e[k]) for k in ('native_business', 'native_submission', 'native_verified')}
+        timing.write_json(e['qualification_submission'], identity | producer | released | dict(marker=case.operand_marker,
+            qualification_sha256=timing.sha256(e['qualification']), qualification_report=str(e['qualification']),
+            qualification_submission=str(e['qualification_submission']), source_sha256={p: timing.sha256(p) for p in producer.values()}))
+        inputs.check_pilot_operands(name, tmp_path, memory_marker=marker)
+        return e
+
+    slots = {None: old_slot, 'A': publish('A'), 'B': publish('B')}
+    for src, dst in ((None, 'A'), ('A', None), ('A', 'B'), ('B', 'A')):
+        for k in keys if dst is not None else keys[:3]:  # unmarked preflight historically reads the three release inputs
+            path = slots[dst][k]
+            saved = path.read_bytes()
+            path.write_bytes(slots[src][k].read_bytes())
+            try:
+                with pytest.raises(ValueError, match='Foreign|Wrong'):
+                    inputs.check_pilot_operands(name, tmp_path, memory_marker=dst)
+            finally:
+                path.write_bytes(saved)
+    # Even correct header strings cannot repair a broken link to the producing owner.
+    path = slots['A']['qualification_submission']
+    owner = json.loads(path.read_bytes())
+    owner['source_sha256'][str(slots['A']['native_verified'])] = '0'*64
+    timing.write_json(path, owner)
+    with pytest.raises(ValueError, match='Wrong qualification producer release'):
+        inputs.check_pilot_operands(name, tmp_path, memory_marker='A')
+
+
+def test_marked_preparation_binds_run_and_original_wire_proof(tmp_path):
+    from fit_wire_preparation import check_wire_proof, mirror_path, released_structural_plan
+    from memory_pilot import operand_identity
+    from target_timing_cases import fit_cpu_paths
+    base = get_case('dense_te_cp2_s4096_pp4')
+    a, b = [base.operand_window(2, memory_marker=marker) for marker in ('A', 'B')]
+    assert len({fit_cpu_paths(base.name, memory_marker=m) for m in (None, 'A', 'B')}) == 3
+    plan = released_structural_plan(base)
+    release = {k: plan[k] for k in ('plan_path', 'receipt_path', 'verified_path', 'local_report')}
+    business = json.loads(Path(plan['local_report']).read_bytes())
+    hashes = {p: timing.sha256(p) for p in release.values()}
+    for r in business['ranks']:
+        for k in ('report', 'trace'):
+            path = mirror_path(plan)/'samples'/Path(r[k]).name
+            hashes[str(path)] = timing.sha256(path)
+    gate = dict.fromkeys(('native_steps', 'strict_steps', 'timed_steps', 'timing_off_steps'), 120)
+    gate.update(passed=True, structural=dict(business['exchanges'], ranks=8, endpoint_rows=1536),
+                pilot_native_steps=16, pilot_strict_steps=16, qualification_sha256='a'*64,
+                loss=dict(reduced_input_and_output_exact=True, differentiated_loss_unchanged=True,
+                          only_failed_field='returned_loss', non_last_empty=True))
+    ready = operand_identity(a) | dict(structural_release=release, wire_gate=gate, source_sha256=hashes,
+                                        context_operand_gates=a.context_operands)
+    check_wire_proof(base, ready)
+    with pytest.raises(ValueError, match='Foreign full structural/wire proof'):
+        check_wire_proof(base, ready | {'wire_gate': gate | {'pilot_strict_steps': 15}})
+    for dest, source in ((b, ready), (None, ready), (a, {'pilot_steps': None}), (a, ready | operand_identity(b))):
+        with pytest.raises(ValueError, match='Foreign'):
+            validate_control_readiness(base, source, tmp_path/'unused', window=dest)
+    with pytest.raises(ValueError, match='Foreign full structural/wire proof'):
+        check_wire_proof(base, ready | {'structural_release': release | {'local_report': str(tmp_path/'copy.json')}})
+
+
+def test_memory_sources_and_modes_stay_out_of_formal_plans():
+    entry = [H/'target_dense_fake_work.py']
+    marked = {p.name for p in timing.task_module_sources(entry, include_memory=True)}
+    ordinary = {p.name for p in timing.task_module_sources(entry)}
+    assert {'memory_pilot.py', 'memory_pilot_work.py', 'fit_wire_preparation.py'} <= marked - ordinary
+    case = route.window(FIT_LADDER[0][1][0], 'run-A')
+    with pytest.raises(ValueError, match='purpose and run marker disagree'):
+        replace(case, operand_purpose=None)
+    command = worker.child(case, 'memory-pilot', 0, 0)['command']
+    assert '--fit-memory' not in command and command[command.index('--memory-pilot')+1] == 'run-A'
+    with pytest.raises(ValueError, match='fresh marker'):
+        route.window(case.name, True)
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_marked_argument_reference_requires_original_cpu_release(cp, tmp_path, monkeypatch):
+    import report_fit_screen_inputs as inputs
+    from memory_pilot import operand_identity
+    from target_timing_cases import fit_cpu_paths
+    case = get_case(f'dense_te_cp{cp}_s4096_pp4')
+    marked = case.operand_window(2, memory_marker='A')
+    original = timing.ROOT.parent/'trace-fidelity-cp2-consolidation'
+    released = case.operand_window(2).evidence(original/timing.TASK.relative_to(timing.ROOT))
+    args = Path(json.loads(released['native_submission'].read_bytes())['cpu_qualification'])
+    full = json.loads((original/fit_cpu_paths(case.name)[1].relative_to(timing.ROOT)).read_bytes())
+    # Use the original producer's argument bytes under their own path. The test creates only
+    # the marked aggregate; the recorder's separate full source-freeze check still applies.
+    paths = [args, case.configuration, *(released[k] for k in ('native_submission','native_business','native_verified'))]
+    ready = full | operand_identity(marked) | dict(cpu_argument_release=str(released['native_submission']),
+                source_sha256={str(path):timing.sha256(path) for path in paths})
+    local = tmp_path/'generic.json'
+    monkeypatch.setattr(inputs, 'fit_cpu_paths', lambda *a, **kw: (args, local))
+    monkeypatch.setattr(timing, 'verify_readable', lambda _: None)  # private scratch is deliberately not worker-readable
+    timing.write_json(local, ready)
+    result = inputs.read_shape(case.name, memory_marker='A')
+    assert result['cpu_arguments_path'] == str(args) and result['cpu_arguments_sha256'] == timing.sha256(args)
+    timing.write_json(local, ready | {'cpu_argument_release': str(tmp_path/'copied-owner.json')})
+    with pytest.raises(ValueError, match='Foreign CPU argument producer'):
+        inputs.read_shape(case.name, memory_marker='A')

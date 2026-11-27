@@ -29,6 +29,7 @@ class DenseReductionCapture:
         self.rank = rank
         self.step = step
         self.records = []
+        self.role = None
         self.ddp_bucket_by_tensor = None
 
     def all_reduce(self, tensor, op, members, original):
@@ -39,6 +40,8 @@ class DenseReductionCapture:
         ordinal = len(self.records)
         record = {"rank": self.rank, "step": self.step, "ordinal": ordinal,
                   "op": op, "members": list(members), "input_identity": tensor_identity(tensor)}
+        if self.role is not None:
+            record["role"] = self.role(tensor, op, members)
         if self.ddp_bucket_by_tensor is not None:
             bucket = self.ddp_bucket_by_tensor.get(id(tensor))
             record["ddp_bucket"] = bucket is not None
@@ -266,7 +269,7 @@ class DenseReductionReplay:
         self.ordinal = 0
         self.results = []
         self.seen_buckets = []
-        report = json.loads(self._report_path(rank).read_text())
+        report = self._read_report(rank)
         if not report.get("completed") or report["rank"] != rank or report["step"] != step:
             raise ValueError("Native collective operands are incomplete or from another step")
         self.records = report["records"]
@@ -279,6 +282,30 @@ class DenseReductionReplay:
 
     def _report_path(self, rank):
         return self.directory / f"rank{rank}" / f"step{self.step}" / "collectives.json"
+
+    def _read_report(self, rank):
+        return json.loads(self._report_path(rank).read_text())
+
+    def _check_input(self, snapshot, reference):
+        check_local(snapshot, reference)
+        return {"local_input_exact": True}
+
+    def _check_output(self, tensor, record, local, inputs, scalar_tree, evidence):
+        actual = tensor_identity(tensor)
+        expected = record['output_identity']
+        matches = all(actual[key] == expected[key] for key in ('shape', 'dtype', 'sha256'))
+        evidence['output_exact'] = matches
+        return matches
+
+    def _live_input(self, tensor):
+        return reconstruction_snapshot(tensor)
+
+    def _input_snapshots(self, tensor, reference):
+        evidence = self._check_input(local_snapshot(tensor), reference)
+        return evidence, self._live_input(tensor)
+
+    def _load(self, record, rank):
+        return load_operand(record['path'])
 
     def all_reduce(self, tensor, op, members, *, bucket_metadata=None):
         import torch
@@ -334,27 +361,26 @@ class DenseReductionReplay:
                 self.seen_buckets.append(runtime_bucket)
         elif native_is_bucket:
             raise ValueError("Native DDP bucket operands require a published bucket layout")
-        local = load_operand(record["path"])
+        local = self._load(record, self.rank)
         if tensor.shape != local["input"].shape or tensor.dtype != local["input"].dtype:
             raise ValueError(f"Fake local collective shape/dtype differs from native: rank={self.rank} "
                              f"step={self.step} ordinal={self.ordinal} members={members} op={op} "
                              f"actual={list(tensor.shape)}/{tensor.dtype} "
                              f"native={list(local['input'].shape)}/{local['input'].dtype}")
         try:
-            check_local(local_snapshot(tensor), local["input"])
+            evidence, live = self._input_snapshots(tensor, local["input"])
         except ValueError as error:
             raise ValueError(f"{error}; rank={self.rank} step={self.step} ordinal={self.ordinal} "
                              f"members={members} op={op}") from None
-        inputs = {}
-        inputs[self.rank] = reconstruction_snapshot(tensor)
+        inputs = {self.rank: live}
         for remote_rank in members:
             if remote_rank == self.rank:
                 continue
-            remote_report = json.loads(self._report_path(remote_rank).read_text())
+            remote_report = self._read_report(remote_rank)
             if not remote_report.get("completed"):
                 raise ValueError("Native remote collective operands are incomplete")
             remote_record = peer_collective(self.records, self.ordinal, remote_report["records"])
-            remote = load_operand(remote_record["path"])
+            remote = self._load(remote_record, remote_rank)
             for key in ("step", "op", "members"):
                 if local[key] != remote[key]:
                     raise ValueError("Remote collective identity differs from local")
@@ -378,13 +404,10 @@ class DenseReductionReplay:
                     tensor.add_(value)
                 else:
                     tensor.copy_(REDUCTIONS[op](tensor, value))
-        actual = tensor_identity(tensor)
-        expected = record["output_identity"]
-        matches = all(actual[key] == expected[key] for key in ("shape", "dtype", "sha256"))
-        self.results.append({"ordinal": self.ordinal, "op": op, "members": members,
-                             "local_input_exact": True, "output_exact": matches,
+        accepted = self._check_output(tensor, record, local, inputs, scalar_tree, evidence)
+        self.results.append({"ordinal": self.ordinal, "op": op, "members": members, **evidence,
                              **({"ddp_bucket_metadata": runtime_bucket} if runtime_bucket is not None else {})})
-        if not matches:
+        if not accepted:
             raise ValueError("Replayed local-plus-remote reduction differs from native")
         self.ordinal += 1
 
@@ -403,3 +426,97 @@ class DenseReductionReplay:
                     map(lambda row: json.dumps(row, sort_keys=True), self.bucket_layout)):
                 raise ValueError("Fake did not consume every native DDP bucket exactly once")
         return self.results
+
+
+class MemoryReductionReplay(DenseReductionReplay):
+    """The same reconstruction and buffers, with diagnostics on the original CPU snapshots."""
+    def __init__(self, *args, manifest_hashes, pilot, **kwargs):
+        self.pilot = pilot
+        self.manifest_hashes = manifest_hashes
+        self.observed_lanes = None
+        super().__init__(*args, **kwargs)
+
+    def _read_report(self, rank):
+        from hashlib import sha256
+        path = self._report_path(rank)
+        raw = path.read_bytes()
+        if sha256(raw).hexdigest() != self.manifest_hashes.get(str(path)):
+            raise ValueError(f'Changed qualified reduction manifest: {path}')
+        return json.loads(raw.decode())
+
+    def _live_input(self, tensor):
+        snapshot = super()._live_input(tensor)
+        # On CUDA this is already an independent CPU copy. Preserve that property in CPU fixtures.
+        return snapshot.clone() if tensor.device.type == "cpu" else snapshot
+
+    def _input_snapshots(self, tensor, reference):
+        audited = local_snapshot(tensor)
+        if tensor.device.type == 'cpu':  # detach().cpu() aliases the caller in CPU fixtures.
+            audited = audited.clone()
+        evidence = self._check_input(audited, reference)
+        live = self._live_input(tensor)
+
+        def check_snapshot():
+            if not torch.equal(audited, live):
+                raise ValueError('Live reduction input differs from audited snapshot')
+        self.pilot.diagnose(check_snapshot)
+        return evidence, live
+
+    def _load(self, record, rank):
+        payload = super()._load(record, rank)
+        if (record['rank'] != rank or (rank == self.rank and record['ordinal'] != self.ordinal) or
+                any(payload[k] != record[k] for k in ('rank', 'ordinal', 'step', 'members', 'op')) or
+                tensor_identity(payload['input']) != record['input_identity']):
+            raise ValueError('Changed qualified reduction operand or peer identity')
+        return payload
+
+    def _check_input(self, snapshot, reference):
+        from memory_pilot import finite_cpu, protected_tail
+        self.pilot.diagnose(lambda: finite_cpu(snapshot))
+        tail = protected_tail(self.records[self.ordinal]['role'])
+        if self.observed_lanes is None:
+            check_local(snapshot, reference)
+        elif tail is not None:
+            check_local(snapshot[tail], reference[tail])
+        stats = self.pilot.diagnose(lambda: None if torch.equal(snapshot, reference) else
+                                    tensor_difference(snapshot, reference, bitwise=False))
+        evidence = dict(input_difference=stats, input_sha256=self.pilot.diagnose(lambda: tensor_identity(snapshot)['sha256']))
+        if tail is not None:
+            evidence['input_protected_sha256'] = self.pilot.diagnose(lambda: tensor_identity(snapshot[tail])['sha256'])
+        if self.records[self.ordinal]['role'] == 'loss' and snapshot.shape == (2,):
+            evidence['input_values'] = snapshot.tolist()
+        return evidence
+
+    def _check_output(self, tensor, record, local, inputs, scalar_tree, evidence):
+        from memory_pilot import finite_cpu, protected_tail
+        from tensor_difference import chunk_difference, _BLOCK
+        expected = record['output_identity']
+        members = record['members']
+        # PP4 admits qualified scalar trees, singleton/pair reductions and exact status scalars.
+        # The in-place branch starts at the live rank, then applies each remote in members order.
+        order = members if scalar_tree else [self.rank, *(r for r in members if r != self.rank)]
+        def block(start, stop, local_value):
+            chunks = [(local_value if r == self.rank else inputs[r]).reshape(-1)[start:stop] for r in order]
+            if scalar_tree is not None:
+                return scalar_sum(chunks, scalar_tree)
+            result = chunks[0]
+            for other in chunks[1:]:
+                result = REDUCTIONS[record['op']](result, other)
+            return result
+
+        def observe(cpu, actual):
+            finite_cpu(cpu)
+            flat = cpu.reshape(-1)
+            evidence.update(role=record['role'], shape=actual['shape'], dtype=actual['dtype'],
+                            output_sha256=actual['sha256'], output_difference=None,
+                            live_result_matches=all(torch.equal(flat[i:i+_BLOCK], block(i, i+_BLOCK, inputs[self.rank]))
+                                                    for i in range(0, flat.numel(), _BLOCK)))
+            tail = protected_tail(record['role'])
+            if tail is not None:
+                evidence['output_protected_sha256'] = tensor_identity(cpu[tail])['sha256']
+            if record['role'] == 'loss' and cpu.shape == (2,):
+                evidence['loss_values'] = cpu.tolist()
+            if actual['sha256'] != expected['sha256']:
+                evidence['output_difference'] = chunk_difference(cpu, lambda a,b: block(a,b,local['input']))
+        tensor_identity(tensor, inspect_cpu=lambda cpu, actual: self.pilot.diagnose(lambda: observe(cpu, actual)))
+        return True
