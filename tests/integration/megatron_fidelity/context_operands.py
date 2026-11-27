@@ -23,7 +23,7 @@ def source_paths(case, target, packages):
     reported = [h / name for name in ('context_operands.py', 'context_operand_runtime.py', 'target_timing_cases.py',
             'capture_target_native.py', 'target_work_audit.py', 'run_target_overlap_operands.py',
             'qualify_target_dense_operands.py', 'target_dense_fake_work.py', 'target_dense_replay.py',
-            'target_reduction_capture.py', 'dense_reduction_replay.py', 'audit_old_dense_work.py',
+            'target_reduction_capture.py', 'target_dataloader_flags.py', 'dense_reduction_replay.py', 'audit_old_dense_work.py',
             'compare_dense_work_audits.py')] + [
         h.parents[2] / 'megatron/profiler/core020_capture.py', h.parents[2] / 'megatron/profiler/cmd.py']
     gating = [case.configuration.resolve(), target / 'pretrain_gpt.py', target / 'megatron/training/training.py',

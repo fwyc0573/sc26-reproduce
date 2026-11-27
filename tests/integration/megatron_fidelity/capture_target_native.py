@@ -223,6 +223,10 @@ def main(*, fit_window=None):
         observation = capture.installed() if options.audit_work else capture.installed(entry)
         with ExitStack() as stack:
             stack.enter_context(observation)
+            if options.audit_work and args.num_experts is None:
+                from target_dataloader_flags import capture_dataloader_flags
+                identity_paths.append(Path(__file__).with_name('target_dataloader_flags.py'))
+                stack.enter_context(capture_dataloader_flags(args.rank, capture.report))
             if options.audit_work and case is not None and case.cp > 1:
                 from context_operand_runtime import ContextOperands
                 from context_operands import source_paths

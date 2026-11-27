@@ -95,6 +95,7 @@ def main():
 
 def qualify_capture(case, native, business, chunk_elements, submitted):
     """Check the bound rank reports and their actual checkpoint, wire and reduction files."""
+    from target_dataloader_flags import qualify_dataloader_flags
     from target_work_audit import state_identities
     audits = {}
     for row in business["ranks"]:
@@ -127,6 +128,7 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
         "torch": torch.__version__, "chunk_elements": chunk_elements,
         "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
+        "dataloader_flags_sent": qualify_dataloader_flags(audits),
         "initial_states": [], "reductions": [], "pipeline": []}
     if case.cp > 1:
         from context_operands import qualify

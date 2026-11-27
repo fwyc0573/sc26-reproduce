@@ -76,6 +76,7 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
     from megatron.core import parallel_state
     from megatron.core.pipeline_parallel import schedules
     from megatron.training import training
+    from target_dataloader_flags import capture_dataloader_flags, replay_dataloader_flags
     from target_dense_replay import replay_pipeline_inputs
     from target_dense_fake_work import compare_work, replay_audit
     from probe_target_model_constructors import expected_control
@@ -249,10 +250,41 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
             stack.enter_context(patch.object(parallel_state,'get_context_parallel_group',lambda: group))
             stack.enter_context(patch.object(dist,'batch_isend_irecv',batch_isend_irecv))
             stack.enter_context(cp.installed(audit=audit))
-        for ordinal in range(case.steps):
-            training.train_step([model], optimizer, model.config, scheduler, ordinal)
+        # Run the pinned loader setup before deciding whether to train. Every
+        # stage calls it, but only the two boundaries own train and test data.
+        args.iteration = args.consumed_train_samples = args.consumed_valid_samples = 0
+        args.phase_transition_iterations = []
+        args.full_validation = args.skip_train = args.multiple_validation_sets = False
+        args.eval_iters = 1
+        state = NS()
+        def datasets(_):
+            return (object(), object(), object()) if first or last else (None, None, None)
+        datasets.is_distributed = True
+        def transport_flags(tensor, src, **kwargs):
+            assert tensor.tolist() == ([1, 1, 1] if first or last else [0, 1, 0])
+            if not strict:
+                tensor.fill_(1)  # Native WORLD broadcast from rank 0; fake replay delivers nothing.
+        for obj, name, value in (
+                (training, 'get_args', lambda: args), (training, 'get_train_state', lambda: state),
+                (training, 'get_run_config', lambda: NS(rl=NS(perform_rl_step=False))),
+                (training, 'build_train_valid_test_datasets', lambda provider: provider(None)),
+                (training, 'build_pretraining_data_loader', lambda ds, _: ds),
+                (training, 'torch', NS(long=torch.long, distributed=dist,
+                                       tensor=lambda values, dtype, device: torch.tensor(values, dtype=dtype))),
+                (dist, 'broadcast', transport_flags)):
+            stack.enter_context(patch.object(obj, name, value))
+        stack.enter_context(replay_dataloader_flags(rank, reference, qualification, device='cpu') if strict
+                            else capture_dataloader_flags(rank, audit.report, device='cpu'))
+        training.build_train_valid_test_data_loaders(datasets)
+        if args.do_train and args.train_iters > 0:
+            for ordinal in range(args.train_iters):
+                training.train_step([model], optimizer, model.config, scheduler, ordinal)
     report = json.loads((audit.directory / f'rank{rank}.json').read_bytes())
-    assert report['execution_completed'] and report['optimizer_norms_finite']
+    assert report['execution_completed'] and report['optimizer_norms_finite'] and len(report['steps']) == case.steps
+    assert all((s['forward_count'], s['backward_count']) == (4, 4) for s in report['steps'])
+    if not strict:
+        assert report['dataloader_flags'] == dict(src=0, received=[1, 1, 1], effective=[1, 1, 1],
+                                                **({'sent': [1, 1, 1]} if rank == 0 else {}))
     if strict:
         assert len(receives) == case.steps * case.pipeline_receives_per_step(rank)
         comparison = compare_work(reference, report, case)
@@ -272,9 +304,10 @@ def exercise_rank(case, root, rank, reference=None, qualification=None):
     return report
 
 
-@pytest.fixture(scope='module', params=(1,2), ids=('cp1','cp2'))
+@pytest.fixture(scope='module', params=((1, None), (2, None), (1, 2)), ids=('cp1', 'cp2', 'cp1-pilot2'))
 def captured(request, tmp_path_factory):
-    case = get_case(f'dense_te_cp{request.param}_s4096_pp4')
+    cp, steps = request.param
+    case = get_case(f'dense_te_cp{cp}_s4096_pp4').operand_window(steps)
     root = tmp_path_factory.mktemp(case.name)
     config = json.loads(case.configuration.read_bytes())
     config['case'] = 'fixture_' + case.name

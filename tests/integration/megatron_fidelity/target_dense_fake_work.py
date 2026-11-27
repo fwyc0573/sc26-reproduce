@@ -207,6 +207,8 @@ def main():
             if (len(business.get("ranks", [])) != case.world
                     or any(len(item.get("steps", [])) != case.steps for item in business["ranks"])):
                 raise ValueError("Native operand capture does not cover every rank and step")
+        from target_dataloader_flags import replay_dataloader_flags
+        setup_flags = replay_dataloader_flags(options.rank, reference, qualified)
         initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
         initial_path = Path(initial["path"])
         stat = initial_path.stat()
@@ -329,7 +331,7 @@ def main():
     accounting = costs.installed(cp, audit) if costs is not None else nullcontext()
     try:
         if capture is None:
-            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, observation, accounting, \
+            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference) as received, setup_flags, observation, accounting, \
                     (observe_step(case, options.rank, args, model_cfg.transformer, report, options.output_directory)
                      if options.fit_memory else nullcontext()):
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
@@ -354,7 +356,7 @@ def main():
                     qualification=qualified if case.overlap_grad_reduce else None,
                     scalar_schedule=qualified["scalar_schedule"] if case.pp > 2 and not case.overlap_grad_reduce else None,
                     case=case, native_business=business, costs=costs) as reductions, \
-                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received, observation, accounting:
+                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received, setup_flags, observation, accounting:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             for sample, expected in zip(capture.samples, reference["steps"], strict=True):
